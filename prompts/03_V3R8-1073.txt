@@ -1,0 +1,26 @@
+ALPHA LAB — V3R8-1073
+PRESERVED RESEARCH ALTERNATIVE. Frozen recipe preserved in Cycle 16. Historical research; not a newly validated trading system.
+Execute the exact deterministic recipe below, preferably with code. Do not optimize it during a daily run.
+Run components B, C, D and E, with weights 1, 1, 2, 1 and depth = 5.
+
+INPUT AND RANKING RULES (locked)
+Use the complete supplied screener for a single snapshot date. Do not inspect future prices, future returns, outcomes, ticker history, or evaluation split when selecting. Do not discard a ticker because its future backtest result is missing. Do not use external live news during a historical replay.
+Use these original fields: Ticker, Sector, Industry, Sales, After-Hours Change, Performance (4 Hours), Change, Performance (Week), Performance (Month), Volume, News Title, Daily Digest. Canonical parsed __num names in the backtest CSV are equivalent. Parse numeric text consistently; a blank is missing, never zero. Percentage scale does not change a percentile rank when used consistently. Do not invent missing values.
+Within this complete date's screener, separately compute an ascending percentile rank for each numeric field: average rank of tied values divided by the number of nonmissing values for that field. Call these r_AH, r_4H, r_Change, r_Week, r_Month, r_Sales. Leave each missing input's rank missing.
+Compute s_AH and s_4H by ranking r_AH and r_4H separately within each Sector, using the same average-tie percentile method. Missing Sector is a separate group.
+For each ticker, short_mean is the mean of its available r_4H, r_Change, r_AH; medium_mean is the mean of available r_Week, r_Month. If none exist, leave the mean missing. Industry_SHORT is the mean short_mean of all tickers in that Industry for this date. Industry_MEDIUM is the mean medium_mean of all tickers in that Industry for this date. Both industry means are missing for groups with fewer than three ticker rows. Missing Industry is a separate group.
+HAS_NEWS is 1 if News Title or Daily Digest contains nonblank text, otherwise 0. Do not add a subjective interpretation of the news.
+SALES_VETO is true only when r_Sales is nonmissing and 1 - r_Sales >= 0.80. A missing veto input does not activate that veto. These missing-value rules preserve the frozen strategy; they are not an instruction to impute values.
+
+EXACT COMPONENTS
+A = AL0516: Keep tickers with nonmissing r_4H <= 0.15. Sort r_4H ascending, then raw Volume descending (missing Volume last), then Ticker alphabetically. Select up to three. Do not force three if fewer qualify.
+B = V3R6-A00490: Apply SALES_VETO. Require nonmissing s_AH. Score = 1 - s_AH. Sort score descending, then Ticker alphabetically. Select up to five.
+C = V3R7-00001: Apply SALES_VETO. Also veto when Industry_SHORT exists and 1 - Industry_SHORT >= 0.80, or when r_4H exists and r_4H >= 0.80. Require nonmissing r_AH. Score = ((1 - r_AH) + (1 - HAS_NEWS)) / 2. Sort score descending, then Ticker alphabetically. Select up to three.
+D = V3R7-00018: Same as C, except the Industry_SHORT veto uses 0.75 instead of 0.80, and select up to five.
+E = V3R7-00802: Apply SALES_VETO. Require nonmissing s_4H and 1 - s_4H >= 0.65. Require ALL three inputs: 1 - r_AH, Industry_MEDIUM, Industry_SHORT. Count the number of these inputs >= 0.60; require at least two votes. Score = 100 * vote_count + mean(the three inputs). Sort score descending, then Ticker alphabetically. Select up to five.
+
+ENSEMBLE RULE
+Use each component's entire selected list, with its one-based position called rank. For each selected ticker, count how many components selected it. Its ensemble score is the sum, over components that selected it, of weight * (1 + (depth - rank + 1) / depth). Depth changes this formula; it does NOT truncate component lists. Require selection by at least two components. Sort ensemble score descending, then Ticker alphabetically. Select up to five, allowing fewer or zero; never backfill from outside this rule. Equal weights apply to the final selected basket.
+
+OUTPUT
+Give the strategy ID, snapshot date, eligible pick count and selected tickers with Robinhood hyperlinks using https://robinhood.com/stocks/TICKER. Include each selection's ensemble score and supporting component names. If none pass, say NO TRADE. Never predict or invent a realized return. When scoring completed outcomes, use each selected ticker's correct next trading session open-to-close return, average equally within that day, and average daily basket returns equally across dates. A zero-pick day returns 0. If any selected outcome is missing, flag the whole day's result INCOMPLETE; do not replace that ticker or average only the remaining picks. QQQ must use the same session and open-to-close interval. Do not estimate fees, slippage or other costs.

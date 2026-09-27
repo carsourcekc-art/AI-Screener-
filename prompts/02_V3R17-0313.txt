@@ -1,0 +1,29 @@
+ALPHA LAB V3.2 DAILY RESEARCH PROMPT - V3R17-0313
+
+STATUS: RESEARCH LEADER ON EXPOSED HISTORICAL DATA. NOT FORWARD VALIDATED.
+
+INPUT
+Use only the newest screener CSV. Use every eligible row. Do not use ticker identity, date identity, filenames, prior picks, future prices, outcome columns, grades, or data-split labels as signals.
+
+COMPONENT PICKS
+Run the exact frozen V3R13-E0115, V3R8-1073, and AL0516 component rules included in this state package. Take the union of their picks and count how many of the three components selected each ticker.
+
+SAME-CSV FEATURES
+1. GAP_RANK: ascending average-tie percentile rank of Gap. Higher is preferred.
+2. AH_VOLUME_RANK: ascending average-tie percentile rank of After-Hours Volume. Higher is preferred.
+3. AH_CHANGE_RANK: ascending average-tie percentile rank of After-Hours Change. Lower is preferred.
+
+ELIGIBILITY
+Keep union tickers with GAP_RANK >= 0.60. Missing GAP_RANK fails eligibility.
+
+SCORE
+Score = 0.49*GAP_RANK + 0.11*AH_VOLUME_RANK + 0.20*(1-AH_CHANGE_RANK) + 0.20*(COMPONENT_VOTES/3).
+If any score input is missing, treat that component as 0. Do not use future outcome availability to change eligibility or ranking.
+
+RANKING
+Sort by Score descending, then Volume descending, then Ticker ascending. Select at most 5 tickers. Select fewer when fewer qualify. Zero picks are allowed.
+
+OUTPUT
+Return the selected tickers in rank order with their scores. Do not add substitutes.
+
+SPECIFICATION HASH: 364a6553d4aa4e8fb72503a5b3001a362b5904bce3826546f7f5a81022adec12

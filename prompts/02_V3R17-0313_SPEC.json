@@ -1,0 +1,26 @@
+{
+  "Strategy_ID": "V3R17-0313",
+  "cms_floor": 0.55,
+  "creation_lane": "synergy",
+  "family": "ENSEMBLE_UNION",
+  "industry_floor": 0.55,
+  "max_picks": 5,
+  "operation_hash": "364a6553d4aa4e8fb72503a5b3001a362b5904bce3826546f7f5a81022adec12",
+  "parent": "V3R13-E0115",
+  "reversal": "RANKPCT__AFTER_HOURS_CHANGE",
+  "reversal_limit": 0.25,
+  "shortlist_fraction": 0.25,
+  "signal1": {
+    "direction": 1,
+    "feature": "RANKPCT__GAP",
+    "original": "Gap"
+  },
+  "signal1_weight": 0.49,
+  "signal2": {
+    "direction": 1,
+    "feature": "RANKPCT__AFTER_HOURS_VOLUME",
+    "original": "After-Hours Volume"
+  },
+  "threshold1": 0.6,
+  "threshold2": 0.6
+}

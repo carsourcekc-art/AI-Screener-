@@ -1,0 +1,36 @@
+AL0516 — A1 — Low 4-Hour Reversal Momentum
+
+Status:
+Current Alpha System Round 11 A1 / Alpha Champion.
+
+Goal:
+Find up to 3 stocks with the strongest short-term reversal setup based on weak 4-hour performance.
+
+Input:
+Use only the newest uploaded CSV.
+
+Required columns:
+- Ticker
+- Performance (4 Hours)
+- Volume
+
+Rules:
+1. Remove any stock missing Performance (4 Hours).
+2. Calculate each stock's percentile rank for Performance (4 Hours) across the full CSV.
+3. Keep only stocks in the bottom 15% for Performance (4 Hours).
+4. Rank remaining stocks by lowest Performance (4 Hours) percentile first.
+5. Tie-breakers:
+   - Higher Volume first
+   - Ticker alphabetically
+6. Select the top 3 stocks maximum.
+7. Do not force picks.
+8. If only 1 or 2 stocks qualify, print only those.
+9. If no stocks qualify, print: No qualified picks.
+
+Output:
+AL0516 PICKS
+
+| Ticker | 4H Percentile | Volume |
+|---|---:|---:|
+
+Use Robinhood hyperlinks for ticker symbols.
