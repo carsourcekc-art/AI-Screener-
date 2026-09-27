@@ -1,6 +1,9 @@
 name: Daily Automated Screener
 
 on:
+  push:
+    branches: [main]
+    paths: [".github/bootstrap-friday"]
   workflow_dispatch:
     inputs:
       mode:
@@ -37,7 +40,8 @@ jobs:
       - name: Run screener
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
-        run: python scripts/scheduled_dispatch.py --mode "${{ github.event.inputs.mode || 'auto' }}"
+          SCREENER_BOOTSTRAP: ${{ github.event_name == 'push' && '1' || '0' }}
+        run: python scripts/scheduled_dispatch.py --mode "${{ github.event_name == 'push' && 'evening' || github.event.inputs.mode || 'auto' }}"
       - name: Commit immutable outputs
         run: |
           git config user.name "automated-screener"
