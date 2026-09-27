@@ -37,9 +37,14 @@ def main() -> None:
     frame = pd.read_csv(source, low_memory=False)
     data_date = pd.to_datetime(frame["Data Date"], errors="raise").iloc[0].strftime("%Y-%m-%d")
     now_et = pd.Timestamp.now(tz="America/New_York")
+    bootstrap = os.environ.get("SCREENER_BOOTSTRAP", "0") == "1"
     frame["Snapshot Type"] = "EVENING"
     frame["Snapshot Timestamp ET"] = now_et.isoformat()
-    frame["Snapshot Status"] = "FINAL_SESSION_PLUS_EXTENDED_FIELDS"
+    frame["Snapshot Status"] = (
+        "BOOTSTRAP_WEEKEND_FOR_NEXT_OPEN"
+        if bootstrap
+        else "FINAL_SESSION_PLUS_EXTENDED_FIELDS"
+    )
     frame["Source Collector"] = "smcolab_extended"
     target = ROOT / f"data/snapshots/evening/{data_date}_evening_full.csv"
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -51,4 +56,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
