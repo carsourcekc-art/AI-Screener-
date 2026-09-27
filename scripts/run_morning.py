@@ -24,7 +24,8 @@ def main() -> None:
         return
     evening_files = sorted((ROOT / "data/snapshots/evening").glob("*_evening_full.csv"))
     if not evening_files:
-        raise RuntimeError("No evening snapshot exists for the morning overlay")
+        print("No evening snapshot exists yet; morning runs begin after the first evening run")
+        return
     session = current_session().strftime("%Y-%m-%d")
     target = ROOT / f"data/snapshots/morning/{session}_morning_full.csv"
     if not target.exists():
@@ -36,4 +37,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
