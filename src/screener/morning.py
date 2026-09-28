@@ -65,7 +65,7 @@ def build_morning_snapshot(
 ) -> pd.DataFrame:
     source = Path(evening_csv)
     output = Path(output_csv)
-    frame = pd.read_csv(source, low_memory=False)
+    frame = pd.read_csv(source, low_memory=False, encoding_errors="replace")
     now_et = now if now is not None else pd.Timestamp.now(tz=ET)
     if now_et.tzinfo is None:
         now_et = now_et.tz_localize(ET)
