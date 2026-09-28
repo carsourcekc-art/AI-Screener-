@@ -1,10 +1,27 @@
-# GitHub 12-Week Backtest Plan
+# GitHub Backtest and Strategy Plan
+
+## Historical data found
+
+I found the saved `ALPHA_PACK.zip` from an earlier Alpha Lab conversation.
+Its manifest has 68 valid trading dates, April 2 through August 14, 2026:
+
+- 48 discovery dates for building and comparing ideas;
+- 10 validation dates for choosing among candidates;
+- 10 blind dates for one final test after a candidate is locked.
+
+The pack has separate files for these groups. It also contains a combined
+all-dates file with outcomes. Do not put that combined file or blind outcomes
+in the normal strategy-building path. Keep the blind results sealed until final
+evaluation.
+
+The archive is in saved files, not in the GitHub repository. The current GitHub
+code still has only the live snapshot history it has collected.
 
 ## Goal
 
-Build a GitHub backtest over roughly 60 trading dates (12 weeks) while the live
-screener continues to run each trading day. The historical work must not delay
-the live picks.
+Use the existing historical dates to start testing now, while the live screener
+keeps collecting new daily files. New GitHub files then become forward-test
+dates. Historical work must never delay live picks.
 
 ## What the system does today
 
@@ -12,58 +29,56 @@ the live picks.
 - The next run scores yesterday's picks against the next session and QQQ.
 - A cache keeps up to 400 calendar days of price history for technical
   indicators. That cache is not a historical screener archive.
-- There is no 12-week historical collection or replay job in GitHub yet.
+- There is no 12-week historical replay job in GitHub yet.
 
 ## Intended work split
 
-1. **Live scan:** collect and save today's complete screener, then publish its
-   picks as soon as that run completes.
-2. **Light history:** separately prepare historical weekday slices, with up to
-   12 dates for that weekday. Reuse available OHLCV history; do not rerun the
-   full current-data collector once for every past date. Save each completed
-   date so failed work can resume.
-3. **Extended history:** use only fields that were actually saved for that
-   historical date. Run this slower pass separately and only after the light
-   pass. It must not hold up live picks.
-4. **Report:** keep the Finviz comparison, GitHub light results, and GitHub
-   extended results labeled separately. A missing date or field stays marked
-   missing; it is never filled with a current value.
+1. **Live scan:** collect today's full screener and save picks.
+2. **Light history:** process existing dated files in small, checkpointed
+   groups. Use OHLCV and technical features saved for that date. Do not run the
+   full live collector 12 times for each historical date.
+3. **Extended history:** use only fields actually saved for that date. Run
+   separately after the light pass; it must not delay live picks.
+4. **Report:** keep current benchmarks, retired benchmarks, live upgrades, and
+   strategy-building results separate. Missing data stays missing.
 
 ## What “light” and “extended” can mean
 
-- **Light:** historical prices, volume, and technical values that a market-data
-  source can return for the exact date. Historical outcomes (next-session open
-  and close, plus QQQ) can also be calculated from price history.
-- **Extended:** sector and industry, float, earnings, insider transactions,
-  after-hours, four-hour performance, and dated news/digests. These values are
-  usable only when they were captured for that date or come from a source with
-  a verifiable historical record.
-- AI may summarize or label saved, dated headlines after the ticker list has
-  been narrowed. AI cannot recreate missing historical news or turn current
-  fundamentals into past values.
+- **Light:** historical prices, volume, technical values, and next-session
+  outcomes that exist in the dated files or can be verified from historical
+  OHLC. Use the same entry/exit rules and QQQ comparison for every strategy.
+- **Extended:** sector, industry, float, earnings, insider transactions,
+  after-hours, four-hour performance, and dated news/digests. Use them only
+  when they were captured for the date or come from a verified historical
+  source.
+- AI may summarize saved headlines and label catalysts after the screener has
+  narrowed the candidate list. It cannot recreate missing historical values.
 
-## Data needed before a valid 12-week replay
+## Using the dates fairly
 
-A historical date needs the actual ticker universe and the fields used by its
-strategy. Recalculating old prices for today's ticker list is a useful price
-study, but it is not an exact replay of the old screener universe. The current
-repository does not contain the 60 historical screener files. Seed dates can
-come from the user's dated Finviz/Colab CSV archive; GitHub snapshots then add
-new dates as they are collected. Without a dated source for a field, that field
-must be excluded from the relevant comparison or reported as missing.
+- Build ideas with the 48 discovery dates.
+- Compare and refine candidates on the 10 validation dates.
+- Keep the 10 blind dates out of prompts, model context, and routine reports.
+  Use them once after one candidate is frozen. After that, they are no longer
+  an untouched test; keep collecting new GitHub dates for forward testing.
+- Split complete dates, never individual ticker rows from the same date.
 
-## Start conditions for the historical workflow
+The 68 dates are not “used up” when tested. Discovery dates can be reused for
+research, but results on dates used to choose a strategy do not count as a fresh
+independent test.
 
-Before enabling a scheduled backfill, verify that it:
+## Collection and reliability
 
-- reads dated input files and checks their data date and required columns;
-- processes a bounded weekday batch and checkpoints each date;
-- retries failed dates without repeating successful ones;
-- does not write into the live-picks ledgers or alter frozen prompts;
-- labels a partial result as partial and blocks a full-strategy claim when
-  required fields or dates are absent.
+Before enabling a scheduled historical workflow, verify that it:
 
-The current GitHub workflow does not meet these start conditions yet, so the
-backfill must not be described as running. First priority remains completing a
-reliable live scan; historical processing can run as a separate, resumable job
-afterward.
+- reads dated files and checks the date and required columns;
+- handles a bounded batch and checkpoints each completed date;
+- retries failures without repeating successful dates;
+- writes research results separately from live-picks ledgers;
+- labels partial results clearly and blocks full-strategy claims when key dates
+  or fields are missing.
+
+Run the live scan first. Process historical dates as a separate, resumable job
+afterward. Reuse cached price history where possible. The 400-day live price
+lookback is for indicators like 52-week highs; it does not replace the dated
+screener files.
