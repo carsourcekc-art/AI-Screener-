@@ -8,8 +8,8 @@ version = "0.1.0"
 description = "Automated U.S. small/mid-cap momentum screener"
 requires-python = ">=3.11"
 dependencies = [
-  "numpy>=1.26",
-  "pandas>=2.1",
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<3",
   "pandas-market-calendars>=4.4",
   "requests>=2.31",
   "tqdm>=4.66",
@@ -29,4 +29,3 @@ where = ["src"]
 pythonpath = ["src"]
 testpaths = ["tests"]
 addopts = "-q"
-
