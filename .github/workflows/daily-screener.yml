@@ -36,13 +36,18 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Restore collector cache
-        uses: actions/cache@v4
+        id: collector-cache
+        uses: actions/cache/restore@v4
         with:
           path: .cache/smcolab
           key: screener-data-${{ runner.os }}-${{ github.run_id }}
           restore-keys: |
             screener-data-${{ runner.os }}-
-      - run: pip install -e .
+      - run: pip install -e ".[test]"
+      - name: Check screener code and saved-strategy tests
+        run: |
+          python -m py_compile collectors/smcolab_extended.py
+          python -m pytest
       - run: python scripts/verify_frozen_prompts.py
       - name: Run screener
         env:
@@ -50,7 +55,28 @@ jobs:
           PYTHONUNBUFFERED: "1"
           SCREENER_USE_YAHOO_PREFILTER: "1"
           SCREENER_BOOTSTRAP: ${{ github.event_name == 'push' && '1' || '0' }}
-        run: python -u scripts/scheduled_dispatch.py --mode "${{ github.event_name == 'push' && 'evening' || github.event.inputs.mode || 'auto' }}"
+        run: |
+          for attempt in 1 2; do
+            echo "Screener attempt ${attempt} of 2"
+            if timeout --signal=TERM --kill-after=30s 165m \
+              python -u scripts/scheduled_dispatch.py \
+              --mode "${{ github.event_name == 'push' && 'evening' || github.event.inputs.mode || 'auto' }}"; then
+              exit 0
+            else
+              result=$?
+              echo "Screener attempt ${attempt} failed with exit code ${result}."
+            fi
+            if [ "${attempt}" -eq 1 ]; then
+              echo "Retrying once with any collector cache saved so far."
+            fi
+          done
+          exit 1
+      - name: Save collector cache after success or failure
+        if: always() && steps.collector-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/smcolab
+          key: screener-data-${{ runner.os }}-${{ github.run_id }}
       - name: Commit immutable outputs
         run: |
           git config user.name "automated-screener"

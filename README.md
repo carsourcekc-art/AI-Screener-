@@ -18,6 +18,32 @@ GitHub Actions runs two UTC alternatives for each Eastern-time schedule so DST
 does not shift the actual run. The dispatcher exits unless the current Eastern
 time is inside the correct window.
 
+The evening collection starts in the first after-close window, around 4:30 p.m.
+Central time. The 7:00 p.m. Central ChatGPT message only reports what GitHub has
+already saved; it does not start the stock scan.
+
+## Collection, retries, and backtests
+
+- The first run downloads roughly 400 calendar days of prices to calculate
+  200-day and 52-week indicators. Later runs reuse cached history and add new
+  daily prices.
+- Price downloads are split into batches and run with four workers by default.
+  The batches are joined before strategies rank stocks, so each strategy still
+  sees the complete stock list.
+- If a scan fails, GitHub retries it once and saves the collector cache after
+  the attempt. A retry in the same run can reuse completed cache files.
+- Daily outcome scoring checks yesterday's picks against the next session and
+  QQQ. It is not the planned 12-week backtest.
+- The agreed backtest target is about 60 trading dates (12 weeks). Historical
+  work was meant to be split by weekday, alongside the normal live run.
+- That historical collection is not implemented or running yet. The current
+  repository saves full dated snapshots going forward, but only has one live
+  bootstrap snapshot; it cannot report a 12-week GitHub backtest today.
+- Keep historical work out of the time-critical live scan. Reuse cached daily
+  price history and save progress by date so a retry resumes instead of
+  repeating the whole 12-week job. See `docs/BACKTEST_PIPELINE.md` for the
+  staged plan and limits on historical fields.
+
 ## Manual commands
 
 ```bash
@@ -42,4 +68,3 @@ pytest
 The large collector in `collectors/smcolab_extended.py` is the latest Run List
 620 multi-source collector. The smaller package around it owns validation,
 snapshot separation, frozen execution, ledgers, and scoring.
-
