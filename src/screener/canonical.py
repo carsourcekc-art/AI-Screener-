@@ -45,7 +45,9 @@ def _data_date(frame: pd.DataFrame, path: Path) -> pd.Timestamp:
 
 def canonicalize(path: str | Path, snapshot_type: str | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     csv_path = Path(path)
-    raw = pd.read_csv(csv_path, low_memory=False)
+    # Some saved vendor CSVs contain a few non-UTF-8 company/news characters.
+    # Preserve the rows and replace only undecodable text instead of aborting.
+    raw = pd.read_csv(csv_path, low_memory=False, encoding_errors="replace")
     validate_frame(raw)
     kind = (snapshot_type or str(raw.get("Snapshot Type", pd.Series(["EVENING"])).iloc[0])).upper()
     if kind not in {"EVENING", "MORNING"}:
@@ -97,4 +99,3 @@ def canonicalize(path: str | Path, snapshot_type: str | None = None) -> tuple[pd
     qqq_reference = pd.to_numeric(raw.get("QQQ Snapshot Price", pd.Series(np.nan, index=raw.index)), errors="coerce")
     f["QQQ_Entry_Reference"] = qqq_reference
     return f, raw
-
