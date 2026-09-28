@@ -124,6 +124,10 @@ MIN_WEEK_PERFORMANCE = -5.00
 
 # Runtime / reliability settings.
 DAILY_BATCH_SIZE = 250
+DOWNLOAD_BATCH_WORKERS = min(
+    6,
+    max(1, int(os.environ.get("SCREENER_DOWNLOAD_WORKERS", "4"))),
+)
 FUNDAMENTAL_WORKERS = 8
 STOOQ_WORKERS = 8
 SEC_WORKERS = 8
@@ -704,13 +708,12 @@ def extract_symbol_frame(downloaded, symbol, batch_symbols):
 def download_price_batches(symbol_list, start_date, end_date, description, threads=True):
     successful = []
     failed_batches = []
+    batches = [
+        symbol_list[start:start + DAILY_BATCH_SIZE]
+        for start in range(0, len(symbol_list), DAILY_BATCH_SIZE)
+    ]
 
-    for start in tqdm(
-        range(0, len(symbol_list), DAILY_BATCH_SIZE),
-        desc=description,
-    ):
-        batch = symbol_list[start:start + DAILY_BATCH_SIZE]
-
+    def fetch_batch(batch):
         try:
             downloaded = yf.download(
                 tickers=batch,
@@ -725,16 +728,31 @@ def download_price_batches(symbol_list, start_date, end_date, description, threa
                 progress=False,
                 timeout=45,
             )
-
             if downloaded is None or downloaded.empty:
+                return batch, None, None
+            return batch, downloaded, None
+        except Exception as exc:
+            return batch, None, exc
+
+    print(
+        f"{description}: {len(symbol_list):,} stocks in {len(batches):,} "
+        f"batches; using {DOWNLOAD_BATCH_WORKERS} workers."
+    )
+    with ThreadPoolExecutor(max_workers=DOWNLOAD_BATCH_WORKERS) as executor:
+        futures = [executor.submit(fetch_batch, batch) for batch in batches]
+        for future in tqdm(
+            as_completed(futures),
+            total=len(futures),
+            desc=description,
+        ):
+            batch, downloaded, error = future.result()
+            if error is not None:
+                print(f"Daily batch error ({len(batch)} symbols): {error}")
+            if downloaded is None:
                 failed_batches.extend(batch)
             else:
                 successful.append((batch, downloaded))
-        except Exception as exc:
-            print(f"Daily batch error: {exc}")
-            failed_batches.extend(batch)
-
-        time.sleep(DOWNLOAD_PAUSE_SECONDS)
+            time.sleep(DOWNLOAD_PAUSE_SECONDS)
 
     return successful, failed_batches
 
@@ -1307,13 +1325,12 @@ if yahoo_missing:
     retry_start = (
         TARGET_DATE - pd.Timedelta(days=400)
     ).strftime("%Y-%m-%d")
+    retry_batches = [
+        yahoo_missing[start:start + 40]
+        for start in range(0, len(yahoo_missing), 40)
+    ]
 
-    for start in tqdm(
-        range(0, len(yahoo_missing), 40),
-        desc="Small-batch Yahoo retry",
-    ):
-        batch = yahoo_missing[start:start + 40]
-
+    def fetch_retry_batch(batch):
         try:
             downloaded = yf.download(
                 tickers=batch,
@@ -1330,27 +1347,38 @@ if yahoo_missing:
             )
         except Exception:
             downloaded = pd.DataFrame()
+        return batch, downloaded
 
-        for symbol in batch:
-            frame = extract_symbol_frame(downloaded, symbol, batch)
-            frame = normalize_price_frame(frame)
-            result = technical_snapshot(
-                frame,
-                symbol,
-                price_source="Yahoo Retry",
-            )
-            if result is None:
-                continue
+    with ThreadPoolExecutor(max_workers=DOWNLOAD_BATCH_WORKERS) as executor:
+        future_map = {
+            executor.submit(fetch_retry_batch, batch): batch
+            for batch in retry_batches
+        }
+        for future in tqdm(
+            as_completed(future_map),
+            total=len(future_map),
+            desc="Small-batch Yahoo retry",
+        ):
+            batch, downloaded = future.result()
+            for symbol in batch:
+                frame = extract_symbol_frame(downloaded, symbol, batch)
+                frame = normalize_price_frame(frame)
+                result = technical_snapshot(
+                    frame,
+                    symbol,
+                    price_source="Yahoo Retry",
+                )
+                if result is None:
+                    continue
 
-            history_by_symbol[symbol] = merge_price_frames(
-                history_by_symbol.get(symbol, pd.DataFrame()),
-                frame,
-            )
-            price_source_map[symbol] = "Yahoo Retry"
-            technical_rows.append(result)
-            recovered_on_yahoo_retry.add(symbol)
+                history_by_symbol[symbol] = merge_price_frames(
+                    history_by_symbol.get(symbol, pd.DataFrame()),
+                    frame,
+                )
+                price_source_map[symbol] = "Yahoo Retry"
+                technical_rows.append(result)
+                recovered_on_yahoo_retry.add(symbol)
 
-        time.sleep(0.15)
 
 remaining_missing = [
     symbol
@@ -5022,9 +5050,12 @@ if missing_all_time:
     )
 
     batch_size = 25
-    for start in range(0, len(missing_all_time), batch_size):
-        batch = missing_all_time[start:start + batch_size]
+    batches = [
+        missing_all_time[start:start + batch_size]
+        for start in range(0, len(missing_all_time), batch_size)
+    ]
 
+    def fetch_all_time_batch(batch):
         try:
             hist = yf.download(
                 tickers=batch,
@@ -5036,38 +5067,51 @@ if missing_all_time:
                 progress=False,
                 group_by="ticker",
             )
-        except Exception:
-            hist = pd.DataFrame()
+            return batch, hist, None
+        except Exception as exc:
+            return batch, pd.DataFrame(), exc
 
-        for symbol in batch:
-            frame = _extract_symbol_frame(hist, symbol)
-            if frame.empty:
-                continue
+    print(
+        f"Fetching all-time price extremes in {len(batches):,} batches "
+        f"with {DOWNLOAD_BATCH_WORKERS} workers."
+    )
+    with ThreadPoolExecutor(max_workers=DOWNLOAD_BATCH_WORKERS) as executor:
+        future_map = {
+            executor.submit(fetch_all_time_batch, batch): batch
+            for batch in batches
+        }
+        for future in tqdm(
+            as_completed(future_map),
+            total=len(future_map),
+            desc="Fetching all-time high/low data",
+        ):
+            batch, hist, error = future.result()
+            if error is not None:
+                print(f"All-time history batch failed: {error}")
+            for symbol in batch:
+                frame = _extract_symbol_frame(hist, symbol)
+                if frame.empty:
+                    continue
 
-            high = pd.to_numeric(
-                frame.get("High"),
-                errors="coerce",
-            ).max()
-            low = pd.to_numeric(
-                frame.get("Low"),
-                errors="coerce",
-            ).min()
+                high = pd.to_numeric(
+                    frame.get("High"),
+                    errors="coerce",
+                ).max()
+                low = pd.to_numeric(
+                    frame.get("Low"),
+                    errors="coerce",
+                ).min()
 
-            if pd.notna(high) and pd.notna(low):
-                all_time_cache[symbol] = {
-                    "All-Time High": float(high),
-                    "All-Time Low": float(low),
-                    "updated_at": utc_now_iso(),
-                    "source": "Yahoo max daily history",
-                }
+                if pd.notna(high) and pd.notna(low):
+                    all_time_cache[symbol] = {
+                        "All-Time High": float(high),
+                        "All-Time Low": float(low),
+                        "updated_at": utc_now_iso(),
+                        "source": "Yahoo max daily history",
+                    }
 
-        save_pickle_file(
-            ALL_TIME_CACHE_FILE,
-            all_time_cache,
-        )
-
-        # Keep the first full-history pass respectful of Yahoo.
-        time.sleep(0.20)
+            # Preserve completed batches if a later request fails.
+            save_pickle_file(ALL_TIME_CACHE_FILE, all_time_cache)
 
 all_time_rows = []
 for _, row in result_df.iterrows():

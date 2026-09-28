@@ -18,6 +18,27 @@ GitHub Actions runs two UTC alternatives for each Eastern-time schedule so DST
 does not shift the actual run. The dispatcher exits unless the current Eastern
 time is inside the correct window.
 
+The evening collection starts in the first after-close window, around 4:30 p.m.
+Central time. The 7:00 p.m. Central ChatGPT message only reports what GitHub has
+already saved; it does not start the stock scan.
+
+## Collection, retries, and backtests
+
+- The first run downloads roughly 400 calendar days of prices to calculate
+  200-day and 52-week indicators. Later runs reuse cached history and add new
+  daily prices.
+- Price downloads are split into batches and run with four workers by default.
+  The batches are joined before strategies rank stocks, so each strategy still
+  sees the complete stock list.
+- If a scan fails, GitHub retries it once and saves the collector cache after
+  the attempt. A retry in the same run can reuse completed cache files.
+- Daily outcome scoring checks earlier picks against the next session and QQQ.
+  This is not a historical backtest.
+- The repository does not currently contain the daily historical screener files
+  needed for the planned 60-day replay (one date per week). That replay is not
+  scheduled or running yet; it must use archived files to avoid making up past
+  data.
+
 ## Manual commands
 
 ```bash
@@ -42,4 +63,3 @@ pytest
 The large collector in `collectors/smcolab_extended.py` is the latest Run List
 620 multi-source collector. The smaller package around it owns validation,
 snapshot separation, frozen execution, ledgers, and scoring.
-
