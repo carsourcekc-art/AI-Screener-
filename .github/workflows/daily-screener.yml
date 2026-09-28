@@ -43,7 +43,11 @@ jobs:
           key: screener-data-${{ runner.os }}-${{ github.run_id }}
           restore-keys: |
             screener-data-${{ runner.os }}-
-      - run: pip install -e .
+      - run: pip install -e ".[test]"
+      - name: Check screener code and saved-strategy tests
+        run: |
+          python -m py_compile collectors/smcolab_extended.py
+          python -m pytest
       - run: python scripts/verify_frozen_prompts.py
       - name: Run screener
         env:
