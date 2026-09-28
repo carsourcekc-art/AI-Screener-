@@ -130,16 +130,24 @@ SEC_WORKERS = 8
 DOWNLOAD_PAUSE_SECONDS = 0.20
 MARKET_CLOSE_BUFFER_MINUTES = 10
 
+def env_bool(name, default):
+    """Read an optional automation flag without changing Colab defaults."""
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
 # Extra data switches. These are already enabled.
-ADD_NEWS_AND_CATALYSTS = True
+ADD_NEWS_AND_CATALYSTS = env_bool("SCREENER_ADD_NEWS", True)
 NEWS_LOOKBACK_DAYS = 4
 MAX_NEWS_HEADLINES = 3
 
 # Full-universe mode prioritizes coverage over speed.
 # Nasdaq Trader is used directly instead of Yahoo's prefilter.
-USE_YAHOO_PREFILTER = False
-USE_STOOQ_PRICE_BACKUP = True
-USE_SEC_FALLBACK = True
+USE_YAHOO_PREFILTER = env_bool("SCREENER_USE_YAHOO_PREFILTER", False)
+USE_STOOQ_PRICE_BACKUP = env_bool("SCREENER_USE_STOOQ_BACKUP", True)
+USE_SEC_FALLBACK = env_bool("SCREENER_USE_SEC_FALLBACK", True)
 
 # SEC asks automated clients to identify themselves. This generic identifier
 # requires no registration or API key.
