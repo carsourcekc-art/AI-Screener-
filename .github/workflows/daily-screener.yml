@@ -43,7 +43,7 @@ jobs:
           key: screener-data-${{ runner.os }}-${{ github.run_id }}
           restore-keys: |
             screener-data-${{ runner.os }}-
-      - run: pip install -e ".[test]"
+      - run: python -m pip install --prefer-binary -e ".[test]"
       - name: Check screener code and saved-strategy tests
         run: |
           python -m py_compile collectors/smcolab_extended.py
