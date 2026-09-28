@@ -28,20 +28,29 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
+      - name: Restore collector cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/smcolab
+          key: screener-data-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            screener-data-${{ runner.os }}-
       - run: pip install -e .
       - run: python scripts/verify_frozen_prompts.py
       - name: Run screener
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+          SCREENER_USE_YAHOO_PREFILTER: "1"
           SCREENER_BOOTSTRAP: ${{ github.event_name == 'push' && '1' || '0' }}
-        run: python scripts/scheduled_dispatch.py --mode "${{ github.event_name == 'push' && 'evening' || github.event.inputs.mode || 'auto' }}"
+        run: python -u scripts/scheduled_dispatch.py --mode "${{ github.event_name == 'push' && 'evening' || github.event.inputs.mode || 'auto' }}"
       - name: Commit immutable outputs
         run: |
           git config user.name "automated-screener"
