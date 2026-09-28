@@ -32,12 +32,17 @@ already saved; it does not start the stock scan.
   sees the complete stock list.
 - If a scan fails, GitHub retries it once and saves the collector cache after
   the attempt. A retry in the same run can reuse completed cache files.
-- Daily outcome scoring checks earlier picks against the next session and QQQ.
-  This is not a historical backtest.
-- The repository does not currently contain the daily historical screener files
-  needed for the planned 60-day replay (one date per week). That replay is not
-  scheduled or running yet; it must use archived files to avoid making up past
-  data.
+- Daily outcome scoring checks yesterday's picks against the next session and
+  QQQ. It is not the planned 12-week backtest.
+- The agreed backtest target is about 60 trading dates (12 weeks). Historical
+  work was meant to be split by weekday, alongside the normal live run.
+- That historical collection is not implemented or running yet. The current
+  repository saves full dated snapshots going forward, but only has one live
+  bootstrap snapshot; it cannot report a 12-week GitHub backtest today.
+- Keep historical work out of the time-critical live scan. Reuse cached daily
+  price history and save progress by date so a retry resumes instead of
+  repeating the whole 12-week job. See `docs/BACKTEST_PIPELINE.md` for the
+  staged plan and limits on historical fields.
 
 ## Manual commands
 
