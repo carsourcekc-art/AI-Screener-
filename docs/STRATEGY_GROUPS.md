@@ -1,50 +1,49 @@
-# Strategy Groups
+# Ongoing Strategy Groups
 
-All groups read the same dated GitHub screener file. They do not each scrape
-the market again. This keeps experimental work from multiplying the slow live
-data collection.
+These are ongoing daily lanes. Each new GitHub screener file feeds all three;
+the system must not repeat the market-data scrape for each lane.
 
-## 1. Current Benchmarks
+## 1. Current benchmark list
 
 - Run the frozen production strategies on every new GitHub daily file.
-- Keep each strategy's picks and results separate.
-- These remain the live baseline until a challenger earns promotion.
+- Show each strategy's picks and results separately.
+- Keep demoted strategies as comparison-only historical benchmarks.
+- Do not change the frozen strategies just because a challenger has one good day.
 
-## 2. Retired Benchmarks
+## 2. Live Upgrades list
 
-- Preserve demoted strategies and their historical results.
-- Run them against new daily files as comparison-only strategies when their
-  inputs are available.
-- Never let a retired strategy replace a current benchmark on its own.
+Create one small experimental basket from that same day's candidates:
 
-## 3. Live Upgrades
+- Start with benchmark picks and a fixed number of near-misses.
+- Combine agreement across strategies, market and sector conditions, and dated
+  news or catalyst information.
+- Downgrade candidates with dated risk flags or conflicting signals.
+- Set the near-miss cutoff and basket size before each test period; show why
+  each ticker was upgraded or downgraded.
+- Keep this as one concise list, separate from benchmark picks.
 
-Create one small experimental basket from the day's combined candidates:
+## 3. Alpha Lab
 
-- Include current picks and a defined number of near-misses from each benchmark.
-- Promote agreement across strategies, strong market/sector conditions, and
-  useful, dated catalysts.
-- Downgrade candidates with dated risk flags, weak context, or conflicting
-  signals.
-- Set the near-miss cutoff and basket size before the run. Explain each change.
-- Keep this list separate from production picks until it passes the same tests.
+- Keep testing challengers against the current benchmarks as new daily files
+  and next-session results arrive.
+- Use the 68-date archive as a historical starting point, then continue
+  building evidence from every new GitHub day. The archive is not the end of
+  the test.
+- Use discovery dates to develop ideas, validation dates to select candidates,
+  and the reserved blind dates once for a final historical check.
+- Record each challenger's daily picks before its outcome is known. Compare
+  those forward results with the frozen benchmarks and QQQ.
+- Keep every challenger separate from production until it passes historical
+  checks and enough forward tests.
 
-AI may summarize dated news and explain the ranking. It must not invent missing
-history, change frozen strategy rules, or use future outcomes.
+## Fair comparison
 
-## 4. Strategy Builder
+The main goal is higher return than the current benchmarks and QQQ. Also show
+win rate, worst day, drawdown, and performance with the biggest winning day
+removed, so an isolated jump does not look like a durable edge. Give all
+strategies the same daily files, entry/exit rules, and equal-weight basket
+method.
 
-- Use discovery dates to find and test new strategies.
-- Use validation dates to choose which candidates deserve a final test.
-- Use an advanced model for the scheduled research review; keep daily scoring
-  automatic and inexpensive.
-- Keep every candidate separate from the current benchmarks until it passes
-  validation, blind testing, and forward testing.
-
-## How to compare strategies
-
-The main goal is higher return than the existing benchmarks and QQQ. Also show
-win rate, worst day, drawdown, and results with the biggest winning day removed.
-This makes it clear whether a high average came from a repeatable edge or one
-unusual winner. Use the same dates, entry rules, and equal-weight basket method
-for every strategy.
+AI can summarize saved, dated headlines and explain the experimental ranking.
+It cannot invent missing history, use future outcomes to select today's picks,
+or rewrite frozen benchmark rules.
