@@ -4285,17 +4285,13 @@ try:
         )
     )
 
+    # Keep Yahoo's provider beta in the Finviz-comparable Beta field.
+    # The separately retained short-window QQQ calculation uses a different
+    # benchmark and period, so it must not overwrite the provider value.
     result_df["Beta Source"] = np.where(
-        result_df["Beta Calculated"].notna(),
-        "Calculated vs QQQ",
-        np.where(
-            result_df["Beta"].notna(),
-            "Yahoo",
-            "Unavailable",
-        ),
-    )
-    result_df["Beta"] = result_df["Beta Calculated"].fillna(
-        result_df["Beta"]
+        result_df["Beta"].notna(),
+        "Yahoo provider beta",
+        "Unavailable",
     )
 except Exception:
     result_df["Beta Calculated"] = np.nan
