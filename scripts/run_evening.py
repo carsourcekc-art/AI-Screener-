@@ -12,7 +12,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from screener.calendar import inside_window
+from screener.calendar import inside_window, latest_completed_session
 from screener.runner import run_snapshot
 
 
@@ -22,6 +22,15 @@ def main() -> None:
     args = parser.parse_args()
     if not args.force and not inside_window("EVENING"):
         print("Outside evening window; no action")
+        return
+
+    expected_session = latest_completed_session().strftime("%Y-%m-%d")
+    target = ROOT / f"data/snapshots/evening/{expected_session}_evening_full.csv"
+    if target.exists():
+        print(
+            f"Immutable EVENING snapshot already exists for {expected_session}; "
+            "skipping duplicate collection."
+        )
         return
 
     work = ROOT / ".cache/evening_run"
