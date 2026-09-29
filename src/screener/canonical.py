@@ -48,6 +48,11 @@ def canonicalize(path: str | Path, snapshot_type: str | None = None) -> tuple[pd
     # Some saved vendor CSVs contain a few non-UTF-8 company/news characters.
     # Preserve the rows and replace only undecodable text instead of aborting.
     raw = pd.read_csv(csv_path, low_memory=False, encoding_errors="replace")
+    # The collector provides an explicitly labeled estimate; map it to the
+    # canonical Finviz field so the schema accepts the generated screener CSV.
+    # Preserve Finviz's native field whenever it is already present.
+    if "Insider Transactions" not in raw and "Insider Transactions % Est" in raw:
+        raw["Insider Transactions"] = raw["Insider Transactions % Est"]
     validate_frame(raw)
     kind = (snapshot_type or str(raw.get("Snapshot Type", pd.Series(["EVENING"])).iloc[0])).upper()
     if kind not in {"EVENING", "MORNING"}:
