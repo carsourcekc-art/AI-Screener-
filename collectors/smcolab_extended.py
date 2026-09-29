@@ -4443,19 +4443,20 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
         "Insider Ownership Source": np.nan,
         "Insider Transactions % Est": np.nan,
         "Insider Transactions % Basis": np.nan,
-        "Insider Buy Count 180D": 0,
-        "Insider Sell Count 180D": 0,
-        "Insider Buy Shares 180D": 0.0,
-        "Insider Sell Shares 180D": 0.0,
-        "Insider Net Shares 180D": 0.0,
-        "Insider Buy Value 180D": 0.0,
-        "Insider Sell Value 180D": 0.0,
-        "Insider Net Value 180D": 0.0,
+        # Keep unavailable SEC data blank; zero means SEC was checked and found none.
+        "Insider Buy Count 180D": np.nan,
+        "Insider Sell Count 180D": np.nan,
+        "Insider Buy Shares 180D": np.nan,
+        "Insider Sell Shares 180D": np.nan,
+        "Insider Net Shares 180D": np.nan,
+        "Insider Buy Value 180D": np.nan,
+        "Insider Sell Value 180D": np.nan,
+        "Insider Net Value 180D": np.nan,
         "Latest Insider Transaction Date": np.nan,
         "Latest Insider Transaction Type": np.nan,
         "Latest Insider Name": np.nan,
         "Latest Insider Relation": np.nan,
-        "Insider Activity Flag": "No Recent Open-Market P/S Found",
+        "Insider Activity Flag": "Not Verified (SEC data unavailable or unparsed)",
         "Insider Source": np.nan,
     }
 
@@ -4526,6 +4527,19 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
         candidates.sort(reverse=True)
         candidates = candidates[:INSIDER_MAX_FORM4_FILINGS]
 
+        if not candidates:
+            result["Insider Source"] = "SEC Form 4 checked"
+            result["Insider Buy Count 180D"] = 0
+            result["Insider Sell Count 180D"] = 0
+            result["Insider Buy Shares 180D"] = 0.0
+            result["Insider Sell Shares 180D"] = 0.0
+            result["Insider Net Shares 180D"] = 0.0
+            result["Insider Buy Value 180D"] = 0.0
+            result["Insider Sell Value 180D"] = 0.0
+            result["Insider Net Value 180D"] = 0.0
+            result["Insider Activity Flag"] = "No Form 4 filings in lookback"
+            return result
+
         transactions = []
         for _, accession, doc in candidates:
             if not accession or not doc:
@@ -4550,6 +4564,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
             time.sleep(0.10)
 
         if not transactions:
+            result["Insider Activity Flag"] = "Form 4 filings found; transaction data unparsed"
             return result
 
         tx = pd.DataFrame(transactions)
