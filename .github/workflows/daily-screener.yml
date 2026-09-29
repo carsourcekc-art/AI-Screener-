@@ -3,7 +3,15 @@ name: Daily Automated Screener
 on:
   push:
     branches: [main]
-    paths: [".github/bootstrap-friday"]
+    paths:
+      - ".github/bootstrap-friday"
+      - ".github/workflows/**"
+      - "src/**"
+      - "collectors/**"
+      - "tests/**"
+      - "scripts/**"
+      - "config/**"
+      - "pyproject.toml"
   workflow_dispatch:
     inputs:
       mode:
