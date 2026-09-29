@@ -4698,6 +4698,7 @@ for _, row in result_df.iterrows():
     if (
         isinstance(record, dict) and
         record.get("target_date") == TARGET_DATE_STR and
+        record.get("schema_version") == 2 and
         isinstance(record.get("data"), dict)
     ):
         insider_rows.append(dict(record["data"]))
@@ -4736,6 +4737,7 @@ if fetch_jobs:
             insider_rows.append(data)
             insider_cache[symbol] = {
                 "target_date": TARGET_DATE_STR,
+                "schema_version": 2,
                 "updated_at": utc_now_iso(),
                 "data": data,
             }
