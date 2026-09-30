@@ -302,7 +302,7 @@ PRICE_CACHE_FILE = CACHE_DIR / "daily_price_history.pkl.gz"
 PRICE_META_FILE = CACHE_DIR / "daily_price_history_meta.json"
 PRICE_SOURCE_FILE = CACHE_DIR / "daily_price_sources.pkl"
 FUNDAMENTAL_CACHE_FILE = CACHE_DIR / "fundamentals_cache.pkl"
-NEWS_CACHE_FILE = CACHE_DIR / "news_cache.pkl"
+NEWS_CACHE_FILE = CACHE_DIR / "news_cache_v2.pkl"
 SEC_CACHE_FILE = CACHE_DIR / "sec_cache.pkl"
 SEC_TICKER_MAP_CACHE_FILE = CACHE_DIR / "sec_ticker_map.pkl"
 SECTOR_CACHE_FILE = CACHE_DIR / "sector_industry_cache.pkl"
@@ -381,6 +381,26 @@ def same_session_cache_record(record):
 # ============================================================
 # SMALL HELPERS
 # ============================================================
+
+
+def migrate_yahoo_label_cache(cache):
+    """Remove legacy quarterly values from annual/report-announcement labels."""
+    for record in cache.values():
+        if not isinstance(record, dict) or record.get("label_schema_version") == 1:
+            continue
+        data = record.get("data")
+        if not isinstance(data, dict):
+            continue
+        data["EPS Growth This Year"] = np.nan
+        data.setdefault("EPS Fiscal Period End", data.get("Last Earnings Report Date", np.nan))
+        data["Last Earnings Report Date"] = np.nan
+        record["label_schema_version"] = 1
+    return cache
+
+def verified_yahoo_extended_volume(values):
+    """Yahoo zero-filled extended bars do not verify a zero-volume session."""
+    total = pd.to_numeric(values, errors="coerce").sum(min_count=1)
+    return float(total) if pd.notna(total) and total > 0 else np.nan
 
 def safe_number(value):
     try:
@@ -1079,10 +1099,10 @@ def technical_snapshot(frame, symbol, price_source="Yahoo"):
         else np.nan
     )
 
-    year_frame = frame[frame.index.year == TARGET_DATE.year]
+    prior_year = frame[frame.index.year < TARGET_DATE.year]
     ytd_performance = (
-        (current_price / year_frame["Close"].iloc[0] - 1) * 100
-        if not year_frame.empty and year_frame["Close"].iloc[0] != 0
+        (current_price / prior_year["Close"].iloc[-1] - 1) * 100
+        if not prior_year.empty and prior_year["Close"].iloc[-1] > 0
         else np.nan
     )
 
@@ -1709,43 +1729,49 @@ def contains_any(text, words):
     return any(word in haystack for word in words)
 
 
-def parse_news_items(raw_items):
-    parsed = []
+def parse_news_items(raw_items, symbol, company_name=None):
+    """Keep direct issuer headlines with dated publication evidence and URL.
 
+    relatedTickers alone is unsafe: live APPS results label Similarweb news
+    with APPS as a peer. Such headlines must not set APPS catalyst flags.
+    """
+    from urllib.parse import urlparse
+    alias = re.sub(r"\b(?:incorporated|inc|corporation|corp|limited|ltd|plc)\.?\b", "", str(company_name or ""), flags=re.I)
+    alias = re.sub(r"[^a-z0-9 ]+", " ", alias.lower())
+    alias = re.sub(r"\s+", " ", alias).strip()
+    parsed = []
     for item in raw_items or []:
         if not isinstance(item, dict):
             continue
-
-        content = item.get("content", item)
+        content = item.get("content") or item
         if not isinstance(content, dict):
-            content = item
-
-        title = (
-            content.get("title") or
-            item.get("title")
-        )
-        published = (
-            content.get("pubDate") or
-            content.get("displayTime") or
-            item.get("providerPublishTime") or
-            item.get("pubDate")
-        )
-
+            continue
+        title = content.get("title") or item.get("title")
+        if not title:
+            continue
+        normalized = re.sub(r"[^a-z0-9 ]+", " ", str(title).lower())
+        normalized = re.sub(r"\s+", " ", normalized).strip()
+        direct_name = len(alias) >= 5 and re.search(r"\b" + re.escape(alias) + r"\b", normalized)
+        direct_symbol = re.search(r"(?:\(|\b(?:NASDAQ|NYSE)\s*:\s*)" + re.escape(symbol) + r"(?:\)|\b)", str(title))
+        if not direct_name and not direct_symbol:
+            continue
+        urls = [content.get("canonicalUrl"), content.get("clickThroughUrl"), item.get("link")]
+        url = next((u.get("url") if isinstance(u, dict) else u for u in urls if u), "")
+        if not url or urlparse(url).scheme not in {"http", "https"} or not urlparse(url).hostname:
+            continue
+        published = content.get("pubDate") or content.get("displayTime") or item.get("providerPublishTime") or item.get("pubDate")
         if isinstance(published, (int, float)):
-            published = pd.to_datetime(
-                published,
-                unit="s",
-                utc=True,
-                errors="coerce",
-            )
-
+            published = pd.to_datetime(published, unit="s", utc=True, errors="coerce")
+        else:
+            try:
+                if pd.Timestamp(published).tzinfo is None:
+                    continue
+            except (TypeError, ValueError):
+                continue
         timestamp = normalize_timestamp(published)
-
-        if title and pd.notna(timestamp):
-            parsed.append((timestamp, str(title).strip()))
-
+        if pd.notna(timestamp):
+            parsed.append((timestamp, str(title).strip(), url))
     return parsed
-
 
 def fetch_recent_news(symbol, company_name=None):
     result = {
@@ -1754,6 +1780,10 @@ def fetch_recent_news(symbol, company_name=None):
         "News Title": np.nan,
         "News Title 2": np.nan,
         "News Title 3": np.nan,
+        "News URL": np.nan,
+        "News URL 2": np.nan,
+        "News URL 3": np.nan,
+        "News Published At": np.nan,
         "News Count 24H": 0,
         "News Count Lookback": 0,
         "Offering/Dilution Flag": False,
@@ -1777,6 +1807,7 @@ def fetch_recent_news(symbol, company_name=None):
             tzinfo=ET,
         )
     )
+    target_end = min(target_end, pd.Timestamp(NOW_ET))
     lookback_start = target_end - pd.Timedelta(days=NEWS_LOOKBACK_DAYS)
 
     raw_items = []
@@ -1798,11 +1829,11 @@ def fetch_recent_news(symbol, company_name=None):
         except Exception:
             pass
 
-    parsed = parse_news_items(raw_items)
+    parsed = parse_news_items(raw_items, symbol, company_name)
 
     recent_count = sum(
         lookback_start <= timestamp <= target_end
-        for timestamp, _ in parsed
+        for timestamp, _, _ in parsed
     )
 
     if recent_count < 2:
@@ -1815,11 +1846,11 @@ def fetch_recent_news(symbol, company_name=None):
                 include_cb=False,
                 include_nav_links=False,
                 include_research=False,
-                timeout=20,
+                timeout=8,
                 raise_errors=False,
             )
             parsed.extend(
-                parse_news_items(search_result.news)
+                parse_news_items(search_result.news, symbol, company_name)
             )
             methods.append("Yahoo Search ticker")
         except Exception:
@@ -1827,7 +1858,7 @@ def fetch_recent_news(symbol, company_name=None):
 
     recent_count = sum(
         lookback_start <= timestamp <= target_end
-        for timestamp, _ in parsed
+        for timestamp, _, _ in parsed
     )
 
     if (
@@ -1845,11 +1876,11 @@ def fetch_recent_news(symbol, company_name=None):
                 include_cb=False,
                 include_nav_links=False,
                 include_research=False,
-                timeout=20,
+                timeout=8,
                 raise_errors=False,
             )
             parsed.extend(
-                parse_news_items(search_result.news)
+                parse_news_items(search_result.news, symbol, company_name)
             )
             methods.append("Yahoo Search company")
         except Exception:
@@ -1859,7 +1890,7 @@ def fetch_recent_news(symbol, company_name=None):
     recent = []
     seen_titles = set()
 
-    for timestamp, title in sorted(
+    for timestamp, title, url in sorted(
         parsed,
         key=lambda item: item[0],
         reverse=True,
@@ -1877,13 +1908,18 @@ def fetch_recent_news(symbol, company_name=None):
             continue
 
         seen_titles.add(normalized_title)
-        recent.append((timestamp, title))
+        recent.append((timestamp, title, url))
 
     if not recent:
         result["News Source Method"] = ", ".join(dict.fromkeys(methods))
         return result
 
-    titles = [title for _, title in recent[:MAX_NEWS_HEADLINES]]
+    titles = [title for _, title, _ in recent[:MAX_NEWS_HEADLINES]]
+    urls = [url for _, _, url in recent[:MAX_NEWS_HEADLINES]]
+    result["News URL"] = urls[0]
+    result["News URL 2"] = urls[1] if len(urls) > 1 else np.nan
+    result["News URL 3"] = urls[2] if len(urls) > 2 else np.nan
+    result["News Published At"] = recent[0][0].isoformat()
     result["News Time"] = recent[0][0].strftime(
         "%Y-%m-%d %I:%M %p ET"
     )
@@ -1899,11 +1935,11 @@ def fetch_recent_news(symbol, company_name=None):
     day_start = target_end - pd.Timedelta(hours=24)
     result["News Count 24H"] = sum(
         timestamp >= day_start
-        for timestamp, _ in recent
+        for timestamp, _, _ in recent
     )
 
     combined_titles = " | ".join(
-        title for _, title in recent
+        title for _, title, _ in recent
     )
 
     result["Offering/Dilution Flag"] = contains_any(
@@ -1952,6 +1988,7 @@ def fetch_recent_news(symbol, company_name=None):
     )
     return result
 
+
 def latest_earnings_surprise(ticker_object):
     result = {
         "EPS Surprise": np.nan,
@@ -1995,7 +2032,7 @@ def latest_earnings_surprise(ticker_object):
         result["EPS Actual Last Report"] = safe_number(
             row.get("epsActual")
         )
-        result["Last Earnings Report Date"] = report_date.strftime("%Y-%m-%d")
+        result["EPS Fiscal Period End"] = report_date.strftime("%Y-%m-%d")
     except Exception:
         pass
 
@@ -2213,13 +2250,8 @@ def fetch_company_bundle(symbol):
                     else np.nan
                 ),
                 "EPS (ttm)": safe_number(info.get("trailingEps")),
-                "EPS Growth This Year": safe_percent(
-                    first_value(
-                        info,
-                        "earningsGrowth",
-                        "earningsQuarterlyGrowth",
-                    )
-                ),
+                # Quarterly growth is not an annual EPS-growth estimate.
+                "EPS Growth This Year": np.nan,
                 "Sales Growth Quarter Over Quarter": safe_percent(
                     info.get("revenueGrowth")
                 ),
@@ -2256,7 +2288,7 @@ def fetch_company_bundle(symbol):
                 "Current Ratio": safe_number(info.get("currentRatio")),
                 "Quick Ratio": safe_number(info.get("quickRatio")),
                 "LT Debt/Equity": np.nan,
-                "Total Debt/Equity": safe_number(info.get("debtToEquity")),
+                "Total Debt/Equity": safe_number(info.get("debtToEquity")) / 100,
                 "Gross Margin": safe_percent(info.get("grossMargins")),
                 "Operating Margin": safe_percent(info.get("operatingMargins")),
                 "Profit Margin": safe_percent(info.get("profitMargins")),
@@ -2285,10 +2317,42 @@ def fetch_company_bundle(symbol):
 # CACHED YAHOO FUNDAMENTALS
 # ============================================================
 
+def migrate_primary_debt_equity_cache_record(record):
+    """Primary fundamental cache is Yahoo-only; normalize its legacy percent once."""
+    if not isinstance(record, dict) or not isinstance(record.get("data"), dict):
+        return False
+    if record.get("debt_equity_unit_version") == 2:
+        return False
+    if "Total Debt/Equity" in record["data"]:
+        record["data"]["Total Debt/Equity"] = safe_number(
+            record["data"]["Total Debt/Equity"]
+        ) / 100
+    record["debt_equity_unit_version"] = 2
+    return True
+
+
+def migrate_selected_debt_equity_cache_record(record):
+    """Legacy enrichment can mix Yahoo/FMP; discard only the ambiguous ratio."""
+    if not isinstance(record, dict) or not isinstance(record.get("data"), dict):
+        return False
+    if record.get("debt_equity_unit_version") == 2:
+        return False
+    record["data"].pop("Debt Equity Enriched", None)
+    record["debt_equity_unit_version"] = 2
+    return True
+
+
 fundamental_cache = load_pickle_file(
     FUNDAMENTAL_CACHE_FILE,
     {},
 )
+primary_cache_migrated = False
+for cached_record in fundamental_cache.values():
+    primary_cache_migrated = migrate_primary_debt_equity_cache_record(cached_record) or primary_cache_migrated
+if primary_cache_migrated:
+    save_pickle_file(FUNDAMENTAL_CACHE_FILE, fundamental_cache)
+fundamental_cache = migrate_yahoo_label_cache(fundamental_cache)
+save_pickle_file(FUNDAMENTAL_CACHE_FILE, fundamental_cache)
 fundamental_rows = []
 fundamental_fetch_symbols = []
 
@@ -2350,6 +2414,7 @@ if fundamental_fetch_symbols:
                 data["Fundamental Cache Status"] = "Fresh"
                 fundamental_rows.append(data)
                 fundamental_cache[symbol] = {
+                    "debt_equity_unit_version": 2,
                     "updated_at": utc_now_iso(),
                     "data": {
                         key: value
@@ -2533,6 +2598,40 @@ else:
         )
 
 
+import datetime as _sec_dt
+
+def _sec_fact_date(s): return _sec_dt.date.fromisoformat(s)
+def _sec_period_days(r):return (_sec_fact_date(r['end'])-_sec_fact_date(r['start'])).days+1
+
+def sec_ttm_sales(payload, target_date=None):
+    target_date = target_date if target_date is not None else TARGET_DATE.date()
+    cutoff = target_date.isoformat() if hasattr(target_date, "isoformat") else str(target_date)[:10]
+    tags = ['RevenueFromContractWithCustomerExcludingAssessedTax','Revenues','SalesRevenueNet','RevenueFromContractWithCustomerIncludingAssessedTax']
+    for tag in tags:
+        records=[r for r in payload.get('facts',{}).get('us-gaap',{}).get(tag,{}).get('units',{}).get('USD',[]) if r.get('start') and r.get('end') and r.get('filed','9999')<=cutoff and r.get('form') in ['10-K','10-K/A','10-Q','10-Q/A']]
+        if not records: continue
+        # Latest filing for each exact interval; reject conflicts rather than guess.
+        groups={}
+        for r in records: groups.setdefault((r['start'],r['end']),[]).append(r)
+        canonical=[]
+        for interval, rows in groups.items():
+            last=max(r['filed'] for r in rows); current=[r for r in rows if r['filed']==last]
+            if len({r['val'] for r in current})!=1: continue
+            canonical.append(current[-1])
+        annuals=[r for r in canonical if 350<=_sec_period_days(r)<=380]
+        if not annuals:continue
+        annual=max(annuals,key=lambda r:r['end'])
+        ytds=[r for r in canonical if r['start']==(_sec_fact_date(annual['end'])+_sec_dt.timedelta(days=1)).isoformat() and 60<=_sec_period_days(r)<=300]
+        if not ytds:continue # A fiscal year-only case needs separate freshness validation.
+        current=max(ytds,key=lambda r:r['end'])
+        if not 0 <= (_sec_fact_date(cutoff) - _sec_fact_date(current['end'])).days <= 200: continue
+        prior=[r for r in canonical if r['start']==annual['start'] and abs(_sec_period_days(r)-_sec_period_days(current))<=7 and 350<=(_sec_fact_date(current['end'])-_sec_fact_date(r['end'])).days<=380]
+        if len(prior)!=1:continue
+        prior=prior[0]
+        return dict(value=annual['val']+current['val']-prior['val'],tag=tag,unit='USD',method='prior_fiscal_year + current_YTD - prior_comparable_YTD',start=(_sec_fact_date(prior['end'])+_sec_dt.timedelta(days=1)).isoformat(),end=current['end'],filed=max(annual['filed'],current['filed'],prior['filed']),source_url=f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(payload.get('cik',0)):010}.json",components=dict(prior_fiscal_year=annual,current_YTD=current,prior_comparable_YTD=prior))
+    return None
+
+
 def latest_sec_fact(companyfacts, namespaces, tags, preferred_units):
     facts_root = companyfacts.get("facts", {})
 
@@ -2591,6 +2690,9 @@ def fetch_sec_bundle(symbol, need_facts=True):
         "SEC SIC Description": np.nan,
         "SEC Shares Outstanding": np.nan,
         "SEC Sales Latest": np.nan,
+        "SEC Sales TTM Period End": np.nan,
+        "SEC Sales TTM Filed": np.nan,
+        "SEC Sales TTM Source URL": np.nan,
         "SEC Net Income Latest": np.nan,
         "SEC Cash Latest": np.nan,
         "SEC Total Debt Latest": np.nan,
@@ -2632,17 +2734,12 @@ def fetch_sec_bundle(symbol, need_facts=True):
                     ],
                     ["shares"],
                 )
-                sales, _, _ = latest_sec_fact(
-                    companyfacts,
-                    ["us-gaap"],
-                    [
-                        "RevenueFromContractWithCustomerExcludingAssessedTax",
-                        "Revenues",
-                        "SalesRevenueNet",
-                        "RevenueFromContractWithCustomerIncludingAssessedTax",
-                    ],
-                    ["USD"],
-                )
+                sales_ttm = sec_ttm_sales(companyfacts, TARGET_DATE.date())
+                sales = sales_ttm["value"] if sales_ttm else np.nan
+                if sales_ttm:
+                    base["SEC Sales TTM Period End"] = sales_ttm["end"]
+                    base["SEC Sales TTM Filed"] = sales_ttm["filed"]
+                    base["SEC Sales TTM Source URL"] = sales_ttm["source_url"]
                 net_income, _, _ = latest_sec_fact(
                     companyfacts,
                     ["us-gaap"],
@@ -2820,6 +2917,7 @@ if USE_SEC_FALLBACK and SEC_TICKER_MAP:
                     "Company",
                     "Market Cap",
                     "Shares Outstanding",
+                    "Sales",
                 ]
             ].isna().any(axis=1)
         ) |
@@ -2830,6 +2928,7 @@ if USE_SEC_FALLBACK and SEC_TICKER_MAP:
             "Company",
             "Market Cap",
             "Shares Outstanding",
+            "Sales",
         ]
     ].drop_duplicates("Yahoo Ticker")
 
@@ -2840,7 +2939,8 @@ if USE_SEC_FALLBACK and SEC_TICKER_MAP:
         need_facts = bool(
             pd.isna(candidate["Company"]) or
             pd.isna(candidate["Market Cap"]) or
-            pd.isna(candidate["Shares Outstanding"])
+            pd.isna(candidate["Shares Outstanding"]) or
+            pd.isna(candidate["Sales"])
         )
         record = sec_cache.get(symbol)
 
@@ -2849,6 +2949,7 @@ if USE_SEC_FALLBACK and SEC_TICKER_MAP:
                 record,
                 CACHE_SEC_DAYS,
             ) and
+            record.get("schema_version") == 2 and
             isinstance(record.get("data"), dict) and
             (
                 not need_facts or
@@ -2901,6 +3002,7 @@ if USE_SEC_FALLBACK and SEC_TICKER_MAP:
                 data["SEC Cache Status"] = "Fresh"
                 sec_rows.append(data)
                 sec_cache[symbol] = {
+                    "schema_version": 2,
                     "updated_at": utc_now_iso(),
                     "facts_complete": bool(
                         data.get("SEC Facts Complete", False)
@@ -2940,6 +3042,9 @@ for required_column in [
     "SEC Company",
     "SEC Shares Outstanding",
     "SEC Sales Latest",
+    "SEC Sales TTM Period End",
+    "SEC Sales TTM Filed",
+    "SEC Sales TTM Source URL",
     "SEC Cash Latest",
     "SEC Total Debt Latest",
     "SEC Foreign Issuer Flag",
@@ -2955,9 +3060,13 @@ result_df["Company"] = result_df["Company"].fillna(
 result_df["Shares Outstanding"] = result_df[
     "Shares Outstanding"
 ].fillna(result_df["SEC Shares Outstanding"])
-result_df["Sales"] = result_df["Sales"].fillna(
-    result_df["SEC Sales Latest"]
-)
+result_df["Sales Source"] = np.where(result_df["Sales"].notna(), "Yahoo", "Missing")
+sec_sales_fill_mask = result_df["Sales"].isna() & result_df["SEC Sales Latest"].notna()
+result_df.loc[sec_sales_fill_mask, "Sales"] = result_df.loc[sec_sales_fill_mask, "SEC Sales Latest"]
+result_df.loc[sec_sales_fill_mask, "Sales Source"] = "SEC TTM"
+result_df["Sales Period End"] = result_df["SEC Sales TTM Period End"].where(sec_sales_fill_mask)
+result_df["Sales Filed"] = result_df["SEC Sales TTM Filed"].where(sec_sales_fill_mask)
+result_df["Sales Source URL"] = result_df["SEC Sales TTM Source URL"].where(sec_sales_fill_mask)
 result_df["Total Cash"] = result_df["Total Cash"].fillna(
     result_df["SEC Cash Latest"]
 )
@@ -3562,6 +3671,7 @@ def fetch_selected_enrichment(symbol):
         "Last Earnings Date Enriched": np.nan,
         "Earnings Source Enriched": np.nan,
         "Sales Enriched": np.nan,
+        "Sales Source Enriched": np.nan,
         "EPS TTM Enriched": np.nan,
         "Gross Margin Enriched": np.nan,
         "Operating Margin Enriched": np.nan,
@@ -3593,6 +3703,8 @@ def fetch_selected_enrichment(symbol):
             info.get("sharesOutstanding")
         )
         result["Sales Enriched"] = safe_number(info.get("totalRevenue"))
+        if pd.notna(result["Sales Enriched"]):
+            result["Sales Source Enriched"] = "Yahoo Retry"
         result["EPS TTM Enriched"] = safe_number(info.get("trailingEps"))
         result["Gross Margin Enriched"] = safe_percent(
             info.get("grossMargins")
@@ -3623,7 +3735,7 @@ def fetch_selected_enrichment(symbol):
         )
         result["Debt Equity Enriched"] = safe_number(
             info.get("debtToEquity")
-        )
+        ) / 100
         result["Sales Growth QoQ Enriched"] = safe_percent(
             info.get("revenueGrowth")
         )
@@ -3827,6 +3939,8 @@ def fetch_selected_enrichment(symbol):
         for key, value in fmp_values.items():
             if pd.isna(result.get(key)) and pd.notna(value):
                 result[key] = value
+                if key == "Sales Enriched":
+                    result["Sales Source Enriched"] = "FMP TTM"
                 fmp_used = True
 
         if fmp_used:
@@ -3942,6 +4056,11 @@ selected_cache = load_pickle_file(
     SELECTED_ENRICHMENT_CACHE_FILE,
     {},
 )
+selected_cache_migrated = False
+for cached_record in selected_cache.values():
+    selected_cache_migrated = migrate_selected_debt_equity_cache_record(cached_record) or selected_cache_migrated
+if selected_cache_migrated:
+    save_pickle_file(SELECTED_ENRICHMENT_CACHE_FILE, selected_cache)
 enrichment_rows = []
 fetch_symbols = []
 
@@ -4046,6 +4165,7 @@ if fetch_symbols:
                 if key != "Yahoo Ticker"
             ):
                 selected_cache[symbol] = {
+                    "debt_equity_unit_version": 2,
                     "updated_at": utc_now_iso(),
                     "data": slow_data,
                 }
@@ -4068,6 +4188,11 @@ if enrichment_rows:
 
     for destination, source in slow_field_pairs.items():
         if source in result_df.columns:
+            if destination == "Sales":
+                sales_retry_mask = result_df[destination].isna() & result_df[source].notna()
+                result_df.loc[sales_retry_mask, "Sales Source"] = result_df.get(
+                    "Sales Source Enriched", pd.Series("Selected enrichment (provider unverified)", index=result_df.index)
+                ).fillna("Selected enrichment (provider unverified)").loc[sales_retry_mask]
             result_df[destination] = result_df[destination].fillna(
                 result_df[source]
             )
@@ -4153,10 +4278,11 @@ missing_news_symbols = result_df.loc[
 ].drop_duplicates().tolist()
 
 if ADD_NEWS_AND_CATALYSTS and missing_news_symbols:
+    retry_company_lookup = result_df.set_index("Yahoo Ticker")["Company"].to_dict()
     retry_news_rows = []
     with ThreadPoolExecutor(max_workers=8) as executor:
         future_map = {
-            executor.submit(fetch_recent_news, symbol): symbol
+            executor.submit(fetch_recent_news, symbol, retry_company_lookup.get(symbol)): symbol
             for symbol in missing_news_symbols
         }
         for future in tqdm(
@@ -4184,7 +4310,7 @@ if ADD_NEWS_AND_CATALYSTS and missing_news_symbols:
             suffixes=("", " Retry"),
         )
 
-        for column in [
+        news_retry_fields = [
             "News Time",
             "News Title",
             "News Title 2",
@@ -4200,17 +4326,19 @@ if ADD_NEWS_AND_CATALYSTS and missing_news_symbols:
             "Contract/Partnership Flag",
             "Analyst News Flag",
             "News Source Method",
-        ]:
+            "News URL", "News URL 2", "News URL 3", "News Published At",
+        ]
+        retry_success = result_df["News Title"].isna() & result_df.get("News Title Retry", pd.Series(np.nan, index=result_df.index)).notna()
+        for column in news_retry_fields:
             retry_column = f"{column} Retry"
             if retry_column not in result_df.columns:
                 continue
             if column not in result_df.columns:
-                result_df[column] = result_df[retry_column]
-            else:
-                result_df[column] = result_df[column].where(
-                    result_df[column].notna(),
-                    result_df[retry_column],
-                )
+                result_df[column] = np.nan
+            if result_df[retry_column].dtype == object and result_df[column].dtype != object:
+                result_df[column] = result_df[column].astype(object)
+            result_df.loc[retry_success, column] = result_df.loc[retry_success, retry_column]
+        result_df = result_df.drop(columns=[f"{column} Retry" for column in news_retry_fields], errors="ignore")
 
 # Calculate beta locally from adjusted daily closing returns against QQQ.
 def calculate_local_beta(symbol, benchmark_returns):
@@ -5438,10 +5566,7 @@ for idx, row in result_df.iterrows():
                             ) * 100.0
 
                     if "Volume" in after.columns:
-                        ah_volume = pd.to_numeric(
-                            after["Volume"],
-                            errors="coerce",
-                        ).fillna(0).sum()
+                        ah_volume = verified_yahoo_extended_volume(after["Volume"])
                         result_df.at[
                             idx,
                             "After-Hours Volume",
@@ -5544,6 +5669,11 @@ result_df["Earnings Risk"] = np.select(
     default="Earnings Timing Unknown",
 )
 
+# Missing extended volume is not a verified zero.
+_ah_volume_missing = result_df["After-Hours Volume"].isna()
+result_df.loc[_ah_volume_missing, "After-Hours Source"] = (
+    "Yahoo pre/post bars; after-hours volume unavailable"
+)
 result_df["Run Timestamp ET"] = NOW_ET.strftime(
     "%Y-%m-%d %I:%M:%S %p %Z"
 )
@@ -5743,6 +5873,7 @@ news_columns = [
     "News Title",
     "News Title 2",
     "News Title 3",
+    "News URL", "News URL 2", "News URL 3", "News Published At",
     "News Count 24H",
     "News Count Lookback",
     "Daily Digest",
@@ -5934,3 +6065,4 @@ if not _automation_results:
     except Exception as exc:
         print(f"Automatic download did not open: {exc}")
         print(f"Use the permanent copy: {DRIVE_OUTPUT_CSV}")
+
