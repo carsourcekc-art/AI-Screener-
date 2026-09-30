@@ -1,0 +1,37 @@
+name: Alpaca Three-Ticker Data Trial
+
+on:
+  push:
+    branches: [alpaca-data-trial]
+    paths:
+      - diagnostics/alpaca/**
+      - .github/workflows/alpaca-data-trial.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify pagination and session boundaries
+        run: python -m unittest discover -s diagnostics/alpaca -p 'test_*.py' -v
+      - name: Test historical SIP market data
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python diagnostics/alpaca/trial.py
+      - name: Save trial evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alpaca-three-ticker-trial
+          path: outputs/alpaca-trial/
+          if-no-files-found: warn
+          retention-days: 30
