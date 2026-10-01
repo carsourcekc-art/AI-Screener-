@@ -17,26 +17,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Optional SEC Python package
-        env:
-          EDGAR_IDENTITY: ${{ secrets.EDGAR_IDENTITY }}
-        run: |
-          if [ -n "$EDGAR_IDENTITY" ]; then
-            timeout 45s python -m pip install --quiet edgartools
-          fi
-      - name: Five ticker source trial
-        env:
-          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
-          POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY }}
-          FORM4API_API_KEY: ${{ secrets.FORM4API_API_KEY }}
-          FORM4_API_KEY: ${{ secrets.FORM4_API_KEY }}
-          EDGAR_IDENTITY: ${{ secrets.EDGAR_IDENTITY }}
-        run: timeout 60s python diagnostics/public_sources/probe.py
+      - name: Sixty ticker field comparison
+        run: timeout 60s python diagnostics/public_sources/probe60.py
       - name: Save evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: public-source-five-ticker-trial
-          path: outputs/public-source-trials/
+          name: public-source-sixty-ticker-trial
+          path: outputs/public-source-trials-60/
           if-no-files-found: warn
           retention-days: 30
