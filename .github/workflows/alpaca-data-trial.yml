@@ -1,4 +1,4 @@
-name: Alpaca Three-Ticker Data Trial
+name: Short Screener Field and Source Trials
 
 on:
   push:
@@ -14,7 +14,7 @@ permissions:
 jobs:
   trial:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,12 +26,13 @@ jobs:
         env:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
-        run: python diagnostics/alpaca/trial.py
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+        run: python diagnostics/alpaca/extended_probe.py
       - name: Save trial evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: alpaca-three-ticker-trial
-          path: outputs/alpaca-trial/
+          name: screener-field-source-trials
+          path: outputs/alpaca-source-probes/
           if-no-files-found: warn
           retention-days: 30

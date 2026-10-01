@@ -3,6 +3,7 @@ import json
 import unittest
 from datetime import datetime
 from trial import NY, fetch, pct, validate, window
+from extended_probe import completed_price_asof
 
 
 def bar(time, close=10):
@@ -10,6 +11,11 @@ def bar(time, close=10):
 
 
 class TrialTest(unittest.TestCase):
+    def test_asof_rejects_partial_future_minute(self):
+        cutoff = datetime(2026, 9, 29, 15, 31, 58, tzinfo=NY)
+        rows = [bar('2026-09-29T19:30:00Z', 10), bar('2026-09-29T19:31:00Z', 50)]
+        self.assertEqual(completed_price_asof(rows, cutoff)['c'], 10)
+
     def test_session_boundary_excludes_closing_minute(self):
         start = datetime(2026, 9, 29, 9, 30, tzinfo=NY)
         end = start.replace(hour=16, minute=0)
