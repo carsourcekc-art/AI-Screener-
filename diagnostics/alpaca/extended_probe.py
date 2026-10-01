@@ -1,5 +1,6 @@
 """Short diagnostic source trials; no production writes or trading endpoints."""
 import importlib
+import html
 import json
 import os
 import re
@@ -89,11 +90,11 @@ def return_probe(headers):
 
 
 def trade_probe(headers):
-    params = {'symbols': ','.join(SYMBOLS), 'start': CLOSE.isoformat(), 'end': END.isoformat(),
+    params = {'symbols': ','.join(SYMBOLS), 'start': START.isoformat(), 'end': END.isoformat(),
               'feed': 'sip', 'sort': 'asc', 'limit': 10000}
     trades = {symbol: [] for symbol in SYMBOLS}
     seen = set()
-    for _ in range(3):
+    for _ in range(6):
         payload = json.loads(get('https://data.alpaca.markets/v2/stocks/trades', headers, params))
         for symbol, items in payload['trades'].items():
             if symbol in trades:
@@ -107,9 +108,14 @@ def trade_probe(headers):
         params['page_token'] = token
     else:
         raise ValueError('Trade pagination exceeds short trial cap')
-    (OUT / 'after_hours_trades.json').write_text(json.dumps(trades))
+    (OUT / 'session_trades.json').write_text(json.dumps(trades))
     rows = []
-    for symbol, items in trades.items():
+    benchmarks = json.loads((Path(__file__).parent / 'benchmark.json').read_text())
+    for symbol, all_items in trades.items():
+        items = [item for item in all_items if CLOSE <= timestamp(item) < END]
+        regular = [item for item in all_items if START <= timestamp(item) < CLOSE or '6' in item.get('c', [])]
+        volume_eligible_regular = [item for item in regular if not set(item.get('c', [])) & {'M', 'Q', '9'}]
+        regular_no_odd_lots = [item for item in volume_eligible_regular if 'I' not in item.get('c', [])]
         groups = {}
         for item in items:
             if not (CLOSE <= timestamp(item) < END):
@@ -122,14 +128,26 @@ def trade_probe(headers):
         extended = [item for item in items if set(item.get('c', [])) & {'T', 'U'} and not set(item.get('c', [])) & {'6', 'M'}]
         before_cutoff = [item for item in extended if timestamp(item) <= CUTOFF]
         closing = [item for item in items if '6' in item.get('c', []) and 'M' not in item.get('c', [])]
+        price_eligible = [item for item in extended if 'T' in item.get('c', []) and not set(item.get('c', [])) & {'I', 'P', 'W', 'U', 'M', 'C', 'H', 'N', 'R', 'V', 'Z', '4', '7'}]
+        price_at_cutoff = [item for item in price_eligible if timestamp(item) <= CUTOFF]
+        closing_volume = sum(item['s'] for item in closing)
+        extended_volume = sum(item['s'] for item in extended)
         rows.append({'ticker': symbol, 'condition_groups': groups,
-                     'closing_trade_volume_condition_6': sum(item['s'] for item in closing),
-                     'extended_conditions_T_U_volume_to_20_ET': sum(item['s'] for item in extended),
+                     'closing_trade_volume_condition_6': closing_volume,
+                     'extended_conditions_T_U_volume_to_20_ET': extended_volume,
+                     'closing_plus_extended_volume': closing_volume + extended_volume,
+                     'finviz_after_hours_volume': benchmarks[symbol]['After-Hours Volume'],
                      'extended_conditions_T_U_volume_to_run_cutoff': sum(item['s'] for item in before_cutoff),
+                     'finviz_trade_count': benchmarks[symbol]['Trades'],
+                     'regular_trade_count_volume_eligible': len(volume_eligible_regular),
+                     'regular_trade_count_excluding_odd_lots': len(regular_no_odd_lots),
+                     'eligible_after_hours_close_at_cutoff': price_at_cutoff[-1]['p'] if price_at_cutoff else None,
+                     'finviz_after_hours_close': benchmarks[symbol]['After-Hours Close'],
                      'last_extended_trade_price': extended[-1]['p'] if extended else None,
                      'last_extended_trade_time': extended[-1]['t'] if extended else None,
                      'classification_status': 'Condition-based diagnostic; not proven equivalent to Finviz volume/count definitions'})
-    return {'rows': rows, 'source': 'Alpaca historical SIP trades', 'cutoff': CUTOFF.isoformat()}
+    return {'rows': rows, 'source': 'Alpaca historical SIP trades', 'cutoff': CUTOFF.isoformat(),
+            'trade_count_note': 'Round-lot/volume-eligible hypotheses recorded separately; no Finviz definition assumed'}
 
 
 def news_probe(headers):
@@ -144,7 +162,7 @@ def news_probe(headers):
         updated = datetime.fromisoformat(article.get('updated_at', article['created_at']).replace('Z', '+00:00'))
         matched = False
         for symbol, pattern in ISSUERS.items():
-            if re.search(pattern, article.get('headline', ''), re.I) and published <= CUTOFF and updated <= CUTOFF and article.get('url'):
+            if re.search(pattern, article.get('headline', ''), re.I) and published <= CUTOFF and updated <= CUTOFF and article.get('url') and '/quote/' not in article['url']:
                 accepted[symbol].append({key: article.get(key) for key in ('id', 'headline', 'summary', 'url', 'created_at', 'updated_at', 'source', 'symbols')})
                 matched = True
         if not matched:
@@ -162,8 +180,24 @@ def news_probe(headers):
                     rows.append({'headline': item.findtext('title'), 'url': item.findtext('link'), 'published_at': date.isoformat()})
             return {'source': url, 'items': rows[:3]}
         feeds[symbol] = attempt(rss)
+    wires = {}
+    for symbol, url in [('SAIC', 'https://www.globenewswire.com/news-release/2026/09/29/3370843/0/en/saic-wins-u-s-customs-and-border-protection-s-742-million-recompete-contract-for-traveler-and-cargo-security-systems.html'),
+                        ('LTRX', 'https://www.globenewswire.com/news-release/2026/09/22/3366840/0/en/lantronix-nominates-defense-technology-executive-and-former-navy-seal-jason-lamb-to-board-of-directors.html')]:
+        def wire(url=url, symbol=symbol):
+            text = get(url).decode('utf-8')
+            published = re.search(r'"datePublished"\s*:\s*"([^"]+)"', text)
+            headline = re.search(r'<meta[^>]+property="og:title"[^>]+content="([^"]+)"', text)
+            if not published or not headline:
+                raise ValueError('Missing release metadata')
+            date = datetime.fromisoformat(published.group(1).replace('Z', '+00:00'))
+            title = html.unescape(headline.group(1))
+            if date.tzinfo is None or date > CUTOFF or not re.search(ISSUERS[symbol], title, re.I):
+                raise ValueError('Unverified publication time or identity')
+            return {'headline': title, 'published_at': date.isoformat(), 'url': url,
+                    'coverage': 'Two explicit sample release URLs; discovery is still required for general automation'}
+        wires[symbol] = attempt(wire)
     return {'accepted': {key: rows[:3] for key, rows in accepted.items()}, 'rejected': rejected,
-            'issuer_feed_backup': feeds, 'has_more_pages': bool(payload.get('next_page_token')),
+            'issuer_feed_backup': feeds, 'issuer_wire_backup': wires, 'has_more_pages': bool(payload.get('next_page_token')),
             'coverage_status': 'Single bounded page; no claim of exhaustive coverage', 'cutoff': CUTOFF.isoformat()}
 
 
