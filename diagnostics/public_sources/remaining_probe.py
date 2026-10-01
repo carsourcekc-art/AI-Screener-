@@ -1,14 +1,17 @@
 """Short, isolated follow-up trials. Never modifies production screeners."""
 import collections
+import csv
 import concurrent.futures
 import datetime as dt
 import json
+import io
 import math
 import os
 from pathlib import Path
 import statistics
 import time
 import urllib.parse
+import urllib.request
 import probe
 
 probe.OUT = Path('outputs/remaining-source-trials')
@@ -101,7 +104,7 @@ def external():
     for name, endpoint, body in [('finra_get',url+'?limit=10',None),('finra_symbol',url,payload),
                                 ('openfigi','https://api.openfigi.com/v3/mapping',
                                  [{'idType':'TICKER','idValue':t,'exchCode':'US'} for t in SYMBOLS])]:
-        r=probe.request(endpoint,body)
+        r=probe.request(endpoint,body,headers={'Accept':'application/json'})
         probe.save(name+'.json',r)
         result[name]=dict(status=r['status'],http_status=r.get('http_status'),
                           returned=len(r.get('data',[])) if isinstance(r.get('data'),list) else None)
@@ -115,6 +118,47 @@ def external():
         result['sec']=dict(status=r['status'],http_status=r.get('http_status'))
     result['ownership_form4_13f']=dict(status='PENDING_SEC_ACCESS',reason='No verified live filings available; no invented ownership values.')
     return result
+
+
+def finra_csv(benchmark):
+    url='https://cdn.finra.org/equity/otcmarket/biweekly/shrt20260915.csv'
+    fetched=probe.utc()
+    try:
+        req=urllib.request.Request(url,headers={'User-Agent':'AI-Screener-source-trial/1.0'})
+        with urllib.request.urlopen(req,timeout=10) as resp:
+            raw=resp.read(6_000_001)
+        if len(raw)>6_000_000: return {'status':'RESPONSE_TOO_LARGE'}
+        probe.OUT.mkdir(parents=True,exist_ok=True)
+        (probe.OUT/'finra_20260915.csv').write_bytes(raw)
+        text=raw.decode('utf-8-sig')
+        dialect=csv.Sniffer().sniff(text[:4000],delimiters=',|\t')
+        rows=list(csv.DictReader(io.StringIO(text),dialect=dialect))
+        headers=list(rows[0]) if rows else []
+        target={}
+        # Fields from documented FINRA short-interest schema, not inferred numeric columns.
+        for r in rows:
+            symbol=r.get('symbolCode')
+            if symbol in benchmark['rows']: target[symbol]=r
+        tv_values=json.loads((probe.OUT/'tv_values.json').read_text())
+        checks=[]
+        for t,b in benchmark['rows'].items():
+            r=target.get(t,{})
+            short=probe.numeric(r.get('currentShortPositionQuantity'))
+            numerator=probe.numeric(tv_values.get(t,{}).get('float_shares_outstanding_current'))
+            value=100*short/numerator if short is not None and numerator else None
+            for field, candidate in [('Short Float',value),('Short Ratio',r.get('daysToCoverQuantity'))]:
+                row=compare(t,field,candidate,b.get(field),'FINRA September 15 file + TradingView float' if field=='Short Float' else 'FINRA September 15 file',fetched)
+                row.update(source_url=url,source_asof=r.get('settlementDate'),
+                           short_interest_shares=short,volume_denominator=r.get('averageDailyVolumeQuantity'),
+                           market_class=r.get('marketClassCode'))
+                checks.append(row)
+        probe.save('finra_comparisons.json',checks)
+        probe.save('finra_target_rows.json',target)
+        return dict(status='RETRIEVED',total_rows=len(rows),requested=60,matched_tickers=len(target),
+                    csv_headers=headers,market_classes=dict(collections.Counter(r.get('marketClassCode') for r in rows)),
+                    fields={f:dict(collections.Counter(r['status'] for r in checks if r['field']==f)) for f in ['Short Float','Short Ratio']})
+    except Exception as e:
+        return dict(status='FAILED',error_type=type(e).__name__)
 
 
 def slope(pairs):
@@ -199,6 +243,7 @@ def main():
         for name,f in futures.items():
             try: report[name]=f.result()
             except Exception as e: report[name]={'status':'FAILED','error_type':type(e).__name__}
+    report['finra_file']=finra_csv(benchmark)
     report['elapsed_seconds']=round(time.monotonic()-started,3)
     probe.save('report.json',report)
     print(json.dumps(report,indent=2))
