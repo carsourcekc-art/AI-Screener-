@@ -1,0 +1,34 @@
+name: Quick Remaining Field Source Trials
+on:
+  push:
+    branches: [alpaca-data-trial]
+    paths:
+      - diagnostics/public_sources/remaining_probe.py
+      - diagnostics/public_sources/remaining_benchmark.json
+      - .github/workflows/remaining-source-trial.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bounded source and comparison trials
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          EDGAR_IDENTITY: ${{ secrets.EDGAR_IDENTITY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: timeout 150s python diagnostics/public_sources/remaining_probe.py
+      - name: Save source snapshots and comparisons
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: remaining-field-source-trials
+          path: outputs/remaining-source-trials/
+          retention-days: 30
