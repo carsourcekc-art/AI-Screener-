@@ -33,7 +33,7 @@ def compare(ticker, field, candidate, reference, source, fetched, variant=None):
         tolerance = max(.02, abs(b or 0)*.05)
     elif field == 'Beta':
         tolerance = .05
-    elif field in ('EV/EBITDA', 'Market Cap'):
+    elif field in ('EV/EBITDA', 'Market Cap', 'Short Ratio'):
         tolerance = max(.005, abs(b or 0)*.05)
     else:
         tolerance = .5
@@ -169,6 +169,42 @@ def slope(pairs):
     return sum((x-mx)*(y-my) for x,y in pairs)/denom if denom else None
 
 
+def short_ratio(benchmark):
+    key,secret=os.environ.get('ALPACA_API_KEY'),os.environ.get('ALPACA_SECRET_KEY')
+    if not key or not secret: return {'status':'MISSING_CONFIGURED_KEYS'}
+    path=probe.OUT/'finra_target_rows.json'
+    if not path.exists(): return {'status':'FINRA_FILE_UNAVAILABLE'}
+    holdings=json.loads(path.read_text())
+    bars=collections.defaultdict(list)
+    params=dict(symbols=','.join(benchmark['rows']),timeframe='1Day',start='2026-05-01T00:00:00Z',
+                end=END,feed='sip',adjustment='split',limit=10000,sort='asc')
+    headers={'APCA-API-KEY-ID':key,'APCA-API-SECRET-KEY':secret}
+    responses=[]; complete=False
+    for _ in range(3):
+        r=probe.request('https://data.alpaca.markets/v2/stocks/bars?'+urllib.parse.urlencode(params),headers=headers)
+        responses.append(r)
+        if r['status']!='retrieved': break
+        for t,bb in r['data'].get('bars',{}).items(): bars[t].extend(bb)
+        token=r['data'].get('next_page_token')
+        if not token: complete=True;break
+        params['page_token']=token
+    probe.save('short_ratio_bars_raw.json',responses)
+    checks=[]
+    for t,b in benchmark['rows'].items():
+        series=sorted(bars[t],key=lambda x:x['t'])[-63:]
+        short=probe.numeric(holdings.get(t,{}).get('currentShortPositionQuantity'))
+        adv=statistics.mean(x['v'] for x in series) if len(series)==63 and complete else None
+        val=short/adv if short is not None and adv else None
+        row=compare(t,'Short Ratio',val,b.get('Short Ratio'),'FINRA + Alpaca SIP 63 session volume',probe.utc(),'63_sessions')
+        row.update(short_interest_shares=short,source_asof='2026-09-15',volume_denominator=adv,
+                   volume_session_count=len(series),volume_start=series[0]['t'] if series else None,
+                   volume_end=series[-1]['t'] if series else None,pagination_complete=complete)
+        checks.append(row)
+    probe.save('short_ratio_recalculated.json',checks)
+    return dict(status='COMPLETED',requested=60,statuses=dict(collections.Counter(r['status'] for r in checks)),
+                median_absolute_difference=statistics.median(abs(r['difference']) for r in checks if 'difference' in r))
+
+
 def monthly_returns(bars):
     last={}
     for b in sorted(bars,key=lambda b:b['t']):
@@ -244,6 +280,7 @@ def main():
             try: report[name]=f.result()
             except Exception as e: report[name]={'status':'FAILED','error_type':type(e).__name__}
     report['finra_file']=finra_csv(benchmark)
+    report['short_ratio_recalculated']=short_ratio(benchmark)
     report['elapsed_seconds']=round(time.monotonic()-started,3)
     probe.save('report.json',report)
     print(json.dumps(report,indent=2))
