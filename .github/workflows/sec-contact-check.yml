@@ -1,0 +1,26 @@
+name: Quick SEC Contact Check
+on:
+  push:
+    branches: [alpaca-data-trial]
+    paths:
+      - diagnostics/sec/contact_check.py
+      - .github/workflows/sec-contact-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: One bounded SEC access test
+        env:
+          SEC_CONTACT_EMAIL: michaelmt8665@gmail.com
+        run: timeout 40s python diagnostics/sec/contact_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sec-contact-check
+          path: outputs/sec-contact-check/
+          retention-days: 30
