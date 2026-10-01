@@ -1116,7 +1116,7 @@ def technical_snapshot(frame, symbol, price_source="Yahoo"):
         "Performance (Quarter)": pct_change_from_latest(close, 63),
         "Performance (Half Year)": pct_change_from_latest(close, 126),
         "Performance (YTD)": ytd_performance,
-        "Performance (Year)": pct_change_from_latest(close, 252),
+        "Performance (Year)": pct_change_from_latest(close, 251),
         "Average True Range": safe_number(atr14.iloc[-1]),
         "Volatility (Week)": safe_number(volatility_week.iloc[-1]),
         "Volatility (Month)": safe_number(volatility_month.iloc[-1]),
@@ -3150,6 +3150,22 @@ result_df.loc[
     "Market Cap Source",
 ] = "Daily Price x Shares Outstanding"
 
+
+# Tested float shares must be applied before the existing float filter.
+_tested_enrichment = None
+try:
+    from field_enrichment import TestedEnrichment
+    _tested_enrichment = TestedEnrichment(
+        TARGET_DATE, NOW_ET, CACHE_DIR,
+        os.environ.get("SCREENER_EVIDENCE_DIR", str(RESULTS_DIR / "source_snapshots")),
+        market_close=MARKET_CLOSE_ET,
+    )
+    result_df = _tested_enrichment.apply_tradingview(result_df, float_only=True)
+except ImportError:
+    # Standalone Colab copies still run with their original free-source fallbacks.
+    print("Tested-field module unavailable; using existing collector sources.")
+except Exception as exc:
+    print(f"Tested float enrichment unavailable: {type(exc).__name__}")
 
 # ============================================================
 # FINAL U.S. SMALL-CAP FILTER
@@ -5606,6 +5622,18 @@ print(
 )
 
 
+# Promote tested source fields after legacy enrichment so retries cannot overwrite them.
+if _tested_enrichment is not None:
+    try:
+        result_df = _tested_enrichment.apply_tradingview(result_df)
+        _tested_enrichment.deadline = time.monotonic() + 120
+        result_df = _tested_enrichment.apply_short_interest(result_df)
+        result_df = _tested_enrichment.finalize(result_df)
+        print("Tested field enrichment saved with source records and conflict flags.")
+    except Exception as exc:
+        result_df["Enrichment Source Status"] = "INTEGRATION_FAILED_" + type(exc).__name__
+        print(f"Tested enrichment retained available fallbacks: {type(exc).__name__}")
+
 # ============================================================
 # FINAL DERIVED FIELDS
 # ============================================================
@@ -5713,12 +5741,11 @@ else:
 
 result_df["Data Quality Notes"] = (
     "Daily prices use Yahoo with Stooq backup. Nasdaq Trader supplies the "
-    "listing universe. Yahoo supplies most fundamentals, analyst data, "
-    "earnings estimates, and recent news. SEC is used for missing identity, "
-    "shares, market-cap calculation, and foreign-issuer checks. Missing "
-    "selected-ticker fields are retried after screening. Beta is calculated "
-    "from daily stock returns versus QQQ when enough history exists. Optional "
-    "FMP enrichment can fill float, earnings, and standardized TTM financials."
+    "listing universe. Tested TradingView fields and FINRA reported short "
+    "interest are used where available; Short Ratio uses 63 completed Alpaca "
+    "SIP volume sessions. Other fields retain existing provider definitions. "
+    "See Field Provenance File for selected and prior values, source dates, "
+    "missing candidates and conflicts."
 )
 
 

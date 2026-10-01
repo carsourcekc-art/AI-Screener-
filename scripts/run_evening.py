@@ -38,6 +38,7 @@ def main() -> None:
     env = os.environ.copy()
     env["SCREENER_CACHE_DIR"] = str(ROOT / ".cache/smcolab")
     env["SCREENER_RESULTS_DIR"] = str(ROOT / ".cache/collector_results")
+    env["SCREENER_EVIDENCE_DIR"] = str(ROOT / "data/source_snapshots")
     subprocess.run([sys.executable, str(ROOT / "collectors/smcolab_extended.py")], cwd=work, env=env, check=True)
     candidates = sorted(work.glob("*smcolab.csv"), key=lambda path: path.stat().st_mtime, reverse=True)
     if not candidates:
@@ -65,3 +66,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
