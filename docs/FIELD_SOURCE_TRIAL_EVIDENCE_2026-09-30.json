@@ -1,0 +1,648 @@
+{
+  "retrieved_at": "2026-10-01T00:55:16.303000+00:00",
+  "production_changed": false,
+  "returns": {
+    "status": "success",
+    "seconds": 0.445,
+    "result": {
+      "rows": [
+        {
+          "ticker": "LTRX",
+          "source": "Alpaca SIP split-adjusted daily bars",
+          "official_daily_close": 7.22,
+          "finviz_close": 7.22,
+          "daily_volume": 1229762,
+          "finviz_volume": 1229716.0,
+          "daily_trade_count": 11230,
+          "finviz_trade_count": 7224.0,
+          "year_252_bars_inclusive": 60.80178173719375,
+          "year_252_intervals": 58.33333333333335,
+          "inclusive_baseline_date": "2025-09-29",
+          "finviz_year": 60.8,
+          "year_gap_pp": 0.0017817371937525195,
+          "finviz_4h": -1.11,
+          "four_elapsed_hours": -0.13831258644537714,
+          "four_hour_bars_inclusive": 0.557103064066844,
+          "rolling_clock_4h_at_recorded_pm_cutoff": -1.1142061281337101,
+          "rolling_clock_baseline_bar": "2026-09-29T19:30:00Z",
+          "rolling_clock_endpoint_bar": "2026-09-29T21:40:00Z",
+          "endpoint_price_age_seconds": 6658.0
+        },
+        {
+          "ticker": "FEIM",
+          "source": "Alpaca SIP split-adjusted daily bars",
+          "official_daily_close": 84.15,
+          "finviz_close": 84.15,
+          "daily_volume": 453075,
+          "finviz_volume": 453017.0,
+          "daily_trade_count": 8880,
+          "finviz_trade_count": 4735.0,
+          "year_252_bars_inclusive": 162.23122468058585,
+          "year_252_intervals": 179.47525738957157,
+          "inclusive_baseline_date": "2025-09-29",
+          "finviz_year": 162.23,
+          "year_gap_pp": 0.00122468058586378,
+          "finviz_4h": -0.39,
+          "four_elapsed_hours": 1.6672707502718431,
+          "four_hour_bars_inclusive": 0.8509108341323124,
+          "rolling_clock_4h_at_recorded_pm_cutoff": -0.390625,
+          "rolling_clock_baseline_bar": "2026-09-29T19:30:00Z",
+          "rolling_clock_endpoint_bar": "2026-09-29T20:29:00Z",
+          "endpoint_price_age_seconds": 10918.0
+        },
+        {
+          "ticker": "SAIC",
+          "source": "Alpaca SIP split-adjusted daily bars",
+          "official_daily_close": 128.21,
+          "finviz_close": 128.21,
+          "daily_volume": 413630,
+          "finviz_volume": 413477.0,
+          "daily_trade_count": 11742,
+          "finviz_trade_count": 9137.0,
+          "year_252_bars_inclusive": 31.201391731477692,
+          "year_252_intervals": 31.268557387119888,
+          "inclusive_baseline_date": "2025-09-29",
+          "finviz_year": 31.2,
+          "year_gap_pp": 0.0013917314776925593,
+          "finviz_4h": 0.46,
+          "four_elapsed_hours": -0.20626581046895298,
+          "four_hour_bars_inclusive": -0.3381398422014126,
+          "rolling_clock_4h_at_recorded_pm_cutoff": 0.47018258757152154,
+          "rolling_clock_baseline_bar": "2026-09-29T19:30:00Z",
+          "rolling_clock_endpoint_bar": "2026-09-29T20:00:00Z",
+          "endpoint_price_age_seconds": 12658.0
+        }
+      ],
+      "year_definition_status": "Matches three tickers for one date; inclusive252bars vs anniversary remains ambiguous",
+      "four_hour_definition_status": "Regular-session and rolling-clock hypotheses tested; Finviz exactquote time unverified, sparse endpoint prices flagged",
+      "retrieved_at": "2026-10-01T00:55:16.747792+00:00"
+    }
+  },
+  "after_hours_conditions": {
+    "status": "success",
+    "seconds": 1.566,
+    "result": {
+      "rows": [
+        {
+          "ticker": "LTRX",
+          "condition_groups": {
+            "@,M": {
+              "trade_count": 2,
+              "volume": 84998
+            },
+            "@,6,X": {
+              "trade_count": 1,
+              "volume": 84898
+            },
+            "@,T": {
+              "trade_count": 5,
+              "volume": 2169
+            },
+            "@,T,I": {
+              "trade_count": 30,
+              "volume": 116
+            },
+            "@,T,P": {
+              "trade_count": 6,
+              "volume": 4857
+            }
+          },
+          "closing_trade_volume_condition_6": 84898,
+          "extended_conditions_T_U_volume_to_20_ET": 7142,
+          "closing_plus_extended_volume": 92040,
+          "finviz_after_hours_volume": 92020.0,
+          "extended_conditions_T_U_volume_to_run_cutoff": 7127,
+          "finviz_trade_count": 7224.0,
+          "regular_trade_count_volume_eligible": 11155,
+          "regular_trade_count_excluding_odd_lots": 5212,
+          "eligible_after_hours_close_at_cutoff": 7.1,
+          "finviz_after_hours_close": 7.1,
+          "last_extended_trade_price": 7.12,
+          "last_extended_trade_time": "2026-09-29T23:36:55.880075625Z",
+          "classification_status": "Condition-based diagnostic; not proven equivalent to Finviz volume/count definitions"
+        },
+        {
+          "ticker": "FEIM",
+          "condition_groups": {
+            "@,M": {
+              "trade_count": 2,
+              "volume": 24868
+            },
+            "@,6,X": {
+              "trade_count": 1,
+              "volume": 24751
+            },
+            "@,T": {
+              "trade_count": 2,
+              "volume": 1027
+            },
+            "@,T,I": {
+              "trade_count": 72,
+              "volume": 832
+            },
+            "@,T,P": {
+              "trade_count": 4,
+              "volume": 1351
+            },
+            "@,F,T,I": {
+              "trade_count": 112,
+              "volume": 925
+            }
+          },
+          "closing_trade_volume_condition_6": 24751,
+          "extended_conditions_T_U_volume_to_20_ET": 4135,
+          "closing_plus_extended_volume": 28886,
+          "finviz_after_hours_volume": 28870.0,
+          "extended_conditions_T_U_volume_to_run_cutoff": 4124,
+          "finviz_trade_count": 4735.0,
+          "regular_trade_count_volume_eligible": 8657,
+          "regular_trade_count_excluding_odd_lots": 2241,
+          "eligible_after_hours_close_at_cutoff": 84.15,
+          "finviz_after_hours_close": 84.15,
+          "last_extended_trade_price": 82.97,
+          "last_extended_trade_time": "2026-09-29T23:56:46.970956688Z",
+          "classification_status": "Condition-based diagnostic; not proven equivalent to Finviz volume/count definitions"
+        },
+        {
+          "ticker": "SAIC",
+          "condition_groups": {
+            "@,M": {
+              "trade_count": 2,
+              "volume": 119792
+            },
+            "@,6,X": {
+              "trade_count": 1,
+              "volume": 119692
+            },
+            "@,T,I": {
+              "trade_count": 31,
+              "volume": 465
+            },
+            "@,T": {
+              "trade_count": 4,
+              "volume": 1548
+            },
+            "@,T,P": {
+              "trade_count": 4,
+              "volume": 5512
+            },
+            "@,T,W": {
+              "trade_count": 1,
+              "volume": 2249
+            }
+          },
+          "closing_trade_volume_condition_6": 119692,
+          "extended_conditions_T_U_volume_to_20_ET": 9774,
+          "closing_plus_extended_volume": 129466,
+          "finviz_after_hours_volume": 129888.0,
+          "extended_conditions_T_U_volume_to_run_cutoff": 9774,
+          "finviz_trade_count": 9137.0,
+          "regular_trade_count_volume_eligible": 11657,
+          "regular_trade_count_excluding_odd_lots": 983,
+          "eligible_after_hours_close_at_cutoff": 128.21,
+          "finviz_after_hours_close": 128.21,
+          "last_extended_trade_price": 128.21,
+          "last_extended_trade_time": "2026-09-29T23:30:05.581605325Z",
+          "classification_status": "Condition-based diagnostic; not proven equivalent to Finviz volume/count definitions"
+        }
+      ],
+      "source": "Alpaca historical SIP trades",
+      "cutoff": "2026-09-29T19:31:58-04:00",
+      "trade_count_note": "Round-lot/volume-eligible hypotheses recorded separately; no Finviz definition assumed"
+    }
+  },
+  "estimates": {
+    "status": "success",
+    "seconds": 5.612,
+    "result": {
+      "retrieved_at": "2026-10-01T00:55:40.381797+00:00",
+      "production_changed": false,
+      "request_limit": 6,
+      "requests_made": 6,
+      "fmp_key_present": false,
+      "rows": [
+        {
+          "ticker": "LTRX",
+          "source": "Yahoo quoteSummary",
+          "status": "http_error",
+          "http_status": 401,
+          "data_available": false
+        },
+        {
+          "ticker": "LTRX",
+          "source": "Nasdaq earnings forecast",
+          "status": "http_success",
+          "http_status": 200,
+          "data_available": true,
+          "findings": {
+            "quarterlyForecast": [
+              {
+                "fiscalEnd": "Sep 2026",
+                "consensusEPSForecast": 0.01,
+                "highEPSForecast": 0.01,
+                "lowEPSForecast": 0.01,
+                "noOfEstimates": 1
+              },
+              {
+                "fiscalEnd": "Dec 2026",
+                "consensusEPSForecast": 0.02,
+                "highEPSForecast": 0.02,
+                "lowEPSForecast": 0.02,
+                "noOfEstimates": 1
+              },
+              {
+                "fiscalEnd": "Mar 2027",
+                "consensusEPSForecast": 0.03,
+                "highEPSForecast": 0.03,
+                "lowEPSForecast": 0.03,
+                "noOfEstimates": 1
+              },
+              {
+                "fiscalEnd": "Jun 2027",
+                "consensusEPSForecast": 0.05,
+                "highEPSForecast": 0.05,
+                "lowEPSForecast": 0.05,
+                "noOfEstimates": 1
+              },
+              {
+                "fiscalEnd": "Sep 2027",
+                "consensusEPSForecast": 0.06,
+                "highEPSForecast": 0.06,
+                "lowEPSForecast": 0.06,
+                "noOfEstimates": 1
+              }
+            ],
+            "yearlyForecast": [
+              {
+                "fiscalEnd": "Jun 2027",
+                "consensusEPSForecast": 0.1,
+                "highEPSForecast": 0.1,
+                "lowEPSForecast": 0.1,
+                "noOfEstimates": 1
+              }
+            ]
+          },
+          "verified_revenue_surprise_pct": null
+        },
+        {
+          "ticker": "FEIM",
+          "source": "Yahoo quoteSummary",
+          "status": "http_error",
+          "http_status": 401,
+          "data_available": false
+        },
+        {
+          "ticker": "FEIM",
+          "source": "Nasdaq earnings forecast",
+          "status": "http_success",
+          "http_status": 200,
+          "data_available": false,
+          "findings": {
+            "quarterlyForecast": [],
+            "yearlyForecast": []
+          },
+          "verified_revenue_surprise_pct": null
+        },
+        {
+          "ticker": "SAIC",
+          "source": "Yahoo quoteSummary",
+          "status": "http_error",
+          "http_status": 401,
+          "data_available": false
+        },
+        {
+          "ticker": "SAIC",
+          "source": "Nasdaq earnings forecast",
+          "status": "http_success",
+          "http_status": 200,
+          "data_available": true,
+          "findings": {
+            "quarterlyForecast": [
+              {
+                "fiscalEnd": "Oct 2026",
+                "consensusEPSForecast": 2.31,
+                "highEPSForecast": 2.39,
+                "lowEPSForecast": 2.25,
+                "noOfEstimates": 5
+              },
+              {
+                "fiscalEnd": "Jan 2027",
+                "consensusEPSForecast": 2.21,
+                "highEPSForecast": 2.29,
+                "lowEPSForecast": 2.13,
+                "noOfEstimates": 5
+              },
+              {
+                "fiscalEnd": "Apr 2027",
+                "consensusEPSForecast": 2.75,
+                "highEPSForecast": 2.82,
+                "lowEPSForecast": 2.65,
+                "noOfEstimates": 3
+              },
+              {
+                "fiscalEnd": "Jul 2027",
+                "consensusEPSForecast": 2.82,
+                "highEPSForecast": 3.03,
+                "lowEPSForecast": 2.64,
+                "noOfEstimates": 3
+              },
+              {
+                "fiscalEnd": "Oct 2027",
+                "consensusEPSForecast": 2.84,
+                "highEPSForecast": 2.94,
+                "lowEPSForecast": 2.75,
+                "noOfEstimates": 3
+              }
+            ],
+            "yearlyForecast": [
+              {
+                "fiscalEnd": "Jan 2027",
+                "consensusEPSForecast": 10.77,
+                "highEPSForecast": 10.95,
+                "lowEPSForecast": 10.7,
+                "noOfEstimates": 5
+              },
+              {
+                "fiscalEnd": "Jan 2028",
+                "consensusEPSForecast": 10.92,
+                "highEPSForecast": 11.6,
+                "lowEPSForecast": 10.24,
+                "noOfEstimates": 4
+              },
+              {
+                "fiscalEnd": "Jan 2029",
+                "consensusEPSForecast": 12.49,
+                "highEPSForecast": 13.2,
+                "lowEPSForecast": 11.7,
+                "noOfEstimates": 3
+              }
+            ]
+          },
+          "verified_revenue_surprise_pct": null
+        }
+      ],
+      "notes": [
+        "Current forecast observation, not historical September 29 evidence.",
+        "Fiscal-year estimates are labeled separately from quarterly estimates.",
+        "No calculated revenue surprise without verified fiscal period, basis and consensus vintage."
+      ],
+      "status": "completed_with_data"
+    }
+  },
+  "fundamentals": {
+    "cutoff": "2026-09-29T19:31:58-04:00",
+    "retrieved_at": "2026-10-01T00:55:39.524754+00:00",
+    "identity_source": "pinned sample CIKs; live SEC submissions ticker+CIK verification required",
+    "results": {
+      "WTTR": {
+        "ticker": "WTTR",
+        "filings": [],
+        "cik": 1693256,
+        "error": "HTTP Error 403: Forbidden",
+        "source_data_status": "blocked"
+      },
+      "CRCT": {
+        "ticker": "CRCT",
+        "filings": [],
+        "cik": 1828962,
+        "error": "HTTP Error 403: Forbidden",
+        "source_data_status": "blocked"
+      },
+      "SAIC": {
+        "ticker": "SAIC",
+        "filings": [],
+        "cik": 1571123,
+        "error": "HTTP Error 403: Forbidden",
+        "source_data_status": "blocked"
+      },
+      "FEIM": {
+        "ticker": "FEIM",
+        "filings": [],
+        "cik": 39020,
+        "error": "HTTP Error 403: Forbidden",
+        "source_data_status": "blocked"
+      },
+      "LTRX": {
+        "ticker": "LTRX",
+        "filings": [],
+        "cik": 1114925,
+        "error": "HTTP Error 403: Forbidden",
+        "source_data_status": "blocked"
+      }
+    },
+    "requests": [
+      {
+        "url": "https://data.sec.gov/submissions/CIK0001693256.json",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://data.sec.gov/submissions/CIK0001828962.json",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://data.sec.gov/submissions/CIK0001571123.json",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://data.sec.gov/submissions/CIK0000039020.json",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://data.sec.gov/submissions/CIK0001114925.json",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "scope": "diagnostic only; no float/insider percentage replacement",
+    "source_data_status": "blocked",
+    "elapsed_seconds": 0.854
+  },
+  "news": {
+    "accepted": {
+      "LTRX": [
+        {
+          "id": 61873609,
+          "headline": "Lake Street Maintains Buy on Lantronix, Raises Price Target to $10",
+          "summary": "",
+          "url": "https://www.benzinga.com/news/26/09/61873609/lake-street-maintains-buy-lantronix-raises-price-target-10",
+          "created_at": "2026-09-18T15:49:40Z",
+          "updated_at": "2026-09-18T15:49:40Z",
+          "source": "benzinga",
+          "symbols": [
+            "LTRX"
+          ]
+        }
+      ],
+      "FEIM": [
+        {
+          "id": 61741783,
+          "headline": "Frequency Electronics, ACV Auctions, HP And Other Big Stocks Moving Higher On Friday",
+          "summary": "U.S. stocks rose; Frequency Electronics surged 30.7% after beating Q1 estimates, while ACV Auctions jumped 44.3% on Copart\u2019s acquisition deal.",
+          "url": "https://www.benzinga.com/trading-ideas/movers/26/09/61741783/frequency-electronics-acv-auctions-hp-and-other-big-stocks-moving-higher-on-friday",
+          "created_at": "2026-09-11T14:43:15Z",
+          "updated_at": "2026-09-11T14:46:46Z",
+          "source": "benzinga",
+          "symbols": [
+            "ACVA",
+            "ATEC",
+            "BMNR",
+            "CLS",
+            "CPRT",
+            "DELL",
+            "EROC",
+            "FEIM",
+            "HPE",
+            "HPQ",
+            "HUT",
+            "INDP",
+            "MRNA",
+            "ORBS",
+            "SMCI",
+            "SWKS"
+          ]
+        },
+        {
+          "id": 61731568,
+          "headline": "Frequency Electronics (FEIM) Stock Climbs Over 29% After Hours: Here's Why",
+          "summary": "Frequency Electronics shares surged 29.55% after hours following a strong quarterly earnings and revenue beat.",
+          "url": "https://www.benzinga.com/markets/equities/26/09/61731568/frequency-electronics-shares-surge-after-hours-q1-fiscal-2027-results",
+          "created_at": "2026-09-11T05:51:31Z",
+          "updated_at": "2026-09-11T05:51:31Z",
+          "source": "benzinga",
+          "symbols": [
+            "FEIM"
+          ]
+        },
+        {
+          "id": 61729541,
+          "headline": "Frequency Electronics Reports Q1 2027 Results: Full Earnings Call Transcript",
+          "summary": "Frequency Electronics (NASDAQ:FEIM) held its first-quarter earnings conference call on Thursday. Below is the complete transcript from the call.\nThis content is powered by Benzinga APIs. For comprehensive financial data",
+          "url": "https://www.benzinga.com/news/26/09/61729541/frequency-electronics-reports-q1-2027-results-full-earnings-call-transcript",
+          "created_at": "2026-09-10T21:22:06Z",
+          "updated_at": "2026-09-10T21:22:06Z",
+          "source": "benzinga",
+          "symbols": [
+            "FEIM"
+          ]
+        }
+      ],
+      "SAIC": [
+        {
+          "id": 61660779,
+          "headline": "Goldman Sachs Maintains Sell on Science Applications Intl, Raises Price Target to $103",
+          "summary": "",
+          "url": "https://www.benzinga.com/news/26/09/61660779/goldman-sachs-maintains-sell-science-applications-intl-raises-price-target-103",
+          "created_at": "2026-09-08T14:16:11Z",
+          "updated_at": "2026-09-08T14:16:11Z",
+          "source": "benzinga",
+          "symbols": [
+            "SAIC"
+          ]
+        }
+      ],
+      "APPS": []
+    },
+    "issuer_feed_backup": {
+      "FEIM": {
+        "status": "success",
+        "seconds": 0.407,
+        "result": {
+          "source": "https://ir.freqelec.com/rss/news-releases.xml",
+          "items": [
+            {
+              "headline": "Frequency Electronics, Inc. Announces First Quarter of Fiscal Year 2027 Financial Results",
+              "url": "https://ir.freqelec.com/news-releases/news-release-details/frequency-electronics-inc-announces-first-quarter-fiscal-year-24",
+              "published_at": "2026-09-10T16:01:00-04:00"
+            },
+            {
+              "headline": "Frequency Electronics Announces First Quarter Fiscal 2027 Financial Results Conference Call: Thursday, September 10, 2026, at 4:30 PM ET",
+              "url": "https://ir.freqelec.com/news-releases/news-release-details/frequency-electronics-announces-first-quarter-fiscal-2027",
+              "published_at": "2026-09-03T16:01:00-04:00"
+            },
+            {
+              "headline": "Frequency Electronics Announces Pricing of Public Offering",
+              "url": "https://ir.freqelec.com/news-releases/news-release-details/frequency-electronics-announces-pricing-public-offering",
+              "published_at": "2026-07-28T22:08:00-04:00"
+            }
+          ]
+        }
+      },
+      "APPS": {
+        "status": "success",
+        "seconds": 0.26,
+        "result": {
+          "source": "https://ir.digitalturbine.com/news-events/press-releases/rss",
+          "items": [
+            {
+              "headline": "Digital Turbine Reports Strong Fiscal 2027 First Quarter Financial Results and Raises Full-Year Guidance",
+              "url": "https://ir.digitalturbine.com/news-events/press-releases/detail/705/digital-turbine-reports-strong-fiscal-2027-first-quarter",
+              "published_at": "2026-08-04T16:05:00-04:00"
+            },
+            {
+              "headline": "Digital Turbine to Host Fiscal 2027 First Quarter Financial Results Conference Call on August 4, 2026, at 4:30pm ET",
+              "url": "https://ir.digitalturbine.com/news-events/press-releases/detail/704/digital-turbine-to-host-fiscal-2027-first-quarter-financial",
+              "published_at": "2026-07-21T08:30:00-04:00"
+            },
+            {
+              "headline": "DT Introduces Launchpad, a Unified Platform for Modern App Distribution",
+              "url": "https://ir.digitalturbine.com/news-events/press-releases/detail/703/dt-introduces-launchpad-a-unified-platform-for-modern-app",
+              "published_at": "2026-06-02T08:03:00-04:00"
+            }
+          ]
+        }
+      }
+    },
+    "issuer_wire_backup": {
+      "SAIC": {
+        "status": "failed",
+        "seconds": 10.197,
+        "error": "Connection failed or timeout"
+      },
+      "LTRX": {
+        "status": "failed",
+        "seconds": 10.039,
+        "error": "Connection failed or timeout"
+      }
+    },
+    "has_more_pages": false,
+    "coverage_status": "Single bounded page; no claim of exhaustive coverage",
+    "cutoff": "2026-09-29T19:31:58-04:00"
+  },
+  "run_url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/36798555287",
+  "artifact_url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/36798555287/artifacts/11134417737",
+  "in_conversation_ai_digest_examples": [
+    {
+      "ticker": "SAIC",
+      "digest": "SAIC won a five-year, $742 million Customs and Border Protection task order supporting traveler and cargo security systems. This was announced on September 29; contract value is spread across the performance period, not immediate revenue.",
+      "event_date": "2026-09-29",
+      "published_at": "2026-09-29T08:30:00-04:00",
+      "url": "https://www.globenewswire.com/news-release/2026/09/29/3370843/0/en/saic-wins-u-s-customs-and-border-protection-s-742-million-recompete-contract-for-traveler-and-cargo-security-systems.html",
+      "source_method": "AI agent retrieved issuer-distributed release using web search; GitHub direct wire retrieval timed out",
+      "freshness_at_cutoff": "same-day"
+    },
+    {
+      "ticker": "FEIM",
+      "digest": "Frequency Electronics reported record quarterly revenue of $23.5 million and a $129 million funded backlog. This September 10 earnings release is background context for September 29, rather than a new daily catalyst.",
+      "event_date": "2026-09-10",
+      "published_at": "2026-09-10T16:01:00-04:00",
+      "url": "https://ir.freqelec.com/news-releases/news-release-details/frequency-electronics-inc-announces-first-quarter-fiscal-year-24",
+      "source_method": "GitHub issuer RSS plus AI review of issuer earnings release",
+      "freshness_at_cutoff": "19-day-old context"
+    },
+    {
+      "ticker": "LTRX",
+      "digest": "Lantronix nominated defense technology executive Jason Lamb to its board as part of a planned board refresh. The September 22 announcement is background context; it does not establish a new contract or immediate revenue.",
+      "event_date": "2026-09-22",
+      "published_at": "2026-09-22T19:03:22Z",
+      "url": "https://www.globenewswire.com/news-release/2026/09/22/3366840/0/en/lantronix-nominates-defense-technology-executive-and-former-navy-seal-jason-lamb-to-board-of-directors.html",
+      "issuer_url": "https://www.lantronix.com/newsroom/press-releases/lantronix-nominates-defense-technology-executive-and-former-navy-seal-jason-lamb-to-board-of-directors/",
+      "source_method": "AI agent verified issuer release; wire metadata preserved from earlier source trial; current GitHub wire request timed out",
+      "freshness_at_cutoff": "7-day-old context",
+      "timing_conflict": "Issuer CMS timestamp differed from distribution timestamp in prior trial; preserve both in final pipeline"
+    },
+    {
+      "ticker": "APPS",
+      "digest": null,
+      "status": "No verified recent article in the tested window; issuer RSS latest August4 is older context, not fresh news."
+    }
+  ]
+}
