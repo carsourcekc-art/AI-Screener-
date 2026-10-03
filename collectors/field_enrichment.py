@@ -28,10 +28,12 @@ TV_COLUMNS = [
     'eps_surprise_percent_fq', 'revenue_surprise_percent_fq', 'revenue_fq',
     'revenue_forecast_fq', 'gross_margin', 'operating_margin',
     'enterprise_value_ebitda_ttm', 'fiscal_period_end_fq', 'fiscal_period_end_fy',
-    'earnings_release_trading_date_fq',
+    'earnings_release_trading_date_fq', 'beta_5_year', 'recommendation_mark',
 ]
 DIRECT_FIELDS = {
     'Shares Float': 'float_shares_outstanding_current',
+    'Beta': 'beta_5_year',
+    'Analyst Recom': 'recommendation_mark',
     'EPS Next Q': 'earnings_per_share_forecast_next_fq',
     'EPS Growth Quarter Over Quarter': 'earnings_per_share_diluted_yoy_growth_fq',
     'EPS Surprise': 'eps_surprise_percent_fq',
@@ -55,6 +57,12 @@ def number(value):
         return None
 
 
+def analyst_rating(value):
+    """Empirically validated scanner 1..3 scale mapped to benchmark 1..5."""
+    rating = number(value)
+    return 2 * rating - 1 if rating is not None and 1 <= rating <= 3 else None
+
+
 def annual_growth(actual, forecast):
     a, f = number(actual), number(forecast)
     return 100 * (f-a)/abs(a) if a not in (None, 0) and f is not None else None
@@ -76,6 +84,10 @@ def differs(field, candidate, previous):
     a, b = number(candidate), number(previous)
     if a is None or b is None:
         return False
+    if field == 'Beta':
+        return abs(a-b) > .05
+    if field == 'Analyst Recom':
+        return abs(a-b) > .15
     if field == 'Shares Float':
         return abs(a-b) > max(.005, abs(b)*.01)
     if field == 'EPS Next Q':
@@ -222,6 +234,8 @@ class TestedEnrichment:
                 bank = 'bank' in industry
                 financial = bank or 'insurance' in industry
                 candidate = values.get(column)
+                if field == 'Analyst Recom':
+                    candidate = analyst_rating(candidate)
                 allow = not ((bank and field == 'Operating Margin') or (financial and field == 'EV/EBITDA'))
                 if field == 'EV/EBITDA' and number(candidate) is not None and number(candidate) <= 0:
                     allow = False
@@ -229,9 +243,9 @@ class TestedEnrichment:
                 if field == 'Shares Float' and number(candidate) is not None and number(candidate) <= 0:
                     candidate = None
                 record=self.replace(frame,index,t,field,candidate,
-                    {**meta,'source_field':column,'unit':'shares' if field=='Shares Float' else 'USD/share' if field=='EPS Next Q' else 'ratio' if field=='EV/EBITDA' else 'percentage_points'},
-                    'tradingview_'+column+'_v1',status=state,
-                    period_end=iso_day(values.get('fiscal_period_end_fq')) if field not in ('Shares Float','EPS Next Q') else None,allow=allow)
+                    {**meta,'source_field':column,'unit':'shares' if field=='Shares Float' else 'USD/share' if field=='EPS Next Q' else 'ratio' if field in ('EV/EBITDA','Beta') else 'rating_1_to_5' if field=='Analyst Recom' else 'percentage_points'},
+                    ('tradingview_recommendation_mark_rescaled_1_to_5_v1' if field == 'Analyst Recom' else 'tradingview_'+column+'_v1'),status=state,
+                    period_end=iso_day(values.get('fiscal_period_end_fq')) if field not in ('Shares Float','EPS Next Q','Beta','Analyst Recom') else None,allow=allow)
                 if field == 'EPS Next Q':
                     record['estimate_period_status']='PROVIDER_NEXT_FQ_UNVERIFIED'
                 if record['used_candidate'] and field == 'Shares Float':
