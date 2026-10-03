@@ -961,7 +961,7 @@ def save_price_history_cache(histories, source_map):
     try:
         cache_frame.to_pickle(
             temp_path,
-            compression="gzip",
+            compression={"method": "gzip", "compresslevel": 1},
         )
         temp_path.replace(PRICE_CACHE_FILE)
 
@@ -1277,7 +1277,7 @@ if full_download_symbols:
             price_source_map[symbol] = "Yahoo"
 
         full_batch_count += 1
-        if full_batch_count % 5 == 0:
+        if full_batch_count % 20 == 0:
             print(
                 f"Saving price checkpoint after {full_batch_count} "
                 "completed batches."
@@ -1327,7 +1327,7 @@ if update_symbols:
                 updated_symbols.add(symbol)
 
             update_batch_count += 1
-            if update_batch_count % 5 == 0:
+            if update_batch_count % 20 == 0:
                 print(
                     f"Saving price checkpoint after {update_batch_count} "
                     "update batches."

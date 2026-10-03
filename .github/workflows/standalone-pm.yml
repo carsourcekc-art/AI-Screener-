@@ -1,4 +1,4 @@
-name: Standalone PM Verification
+name: Standalone PM Verification — fewer cache rewrites
 on:
   push:
     branches: [standalone-pm-verification]
@@ -42,4 +42,6 @@ jobs:
             outputs/
             .cache/collector_results/
             .cache/evening_run/*smcolab.csv
+            .cache/smcolab/
+          include-hidden-files: true
           retention-days: 30
