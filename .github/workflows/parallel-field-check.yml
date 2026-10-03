@@ -1,0 +1,41 @@
+name: Parallel Remaining Field Checks
+on:
+  push:
+    branches: [parallel-field-resolution]
+    paths: [diagnostics/parallel/**, .github/workflows/parallel-field-check.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: market
+            script: diagnostics/parallel/market.py
+            output: outputs/parallel-market/
+          - lane: ownership
+            script: diagnostics/parallel/ownership/ownership.py
+            output: outputs/parallel/ownership/
+          - lane: short-history
+            script: diagnostics/parallel/short_history.py
+            output: outputs/parallel-short/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: timeout 100s python ${{ matrix.script }}
+        env:
+          SEC_CONTACT_EMAIL: michaelmt8665@gmail.com
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parallel-${{ matrix.lane }}
+          path: ${{ matrix.output }}
+          retention-days: 30
