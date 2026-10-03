@@ -1,0 +1,29 @@
+name: Quick SEC Financial Check
+on:
+  push:
+    branches: [sec-fundamentals-check]
+    paths:
+      - diagnostics/sec/**
+      - .github/workflows/sec-financial-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Saved financial comparisons and one live SEC request
+        env:
+          SEC_CONTACT_EMAIL: michaelmt8665@gmail.com
+        run: timeout 35s python diagnostics/sec/financial_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sec-financial-check
+          path: outputs/sec-financial-check/
+          retention-days: 30

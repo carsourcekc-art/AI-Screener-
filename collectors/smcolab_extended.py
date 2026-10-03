@@ -155,9 +155,11 @@ USE_YAHOO_PREFILTER = env_bool("SCREENER_USE_YAHOO_PREFILTER", False)
 USE_STOOQ_PRICE_BACKUP = env_bool("SCREENER_USE_STOOQ_BACKUP", True)
 USE_SEC_FALLBACK = env_bool("SCREENER_USE_SEC_FALLBACK", True)
 
-# SEC asks automated clients to identify themselves. This generic identifier
-# requires no registration or API key.
-SEC_USER_AGENT = "smcolab-free-screener/1.0 research-contact@example.com"
+# SEC requires a descriptive identity with a real contact address.
+# No SEC account or API key is needed; GitHub supplies SEC_CONTACT_EMAIL.
+SEC_USER_AGENT = os.environ.get("SEC_USER_AGENT", "").strip() or (
+    "AI-Screener/1.0 " + os.environ.get("SEC_CONTACT_EMAIL", "michaelmt8665@gmail.com").strip()
+)
 
 # Optional FMP enrichment:
 # The screener works without an FMP key. For stronger float, earnings, and
