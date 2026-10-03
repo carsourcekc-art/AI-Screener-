@@ -1,0 +1,141 @@
+{
+  "WTTR": {
+    "candidate": 94.13804549296975,
+    "benchmark": 92.48,
+    "diff_pp": 1.6580454929697481,
+    "pass_3pp": true,
+    "denominator": 128943000.00000001,
+    "denominator_source": {
+      "provider": "TradingView total_shares_outstanding",
+      "quantity": 128943000.00000001
+    },
+    "numerator": 121384420.0,
+    "holdings_period": "2026-06-30",
+    "quarter_holder_count": 292,
+    "quarter_filter": "Only rows with date 6/30/2026. Excludes stale holdings and new quarter.",
+    "flags": [
+      "CURRENT_PROVIDER_SNAPSHOT_NOT_HISTORICAL_RECONSTRUCTION",
+      "CUSIP_CLASS_MISMATCH_STILL_POSSIBLE"
+    ]
+  },
+  "CRCT": {
+    "candidate": 14.305301412284965,
+    "benchmark": 14.37,
+    "diff_pp": -0.0646985877150339,
+    "pass_3pp": true,
+    "denominator": 209444416.0,
+    "denominator_source": {
+      "provider": "SEC 10-Q cover page all classes",
+      "classes": [
+        {
+          "shares": 54662100.0,
+          "as_of": "2026-07-29",
+          "members": [
+            {
+              "axis": "us-gaap:StatementClassOfStockAxis",
+              "member": "us-gaap:CommonClassAMember"
+            }
+          ],
+          "context_id": "c-2",
+          "tag": "dei:EntityCommonStockSharesOutstanding"
+        },
+        {
+          "shares": 154782316.0,
+          "as_of": "2026-07-29",
+          "members": [
+            {
+              "axis": "us-gaap:StatementClassOfStockAxis",
+              "member": "us-gaap:CommonClassBMember"
+            }
+          ],
+          "context_id": "c-3",
+          "tag": "dei:EntityCommonStockSharesOutstanding"
+        }
+      ]
+    },
+    "numerator": 29961655.0,
+    "holdings_period": "2026-06-30",
+    "quarter_holder_count": 178,
+    "quarter_filter": "Only rows with date 6/30/2026. Excludes stale holdings and new quarter.",
+    "flags": [
+      "CURRENT_PROVIDER_SNAPSHOT_NOT_HISTORICAL_RECONSTRUCTION",
+      "CUSIP_CLASS_MISMATCH_STILL_POSSIBLE"
+    ]
+  },
+  "FEIM": {
+    "candidate": 66.64306813444155,
+    "benchmark": 61.5,
+    "diff_pp": 5.143068134441549,
+    "pass_3pp": false,
+    "denominator": 11273300,
+    "denominator_source": {
+      "provider": "TradingView total_shares_outstanding",
+      "quantity": 11273300
+    },
+    "numerator": 7512873.0,
+    "holdings_period": "2026-06-30",
+    "quarter_holder_count": 155,
+    "quarter_filter": "Only rows with date 6/30/2026. Excludes stale holdings and new quarter.",
+    "flags": [
+      "CURRENT_PROVIDER_SNAPSHOT_NOT_HISTORICAL_RECONSTRUCTION",
+      "CUSIP_CLASS_MISMATCH_STILL_POSSIBLE"
+    ]
+  },
+  "LTRX": {
+    "candidate": 59.78667175774434,
+    "benchmark": 59.97,
+    "diff_pp": -0.18332824225566213,
+    "pass_3pp": true,
+    "denominator": 46879400,
+    "denominator_source": {
+      "provider": "TradingView total_shares_outstanding",
+      "quantity": 46879400
+    },
+    "numerator": 28027633.0,
+    "holdings_period": "2026-06-30",
+    "quarter_holder_count": 141,
+    "quarter_filter": "Only rows with date 6/30/2026. Excludes stale holdings and new quarter.",
+    "flags": [
+      "CURRENT_PROVIDER_SNAPSHOT_NOT_HISTORICAL_RECONSTRUCTION",
+      "CUSIP_CLASS_MISMATCH_STILL_POSSIBLE"
+    ]
+  },
+  "QMCO": {
+    "candidate": 36.673318954580054,
+    "benchmark": 36.53,
+    "diff_pp": 0.14331895458005306,
+    "pass_3pp": true,
+    "denominator": 39410000,
+    "denominator_source": {
+      "provider": "TradingView total_shares_outstanding",
+      "quantity": 39410000
+    },
+    "numerator": 14452955.0,
+    "holdings_period": "2026-06-30",
+    "quarter_holder_count": 68,
+    "quarter_filter": "Only rows with date 6/30/2026. Excludes stale holdings and new quarter.",
+    "flags": [
+      "CURRENT_PROVIDER_SNAPSHOT_NOT_HISTORICAL_RECONSTRUCTION",
+      "CUSIP_CLASS_MISMATCH_STILL_POSSIBLE"
+    ]
+  },
+  "RDVT": {
+    "candidate": 61.62043372593008,
+    "benchmark": 62.09,
+    "diff_pp": -0.46956627406992624,
+    "pass_3pp": true,
+    "denominator": 16047000,
+    "denominator_source": {
+      "provider": "TradingView total_shares_outstanding",
+      "quantity": 16047000
+    },
+    "numerator": 9888231.0,
+    "holdings_period": "2026-06-30",
+    "quarter_holder_count": 190,
+    "quarter_filter": "Only rows with date 6/30/2026. Excludes stale holdings and new quarter.",
+    "flags": [
+      "CURRENT_PROVIDER_SNAPSHOT_NOT_HISTORICAL_RECONSTRUCTION",
+      "CUSIP_CLASS_MISMATCH_STILL_POSSIBLE"
+    ]
+  }
+}

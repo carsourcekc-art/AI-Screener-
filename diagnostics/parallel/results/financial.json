@@ -1,0 +1,1862 @@
+{
+  "summary": {
+    "Gross Margin": {
+      "MISSING": 3,
+      "NO_BENCHMARK": 2,
+      "FAIL": 3,
+      "PASS": 3
+    },
+    "Operating Margin": {
+      "FAIL": 7,
+      "MISSING": 2,
+      "PASS": 1,
+      "NO_BENCHMARK": 1
+    },
+    "Quick Ratio": {
+      "MISSING": 4,
+      "NO_BENCHMARK": 1,
+      "PASS": 5,
+      "FAIL": 1
+    },
+    "EPS (ttm)": {
+      "MISSING": 9,
+      "NO_BENCHMARK": 1,
+      "FAIL": 1
+    }
+  },
+  "rows": [
+    {
+      "ticker": "AGPU",
+      "field": "Gross Margin",
+      "value": null,
+      "benchmark": -14.84,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "MISSING_CURRENT_PERIOD_COMPONENTS"
+      }
+    },
+    {
+      "ticker": "AGPU",
+      "field": "Operating Margin",
+      "value": -6161.521457612728,
+      "benchmark": -953.64,
+      "difference": -5207.881457612728,
+      "status": "FAIL",
+      "evidence": {
+        "status": "OK",
+        "value": -6161.521457612728,
+        "numerator": {
+          "status": "OK",
+          "value": -201025491,
+          "tag": "OperatingIncomeLoss",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": -180915715,
+              "accn": "0001171843-26-002094",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-31",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-01-01",
+              "end": "2026-06-30",
+              "val": -25056691,
+              "accn": "0001171843-26-005556",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-14"
+            },
+            {
+              "start": "2025-01-01",
+              "end": "2025-06-30",
+              "val": -4946915,
+              "accn": "0001171843-26-005556",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-14"
+            }
+          ]
+        },
+        "revenue": {
+          "status": "OK",
+          "value": 3262595,
+          "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 125284,
+              "accn": "0001171843-26-002094",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-31",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-01-01",
+              "end": "2026-06-30",
+              "val": 3250303,
+              "accn": "0001171843-26-005556",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-14"
+            },
+            {
+              "start": "2025-01-01",
+              "end": "2025-06-30",
+              "val": 112992,
+              "accn": "0001171843-26-005556",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-14"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ticker": "AGPU",
+      "field": "Quick Ratio",
+      "value": null,
+      "benchmark": 1.45,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "PERIOD_OR_FILING_MISMATCH"
+      }
+    },
+    {
+      "ticker": "AGPU",
+      "field": "EPS (ttm)",
+      "value": null,
+      "benchmark": -145.45,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "EPS_TTM_REQUIRES_QUARTER_SHARE_WEIGHTING"
+      }
+    },
+    {
+      "ticker": "BCBP",
+      "field": "Gross Margin",
+      "value": null,
+      "benchmark": null,
+      "difference": null,
+      "status": "NO_BENCHMARK",
+      "evidence": {
+        "status": "MISSING_CURRENT_PERIOD_COMPONENTS"
+      }
+    },
+    {
+      "ticker": "BCBP",
+      "field": "Operating Margin",
+      "value": null,
+      "benchmark": -11.44,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "MISSING_CURRENT_PERIOD_COMPONENTS"
+      }
+    },
+    {
+      "ticker": "BCBP",
+      "field": "Quick Ratio",
+      "value": null,
+      "benchmark": null,
+      "difference": null,
+      "status": "NO_BENCHMARK",
+      "evidence": {
+        "status": "MISSING_COMPONENT"
+      }
+    },
+    {
+      "ticker": "BCBP",
+      "field": "EPS (ttm)",
+      "value": null,
+      "benchmark": -1.1,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "EPS_TTM_REQUIRES_QUARTER_SHARE_WEIGHTING"
+      }
+    },
+    {
+      "ticker": "CD",
+      "field": "Gross Margin",
+      "value": 59.83411463250378,
+      "benchmark": 77.87,
+      "difference": -18.035885367496228,
+      "status": "FAIL",
+      "evidence": {
+        "status": "OK",
+        "value": 59.83411463250378,
+        "numerator": {
+          "status": "OK",
+          "value": 1543272,
+          "tag": "GrossProfit",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 1200710,
+              "accn": "0001493152-26-012943",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-26",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-01-01",
+              "end": "2026-06-30",
+              "val": 440580,
+              "accn": "0001493152-26-038400",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-14"
+            },
+            {
+              "start": "2025-01-01",
+              "end": "2025-06-30",
+              "val": 98018,
+              "accn": "0001493152-26-038400",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-14"
+            }
+          ]
+        },
+        "revenue": {
+          "status": "OK",
+          "value": 2579251,
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 1867068,
+              "accn": "0001493152-26-012943",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-26",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-01-01",
+              "end": "2026-06-30",
+              "val": 970752,
+              "accn": "0001493152-26-038400",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-14"
+            },
+            {
+              "start": "2025-01-01",
+              "end": "2025-06-30",
+              "val": 258569,
+              "accn": "0001493152-26-038400",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-14"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ticker": "CD",
+      "field": "Operating Margin",
+      "value": -176.08596449124184,
+      "benchmark": -177.49,
+      "difference": 1.4040355087581702,
+      "status": "FAIL",
+      "evidence": {
+        "status": "OK",
+        "value": -176.08596449124184,
+        "numerator": {
+          "status": "OK",
+          "value": -4541699,
+          "tag": "OperatingIncomeLoss",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": -3772169,
+              "accn": "0001493152-26-012943",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-26",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-01-01",
+              "end": "2026-06-30",
+              "val": -2427805,
+              "accn": "0001493152-26-038400",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-14"
+            },
+            {
+              "start": "2025-01-01",
+              "end": "2025-06-30",
+              "val": -1658275,
+              "accn": "0001493152-26-038400",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-14"
+            }
+          ]
+        },
+        "revenue": {
+          "status": "OK",
+          "value": 2579251,
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 1867068,
+              "accn": "0001493152-26-012943",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-26",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-01-01",
+              "end": "2026-06-30",
+              "val": 970752,
+              "accn": "0001493152-26-038400",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-14"
+            },
+            {
+              "start": "2025-01-01",
+              "end": "2025-06-30",
+              "val": 258569,
+              "accn": "0001493152-26-038400",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-14"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ticker": "CD",
+      "field": "Quick Ratio",
+      "value": null,
+      "benchmark": 27.53,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "MISSING_COMPONENT"
+      }
+    },
+    {
+      "ticker": "CD",
+      "field": "EPS (ttm)",
+      "value": null,
+      "benchmark": -0.08,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "EPS_TTM_REQUIRES_QUARTER_SHARE_WEIGHTING"
+      }
+    },
+    {
+      "ticker": "CRCT",
+      "field": "Gross Margin",
+      "value": 57.93792313602691,
+      "benchmark": 57.94,
+      "difference": -0.002076863973087484,
+      "status": "PASS",
+      "evidence": {
+        "status": "OK",
+        "value": 57.93792313602691,
+        "numerator": {
+          "status": "OK",
+          "value": 399650000,
+          "tag": "GrossProfit",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 390431000,
+              "accn": "0001828962-26-000010",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-04",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-01-01",
+              "end": "2026-06-30",
+              "val": 209106000,
+              "accn": "0001828962-26-000049",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-05"
+            },
+            {
+              "start": "2025-01-01",
+              "end": "2025-06-30",
+              "val": 199887000,
+              "accn": "0001828962-26-000049",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-05"
+            }
+          ]
+        },
+        "revenue": {
+          "status": "OK",
+          "value": 689790000,
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 708780000,
+              "accn": "0001828962-26-000010",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-04",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-01-01",
+              "end": "2026-06-30",
+              "val": 315756000,
+              "accn": "0001828962-26-000049",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-05"
+            },
+            {
+              "start": "2025-01-01",
+              "end": "2025-06-30",
+              "val": 334746000,
+              "accn": "0001828962-26-000049",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-05"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ticker": "CRCT",
+      "field": "Operating Margin",
+      "value": 15.49616549964482,
+      "benchmark": 15.5,
+      "difference": -0.0038345003551807366,
+      "status": "PASS",
+      "evidence": {
+        "status": "OK",
+        "value": 15.49616549964482,
+        "numerator": {
+          "status": "OK",
+          "value": 106891000,
+          "tag": "OperatingIncomeLoss",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 96033000,
+              "accn": "0001828962-26-000010",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-04",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-01-01",
+              "end": "2026-06-30",
+              "val": 70304000,
+              "accn": "0001828962-26-000049",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-05"
+            },
+            {
+              "start": "2025-01-01",
+              "end": "2025-06-30",
+              "val": 59446000,
+              "accn": "0001828962-26-000049",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-05"
+            }
+          ]
+        },
+        "revenue": {
+          "status": "OK",
+          "value": 689790000,
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 708780000,
+              "accn": "0001828962-26-000010",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-04",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-01-01",
+              "end": "2026-06-30",
+              "val": 315756000,
+              "accn": "0001828962-26-000049",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-05"
+            },
+            {
+              "start": "2025-01-01",
+              "end": "2025-06-30",
+              "val": 334746000,
+              "accn": "0001828962-26-000049",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-05"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ticker": "CRCT",
+      "field": "Quick Ratio",
+      "value": 1.9346309272604212,
+      "benchmark": 1.96,
+      "difference": -0.02536907273957878,
+      "status": "PASS",
+      "evidence": {
+        "status": "OK",
+        "value": 1.9346309272604212,
+        "period_end": "2026-06-30",
+        "filed": "2026-08-05",
+        "components": {
+          "AssetsCurrent": {
+            "end": "2026-06-30",
+            "val": 500003000,
+            "accn": "0001828962-26-000049",
+            "fy": 2026,
+            "fp": "Q2",
+            "form": "10-Q",
+            "filed": "2026-08-05",
+            "frame": "CY2026Q2I"
+          },
+          "LiabilitiesCurrent": {
+            "end": "2026-06-30",
+            "val": 200936000,
+            "accn": "0001828962-26-000049",
+            "fy": 2026,
+            "fp": "Q2",
+            "form": "10-Q",
+            "filed": "2026-08-05",
+            "frame": "CY2026Q2I"
+          },
+          "InventoryNet": {
+            "end": "2026-06-30",
+            "val": 111266000,
+            "accn": "0001828962-26-000049",
+            "fy": 2026,
+            "fp": "Q2",
+            "form": "10-Q",
+            "filed": "2026-08-05",
+            "frame": "CY2026Q2I"
+          }
+        }
+      }
+    },
+    {
+      "ticker": "CRCT",
+      "field": "EPS (ttm)",
+      "value": null,
+      "benchmark": 0.41,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "EPS_TTM_REQUIRES_QUARTER_SHARE_WEIGHTING"
+      }
+    },
+    {
+      "ticker": "FEIM",
+      "field": "Gross Margin",
+      "value": 33.02500480333763,
+      "benchmark": 38.2,
+      "difference": -5.174995196662373,
+      "status": "FAIL",
+      "evidence": {
+        "status": "OK",
+        "value": 33.02500480333763,
+        "numerator": {
+          "status": "OK",
+          "value": 24064000,
+          "tag": "GrossProfit",
+          "unit": "USD",
+          "end": "2026-07-31",
+          "start": "2025-08-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-05-01",
+              "end": "2026-04-30",
+              "val": 18396000,
+              "accn": "0001185185-26-002997",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-07-17",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-05-01",
+              "end": "2026-07-31",
+              "val": 10750000,
+              "accn": "0001185185-26-003983",
+              "fy": 2027,
+              "fp": "Q1",
+              "form": "10-Q",
+              "filed": "2026-09-14",
+              "frame": "CY2026Q2"
+            },
+            {
+              "start": "2025-05-01",
+              "end": "2025-07-31",
+              "val": 5082000,
+              "accn": "0001185185-26-003983",
+              "fy": 2027,
+              "fp": "Q1",
+              "form": "10-Q",
+              "filed": "2026-09-14",
+              "frame": "CY2025Q2"
+            }
+          ]
+        },
+        "revenue": {
+          "status": "OK",
+          "value": 72866000,
+          "tag": "Revenues",
+          "unit": "USD",
+          "end": "2026-07-31",
+          "start": "2025-08-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-05-01",
+              "end": "2026-04-30",
+              "val": 63227000,
+              "accn": "0001185185-26-002997",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-07-17",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-05-01",
+              "end": "2026-07-31",
+              "val": 23451000,
+              "accn": "0001185185-26-003983",
+              "fy": 2027,
+              "fp": "Q1",
+              "form": "10-Q",
+              "filed": "2026-09-14",
+              "frame": "CY2026Q2"
+            },
+            {
+              "start": "2025-05-01",
+              "end": "2025-07-31",
+              "val": 13812000,
+              "accn": "0001185185-26-003983",
+              "fy": 2027,
+              "fp": "Q1",
+              "form": "10-Q",
+              "filed": "2026-09-14",
+              "frame": "CY2025Q2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ticker": "FEIM",
+      "field": "Operating Margin",
+      "value": 2.518321302116213,
+      "benchmark": 8.24,
+      "difference": -5.721678697883787,
+      "status": "FAIL",
+      "evidence": {
+        "status": "OK",
+        "value": 2.518321302116213,
+        "numerator": {
+          "status": "OK",
+          "value": 1835000,
+          "tag": "OperatingIncomeLoss",
+          "unit": "USD",
+          "end": "2026-07-31",
+          "start": "2025-08-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-05-01",
+              "end": "2026-04-30",
+              "val": -3001000,
+              "accn": "0001185185-26-002997",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-07-17",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-05-01",
+              "end": "2026-07-31",
+              "val": 5200000,
+              "accn": "0001185185-26-003983",
+              "fy": 2027,
+              "fp": "Q1",
+              "form": "10-Q",
+              "filed": "2026-09-14",
+              "frame": "CY2026Q2"
+            },
+            {
+              "start": "2025-05-01",
+              "end": "2025-07-31",
+              "val": 364000,
+              "accn": "0001185185-26-003983",
+              "fy": 2027,
+              "fp": "Q1",
+              "form": "10-Q",
+              "filed": "2026-09-14",
+              "frame": "CY2025Q2"
+            }
+          ]
+        },
+        "revenue": {
+          "status": "OK",
+          "value": 72866000,
+          "tag": "Revenues",
+          "unit": "USD",
+          "end": "2026-07-31",
+          "start": "2025-08-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-05-01",
+              "end": "2026-04-30",
+              "val": 63227000,
+              "accn": "0001185185-26-002997",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-07-17",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-05-01",
+              "end": "2026-07-31",
+              "val": 23451000,
+              "accn": "0001185185-26-003983",
+              "fy": 2027,
+              "fp": "Q1",
+              "form": "10-Q",
+              "filed": "2026-09-14",
+              "frame": "CY2026Q2"
+            },
+            {
+              "start": "2025-05-01",
+              "end": "2025-07-31",
+              "val": 13812000,
+              "accn": "0001185185-26-003983",
+              "fy": 2027,
+              "fp": "Q1",
+              "form": "10-Q",
+              "filed": "2026-09-14",
+              "frame": "CY2025Q2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ticker": "FEIM",
+      "field": "Quick Ratio",
+      "value": 4.26938971648246,
+      "benchmark": 4.27,
+      "difference": -0.0006102835175392229,
+      "status": "PASS",
+      "evidence": {
+        "status": "OK",
+        "value": 4.26938971648246,
+        "period_end": "2026-07-31",
+        "filed": "2026-09-14",
+        "components": {
+          "AssetsCurrent": {
+            "end": "2026-07-31",
+            "val": 111052000,
+            "accn": "0001185185-26-003983",
+            "fy": 2027,
+            "fp": "Q1",
+            "form": "10-Q",
+            "filed": "2026-09-14",
+            "frame": "CY2026Q2I"
+          },
+          "LiabilitiesCurrent": {
+            "end": "2026-07-31",
+            "val": 20810000,
+            "accn": "0001185185-26-003983",
+            "fy": 2027,
+            "fp": "Q1",
+            "form": "10-Q",
+            "filed": "2026-09-14",
+            "frame": "CY2026Q2I"
+          },
+          "InventoryNet": {
+            "end": "2026-07-31",
+            "val": 22206000,
+            "accn": "0001185185-26-003983",
+            "fy": 2027,
+            "fp": "Q1",
+            "form": "10-Q",
+            "filed": "2026-09-14",
+            "frame": "CY2026Q2I"
+          }
+        }
+      }
+    },
+    {
+      "ticker": "FEIM",
+      "field": "EPS (ttm)",
+      "value": null,
+      "benchmark": 0.26,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "EPS_TTM_REQUIRES_QUARTER_SHARE_WEIGHTING"
+      }
+    },
+    {
+      "ticker": "FWDI",
+      "field": "Gross Margin",
+      "value": 70.56157540880379,
+      "benchmark": 70.46,
+      "difference": 0.10157540880379656,
+      "status": "PASS",
+      "evidence": {
+        "status": "OK",
+        "value": 70.56157540880379,
+        "numerator": {
+          "status": "OK",
+          "value": 37483332,
+          "tag": "GrossProfit",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2024-10-01",
+              "end": "2025-09-30",
+              "val": 5191244,
+              "accn": "0001683168-25-009068",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2025-12-11",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2025-10-01",
+              "end": "2026-06-30",
+              "val": 32625389,
+              "accn": "0001683168-26-006270",
+              "fy": 2026,
+              "fp": "Q3",
+              "form": "10-Q",
+              "filed": "2026-08-12"
+            },
+            {
+              "start": "2024-10-01",
+              "end": "2025-06-30",
+              "val": 333301,
+              "accn": "0001683168-26-006270",
+              "fy": 2026,
+              "fp": "Q3",
+              "form": "10-Q",
+              "filed": "2026-08-12"
+            }
+          ]
+        },
+        "revenue": {
+          "status": "OK",
+          "value": 53121450,
+          "tag": "Revenues",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2024-10-01",
+              "end": "2025-09-30",
+              "val": 18187525,
+              "accn": "0001683168-25-009068",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2025-12-11",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2025-10-01",
+              "end": "2026-06-30",
+              "val": 45176076,
+              "accn": "0001683168-26-006270",
+              "fy": 2026,
+              "fp": "Q3",
+              "form": "10-Q",
+              "filed": "2026-08-12"
+            },
+            {
+              "start": "2024-10-01",
+              "end": "2025-06-30",
+              "val": 10242151,
+              "accn": "0001683168-26-006270",
+              "fy": 2026,
+              "fp": "Q3",
+              "form": "10-Q",
+              "filed": "2026-08-12"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ticker": "FWDI",
+      "field": "Operating Margin",
+      "value": -1771.6121209040793,
+      "benchmark": 18.86,
+      "difference": -1790.4721209040792,
+      "status": "FAIL",
+      "evidence": {
+        "status": "OK",
+        "value": -1771.6121209040793,
+        "numerator": {
+          "status": "OK",
+          "value": -941106047,
+          "tag": "OperatingIncomeLoss",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2024-10-01",
+              "end": "2025-09-30",
+              "val": -8392420,
+              "accn": "0001683168-25-009068",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2025-12-11",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2025-10-01",
+              "end": "2026-06-30",
+              "val": -937993198,
+              "accn": "0001683168-26-006270",
+              "fy": 2026,
+              "fp": "Q3",
+              "form": "10-Q",
+              "filed": "2026-08-12"
+            },
+            {
+              "start": "2024-10-01",
+              "end": "2025-06-30",
+              "val": -5279571,
+              "accn": "0001683168-26-006270",
+              "fy": 2026,
+              "fp": "Q3",
+              "form": "10-Q",
+              "filed": "2026-08-12"
+            }
+          ]
+        },
+        "revenue": {
+          "status": "OK",
+          "value": 53121450,
+          "tag": "Revenues",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2024-10-01",
+              "end": "2025-09-30",
+              "val": 18187525,
+              "accn": "0001683168-25-009068",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2025-12-11",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2025-10-01",
+              "end": "2026-06-30",
+              "val": 45176076,
+              "accn": "0001683168-26-006270",
+              "fy": 2026,
+              "fp": "Q3",
+              "form": "10-Q",
+              "filed": "2026-08-12"
+            },
+            {
+              "start": "2024-10-01",
+              "end": "2025-06-30",
+              "val": 10242151,
+              "accn": "0001683168-26-006270",
+              "fy": 2026,
+              "fp": "Q3",
+              "form": "10-Q",
+              "filed": "2026-08-12"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ticker": "FWDI",
+      "field": "Quick Ratio",
+      "value": null,
+      "benchmark": 0.17,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "PERIOD_OR_FILING_MISMATCH"
+      }
+    },
+    {
+      "ticker": "FWDI",
+      "field": "EPS (ttm)",
+      "value": null,
+      "benchmark": -11.59,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "EPS_TTM_REQUIRES_QUARTER_SHARE_WEIGHTING"
+      }
+    },
+    {
+      "ticker": "GYRE",
+      "field": "Gross Margin",
+      "value": null,
+      "benchmark": 94.3,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "MISSING_CURRENT_PERIOD_COMPONENTS"
+      }
+    },
+    {
+      "ticker": "GYRE",
+      "field": "Operating Margin",
+      "value": -20.171556575424795,
+      "benchmark": -11.41,
+      "difference": -8.761556575424795,
+      "status": "FAIL",
+      "evidence": {
+        "status": "OK",
+        "value": -20.171556575424795,
+        "numerator": {
+          "status": "OK",
+          "value": -22152000,
+          "tag": "OperatingIncomeLoss",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 11487000,
+              "accn": "0001193125-26-106251",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-01-01",
+              "end": "2026-06-30",
+              "val": -33337000,
+              "accn": "0001193125-26-340448",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-07"
+            },
+            {
+              "start": "2025-01-01",
+              "end": "2025-06-30",
+              "val": 302000,
+              "accn": "0001193125-26-340448",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-07"
+            }
+          ]
+        },
+        "revenue": {
+          "status": "OK",
+          "value": 109818000,
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 116588000,
+              "accn": "0001193125-26-106251",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-01-01",
+              "end": "2026-06-30",
+              "val": 53535000,
+              "accn": "0001193125-26-340448",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-07"
+            },
+            {
+              "start": "2025-01-01",
+              "end": "2025-06-30",
+              "val": 60305000,
+              "accn": "0001193125-26-340448",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ticker": "GYRE",
+      "field": "Quick Ratio",
+      "value": 3.8601681610438545,
+      "benchmark": 3.66,
+      "difference": 0.20016816104385438,
+      "status": "FAIL",
+      "evidence": {
+        "status": "OK",
+        "value": 3.8601681610438545,
+        "period_end": "2026-06-30",
+        "filed": "2026-08-07",
+        "components": {
+          "AssetsCurrent": {
+            "end": "2026-06-30",
+            "val": 122072000,
+            "accn": "0001193125-26-340448",
+            "fy": 2026,
+            "fp": "Q2",
+            "form": "10-Q",
+            "filed": "2026-08-07",
+            "frame": "CY2026Q2I"
+          },
+          "LiabilitiesCurrent": {
+            "end": "2026-06-30",
+            "val": 28663000,
+            "accn": "0001193125-26-340448",
+            "fy": 2026,
+            "fp": "Q2",
+            "form": "10-Q",
+            "filed": "2026-08-07",
+            "frame": "CY2026Q2I"
+          },
+          "InventoryNet": {
+            "end": "2026-06-30",
+            "val": 11428000,
+            "accn": "0001193125-26-340448",
+            "fy": 2026,
+            "fp": "Q2",
+            "form": "10-Q",
+            "filed": "2026-08-07",
+            "frame": "CY2026Q2I"
+          }
+        }
+      }
+    },
+    {
+      "ticker": "GYRE",
+      "field": "EPS (ttm)",
+      "value": null,
+      "benchmark": -0.2,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "EPS_TTM_REQUIRES_QUARTER_SHARE_WEIGHTING"
+      }
+    },
+    {
+      "ticker": "KGEI",
+      "field": "Gross Margin",
+      "value": null,
+      "benchmark": 56.46,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "MISSING_CURRENT_PERIOD_COMPONENTS"
+      }
+    },
+    {
+      "ticker": "KGEI",
+      "field": "Operating Margin",
+      "value": null,
+      "benchmark": 44.8,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "MISSING_CURRENT_PERIOD_COMPONENTS"
+      }
+    },
+    {
+      "ticker": "KGEI",
+      "field": "Quick Ratio",
+      "value": null,
+      "benchmark": 0.46,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "MISSING_COMPONENT"
+      }
+    },
+    {
+      "ticker": "KGEI",
+      "field": "EPS (ttm)",
+      "value": null,
+      "benchmark": 0.54,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "EPS_TTM_REQUIRES_QUARTER_SHARE_WEIGHTING"
+      }
+    },
+    {
+      "ticker": "LFCR",
+      "field": "Gross Margin",
+      "value": null,
+      "benchmark": null,
+      "difference": null,
+      "status": "NO_BENCHMARK",
+      "evidence": {
+        "status": "MISSING_CURRENT_PERIOD_COMPONENTS"
+      }
+    },
+    {
+      "ticker": "LFCR",
+      "field": "Operating Margin",
+      "value": null,
+      "benchmark": null,
+      "difference": null,
+      "status": "NO_BENCHMARK",
+      "evidence": {
+        "status": "MISSING_CURRENT_PERIOD_COMPONENTS"
+      }
+    },
+    {
+      "ticker": "LFCR",
+      "field": "Quick Ratio",
+      "value": 2.6900790166812993,
+      "benchmark": 2.69,
+      "difference": 7.90166812993931e-05,
+      "status": "PASS",
+      "evidence": {
+        "status": "OK",
+        "value": 2.6900790166812993,
+        "period_end": "2026-06-30",
+        "filed": "2026-08-05",
+        "components": {
+          "AssetsCurrent": {
+            "end": "2026-06-30",
+            "val": 83691000,
+            "accn": "0001005286-26-000033",
+            "fy": 2026,
+            "fp": "Q2",
+            "form": "10-Q",
+            "filed": "2026-08-05",
+            "frame": "CY2026Q2I"
+          },
+          "LiabilitiesCurrent": {
+            "end": "2026-06-30",
+            "val": 21641000,
+            "accn": "0001005286-26-000033",
+            "fy": 2026,
+            "fp": "Q2",
+            "form": "10-Q",
+            "filed": "2026-08-05",
+            "frame": "CY2026Q2I"
+          },
+          "InventoryNet": {
+            "end": "2026-06-30",
+            "val": 25475000,
+            "accn": "0001005286-26-000033",
+            "fy": 2026,
+            "fp": "Q2",
+            "form": "10-Q",
+            "filed": "2026-08-05",
+            "frame": "CY2026Q2I"
+          }
+        }
+      }
+    },
+    {
+      "ticker": "LFCR",
+      "field": "EPS (ttm)",
+      "value": null,
+      "benchmark": null,
+      "difference": null,
+      "status": "NO_BENCHMARK",
+      "evidence": {
+        "status": "EPS_TTM_REQUIRES_QUARTER_SHARE_WEIGHTING"
+      }
+    },
+    {
+      "ticker": "LTRX",
+      "field": "Gross Margin",
+      "value": 43.77455562080745,
+      "benchmark": 41.83,
+      "difference": 1.9445556208074493,
+      "status": "FAIL",
+      "evidence": {
+        "status": "OK",
+        "value": 43.77455562080745,
+        "numerator": {
+          "status": "OK",
+          "value": 52923000,
+          "tag": "GrossProfit",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "reported_annual",
+          "components": [
+            {
+              "start": "2025-07-01",
+              "end": "2026-06-30",
+              "val": 52923000,
+              "accn": "0001683168-26-006754",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-08-27",
+              "frame": "CY2026"
+            }
+          ]
+        },
+        "revenue": {
+          "status": "OK",
+          "value": 120899000,
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "reported_annual",
+          "components": [
+            {
+              "start": "2025-07-01",
+              "end": "2026-06-30",
+              "val": 120899000,
+              "accn": "0001683168-26-006754",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-08-27",
+              "frame": "CY2026"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ticker": "LTRX",
+      "field": "Operating Margin",
+      "value": -3.4086303443370087,
+      "benchmark": -2.68,
+      "difference": -0.7286303443370086,
+      "status": "FAIL",
+      "evidence": {
+        "status": "OK",
+        "value": -3.4086303443370087,
+        "numerator": {
+          "status": "OK",
+          "value": -4121000,
+          "tag": "OperatingIncomeLoss",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "reported_annual",
+          "components": [
+            {
+              "start": "2025-07-01",
+              "end": "2026-06-30",
+              "val": -4121000,
+              "accn": "0001683168-26-006754",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-08-27",
+              "frame": "CY2026"
+            }
+          ]
+        },
+        "revenue": {
+          "status": "OK",
+          "value": 120899000,
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "reported_annual",
+          "components": [
+            {
+              "start": "2025-07-01",
+              "end": "2026-06-30",
+              "val": 120899000,
+              "accn": "0001683168-26-006754",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-08-27",
+              "frame": "CY2026"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ticker": "LTRX",
+      "field": "Quick Ratio",
+      "value": 2.8567420109119253,
+      "benchmark": 2.86,
+      "difference": -0.00325798908807462,
+      "status": "PASS",
+      "evidence": {
+        "status": "OK",
+        "value": 2.8567420109119253,
+        "period_end": "2026-06-30",
+        "filed": "2026-08-27",
+        "components": {
+          "AssetsCurrent": {
+            "end": "2026-06-30",
+            "val": 117434000,
+            "accn": "0001683168-26-006754",
+            "fy": 2026,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-08-27",
+            "frame": "CY2026Q2I"
+          },
+          "LiabilitiesCurrent": {
+            "end": "2026-06-30",
+            "val": 32075000,
+            "accn": "0001683168-26-006754",
+            "fy": 2026,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-08-27",
+            "frame": "CY2026Q2I"
+          },
+          "InventoryNet": {
+            "end": "2026-06-30",
+            "val": 25804000,
+            "accn": "0001683168-26-006754",
+            "fy": 2026,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-08-27",
+            "frame": "CY2026Q2I"
+          }
+        }
+      }
+    },
+    {
+      "ticker": "LTRX",
+      "field": "EPS (ttm)",
+      "value": -0.1,
+      "benchmark": -0.11,
+      "difference": 0.009999999999999995,
+      "status": "FAIL",
+      "evidence": {
+        "status": "OK",
+        "value": -0.1,
+        "tag": "EarningsPerShareDiluted",
+        "unit": "USD/shares",
+        "end": "2026-06-30",
+        "start": "2025-07-01",
+        "method": "reported_annual",
+        "components": [
+          {
+            "start": "2025-07-01",
+            "end": "2026-06-30",
+            "val": -0.1,
+            "accn": "0001683168-26-006754",
+            "fy": 2026,
+            "fp": "FY",
+            "form": "10-K",
+            "filed": "2026-08-27",
+            "frame": "CY2026"
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "WTTR",
+      "field": "Gross Margin",
+      "value": 16.147807425323837,
+      "benchmark": 15.81,
+      "difference": 0.33780742532383634,
+      "status": "PASS",
+      "evidence": {
+        "status": "OK",
+        "value": 16.147807425323837,
+        "numerator": {
+          "status": "OK",
+          "value": 230996000,
+          "tag": "GrossProfit",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 202398000,
+              "accn": "0001104659-26-017085",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-02-18",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-01-01",
+              "end": "2026-06-30",
+              "val": 142121000,
+              "accn": "0001104659-26-091156",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-05"
+            },
+            {
+              "start": "2025-01-01",
+              "end": "2025-06-30",
+              "val": 113523000,
+              "accn": "0001104659-26-091156",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-05"
+            }
+          ]
+        },
+        "revenue": {
+          "status": "OK",
+          "value": 1430510000,
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 1407344000,
+              "accn": "0001104659-26-017085",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-02-18",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-01-01",
+              "end": "2026-06-30",
+              "val": 761765000,
+              "accn": "0001104659-26-091156",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-05"
+            },
+            {
+              "start": "2025-01-01",
+              "end": "2025-06-30",
+              "val": 738599000,
+              "accn": "0001104659-26-091156",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-05"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ticker": "WTTR",
+      "field": "Operating Margin",
+      "value": 3.505882517423856,
+      "benchmark": 4.4,
+      "difference": -0.8941174825761444,
+      "status": "FAIL",
+      "evidence": {
+        "status": "OK",
+        "value": 3.505882517423856,
+        "numerator": {
+          "status": "OK",
+          "value": 50152000,
+          "tag": "OperatingIncomeLoss",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 28806000,
+              "accn": "0001104659-26-017085",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-02-18",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-01-01",
+              "end": "2026-06-30",
+              "val": 52312000,
+              "accn": "0001104659-26-091156",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-05"
+            },
+            {
+              "start": "2025-01-01",
+              "end": "2025-06-30",
+              "val": 30966000,
+              "accn": "0001104659-26-091156",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-05"
+            }
+          ]
+        },
+        "revenue": {
+          "status": "OK",
+          "value": 1430510000,
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "end": "2026-06-30",
+          "start": "2025-07-01",
+          "method": "annual_plus_ytd_minus_prior_ytd",
+          "components": [
+            {
+              "start": "2025-01-01",
+              "end": "2025-12-31",
+              "val": 1407344000,
+              "accn": "0001104659-26-017085",
+              "fy": 2025,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-02-18",
+              "frame": "CY2025"
+            },
+            {
+              "start": "2026-01-01",
+              "end": "2026-06-30",
+              "val": 761765000,
+              "accn": "0001104659-26-091156",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-05"
+            },
+            {
+              "start": "2025-01-01",
+              "end": "2025-06-30",
+              "val": 738599000,
+              "accn": "0001104659-26-091156",
+              "fy": 2026,
+              "fp": "Q2",
+              "form": "10-Q",
+              "filed": "2026-08-05"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ticker": "WTTR",
+      "field": "Quick Ratio",
+      "value": 1.4043998190863862,
+      "benchmark": 1.4,
+      "difference": 0.004399819086386314,
+      "status": "PASS",
+      "evidence": {
+        "status": "OK",
+        "value": 1.4043998190863862,
+        "period_end": "2026-06-30",
+        "filed": "2026-08-05",
+        "components": {
+          "AssetsCurrent": {
+            "end": "2026-06-30",
+            "val": 436137000,
+            "accn": "0001104659-26-091156",
+            "fy": 2026,
+            "fp": "Q2",
+            "form": "10-Q",
+            "filed": "2026-08-05",
+            "frame": "CY2026Q2I"
+          },
+          "LiabilitiesCurrent": {
+            "end": "2026-06-30",
+            "val": 276375000,
+            "accn": "0001104659-26-091156",
+            "fy": 2026,
+            "fp": "Q2",
+            "form": "10-Q",
+            "filed": "2026-08-05",
+            "frame": "CY2026Q2I"
+          },
+          "InventoryNet": {
+            "end": "2026-06-30",
+            "val": 47996000,
+            "accn": "0001104659-26-091156",
+            "fy": 2026,
+            "fp": "Q2",
+            "form": "10-Q",
+            "filed": "2026-08-05",
+            "frame": "CY2026Q2I"
+          }
+        }
+      }
+    },
+    {
+      "ticker": "WTTR",
+      "field": "EPS (ttm)",
+      "value": null,
+      "benchmark": 0.27,
+      "difference": null,
+      "status": "MISSING",
+      "evidence": {
+        "status": "EPS_TTM_REQUIRES_QUARTER_SHARE_WEIGHTING"
+      }
+    }
+  ],
+  "network_requests": 0,
+  "production_changed": false
+}
