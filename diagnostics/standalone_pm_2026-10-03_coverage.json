@@ -1,0 +1,182 @@
+{
+  "file": "research/standalone_pm/verified/data/snapshots/evening/2026-10-02_evening_full.csv",
+  "rows": 331,
+  "columns": 233,
+  "finviz_input_used": false,
+  "coverage": {
+    "Market Cap": {
+      "present": 331,
+      "missing": 0
+    },
+    "Shares Outstanding": {
+      "present": 331,
+      "missing": 0
+    },
+    "Shares Float": {
+      "present": 330,
+      "missing": 1
+    },
+    "Float %": {
+      "present": 330,
+      "missing": 1
+    },
+    "EPS (ttm)": {
+      "present": 326,
+      "missing": 5
+    },
+    "EPS Growth Quarter Over Quarter": {
+      "present": 269,
+      "missing": 62
+    },
+    "EPS Next Q": {
+      "present": 312,
+      "missing": 19
+    },
+    "EPS Growth This Year": {
+      "present": 306,
+      "missing": 25
+    },
+    "EPS Surprise": {
+      "present": 313,
+      "missing": 18
+    },
+    "Revenue Surprise %": {
+      "present": 301,
+      "missing": 30
+    },
+    "Insider Ownership": {
+      "present": 241,
+      "missing": 90
+    },
+    "Insider Transactions % Est": {
+      "present": 0,
+      "missing": 331
+    },
+    "Institutional Ownership": {
+      "present": 241,
+      "missing": 90
+    },
+    "Institutional Transactions % Est": {
+      "present": 330,
+      "missing": 1
+    },
+    "Trades": {
+      "present": 0,
+      "missing": 331
+    },
+    "After-Hours Close": {
+      "present": 327,
+      "missing": 4
+    },
+    "After-Hours Change": {
+      "present": 327,
+      "missing": 4
+    },
+    "After-Hours Volume": {
+      "present": 300,
+      "missing": 31
+    },
+    "Short Interest": {
+      "present": 330,
+      "missing": 1
+    },
+    "Short Interest Previous Month": {
+      "present": 330,
+      "missing": 1
+    },
+    "Short Interest Change %": {
+      "present": 330,
+      "missing": 1
+    },
+    "Quick Ratio": {
+      "present": 312,
+      "missing": 19
+    },
+    "LT Debt/Equity": {
+      "present": 294,
+      "missing": 37
+    },
+    "Gross Margin": {
+      "present": 331,
+      "missing": 0
+    },
+    "Operating Margin": {
+      "present": 331,
+      "missing": 0
+    },
+    "EV/EBITDA": {
+      "present": 283,
+      "missing": 48
+    },
+    "Beta": {
+      "present": 331,
+      "missing": 0
+    },
+    "Analyst Recom": {
+      "present": 306,
+      "missing": 25
+    },
+    "News Title": {
+      "present": 127,
+      "missing": 204
+    },
+    "News URL": {
+      "present": 127,
+      "missing": 204
+    },
+    "News Published At": {
+      "present": 127,
+      "missing": 204
+    },
+    "Daily Digest": {
+      "present": 127,
+      "missing": 204
+    }
+  },
+  "invalid_values": {
+    "Float % outside0to100": [
+      "BATRK",
+      "INDV",
+      "XMTR",
+      "BELFB",
+      "SDGR",
+      "DXYZ",
+      "SG"
+    ]
+  },
+  "corrected_examples": [
+    {
+      "Ticker": "WTTR",
+      "Price": 19.950000762939453,
+      "Market Cap": 2572410793.7756195,
+      "Shares Outstanding": 128942892,
+      "Listed Class Shares": 128942892,
+      "Float %": 92.8912251497484,
+      "Float Denominator Shares": 127073462,
+      "EPS Growth Quarter Over Quarter": 61.94605009633912
+    },
+    {
+      "Ticker": "CRCT",
+      "Price": 6.519999980926514,
+      "Market Cap": 1365577588.3251648,
+      "Shares Outstanding": 54662100,
+      "Listed Class Shares": 54662100,
+      "Float %": 82.29489832770577,
+      "Float Denominator Shares": 54587044,
+      "EPS Growth Quarter Over Quarter": 61.99649737302978
+    },
+    {
+      "Ticker": "LFCR",
+      "Price": 6.539999961853027,
+      "Market Cap": 247146128,
+      "Shares Outstanding": 37905846,
+      "Listed Class Shares": null,
+      "Float %": 90.38389031602144,
+      "Float Denominator Shares": null,
+      "EPS Growth Quarter Over Quarter": -242.9169726852357
+    }
+  ],
+  "data_dates": [
+    "2026-10-02"
+  ]
+}

@@ -961,7 +961,7 @@ def save_price_history_cache(histories, source_map):
     try:
         cache_frame.to_pickle(
             temp_path,
-            compression="gzip",
+            compression={"method": "gzip", "compresslevel": 1},
         )
         temp_path.replace(PRICE_CACHE_FILE)
 
@@ -1277,7 +1277,7 @@ if full_download_symbols:
             price_source_map[symbol] = "Yahoo"
 
         full_batch_count += 1
-        if full_batch_count % 5 == 0:
+        if full_batch_count % 20 == 0:
             print(
                 f"Saving price checkpoint after {full_batch_count} "
                 "completed batches."
@@ -1327,7 +1327,7 @@ if update_symbols:
                 updated_symbols.add(symbol)
 
             update_batch_count += 1
-            if update_batch_count % 5 == 0:
+            if update_batch_count % 20 == 0:
                 print(
                     f"Saving price checkpoint after {update_batch_count} "
                     "update batches."
@@ -4630,27 +4630,16 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
         "Insider Source": np.nan,
     }
 
+    if time.monotonic() >= INSIDER_STAGE_DEADLINE:
+        result["Insider Activity Flag"] = "Not Verified (SEC time budget exhausted)"
+        return result
+    issuer_deadline = min(INSIDER_STAGE_DEADLINE, time.monotonic() + 20.0)
+
     ownership_pct = safe_number(known_ownership_pct)
     shares_out = safe_number(known_shares_out)
 
-    # Retry Yahoo only when ownership/shares outstanding are missing.
-    if pd.isna(ownership_pct) or pd.isna(shares_out):
-        try:
-            info = yf.Ticker(symbol).get_info() or {}
-            if pd.isna(ownership_pct):
-                ownership_pct = safe_percent(
-                    info.get("heldPercentInsiders")
-                )
-                if pd.notna(ownership_pct):
-                    result["Insider Ownership Retry"] = ownership_pct
-                    result["Insider Ownership Source"] = "Yahoo Retry"
-            if pd.isna(shares_out):
-                shares_out = safe_number(
-                    info.get("sharesOutstanding")
-                )
-        except Exception:
-            pass
-    elif pd.notna(ownership_pct):
+    # Existing ownership is retained. Do not issue another unbounded Yahoo retry.
+    if pd.notna(ownership_pct):
         result["Insider Ownership Source"] = "Yahoo"
 
     sec_lookup = SEC_TICKER_MAP.get(output_symbol(symbol))
@@ -4662,7 +4651,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
         response = requests.get(
             f"https://data.sec.gov/submissions/CIK{cik:010d}.json",
             headers=SEC_HEADERS,
-            timeout=30,
+            timeout=min(5.0, max(0.1, issuer_deadline - time.monotonic())),
         )
         if not response.ok:
             return result
@@ -4695,7 +4684,9 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
             )
 
         candidates.sort(reverse=True)
-        candidates = candidates[:INSIDER_MAX_FORM4_FILINGS]
+        if len(candidates) > INSIDER_MAX_FORM4_FILINGS:
+            result["Insider Activity Flag"] = "Not Verified (SEC Form 4 history exceeds filing limit)"
+            return result
 
         if not candidates:
             result["Insider Source"] = "SEC Form 4 checked"
@@ -4712,6 +4703,9 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
 
         transactions = []
         for _, accession, doc in candidates:
+            if time.monotonic() >= issuer_deadline:
+                result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; time budget)"
+                return result
             if not accession or not doc:
                 continue
             accession_clean = str(accession).replace("-", "")
@@ -4723,14 +4717,18 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                 filing = requests.get(
                     url,
                     headers=SEC_HEADERS,
-                    timeout=30,
+                    timeout=min(5.0, max(0.1, issuer_deadline - time.monotonic())),
                 )
+                if not filing.ok:
+                    result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; filing request failed)"
+                    return result
                 if filing.ok:
                     transactions.extend(
                         _parse_form4_transactions(filing.text)
                     )
             except Exception:
-                pass
+                result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; filing request failed)"
+                return result
             time.sleep(0.10)
 
         if not transactions:
@@ -4880,6 +4878,8 @@ for _, row in result_df.iterrows():
         ))
 
 if fetch_jobs:
+    INSIDER_STAGE_DEADLINE = time.monotonic() + 90.0
+    print(f"Checking SEC insider activity for {len(fetch_jobs):,} tickers (90-second budget).", flush=True)
     with ThreadPoolExecutor(max_workers=6) as executor:
         future_map = {
             executor.submit(
@@ -5187,6 +5187,7 @@ for symbol in result_df["Yahoo Ticker"].drop_duplicates().tolist():
     advanced_fetch.append(symbol)
 
 if advanced_fetch:
+    print(f"Adding advanced fundamentals for {len(advanced_fetch):,} tickers.", flush=True)
     with ThreadPoolExecutor(max_workers=8) as executor:
         future_map = {
             executor.submit(
