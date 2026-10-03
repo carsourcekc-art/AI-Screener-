@@ -2691,6 +2691,7 @@ def fetch_sec_bundle(symbol, need_facts=True):
         "SEC SIC": np.nan,
         "SEC SIC Description": np.nan,
         "SEC Quick Ratio Evidence": None,
+        "SEC EPS Fiscal Transition Evidence": None,
         "SEC Shares Outstanding": np.nan,
         "SEC Sales Latest": np.nan,
         "SEC Sales TTM Period End": np.nan,
@@ -2724,6 +2725,13 @@ def fetch_sec_bundle(symbol, need_facts=True):
 
             if facts_response.ok:
                 companyfacts = facts_response.json()
+                if output_symbol(symbol) == "LFCR":
+                    from sec_fiscal_eps import sec_fiscal_transition_eps
+                    fiscal_candidate = sec_fiscal_transition_eps(companyfacts, TARGET_DATE.date().isoformat(), "LFCR")
+                    base["SEC EPS Fiscal Transition Evidence"] = {
+                        "candidate": fiscal_candidate,
+                        "metadata": {"source_url": f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik_padded}.json", "fetched_at": utc_now_iso(), "source_asof": fiscal_candidate.get("end")},
+                    }
                 try:
                     from sec_fields import sec_quick_ratio
                     quick_candidate = sec_quick_ratio(companyfacts, TARGET_DATE.date().isoformat())
@@ -2938,7 +2946,8 @@ if USE_SEC_FALLBACK and SEC_TICKER_MAP:
                 ]
             ].isna().any(axis=1)
         ) |
-        result_df["Country"].isna()
+        result_df["Country"].isna() |
+        result_df["Yahoo Ticker"].eq("LFCR")
     ][
         [
             "Yahoo Ticker",
@@ -2957,7 +2966,8 @@ if USE_SEC_FALLBACK and SEC_TICKER_MAP:
             pd.isna(candidate["Company"]) or
             pd.isna(candidate["Market Cap"]) or
             pd.isna(candidate["Shares Outstanding"]) or
-            pd.isna(candidate["Sales"])
+            pd.isna(candidate["Sales"]) or
+            output_symbol(symbol) == "LFCR"
         )
         record = sec_cache.get(symbol)
 
@@ -2966,7 +2976,8 @@ if USE_SEC_FALLBACK and SEC_TICKER_MAP:
                 record,
                 CACHE_SEC_DAYS,
             ) and
-            record.get("schema_version") == 3 and
+            record.get("schema_version") in (3, 4) and
+            (output_symbol(symbol) != "LFCR" or record.get("schema_version") == 4) and
             isinstance(record.get("data"), dict) and
             (
                 not need_facts or
@@ -3019,7 +3030,7 @@ if USE_SEC_FALLBACK and SEC_TICKER_MAP:
                 data["SEC Cache Status"] = "Fresh"
                 sec_rows.append(data)
                 sec_cache[symbol] = {
-                    "schema_version": 3,
+                    "schema_version": 4,
                     "updated_at": utc_now_iso(),
                     "facts_complete": bool(
                         data.get("SEC Facts Complete", False)
@@ -3178,6 +3189,8 @@ try:
         market_close=MARKET_CLOSE_ET,
     )
     result_df = _tested_enrichment.apply_tradingview(result_df, float_only=True)
+    from sec_share_snapshots import apply_share_exceptions
+    result_df = apply_share_exceptions(result_df, _tested_enrichment)
 except ImportError:
     # Standalone Colab copies still run with their original free-source fallbacks.
     print("Tested-field module unavailable; using existing collector sources.")
@@ -5647,6 +5660,15 @@ if _tested_enrichment is not None:
         result_df = _tested_enrichment.apply_short_interest(result_df)
         from sec_fields import apply_sec_quick_ratios
         result_df = apply_sec_quick_ratios(result_df, _tested_enrichment)
+        from sec_fiscal_eps import apply_sec_fiscal_eps
+        result_df = apply_sec_fiscal_eps(result_df, _tested_enrichment)
+        from sec_share_snapshots import apply_share_exceptions
+        result_df = apply_share_exceptions(result_df, _tested_enrichment)
+        from short_history_fields import apply_short_history
+        result_df = apply_short_history(result_df, _tested_enrichment)
+        from market_fields import apply_sip_after_hours
+        _tested_enrichment.deadline = time.monotonic() + 35
+        result_df = apply_sip_after_hours(result_df, _tested_enrichment)
         result_df = _tested_enrichment.finalize(result_df)
         print("Tested field enrichment saved with source records and conflict flags.")
     except Exception as exc:
@@ -6009,6 +6031,7 @@ internal_columns = {
     "SEC CIK",
     "SEC Company",
     "SEC Quick Ratio Evidence",
+    "SEC EPS Fiscal Transition Evidence",
     "SEC Shares Outstanding",
     "SEC Sales Latest",
     "SEC Net Income Latest",
