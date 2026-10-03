@@ -2690,6 +2690,7 @@ def fetch_sec_bundle(symbol, need_facts=True):
         "SEC Company": np.nan,
         "SEC SIC": np.nan,
         "SEC SIC Description": np.nan,
+        "SEC Quick Ratio Evidence": None,
         "SEC Shares Outstanding": np.nan,
         "SEC Sales Latest": np.nan,
         "SEC Sales TTM Period End": np.nan,
@@ -2723,6 +2724,20 @@ def fetch_sec_bundle(symbol, need_facts=True):
 
             if facts_response.ok:
                 companyfacts = facts_response.json()
+                try:
+                    from sec_fields import sec_quick_ratio
+                    quick_candidate = sec_quick_ratio(companyfacts, TARGET_DATE.date().isoformat())
+                    base["SEC Quick Ratio Evidence"] = {
+                        "candidate": quick_candidate,
+                        "metadata": {
+                            "source_url": f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik_padded}.json",
+                            "fetched_at": utc_now_iso(),
+                            "source_asof": quick_candidate.get("period_end"),
+                            "filed": quick_candidate.get("filed"),
+                        },
+                    }
+                except ImportError:
+                    pass
                 base["SEC Data Available"] = True
                 base["SEC Facts Complete"] = True
 
@@ -2951,7 +2966,7 @@ if USE_SEC_FALLBACK and SEC_TICKER_MAP:
                 record,
                 CACHE_SEC_DAYS,
             ) and
-            record.get("schema_version") == 2 and
+            record.get("schema_version") == 3 and
             isinstance(record.get("data"), dict) and
             (
                 not need_facts or
@@ -3004,7 +3019,7 @@ if USE_SEC_FALLBACK and SEC_TICKER_MAP:
                 data["SEC Cache Status"] = "Fresh"
                 sec_rows.append(data)
                 sec_cache[symbol] = {
-                    "schema_version": 2,
+                    "schema_version": 3,
                     "updated_at": utc_now_iso(),
                     "facts_complete": bool(
                         data.get("SEC Facts Complete", False)
@@ -5630,6 +5645,8 @@ if _tested_enrichment is not None:
         result_df = _tested_enrichment.apply_tradingview(result_df)
         _tested_enrichment.deadline = time.monotonic() + 120
         result_df = _tested_enrichment.apply_short_interest(result_df)
+        from sec_fields import apply_sec_quick_ratios
+        result_df = apply_sec_quick_ratios(result_df, _tested_enrichment)
         result_df = _tested_enrichment.finalize(result_df)
         print("Tested field enrichment saved with source records and conflict flags.")
     except Exception as exc:
@@ -5991,6 +6008,7 @@ internal_columns = {
     "Fundamental Reference Price",
     "SEC CIK",
     "SEC Company",
+    "SEC Quick Ratio Evidence",
     "SEC Shares Outstanding",
     "SEC Sales Latest",
     "SEC Net Income Latest",
@@ -6094,4 +6112,3 @@ if not _automation_results:
     except Exception as exc:
         print(f"Automatic download did not open: {exc}")
         print(f"Use the permanent copy: {DRIVE_OUTPUT_CSV}")
-
