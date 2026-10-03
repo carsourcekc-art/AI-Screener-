@@ -1,10 +1,11 @@
-name: Standalone PM Verification — fewer cache rewrites
+name: Standalone PM Verification — bounded SEC insider checks
 on:
   push:
     branches: [standalone-pm-verification]
     paths: [.github/workflows/standalone-pm.yml]
 permissions:
   contents: read
+  actions: read
 jobs:
   pm:
     runs-on: ubuntu-latest
@@ -20,6 +21,16 @@ jobs:
           path: .cache/smcolab
           key: screener-data-${{ runner.os }}-${{ github.run_id }}
           restore-keys: screener-data-${{ runner.os }}-
+      - uses: actions/download-artifact@v4
+        with:
+          name: standalone-pm-output
+          run-id: 37152776105
+          github-token: ${{ github.token }}
+          path: restored-output
+      - name: Reuse completed price and fundamental downloads
+        run: |
+          mkdir -p .cache/smcolab
+          cp -a restored-output/.cache/smcolab/. .cache/smcolab/
       - run: python -m pip install --prefer-binary -e ".[test]"
       - run: python -m pytest
       - name: Run updated PM screener without a benchmark CSV
