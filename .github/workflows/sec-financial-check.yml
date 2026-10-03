@@ -3,6 +3,8 @@ on:
   push:
     branches: [sec-fundamentals-check]
     paths:
+      - collectors/**
+      - tests/**
       - diagnostics/sec/**
       - .github/workflows/sec-financial-check.yml
   workflow_dispatch:
@@ -11,25 +13,15 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Saved financial comparisons and one live SEC request
-        env:
-          SEC_CONTACT_EMAIL: michaelmt8665@gmail.com
-        run: timeout 35s python diagnostics/sec/financial_check.py
-      - name: Twenty-ticker Quick Ratio comparison
-        env:
-          SEC_CONTACT_EMAIL: michaelmt8665@gmail.com
-        run: timeout 85s python diagnostics/sec/broad_check.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: sec-financial-check
-          path: |
-            outputs/sec-financial-check/
-            outputs/sec-broad-check/
-          retention-days: 30
+          cache: pip
+      - run: python -m pip install --prefer-binary -e ".[test]"
+      - name: Verify SEC integration and existing tests without network collection
+        run: |
+          python -m py_compile collectors/smcolab_extended.py collectors/sec_fields.py collectors/field_enrichment.py
+          python -m pytest -q

@@ -80,7 +80,7 @@ def differs(field, candidate, previous):
         return abs(a-b) > max(.005, abs(b)*.01)
     if field == 'EPS Next Q':
         return abs(a-b) > max(.02, abs(b)*.05)
-    if field in ('Short Ratio', 'Short Interest', 'EV/EBITDA'):
+    if field in ('Short Ratio', 'Short Interest', 'EV/EBITDA', 'Quick Ratio'):
         return abs(a-b) > max(.005, abs(b)*.05)
     return abs(a-b) > .5
 

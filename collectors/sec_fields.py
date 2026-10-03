@@ -28,6 +28,32 @@ def sec_quick_ratio(payload, cutoff):
             'components': dict(zip(tags, facts))}
 
 
+def apply_sec_quick_ratios(frame, client):
+    """Use only SEC facts already fetched by the collector; no extra requests."""
+    for index, row in frame.iterrows():
+        ticker = str(row.get('Ticker') or row.get('Yahoo Ticker')).upper().replace('-', '.')
+        evidence = row.get('SEC Quick Ratio Evidence')
+        if not isinstance(evidence, dict):
+            continue
+        candidate = evidence.get('candidate', {})
+        valid = candidate.get('status') == 'OK'
+        sector = str(row.get('Sector', '')).lower()
+        if sector in ('financial', 'financial services', 'real estate'):
+            valid = False
+        record = client.replace(frame, index, ticker, 'Quick Ratio',
+            candidate.get('value') if valid else None,
+            {**evidence.get('metadata', {}), 'source': 'SEC period-aligned balance sheet',
+             'unit': 'ratio', 'components': candidate.get('components'),
+             'candidate_status': candidate.get('status')},
+            'current_assets_minus_inventory_over_current_liabilities_v1',
+            period_end=candidate.get('period_end'))
+        if record['used_candidate']:
+            frame.loc[index, 'Quick Ratio Source'] = 'SEC period-aligned balance sheet'
+            frame.loc[index, 'Quick Ratio Period End'] = candidate['period_end']
+            frame.loc[index, 'Quick Ratio Filed'] = candidate['filed']
+    return frame
+
+
 class ShareParser(HTMLParser):
     def __init__(self):
         super().__init__()
