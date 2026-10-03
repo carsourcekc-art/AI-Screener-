@@ -59,6 +59,7 @@ jobs:
       - run: python scripts/verify_frozen_prompts.py
       - name: Run screener
         env:
+          SEC_CONTACT_EMAIL: michaelmt8665@gmail.com
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
