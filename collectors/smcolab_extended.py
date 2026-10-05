@@ -5676,7 +5676,17 @@ if _tested_enrichment is not None:
     try:
         result_df = _tested_enrichment.apply_tradingview(result_df)
         _tested_enrichment.deadline = time.monotonic() + 120
-        result_df = _tested_enrichment.apply_short_interest(result_df)
+        ticker_column = result_df.get("Yahoo Ticker", result_df.get("Ticker", pd.Series(dtype=object)))
+        market_tickers = list(dict.fromkeys(
+            str(value).upper().replace("-", ".")
+            for value in ticker_column.dropna()
+            if str(value).strip()
+        ))
+        alpaca_market_data = _tested_enrichment.alpaca_volume(market_tickers)
+        result_df = _tested_enrichment.apply_trades(result_df, alpaca_market_data)
+        result_df = _tested_enrichment.apply_short_interest(
+            result_df, market_data=alpaca_market_data
+        )
         from sec_fields import apply_sec_quick_ratios
         result_df = apply_sec_quick_ratios(result_df, _tested_enrichment)
         from sec_fiscal_eps import apply_sec_fiscal_eps
