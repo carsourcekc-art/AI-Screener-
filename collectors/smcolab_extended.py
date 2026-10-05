@@ -4557,7 +4557,7 @@ def _xml_value(node, path):
     return None
 
 
-def _parse_form4_transactions(xml_text):
+def _parse_form4_transactions(xml_text, *, filing_date=None, filing_accession=None, is_amendment=False):
     rows = []
     try:
         root = ET.fromstring(xml_text)
@@ -4619,9 +4619,46 @@ def _parse_form4_transactions(xml_text):
             "Shares": shares,
             "Price": price,
             "Post Shares": post_shares,
+            "Filing Date": filing_date,
+            "Filing Accession": filing_accession,
+            "Amended Filing": bool(is_amendment),
         })
 
     return rows
+
+
+def _filter_form4_transactions(transactions, cutoff, target_date):
+    """Keep only in-window transaction dates and remove exact filing duplicates."""
+    tx = pd.DataFrame(transactions)
+    if tx.empty:
+        return tx
+    tx["Date Parsed"] = pd.to_datetime(tx.get("Transaction Date"), errors="coerce")
+    start = pd.Timestamp(cutoff)
+    end = pd.Timestamp(target_date)
+    tx = tx[
+        tx["Date Parsed"].notna() &
+        (tx["Date Parsed"].dt.date >= start.date()) &
+        (tx["Date Parsed"].dt.date <= end.date())
+    ].copy()
+    if tx.empty:
+        return tx
+    tx["Filing Date Parsed"] = pd.to_datetime(
+        tx.get("Filing Date"), errors="coerce"
+    )
+    if "Amended Filing" not in tx:
+        tx["Amended Filing"] = False
+    tx["Amended Filing"] = tx["Amended Filing"].fillna(False).astype(bool)
+    order = ["Filing Date Parsed", "Amended Filing"]
+    tx = tx.sort_values(order, na_position="first")
+    key = [
+        column for column in (
+            "Insider Name", "Date Parsed", "Transaction Code",
+            "Shares", "Price", "Post Shares",
+        ) if column in tx.columns
+    ]
+    if key:
+        tx = tx.drop_duplicates(subset=key, keep="last")
+    return tx
 
 
 def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.nan):
@@ -4697,8 +4734,10 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                 continue
             if filing_date_obj < cutoff:
                 continue
+            if filing_date_obj > pd.Timestamp(TARGET_DATE_STR).date():
+                continue
             candidates.append(
-                (filing_date_obj, accession, doc)
+                (filing_date_obj, accession, doc, form)
             )
 
         candidates.sort(reverse=True)
@@ -4720,7 +4759,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
             return result
 
         transactions = []
-        for _, accession, doc in candidates:
+        for filing_date_obj, accession, doc, form in candidates:
             if time.monotonic() >= issuer_deadline:
                 result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; time budget)"
                 return result
@@ -4742,7 +4781,12 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                     return result
                 if filing.ok:
                     transactions.extend(
-                        _parse_form4_transactions(filing.text)
+                        _parse_form4_transactions(
+                            filing.text,
+                            filing_date=filing_date_obj.isoformat(),
+                            filing_accession=accession,
+                            is_amendment=str(form).strip() == "4/A",
+                        )
                     )
             except Exception:
                 result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; filing request failed)"
@@ -4753,13 +4797,16 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
             result["Insider Activity Flag"] = "Form 4 filings found; transaction data unparsed"
             return result
 
-        tx = pd.DataFrame(transactions)
-        tx["Date Parsed"] = pd.to_datetime(
-            tx["Transaction Date"],
-            errors="coerce",
+        tx = _filter_form4_transactions(
+            transactions,
+            cutoff,
+            TARGET_DATE_STR,
         )
-        tx = tx[tx["Date Parsed"].notna()].copy()
         if tx.empty:
+            result["Insider Source"] = "SEC Form 4"
+            result["Insider Activity Flag"] = (
+                "No transactions dated within 180-day lookback"
+            )
             return result
 
         # SEC transaction codes P/S are open-market purchase/sale.
