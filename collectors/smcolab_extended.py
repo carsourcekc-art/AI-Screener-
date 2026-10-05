@@ -4493,11 +4493,29 @@ result_df["Float Status"] = np.where(
     "Float Verified In Range",
 )
 
-result_df["Float %"] = (
-    result_df["Shares Float"] /
-    result_df["Shares Outstanding"] *
-    100
+def validate_float_percentage(float_shares, shares_outstanding):
+    """Validate float percentages for every ticker; never hard-code symbols."""
+    float_value = safe_number(float_shares)
+    outstanding_value = safe_number(shares_outstanding)
+    if pd.isna(float_value) or pd.isna(outstanding_value):
+        return np.nan, "Missing float or shares outstanding"
+    if float_value < 0 or outstanding_value <= 0:
+        return np.nan, "Invalid share count"
+    percentage = float_value / outstanding_value * 100.0
+    if percentage > 100.0:
+        return np.nan, "Conflict: float exceeds shares outstanding"
+    return percentage, "Valid"
+
+
+float_validation = result_df.apply(
+    lambda row: validate_float_percentage(
+        row["Shares Float"],
+        row["Shares Outstanding"],
+    ),
+    axis=1,
 )
+result_df["Float %"] = [value for value, _ in float_validation]
+result_df["Float % Status"] = [status for _, status in float_validation]
 
 print(
     "Float coverage after enrichment: "
@@ -5809,6 +5827,7 @@ primary_columns = [
     "Float Source",
     "Float Date",
     "Float %",
+    "Float % Status",
     "Shares Outstanding",
     "Price",
     "Change",
