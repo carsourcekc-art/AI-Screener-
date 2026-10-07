@@ -5522,17 +5522,25 @@ result_df["From All-Time Low %"] = (
 ) * 100.0
 
 
-def performance_4_hours_from_bars(frame, target_date, snapshot_asof=None):
-    """Calculate 4-hour change from target-date regular-session Yahoo 5m bars.
+def performance_4_hours_from_bars(
+    frame,
+    target_date,
+    snapshot_asof=None,
+    regular_open_time="09:30",
+    regular_close_time="16:00",
+):
+    """Calculate 4-hour change from completed target-date regular-session bars.
 
-    Endpoint is the last actual target-date regular-session bar no later than the
-    snapshot cutoff. Baseline is the last positive Close at/before endpoint - 4h
-    and is accepted only when it is at most five minutes before that target.
+    Yahoo 5-minute timestamps label bar starts. Only starts in [09:30, 16:00)
+    are regular-session bars; each close timestamp is start + 5 minutes. The
+    endpoint must have closed by snapshot_asof. The baseline is the last finite,
+    positive Close at/before endpoint - 4h and no more than 5 minutes stale.
     """
     source = (
-        "Yahoo 5-minute regular-session bars; endpoint=latest eligible actual "
-        "bar at/before snapshot as-of; baseline=last positive Close at/before "
-        "endpoint minus 4 hours, no more than 5 minutes stale"
+        "Yahoo 5-minute regular-session bars (start labels 09:30 <= start < "
+        "16:00); close time=start+5m; endpoint=last completed close at/before "
+        "snapshot as-of; baseline=last finite positive Close at/before endpoint "
+        "minus 4 hours, no more than 5 minutes stale"
     )
     result = {
         "value": np.nan,
@@ -5547,26 +5555,28 @@ def performance_4_hours_from_bars(frame, target_date, snapshot_asof=None):
         result["status"] = "CLOSE_COLUMN_MISSING"
         return result
 
-    dt_index = pd.to_datetime(frame.index, errors="coerce")
-    valid_index = dt_index.notna()
+    start_index = pd.to_datetime(frame.index, errors="coerce")
+    valid_index = start_index.notna()
     if not valid_index.any():
         return result
     bars = frame.loc[valid_index].copy()
-    dt_index = dt_index[valid_index]
-    if getattr(dt_index, "tz", None) is None:
+    start_index = start_index[valid_index]
+    if getattr(start_index, "tz", None) is None:
         # yfinance multi-symbol intraday downloads normally use UTC when naive.
-        dt_index = dt_index.tz_localize("UTC")
-    bars.index = dt_index.tz_convert("America/New_York")
+        start_index = start_index.tz_localize("UTC")
+    bars.index = start_index.tz_convert("America/New_York")
 
     target_day = pd.Timestamp(target_date).date()
-    session_open = pd.Timestamp("09:30").time()
-    session_close = pd.Timestamp("16:00").time()
+    session_open = pd.Timestamp(regular_open_time).time()
+    session_close = pd.Timestamp(regular_close_time).time()
     in_target_session = (
         (bars.index.date == target_day) &
         (bars.index.time >= session_open) &
-        (bars.index.time <= session_close)
+        (bars.index.time < session_close)
     )
     bars = bars.loc[in_target_session].sort_index()
+    close_times = bars.index + pd.Timedelta(minutes=5)
+
     if snapshot_asof is not None:
         try:
             asof = pd.Timestamp(snapshot_asof)
@@ -5577,23 +5587,34 @@ def performance_4_hours_from_bars(frame, target_date, snapshot_asof=None):
         except (TypeError, ValueError):
             result["status"] = "INVALID_SNAPSHOT_AS_OF"
             return result
-        bars = bars.loc[bars.index <= asof]
+        completed_by_snapshot = close_times <= asof
+        bars = bars.loc[completed_by_snapshot]
+        close_times = close_times[completed_by_snapshot]
     if bars.empty:
         return result
 
+    bars.index = close_times
     endpoint_ts = bars.index[-1]
     result["endpoint_timestamp"] = endpoint_ts.isoformat()
     endpoint_close = pd.to_numeric(
         bars["Close"],
         errors="coerce",
     ).iloc[-1]
-    if pd.isna(endpoint_close) or float(endpoint_close) <= 0:
+    if (
+        pd.isna(endpoint_close) or
+        not np.isfinite(float(endpoint_close)) or
+        float(endpoint_close) <= 0
+    ):
         result["status"] = "ENDPOINT_PRICE_INVALID"
         return result
 
     baseline_target = endpoint_ts - pd.Timedelta(hours=4)
     closes = pd.to_numeric(bars["Close"], errors="coerce")
-    positive = closes.notna() & (closes > 0)
+    finite = pd.Series(
+        np.isfinite(closes.to_numpy(dtype=float)),
+        index=closes.index,
+    )
+    positive = finite & closes.gt(0)
     candidates = closes.loc[(closes.index <= baseline_target) & positive]
     if candidates.empty:
         result["status"] = "BASELINE_NOT_FOUND"
@@ -5611,7 +5632,6 @@ def performance_4_hours_from_bars(frame, target_date, snapshot_asof=None):
     ) * 100.0
     result["status"] = "OK"
     return result
-
 
 # 4-HOUR PERFORMANCE + AFTER-HOURS CLOSE / CHANGE / VOLUME
 # ------------------------------------------------------------
@@ -5665,6 +5685,8 @@ for idx, row in result_df.iterrows():
         frame,
         TARGET_DATE_STR,
         NOW_ET,
+        MARKET_OPEN_ET.time(),
+        MARKET_CLOSE_ET.time(),
     )
     result_df.at[idx, "Performance (4 Hours)"] = performance_4h["value"]
     result_df.at[idx, "Performance (4 Hours) Source"] = performance_4h["source"]
