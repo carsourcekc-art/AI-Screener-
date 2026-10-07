@@ -4627,37 +4627,21 @@ def _parse_form4_transactions(xml_text, *, filing_date=None, filing_accession=No
     return rows
 
 
-def _filter_form4_transactions(transactions, cutoff, target_date):
-    """Keep only in-window transaction dates and remove exact filing duplicates."""
+def _filter_form4_transactions_by_date(transactions, cutoff, target_date):
+    """Keep transaction dates inside the requested lookback and as-of date."""
     tx = pd.DataFrame(transactions)
     if tx.empty:
         return tx
-    tx["Date Parsed"] = pd.to_datetime(tx.get("Transaction Date"), errors="coerce")
-    start = pd.Timestamp(cutoff)
-    end = pd.Timestamp(target_date)
-    tx = tx[
-        tx["Date Parsed"].notna() &
-        (tx["Date Parsed"].dt.date >= start.date()) &
-        (tx["Date Parsed"].dt.date <= end.date())
-    ].copy()
-    if tx.empty:
-        return tx
-    tx["Filing Date Parsed"] = pd.to_datetime(
-        tx.get("Filing Date"), errors="coerce"
+    tx["Date Parsed"] = pd.to_datetime(
+        tx["Transaction Date"], errors="coerce"
     )
-    if "Amended Filing" not in tx:
-        tx["Amended Filing"] = False
-    tx["Amended Filing"] = tx["Amended Filing"].fillna(False).astype(bool)
-    order = ["Filing Date Parsed", "Amended Filing"]
-    tx = tx.sort_values(order, na_position="first")
-    key = [
-        column for column in (
-            "Insider Name", "Date Parsed", "Transaction Code",
-            "Shares", "Price", "Post Shares",
-        ) if column in tx.columns
-    ]
-    if key:
-        tx = tx.drop_duplicates(subset=key, keep="last")
+    start_date = pd.Timestamp(cutoff).date()
+    end_date = pd.Timestamp(target_date).date()
+    tx = tx[
+        tx["Date Parsed"].notna()
+        & (tx["Date Parsed"].dt.date >= start_date)
+        & (tx["Date Parsed"].dt.date <= end_date)
+    ].copy()
     return tx
 
 
@@ -4797,10 +4781,8 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
             result["Insider Activity Flag"] = "Form 4 filings found; transaction data unparsed"
             return result
 
-        tx = _filter_form4_transactions(
-            transactions,
-            cutoff,
-            TARGET_DATE_STR,
+        tx = _filter_form4_transactions_by_date(
+            transactions, cutoff, TARGET_DATE_STR
         )
         if tx.empty:
             result["Insider Source"] = "SEC Form 4"
@@ -5730,10 +5712,7 @@ if _tested_enrichment is not None:
             if str(value).strip()
         ))
         alpaca_market_data = _tested_enrichment.alpaca_volume(market_tickers)
-        result_df = _tested_enrichment.apply_trades(result_df, alpaca_market_data)
-        result_df = _tested_enrichment.apply_short_interest(
-            result_df, market_data=alpaca_market_data
-        )
+        result_df = _tested_enrichment.apply_short_interest(result_df)
         from sec_fields import apply_sec_quick_ratios
         result_df = apply_sec_quick_ratios(result_df, _tested_enrichment)
         from sec_fiscal_eps import apply_sec_fiscal_eps
