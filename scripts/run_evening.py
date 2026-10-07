@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from screener.calendar import inside_window, latest_completed_session
+from screener.news_digest import enrich_from_environment
 from screener.runner import run_snapshot
 
 
@@ -45,6 +46,13 @@ def main() -> None:
         raise RuntimeError("Collector did not create a CSV")
     source = candidates[0]
     frame = pd.read_csv(source, low_memory=False)
+    try:
+        frame = enrich_from_environment(frame)
+        print("News status counts:", frame["News Status"].value_counts(dropna=False).to_dict())
+        print("Digest status counts:", frame["Daily Digest AI Status"].value_counts(dropna=False).to_dict())
+    except Exception as exc:
+        # Optional news enrichment must not block the core screener snapshot.
+        print(f"Optional Alpha Vantage/Gemini news enrichment failed: {type(exc).__name__}")
     data_date = pd.to_datetime(frame["Data Date"], errors="raise").iloc[0].strftime("%Y-%m-%d")
     now_et = pd.Timestamp.now(tz="America/New_York")
     bootstrap = os.environ.get("SCREENER_BOOTSTRAP", "0") == "1"
