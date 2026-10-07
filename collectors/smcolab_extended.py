@@ -5537,10 +5537,10 @@ def performance_4_hours_from_bars(
     positive Close at/before endpoint - 4h and no more than 5 minutes stale.
     """
     source = (
-        "Yahoo 5-minute regular-session bars (start labels 09:30 <= start < "
-        "16:00); close time=start+5m; endpoint=last completed close at/before "
-        "snapshot as-of; baseline=last finite positive Close at/before endpoint "
-        "minus 4 hours, no more than 5 minutes stale"
+        "Yahoo 5-minute bars within the target-date NYSE calendar session; "
+        "close time=start+5m; endpoint=last completed close at/before snapshot "
+        "as-of; baseline=last finite positive Close at/before endpoint minus "
+        "4 hours, no more than 5 minutes stale"
     )
     result = {
         "value": np.nan,
