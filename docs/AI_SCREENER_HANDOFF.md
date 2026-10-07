@@ -2,7 +2,8 @@
 
 Updated: 2026-10-07 (America/Chicago).
 Repository: thedukeryan/AI-Screener-.
-Production code inspected at ee7dd8a3bc1285538bbe835dd1edbeda13cad58f.
+Recovered baseline inspected at ee7dd8a3bc1285538bbe835dd1edbeda13cad58f.
+Four-hour fix applied at 7850525152e8f3dd29e5f2b3b463c148e0e306e7.
 This is a recovery checkpoint, not proof every field is independently validated.
 
 ## Operating instructions for every future worker
@@ -50,7 +51,7 @@ Core Price, Change, Volume, Average Volume, Relative Volume, Gap, Average True R
 
 ### Partly working or still under review
 
-- Performance (4 Hours): old CSV populated 281/281, but consistent four-hour window not validated. User agreed to actual prices four hours apart; define endpoints and session behavior before implementation.
+- Performance (4 Hours): guarded completed-bar calculation is now applied (change #11, 7850525152e8f3dd29e5f2b3b463c148e0e306e7). Reuses Yahoo 5-minute bars within the target NYSE calendar session, compares completed close timestamps four hours apart with at most five minutes baseline staleness, and excludes unfinished/after-hours bars and invalid prices. Adds Performance (4 Hours) Status, Performance (4 Hours) Endpoint Timestamp and Performance (4 Hours) Baseline Timestamp. Nine focused production-helper tests plus syntax passed; ten adjacent collector tests passed during development. Full scheduled snapshot and broad provider comparison remain unverified. No extra four-hour scheduled price downloads were added.
 - Beta: prior export 279/281; definition remains unverified.
 - Shares Outstanding / Market Cap exceptions / Float %: general share-class reconciliation required, never per-ticker hand correction.
 - EPS Growth This Year, EPS Growth Quarter Over Quarter, EPS Next Q: October 1 TradingView integration provides values and sample checks; unknown source dates and next-quarter period alignment remain unverified. Earlier "no free source" statements are stale.
@@ -88,8 +89,14 @@ Core Price, Change, Volume, Average Volume, Relative Volume, Gap, Average True R
 | Verify new evening snapshot and Gemini/status fields | Luna / run_verification | Inspected; waiting for new full snapshot | Runs 37597224558 skipped duplicate; 37676252108 and 37681456675 had no scheduled task due. Latest full CSV remains October 6 |
 | Inspect four-hour and five-year implementations; define minimal fixes | Luna / field_triage | Complete | collectors/smcolab_extended.py uses Yahoo 5-minute closes for four-hour return with no baseline-gap check; lifetime cache cannot expire five-year extremes |
 | Correct outdated status documentation | Luna / field_triage | Complete | Change #10 merged as 85822b4089d322db0060e98313179776f5727619, docs only, read back verified |
-| Implement agreed bounded calculations | Luna / run_verification; Sol review | Four-hour check in progress; five-year cache queued | Reuse existing intraday bars, same-day regular-session endpoint, baseline no older than target minus 5 minutes, missing/status otherwise; tests and timestamps required |
+| Implement agreed bounded calculations | Luna / run_verification; Sol review | Four-hour fix applied and tested; five-year cache queued | Change #11 merged at 7850525152e8f3dd29e5f2b3b463c148e0e306e7; nine focused tests pass. Source records calendar session and completed close times. Full snapshot check pending |
 | Resolve difficult ownership/share-class/financial definitions | Sol with Luna evidence | Queued | General rule plus sample evidence; unresolved blockers explicit |
-| Final scheduled validation and checkpoint | Luna evidence / Sol review | Queued | Full new snapshot and final unresolved list |
+| Final scheduled validation and checkpoint | Luna evidence / Sol review | Automatic check scheduled October 7 at 17:15 America/Chicago | Verify new full evening snapshot, Gemini statuses/evidence and four-hour values/status/timestamps. If no snapshot exists, record cause and stop rather than repeat indefinitely |
 
 Do not mark queued work complete without saved evidence. Update this queue after each task.
+
+## Next automatic verification
+
+The next true evening cron is October 7 at 16:30 America/Chicago (21:30Z); Actions may delay it. Auto-dispatch accepts evening 16:15–17:15 Chicago. A one-time verification task is scheduled for 17:15 Chicago, using one bounded Luna evidence worker. Check four-hour status/value/endpoints/baseline gaps in addition to Gemini statuses/evidence. Do not manually rerun full collection or rewrite existing snapshots.
+
+Group 1 recovery and status correction are complete. Group 2 bounded four-hour repair is applied. Five-year rolling cache migration, ownership/share-class/financial definitions, Trades, backtest replay and broad live-validation gaps remain in the queue; none is claimed complete.
