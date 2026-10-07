@@ -104,10 +104,9 @@ def _gemini_digests(
         "headlines provided. You have headlines and links, not article text: do not imply "
         "you read the linked articles, add outside facts, forecasts, sentiment, or investment "
         "advice. Keep the evidence ID for each supported statement in brackets, such as "
-        "[XYZ-1]. Return a JSON object with a \\"digests\\" array; each item has "
-        "\\"ticker\\" and \\"digest\\" string keys. Omit a ticker if its headlines do not "
-        "support a useful summary.\\n\\n"
-        f"Headline evidence JSON:\\n{data}"
+        "[XYZ-1]. Return JSON with a digests array; each item has ticker and digest string "
+        "keys. Omit a ticker if its headlines do not support a useful summary.\n\n"
+        f"Headline evidence JSON:\n{data}"
     )
     response = requests.post(
         GEMINI_URL,
