@@ -6,6 +6,18 @@ Recovered baseline inspected at ee7dd8a3bc1285538bbe835dd1edbeda13cad58f.
 Four-hour fix applied at 7850525152e8f3dd29e5f2b3b463c148e0e306e7.
 This is a recovery checkpoint, not proof every field is independently validated.
 
+## Current priority — October 7 acceptance batch
+
+This section and docs/LOCKED_FIELDS_2026-10-04.md supersede older unresolved-field lists below and in historical reports.
+
+- Market Cap is accepted for its screening purpose; minor differences are tolerated. No separate perfection task.
+- Batch 1 closed five fields using already saved source comparisons: EPS Growth This Year 55/58; EPS Next Q 56/58; EPS Growth Quarter Over Quarter 51/52 (reported quarterly year-over-year growth despite legacy header); Beta 252/266 within 0.05; After-Hours Change 9/10 within 0.004 percentage point. No fresh provider requests or repeated tests were needed.
+- Known source-date, fiscal-period and minority-value exceptions remain disclosed in the lock and original reports; they do not keep these fields open for ordinary daily use. Current estimates must not be used as historical consensus.
+- Quick Ratio parked: the saved 13/13 passing sample validates only eligible SEC fallback candidates, not most existing values. Other failed candidate repairs are not treated as defects in retained accepted providers.
+- User confirmed rolling five-year high/low and percent distances, replacing lifetime measurements. Implementation underway in a separate Luna worker; not yet claimed applied.
+- Work in batches of five; save results after each completed task. Set difficult tasks aside and continue. User-facing reports show only newly accepted/fixed fields and current blockers, never repeat the entire backlog unless requested.
+- Sole immediate automation blocker is the output push conflict recorded below. Do not claim an unavailable October 7 CSV was validated.
+
 ## Operating instructions for every future worker
 
 - Read this file and docs/CONVERSATION_SETUP.md first.
@@ -37,7 +49,7 @@ This is a recovery checkpoint, not proof every field is independently validated.
 
 ### Accepted for daily use; preserve
 
-Shares Float; Short Interest; Short Float; Short Ratio; EPS Surprise; Revenue Surprise % (notes also call it Revenue Surprise); Gross Margin; Operating Margin; EV/EBITDA; Analyst Recom (notes call it Analyst Recommendation); Performance (Week), Performance (Month), Performance (Quarter), Performance (Half Year), Performance (YTD), Performance (Year); After-Hours Close; Market Cap for ordinary cases.
+Shares Float; Short Interest; Short Float; Short Ratio; EPS Surprise; Revenue Surprise % (notes also call it Revenue Surprise); Gross Margin; Operating Margin; EV/EBITDA; Analyst Recom (notes call it Analyst Recommendation); Performance (Week), Performance (Month), Performance (Quarter), Performance (Half Year), Performance (YTD), Performance (Year); After-Hours Close; Market Cap; EPS Growth This Year; EPS Next Q; EPS Growth Quarter Over Quarter; Beta; After-Hours Change.
 Authority: docs/LOCKED_FIELDS_2026-10-04.md.
 Acceptance means close enough in tested comparisons, not every ticker verified.
 
@@ -52,12 +64,10 @@ Core Price, Change, Volume, Average Volume, Relative Volume, Gap, Average True R
 ### Partly working or still under review
 
 - Performance (4 Hours): guarded completed-bar calculation is now applied (change #11, 7850525152e8f3dd29e5f2b3b463c148e0e306e7). Reuses Yahoo 5-minute bars within the target NYSE calendar session, compares completed close timestamps four hours apart with at most five minutes baseline staleness, and excludes unfinished/after-hours bars and invalid prices. Adds Performance (4 Hours) Status, Performance (4 Hours) Endpoint Timestamp and Performance (4 Hours) Baseline Timestamp. Nine focused production-helper tests plus syntax passed; ten adjacent collector tests passed during development. Full scheduled snapshot and broad provider comparison remain unverified. No extra four-hour scheduled price downloads were added.
-- Beta: prior export 279/281; definition remains unverified.
-- Shares Outstanding / Market Cap exceptions / Float %: general share-class reconciliation required, never per-ticker hand correction.
-- EPS Growth This Year, EPS Growth Quarter Over Quarter, EPS Next Q: October 1 TradingView integration provides values and sample checks; unknown source dates and next-quarter period alignment remain unverified. Earlier "no free source" statements are stale.
+- Shares Outstanding / Float %: general denominator issues remain. Market Cap is accepted for screening by the user's October 7 instruction; minor share-class/vendor differences are no longer an open task.
 - Quick Ratio: SEC fallback exists; review current implementation/evidence before labeling it empty.
 - LT Debt/Equity: prior export 36/281; input coverage and definition unresolved.
-- After-Hours Change / After-Hours Volume: prior export 280/281 and 225/281; times, coverage and definition need checking.
+- After-Hours Volume: prior export 225/281; saved SIP trial 10/10 within 1%, but broader coverage remains to review. After-Hours Change is accepted; do not reopen over its recorded outlier.
 - All-Time High / From All-Time High % / All-Time Low / From All-Time Low %: populated; agreed replacement is clearly labeled five-year ranges, with split/reorganization and small-baseline handling.
 - News Title / News URL / News Published At / News Title 2 / News Title 3: prior coverage 88/281, 88/281, 88/281, 33/281, 11/281. Source-limited coverage is distinct from pipeline failure.
 - Insider Ownership / Institutional Ownership: values exist; bases and aggregation not fully validated.
@@ -99,7 +109,7 @@ Do not mark queued work complete without saved evidence. Update this queue after
 
 The next true evening cron is October 7 at 16:30 America/Chicago (21:30Z); Actions may delay it. Auto-dispatch accepts evening 16:15–17:15 Chicago. A one-time verification task is scheduled for 17:15 Chicago, using one bounded Luna evidence worker. Check four-hour status/value/endpoints/baseline gaps in addition to Gemini statuses/evidence. Do not manually rerun full collection or rewrite existing snapshots.
 
-Group 1 recovery and status correction are complete. Group 2 bounded four-hour repair is applied. Five-year rolling cache migration, ownership/share-class/financial definitions, Trades, backtest replay and broad live-validation gaps remain in the queue; none is claimed complete.
+Group 1 recovery and status correction are complete. Group 2 bounded four-hour repair is applied. Five-year rolling cache migration, remaining ownership/share-count/financial tasks, Trades, backtest replay and full-run validation remain in the queue; none is claimed complete.
 
 ## Evening verification checkpoint — October 7, 2026
 
