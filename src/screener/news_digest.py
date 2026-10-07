@@ -161,6 +161,8 @@ def enrich_news_frame(
     for column in columns:
         if column not in out.columns:
             out[column] = ""
+        else:
+            out[column] = out[column].astype("object")
     if "Ticker" not in out.columns:
         out["News Status"] = "TICKER_COLUMN_MISSING"
         out["Daily Digest AI Status"] = "SKIPPED"
