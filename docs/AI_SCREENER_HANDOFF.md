@@ -1,0 +1,95 @@
+# AI Screener handoff and task queue
+
+Updated: 2026-10-07 (America/Chicago).
+Repository: thedukeryan/AI-Screener-.
+Production code inspected at ee7dd8a3bc1285538bbe835dd1edbeda13cad58f.
+This is a recovery checkpoint, not proof every field is independently validated.
+
+## Operating instructions for every future worker
+
+- Read this file and docs/CONVERSATION_SETUP.md first.
+- Preserve frozen strategies, morning/evening separation and immutable snapshots.
+- Daily operation must not require Finviz. No ticker-specific value overrides.
+- Preserve accepted fields; only reopen a proven general source/calculation defect.
+- Use GPT-6 Luna for bounded evidence collection, tests and precisely specified implementation.
+- Use GPT-6.1 Sol for ambiguous definitions, prioritization and final review.
+- Two independent Luna workers initially; do not give both workers the same task or file edits.
+- Short task briefs and compact results; do not copy complete chat history or print full API/log payloads.
+- Give progress updates during active work, about every minute when possible.
+- Save each finished task's code, validation and next step to GitHub before moving on.
+- One diagnosed retry per failed operation. Record persistent blockers and continue independent work.
+- Do not repeat passed checks unless code changed, a check failed, or a new concern warrants it.
+- Never treat field coverage, a successful workflow, or mocked tests as proof of field accuracy.
+- Unknown values remain missing; report source status rather than fabricate a value.
+- Concurrent existing conversations must not independently edit the same production files.
+
+## Verified recovered changes
+
+- Change #2 is applied: Float % checks reject impossible values and SEC insider transactions respect filing/as-of dates and the 180-day window. Trades candidate was removed; amendment deduplication was deferred to avoid dropping legitimate matching rows.
+- Changes #3–#9 are applied. Gemini now summarizes the collector's existing dated headlines in the optional evening path; later changes replaced reliance on a separate Alpha Vantage article set.
+- Small live Gemini smoke runs 37597474961 and 37597520382 succeeded on October 7. This verifies those samples, not a complete new scheduled snapshot.
+- The October 6 full CSV (281 rows) predates Gemini changes. Its SKIPPED digest status does not establish that the updated path is broken.
+- The default-branch docs/FIELD_STATUS_2026-10-07.md still says Gemini is draft. Documentation correction #10 is saved on branch docs/update-field-status-gemini-2026-10-07 and was open at last check.
+- No complete original transcript is available here. Unsaved local/chat-only work may still be missing. Do not pretend it was recovered.
+
+## Field status
+
+### Accepted for daily use; preserve
+
+Shares Float; Short Interest; Short Float; Short Ratio; EPS Surprise; Revenue Surprise % (notes also call it Revenue Surprise); Gross Margin; Operating Margin; EV/EBITDA; Analyst Recom (notes call it Analyst Recommendation); Performance (Week), Performance (Month), Performance (Quarter), Performance (Half Year), Performance (YTD), Performance (Year); After-Hours Close; Market Cap for ordinary cases.
+Authority: docs/LOCKED_FIELDS_2026-10-04.md.
+Acceptance means close enough in tested comparisons, not every ticker verified.
+
+Core Price, Change, Volume, Average Volume, Relative Volume, Gap, Average True Range, moving averages and 52-week ranges are reported broadly populated in the prior export; this recovery pass has not independently revalidated their definitions.
+
+### Completed but not fully validated
+
+- Daily Digest / News Evidence JSON / Daily Digest AI Status: Gemini implementation and bounded live sample checks complete; first post-change full scheduled snapshot still needs evidence.
+- Float %: impossible-value guard complete; share-class/share-count denominator correctness unresolved.
+- SEC insider dates: filtering complete; ownership-change estimates and aggregation unresolved.
+
+### Partly working or still under review
+
+- Performance (4 Hours): old CSV populated 281/281, but consistent four-hour window not validated. User agreed to actual prices four hours apart; define endpoints and session behavior before implementation.
+- Beta: prior export 279/281; definition remains unverified.
+- Shares Outstanding / Market Cap exceptions / Float %: general share-class reconciliation required, never per-ticker hand correction.
+- EPS Growth This Year, EPS Growth Quarter Over Quarter, EPS Next Q: October 1 TradingView integration provides values and sample checks; unknown source dates and next-quarter period alignment remain unverified. Earlier "no free source" statements are stale.
+- Quick Ratio: SEC fallback exists; review current implementation/evidence before labeling it empty.
+- LT Debt/Equity: prior export 36/281; input coverage and definition unresolved.
+- After-Hours Change / After-Hours Volume: prior export 280/281 and 225/281; times, coverage and definition need checking.
+- All-Time High / From All-Time High % / All-Time Low / From All-Time Low %: populated; agreed replacement is clearly labeled five-year ranges, with split/reorganization and small-baseline handling.
+- News Title / News URL / News Published At / News Title 2 / News Title 3: prior coverage 88/281, 88/281, 88/281, 33/281, 11/281. Source-limited coverage is distinct from pipeline failure.
+- Insider Ownership / Institutional Ownership: values exist; bases and aggregation not fully validated.
+- Institutional Transactions % Est: prior export 37/281; quarter alignment unresolved.
+
+### Empty or no validated dependable implementation
+
+- Trades: prior export 0/281; rejected Alpaca candidate must not be restored without evidence.
+- Insider Transactions % Est / Insider Transactions % Basis: prior export 0/281.
+- Latest insider transaction date/type/name/relation: reported empty in prior export; exact output names must be read from current schema before implementation.
+- Insider 180-day counts/shares/value: data reported for only 7/281; exact names and coverage require current schema.
+- News Status: blank in pre-change export; assess post-change export before repairing.
+
+## Retained validation and rejected approaches
+
+- docs/TESTED_FIELD_ENRICHMENT_2026-10-01.md: float 60/60; revenue surprise 58/58 comparable; annual EPS growth 55/58; EPS surprise 54/58; Short Float 60/60; Short Ratio 59/60 within 5%; EPS Next Q 56/58; quarterly EPS growth 51/52; gross margin 56/56; operating margin 58/60; EV/EBITDA 42/45.
+- Two bank operating-margin replacements withheld after failed comparisons.
+- docs/FIELD_FIX_VERIFICATION_2026-09-30.md: 10 regression tests passed; source requests bounded; fixes include YTD baseline, debt/equity units, SEC TTM sales and news/date filtering.
+- Nasdaq after-hours volume replacement rejected because source volumes did not establish equivalence.
+- Do not tune conflicting providers to force a Finviz match.
+- A successful workflow that has no scheduled task due or skips a duplicate snapshot is not end-to-end validation.
+- 68-date historical archive reported in saved artifacts: 48 development / 10 validation / 10 blind. GitHub replay unfinished; archive itself not retrieved during this checkpoint.
+
+## Assigned queue
+
+| Task | Model/owner | Status | Completion evidence |
+|---|---|---|---|
+| Recover shared checkpoint and task rules | Sol / coordinator | In progress | This file committed and read back |
+| Verify new evening snapshot and Gemini/status fields | Luna / run_verification | In progress (read only) | Run/date, actual CSV/log counts, clear pass/gap |
+| Inspect four-hour and five-year implementations; define minimal fixes | Luna / field_triage | In progress (read only) | Exact paths/current logic/specification |
+| Correct outdated status documentation | Luna, assigned after evidence | Queued | Saved accurate doc; preserve existing correction |
+| Implement agreed bounded calculations | Luna after Sol specifies rules | Queued | Targeted code changes and meaningful regression checks |
+| Resolve difficult ownership/share-class/financial definitions | Sol with Luna evidence | Queued | General rule plus sample evidence; unresolved blockers explicit |
+| Final scheduled validation and checkpoint | Luna evidence / Sol review | Queued | Full new snapshot and final unresolved list |
+
+Do not mark queued work complete without saved evidence. Update this queue after each task.
