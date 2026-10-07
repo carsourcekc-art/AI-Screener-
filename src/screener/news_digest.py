@@ -59,7 +59,7 @@ def _headline_records(row: pd.Series, symbol: str, now: datetime) -> list[dict[s
     records = []
     for slot in range(1, MAX_ARTICLES_PER_TICKER + 1):
         suffix = "" if slot == 1 else f" {slot}"
-        title = re.sub(r"\\s+", " ", str(row.get(f"News Title{suffix}") or "")).strip()
+        title = re.sub(r"\s+", " ", str(row.get(f"News Title{suffix}") or "")).strip()
         url = str(row.get(f"News URL{suffix}") or "").strip()
         date_column = "News Published At" if slot == 1 else f"News Published At {slot}"
         published = _published(row.get(date_column))
@@ -104,9 +104,9 @@ def _gemini_digests(
         "headlines provided. You have headlines and links, not article text: do not imply "
         "you read the linked articles, add outside facts, forecasts, sentiment, or investment "
         "advice. Keep the evidence ID for each supported statement in brackets, such as "
-        "[XYZ-1]. Return JSON only in this shape: "
-        "{\\"digests\\":[{\\"ticker\\":\\"XYZ\\",\\"digest\\":\\"...\\"}]}. "
-        "Omit a ticker if its headlines do not support a useful summary.\\n\\n"
+        "[XYZ-1]. Return a JSON object with a \\"digests\\" array; each item has "
+        "\\"ticker\\" and \\"digest\\" string keys. Omit a ticker if its headlines do not "
+        "support a useful summary.\\n\\n"
         f"Headline evidence JSON:\\n{data}"
     )
     response = requests.post(
@@ -134,8 +134,8 @@ def _gemini_digests(
         if not isinstance(entry, dict):
             continue
         symbol = _ticker(entry.get("ticker"))
-        digest = re.sub(r"\\s+", " ", str(entry.get("digest") or "")).strip()
-        citations = set(re.findall(r"\\[([^\\[\\]\\s]+)\\]", digest))
+        digest = re.sub(r"\s+", " ", str(entry.get("digest") or "")).strip()
+        citations = set(re.findall(r"\[([^\[\]\s]+)\]", digest))
         if symbol in valid and digest and citations and citations.issubset(valid_evidence[symbol]):
             digests[symbol] = digest[:800]
     if not digests:
