@@ -54,9 +54,13 @@ def _published(value: Any) -> datetime | None:
         return None
 
 
-def _records(feed: list[dict[str, Any]], symbols: set[str], now: datetime) -> dict[str, list[dict[str, Any]]]:
+def _records(
+    feed: list[dict[str, Any]], symbols: set[str], now: datetime
+) -> tuple[dict[str, list[dict[str, Any]]], dict[str, dict[str, int]]]:
     result: dict[str, list[dict[str, Any]]] = {symbol: [] for symbol in symbols}
     for item in feed:
+        if not isinstance(item, dict):
+            continue
         published = _published(item.get("time_published"))
         title = re.sub(r"\s+", " ", str(item.get("title") or "")).strip()
         url = str(item.get("url") or "").strip()
@@ -65,6 +69,8 @@ def _records(feed: list[dict[str, Any]], symbols: set[str], now: datetime) -> di
         if not now - LOOKBACK <= published <= now + timedelta(minutes=5):
             continue
         for sentiment in item.get("ticker_sentiment") or []:
+            if not isinstance(sentiment, dict):
+                continue
             symbol = _ticker(sentiment.get("ticker"))
             if symbol not in result:
                 continue
@@ -78,7 +84,6 @@ def _records(feed: list[dict[str, Any]], symbols: set[str], now: datetime) -> di
             if any(record["url"] == url for record in records):
                 continue
             records.append({
-                "evidence_id": f"{symbol}-{len(records) + 1}",
                 "title": title,
                 "url": url,
                 "published_at_utc": published.isoformat(),
@@ -87,10 +92,20 @@ def _records(feed: list[dict[str, Any]], symbols: set[str], now: datetime) -> di
                 "relevance_score": relevance,
                 "sentiment": str(sentiment.get("ticker_sentiment_label") or ""),
             })
-    for records in result.values():
+    counts: dict[str, dict[str, int]] = {}
+    for symbol, records in result.items():
         records.sort(key=lambda record: record["published_at_utc"], reverse=True)
+        counts[symbol] = {
+            "lookback": len(records),
+            "24h": sum(
+                now - datetime.fromisoformat(record["published_at_utc"]) <= timedelta(hours=24)
+                for record in records
+            ),
+        }
         del records[MAX_ARTICLES_PER_TICKER:]
-    return result
+        for index, record in enumerate(records, start=1):
+            record["evidence_id"] = f"{symbol}-{index}"
+    return result, counts
 
 
 def _gemini_digests(records: dict[str, list[dict[str, Any]]], api_key: str) -> tuple[dict[str, str], str]:
@@ -127,12 +142,19 @@ def _gemini_digests(records: dict[str, list[dict[str, Any]]], api_key: str) -> t
     parsed = json.loads(text)
     digests: dict[str, str] = {}
     valid = {symbol for symbol, _ in grouped}
+    valid_evidence = {
+        symbol: {article["evidence_id"] for article in articles}
+        for symbol, articles in grouped
+    }
     for entry in parsed.get("digests", []):
         symbol = _ticker(entry.get("ticker"))
         digest = re.sub(r"\s+", " ", str(entry.get("digest") or "")).strip()
-        if symbol in valid and digest:
+        citations = set(re.findall(r"\[([^\[\]\s]+)\]", digest))
+        if symbol in valid and digest and citations and citations.issubset(valid_evidence[symbol]):
             digests[symbol] = digest[:800]
-    return digests, "OK"
+    if not digests:
+        return {}, "NO_VALID_DIGESTS"
+    return digests, "OK" if len(digests) == len(grouped) else "PARTIAL"
 
 
 def enrich_news_frame(
@@ -149,7 +171,7 @@ def enrich_news_frame(
     """
     out = frame.copy()
     columns = [
-        "News Status", "News Evidence JSON", "Daily Digest AI Status",
+        "News Status", "News AV Status", "News Evidence JSON", "Daily Digest AI Status",
         "News Count 24H", "News Count Lookback", "News Source Method",
         "News Time", "News Title", "News Title 2", "News Title 3",
         "News URL", "News URL 2", "News URL 3", "News Published At",
@@ -157,13 +179,13 @@ def enrich_news_frame(
     ]
     for column in columns:
         if column not in out.columns:
-            out[column] = "" if column.endswith(("Status", "JSON", "Method", "Time", "Title", "URL", "Published At", "Digest")) else 0
+            out[column] = 0 if column in ("News Count 24H", "News Count Lookback") else ""
     if "Ticker" not in out.columns:
         out["News Status"] = "TICKER_COLUMN_MISSING"
         out["Daily Digest AI Status"] = "SKIPPED"
         return out
     if not alpha_key:
-        out["News Status"] = out["News Status"].fillna("").replace("", "ALPHA_VANTAGE_KEY_MISSING")
+        out["News AV Status"] = out["News AV Status"].fillna("").replace("", "ALPHA_VANTAGE_KEY_MISSING")
         out["Daily Digest AI Status"] = out["Daily Digest AI Status"].fillna("").replace("", "SKIPPED")
         return out
 
@@ -183,12 +205,12 @@ def enrich_news_frame(
             raise ValueError("invalid_news_response")
     except Exception as exc:
         status = f"ALPHA_VANTAGE_ERROR_{getattr(getattr(exc, 'response', None), 'status_code', 'REQUEST')}"
-        out["News Status"] = out["News Status"].fillna("").replace("", status)
+        out["News AV Status"] = out["News AV Status"].fillna("").replace("", status)
         out["Daily Digest AI Status"] = out["Daily Digest AI Status"].fillna("").replace("", "SKIPPED")
         return out
 
     symbols = {_ticker(value) for value in out["Ticker"].tolist() if _ticker(value)}
-    records = _records(feed, symbols, now)
+    records, counts = _records(feed, symbols, now)
     ai_status = "GEMINI_API_KEY_MISSING" if not gemini_key else "NO_QUALIFYING_NEWS"
     digests: dict[str, str] = {}
     if gemini_key and any(records.values()):
@@ -200,14 +222,18 @@ def enrich_news_frame(
 
     for index, row in out.iterrows():
         symbol = _ticker(row.get("Ticker"))
-        articles = records.get(symbol, [])
-        out.at[index, "News Status"] = "OK" if articles else "NO_QUALIFYING_NEWS"
-        out.at[index, "News Evidence JSON"] = json.dumps(articles, ensure_ascii=False) if articles else "[]"
-        out.at[index, "News Count Lookback"] = len(articles)
-        out.at[index, "News Count 24H"] = sum(
-            now - datetime.fromisoformat(article["published_at_utc"]) <= timedelta(hours=24)
-            for article in articles
+        has_existing_news = any(
+            not _blank(row.get(column))
+            for column in ("News Title", "News Title 2", "News Title 3", "News URL", "Daily Digest")
         )
+        articles = records.get(symbol, [])
+        av_status = "OK" if counts.get(symbol, {}).get("lookback", 0) else "NO_QUALIFYING_NEWS"
+        out.at[index, "News AV Status"] = av_status
+        if _blank(row.get("News Status")):
+            out.at[index, "News Status"] = "EXISTING_SOURCE" if has_existing_news else av_status
+        out.at[index, "News Evidence JSON"] = json.dumps(articles, ensure_ascii=False) if articles else "[]"
+        out.at[index, "News Count Lookback"] = counts.get(symbol, {}).get("lookback", 0)
+        out.at[index, "News Count 24H"] = counts.get(symbol, {}).get("24h", 0)
         if articles:
             for slot, article in enumerate(articles, start=1):
                 suffix = "" if slot == 1 else f" {slot}"
