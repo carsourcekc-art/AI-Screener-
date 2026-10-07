@@ -118,34 +118,6 @@ def summarize_volume(bars, session_date, cutoff):
             'last_session': str(dates[-1]), 'session_count': 63}
 
 
-def summarize_trade_count(bars, session_date, cutoff):
-    """Return the completed target-session SIP daily bar trade count, if present."""
-    target = pd.Timestamp(session_date).date()
-    cutoff_ts = pd.Timestamp(cutoff)
-    if cutoff_ts.tzinfo is None:
-        cutoff_ts = cutoff_ts.tz_localize('UTC')
-    else:
-        cutoff_ts = cutoff_ts.tz_convert('UTC')
-    eligible = []
-    for bar in bars:
-        try:
-            timestamp = pd.Timestamp(bar['t'])
-            if timestamp.tzinfo is None:
-                timestamp = timestamp.tz_localize('UTC')
-            else:
-                timestamp = timestamp.tz_convert('UTC')
-            day = timestamp.tz_convert('America/New_York').date()
-            count = number(bar.get('n'))
-        except (KeyError, TypeError, ValueError):
-            continue
-        if day == target and timestamp <= cutoff_ts and count is not None and count >= 0:
-            eligible.append((timestamp, count))
-    if not eligible:
-        return None
-    timestamp, count = max(eligible, key=lambda item: item[0])
-    return {'value': int(round(count)), 'bar_timestamp': timestamp.isoformat()}
-
-
 class TestedEnrichment:
     def __init__(self, session_date, cutoff, cache_dir, evidence_dir, *, session=None, budget_seconds=120, market_close=None):
         self.target = pd.Timestamp(session_date).date()
@@ -365,38 +337,12 @@ class TestedEnrichment:
             if complete:
                 for t,bb in bars.items():
                     volume=summarize_volume(bb,self.target,end)
-                    trades=summarize_trade_count(bb,self.target,end)
-                    if volume is not None or trades is not None:
-                        record={'value':volume['value'] if volume else None,
-                                'source':'Alpaca historical SIP daily bars',
-                                'fetched_at':meta['fetched_at'],'source_asof':str(self.target)}
-                        if volume:
-                            record.update({k:v for k,v in volume.items() if k!='value'})
-                        if trades:
-                            record['trade_count']=trades['value']
-                            record['trade_bar_timestamp']=trades['bar_timestamp']
-                        result[t]=record
+                    if volume and volume['value']>0:
+                        result[t]={**volume,'source':'Alpaca historical SIP daily bars',
+                                   'fetched_at':meta['fetched_at'],'source_asof':str(self.target)}
         return result
 
-    def apply_trades(self, frame, market_data):
-        if 'Trades' not in frame:
-            frame['Trades']=float('nan')
-        if 'Trades Source' not in frame:
-            frame['Trades Source']=''
-        for index,row in frame.iterrows():
-            ticker=symbol(row)
-            data=market_data.get(ticker,{})
-            value=number(data.get('trade_count'))
-            meta={**data,'source':'Alpaca historical SIP daily bars',
-                  'source_field':'n','unit':'trades'}
-            record=self.replace(frame,index,ticker,'Trades',value,meta,
-                                'alpaca_sip_daily_bar_trade_count_v1',
-                                status='OK' if value is not None else 'MISSING_TRADE_COUNT')
-            if record['used_candidate']:
-                frame.loc[index,'Trades Source']='Alpaca SIP daily bar trade count'
-        return frame
-
-    def apply_short_interest(self, frame, *, market_data=None):
+    def apply_short_interest(self, frame):
         self.load_finra()
         if not self.short:
             for index,row in frame.iterrows():
@@ -404,7 +350,7 @@ class TestedEnrichment:
                     self.replace(frame,index,symbol(row),field,None,{'source':'FINRA'},'finra_v1')
             return frame
         tickers=[symbol(r) for _,r in frame.iterrows() if symbol(r) in self.short]
-        volumes=market_data if market_data is not None else self.alpaca_volume(tickers)
+        volumes=self.alpaca_volume(tickers)
         for index,row in frame.iterrows():
             t=symbol(row); short=self.short.get(t,{})
             qty=number(short.get('currentShortPositionQuantity'))
