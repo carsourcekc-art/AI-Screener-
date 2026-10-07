@@ -61,7 +61,7 @@ jobs:
         env:
           SEC_CONTACT_EMAIL: michaelmt8665@gmail.com
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
-          ALPHA_VANTAGE: ${{ secrets.ALPHA_VANTAGE }}
+          ALPHA_VANTAGE: ${{ secrets.ALPHAVANTAGE || secrets.ALPHA_VANTAGE }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
@@ -98,4 +98,3 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Automated screener run $(date -u +%F)"
           git push
-
