@@ -86,10 +86,18 @@ def test_existing_digest_and_news_are_not_overwritten(monkeypatch):
 
 
 def test_headlines_without_own_current_date_are_excluded(monkeypatch):
-    def fail(*args, **kwargs):
-        raise AssertionError("no usable dated evidence; Gemini should not be called")
+    captured = {}
 
-    monkeypatch.setattr("screener.news_digest.requests.post", fail)
+    def post(*args, **kwargs):
+        captured["prompt"] = kwargs["json"]["contents"][0]["parts"][0]["text"]
+        return Response({"candidates": [{"content": {"parts": [{
+            "text": json.dumps({"digests": [{
+                "ticker": "ACME",
+                "digest": "The current headline reports results [ACME-1].",
+            }]})
+        }]}}]})
+
+    monkeypatch.setattr("screener.news_digest.requests.post", post)
     frame = pd.DataFrame({
         "Ticker": ["ACME"],
         "News Title": ["Current headline"],
@@ -109,7 +117,9 @@ def test_headlines_without_own_current_date_are_excluded(monkeypatch):
     )
     evidence = json.loads(result.loc[0, "News Evidence JSON"])
     assert [item["title"] for item in evidence] == ["Current headline"]
-    assert result.loc[0, "Daily Digest AI Status"] == "GEMINI_API_KEY_MISSING" or result.loc[0, "Daily Digest AI Status"] == "GEMINI_ERROR"
+    assert "Headline with no date" not in captured["prompt"]
+    assert "Old headline" not in captured["prompt"]
+    assert result.loc[0, "Daily Digest AI Status"] == "OK"
 
 
 def test_gemini_digest_with_invalid_evidence_id_is_rejected(monkeypatch):
