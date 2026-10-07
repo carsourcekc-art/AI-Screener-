@@ -1988,7 +1988,7 @@ def fetch_recent_news(symbol, company_name=None):
         flags.append("Analyst Action")
 
     result["Catalyst Flags"] = ", ".join(flags)
-    result["Daily Digest"] = " | ".join(titles)
+    # Daily Digest is filled later by the optional evidence-only Gemini step.
     result["News Source Method"] = ", ".join(
         dict.fromkeys(methods)
     )
