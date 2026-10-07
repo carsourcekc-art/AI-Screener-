@@ -23,6 +23,14 @@ MAX_GEMINI_TICKERS = 200
 MAX_GEMINI_INPUT_CHARS = 120_000
 
 
+class _AlphaVantageResponseError(Exception):
+    """Provider response category safe to expose in row status values."""
+
+    def __init__(self, category: str) -> None:
+        super().__init__(category)
+        self.category = category
+
+
 def _ticker(value: Any) -> str:
     if value is None:
         return ""
@@ -198,13 +206,30 @@ def enrich_news_frame(
         )
         response.raise_for_status()
         body = response.json()
-        if any(key in body for key in ("Note", "Information", "Error Message")):
-            raise ValueError("provider_limit_or_error")
+        if not isinstance(body, dict):
+            raise _AlphaVantageResponseError("INVALID_RESPONSE")
+        if "Note" in body:
+            raise _AlphaVantageResponseError("RATE_LIMIT")
+        if "Information" in body:
+            raise _AlphaVantageResponseError("INFORMATION")
+        if "Error Message" in body:
+            raise _AlphaVantageResponseError("API_ERROR")
         feed = body.get("feed")
         if not isinstance(feed, list):
-            raise ValueError("invalid_news_response")
+            raise _AlphaVantageResponseError("INVALID_RESPONSE")
     except Exception as exc:
-        status = f"ALPHA_VANTAGE_ERROR_{getattr(getattr(exc, 'response', None), 'status_code', 'REQUEST')}"
+        response_status = getattr(getattr(exc, "response", None), "status_code", None)
+        if response_status is not None:
+            category = str(response_status)
+        elif isinstance(exc, _AlphaVantageResponseError):
+            category = exc.category
+        elif isinstance(exc, requests.Timeout):
+            category = "TIMEOUT"
+        elif isinstance(exc, requests.ConnectionError):
+            category = "CONNECTION"
+        else:
+            category = "REQUEST"
+        status = f"ALPHA_VANTAGE_ERROR_{category}"
         out["News AV Status"] = out["News AV Status"].fillna("").replace("", status)
         out["Daily Digest AI Status"] = out["Daily Digest AI Status"].fillna("").replace("", "SKIPPED")
         return out

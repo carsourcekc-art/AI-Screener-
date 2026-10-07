@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 import json
 
 import pandas as pd
+import requests
 
 from screener.news_digest import enrich_news_frame
 
@@ -98,6 +99,28 @@ def test_gemini_digest_with_invalid_evidence_id_is_rejected(monkeypatch):
     digests, status = _gemini_digests(records, "gemini")
     assert digests == {}
     assert status == "NO_VALID_DIGESTS"
+
+
+
+def test_alpha_vantage_information_response_is_classified_without_exposing_text(monkeypatch):
+    monkeypatch.setattr(
+        "screener.news_digest.requests.get",
+        lambda *a, **k: Response({"Information": "provider response text"}),
+    )
+    result = enrich_news_frame(pd.DataFrame({"Ticker": ["ACME"]}), alpha_key="av")
+
+    assert result.loc[0, "News AV Status"] == "ALPHA_VANTAGE_ERROR_INFORMATION"
+    assert "provider response text" not in result.loc[0, "News AV Status"]
+
+
+def test_alpha_vantage_timeout_has_a_distinct_status(monkeypatch):
+    def timeout(*args, **kwargs):
+        raise requests.Timeout("request timed out")
+
+    monkeypatch.setattr("screener.news_digest.requests.get", timeout)
+    result = enrich_news_frame(pd.DataFrame({"Ticker": ["ACME"]}), alpha_key="av")
+
+    assert result.loc[0, "News AV Status"] == "ALPHA_VANTAGE_ERROR_TIMEOUT"
 
 
 def test_missing_api_keys_are_graceful(monkeypatch):
