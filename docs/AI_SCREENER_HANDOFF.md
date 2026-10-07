@@ -29,7 +29,7 @@ This is a recovery checkpoint, not proof every field is independently validated.
 - Changes #3–#9 are applied. Gemini now summarizes the collector's existing dated headlines in the optional evening path; later changes replaced reliance on a separate Alpha Vantage article set.
 - Small live Gemini smoke runs 37597474961 and 37597520382 succeeded on October 7. This verifies those samples, not a complete new scheduled snapshot.
 - The October 6 full CSV (281 rows) predates Gemini changes. Its SKIPPED digest status does not establish that the updated path is broken.
-- The default-branch docs/FIELD_STATUS_2026-10-07.md still says Gemini is draft. Documentation correction #10 is saved on branch docs/update-field-status-gemini-2026-10-07 and was open at last check.
+- Documentation correction #10 is now merged as 85822b4089d322db0060e98313179776f5727619. The status note correctly records automatic Gemini integration and outstanding full-snapshot validation.
 - No complete original transcript is available here. Unsaved local/chat-only work may still be missing. Do not pretend it was recovered.
 
 ## Field status
@@ -84,11 +84,11 @@ Core Price, Change, Volume, Average Volume, Relative Volume, Gap, Average True R
 
 | Task | Model/owner | Status | Completion evidence |
 |---|---|---|---|
-| Recover shared checkpoint and task rules | Sol / coordinator | In progress | This file committed and read back |
-| Verify new evening snapshot and Gemini/status fields | Luna / run_verification | In progress (read only) | Run/date, actual CSV/log counts, clear pass/gap |
-| Inspect four-hour and five-year implementations; define minimal fixes | Luna / field_triage | In progress (read only) | Exact paths/current logic/specification |
-| Correct outdated status documentation | Luna, assigned after evidence | Queued | Saved accurate doc; preserve existing correction |
-| Implement agreed bounded calculations | Luna after Sol specifies rules | Queued | Targeted code changes and meaningful regression checks |
+| Recover shared checkpoint and task rules | Sol / coordinator | Complete | Initial checkpoint 6826a65635e6deb868c232efa462e104fc4b9b1a committed and read back |
+| Verify new evening snapshot and Gemini/status fields | Luna / run_verification | Inspected; waiting for new full snapshot | Runs 37597224558 skipped duplicate; 37676252108 and 37681456675 had no scheduled task due. Latest full CSV remains October 6 |
+| Inspect four-hour and five-year implementations; define minimal fixes | Luna / field_triage | Complete | collectors/smcolab_extended.py uses Yahoo 5-minute closes for four-hour return with no baseline-gap check; lifetime cache cannot expire five-year extremes |
+| Correct outdated status documentation | Luna / field_triage | Complete | Change #10 merged as 85822b4089d322db0060e98313179776f5727619, docs only, read back verified |
+| Implement agreed bounded calculations | Luna / run_verification; Sol review | Four-hour check in progress; five-year cache queued | Reuse existing intraday bars, same-day regular-session endpoint, baseline no older than target minus 5 minutes, missing/status otherwise; tests and timestamps required |
 | Resolve difficult ownership/share-class/financial definitions | Sol with Luna evidence | Queued | General rule plus sample evidence; unresolved blockers explicit |
 | Final scheduled validation and checkpoint | Luna evidence / Sol review | Queued | Full new snapshot and final unresolved list |
 
