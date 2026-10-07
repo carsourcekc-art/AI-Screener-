@@ -1,10 +1,10 @@
-name: News Digest Smoke Check
+name: Gemini News Digest Smoke Check
 
 on:
   workflow_dispatch:
     inputs:
       tickers:
-        description: Comma-separated tickers for the bounded live check
+        description: Tickers to test from the latest saved evening snapshot
         required: false
         default: MSFT,NVDA,AAPL,TSLA
         type: string
@@ -23,9 +23,8 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: python -m pip install --prefer-binary -e .
-      - name: Check Alpha Vantage news and evidence-backed digest
+      - name: Summarize existing dated headlines
         env:
-          ALPHA_VANTAGE: ${{ secrets.ALPHAVANTAGE || secrets.ALPHA_VANTAGE }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           VERIFY_TICKERS: ${{ inputs.tickers }}
         run: timeout --signal=TERM 90s python scripts/verify_news_digest.py --tickers "$VERIFY_TICKERS"

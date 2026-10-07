@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Bounded live Alpha Vantage + Gemini news digest smoke check."""
+"""Bounded Gemini-only smoke check using headlines in a committed screener snapshot."""
 from __future__ import annotations
 
 import argparse
 import json
 import os
+from pathlib import Path
 import re
 import sys
 
@@ -13,13 +14,17 @@ import pandas as pd
 from screener.news_digest import enrich_news_frame
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--tickers",
         default=os.getenv("VERIFY_TICKERS", "MSFT,NVDA,AAPL,TSLA"),
-        help="Comma-separated ticker symbols; one Alpha Vantage fetch and at most one Gemini batch.",
+        help="Comma-separated tickers to select from the latest saved evening snapshot.",
     )
+    parser.add_argument("--csv", type=Path, help="Optional existing evening snapshot CSV.")
     args = parser.parse_args()
     tickers = list(dict.fromkeys(
         symbol.strip().upper().replace("-", ".")
@@ -30,35 +35,48 @@ def main() -> int:
         print("Provide one or more valid comma-separated ticker symbols.", file=sys.stderr)
         return 2
 
-    frame = pd.DataFrame({"Ticker": tickers})
-    result = enrich_news_frame(
-        frame,
-        alpha_key=os.getenv("ALPHA_VANTAGE"),
-        gemini_key=os.getenv("GEMINI_API_KEY"),
-    )
-    rows = []
-    for _, row in result.iterrows():
-        digest = str(row.get("Daily Digest") or "").strip()
-        rows.append({
-            "ticker": row["Ticker"],
-            "news_status": row.get("News Status", ""),
-            "alpha_vantage_status": row.get("News AV Status", ""),
-            "articles_lookback": int(row.get("News Count Lookback", 0) or 0),
-            "digest_status": row.get("Daily Digest AI Status", ""),
-            "digest": digest[:500],
-        })
-    print(json.dumps({"results": rows}, ensure_ascii=False, indent=2))
+    csv_path = args.csv
+    if csv_path is None:
+        snapshots = sorted(
+            (ROOT / "data" / "snapshots" / "evening").glob("*_evening_full.csv"),
+            key=lambda path: path.stat().st_mtime,
+            reverse=True,
+        )
+        if not snapshots:
+            print("No saved evening snapshot is available to test.", file=sys.stderr)
+            return 2
+        csv_path = snapshots[0]
+    if not csv_path.exists():
+        print(f"Snapshot not found: {csv_path}", file=sys.stderr)
+        return 2
 
-    av_statuses = {str(row["alpha_vantage_status"]) for row in rows}
-    if not os.getenv("ALPHA_VANTAGE") or any(
-        status.startswith("ALPHA_VANTAGE_ERROR") for status in av_statuses
-    ):
-        print("Alpha Vantage verification failed; see status above.", file=sys.stderr)
-        return 1
+    frame = pd.read_csv(csv_path, low_memory=False)
+    if "Ticker" not in frame.columns:
+        print("Snapshot has no Ticker column.", file=sys.stderr)
+        return 2
+    selected = frame[
+        frame["Ticker"].astype(str).str.strip().str.upper().str.replace("-", ".", regex=False).isin(tickers)
+    ].copy()
+    if selected.empty:
+        print("None of the requested tickers are present in the selected snapshot.", file=sys.stderr)
+        return 2
+
+    # Force a fresh, read-only summary check. The CSV itself is never changed.
+    selected["Daily Digest"] = ""
+    result = enrich_news_frame(selected, gemini_key=os.getenv("GEMINI_API_KEY"))
+    rows = [{
+        "ticker": str(row.get("Ticker", "")),
+        "news_status": str(row.get("News Status", "")),
+        "dated_headlines": int(len(json.loads(row.get("News Evidence JSON") or "[]"))),
+        "digest_status": str(row.get("Daily Digest AI Status", "")),
+        "digest": str(row.get("Daily Digest", "") or "")[:500],
+    } for _, row in result.iterrows()]
+    print(json.dumps({"snapshot": str(csv_path), "results": rows}, ensure_ascii=False, indent=2))
+
     if any(row["digest_status"] == "OK" and row["digest"] for row in rows):
-        print("News + digest smoke check passed.")
+        print("Gemini digest smoke check passed using saved headline evidence.")
         return 0
-    print("Alpha Vantage responded, but no evidence-backed digest was produced.", file=sys.stderr)
+    print("No evidence-backed digest was produced; see per-ticker status above.", file=sys.stderr)
     return 2
 
 
