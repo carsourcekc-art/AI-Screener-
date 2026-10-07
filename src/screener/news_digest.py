@@ -31,6 +31,18 @@ class _AlphaVantageResponseError(Exception):
         self.category = category
 
 
+def _information_category(value: Any) -> str:
+    """Classify common Alpha Vantage information responses without exposing their text."""
+    message = str(value).casefold()
+    if ("invalid" in message or "not valid" in message) and ("key" in message or "apikey" in message):
+        return "KEY_REJECTED"
+    if any(term in message for term in ("premium", "subscription", "plan restriction", "upgrade")):
+        return "PLAN_ACCESS"
+    if any(term in message for term in ("rate limit", "per minute", "per day", "frequency", "call limit")):
+        return "RATE_LIMIT"
+    return "INFORMATION"
+
+
 def _ticker(value: Any) -> str:
     if value is None:
         return ""
@@ -211,7 +223,7 @@ def enrich_news_frame(
         if "Note" in body:
             raise _AlphaVantageResponseError("RATE_LIMIT")
         if "Information" in body:
-            raise _AlphaVantageResponseError("INFORMATION")
+            raise _AlphaVantageResponseError(_information_category(body["Information"]))
         if "Error Message" in body:
             raise _AlphaVantageResponseError("API_ERROR")
         feed = body.get("feed")
