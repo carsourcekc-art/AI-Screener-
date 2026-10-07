@@ -14,9 +14,9 @@ This section and docs/LOCKED_FIELDS_2026-10-04.md supersede older unresolved-fie
 - Batch 1 closed five fields using already saved source comparisons: EPS Growth This Year 55/58; EPS Next Q 56/58; EPS Growth Quarter Over Quarter 51/52 (reported quarterly year-over-year growth despite legacy header); Beta 252/266 within 0.05; After-Hours Change 9/10 within 0.004 percentage point. No fresh provider requests or repeated tests were needed.
 - Known source-date, fiscal-period and minority-value exceptions remain disclosed in the lock and original reports; they do not keep these fields open for ordinary daily use. Current estimates must not be used as historical consensus.
 - Quick Ratio parked: the saved 13/13 passing sample validates only eligible SEC fallback candidates, not most existing values. Other failed candidate repairs are not treated as defects in retained accepted providers.
-- User confirmed rolling five-year high/low and percent distances, replacing lifetime measurements. Implementation underway in a separate Luna worker; not yet claimed applied.
+- Five-year high/low and percent-distance implementation is complete and saved with this checkpoint. Dedicated date/schema cache rejects lifetime or prior-session extremes; explicit historical request window ends at the snapshot date. Legacy four headers remain compatible, with period/extreme-date metadata. Fourteen collector tests and nine unchanged four-hour tests pass. Live full-snapshot confirmation remains separate, not an unfinished calculation task. See docs/FIVE_YEAR_RANGES.md.
 - Work in batches of five; save results after each completed task. Set difficult tasks aside and continue. User-facing reports show only newly accepted/fixed fields and current blockers, never repeat the entire backlog unless requested.
-- Sole immediate automation blocker is the output push conflict recorded below. Do not claim an unavailable October 7 CSV was validated.
+- Output-save fix is applied with this checkpoint: always back up generated data/outputs/state as a 30-day Actions artifact; commit only after successful prior steps; fetch/rebase before non-force push, with one race retry. Same-file conflicts stop rather than overwrite. Local git simulations passed concurrent documentation and immutable-snapshot conflict cases. October 7's previously lost output is still unavailable; no recovery is claimed. Full automatic validation remains pending.
 
 ## Operating instructions for every future worker
 
@@ -68,7 +68,7 @@ Core Price, Change, Volume, Average Volume, Relative Volume, Gap, Average True R
 - Quick Ratio: SEC fallback exists; review current implementation/evidence before labeling it empty.
 - LT Debt/Equity: prior export 36/281; input coverage and definition unresolved.
 - After-Hours Volume: prior export 225/281; saved SIP trial 10/10 within 1%, but broader coverage remains to review. After-Hours Change is accepted; do not reopen over its recorded outlier.
-- All-Time High / From All-Time High % / All-Time Low / From All-Time Low %: populated; agreed replacement is clearly labeled five-year ranges, with split/reorganization and small-baseline handling.
+- All-Time High / From All-Time High % / All-Time Low / From All-Time Low %: five-year implementation complete and tested. Legacy names retained for consumers; All-Time High/Low Period explicitly labels the rolling window. Dedicated cache, snapshot-boundary requests, positive finite prices and available short-listing history are implemented. Full-run source confirmation pending.
 - News Title / News URL / News Published At / News Title 2 / News Title 3: prior coverage 88/281, 88/281, 88/281, 33/281, 11/281. Source-limited coverage is distinct from pipeline failure.
 - Insider Ownership / Institutional Ownership: values exist; bases and aggregation not fully validated.
 - Institutional Transactions % Est: prior export 37/281; quarter alignment unresolved.
@@ -99,7 +99,7 @@ Core Price, Change, Volume, Average Volume, Relative Volume, Gap, Average True R
 | Verify new evening snapshot and Gemini/status fields | Luna / run_verification; Sol review | Blocked: October 7 collection was not saved remotely | Run 37689072212 completed collection but its output push was rejected; no artifact exists. Latest accessible full CSV remains October 6. Counts and four-hour row validation unavailable |
 | Inspect four-hour and five-year implementations; define minimal fixes | Luna / field_triage | Complete | collectors/smcolab_extended.py uses Yahoo 5-minute closes for four-hour return with no baseline-gap check; lifetime cache cannot expire five-year extremes |
 | Correct outdated status documentation | Luna / field_triage | Complete | Change #10 merged as 85822b4089d322db0060e98313179776f5727619, docs only, read back verified |
-| Implement agreed bounded calculations | Luna / run_verification; Sol review | Four-hour fix applied and tested; five-year cache queued | Change #11 merged at 7850525152e8f3dd29e5f2b3b463c148e0e306e7; nine focused tests pass. Source records calendar session and completed close times. Full snapshot check pending |
+| Implement agreed bounded calculations | Luna / run_verification; Sol review | Four-hour and five-year fixes applied and tested | Change #11 merged at 7850525152e8f3dd29e5f2b3b463c148e0e306e7; nine focused tests pass. Source records calendar session and completed close times. Full snapshot check pending; five-year ranges and date/schema cache added in October 7 batch, 14 collector tests passed |
 | Resolve difficult ownership/share-class/financial definitions | Sol with Luna evidence | Queued | General rule plus sample evidence; unresolved blockers explicit |
 | Final scheduled validation and checkpoint | Luna evidence / Sol review | Bounded check completed; full validation blocked | October 7 check recorded run 37689072212 save failure and unavailable new CSV. No collection rerun or replacement automation; see verification checkpoint below |
 
@@ -109,7 +109,7 @@ Do not mark queued work complete without saved evidence. Update this queue after
 
 The next true evening cron is October 7 at 16:30 America/Chicago (21:30Z); Actions may delay it. Auto-dispatch accepts evening 16:15–17:15 Chicago. A one-time verification task is scheduled for 17:15 Chicago, using one bounded Luna evidence worker. Check four-hour status/value/endpoints/baseline gaps in addition to Gemini statuses/evidence. Do not manually rerun full collection or rewrite existing snapshots.
 
-Group 1 recovery and status correction are complete. Group 2 bounded four-hour repair is applied. Five-year rolling cache migration, remaining ownership/share-count/financial tasks, Trades, backtest replay and full-run validation remain in the queue; none is claimed complete.
+Group 1 recovery and status correction are complete. Group 2 bounded four-hour repair is applied. Remaining ownership/share-count/financial tasks, Trades, backtest replay and full-run validation remain in the queue; none is claimed complete.
 
 ## Evening verification checkpoint — October 7, 2026
 
@@ -129,3 +129,11 @@ Checked at 22:12 UTC (17:12 America/Chicago); one bounded GPT-6 Luna evidence wo
 | Performance (4 Hours) Endpoint Timestamp / Baseline Timestamp | Unable to check completed regular-session prices, same-session timestamps, 240–245-minute intervals or useful missing-value statuses without the new CSV |
 
 Remaining blocker: recover/preserve the October 7 output if obtainable without replacing its immutable contents, and resolve the output-save conflict in the build conversation before claiming reliable automatic operation. Then verify an accessible new full scheduled evening CSV and its exact status counts/timestamps. This check stopped without collection reruns, provider downloads, repeated retries or a new automation. Full Gemini/four-hour validation remains pending; prior tests and accepted fields remain unchanged.
+
+## Batch 1 implementation and saving checkpoint
+
+Five accepted fields and Market Cap are locked in the acceptance register. Five-year ranges and the output-save repair are published atomically with this checkpoint. No full collection was manually rerun; the existing workflow may start its normal push-triggered verification/bootstrap path. Frozen strategies and existing snapshots were not changed.
+
+Tests: 14 actual collector-function/source-sample tests, 9 adjacent four-hour tests, collector compilation, workflow YAML parse, and 2 local git save-race scenarios passed. The git test script is tests/test_git_save_race.sh. No new live Yahoo or full-universe comparison was performed. Unknown live behavior remains a verification task rather than reopening completed code or accepted fields.
+
+Next batch candidates: Quick Ratio, Total Debt/Equity, After-Hours Volume, Float %, Shares Outstanding. Park candidates lacking adequate saved evidence; prioritize accessible full-run verification of news and four-hour timestamps when output becomes available.

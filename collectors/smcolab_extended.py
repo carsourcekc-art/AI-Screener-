@@ -311,7 +311,7 @@ SECTOR_CACHE_FILE = CACHE_DIR / "sector_industry_cache.pkl"
 SELECTED_ENRICHMENT_CACHE_FILE = CACHE_DIR / "selected_enrichment_cache.pkl"
 FMP_EARNINGS_CACHE_FILE = CACHE_DIR / "fmp_earnings_calendar_cache.pkl"
 INSIDER_CACHE_FILE = CACHE_DIR / "insider_form4_cache.pkl"
-ALL_TIME_CACHE_FILE = CACHE_DIR / "all_time_high_low_cache.pkl"
+FIVE_YEAR_CACHE_FILE = CACHE_DIR / "five_year_high_low_cache.pkl"
 ADVANCED_FINVIZ_CACHE_FILE = CACHE_DIR / "advanced_finviz_cache.pkl"
 
 
@@ -5004,7 +5004,7 @@ print(
 # ============================================================
 # ADVANCED FINVIZ-LIKE FIELDS
 # Revenue surprise, institutional transactions, LT debt/equity,
-# 4-hour performance, all-time high/low, and after-hours data.
+# 4-hour performance, five-year high/low, and after-hours data.
 # ============================================================
 
 def _find_col(df, candidates):
@@ -5340,14 +5340,65 @@ for _field in [
 
 
 # ------------------------------------------------------------
-# ALL-TIME HIGH / LOW
+# FIVE-YEAR HIGH / LOW
 # ------------------------------------------------------------
-# Historical extremes never disappear. Compute them once for a ticker,
-# cache them, then update with each new day's high/low.
+# Keep legacy output headers for downstream compatibility. Values now mean
+# split-adjusted daily highs/lows within the rolling five-year window ending
+# on TARGET_DATE; the adjacent period field makes the changed meaning explicit.
 
-all_time_cache = load_pickle_file(
-    ALL_TIME_CACHE_FILE,
-    {},
+def five_year_extremes(frame, as_of):
+    """Return split-adjusted OHLC extremes for the preceding five years."""
+    if frame is None or not isinstance(frame, pd.DataFrame) or frame.empty:
+        return {"high": np.nan, "low": np.nan, "start": np.nan,
+                "end": np.nan, "period": "rolling five years; unavailable"}
+    data = frame.copy()
+    index = pd.to_datetime(data.index, errors="coerce")
+    if getattr(index, "tz", None) is not None:
+        index = index.tz_localize(None)
+    data.index = index
+    data = data.loc[~data.index.isna()]
+    end = pd.Timestamp(as_of).normalize()
+    start = end - pd.DateOffset(years=5)
+    data = data.loc[(data.index.normalize() >= start) &
+                    (data.index.normalize() <= end)]
+    highs = pd.to_numeric(data.get("High", pd.Series(dtype=float)), errors="coerce")
+    lows = pd.to_numeric(data.get("Low", pd.Series(dtype=float)), errors="coerce")
+    highs = highs[ np.isfinite(highs) & (highs > 0) ]
+    lows = lows[ np.isfinite(lows) & (lows > 0) ]
+    high = float(highs.max()) if not highs.empty else np.nan
+    low = float(lows.min()) if not lows.empty else np.nan
+    high_date = highs.idxmax().strftime("%Y-%m-%d") if not highs.empty else np.nan
+    low_date = lows.idxmin().strftime("%Y-%m-%d") if not lows.empty else np.nan
+    first_date = data.index.min().strftime("%Y-%m-%d") if not data.empty else np.nan
+    last_date = data.index.max().strftime("%Y-%m-%d") if not data.empty else np.nan
+    period = (f"rolling five years ({start:%Y-%m-%d} to {end:%Y-%m-%d}); "
+              f"available {first_date} to {last_date}" if not data.empty else
+              f"rolling five years ({start:%Y-%m-%d} to {end:%Y-%m-%d}); unavailable")
+    return {"high": high, "low": low, "high_date": high_date,
+            "low_date": low_date, "start": first_date, "end": last_date,
+            "period": period}
+
+
+def five_year_history_request(as_of):
+    end_date = pd.Timestamp(as_of).normalize()
+    start_date = end_date - pd.DateOffset(years=5)
+    return start_date.strftime("%Y-%m-%d"), (end_date + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+
+
+def five_year_cache_for_date(cache, as_of, schema_version=1):
+    if not isinstance(cache, dict):
+        cache = {}
+    meta = cache.get("__meta__", {})
+    if not isinstance(meta, dict):
+        meta = {}
+    if (meta.get("schema_version") != schema_version or
+            meta.get("target_date") != pd.Timestamp(as_of).strftime("%Y-%m-%d")):
+        return {"__meta__": {"schema_version": schema_version,
+                             "target_date": pd.Timestamp(as_of).strftime("%Y-%m-%d")}}
+    return cache
+
+all_time_cache = five_year_cache_for_date(
+    load_pickle_file(FIVE_YEAR_CACHE_FILE, {}), TARGET_DATE
 )
 
 selected_symbols = (
@@ -5357,13 +5408,11 @@ selected_symbols = (
     .tolist()
 )
 
+# Reuse only data fetched for this exact snapshot date and schema. The
+# dedicated cache prevents migration of the old lifetime extrema file.
 missing_all_time = [
     symbol for symbol in selected_symbols
-    if not (
-        isinstance(all_time_cache.get(symbol), dict) and
-        pd.notna(all_time_cache[symbol].get("All-Time High")) and
-        pd.notna(all_time_cache[symbol].get("All-Time Low"))
-    )
+    if not isinstance(all_time_cache.get(symbol), dict)
 ]
 
 def _extract_symbol_frame(downloaded, symbol):
@@ -5395,7 +5444,7 @@ def _extract_symbol_frame(downloaded, symbol):
 
 if missing_all_time:
     print(
-        f"Building all-time high/low history for "
+        f"Building five-year high/low history for "
         f"{len(missing_all_time):,} uncached tickers..."
     )
 
@@ -5407,15 +5456,18 @@ if missing_all_time:
 
     def fetch_all_time_batch(batch):
         try:
+            history_start, history_end = five_year_history_request(TARGET_DATE)
             hist = yf.download(
                 tickers=batch,
-                period="max",
+                start=history_start,
+                end=history_end,
                 interval="1d",
                 auto_adjust=False,
                 actions=False,
                 threads=True,
                 progress=False,
                 group_by="ticker",
+                timeout=20,
             )
             return batch, hist, None
         except Exception as exc:
@@ -5433,7 +5485,7 @@ if missing_all_time:
         for future in tqdm(
             as_completed(future_map),
             total=len(future_map),
-            desc="Fetching all-time high/low data",
+            desc="Fetching five-year high/low data",
         ):
             batch, hist, error = future.result()
             if error is not None:
@@ -5443,25 +5495,22 @@ if missing_all_time:
                 if frame.empty:
                     continue
 
-                high = pd.to_numeric(
-                    frame.get("High"),
-                    errors="coerce",
-                ).max()
-                low = pd.to_numeric(
-                    frame.get("Low"),
-                    errors="coerce",
-                ).min()
-
-                if pd.notna(high) and pd.notna(low):
+                values = five_year_extremes(frame, TARGET_DATE)
+                if pd.notna(values["high"]) or pd.notna(values["low"]):
                     all_time_cache[symbol] = {
-                        "All-Time High": float(high),
-                        "All-Time Low": float(low),
+                        "All-Time High": values["high"],
+                        "All-Time Low": values["low"],
+                        "All-Time High Date": values.get("high_date"),
+                        "All-Time Low Date": values.get("low_date"),
+                        "period": values["period"],
+                        "schema_version": 1,
+                        "target_date": TARGET_DATE_STR,
                         "updated_at": utc_now_iso(),
-                        "source": "Yahoo max daily history",
+                        "source": "Yahoo 5-year daily history (split-adjusted OHLC)",
                     }
 
             # Preserve completed batches if a later request fails.
-            save_pickle_file(ALL_TIME_CACHE_FILE, all_time_cache)
+            save_pickle_file(FIVE_YEAR_CACHE_FILE, all_time_cache)
 
 all_time_rows = []
 for _, row in result_df.iterrows():
@@ -5471,38 +5520,22 @@ for _, row in result_df.iterrows():
     ath = safe_number(cached.get("All-Time High"))
     atl = safe_number(cached.get("All-Time Low"))
 
-    day_high = safe_number(row.get("High"))
-    day_low = safe_number(row.get("Low"))
-
-    if pd.notna(day_high):
-        ath = day_high if pd.isna(ath) else max(ath, day_high)
-    if pd.notna(day_low):
-        atl = day_low if pd.isna(atl) else min(atl, day_low)
-
-    if pd.notna(ath) and pd.notna(atl):
-        all_time_cache[symbol] = {
-            "All-Time High": float(ath),
-            "All-Time Low": float(atl),
-            "updated_at": utc_now_iso(),
-            "source": cached.get(
-                "source",
-                "Yahoo max daily history",
-            ),
-        }
-
     all_time_rows.append({
         "Yahoo Ticker": symbol,
         "All-Time High": ath,
         "All-Time Low": atl,
+        "All-Time High Date": cached.get("All-Time High Date", np.nan),
+        "All-Time Low Date": cached.get("All-Time Low Date", np.nan),
+        "All-Time High/Low Period": cached.get("period", "rolling five years; unavailable"),
         "All-Time High/Low Source": cached.get(
             "source",
-            "Yahoo max daily history"
-            if pd.notna(ath) else np.nan,
+            "Yahoo 5-year daily history (split-adjusted OHLC)"
+            if pd.notna(ath) or pd.notna(atl) else np.nan,
         ),
     })
 
 save_pickle_file(
-    ALL_TIME_CACHE_FILE,
+    FIVE_YEAR_CACHE_FILE,
     all_time_cache,
 )
 
@@ -5513,13 +5546,15 @@ result_df = result_df.merge(
     how="left",
 )
 
-result_df["From All-Time High %"] = (
-    (result_df["Price"] / result_df["All-Time High"]) - 1
-) * 100.0
-
-result_df["From All-Time Low %"] = (
-    (result_df["Price"] / result_df["All-Time Low"]) - 1
-) * 100.0
+_range_price = pd.to_numeric(result_df["Price"], errors="coerce")
+_range_high = pd.to_numeric(result_df["All-Time High"], errors="coerce")
+_range_low = pd.to_numeric(result_df["All-Time Low"], errors="coerce")
+result_df["From All-Time High %"] = np.where(
+    np.isfinite(_range_high) & (_range_high > 0) & np.isfinite(_range_price),
+    ((_range_price / _range_high) - 1) * 100.0, np.nan)
+result_df["From All-Time Low %"] = np.where(
+    np.isfinite(_range_low) & (_range_low > 0) & np.isfinite(_range_price),
+    ((_range_price / _range_low) - 1) * 100.0, np.nan)
 
 
 def performance_4_hours_from_bars(
@@ -5991,6 +6026,9 @@ primary_columns = [
     "From All-Time High %",
     "All-Time Low",
     "From All-Time Low %",
+    "All-Time High Date",
+    "All-Time Low Date",
+    "All-Time High/Low Period",
     "All-Time High/Low Source",
     "Relative Volume",
     "Volume",

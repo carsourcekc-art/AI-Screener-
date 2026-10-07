@@ -31,6 +31,8 @@ NAMES = {
     'migrate_selected_debt_equity_cache_record', 'verified_yahoo_extended_volume',
     '_sec_fact_date', '_sec_period_days', 'sec_ttm_sales',
     'parse_news_items', 'fetch_recent_news', 'contains_any',
+    'five_year_extremes',
+    'five_year_history_request', 'five_year_cache_for_date',
 }
 
 
@@ -69,6 +71,56 @@ class CollectorFields(unittest.TestCase):
                 current = frame[frame.index.year == 2026]
                 self.assertAlmostEqual((current['Close'].iloc[-1]/current['Close'].iloc[0]-1)*100,sample['old_ytd'])
                 self.assertTrue(pd.isna(ns['technical_snapshot'](current,sample['ticker'])['Performance (YTD)']))
+
+    def test_five_year_extremes_expire_old_spikes_and_keep_split_adjusted_scale(self):
+        ns = functions()
+        # Prices before a 2-for-1 split are already represented on the same
+        # split-adjusted scale as current prices (50, not historical 100).
+        frame = pd.DataFrame({'High':[50, 80, 60], 'Low':[40, 20, 45]},
+                             index=pd.to_datetime(['2020-10-06','2021-10-06','2025-10-07']))
+        result = ns['five_year_extremes'](frame, '2026-10-07')
+        self.assertEqual(result['high'], 60.0)  # prior 80 spike is outside window
+        self.assertEqual(result['low'], 45.0)  # prior low expires with the old row
+        self.assertEqual(result['start'], '2025-10-07')
+        self.assertIn('rolling five years', result['period'])
+        self.assertEqual(result['high_date'], '2025-10-07')
+
+    def test_five_year_extremes_short_listing_reports_available_range(self):
+        ns = functions()
+        frame = pd.DataFrame({'High':[12.0], 'Low':[8.0]},
+                             index=pd.to_datetime(['2025-04-01']))
+        result = ns['five_year_extremes'](frame, '2026-10-07')
+        self.assertEqual((result['high'], result['low']), (12.0, 8.0))
+        self.assertEqual((result['start'], result['end']), ('2025-04-01','2025-04-01'))
+        self.assertIn('available 2025-04-01 to 2025-04-01', result['period'])
+
+    def test_five_year_cache_reuses_only_same_schema_and_snapshot_date(self):
+        ns = functions()
+        dated = {'__meta__': {'schema_version': 1, 'target_date': '2026-10-07'},
+                 'ABC': {'All-Time High': 30, 'All-Time Low': 5}}
+        self.assertEqual(ns['five_year_cache_for_date'](dated, '2026-10-07'), dated)
+        for invalid in [
+            None,
+            {'__meta__': None},
+            {'ABC': {'All-Time High': 999, 'All-Time Low': 0}},
+            {'__meta__': {'schema_version': 1, 'target_date': '2026-10-06'},
+             'ABC': {'All-Time High': 999, 'All-Time Low': 0}},
+            {'__meta__': {'schema_version': 0, 'target_date': '2026-10-07'},
+             'ABC': {'All-Time High': 999, 'All-Time Low': 0}},
+        ]:
+            result = ns['five_year_cache_for_date'](invalid, '2026-10-07')
+            self.assertEqual(list(result), ['__meta__'])
+            self.assertEqual(result['__meta__']['target_date'], '2026-10-07')
+
+    def test_five_year_download_dates_are_snapshot_anchored_and_bad_prices_missing(self):
+        ns = functions()
+        self.assertEqual(ns['five_year_history_request']('2026-10-07'),
+                         ('2021-10-07', '2026-10-08'))
+        frame = pd.DataFrame({'High':[-1, np.inf, 8], 'Low':[0, -2, np.nan]},
+                             index=pd.to_datetime(['2025-01-01','2025-02-01','2025-03-01']))
+        values = ns['five_year_extremes'](frame, '2026-10-07')
+        self.assertEqual(values['high'], 8.0)
+        self.assertTrue(pd.isna(values['low']))
 
     def test_actual_yahoo_primary_and_retry_units(self):
         ns=functions(); mock_info(ns,{'debtToEquity':188.37})
