@@ -86,12 +86,12 @@ Core Price, Change, Volume, Average Volume, Relative Volume, Gap, Average True R
 | Task | Model/owner | Status | Completion evidence |
 |---|---|---|---|
 | Recover shared checkpoint and task rules | Sol / coordinator | Complete | Initial checkpoint 6826a65635e6deb868c232efa462e104fc4b9b1a committed and read back |
-| Verify new evening snapshot and Gemini/status fields | Luna / run_verification | Inspected; waiting for new full snapshot | Runs 37597224558 skipped duplicate; 37676252108 and 37681456675 had no scheduled task due. Latest full CSV remains October 6 |
+| Verify new evening snapshot and Gemini/status fields | Luna / run_verification; Sol review | Blocked: October 7 collection was not saved remotely | Run 37689072212 completed collection but its output push was rejected; no artifact exists. Latest accessible full CSV remains October 6. Counts and four-hour row validation unavailable |
 | Inspect four-hour and five-year implementations; define minimal fixes | Luna / field_triage | Complete | collectors/smcolab_extended.py uses Yahoo 5-minute closes for four-hour return with no baseline-gap check; lifetime cache cannot expire five-year extremes |
 | Correct outdated status documentation | Luna / field_triage | Complete | Change #10 merged as 85822b4089d322db0060e98313179776f5727619, docs only, read back verified |
 | Implement agreed bounded calculations | Luna / run_verification; Sol review | Four-hour fix applied and tested; five-year cache queued | Change #11 merged at 7850525152e8f3dd29e5f2b3b463c148e0e306e7; nine focused tests pass. Source records calendar session and completed close times. Full snapshot check pending |
 | Resolve difficult ownership/share-class/financial definitions | Sol with Luna evidence | Queued | General rule plus sample evidence; unresolved blockers explicit |
-| Final scheduled validation and checkpoint | Luna evidence / Sol review | Automatic check scheduled October 7 at 17:15 America/Chicago | Verify new full evening snapshot, Gemini statuses/evidence and four-hour values/status/timestamps. If no snapshot exists, record cause and stop rather than repeat indefinitely |
+| Final scheduled validation and checkpoint | Luna evidence / Sol review | Bounded check completed; full validation blocked | October 7 check recorded run 37689072212 save failure and unavailable new CSV. No collection rerun or replacement automation; see verification checkpoint below |
 
 Do not mark queued work complete without saved evidence. Update this queue after each task.
 
@@ -100,3 +100,22 @@ Do not mark queued work complete without saved evidence. Update this queue after
 The next true evening cron is October 7 at 16:30 America/Chicago (21:30Z); Actions may delay it. Auto-dispatch accepts evening 16:15–17:15 Chicago. A one-time verification task is scheduled for 17:15 Chicago, using one bounded Luna evidence worker. Check four-hour status/value/endpoints/baseline gaps in addition to Gemini statuses/evidence. Do not manually rerun full collection or rewrite existing snapshots.
 
 Group 1 recovery and status correction are complete. Group 2 bounded four-hour repair is applied. Five-year rolling cache migration, ownership/share-class/financial definitions, Trades, backtest replay and broad live-validation gaps remain in the queue; none is claimed complete.
+
+## Evening verification checkpoint — October 7, 2026
+
+Checked at 22:12 UTC (17:12 America/Chicago); one bounded GPT-6 Luna evidence worker, coordinator review. Only this handoff was updated; no production code, accepted fields, strategies, snapshots or provider data were changed.
+
+- Latest screener run: [37689072212](https://github.com/thedukeryan/AI-Screener-/actions/runs/37689072212), push/bootstrap event, commit 7850525152e8f3dd29e5f2b3b463c148e0e306e7. Job 113024308844: code/strategy checks and Run screener succeeded; Commit immutable outputs failed.
+- Log at 21:30:43Z reports `Saved data/snapshots/evening/2026-10-07_evening_full.csv`; the runner created a local output commit. At 21:30:45Z, `main -> main (fetch first)` was rejected because the remote contained newer work. This is evidence of a full bootstrap collection, not a successful new scheduled collection or remotely preserved output.
+- Intended snapshot: `data/snapshots/evening/2026-10-07_evening_full.csv`. It is absent from the inspected remote tree; run artifacts count is zero. Latest accessible immutable full snapshot: `data/snapshots/evening/2026-10-06_evening_full.csv`. No October 7-or-later full CSV is available to inspect.
+- Latest visible scheduled run [37681456675](https://github.com/thedukeryan/AI-Screener-/actions/runs/37681456675) succeeded but logged `No scheduled task at 2026-10-07T16:22:40.389057-04:00` (15:22 Chicago); it did not collect. No later evening scheduled run appears in the inspected latest run list. Passing Quick Enrichment Verification 37689072270 and Gemini smoke runs 37597474961 / 37597520382 remain focused tests/sample-provider evidence, not full scheduled snapshot validation.
+
+| Requested check on new full snapshot | Verified result |
+|---|---|
+| Daily Digest AI Status counts | Unavailable: new CSV was not saved remotely; do not infer from older rows |
+| News Status counts | Unavailable for the same reason |
+| News Evidence JSON populated/empty/valid counts | Unavailable for the same reason |
+| Performance (4 Hours) values and Status counts | Unavailable for the same reason |
+| Performance (4 Hours) Endpoint Timestamp / Baseline Timestamp | Unable to check completed regular-session prices, same-session timestamps, 240–245-minute intervals or useful missing-value statuses without the new CSV |
+
+Remaining blocker: recover/preserve the October 7 output if obtainable without replacing its immutable contents, and resolve the output-save conflict in the build conversation before claiming reliable automatic operation. Then verify an accessible new full scheduled evening CSV and its exact status counts/timestamps. This check stopped without collection reruns, provider downloads, repeated retries or a new automation. Full Gemini/four-hour validation remains pending; prior tests and accepted fields remain unchanged.
