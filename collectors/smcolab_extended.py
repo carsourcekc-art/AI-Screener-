@@ -5522,7 +5522,117 @@ result_df["From All-Time Low %"] = (
 ) * 100.0
 
 
-# ------------------------------------------------------------
+def performance_4_hours_from_bars(
+    frame,
+    target_date,
+    snapshot_asof=None,
+    regular_open_time="09:30",
+    regular_close_time="16:00",
+):
+    """Calculate 4-hour change from completed target-date regular-session bars.
+
+    Yahoo 5-minute timestamps label bar starts. Only starts in [09:30, 16:00)
+    are regular-session bars; each close timestamp is start + 5 minutes. The
+    endpoint must have closed by snapshot_asof. The baseline is the last finite,
+    positive Close at/before endpoint - 4h and no more than 5 minutes stale.
+    """
+    source = (
+        "Yahoo 5-minute bars within the target-date NYSE calendar session; "
+        "close time=start+5m; endpoint=last completed close at/before snapshot "
+        "as-of; baseline=last finite positive Close at/before endpoint minus "
+        "4 hours, no more than 5 minutes stale"
+    )
+    result = {
+        "value": np.nan,
+        "status": "NO_ELIGIBLE_REGULAR_SESSION_BARS",
+        "endpoint_timestamp": "",
+        "baseline_timestamp": "",
+        "source": source,
+    }
+    if frame is None or not isinstance(frame, pd.DataFrame) or frame.empty:
+        return result
+    if "Close" not in frame.columns:
+        result["status"] = "CLOSE_COLUMN_MISSING"
+        return result
+
+    start_index = pd.to_datetime(frame.index, errors="coerce")
+    valid_index = start_index.notna()
+    if not valid_index.any():
+        return result
+    bars = frame.loc[valid_index].copy()
+    start_index = start_index[valid_index]
+    if getattr(start_index, "tz", None) is None:
+        # yfinance multi-symbol intraday downloads normally use UTC when naive.
+        start_index = start_index.tz_localize("UTC")
+    bars.index = start_index.tz_convert("America/New_York")
+
+    target_day = pd.Timestamp(target_date).date()
+    session_open = pd.Timestamp(regular_open_time).time()
+    session_close = pd.Timestamp(regular_close_time).time()
+    in_target_session = (
+        (bars.index.date == target_day) &
+        (bars.index.time >= session_open) &
+        (bars.index.time < session_close)
+    )
+    bars = bars.loc[in_target_session].sort_index()
+    close_times = bars.index + pd.Timedelta(minutes=5)
+
+    if snapshot_asof is not None:
+        try:
+            asof = pd.Timestamp(snapshot_asof)
+            if asof.tzinfo is None:
+                asof = asof.tz_localize("America/New_York")
+            else:
+                asof = asof.tz_convert("America/New_York")
+        except (TypeError, ValueError):
+            result["status"] = "INVALID_SNAPSHOT_AS_OF"
+            return result
+        completed_by_snapshot = close_times <= asof
+        bars = bars.loc[completed_by_snapshot]
+        close_times = close_times[completed_by_snapshot]
+    if bars.empty:
+        return result
+
+    bars.index = close_times
+    endpoint_ts = bars.index[-1]
+    result["endpoint_timestamp"] = endpoint_ts.isoformat()
+    endpoint_close = pd.to_numeric(
+        bars["Close"],
+        errors="coerce",
+    ).iloc[-1]
+    if (
+        pd.isna(endpoint_close) or
+        not np.isfinite(float(endpoint_close)) or
+        float(endpoint_close) <= 0
+    ):
+        result["status"] = "ENDPOINT_PRICE_INVALID"
+        return result
+
+    baseline_target = endpoint_ts - pd.Timedelta(hours=4)
+    closes = pd.to_numeric(bars["Close"], errors="coerce")
+    finite = pd.Series(
+        np.isfinite(closes.to_numpy(dtype=float)),
+        index=closes.index,
+    )
+    positive = finite & closes.gt(0)
+    candidates = closes.loc[(closes.index <= baseline_target) & positive]
+    if candidates.empty:
+        result["status"] = "BASELINE_NOT_FOUND"
+        return result
+
+    baseline_ts = candidates.index[-1]
+    baseline_close = float(candidates.iloc[-1])
+    result["baseline_timestamp"] = baseline_ts.isoformat()
+    if baseline_target - baseline_ts > pd.Timedelta(minutes=5):
+        result["status"] = "BASELINE_TOO_OLD"
+        return result
+
+    result["value"] = (
+        (float(endpoint_close) / baseline_close) - 1.0
+    ) * 100.0
+    result["status"] = "OK"
+    return result
+
 # 4-HOUR PERFORMANCE + AFTER-HOURS CLOSE / CHANGE / VOLUME
 # ------------------------------------------------------------
 # Yahoo supports intraday bars with pre/post market data. 5-minute bars
@@ -5531,6 +5641,9 @@ result_df["From All-Time Low %"] = (
 for col in [
     "Performance (4 Hours)",
     "Performance (4 Hours) Source",
+    "Performance (4 Hours) Status",
+    "Performance (4 Hours) Endpoint Timestamp",
+    "Performance (4 Hours) Baseline Timestamp",
     "After-Hours Close",
     "After-Hours Change",
     "After-Hours Volume",
@@ -5568,6 +5681,22 @@ market_close_clock = MARKET_CLOSE_ET.time()
 for idx, row in result_df.iterrows():
     symbol = row["Yahoo Ticker"]
     frame = _extract_symbol_frame(intraday, symbol)
+    performance_4h = performance_4_hours_from_bars(
+        frame,
+        TARGET_DATE_STR,
+        NOW_ET,
+        MARKET_OPEN_ET.strftime("%H:%M"),
+        MARKET_CLOSE_ET.strftime("%H:%M"),
+    )
+    result_df.at[idx, "Performance (4 Hours)"] = performance_4h["value"]
+    result_df.at[idx, "Performance (4 Hours) Source"] = performance_4h["source"]
+    result_df.at[idx, "Performance (4 Hours) Status"] = performance_4h["status"]
+    result_df.at[idx, "Performance (4 Hours) Endpoint Timestamp"] = (
+        performance_4h["endpoint_timestamp"]
+    )
+    result_df.at[idx, "Performance (4 Hours) Baseline Timestamp"] = (
+        performance_4h["baseline_timestamp"]
+    )
     if frame.empty:
         continue
 
@@ -5609,28 +5738,6 @@ for idx, row in result_df.iterrows():
             if not close_series.empty:
                 last_ts = close_series.index[-1]
                 last_close = float(close_series.iloc[-1])
-                cutoff_ts = last_ts - pd.Timedelta(hours=4)
-
-                earlier = close_series[
-                    close_series.index <= cutoff_ts
-                ]
-
-                if not earlier.empty:
-                    four_hour_base = float(earlier.iloc[-1])
-                    if four_hour_base != 0:
-                        result_df.at[
-                            idx,
-                            "Performance (4 Hours)",
-                        ] = (
-                            (last_close / four_hour_base) - 1
-                        ) * 100.0
-                        result_df.at[
-                            idx,
-                            "Performance (4 Hours) Source",
-                        ] = (
-                            "Yahoo 5-minute regular-session bars"
-                        )
-
                 after = day[
                     day.index > MARKET_CLOSE_ET
                 ].copy()
