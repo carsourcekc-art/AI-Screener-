@@ -60,6 +60,44 @@ def test_existing_news_and_digest_are_not_overwritten(monkeypatch):
     result = enrich_news_frame(frame, alpha_key="av", gemini_key="gemini", now=now)
     assert result.loc[0, "News Title"] == "Existing title"
     assert result.loc[0, "Daily Digest"] == "Existing digest"
+    assert result.loc[0, "News Status"] == "EXISTING_SOURCE"
+    assert result.loc[0, "News AV Status"] == "NO_QUALIFYING_NEWS"
+
+
+def test_counts_all_recent_articles_but_only_sends_three_sorted_evidence_items(monkeypatch):
+    now = datetime(2026, 10, 6, 18, tzinfo=timezone.utc)
+    feed = []
+    for day, hour in ((6, 17), (6, 16), (5, 17), (4, 17), (3, 17)):
+        feed.append({
+            "title": f"Story {day}-{hour}",
+            "url": f"https://news.example.com/{day}-{hour}",
+            "time_published": f"202610{day:02d}T{hour:02d}0000",
+            "ticker_sentiment": [{"ticker": "ACME", "relevance_score": "0.9"}],
+        })
+    feed.extend([None, {"time_published": "20261006T170000", "ticker_sentiment": [None]}])
+    monkeypatch.setattr("screener.news_digest.requests.get", lambda *a, **k: Response({"feed": feed}))
+    result = enrich_news_frame(pd.DataFrame({"Ticker": ["ACME"]}), alpha_key="av", now=now)
+
+    evidence = json.loads(result.loc[0, "News Evidence JSON"])
+    assert result.loc[0, "News Count Lookback"] == 5
+    assert result.loc[0, "News Count 24H"] == 2
+    assert [item["title"] for item in evidence] == ["Story 6-17", "Story 6-16", "Story 5-17"]
+    assert [item["evidence_id"] for item in evidence] == ["ACME-1", "ACME-2", "ACME-3"]
+
+
+def test_gemini_digest_with_invalid_evidence_id_is_rejected(monkeypatch):
+    from screener.news_digest import _gemini_digests
+
+    def post(*args, **kwargs):
+        return Response({"candidates": [{"content": {"parts": [{
+            "text": json.dumps({"digests": [{"ticker": "ACME", "digest": "Unsupported claim [OTHER-1]."}]})
+        }]}}]})
+
+    monkeypatch.setattr("screener.news_digest.requests.post", post)
+    records = {"ACME": [{"evidence_id": "ACME-1", "published_at_utc": "2026-10-06T17:00:00+00:00", "url": "https://news.example.com/a"}]}
+    digests, status = _gemini_digests(records, "gemini")
+    assert digests == {}
+    assert status == "NO_VALID_DIGESTS"
 
 
 def test_missing_api_keys_are_graceful(monkeypatch):
@@ -68,6 +106,5 @@ def test_missing_api_keys_are_graceful(monkeypatch):
 
     monkeypatch.setattr("screener.news_digest.requests.get", fail)
     result = enrich_news_frame(pd.DataFrame({"Ticker": ["ACME"]}))
-    assert result.loc[0, "News Status"] == "ALPHA_VANTAGE_KEY_MISSING"
+    assert result.loc[0, "News AV Status"] == "ALPHA_VANTAGE_KEY_MISSING"
     assert result.loc[0, "Daily Digest AI Status"] == "SKIPPED"
-
