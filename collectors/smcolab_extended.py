@@ -5685,8 +5685,8 @@ for idx, row in result_df.iterrows():
         frame,
         TARGET_DATE_STR,
         NOW_ET,
-        MARKET_OPEN_ET.time(),
-        MARKET_CLOSE_ET.time(),
+        MARKET_OPEN_ET.strftime("%H:%M"),
+        MARKET_CLOSE_ET.strftime("%H:%M"),
     )
     result_df.at[idx, "Performance (4 Hours)"] = performance_4h["value"]
     result_df.at[idx, "Performance (4 Hours) Source"] = performance_4h["source"]
