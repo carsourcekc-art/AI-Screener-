@@ -4493,11 +4493,29 @@ result_df["Float Status"] = np.where(
     "Float Verified In Range",
 )
 
-result_df["Float %"] = (
-    result_df["Shares Float"] /
-    result_df["Shares Outstanding"] *
-    100
+def validate_float_percentage(float_shares, shares_outstanding):
+    """Validate float percentages for every ticker; never hard-code symbols."""
+    float_value = safe_number(float_shares)
+    outstanding_value = safe_number(shares_outstanding)
+    if pd.isna(float_value) or pd.isna(outstanding_value):
+        return np.nan, "Missing float or shares outstanding"
+    if float_value < 0 or outstanding_value <= 0:
+        return np.nan, "Invalid share count"
+    percentage = float_value / outstanding_value * 100.0
+    if percentage > 100.0:
+        return np.nan, "Conflict: float exceeds shares outstanding"
+    return percentage, "Valid"
+
+
+float_validation = result_df.apply(
+    lambda row: validate_float_percentage(
+        row["Shares Float"],
+        row["Shares Outstanding"],
+    ),
+    axis=1,
 )
+result_df["Float %"] = [value for value, _ in float_validation]
+result_df["Float % Status"] = [status for _, status in float_validation]
 
 print(
     "Float coverage after enrichment: "
@@ -4539,7 +4557,7 @@ def _xml_value(node, path):
     return None
 
 
-def _parse_form4_transactions(xml_text):
+def _parse_form4_transactions(xml_text, *, filing_date=None, filing_accession=None, is_amendment=False):
     rows = []
     try:
         root = ET.fromstring(xml_text)
@@ -4601,9 +4619,30 @@ def _parse_form4_transactions(xml_text):
             "Shares": shares,
             "Price": price,
             "Post Shares": post_shares,
+            "Filing Date": filing_date,
+            "Filing Accession": filing_accession,
+            "Amended Filing": bool(is_amendment),
         })
 
     return rows
+
+
+def _filter_form4_transactions_by_date(transactions, cutoff, target_date):
+    """Keep transaction dates inside the requested lookback and as-of date."""
+    tx = pd.DataFrame(transactions)
+    if tx.empty:
+        return tx
+    tx["Date Parsed"] = pd.to_datetime(
+        tx["Transaction Date"], errors="coerce"
+    )
+    start_date = pd.Timestamp(cutoff).date()
+    end_date = pd.Timestamp(target_date).date()
+    tx = tx[
+        tx["Date Parsed"].notna()
+        & (tx["Date Parsed"].dt.date >= start_date)
+        & (tx["Date Parsed"].dt.date <= end_date)
+    ].copy()
+    return tx
 
 
 def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.nan):
@@ -4679,8 +4718,10 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                 continue
             if filing_date_obj < cutoff:
                 continue
+            if filing_date_obj > pd.Timestamp(TARGET_DATE_STR).date():
+                continue
             candidates.append(
-                (filing_date_obj, accession, doc)
+                (filing_date_obj, accession, doc, form)
             )
 
         candidates.sort(reverse=True)
@@ -4702,7 +4743,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
             return result
 
         transactions = []
-        for _, accession, doc in candidates:
+        for filing_date_obj, accession, doc, form in candidates:
             if time.monotonic() >= issuer_deadline:
                 result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; time budget)"
                 return result
@@ -4724,7 +4765,12 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                     return result
                 if filing.ok:
                     transactions.extend(
-                        _parse_form4_transactions(filing.text)
+                        _parse_form4_transactions(
+                            filing.text,
+                            filing_date=filing_date_obj.isoformat(),
+                            filing_accession=accession,
+                            is_amendment=str(form).strip() == "4/A",
+                        )
                     )
             except Exception:
                 result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; filing request failed)"
@@ -4735,13 +4781,14 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
             result["Insider Activity Flag"] = "Form 4 filings found; transaction data unparsed"
             return result
 
-        tx = pd.DataFrame(transactions)
-        tx["Date Parsed"] = pd.to_datetime(
-            tx["Transaction Date"],
-            errors="coerce",
+        tx = _filter_form4_transactions_by_date(
+            transactions, cutoff, TARGET_DATE_STR
         )
-        tx = tx[tx["Date Parsed"].notna()].copy()
         if tx.empty:
+            result["Insider Source"] = "SEC Form 4"
+            result["Insider Activity Flag"] = (
+                "No transactions dated within 180-day lookback"
+            )
             return result
 
         # SEC transaction codes P/S are open-market purchase/sale.
@@ -5658,6 +5705,13 @@ if _tested_enrichment is not None:
     try:
         result_df = _tested_enrichment.apply_tradingview(result_df)
         _tested_enrichment.deadline = time.monotonic() + 120
+        ticker_column = result_df.get("Yahoo Ticker", result_df.get("Ticker", pd.Series(dtype=object)))
+        market_tickers = list(dict.fromkeys(
+            str(value).upper().replace("-", ".")
+            for value in ticker_column.dropna()
+            if str(value).strip()
+        ))
+        alpaca_market_data = _tested_enrichment.alpaca_volume(market_tickers)
         result_df = _tested_enrichment.apply_short_interest(result_df)
         from sec_fields import apply_sec_quick_ratios
         result_df = apply_sec_quick_ratios(result_df, _tested_enrichment)
@@ -5809,6 +5863,7 @@ primary_columns = [
     "Float Source",
     "Float Date",
     "Float %",
+    "Float % Status",
     "Shares Outstanding",
     "Price",
     "Change",
