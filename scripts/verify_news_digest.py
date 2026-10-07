@@ -21,8 +21,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--tickers",
-        default=os.getenv("VERIFY_TICKERS", "MSFT,NVDA,AAPL,TSLA"),
-        help="Comma-separated tickers to select from the latest saved evening snapshot.",
+        default=os.getenv("VERIFY_TICKERS", ""),
+        help="Optional tickers to test; leave blank to auto-select up to four rows with saved headlines.",
     )
     parser.add_argument("--csv", type=Path, help="Optional existing evening snapshot CSV.")
     args = parser.parse_args()
@@ -31,15 +31,16 @@ def main() -> int:
         for symbol in args.tickers.split(",")
         if symbol.strip()
     ))
-    if not tickers or any(not re.fullmatch(r"[A-Z0-9.]{1,10}", symbol) for symbol in tickers):
-        print("Provide one or more valid comma-separated ticker symbols.", file=sys.stderr)
+    if len(tickers) > 4:
+        tickers = tickers[:4]
+    if any(not re.fullmatch(r"[A-Z0-9.]{1,10}", symbol) for symbol in tickers):
+        print("Provide valid comma-separated ticker symbols.", file=sys.stderr)
         return 2
 
     csv_path = args.csv
     if csv_path is None:
         snapshots = sorted(
             (ROOT / "data" / "snapshots" / "evening").glob("*_evening_full.csv"),
-            key=lambda path: path.stat().st_mtime,
             reverse=True,
         )
         if not snapshots:
@@ -54,12 +55,27 @@ def main() -> int:
     if "Ticker" not in frame.columns:
         print("Snapshot has no Ticker column.", file=sys.stderr)
         return 2
-    selected = frame[
-        frame["Ticker"].astype(str).str.strip().str.upper().str.replace("-", ".", regex=False).isin(tickers)
-    ].copy()
-    if selected.empty:
-        print("None of the requested tickers are present in the selected snapshot.", file=sys.stderr)
-        return 2
+    if tickers:
+        selected = frame[
+            frame["Ticker"].astype(str).str.strip().str.upper().str.replace("-", ".", regex=False).isin(tickers)
+        ].copy()
+        if selected.empty:
+            print("None of the requested tickers are present in the selected snapshot.", file=sys.stderr)
+            return 2
+    else:
+        required = ["News Title", "News URL", "News Published At"]
+        if any(column not in frame.columns for column in required):
+            print("Snapshot lacks dated headline fields.", file=sys.stderr)
+            return 2
+        has_headline = (
+            frame["News Title"].fillna("").astype(str).str.strip().ne("")
+            & frame["News URL"].fillna("").astype(str).str.strip().ne("")
+            & frame["News Published At"].fillna("").astype(str).str.strip().ne("")
+        )
+        selected = frame.loc[has_headline].head(4).copy()
+        if selected.empty:
+            print("No saved dated headlines are available in the selected snapshot.", file=sys.stderr)
+            return 2
 
     # Force a fresh, read-only summary check. The CSV itself is never changed.
     selected["Daily Digest"] = ""
