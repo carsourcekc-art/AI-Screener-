@@ -105,12 +105,23 @@ def test_gemini_digest_with_invalid_evidence_id_is_rejected(monkeypatch):
 def test_alpha_vantage_information_response_is_classified_without_exposing_text(monkeypatch):
     monkeypatch.setattr(
         "screener.news_digest.requests.get",
-        lambda *a, **k: Response({"Information": "provider response text"}),
+        lambda *a, **k: Response({"Information": "Invalid API key: test-secret-marker"}),
     )
     result = enrich_news_frame(pd.DataFrame({"Ticker": ["ACME"]}), alpha_key="av")
 
-    assert result.loc[0, "News AV Status"] == "ALPHA_VANTAGE_ERROR_INFORMATION"
-    assert "provider response text" not in result.loc[0, "News AV Status"]
+    assert result.loc[0, "News AV Status"] == "ALPHA_VANTAGE_ERROR_KEY_REJECTED"
+    assert "test-secret-marker" not in result.loc[0, "News AV Status"]
+
+
+
+def test_alpha_vantage_premium_restriction_is_classified(monkeypatch):
+    monkeypatch.setattr(
+        "screener.news_digest.requests.get",
+        lambda *a, **k: Response({"Information": "This premium endpoint requires an upgrade."}),
+    )
+    result = enrich_news_frame(pd.DataFrame({"Ticker": ["ACME"]}), alpha_key="av")
+
+    assert result.loc[0, "News AV Status"] == "ALPHA_VANTAGE_ERROR_PLAN_ACCESS"
 
 
 def test_alpha_vantage_timeout_has_a_distinct_status(monkeypatch):
