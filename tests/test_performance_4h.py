@@ -27,7 +27,7 @@ class PerformanceFourHoursTests(unittest.TestCase):
         self.assertIn("no more than 5 minutes stale", result["source"])
 
     def test_five_minute_boundary_and_stale_baseline(self):
-        accepted = calculate(bars([("2026-10-07 11:55", 100), ("2026-10-07 15:55", 110)]), "2026-10-07")
+        accepted = calculate(bars([("2026-10-07 11:50", 100), ("2026-10-07 15:55", 110)]), "2026-10-07")
         stale = calculate(bars([("2026-10-07 11:49", 100), ("2026-10-07 15:55", 110)]), "2026-10-07")
         self.assertEqual(accepted["status"], "OK")
         self.assertEqual(stale["status"], "BASELINE_TOO_OLD")
@@ -66,7 +66,7 @@ class PerformanceFourHoursTests(unittest.TestCase):
         self.assertEqual(result["status"], "OK")
         self.assertEqual(result["endpoint_timestamp"], "2026-10-07T16:00:00-04:00")
         self.assertEqual(result["baseline_timestamp"], "2026-10-07T12:00:00-04:00")
-        self.assertIn("start < 16:00", result["source"])
+        self.assertIn("target-date NYSE calendar session", result["source"])
 
     def test_1555_bar_is_excluded_until_its_close(self):
         result = calculate(
