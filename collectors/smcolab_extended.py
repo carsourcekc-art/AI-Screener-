@@ -1786,6 +1786,8 @@ def fetch_recent_news(symbol, company_name=None):
         "News URL 2": np.nan,
         "News URL 3": np.nan,
         "News Published At": np.nan,
+        "News Published At 2": np.nan,
+        "News Published At 3": np.nan,
         "News Count 24H": 0,
         "News Count Lookback": 0,
         "Offering/Dilution Flag": False,
@@ -1922,6 +1924,8 @@ def fetch_recent_news(symbol, company_name=None):
     result["News URL 2"] = urls[1] if len(urls) > 1 else np.nan
     result["News URL 3"] = urls[2] if len(urls) > 2 else np.nan
     result["News Published At"] = recent[0][0].isoformat()
+    for slot in range(1, min(len(recent), MAX_NEWS_HEADLINES)):
+        result[f"News Published At {slot + 1}"] = recent[slot][0].isoformat()
     result["News Time"] = recent[0][0].strftime(
         "%Y-%m-%d %I:%M %p ET"
     )
@@ -4373,6 +4377,7 @@ if ADD_NEWS_AND_CATALYSTS and missing_news_symbols:
             "Analyst News Flag",
             "News Source Method",
             "News URL", "News URL 2", "News URL 3", "News Published At",
+            "News Published At 2", "News Published At 3",
         ]
         retry_success = result_df["News Title"].isna() & result_df.get("News Title Retry", pd.Series(np.nan, index=result_df.index)).notna()
         for column in news_retry_fields:
@@ -5998,6 +6003,7 @@ news_columns = [
     "News Title 2",
     "News Title 3",
     "News URL", "News URL 2", "News URL 3", "News Published At",
+    "News Published At 2", "News Published At 3",
     "News Count 24H",
     "News Count Lookback",
     "Daily Digest",
