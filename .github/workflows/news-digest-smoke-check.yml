@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tickers:
-        description: Tickers to test from the latest saved evening snapshot
+        description: Optional tickers; blank selects up to four saved headlines
         required: false
-        default: MSFT,NVDA,AAPL,TSLA
+        default: ''
         type: string
 
 permissions:
