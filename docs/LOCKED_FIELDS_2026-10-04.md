@@ -38,4 +38,10 @@ Stop listing the accepted fields above as unfinished merely because minority exc
 
 Five-year highs/lows are the confirmed replacement for lifetime measurements; implementation and test status are tracked in docs/AI_SCREENER_HANDOFF.md.
 
-Still open: Float %, Shares Outstanding exceptions, 4-hour full-run check, ownership and transaction fields, Quick Ratio broader evidence, Long-Term Debt/Equity, Total Debt/Equity remaining discrepancies, After-Hours Volume, Trades, News/Daily Digest full-run checks, and full-run confirmation of the completed five-year range implementation. Process batches of five; park blocked tasks and continue. User-facing updates show only newly closed, newly changed, and blocked tasks, not the complete backlog.
+Still open: Float %, Shares Outstanding exceptions, 4-hour full-run check, ownership and transaction fields, Quick Ratio broader evidence, Long-Term Debt/Equity, Total Debt/Equity remaining discrepancies, Trades, News/Daily Digest full-run checks, and full-run confirmation of the completed five-year range implementation. Process batches of five; park blocked tasks and continue. User-facing updates show only newly closed, newly changed, and blocked tasks, not the complete backlog.
+
+## October 7 acceptance update — batch 2
+
+After-Hours Volume is accepted for daily use. Saved historical-SIP comparisons passed 10/10 within 1% (largest difference 0.69%). The October 7 full snapshot supplies SIP-backed values for 275/289 rows (95.2%); 14 unavailable rows remain missing rather than fabricated zeros. Definition includes the closing auction and excludes administrative duplicate prints. The 35-second/12-request complete-batch safeguards remain. Source: docs/PARALLEL_FIELD_RESULTS_2026-10-03.md; actual snapshot data/snapshots/evening/2026-10-07_evening_full.csv.
+
+Quick Ratio and Total Debt/Equity are parked for broader comparator evidence; Float % and Shares Outstanding are parked for general source/date/share-class agreement. No ticker-specific repairs were added.
