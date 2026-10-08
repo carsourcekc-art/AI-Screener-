@@ -139,3 +139,13 @@ Tests: 14 actual collector-function/source-sample tests, 9 adjacent four-hour te
 Next batch candidates: Quick Ratio, Total Debt/Equity, After-Hours Volume, Float %, Shares Outstanding. Park candidates lacking adequate saved evidence; prioritize accessible full-run verification of news and four-hour timestamps when output becomes available.
 
 Post-save verification: Quick Enrichment Verification [37697686279](https://github.com/thedukeryan/AI-Screener-/actions/runs/37697686279) completed successfully for commit 1535886fdceaf7bbd4d5107b607036968b36753b, including the full code/strategy test step and bounded live-source check. Daily Automated Screener [37697686228](https://github.com/thedukeryan/AI-Screener-/actions/runs/37697686228) passed its code/strategy checks and was collecting at the final inspection. Its new output and save step are not yet verified. No further full collection was launched manually.
+
+## User clarification — October 7, 19:01 Chicago
+
+All future field repairs must fix reusable source selection, dates, units, denominators, or calculations. Do not add named-ticker branches, per-ticker overrides, or extend ticker-specific allowlists. Test tickers are examples, not production routing rules.
+
+Audit found older ticker-specific handling: WTTR/CRCT share-class policies in collectors/sec_share_snapshots.py and LFCR fiscal-transition routing in collectors/smcolab_extended.py. These use actual filing data rather than hardcoded output values, but their routing is still ticker-specific. They predate batch 1 and must not be represented as universal fixes. Park generalizing this legacy handling as a process-level task; do not blindly remove it or reopen accepted fields solely for minority differences.
+
+Batch 1 is applied on main, not merely prepared: acceptance register commits plus production five-year/save fixes at 1535886fdceaf7bbd4d5107b607036968b36753b. Five accepted fields required status locks, not new code. Group related fields by shared source/process, aiming around five per progress report, rather than forcing separate fixes/tests/downloads per field. Save each completed independent change promptly.
+
+Main-chat recommendation: remain GPT-6.1 Sol Medium for coordination. The coordinator may spawn new bounded workers with explicitly chosen model/effort (Luna for routine work, Sol High for difficult review); existing workers are not reconfigured in place and the main-chat setting remains user-controlled.
