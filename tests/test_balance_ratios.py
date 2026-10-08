@@ -81,6 +81,32 @@ def test_raw_ratio_cache_is_rechecked_without_altering_other_fields():
     assert pd.isna(ratio_cached_result({**record, 'ratio_balance_input': None}, '2026-10-07')['LT Debt/Equity'])
 
 
+@pytest.mark.parametrize('raw', [
+    {}, {'data': [], 'index': []},
+    {'data': [[20., 100.]], 'index': ['Long Term Debt'], 'columns': ['2026-06-30']},
+    {'data': 'not rows', 'index': [], 'columns': []}, 'not a split table'])
+def test_damaged_ratio_cache_requests_targeted_refresh_instead_of_crashing(raw):
+    record = {'data': {'Revenue Surprise %': 12.}, 'ratio_schema_version': 1,
+              'ratio_balance_input': raw}
+    assert ratio_cached_result(record, '2026-10-07') is None
+    assert record['data']['Revenue Surprise %'] == 12.
+
+
+def test_missing_cached_table_clears_stale_ratio_metadata_and_preserves_other_families():
+    record = {'data': {'Revenue Surprise %': 12., 'LT Debt/Equity': .5,
+                      'LT Debt/Equity Status': 'OK', 'LT Debt/Equity Period End': '2026-06-30',
+                      'LT Debt/Equity Source': 'Old verified provider',
+                      'LT Debt/Equity Basis': 'Old component pair'},
+              'updated_at': 'retrieval', 'ratio_schema_version': 1, 'ratio_balance_input': None}
+    result = ratio_cached_result(record, '2026-10-07')
+    assert pd.isna(result['LT Debt/Equity'])
+    assert pd.isna(result['LT Debt/Equity Period End'])
+    assert result['LT Debt/Equity Status'] == 'SOURCE_UNAVAILABLE'
+    assert result['LT Debt/Equity Source'] == 'Yahoo quarterly balance sheet'
+    assert result['Revenue Surprise %'] == 12.
+    assert record['data']['LT Debt/Equity Status'] == 'OK'
+
+
 def test_retained_ratio_sources_require_matching_normalized_inputs_without_numeric_changes():
     frame = pd.DataFrame([
         {'Yahoo Ticker': 'PRIMARY', 'Quick Ratio': 2., 'Total Debt/Equity': .5},
@@ -195,8 +221,10 @@ def test_actual_ratio_failure_keeps_other_facts_and_withholds_unsupported_old_ra
     assert result['LT Debt/Equity Status'] == 'SOURCE_REQUEST_FAILED'
 
 
-@pytest.mark.parametrize('institutional_verified,ratio_verified', [(False, False), (True, False), (False, True), (True, True)])
-def test_actual_cache_stage_refreshes_only_needed_sources_and_preserves_saved_inputs(institutional_verified, ratio_verified):
+@pytest.mark.parametrize('institutional_verified,ratio_verified,corrupt_ratio_input', [
+    (False, False, False), (True, False, False), (False, True, False), (True, True, False),
+    (True, True, True)])
+def test_actual_cache_stage_refreshes_only_needed_sources_and_preserves_saved_inputs(institutional_verified, ratio_verified, corrupt_ratio_input):
     from concurrent.futures import ThreadPoolExecutor, as_completed
     ticker = Mock(); ticker.get_balance_sheet.return_value = sheet()
     ticker.get_institutional_holders.return_value = pd.DataFrame([holder()])
@@ -206,7 +234,7 @@ def test_actual_cache_stage_refreshes_only_needed_sources_and_preserves_saved_in
               'institutional_schema_version': 1 if institutional_verified else 0,
               'institutional_holder_input': [holder()],
               'ratio_schema_version': 1 if ratio_verified else 0,
-              'ratio_balance_input': sheet().to_dict('split')}
+              'ratio_balance_input': {} if corrupt_ratio_input else sheet().to_dict('split')}
     ns.update({'result_df': pd.DataFrame({'Yahoo Ticker': ['EXAMPLE']}),
                'load_pickle_file': lambda *args: {'EXAMPLE': copy.deepcopy(record)},
                'save_pickle_file': Mock(), 'ADVANCED_FINVIZ_CACHE_FILE': None,
@@ -218,7 +246,7 @@ def test_actual_cache_stage_refreshes_only_needed_sources_and_preserves_saved_in
     end = source.index('if advanced_rows:', start)
     exec(source[start:end], ns)
     assert ticker.get_institutional_holders.call_count == int(not institutional_verified)
-    assert ticker.get_balance_sheet.call_count == int(not ratio_verified)
+    assert ticker.get_balance_sheet.call_count == int(not ratio_verified or corrupt_ratio_input)
     ticker.get_earnings_dates.assert_not_called()
     result = ns['advanced_rows'][0]
     assert result['Revenue Surprise %'] == 12

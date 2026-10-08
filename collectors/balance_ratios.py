@@ -92,11 +92,24 @@ def ratio_cached_result(record, asof, data=None):
     result = dict(record['data'] if data is None else data)
     raw = record['ratio_balance_input']
     if isinstance(raw, dict):
-        table = pd.DataFrame(data=raw['data'], index=raw['index'], columns=raw['columns'])
+        # Damaged/legacy serialized tables need the existing ratio-only refresh,
+        # rather than aborting every issuer's advanced-field cache stage.
+        if not all(isinstance(raw.get(key), list) for key in ('data', 'index', 'columns')):
+            return None
+        try:
+            table = pd.DataFrame(data=raw['data'], index=raw['index'], columns=raw['columns'])
+        except (TypeError, ValueError):
+            return None
         result.update(long_term_debt_equity(table, asof,
                       record['data'].get('LT Debt/Equity Retrieved At', record.get('updated_at'))))
+    elif raw is None:
+        # A recorded request failure/unavailable table is an explicit missing
+        # result. Rebuild the entire field family so an old OK status or reporting
+        # period cannot survive alongside the cleared numeric ratio.
+        result.update(long_term_debt_equity(None, asof,
+                      record['data'].get('LT Debt/Equity Retrieved At', record.get('updated_at'))))
     else:
-        result['LT Debt/Equity'] = float('nan')
+        return None
     return result
 
 

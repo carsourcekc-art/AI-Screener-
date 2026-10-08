@@ -1,3 +1,7 @@
+# Latest autonomous checkpoint — 2026-10-08
+
+User authorized independent agents and automatic continuation toward up to15 field outputs, preserving existing accepted fields and frozen strategies. Authoritative state remains docs/FIELD_WORK_QUEUE.md. Ratio cache recovery is saved; targeted42 tests+13subtests, full local242+27subtests, eight frozen prompts verified. News, insider history, run health and three derived drawdowns are in progress. No morning snapshot exists yet; do not claim CI skips create a fresh daily output.
+
 # AI Screener handoff and task queue
 
 Updated: 2026-10-08 UTC.
