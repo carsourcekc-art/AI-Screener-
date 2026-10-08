@@ -11,7 +11,8 @@ import pandas as pd
 def insider_function(clock, response):
     tree = ast.parse(Path('collectors/smcolab_extended.py').read_text())
     names = {'fetch_insider_data', '_form4_raw_document', '_form4_xml_root',
-             '_parse_form4_transactions', '_xml_value', '_filter_form4_transactions_by_date'}
+             '_parse_form4_transactions', '_xml_value', '_filter_form4_transactions_by_date',
+             '_summarize_form4_transactions'}
     functions = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names]
     get = Mock(return_value=response)
     env = {'np':np, 'pd':pd, 're':re, 'ET':ET, 'time':SimpleNamespace(monotonic=clock, sleep=lambda _:None),
@@ -34,7 +35,7 @@ def test_expired_budget_returns_missing_without_requests():
 
 
 def test_too_many_filings_is_unverified_not_partial_percentage():
-    recent={'form':['4']*21,'accessionNumber':['1']*21,'primaryDocument':['x.xml']*21,'filingDate':['2026-09-25']*21}
+    recent={'form':['4']*21,'accessionNumber':[str(i) for i in range(21)],'primaryDocument':['x.xml']*21,'filingDate':['2026-09-25']*21}
     response=SimpleNamespace(ok=True,json=lambda:{'filings':{'recent':recent}})
     fn, get=insider_function(lambda:1.,response)
     result=fn('TEST',10.,1000.)
@@ -57,6 +58,7 @@ def test_failed_filing_is_unverified_not_zero():
 RAW_XML = '''<ownershipDocument>
 <reportingOwner><reportingOwnerId><rptOwnerName>Example Owner</rptOwnerName></reportingOwnerId></reportingOwner>
 <nonDerivativeTable><nonDerivativeTransaction>
+<securityTitle><value>Common Stock</value></securityTitle>
 <transactionCoding><transactionCode>P</transactionCode></transactionCoding>
 <transactionDate><value>2026-09-25</value></transactionDate>
 <transactionAmounts><transactionShares><value>10</value></transactionShares>

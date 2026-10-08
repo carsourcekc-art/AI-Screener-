@@ -6,7 +6,7 @@ Recovered baseline inspected at ee7dd8a3bc1285538bbe835dd1edbeda13cad58f.
 Four-hour fix applied at 7850525152e8f3dd29e5f2b3b463c148e0e306e7.
 This is a recovery checkpoint, not proof every field is independently validated.
 
-Latest checkpoint: **Field batch 4 — October 8, 2026** below. [FIELD_WORK_QUEUE.md](FIELD_WORK_QUEUE.md) remains the authoritative current queue. Archive/settings and new-source live validation remain pending.
+Latest checkpoint: **Field batch 5 — October 8, 2026** below. [FIELD_WORK_QUEUE.md](FIELD_WORK_QUEUE.md) remains the authoritative current queue. Archive/settings and new-source live validation remain pending.
 
 ## Current priority — October 7 acceptance batch
 
@@ -236,3 +236,14 @@ Evidence: Oct7 ownership both 289/289 populated, but only 106/283 insider and 23
 Validation: full local 118 tests plus 22 subtests passed; added saved-probe regression passed separately (119 checked tests total), changed modules compile, eight frozen prompts verified. Source fixture retains complete probe/selected baseline/benchmark for reproducible checks. Latest real full output remains Oct7; do not duplicate or overwrite it. The next new session must validate new metadata, schema-4 insider population and previous archive/digest/derived-field live checks.
 
 Post-save verification: implementation cc907b30a347fcc71e0eba0b4387a3a55cae531a is applied on main. Daily Automated Screener [37739963751](https://github.com/thedukeryan/AI-Screener-/actions/runs/37739963751) and Quick Enrichment Verification [37739963990](https://github.com/thedukeryan/AI-Screener-/actions/runs/37739963990) both succeeded. Daily logs confirm 119 tests and 22 subtests passed in 8.32 seconds, eight frozen prompts verified, and immutable Oct7 evening file skipped. Nine files read back exactly. This confirms code/integration checks, not next-session live population.
+
+
+## Field batch 5 — October 8, 2026
+
+Shared five-field insider calculation batch completed/tested; see docs/BATCH_5_RESULTS_2026-10-08.md and the authoritative docs/FIELD_WORK_QUEUE.md. Counts, net shares and net value no longer invent zeros from missing amounts, unknown classes, conflicting directions, incomplete indices or ambiguous amendments. Valid side/count evidence survives missing prices. Duplicate accessions are fetched once; identical legitimate transaction lines remain distinct. Verified derivative/exercise-only histories get zero P/S counts rather than unparsed status. Finite/plausible percentage inputs and positive implied baseline are required; percentage basis discloses scope/date uncertainty and no longer claims Finviz equivalence. All canonical headers and frozen strategy behavior remain retained, with no new ticker-specific routing or values or provider-call/budget expansion.
+
+Form 4/A original-line reconciliation is safely parked, not solved. Older SEC submission pages overlapping as-of windows are flagged incomplete, not falsely zero. Source access/filing limits and ownership-change comparability remain separate later tasks. Insider cache schema 5 invalidates pre-repair results and retains ownership/shares input matching; other caches unaffected.
+
+Local validation: 151 tests plus 22 subtests passed; collector compiled; eight frozen prompts verified. Actual-function and real raw-XML fixture checks are process evidence, not live population/Finviz accuracy. Latest true full output remains Oct7 and must not be overwritten. The next new evening session checks one insider family population task, alongside pending archive/digest/new-field evidence.
+
+Next batch: Institutional Transactions % Est / Institutional Transactions Source. Do not repeat the closed insider calculation batch or accepted-field comparisons without a new defect/evidence. Save every independent batch to GitHub with this checkpoint and the queue.

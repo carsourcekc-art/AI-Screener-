@@ -4754,6 +4754,10 @@ def _parse_form4_transactions(xml_text, *, filing_date=None, filing_accession=No
             "Filing Date": filing_date,
             "Filing Accession": filing_accession,
             "Amended Filing": bool(is_amendment),
+            "Security Title": _xml_value(tx, "securityTitle/value"),
+            "Acquired Disposed": _xml_value(
+                tx, "transactionAmounts/transactionAcquiredDisposedCode/value"
+            ),
         })
 
     return rows
@@ -4775,6 +4779,108 @@ def _filter_form4_transactions_by_date(transactions, cutoff, target_date):
         & (tx["Date Parsed"].dt.date <= end_date)
     ].copy()
     return tx
+
+
+def _summarize_form4_transactions(transactions, cutoff, target_date,
+                                  ownership_pct, shares_out):
+    """Summarize verified Table I P/S rows without inventing missing amounts.
+
+    Counts are transaction-line counts, not distinct people or filings.
+    Identical lines are retained; only duplicate accession documents are removed
+    by the fetcher. Unknown or mixed security classes cannot share a denominator.
+    """
+    result = {"Insider Source": "SEC Form 4"}
+    raw = pd.DataFrame(transactions)
+    if not raw.empty:
+        codes = raw["Transaction Code"].fillna("").astype(str).str.strip().str.upper()
+        if codes.eq("").any():
+            result["Insider Activity Flag"] = "Not Verified (transaction code missing)"
+            return result
+        raw = raw.assign(**{"Transaction Code": codes})
+        ps = raw[codes.isin(["P", "S"])].copy()
+        dates = pd.to_datetime(ps["Transaction Date"], errors="coerce")
+        if dates.isna().any():
+            result["Insider Activity Flag"] = "Not Verified (P/S transaction date missing or invalid)"
+            return result
+        tx = _filter_form4_transactions_by_date(ps.to_dict("records"), cutoff, target_date)
+    else:
+        tx = pd.DataFrame()
+
+    if tx.empty:
+        for side in ("Buy", "Sell"):
+            result[f"Insider {side} Count 180D"] = 0
+            result[f"Insider {side} Shares 180D"] = 0.0
+            result[f"Insider {side} Value 180D"] = 0.0
+        result["Insider Net Shares 180D"] = 0.0
+        result["Insider Net Value 180D"] = 0.0
+        result["Insider Activity Flag"] = "No non-derivative P/S transactions in lookback"
+        result["Insider Transactions % Basis"] = "No Table I P/S; total insider ownership change unknown"
+        return result
+
+    buy = tx["Transaction Code"].eq("P")
+    sell = tx["Transaction Code"].eq("S")
+    result["Insider Buy Count 180D"] = int(buy.sum())
+    result["Insider Sell Count 180D"] = int(sell.sum())
+    shares = pd.to_numeric(tx["Shares"], errors="coerce")
+    prices = pd.to_numeric(tx["Price"], errors="coerce")
+    valid_shares = np.isfinite(shares) & shares.ge(0)
+    valid_prices = np.isfinite(prices) & prices.ge(0)
+    disposition = tx.get("Acquired Disposed", pd.Series(None, index=tx.index, dtype=object))
+    disposition = disposition.fillna("").astype(str).str.strip().str.upper()
+    direction_ok = disposition.eq("") | (buy & disposition.eq("A")) | (sell & disposition.eq("D"))
+    valid_shares &= direction_ok
+    titles = tx.get("Security Title", pd.Series(None, index=tx.index, dtype=object))
+    titles = titles.fillna("").astype(str).str.lower().str.replace(r"\s+", " ", regex=True).str.strip()
+    same_class = titles.ne("").all() and titles.nunique() == 1
+
+    for side, mask in (("Buy", buy), ("Sell", sell)):
+        total_shares = (
+            float(shares[mask].sum()) if not mask.any() or (same_class and valid_shares[mask].all()) else np.nan
+        )
+        result[f"Insider {side} Shares 180D"] = total_shares if np.isfinite(total_shares) else np.nan
+        # Dollar values can combine classes; share counts cannot. Missing price
+        # invalidates value only, rather than losing valid count/share evidence.
+        products = shares * prices
+        value_ok = valid_shares & valid_prices & np.isfinite(products)
+        total_value = float(products[mask].sum()) if value_ok[mask].all() else np.nan
+        result[f"Insider {side} Value 180D"] = total_value if np.isfinite(total_value) else np.nan
+    net_shares = result["Insider Buy Shares 180D"] - result["Insider Sell Shares 180D"]
+    net_value = result["Insider Buy Value 180D"] - result["Insider Sell Value 180D"]
+    result["Insider Net Shares 180D"] = net_shares if np.isfinite(net_shares) else np.nan
+    result["Insider Net Value 180D"] = net_value if np.isfinite(net_value) else np.nan
+    latest = tx.sort_values("Date Parsed", ascending=False, kind="stable").iloc[0]
+    result["Latest Insider Transaction Date"] = latest["Date Parsed"].strftime("%Y-%m-%d")
+    result["Latest Insider Transaction Type"] = "Purchase" if latest["Transaction Code"] == "P" else "Sale"
+    result["Latest Insider Name"] = latest.get("Insider Name", np.nan)
+    result["Latest Insider Relation"] = latest.get("Insider Relation", np.nan)
+    if not same_class:
+        result["Insider Activity Flag"] = "Verified P/S counts; share class missing or mixed"
+    elif not valid_shares.all():
+        result["Insider Activity Flag"] = "Verified P/S counts; share amount missing/invalid or direction conflict"
+    elif not np.isfinite(net_value):
+        result["Insider Activity Flag"] = "Verified P/S counts/shares; transaction value unavailable"
+    else:
+        result["Insider Activity Flag"] = (
+            "Net Insider Buying" if net_value > 0 else
+            "Net Insider Selling" if net_value < 0 else "Mixed/Flat Insider Activity"
+        )
+    result["Insider Transactions % Basis"] = (
+        "SEC Table I P/S (open-market or private), 180D; "
+        "current ownership/share inputs; excludes awards, gifts, conversions and derivatives; "
+        "share-class/report-date alignment unverified; not total ownership change"
+    )
+    # Retain the canonical directional estimate, with its limitations explicit.
+    # Do not label it Finviz-equivalent or fabricate a historical owner baseline.
+    common_class = same_class and titles.str.contains(r"\b(?:common|ordinary)\b", regex=True).all()
+    if (common_class and np.isfinite(ownership_pct) and 0 < ownership_pct <= 100
+            and np.isfinite(shares_out) and shares_out > 0 and np.isfinite(net_shares)):
+        current = ownership_pct / 100.0 * shares_out
+        prior = current - net_shares
+        if np.isfinite(prior) and prior > 0:
+            estimate = net_shares / prior * 100.0
+            if np.isfinite(estimate):
+                result["Insider Transactions % Est"] = estimate
+    return result
 
 
 def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.nan):
@@ -4827,7 +4933,8 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
         if not response.ok:
             return result
 
-        recent = response.json().get("filings", {}).get("recent", {})
+        submission_filings = response.json().get("filings", {})
+        recent = submission_filings.get("recent", {})
         forms = recent.get("form", [])
         accessions = recent.get("accessionNumber", [])
         docs = recent.get("primaryDocument", [])
@@ -4838,24 +4945,64 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
             pd.Timedelta(days=INSIDER_LOOKBACK_DAYS)
         ).date()
 
+        # A historical as-of window can reach older submission pages. Never
+        # claim a complete history from only the recent index in that case.
+        for page in submission_filings.get("files", []):
+            try:
+                page_start = pd.Timestamp(page["filingFrom"])
+                page_end = pd.Timestamp(page["filingTo"])
+                if pd.isna(page_start) or pd.isna(page_end) or page_start > page_end:
+                    raise ValueError("Invalid submission page dates")
+                overlaps = (page_start.date() <= pd.Timestamp(TARGET_DATE_STR).date()
+                            and page_end.date() >= cutoff)
+            except Exception:
+                result["Insider Activity Flag"] = "Not Verified (older SEC submission coverage unknown)"
+                return result
+            if overlaps:
+                result["Insider Activity Flag"] = "Not Verified (older SEC submission page required)"
+                return result
+
+        if len({len(forms), len(accessions), len(docs), len(dates)}) != 1:
+            result["Insider Activity Flag"] = "Not Verified (incomplete SEC submission index)"
+            return result
         candidates = []
+        seen_accessions = {}
         for form, accession, doc, filing_date in zip(
             forms, accessions, docs, dates
         ):
             if str(form).strip() not in {"4", "4/A"}:
                 continue
             try:
-                filing_date_obj = pd.Timestamp(filing_date).date()
+                parsed_filing_date = pd.Timestamp(filing_date)
+                if pd.isna(parsed_filing_date):
+                    raise ValueError("Missing filing date")
+                filing_date_obj = parsed_filing_date.date()
             except Exception:
-                continue
+                result["Insider Activity Flag"] = "Not Verified (SEC Form 4 filing date unavailable)"
+                return result
             if filing_date_obj < cutoff:
                 continue
             if filing_date_obj > pd.Timestamp(TARGET_DATE_STR).date():
                 continue
-            candidates.append(
-                (filing_date_obj, accession, doc, form)
-            )
+            if not accession or not doc:
+                result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; missing document)"
+                return result
+            key = str(accession).replace("-", "")
+            signature = (filing_date_obj, _form4_raw_document(doc), str(form).strip())
+            if key in seen_accessions:
+                if seen_accessions[key] != signature:
+                    result["Insider Activity Flag"] = "Not Verified (conflicting duplicate SEC accession)"
+                    return result
+                continue
+            seen_accessions[key] = signature
+            candidates.append((filing_date_obj, accession, doc, str(form).strip()))
 
+        # Form 4/A may add, replace, or explain only selected lines. Without
+        # explicit original-line linkage, summing or replacing a whole filing is
+        # unsafe. Park this history instead of double counting either version.
+        if any(form == "4/A" for _, _, _, form in candidates):
+            result["Insider Activity Flag"] = "Not Verified (SEC Form 4/A requires original-line reconciliation)"
+            return result
         candidates.sort(reverse=True)
         if len(candidates) > INSIDER_MAX_FORM4_FILINGS:
             result["Insider Activity Flag"] = "Not Verified (SEC Form 4 history exceeds filing limit)"
@@ -4898,8 +5045,13 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                     result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; filing request failed)"
                     return result
                 if filing.ok:
-                    if _form4_xml_root(filing.text) is None:
+                    filing_root = _form4_xml_root(filing.text)
+                    if filing_root is None:
                         result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; invalid ownership XML)"
+                        return result
+                    if (filing_root.find("nonDerivativeTable") is None
+                            and filing_root.find("derivativeTable") is None):
+                        result["Insider Activity Flag"] = "Not Verified (ownership transaction tables unavailable)"
                         return result
                     transactions.extend(
                         _parse_form4_transactions(
@@ -4914,101 +5066,9 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                 return result
             time.sleep(0.10)
 
-        if not transactions:
-            result["Insider Activity Flag"] = "Form 4 filings found; transaction data unparsed"
-            return result
-
-        tx = _filter_form4_transactions_by_date(
-            transactions, cutoff, TARGET_DATE_STR
-        )
-        if tx.empty:
-            result["Insider Source"] = "SEC Form 4"
-            result["Insider Activity Flag"] = (
-                "No transactions dated within 180-day lookback"
-            )
-            return result
-
-        # SEC transaction codes P/S are open-market purchase/sale.
-        open_market = tx[
-            tx["Transaction Code"].isin(["P", "S"])
-        ].copy()
-        result["Insider Source"] = "SEC Form 4"
-
-        if open_market.empty:
-            return result
-
-        buy = open_market["Transaction Code"].eq("P")
-        sell = open_market["Transaction Code"].eq("S")
-
-        share_series = pd.to_numeric(
-            open_market["Shares"], errors="coerce"
-        ).fillna(0.0)
-        price_series = pd.to_numeric(
-            open_market["Price"], errors="coerce"
-        ).fillna(0.0)
-
-        buy_shares = float(share_series[buy].sum())
-        sell_shares = float(share_series[sell].sum())
-        buy_value = float((share_series[buy] * price_series[buy]).sum())
-        sell_value = float((share_series[sell] * price_series[sell]).sum())
-        net_shares = buy_shares - sell_shares
-        net_value = buy_value - sell_value
-
-        result.update({
-            "Insider Buy Count 180D": int(buy.sum()),
-            "Insider Sell Count 180D": int(sell.sum()),
-            "Insider Buy Shares 180D": buy_shares,
-            "Insider Sell Shares 180D": sell_shares,
-            "Insider Net Shares 180D": net_shares,
-            "Insider Buy Value 180D": buy_value,
-            "Insider Sell Value 180D": sell_value,
-            "Insider Net Value 180D": net_value,
-        })
-
-        latest = open_market.sort_values(
-            "Date Parsed", ascending=False
-        ).iloc[0]
-        result["Latest Insider Transaction Date"] = (
-            latest["Date Parsed"].strftime("%Y-%m-%d")
-        )
-        result["Latest Insider Transaction Type"] = (
-            "Purchase"
-            if latest["Transaction Code"] == "P"
-            else "Sale"
-        )
-        result["Latest Insider Name"] = latest.get(
-            "Insider Name", np.nan
-        )
-        result["Latest Insider Relation"] = latest.get(
-            "Insider Relation", np.nan
-        )
-
-        if net_value > 0:
-            result["Insider Activity Flag"] = "Net Insider Buying"
-        elif net_value < 0:
-            result["Insider Activity Flag"] = "Net Insider Selling"
-        else:
-            result["Insider Activity Flag"] = "Mixed/Flat Insider Activity"
-
-        # Comparable directional estimate to Finviz's insider-transactions
-        # percentage. It is intentionally labeled an estimate because Finviz's
-        # exact proprietary aggregation cannot be reproduced from public data.
-        if (
-            pd.notna(ownership_pct) and ownership_pct > 0 and
-            pd.notna(shares_out) and shares_out > 0
-        ):
-            current_insider_shares = (
-                ownership_pct / 100.0
-            ) * shares_out
-            prior_estimated = current_insider_shares - net_shares
-            if prior_estimated > 0:
-                result["Insider Transactions % Est"] = (
-                    net_shares / prior_estimated * 100.0
-                )
-                result["Insider Transactions % Basis"] = (
-                    "SEC open-market P/S 180D + Yahoo insider ownership; "
-                    "Finviz-comparable estimate, not exact Finviz"
-                )
+        result.update(_summarize_form4_transactions(
+            transactions, cutoff, TARGET_DATE_STR, ownership_pct, shares_out
+        ))
 
     except Exception:
         pass
@@ -5056,7 +5116,7 @@ for _, row in result_df.iterrows():
     if (
         isinstance(record, dict) and
         record.get("target_date") == TARGET_DATE_STR and
-        record.get("schema_version") == 4 and
+        record.get("schema_version") == 5 and
         record.get("input_basis") == insider_input_basis(
             row.get("Insider Ownership"), row.get("Shares Outstanding")
         ) and
@@ -5100,7 +5160,7 @@ if fetch_jobs:
             insider_rows.append(data)
             insider_cache[symbol] = {
                 "target_date": TARGET_DATE_STR,
-                "schema_version": 4,
+                "schema_version": 5,
                 "input_basis": insider_input_basis(ownership_pct, shares_out),
                 "updated_at": utc_now_iso(),
                 "data": data,
