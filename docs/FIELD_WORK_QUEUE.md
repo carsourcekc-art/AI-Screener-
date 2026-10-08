@@ -22,6 +22,8 @@ Saved comparison: 27/289 output values; 26 comparable with Finviz, only 1 within
 
 Shared calculation/source attribution tasks are closed as implemented/tested. Keep broad population and total-ownership comparability separate; do not repeat the same failed comparison. Next batch: Quick Ratio and the two debt/equity fields, looking for a general source/definition fix; park any blocked ratio and continue.
 
+Applied on main at `58516bdd33323a26f8967f5d320e26c8cfc182f0`. Both GitHub checks passed: 181 tests and 22 subtests, eight frozen prompts verified. Existing Oct7 snapshot skipped; next-new-output coverage remains pending.
+
 ## Previous batch: five insider transaction fields
 
 Shared calculation defects are **fixed/tested**, not five recurring open calculation tasks. This is process completion; broad live population and Finviz equivalence are separate evidence tasks. See [BATCH_5_RESULTS_2026-10-08.md](BATCH_5_RESULTS_2026-10-08.md).
