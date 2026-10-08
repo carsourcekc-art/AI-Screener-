@@ -6,7 +6,7 @@ Recovered baseline inspected at ee7dd8a3bc1285538bbe835dd1edbeda13cad58f.
 Four-hour fix applied at 7850525152e8f3dd29e5f2b3b463c148e0e306e7.
 This is a recovery checkpoint, not proof every field is independently validated.
 
-Latest checkpoint: **Field batch 6 — October 8, 2026** below. [FIELD_WORK_QUEUE.md](FIELD_WORK_QUEUE.md) remains the authoritative current queue. Archive/settings and new-source live validation remain pending.
+Latest checkpoint: **Field batch 7 — October 8, 2026** below. [FIELD_WORK_QUEUE.md](FIELD_WORK_QUEUE.md) remains the authoritative current queue. Archive/settings and new-source live validation remain pending.
 
 ## Current priority — October 7 acceptance batch
 
@@ -264,3 +264,14 @@ Local validation: 181 tests plus 22 subtests passed, including 30 new helper/act
 
 
 Post-save verification: implementation 58516bdd33323a26f8967f5d320e26c8cfc182f0 is applied on main. Daily Automated Screener [37771977410](https://github.com/thedukeryan/AI-Screener-/actions/runs/37771977410) and Quick Enrichment Verification [37771977311](https://github.com/thedukeryan/AI-Screener-/actions/runs/37771977311) both succeeded. Daily logs confirm 181 tests and 22 subtests passed in 8.67 seconds, eight frozen prompts verified, and the immutable Oct7 evening snapshot skipped. Seven changed/new files read back exactly. Passing CI confirms code/integration, not live institutional sample population or Finviz accuracy acceptance.
+
+
+## Field batch 7 — October 8, 2026
+
+Quick Ratio and the two debt/equity fields reviewed; shared process repairs implemented/tested. See docs/BATCH_7_RESULTS_2026-10-08.md and authoritative docs/FIELD_WORK_QUEUE.md. SEC Quick Ratio validates finite/conflict/date/accession/component consistency and rechecks cached components without refetching. Existing 13 source-backed samples still pass; broad Quick Ratio comparability remains later. Yahoo LT ratio selects latest eligible dated quarter rather than first column; invalid/stale/future and conflicting data remain unavailable; known aliases record scope. New missing-only SEC LongTermDebtNoncurrent/StockholdersEquity candidate uses facts already downloaded and preserves existing finite LT ratios.
+
+Total Debt/Equity numeric values and tested Yahoo /100 versus FMP ratio units stay intact. Quick/total retained source/basis/retrieval provenance is attributed only from matching inputs, with mixed selected per-field provider explicitly unverified. LT source/basis/status/period/retrieval columns retained. Ratio-specific cache schema1 saves raw balance-sheet inputs; all four institutional/ratio cache-refresh combinations preserve unrelated revenue, data and unrequested source inputs. No new issuer routing/values or live calls; old SEC caches without LT facts wait for normal refresh.
+
+Validation: 210 tests plus22 subtests passed, 29 new ratio/actual cache process checks. Collector/modules compile and eight frozen prompts unchanged. Existing broad comparisons Quick67/269, total212/253 and LT8/24 are retained, not rerun or falsely accepted. Next new evening output checks ratio metadata/period/cache migration/available fallback population with existing pending live checks; October7 is not overwritten.
+
+Next additions: Maximum Drawdown (20D), (63D), (126D) using existing daily closes. Keep the remaining hard source/comparability tasks retained in the queue. Do not recycle completed ratio calculations into unfinished field batches.

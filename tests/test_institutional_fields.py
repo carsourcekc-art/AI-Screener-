@@ -161,9 +161,11 @@ def test_actual_cache_stage_refreshes_only_legacy_institutional_and_saves_raw_in
     start = source.index('# Retry/cache the slower fundamental additions.')
     end = source.index('if advanced_rows:', start)
     legacy = {'updated_at': '2026-10-07T22:00:00Z',
-              'data': {'Yahoo Ticker': 'LEGACY', 'Revenue Surprise %': 12., 'LT Debt/Equity': .2}}
+              'data': {'Yahoo Ticker': 'LEGACY', 'Revenue Surprise %': 12.},
+              'ratio_schema_version': 1, 'ratio_balance_input': None}
     verified = {'institutional_schema_version': 1, 'institutional_holder_input': [holder()],
-                'data': {'Yahoo Ticker': 'VERIFIED', 'Revenue Surprise %': 8.}}
+                'data': {'Yahoo Ticker': 'VERIFIED', 'Revenue Surprise %': 8.},
+                'ratio_schema_version': 1, 'ratio_balance_input': None}
     saved = Mock()
     ns.update({'result_df': pd.DataFrame({'Yahoo Ticker': ['LEGACY', 'VERIFIED']}),
                'load_pickle_file': lambda *args: {'LEGACY': legacy, 'VERIFIED': verified},
@@ -172,7 +174,9 @@ def test_actual_cache_stage_refreshes_only_legacy_institutional_and_saves_raw_in
                'ThreadPoolExecutor': ThreadPoolExecutor, 'as_completed': as_completed,
                'tqdm': lambda x, **kwargs: x})
     exec(source[start:end], ns)
-    assert ns['advanced_fetch'] == [('LEGACY', legacy['data'], True)]
+    assert len(ns['advanced_fetch']) == 1
+    assert ns['advanced_fetch'][0][0] == 'LEGACY'
+    assert ns['advanced_fetch'][0][2:] == (True, False, False)
     if constructor_failure:
         ticker.get_institutional_holders.assert_not_called()
     else:

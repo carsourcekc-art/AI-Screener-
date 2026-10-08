@@ -2783,6 +2783,7 @@ def fetch_sec_bundle(symbol, need_facts=True):
         "SEC SIC": np.nan,
         "SEC SIC Description": np.nan,
         "SEC Quick Ratio Evidence": None,
+        "SEC LT Debt/Equity Evidence": None,
         "SEC EPS Fiscal Transition Evidence": None,
         "SEC Shares Outstanding": np.nan,
         "SEC Shares Outstanding Basis": np.nan,
@@ -2829,7 +2830,7 @@ def fetch_sec_bundle(symbol, need_facts=True):
                         "metadata": {"source_url": f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik_padded}.json", "fetched_at": utc_now_iso(), "source_asof": fiscal_candidate.get("end")},
                     }
                 try:
-                    from sec_fields import sec_quick_ratio
+                    from sec_fields import sec_quick_ratio, sec_long_term_debt_equity
                     quick_candidate = sec_quick_ratio(companyfacts, TARGET_DATE.date().isoformat())
                     base["SEC Quick Ratio Evidence"] = {
                         "candidate": quick_candidate,
@@ -2838,6 +2839,16 @@ def fetch_sec_bundle(symbol, need_facts=True):
                             "fetched_at": utc_now_iso(),
                             "source_asof": quick_candidate.get("period_end"),
                             "filed": quick_candidate.get("filed"),
+                        },
+                    }
+                    debt_candidate = sec_long_term_debt_equity(companyfacts, TARGET_DATE.date().isoformat())
+                    base["SEC LT Debt/Equity Evidence"] = {
+                        "candidate": debt_candidate,
+                        "metadata": {
+                            "source_url": f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik_padded}.json",
+                            "fetched_at": utc_now_iso(),
+                            "source_asof": debt_candidate.get("period_end"),
+                            "filed": debt_candidate.get("filed"),
                         },
                     }
                 except ImportError:
@@ -5238,7 +5249,7 @@ def _find_index_label(series_or_df, candidates):
     return None
 
 
-def fetch_advanced_fundamental_fields(symbol, cached_fields=None, institutional_only=False):
+def fetch_advanced_fundamental_fields(symbol, cached_fields=None, institutional_only=False, ratio_only=False, refresh_ratios=False):
     out = {
         "Yahoo Ticker": symbol,
         "Revenue Surprise %": np.nan,
@@ -5254,7 +5265,8 @@ def fetch_advanced_fundamental_fields(symbol, cached_fields=None, institutional_
 
     if isinstance(cached_fields, dict):
         out.update(cached_fields)
-    out["_institutional_holder_input"] = None
+    if not ratio_only:
+        out["_institutional_holder_input"] = None
     try:
         from institutional_fields import institutional_transactions
     except ImportError:
@@ -5264,7 +5276,7 @@ def fetch_advanced_fundamental_fields(symbol, cached_fields=None, institutional_
 
     # Revenue surprise: use Yahoo historical earnings table only when
     # both revenue estimate and reported revenue are actually supplied.
-    if not institutional_only:
+    if not institutional_only and not ratio_only:
         try:
             ed = t.get_earnings_dates(limit=12)
             if isinstance(ed, pd.DataFrame) and not ed.empty:
@@ -5328,61 +5340,40 @@ def fetch_advanced_fundamental_fields(symbol, cached_fields=None, institutional_
 
     # Yahoo listed-holder sample only; explicit units/date checks, no total
     # ownership-change claim and no fabricated previous-quarter baseline.
-    if institutional_transactions is None:
-        out["Institutional Transactions % Est"] = np.nan
-        out["Institutional Transactions Source"] = "Unavailable"
-        out["Institutional Transactions Status"] = "PROCESS_MODULE_UNAVAILABLE"
-    else:
-        retrieved_at = utc_now_iso()
-        out.update(institutional_transactions(None, TARGET_DATE_STR, retrieved_at))
+    if not ratio_only:
+        if institutional_transactions is None:
+            out["Institutional Transactions % Est"] = np.nan
+            out["Institutional Transactions Source"] = "Unavailable"
+            out["Institutional Transactions Status"] = "PROCESS_MODULE_UNAVAILABLE"
+        else:
+            retrieved_at = utc_now_iso()
+            out.update(institutional_transactions(None, TARGET_DATE_STR, retrieved_at))
+            try:
+                ih = t.get_institutional_holders()
+                out.update(institutional_transactions(ih, TARGET_DATE_STR, retrieved_at))
+                if isinstance(ih, pd.DataFrame):
+                    out["_institutional_holder_input"] = ih.to_dict("records")
+            except Exception:
+                out["Institutional Transactions Status"] = "SOURCE_REQUEST_FAILED"
+
+    # Use the already requested balance-sheet source, selecting an as-of
+    # period rather than trusting the first provider column.
+    if not institutional_only or refresh_ratios:
+        out["_ratio_balance_input"] = None
         try:
-            ih = t.get_institutional_holders()
-            out.update(institutional_transactions(ih, TARGET_DATE_STR, retrieved_at))
-            if isinstance(ih, pd.DataFrame):
-                out["_institutional_holder_input"] = ih.to_dict("records")
-        except Exception:
-            out["Institutional Transactions Status"] = "SOURCE_REQUEST_FAILED"
-
-    # Long-term debt / shareholder equity.
-    if not institutional_only:
-        try:
-            bs = t.get_balance_sheet(freq="quarterly")
-            if isinstance(bs, pd.DataFrame) and not bs.empty:
-                latest = bs.iloc[:, 0]
-
-                debt_label = _find_index_label(
-                    latest,
-                    [
-                        "Long Term Debt",
-                        "Long Term Debt And Capital Lease Obligation",
-                        "Long Term Debt Noncurrent",
-                    ],
-                )
-                equity_label = _find_index_label(
-                    latest,
-                    [
-                        "Stockholders Equity",
-                        "Total Stockholder Equity",
-                        "Common Stock Equity",
-                        "Total Equity Gross Minority Interest",
-                    ],
-                )
-
-                if debt_label is not None and equity_label is not None:
-                    long_debt = safe_number(latest.loc[debt_label])
-                    equity = safe_number(latest.loc[equity_label])
-
-                    if (
-                        pd.notna(long_debt) and
-                        pd.notna(equity) and
-                        equity != 0
-                    ):
-                        out["LT Debt/Equity"] = long_debt / equity
-                        out["LT Debt/Equity Source"] = (
-                            "Yahoo quarterly balance sheet"
-                        )
-        except Exception:
-            pass
+            from balance_ratios import long_term_debt_equity
+            retrieved_at = utc_now_iso()
+            out.update(long_term_debt_equity(None, TARGET_DATE_STR, retrieved_at))
+            try:
+                bs = t.get_balance_sheet(freq="quarterly")
+                out.update(long_term_debt_equity(bs, TARGET_DATE_STR, retrieved_at))
+                if isinstance(bs, pd.DataFrame):
+                    out["_ratio_balance_input"] = bs.to_dict("split")
+            except Exception:
+                out["LT Debt/Equity Status"] = "SOURCE_REQUEST_FAILED"
+        except ImportError:
+            out["LT Debt/Equity"] = np.nan
+            out["LT Debt/Equity Status"] = "PROCESS_MODULE_UNAVAILABLE"
 
     return out
 
@@ -5392,6 +5383,10 @@ try:
     from institutional_fields import institutional_cached_result
 except ImportError:
     institutional_cached_result = None
+try:
+    from balance_ratios import ratio_cached_result
+except ImportError:
+    ratio_cached_result = None
 advanced_cache = load_pickle_file(
     ADVANCED_FINVIZ_CACHE_FILE,
     {},
@@ -5406,14 +5401,20 @@ for symbol in result_df["Yahoo Ticker"].drop_duplicates().tolist():
         if isinstance(data, dict):
             checked = (institutional_cached_result(record, TARGET_DATE_STR)
                        if institutional_cached_result is not None else None)
-            if checked is not None:
-                advanced_rows.append(checked)
+            ratio_checked = (ratio_cached_result(record, TARGET_DATE_STR, checked or data)
+                             if ratio_cached_result is not None else None)
+            if checked is not None and ratio_checked is not None:
+                advanced_rows.append(ratio_checked)
                 continue
-            # Old institutional calculations cannot hide the repair. Refresh
-            # only this source; retained revenue/debt facts need no new calls.
-            advanced_fetch.append((symbol, dict(data), True))
+            need_institutional = checked is None
+            need_ratio = ratio_checked is None
+            # Refresh only the stale field processes. Accepted revenue/debt
+            # values outside this source are preserved without repeated calls.
+            retained = ratio_checked if ratio_checked is not None else checked or dict(data)
+            advanced_fetch.append((symbol, retained, need_institutional,
+                                   not need_institutional, need_ratio))
             continue
-    advanced_fetch.append((symbol, None, False))
+    advanced_fetch.append((symbol, None, False, False, True))
 
 if advanced_fetch:
     print(f"Adding advanced fundamentals for {len(advanced_fetch):,} tickers.", flush=True)
@@ -5421,9 +5422,9 @@ if advanced_fetch:
         future_map = {
             executor.submit(
                 fetch_advanced_fundamental_fields,
-                symbol, cached_fields, institutional_only,
-            ): (symbol, cached_fields)
-            for symbol, cached_fields, institutional_only in advanced_fetch
+                symbol, cached_fields, institutional_only, ratio_only, refresh_ratios,
+            ): (symbol, cached_fields, institutional_only, ratio_only, refresh_ratios)
+            for symbol, cached_fields, institutional_only, ratio_only, refresh_ratios in advanced_fetch
         }
 
         for future in tqdm(
@@ -5431,27 +5432,32 @@ if advanced_fetch:
             total=len(future_map),
             desc="Adding advanced Finviz-like fundamentals",
         ):
-            symbol, cached_fields = future_map[future]
+            symbol, cached_fields, institutional_only, ratio_only, refresh_ratios = future_map[future]
             try:
                 data = future.result()
             except Exception:
                 data = dict(cached_fields) if isinstance(cached_fields, dict) else {}
-                data.update({key: np.nan for key in data if key.startswith("Institutional Transactions")})
-                data.update({"Yahoo Ticker": symbol,
-                             "Institutional Transactions % Est": np.nan,
-                             "Institutional Transactions Source": "Yahoo institutional holders",
-                             "Institutional Transactions Status": "SOURCE_REQUEST_FAILED",
-                             "Institutional Transactions Retrieved At": utc_now_iso()})
+                data["Yahoo Ticker"] = symbol
+                for field, attempted in (("Institutional Transactions", not ratio_only),
+                                         ("LT Debt/Equity", not institutional_only or refresh_ratios)):
+                    if attempted:
+                        data.update({key: np.nan for key in data if key.startswith(field)})
+                        data.update({field + (" % Est" if field == "Institutional Transactions" else ""): np.nan,
+                                     field + " Status": "SOURCE_REQUEST_FAILED",
+                                     field + " Retrieved At": utc_now_iso()})
+                        data["_institutional_holder_input" if field == "Institutional Transactions"
+                             else "_ratio_balance_input"] = None
 
-            holder_input = data.pop("_institutional_holder_input", None)
+            previous = advanced_cache.get(symbol, {})
+            holder_input = data.pop("_institutional_holder_input", previous.get("institutional_holder_input"))
+            balance_input = data.pop("_ratio_balance_input", previous.get("ratio_balance_input"))
             advanced_rows.append(data)
-
-            # Field-specific raw inputs permit date/unit rechecks without
-            # refetching or invalidating unrelated accepted financial facts.
             advanced_cache[symbol] = {
                 "updated_at": utc_now_iso(),
                 "institutional_schema_version": 1,
                 "institutional_holder_input": holder_input,
+                "ratio_schema_version": 1,
+                "ratio_balance_input": balance_input,
                 "data": data,
             }
 
@@ -5491,6 +5497,10 @@ if advanced_rows:
         "Institutional Transactions Retrieved At",
         "LT Debt/Equity",
         "LT Debt/Equity Source",
+        "LT Debt/Equity Basis",
+        "LT Debt/Equity Status",
+        "LT Debt/Equity Period End",
+        "LT Debt/Equity Retrieved At",
     ]
 
     for field in advanced_fields:
@@ -5531,6 +5541,10 @@ for _field in [
     "Institutional Transactions Retrieved At",
     "LT Debt/Equity",
     "LT Debt/Equity Source",
+    "LT Debt/Equity Basis",
+    "LT Debt/Equity Status",
+    "LT Debt/Equity Period End",
+    "LT Debt/Equity Retrieved At",
 ]:
     if _field not in result_df.columns:
         result_df[_field] = np.nan
@@ -6057,8 +6071,11 @@ if _tested_enrichment is not None:
         ))
         alpaca_market_data = _tested_enrichment.alpaca_volume(market_tickers)
         result_df = _tested_enrichment.apply_short_interest(result_df)
-        from sec_fields import apply_sec_quick_ratios
+        from balance_ratios import annotate_ratio_sources
+        result_df = annotate_ratio_sources(result_df, fundamental_cache, selected_cache)
+        from sec_fields import apply_sec_quick_ratios, apply_sec_long_term_debt_equity
         result_df = apply_sec_quick_ratios(result_df, _tested_enrichment)
+        result_df = apply_sec_long_term_debt_equity(result_df, _tested_enrichment)
         from sec_fiscal_eps import apply_sec_fiscal_eps
         result_df = apply_sec_fiscal_eps(result_df, _tested_enrichment)
         from sec_share_snapshots import apply_share_exceptions
@@ -6285,9 +6302,19 @@ fundamental_columns = [
     "Price/Book",
     "Current Ratio",
     "Quick Ratio",
+    "Quick Ratio Source",
+    "Quick Ratio Basis",
+    "Quick Ratio Retrieved At",
     "Total Debt/Equity",
+    "Total Debt/Equity Source",
+    "Total Debt/Equity Basis",
+    "Total Debt/Equity Retrieved At",
     "LT Debt/Equity",
     "LT Debt/Equity Source",
+    "LT Debt/Equity Basis",
+    "LT Debt/Equity Status",
+    "LT Debt/Equity Period End",
+    "LT Debt/Equity Retrieved At",
     "Gross Margin",
     "Operating Margin",
     "Profit Margin",
@@ -6469,6 +6496,7 @@ internal_columns = {
     "SEC CIK",
     "SEC Company",
     "SEC Quick Ratio Evidence",
+    "SEC LT Debt/Equity Evidence",
     "SEC EPS Fiscal Transition Evidence",
     "SEC Shares Outstanding",
     "SEC Sales Latest",

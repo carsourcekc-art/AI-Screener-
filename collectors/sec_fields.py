@@ -2,14 +2,38 @@
 from datetime import date
 from html.parser import HTMLParser
 import re
+import math
 
 
 def instant_fact(payload, namespace, tag, unit, cutoff):
     records = payload.get('facts', {}).get(namespace, {}).get(tag, {}).get('units', {}).get(unit, [])
-    rows = [r for r in records if not r.get('start') and r.get('end') and r.get('filed')
-            and r.get('form') in ('10-Q', '10-K') and r['filed'] <= cutoff
-            and r['end'] <= cutoff]
-    return max(rows, key=lambda r: (r['end'], r['filed'])) if rows else None
+    rows = []
+    try:
+        asof = date.fromisoformat(str(cutoff))
+    except (TypeError, ValueError):
+        return None
+    for row in records:
+        try:
+            end = date.fromisoformat(row['end'])
+            filed = date.fromisoformat(row['filed'])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if (row.get('start') or row.get('form') not in ('10-Q', '10-K')
+                or not row.get('accn') or end > filed or filed > asof):
+            continue
+        rows.append(row)
+    if not rows:
+        return None
+    latest = max((row['end'], row['filed']) for row in rows)
+    selected = [row for row in rows if (row['end'], row['filed']) == latest]
+    try:
+        values = {(row['accn'], float(row['val'])) for row in selected}
+    except (KeyError, TypeError, ValueError):
+        return None
+    if len(values) != 1 or not math.isfinite(next(iter(values))[1]):
+        return None
+    return selected[0]
+
 
 
 def sec_quick_ratio(payload, cutoff):
@@ -21,9 +45,15 @@ def sec_quick_ratio(payload, cutoff):
         return {'status': 'PERIOD_OR_FILING_MISMATCH'}
     if (date.fromisoformat(cutoff) - date.fromisoformat(facts[0]['end'])).days > 200:
         return {'status': 'STALE_FINANCIAL_PERIOD'}
-    if facts[1]['val'] <= 0:
+    assets, liabilities, inventory = [float(row['val']) for row in facts]
+    if liabilities <= 0:
         return {'status': 'INVALID_DENOMINATOR'}
-    return {'status': 'OK', 'value': (facts[0]['val'] - facts[2]['val']) / facts[1]['val'],
+    if assets < 0 or inventory < 0 or inventory > assets:
+        return {'status': 'INVALID_NUMERATOR'}
+    value = (assets - inventory) / liabilities
+    if not math.isfinite(value):
+        return {'status': 'INVALID_RESULT'}
+    return {'status': 'OK', 'value': value,
             'period_end': facts[0]['end'], 'filed': max(r['filed'] for r in facts),
             'components': dict(zip(tags, facts))}
 
@@ -36,6 +66,14 @@ def apply_sec_quick_ratios(frame, client):
         if not isinstance(evidence, dict):
             continue
         candidate = evidence.get('candidate', {})
+        # Recheck cached components under current rules; old derived values
+        # cannot bypass finite/conflict/as-of validation. No new SEC requests.
+        components = candidate.get('components', {})
+        if not isinstance(components, dict):
+            components = {}
+        payload = {'facts': {'us-gaap': {tag: {'units': {'USD': [fact]}}
+                   for tag, fact in components.items() if isinstance(fact, dict)}}}
+        candidate = sec_quick_ratio(payload, str(client.target))
         valid = candidate.get('status') == 'OK'
         sector = str(row.get('Sector', '')).lower()
         if sector in ('financial', 'financial services', 'real estate'):
@@ -49,8 +87,64 @@ def apply_sec_quick_ratios(frame, client):
             period_end=candidate.get('period_end'))
         if record['used_candidate']:
             frame.loc[index, 'Quick Ratio Source'] = 'SEC period-aligned balance sheet'
+            frame.loc[index, 'Quick Ratio Basis'] = '(AssetsCurrent - InventoryNet) / LiabilitiesCurrent; same SEC period and accession'
+            frame.loc[index, 'Quick Ratio Retrieved At'] = evidence.get('metadata', {}).get('fetched_at')
             frame.loc[index, 'Quick Ratio Period End'] = candidate['period_end']
             frame.loc[index, 'Quick Ratio Filed'] = candidate['filed']
+    return frame
+
+
+def sec_long_term_debt_equity(payload, cutoff):
+    """Strict noncurrent debt/equity pair; no zero inferred from absent debt."""
+    tags = ['LongTermDebtNoncurrent', 'StockholdersEquity']
+    facts = [instant_fact(payload, 'us-gaap', tag, 'USD', cutoff) for tag in tags]
+    if not all(facts):
+        return {'status': 'MISSING_COMPONENT'}
+    if len({(row['end'], row['accn']) for row in facts}) != 1:
+        return {'status': 'PERIOD_OR_FILING_MISMATCH'}
+    if (date.fromisoformat(cutoff) - date.fromisoformat(facts[0]['end'])).days > 200:
+        return {'status': 'STALE_FINANCIAL_PERIOD'}
+    debt, equity = [float(row['val']) for row in facts]
+    if debt < 0 or equity == 0:
+        return {'status': 'INVALID_COMPONENT'}
+    value = debt / equity
+    if not math.isfinite(value):
+        return {'status': 'INVALID_RESULT'}
+    return {'status': 'OK', 'value': value, 'period_end': facts[0]['end'],
+            'filed': max(row['filed'] for row in facts), 'components': dict(zip(tags, facts))}
+
+
+def apply_sec_long_term_debt_equity(frame, client):
+    """Fill missing ratios only, using facts already fetched; retain providers."""
+    for index, row in frame.iterrows():
+        try:
+            if math.isfinite(float(row.get('LT Debt/Equity'))):
+                continue
+        except (TypeError, ValueError):
+            pass
+        evidence = row.get('SEC LT Debt/Equity Evidence')
+        if not isinstance(evidence, dict):
+            continue
+        components = evidence.get('candidate', {}).get('components', {})
+        if not isinstance(components, dict):
+            continue
+        payload = {'facts': {'us-gaap': {tag: {'units': {'USD': [fact]}}
+                   for tag, fact in components.items() if isinstance(fact, dict)}}}
+        candidate = sec_long_term_debt_equity(payload, str(client.target))
+        if candidate.get('status') != 'OK':
+            continue
+        ticker = str(row.get('Ticker') or row.get('Yahoo Ticker')).upper().replace('-', '.')
+        meta = evidence.get('metadata', {})
+        record = client.replace(frame, index, ticker, 'LT Debt/Equity', candidate['value'],
+            {**meta, 'source': 'SEC period-aligned balance sheet', 'unit': 'ratio',
+             'components': candidate['components']}, 'noncurrent_debt_over_stockholders_equity_v1',
+            period_end=candidate['period_end'])
+        if record['used_candidate']:
+            frame.loc[index, 'LT Debt/Equity Source'] = 'SEC period-aligned balance sheet'
+            frame.loc[index, 'LT Debt/Equity Basis'] = 'LongTermDebtNoncurrent / StockholdersEquity; same SEC period and accession'
+            frame.loc[index, 'LT Debt/Equity Period End'] = candidate['period_end']
+            frame.loc[index, 'LT Debt/Equity Retrieved At'] = meta.get('fetched_at')
+            frame.loc[index, 'LT Debt/Equity Status'] = 'OK_SEC_FALLBACK'
     return frame
 
 
