@@ -58,5 +58,31 @@
     "tests": 5,
     "status": "descriptive only",
     "live_next_file": "pending"
+  },
+  "coverage_ci": {
+    "commit": "d08edb222bb539e64f531d26ad37307a677e31d9",
+    "runs": [
+      {
+        "id": 37827972419,
+        "name": "Daily Automated Screener",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "evidence": {
+      "run": 37827972419,
+      "job": 113485629908,
+      "lines": [
+        "2026-10-08T18:55:50.4949948Z 344 passed, 1061 warnings, 31 subtests passed in 16.25s",
+        "2026-10-08T18:55:50.8095768Z Verified 8 frozen prompt files",
+        "2026-10-08T18:55:51.5584517Z Screener health: started (evening); outputs/run_health/2026-10-08/37827972419-2026-10-08T145550.877285-0400.json",
+        "2026-10-08T18:55:53.3184888Z Immutable EVENING snapshot already exists for 2026-10-07; skipping duplicate collection.",
+        "2026-10-08T18:55:53.8252612Z Saved descriptive field coverage: outputs/field_coverage/evening/2026-10-07/37827972419.json",
+        "2026-10-08T18:55:53.8255989Z Screener health: existing (evening); outputs/run_health/2026-10-08/37827972419-2026-10-08T145550.877285-0400.json"
+      ]
+    },
+    "report_path": "outputs/field_coverage/evening/2026-10-07/37827972419.json",
+    "rows": 289,
+    "snapshot_is_new": false
   }
 }
