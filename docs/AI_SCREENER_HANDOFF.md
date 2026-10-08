@@ -1,12 +1,12 @@
 # AI Screener handoff and task queue
 
-Updated: 2026-10-07 (America/Chicago).
+Updated: 2026-10-08 UTC.
 Repository: thedukeryan/AI-Screener-.
 Recovered baseline inspected at ee7dd8a3bc1285538bbe835dd1edbeda13cad58f.
 Four-hour fix applied at 7850525152e8f3dd29e5f2b3b463c148e0e306e7.
 This is a recovery checkpoint, not proof every field is independently validated.
 
-Latest checkpoint: **Archive/settings build — October 8, 2026 (Chicago)** below and docs/DAILY_ARCHIVE_AND_FILTERS.md. Effective settings, broad archive and separate expanded daily export are now implemented; next-new-session live verification remains pending.
+Latest checkpoint: **Field batch 3 — October 8, 2026** below. [FIELD_WORK_QUEUE.md](FIELD_WORK_QUEUE.md) is the authoritative current field queue; older lists below are historical. Archive/settings live validation remains pending.
 
 ## Current priority — October 7 acceptance batch
 
@@ -212,3 +212,13 @@ Live limits: broader first-run runtime and source coverage are not yet measured;
 Usage and exact paths: docs/DAILY_ARCHIVE_AND_FILTERS.md. Optional financial/share-percentage perfection stays parked; working fields are retained.
 
 Post-save validation: implementation commit e6e58e870ebab626efbd9b698968d271d46307d2 is applied on main. Daily Automated Screener [37732633631](https://github.com/thedukeryan/AI-Screener-/actions/runs/37732633631) and Quick Enrichment Verification [37732633635](https://github.com/thedukeryan/AI-Screener-/actions/runs/37732633635) both succeeded. Daily job logs confirm 106 tests and 19 subtests passed in 4.02 seconds, 8 frozen prompt files verified, and the existing immutable Oct7 evening snapshot was skipped. All 13 changed/new files were read back; config/system.json also matched exact blob 355eddb8afad63735ebd00d73b159252be0af932. This validates code/integration checks and existing-file preservation, not a new broad live archive. No new full provider run was manually dispatched.
+
+## Field batch 3 — October 8, 2026
+
+The user explicitly requested continuing the existing-field repair/addition batches alongside the archive work. docs/FIELD_WORK_QUEUE.md is now the authoritative current queue; its Later rows remain retained future tasks, not deleted or falsely completed. Group shared processes, normally 3–5 fields, and do not allow future features to displace repairs. See docs/BATCH_3_RESULTS_2026-10-08.md for evidence.
+
+Implemented Average Dollar Volume (20D) and ATR % from existing target-session daily bars; final collector headers retain both. All working fields/frozen strategies remain preserved. SEC Form4 fetch strips its HTML display stylesheet prefix for raw XML, accepts optional namespaces, rejects invalid/missing documents without partial aggregates, and uses insider cache schema 3. No ticker-specific production routing or values added.
+
+Insider Transactions is still open: bounded raw/display requests confirmed the source defect, actual raw SEC fixture parses, and an ALGT sample fetched two raw filings before a third timed out; missing result was preserved. This is a process repair, not population/accuracy acceptance. Definition, complete history/amendments and access/budget issues remain in the queue. Next new scheduled current output is required for population evidence; do not regenerate Oct7.
+
+Local validation: 110 tests and 22 subtests passed; eight frozen prompt files verified; collector compiled. Saved-fixture derived values recorded for Sept29, clearly distinct from fresh live data. Archive/settings and revised full-batch digest still await the next new evening session.

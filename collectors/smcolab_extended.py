@@ -1059,6 +1059,19 @@ def technical_snapshot(frame, symbol, price_source="Yahoo"):
         frame.index = frame.index.tz_convert("America/New_York").tz_localize(None)
 
     frame = frame[frame.index.normalize() <= TARGET_DATE.normalize()]
+    # Capture the original 20-session window before dropping bad OHLC rows.
+    # Otherwise missing prices could silently extend the liquidity lookback.
+    dollar_window = frame.tail(20)
+    dollar_close = pd.to_numeric(dollar_window["Close"], errors="coerce")
+    dollar_volume = pd.to_numeric(dollar_window["Volume"], errors="coerce")
+    dollar_valid = (
+        np.isfinite(dollar_close) & (dollar_close > 0)
+        & np.isfinite(dollar_volume) & (dollar_volume >= 0)
+    )
+    average_dollar_volume_20 = (
+        safe_number((dollar_close * dollar_volume).mean())
+        if len(dollar_window) == 20 and dollar_valid.all() else np.nan
+    )
     frame = frame.dropna(subset=["Close"])
 
     if frame.empty:
@@ -1099,6 +1112,8 @@ def technical_snapshot(frame, symbol, price_source="Yahoo"):
 
     rsi14 = wilder_rsi(close, 14)
     atr14 = wilder_atr(frame, 14)
+
+    current_atr = safe_number(atr14.iloc[-1])
 
     # Finviz defines Average Volume and Relative Volume using a recent
     # three-month average. 63 trading sessions is used here.
@@ -1174,6 +1189,11 @@ def technical_snapshot(frame, symbol, price_source="Yahoo"):
         "Performance (YTD)": ytd_performance,
         "Performance (Year)": pct_change_from_latest(close, 251),
         "Average True Range": safe_number(atr14.iloc[-1]),
+        "ATR %": (
+            current_atr / current_price * 100
+            if pd.notna(current_atr) and pd.notna(current_price)
+            and current_price > 0 else np.nan
+        ),
         "Volatility (Week)": safe_number(volatility_week.iloc[-1]),
         "Volatility (Month)": safe_number(volatility_month.iloc[-1]),
         "20-Day Simple Moving Average": distance_percent(
@@ -1207,6 +1227,9 @@ def technical_snapshot(frame, symbol, price_source="Yahoo"):
         ),
         "Average Volume": average_volume,
         "Average Volume (20D)": safe_number(average_volume_20.iloc[-1]),
+        "Average Dollar Volume (20D)": safe_number(
+            average_dollar_volume_20
+        ),
         "Relative Volume": relative_volume,
         "Volume": int(current_volume) if pd.notna(current_volume) else np.nan,
         "Volume vs 5D Average": (
@@ -4635,11 +4658,26 @@ def _xml_value(node, path):
     return None
 
 
-def _parse_form4_transactions(xml_text, *, filing_date=None, filing_accession=None, is_amendment=False):
-    rows = []
+def _form4_raw_document(document):
+    """Remove SEC's display stylesheet directory, preserving the raw filename."""
+    return re.sub(r"^xslF345X\d+/", "", str(document))
+
+
+def _form4_xml_root(xml_text):
+    """Validate raw ownership XML and support its optional default namespace."""
     try:
         root = ET.fromstring(xml_text)
     except Exception:
+        return None
+    for element in root.iter():
+        element.tag = element.tag.rsplit("}", 1)[-1]
+    return root if root.tag == "ownershipDocument" else None
+
+
+def _parse_form4_transactions(xml_text, *, filing_date=None, filing_accession=None, is_amendment=False):
+    rows = []
+    root = _form4_xml_root(xml_text)
+    if root is None:
         return rows
 
     owner_name = _xml_value(
@@ -4826,11 +4864,13 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                 result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; time budget)"
                 return result
             if not accession or not doc:
-                continue
+                result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; missing document)"
+                return result
             accession_clean = str(accession).replace("-", "")
+            raw_doc = _form4_raw_document(doc)
             url = (
                 f"https://www.sec.gov/Archives/edgar/data/"
-                f"{cik}/{accession_clean}/{doc}"
+                f"{cik}/{accession_clean}/{raw_doc}"
             )
             try:
                 filing = requests.get(
@@ -4842,6 +4882,9 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                     result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; filing request failed)"
                     return result
                 if filing.ok:
+                    if _form4_xml_root(filing.text) is None:
+                        result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; invalid ownership XML)"
+                        return result
                     transactions.extend(
                         _parse_form4_transactions(
                             filing.text,
@@ -4991,7 +5034,7 @@ for _, row in result_df.iterrows():
     if (
         isinstance(record, dict) and
         record.get("target_date") == TARGET_DATE_STR and
-        record.get("schema_version") == 2 and
+        record.get("schema_version") == 3 and
         isinstance(record.get("data"), dict)
     ):
         insider_rows.append(dict(record["data"]))
@@ -5032,7 +5075,7 @@ if fetch_jobs:
             insider_rows.append(data)
             insider_cache[symbol] = {
                 "target_date": TARGET_DATE_STR,
-                "schema_version": 2,
+                "schema_version": 3,
                 "updated_at": utc_now_iso(),
                 "data": data,
             }
@@ -6239,6 +6282,8 @@ added_technical_columns = [
     "Data Date",
     "Price Source",
     "Average Volume (20D)",
+    "Average Dollar Volume (20D)",
+    "ATR %",
     "Volume vs 5D Average",
     "Highest Volume 20D",
     "Float Turnover",

@@ -60,6 +60,31 @@ def mock_info(ns, info):
 
 
 class CollectorFields(unittest.TestCase):
+    def test_average_dollar_volume_uses_daily_products_and_atr_percent(self):
+        ns = functions()
+        close = np.arange(1., 33.)
+        volume = np.arange(100., 132.)
+        frame = pd.DataFrame({'Open':close, 'High':close+1, 'Low':close-.5,
+                              'Close':close, 'Volume':volume},
+                             index=pd.bdate_range(end=ns['TARGET_DATE'], periods=32))
+        result = ns['technical_snapshot'](frame, 'EXAMPLE')
+        expected = np.mean(close[-20:] * volume[-20:])
+        self.assertAlmostEqual(result['Average Dollar Volume (20D)'], expected)
+        self.assertNotAlmostEqual(expected, np.mean(close[-20:])*np.mean(volume[-20:]))
+        self.assertAlmostEqual(result['ATR %'], result['Average True Range']/32*100)
+        # Unknown, negative, or nonfinite volume must not imply zero liquidity.
+        for bad in [np.nan, -1, np.inf]:
+            with self.subTest(volume=bad):
+                invalid = frame.copy()
+                invalid.iloc[-5, invalid.columns.get_loc('Volume')] = bad
+                self.assertTrue(pd.isna(ns['technical_snapshot'](invalid, 'EXAMPLE')['Average Dollar Volume (20D)']))
+        invalid = frame.copy()
+        invalid.iloc[-5, invalid.columns.get_loc('Close')] = np.nan
+        self.assertTrue(pd.isna(ns['technical_snapshot'](invalid, 'EXAMPLE')['Average Dollar Volume (20D)']))
+        invalid = frame.copy()
+        invalid.iloc[-1, invalid.columns.get_loc('Close')] = 0
+        self.assertTrue(pd.isna(ns['technical_snapshot'](invalid, 'EXAMPLE')['ATR %']))
+
     def test_three_sourced_ytd_values_and_missing_prior_year(self):
         ns = functions()
         for sample in SAMPLE['prices']:
