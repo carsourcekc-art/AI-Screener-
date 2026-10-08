@@ -37,3 +37,6 @@ Provider equity, lease and debt/liability scopes can differ. A formula label alo
 ## Next
 
 Add Maximum Drawdown (20D), (63D), (126D) from already collected daily closes. These describe past within-window peak-to-trough declines, distinct from existing distance-from-high columns. Keep existing hard source/accuracy tasks in FIELD_WORK_QUEUE.md and use the next new scheduled file for live validation; do not repeat closed process batches.
+
+
+Post-save verification: implementation fd219ee30328cbbcaba7c31b74adc3844c6f7cd3 is applied on main. Daily Automated Screener [37775072767](https://github.com/thedukeryan/AI-Screener-/actions/runs/37775072767) and Quick Enrichment Verification [37775072660](https://github.com/thedukeryan/AI-Screener-/actions/runs/37775072660) both succeeded. Daily logs confirm 210 tests and 22 subtests passed in 8.88 seconds, eight frozen prompts verified, and immutable Oct7 evening snapshot skipped. Eight changed/new files read back exactly. These checks establish code/integration, not next-session live population or broad numeric acceptance.

@@ -23,6 +23,8 @@ All 210 tests and 22 subtests passed locally; eight frozen prompts preserved. Br
 
 Next batch: Maximum Drawdown (20D), (63D), (126D) from prices already collected, while the next new daily output supplies live evidence for existing repaired fields. Keep hard source/comparability tasks retained below; do not recycle completed calculation tasks.
 
+Applied on main at `fd219ee30328cbbcaba7c31b74adc3844c6f7cd3`. Both GitHub checks passed: 210 tests and 22 subtests, eight frozen prompts verified. Existing Oct7 snapshot skipped; next-new-output live evidence remains pending.
+
 ## Previous batch: Institutional Transactions and source
 
 | Field/process | Status | Completed work / remaining evidence |
