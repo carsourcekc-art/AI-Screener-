@@ -6,7 +6,17 @@ Recovered baseline inspected at ee7dd8a3bc1285538bbe835dd1edbeda13cad58f.
 Four-hour fix applied at 7850525152e8f3dd29e5f2b3b463c148e0e306e7.
 This is a recovery checkpoint, not proof every field is independently validated.
 
-Latest checkpoint: **Field batch 7 — October 8, 2026** below. [FIELD_WORK_QUEUE.md](FIELD_WORK_QUEUE.md) remains the authoritative current queue. Archive/settings and new-source live validation remain pending.
+Latest checkpoint: **Field batch 8 — October 8, 2026** below. [FIELD_WORK_QUEUE.md](FIELD_WORK_QUEUE.md) remains the authoritative current queue. Archive/settings and new-source live validation remain pending.
+
+## Field batch 8 — October 8, 2026
+
+Current authority: [FIELD_WORK_QUEUE.md](FIELD_WORK_QUEUE.md), not historical unresolved sections below.
+
+Accepted for daily use with documented limits: **Shares Outstanding, Float %, Total Debt/Equity**. These leave the recurring repair list. Shares use listed-security scope and an indirect benchmark, not an independently validated Finviz share-count column. Float % has 260/282 within 1 pp and 22 larger exceptions. Total debt has 248–250/253 broad cutoff agreement but materially weaker precise numerical matching. No output values or filters changed by acceptance.
+
+Quick Ratio broader source comparability remains later; LT fallback needs the next genuinely new output. Their completed process repairs remain completed. News is active: bounded AI-assisted web search verified two current issuer releases and exposed a general legal-name/article-position alias defect, now repaired/tested. No ticker-specific routing or new daily AI web-search integration. Existing dated-headline Gemini digests remain intact.
+
+Details, checksums, source comparisons, limitations and next step: [BATCH_8_RESULTS_2026-10-08.md](BATCH_8_RESULTS_2026-10-08.md). Targeted 39 parser/collector checks and full local 225 tests / 22 subtests passed; full GitHub checks are recorded after saving. Existing Oct7 outputs remain immutable.
 
 ## Current priority — October 7 acceptance batch
 

@@ -10,18 +10,32 @@ Statuses: **accepted** = adequate saved comparison for daily use; **implemented*
 
 All existing output columns remain retained, including source/status metadata and existing working technical/fundamental columns without a separate acceptance study. This file tracks the known repair/validation backlog, not a claim that every existing column has been independently validated.
 
-## Latest batch: Quick Ratio and two debt/equity fields
+## Latest batch: three daily-use acceptances and shared news repair
+
+| Field/process | Current status | Evidence / remaining check |
+|---|---|---|
+| Shares Outstanding | **Accepted for daily listed-share use with source exceptions** | Saved full population; tested same-response share/float basis. Indirect Finviz-derived reference 252/281 within 1%; no direct Shares Outstanding column is available. Scope/date/multiclass limits remain explicit. |
+| Float % | **Accepted for daily use with source exceptions** | Actual-helper research replay 288/289 valid; 260/282 within 1 pp, median 0.0311 pp. Twenty-two larger source discrepancies remain documented; no false precision/exact-match claim. |
+| Total Debt/Equity | **Accepted for broad daily screening with source exceptions** | Median paired difference 0.00361; broad cutoff classification agrees 248–250/253. Precision and large minority discrepancies remain limitations, not recurring repair tasks. Values/providers/filters unchanged. |
+| Quick Ratio; LT Debt/Equity | Repaired processes remain completed; specific evidence tasks retained | Quick broader source comparison remains later. LT dated/missing-only fallback needs one new-output population check. Do not repeat completed batch7 calculation repairs. |
+| News issuer matching | **Implemented/tested shared fix**; next new-output check | Normalize moved "The" and truncated comma-delimited legal endings without weakening issuer-word, date, URL or peer checks. Bounded AI web trial verified two current issuer releases; automated daily AI web search is not enabled. |
+
+See [BATCH_8_RESULTS_2026-10-08.md](BATCH_8_RESULTS_2026-10-08.md) and its compact evidence file. These purpose-based acceptances follow Mike's approximate daily-use preference; do not promote them to exact Finviz equivalence or historical reconstruction.
+
+Next priority: bounded ownership/transaction source work plus one next-new-output check. Keep targeted AI news recovery active if current issuer articles remain missing. New drawdown additions are retained below and can wait while original fields are finished.
+
+## Previous batch: Quick Ratio and two debt/equity fields
 
 | Field/process | Status | Completed work / remaining evidence |
 |---|---|---|
 | Quick Ratio | SEC validation/cache repair implemented/tested; broad provider accuracy later | SEC facts require valid dates, accession, finite values and no conflicting latest facts. Reject negative/inconsistent numerator components, invalid denominators and nonfinite results. Recheck stored components before applying cached candidates, with no requests/cache purge. Existing 13-source sample comparisons still pass. Retained-provider Source/Basis/Retrieved At attributed without changing numeric values. |
 | LT Debt/Equity | Dated calculation and missing-value fallback implemented/tested; next new output coverage | Choose latest eligible period regardless of column order; reject stale/future periods, conflicting columns/rows and invalid amounts. Known same-period aliases retain scope in Basis; zero debt/negative equity remain real values. Added missing-only SEC LongTermDebtNoncurrent / StockholdersEquity fallback using already downloaded facts, without replacing existing finite ratios. |
-| Total Debt/Equity | Existing normalized values preserved; provenance completed/tested; broad accuracy later | Yahoo /100 and FMP ratio handling remains unchanged and tested. Source/Basis/Retrieved At identifies matching normalized retained inputs; mixed selected-provider data stays explicitly unverified. No substitution of total liabilities for borrowing debt. |
+| Total Debt/Equity | Accepted for broad daily screening in batch8; precision exceptions documented | Yahoo /100 and FMP ratio handling remains unchanged and tested. Source/Basis/Retrieved At identifies matching normalized retained inputs; mixed selected-provider data stays explicitly unverified. No substitution of total liabilities for borrowing debt. |
 | Advanced ratio cache | Completed/tested process | Field-specific ratio schema 1 saves raw balance sheet for no-request period rechecks. Refresh only institutional and/or LT source needing migration; preserve unrelated revenue and source inputs, including during provider failure. |
 
 All 210 tests and 22 subtests passed locally; eight frozen prompts preserved. Broad saved comparisons remain Quick 67/269, total debt 212/253 and LT 8/24 at the previously documented tolerances; this batch closes demonstrated process defects, not those accuracy studies. No new live calls or identical comparison reruns. See [BATCH_7_RESULTS_2026-10-08.md](BATCH_7_RESULTS_2026-10-08.md).
 
-Next batch: Maximum Drawdown (20D), (63D), (126D) from prices already collected, while the next new daily output supplies live evidence for existing repaired fields. Keep hard source/comparability tasks retained below; do not recycle completed calculation tasks.
+Batch7's former next step (drawdown additions) is deferred by the batch8 original-field priority above.
 
 Applied on main at `fd219ee30328cbbcaba7c31b74adc3844c6f7cd3`. Both GitHub checks passed: 210 tests and 22 subtests, eight frozen prompts verified. Existing Oct7 snapshot skipped; next-new-output live evidence remains pending.
 
@@ -60,8 +74,8 @@ Applied on main at `4af725e249c06c49ea786026c00e1062305818ee`. Both GitHub check
 
 | Field/process | Status | What changed / next evidence |
 |---|---|---|
-| Shares Outstanding | Process repaired/tested; broad accuracy acceptance later | SEC fallback uses dated positive instant shares only, never EPS average shares; unidentified legacy share cache cannot hide this fix. Where accepted TradingView float and current listed-share count match in the same response, use that base with recorded scope/source. No cap changes. |
-| Float % | Calculation/basis repaired and tested; provider comparison later | Explicit denominator/source; invalid pairs remain missing; reviewed SEC class/quarter bases preserved. Saved research replay valid 288/289; 238/282 within 0.5 pp, 260/282 within 1 pp; these differences are not a full accuracy lock. |
+| Shares Outstanding | Accepted for daily listed-share use in batch8; indirect-reference limits documented | SEC fallback uses dated positive instant shares only, never EPS average shares; unidentified legacy share cache cannot hide this fix. Where accepted TradingView float and current listed-share count match in the same response, use that base with recorded scope/source. No cap changes. |
+| Float % | Accepted for daily use in batch8 with minority source exceptions | Explicit denominator/source; invalid pairs remain missing; reviewed SEC class/quarter bases preserved. Saved research replay valid 288/289; 238/282 within 0.5 pp, 260/282 within 1 pp; batch8 accepts daily use with these minority source exceptions, not exact equivalence. |
 | Insider Ownership Source | Completed/tested process | Assigned from actual matching fundamental input independently of SEC transaction availability/budget; retrieval timestamp is distinct from unavailable holder report date. This closes source attribution, not ownership-value accuracy. |
 | Insider Ownership; Institutional Ownership | Retained; source comparability later | Oct7 saved output both 289/289. Insider only 106/283 within 0.5 pp; institutional 23/283. Values are preserved; no replacement/zero filling or invented historical date. Added explicit ownership basis/retrieval metadata and Institutional Ownership Source. |
 
@@ -81,15 +95,17 @@ Related safeguard (superseded by batch 5 schema **5**): insider cache schema **4
 |---|---|---|
 | 1: insider calculations / R18 | Insider Transactions % Est; Insider Transactions % Basis; Insider Activity Flag; Insider Source; related counts/shares/value/latest metadata | Shared calculations implemented/tested in batch 5. One next-new-output population check covers this family. Numeric equivalence remains later; retain native R18 input behavior with no substitutes. |
 | 1: insider difficult source cases | SEC Form 4/A, inaccessible/over-budget filings, archived submission pages, security/report-date alignment | Later. Explicit unverified flags prevent double counting, partial histories and false zeros. Reopen only with general source/linkage evidence; do not repeat the completed calculation batch. |
-| 2: shares / ownership comparison | Shares Outstanding; Float %; Insider Ownership; Institutional Ownership | Later; calculation/source-attribution repairs complete in batch 4. Current export lacks direct Shares Outstanding; 18 bounded public quote checks were unavailable. Saved same-provider candidate: 238/282 Float % within 0.5 pp, 260/282 within 1 pp; ownership comparisons 106/283 and 23/283 within 0.5 pp. Reopen source accuracy only with a new general basis or dated evidence, not another identical comparison. Accepted Market Cap and Shares Float remain closed. |
+| 2: ownership comparison | Insider Ownership; Institutional Ownership | Source comparability later; attribution complete. Saved comparisons 106/283 and 23/283 within 0.5 pp remain insufficient. Shares Outstanding and Float % are accepted in batch8 and removed from this recurring comparison queue. |
 | 3: institutional history | Institutional Transactions % Est; Institutional Transactions Source; new Basis/Status/Report Date/Holder Count/Retrieved At metadata | Shared process implemented/tested in batch 6. One next-new-output coverage check; total-ownership/source comparability later. No invented historical baseline or repeated identical comparison. |
-| 4: ratios | Quick Ratio; Quick Ratio Source; Quick Ratio Period End; Quick Ratio Filed; Total Debt/Equity; LT Debt/Equity; LT Debt/Equity Source; new basis/date/status metadata | Shared validation/dated calculation/cache and source-provenance work implemented/tested in batch 7. One next-new-output check for metadata/LT fallback coverage; broad definition/source comparability later. Saved comparisons retained, not rerun. Preserve all existing numeric providers unless a supported candidate applies. |
+| 4: remaining ratios | Quick Ratio; Quick Ratio Source; Quick Ratio Period End; Quick Ratio Filed; LT Debt/Equity; LT Debt/Equity Source; related basis/date/status metadata | Shared process work completed in batch7. One next-new-output metadata/LT fallback check; Quick and LT source comparability later. Total Debt/Equity is accepted for broad daily screening in batch8 and removed from recurring repairs. |
 | 5: optional transaction count | Trades | Later. Dependable daily trade-count source required; rejected Alpaca candidate stays rejected until new evidence. |
 | 6: live news validation | Daily Digest; Daily Digest AI Status; News Evidence JSON; News Status | Implemented, next new scheduled output pending. Bounded Gemini chunking and current-candidate priority tested. Validate actual statuses/provider success; Oct7 old AI_INPUT_LIMIT is historical, not evidence new code failed. |
-| 7: headline completeness | News Title / News URL / News Published At, corresponding 2/3 fields; News Time; News Count 24H; News Count Lookback; News Source Method | Retained, source-limited. Distinguish no qualifying article from parse/provider failure. Improve only a demonstrated shared source defect; do not fabricate news for every stock. |
+| 7: headline completeness / targeted AI recovery | News Title / News URL / News Published At, corresponding 2/3 fields; News Time; News Count 24H; News Count Lookback; News Source Method | Active bounded source work. Shared legal-name alias defect implemented/tested in batch8; one new-output check. AI web search verified two current issuer releases; no daily automated AI search is enabled. Use dated, linked issuer evidence for limited targeted recovery; older Finviz headlines are not missing recent news. Provider-failure/no-news distinctions still need source evidence. |
 | 8: legacy routing | Existing WTTR/CRCT share-class and LFCR fiscal-transition branches | Later process generalization. These predate current batches; preserve working output while replacing named routing with evidenced general rules. |
 
 ## Closed fields / processes — do not recycle into open batches
+
+Accepted for daily use in [BATCH_8_RESULTS_2026-10-08.md](BATCH_8_RESULTS_2026-10-08.md): Shares Outstanding (listed-share basis, indirect comparator); Float % (minority source exceptions); Total Debt/Equity (broad screening, precision exceptions). Keep these closed unless a specific new process defect is shown.
 
 Accepted under [LOCKED_FIELDS_2026-10-04.md](LOCKED_FIELDS_2026-10-04.md): Shares Float; Short Interest; Short Float; Short Ratio; EPS Surprise; Revenue Surprise %; Gross Margin; Operating Margin; EV/EBITDA; Analyst Recom; Performance (Week), (Month), (Quarter), (Half Year), (YTD), (Year); After-Hours Close; After-Hours Volume; Market Cap; EPS Growth This Year; EPS Next Q; EPS Growth Quarter Over Quarter; Beta; After-Hours Change. Keep documented minority/source-date exceptions; accepted does not mean all tickers exact.
 
@@ -112,6 +128,6 @@ Check the next new evening session without overwriting Oct7:
 
 ## Planned additions — retained for future batches
 
-Next additions: Maximum Drawdown (20D), (63D), (126D) using existing daily closes. Other not implemented additions: SPY/IWM/sector relative strength; drawdown measures; independent split/dividend events; delisted-security outcomes; 7–90-session forward outcomes. Broad archive and raw daily OHLCV are implemented foundations, not substitutes for these fields or point-in-time fundamentals.
+Deferred additions while original fields take priority: Maximum Drawdown (20D), (63D), (126D) using existing daily closes. Other not implemented additions: SPY/IWM/sector relative strength; drawdown measures; independent split/dividend events; delisted-security outcomes; 7–90-session forward outcomes. Broad archive and raw daily OHLCV are implemented foundations, not substitutes for these fields or point-in-time fundamentals.
 
 Follow-on batches should continue existing source repairs alongside low-cost additions. Do not let future features replace the existing-field queue.

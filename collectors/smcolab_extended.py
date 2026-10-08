@@ -1819,6 +1819,18 @@ def contains_any(text, words):
     return any(word in haystack for word in words)
 
 
+def news_company_alias(company_name):
+    """Normalize legal suffix truncation without shortening the issuer's core name."""
+    name = str(company_name or "").strip()
+    name = re.sub(r"\s*\(the\)\s*$", "", name, flags=re.I)
+    name = re.sub(r"^the\s+", "", name, flags=re.I)
+    # Yahoo names may end at the start of a comma-delimited legal suffix.
+    name = re.sub(r",\s*(?:i|in|inc|incorporated|corporation|corp|limited|ltd|plc)\.?\s*$", "", name, flags=re.I)
+    alias = re.sub(r"\b(?:incorporated|inc|corporation|corp|limited|ltd|plc)\.?\b", "", name, flags=re.I)
+    alias = re.sub(r"[^a-z0-9 ]+", " ", alias.lower())
+    return re.sub(r"\s+", " ", alias).strip()
+
+
 def parse_news_items(raw_items, symbol, company_name=None):
     """Keep direct issuer headlines with dated publication evidence and URL.
 
@@ -1826,9 +1838,7 @@ def parse_news_items(raw_items, symbol, company_name=None):
     with APPS as a peer. Such headlines must not set APPS catalyst flags.
     """
     from urllib.parse import urlparse
-    alias = re.sub(r"\b(?:incorporated|inc|corporation|corp|limited|ltd|plc)\.?\b", "", str(company_name or ""), flags=re.I)
-    alias = re.sub(r"[^a-z0-9 ]+", " ", alias.lower())
-    alias = re.sub(r"\s+", " ", alias).strip()
+    alias = news_company_alias(company_name)
     parsed = []
     for item in raw_items or []:
         if not isinstance(item, dict):

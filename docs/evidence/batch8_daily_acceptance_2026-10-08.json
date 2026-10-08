@@ -1,0 +1,110 @@
+{
+  "description": "Daily-use acceptance decisions from saved source-backed evidence and new broad-screen threshold analysis; no new daily production output or historical backfill.",
+  "inputs": {
+    "snapshot": "data/snapshots/evening/2026-10-07_evening_full.csv",
+    "snapshot_sha256": "88e6ed393dcf62b76865d87146334b9d76f88e3756bb78005414df7930272789",
+    "finviz_filename": "107Smuni.csv",
+    "finviz_sha256": "5b4a574a004a0b2015d78d4f5265494a800c01e59655d34823f0d621a0c8100a",
+    "shares_probe_fixture": "tests/fixtures/share_basis_comparison_2026-10-08.json"
+  },
+  "decisions": {
+    "Shares Outstanding": "ACCEPTED_DAILY_LISTED_SHARE_BASIS_WITH_SOURCE_EXCEPTIONS",
+    "Float %": "ACCEPTED_DAILY_WITH_SOURCE_EXCEPTIONS",
+    "Total Debt/Equity": "ACCEPTED_BROAD_DAILY_SCREENING_WITH_SOURCE_EXCEPTIONS",
+    "Quick Ratio": "LATER_SOURCE_COMPARABILITY",
+    "LT Debt/Equity": "IMPLEMENTED_NEXT_NEW_OUTPUT_COVERAGE"
+  },
+  "shares_outstanding": {
+    "saved_populated": 289,
+    "saved_rows": 289,
+    "provider_indirect_pairs": 281,
+    "within_1_percent": 252,
+    "benchmark_limit": "Finviz upload lacks a direct Shares Outstanding column. Comparison derives counts from rounded Shares Float / Float %. Not an independent share-count validation. Listed-security scope is explicitly retained; no company-wide multishare-class assertion."
+  },
+  "float_percent": {
+    "valid_replay_rows": 288,
+    "replay_rows": 289,
+    "paired": 282,
+    "within_0_5_pp": 238,
+    "within_1_pp": 260,
+    "outside_1_pp": 22,
+    "median_abs_pp": 0.0311,
+    "max_abs_pp": 43.4553,
+    "limit": "Research replay of already tested shared helper, not a new output. Accepted as useful daily data with known minority source differences; no exact Finviz equivalence or historical accuracy claim."
+  },
+  "total_debt_equity": {
+    "saved_populated": 260,
+    "saved_rows": 289,
+    "paired": 253,
+    "within_previous_strict_tolerance": 212,
+    "within_0_02_or_10_percent": 230,
+    "median_abs_ratio": 0.003610000000000113,
+    "max_abs_ratio": 8.06815,
+    "threshold_agreement": [
+      {
+        "less_than": 0.5,
+        "agree": 249,
+        "paired": 253
+      },
+      {
+        "less_than": 1,
+        "agree": 248,
+        "paired": 253
+      },
+      {
+        "less_than": 2,
+        "agree": 250,
+        "paired": 253
+      }
+    ],
+    "absolute_error_at_most": [
+      {
+        "ratio": 0.01,
+        "count": 195
+      },
+      {
+        "ratio": 0.02,
+        "count": 207
+      },
+      {
+        "ratio": 0.05,
+        "count": 220
+      },
+      {
+        "ratio": 0.1,
+        "count": 228
+      },
+      {
+        "ratio": 0.2,
+        "count": 234
+      }
+    ],
+    "limit": "Broad daily screening acceptance based on purpose, not precise ratio equivalence. Thresholds are research checks, not new strategy/filter settings. Large minority discrepancies are retained as source exceptions; values and providers unchanged."
+  },
+  "remaining_ratio_evidence": {
+    "Quick Ratio": {
+      "saved_populated": 286,
+      "saved_rows": 289,
+      "paired": 269,
+      "within_previous_tolerance": 67,
+      "median_abs_ratio": 0.144,
+      "max_abs_ratio": 100.024
+    },
+    "LT Debt/Equity": {
+      "saved_populated": 28,
+      "saved_rows": 289,
+      "paired": 24,
+      "within_previous_tolerance": 8,
+      "limit": "Oct7 predates the batch7 missing-value fallback; next-new-output coverage required."
+    }
+  },
+  "news": {
+    "saved_headlines": 118,
+    "saved_rows": 289,
+    "finviz_latest_headlines": 297,
+    "finviz_older_than_four_days_at_calendar_cutoff": 206,
+    "finviz_within_four_days_at_calendar_cutoff": 91,
+    "calendar_cutoff": "2026-10-07T23:59:59-04:00",
+    "limit": "Calendar cutoff is for age comparison; collector actually caps at capture time. Finviz latest headline may be months old. Two primary-source releases verify general alias-parser defect, not new whole-universe coverage."
+  }
+}

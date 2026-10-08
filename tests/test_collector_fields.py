@@ -30,7 +30,7 @@ NAMES = {
     'migrate_primary_debt_equity_cache_record',
     'migrate_selected_debt_equity_cache_record', 'verified_yahoo_extended_volume',
     '_sec_fact_date', '_sec_period_days', 'sec_ttm_sales',
-    'parse_news_items', 'fetch_recent_news', 'contains_any',
+    'news_company_alias', 'parse_news_items', 'fetch_recent_news', 'contains_any',
     'five_year_extremes',
     'five_year_history_request', 'five_year_cache_for_date',
 }
