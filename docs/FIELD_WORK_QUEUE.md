@@ -25,6 +25,8 @@ Insider cache schema **5** invalidates older aggregates and still requires match
 
 **Parked separately:** exact amendment-to-original-line reconciliation; access/filing-budget limits and older submission pages; source/class/report-date alignment and Finviz ownership-change equivalence. These are not undone calculation repairs. Move to Institutional Transactions/source next, unless the next genuinely new daily output reveals a specific new defect.
 
+Applied on main at `4af725e249c06c49ea786026c00e1062305818ee`. Both GitHub checks passed; 151 tests and 22 subtests plus eight frozen prompts verified. Oct7 existing snapshot skipped; next-new-output live evidence remains pending.
+
 ## Previous batch: five shares / ownership fields
 
 | Field/process | Status | What changed / next evidence |
@@ -51,7 +53,7 @@ Related safeguard (superseded by batch 5 schema **5**): insider cache schema **4
 | 1: insider calculations / R18 | Insider Transactions % Est; Insider Transactions % Basis; Insider Activity Flag; Insider Source; related counts/shares/value/latest metadata | Shared calculations implemented/tested in batch 5. One next-new-output population check covers this family. Numeric equivalence remains later; retain native R18 input behavior with no substitutes. |
 | 1: insider difficult source cases | SEC Form 4/A, inaccessible/over-budget filings, archived submission pages, security/report-date alignment | Later. Explicit unverified flags prevent double counting, partial histories and false zeros. Reopen only with general source/linkage evidence; do not repeat the completed calculation batch. |
 | 2: shares / ownership comparison | Shares Outstanding; Float %; Insider Ownership; Institutional Ownership | Later; calculation/source-attribution repairs complete in batch 4. Current export lacks direct Shares Outstanding; 18 bounded public quote checks were unavailable. Saved same-provider candidate: 238/282 Float % within 0.5 pp, 260/282 within 1 pp; ownership comparisons 106/283 and 23/283 within 0.5 pp. Reopen source accuracy only with a new general basis or dated evidence, not another identical comparison. Accepted Market Cap and Shares Float remain closed. |
-| 3: institutional history | Institutional Transactions % Est; Institutional Transactions Source | Later. Quarter/as-of alignment and comparable ownership basis; no invented current-to-historical baseline. |
+| 3: institutional history | Institutional Transactions % Est; Institutional Transactions Source | Next batch. Quarter/as-of alignment and comparable ownership basis; no invented current-to-historical baseline. |
 | 4: ratios | Quick Ratio; Quick Ratio Source; Quick Ratio Period End; Quick Ratio Filed; Total Debt/Equity; LT Debt/Equity; LT Debt/Equity Source | Later. Existing values/fallbacks retained. Saved current comparison Quick 67/269, Total Debt/Equity 212/253, LT Debt/Equity 8/24 within report tolerances; diagnose a shared provider/definition rule before spending another batch. Low coverage of LT Debt/Equity alone is not justification for deletion. |
 | 5: optional transaction count | Trades | Later. Dependable daily trade-count source required; rejected Alpaca candidate stays rejected until new evidence. |
 | 6: live news validation | Daily Digest; Daily Digest AI Status; News Evidence JSON; News Status | Implemented, next new scheduled output pending. Bounded Gemini chunking and current-candidate priority tested. Validate actual statuses/provider success; Oct7 old AI_INPUT_LIMIT is historical, not evidence new code failed. |

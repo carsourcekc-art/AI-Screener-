@@ -37,3 +37,6 @@ The instructions establish selected-line amendment behavior and P/S scope; they 
 ## Next action
 
 Move to Institutional Transactions % Est / Institutional Transactions Source. Keep hard insider linkage/source-equivalence tasks parked until new general evidence. Verify the next new daily insider output once; do not reopen the closed arithmetic tasks because live access remains incomplete.
+
+
+Post-save verification: implementation 4af725e249c06c49ea786026c00e1062305818ee is applied on main. Daily Automated Screener [37762232892](https://github.com/thedukeryan/AI-Screener-/actions/runs/37762232892) and Quick Enrichment Verification [37762232991](https://github.com/thedukeryan/AI-Screener-/actions/runs/37762232991) both succeeded. Daily logs confirm 151 tests and 22 subtests passed in 9.48 seconds, eight frozen prompts verified, and immutable Oct7 evening snapshot skipped. Seven changed/new files read back exactly. This is code/integration verification, not next-session population or Finviz percentage acceptance.
