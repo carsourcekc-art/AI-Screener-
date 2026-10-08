@@ -1,6 +1,8 @@
 # Future screener data plan — proposed, October 7, 2026 (Chicago)
 
-Status: read-only design recommendations. No collector, strategy, schema, filters, schedules or snapshot data were changed for this review. Current active-strategy and upstream dependencies were checked; this is not a guarantee about unspecified future prompts. Update October 8 UTC: the user supplied 107Smuni.csv (297 rows, 72 columns) and the current Finviz filter URL. The bounded comparison is saved in docs/FINVIZ_COMPARISON_2026-10-07.md; it supersedes the earlier attachment-unavailable note.
+Latest status (October 8 Chicago): the archive/settings batch is implemented and tested. See docs/DAILY_ARCHIVE_AND_FILTERS.md and the newest handoff checkpoint. The current production profile retains its thresholds; a separate expanded profile is added. First live broad-universe verification remains pending. The recommendations below describe the design review and are historical where superseded.
+
+Original review status: read-only design recommendations. No collector, strategy, schema, filters, schedules or snapshot data were changed for this review. Current active-strategy and upstream dependencies were checked; this is not a guarantee about unspecified future prompts. Update October 8 UTC: the user supplied 107Smuni.csv (297 rows, 72 columns) and the current Finviz filter URL. The bounded comparison is saved in docs/FINVIZ_COMPARISON_2026-10-07.md; it supersedes the earlier attachment-unavailable note.
 
 
 ## Latest clarification and concrete starting proposal — October 8 UTC

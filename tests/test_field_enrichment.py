@@ -83,10 +83,18 @@ class EnrichmentChecks(unittest.TestCase):
             'MARKET_CLOSE_ET':pd.Timestamp(SAMPLE['asof']+' 16:00',tz='America/New_York')}
         with patch.object(enrichment,'TestedEnrichment',return_value=self.client):
             exec(source[start:end].rsplit('# ============================================================',1)[0],ns)
-        mask_start=source.index('float_in_range_or_missing = (')
-        mask_end=source.index('result_df = result_df[final_mask].copy()',mask_start)+len('result_df = result_df[final_mask].copy()')
         ns.update(MIN_FLOAT=7_500_000,MAX_FLOAT=140_000_000,market_cap_in_range=pd.Series([True]))
-        exec(source[mask_start:mask_end],ns)
+        # Extract actual statements regardless of their enclosing branch.
+        tree=ast.parse(source)
+        selected=[]
+        for node in ast.walk(tree):
+            if isinstance(node,ast.Assign):
+                if any(isinstance(t,ast.Name) and t.id in {'float_in_range_or_missing','final_mask'} for t in node.targets):
+                    selected.append(node)
+                elif isinstance(node.value,ast.Call) and isinstance(node.value.func,ast.Attribute) and isinstance(node.value.func.value,ast.Subscript):
+                    part=node.value.func.value
+                    if isinstance(part.slice,ast.Name) and part.slice.id=='final_mask': selected.append(node)
+        exec(compile(ast.Module(body=sorted(selected,key=lambda n:n.lineno),type_ignores=[]),'<collector actual mask>','exec'),ns)
         self.assertEqual(ns['result_df']['Ticker'].tolist(),['WTTR'])
         self.assertGreater(ns['result_df']['Shares Float'].iloc[0],7_500_000)
 

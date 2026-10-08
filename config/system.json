@@ -10,7 +10,27 @@
     "min_float": 7500000,
     "max_float": 140000000,
     "min_relative_volume": 0.7,
-    "min_week_performance_pct": -5.0
+    "min_week_performance_pct": -5.0,
+    "min_month_performance_pct": 0.0,
+    "allow_missing_float": true
+  },
+  "collection": {
+    "schema_version": 1,
+    "exchanges": ["NASDAQ", "NYSE"],
+    "expanded_daily": {
+      "exchanges": ["NASDAQ", "NYSE"],
+      "country": "USA",
+      "min_market_cap": 25000000,
+      "max_market_cap": 25000000000,
+      "min_price": 2.0,
+      "min_average_volume": 100000,
+      "min_float": null,
+      "max_float": null,
+      "min_relative_volume": null,
+      "min_week_performance_pct": null,
+      "min_month_performance_pct": null,
+      "allow_missing_float": true
+    }
   },
   "active_primary_strategies": [
     "V3R18-0213",

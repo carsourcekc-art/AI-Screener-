@@ -123,6 +123,33 @@ MIN_RELATIVE_VOLUME = 0.70
 MIN_MONTH_PERFORMANCE = 0.00
 MIN_WEEK_PERFORMANCE = -5.00
 
+# Repository runs use one effective settings file. Standalone Colab copies
+# retain the original defaults when the repository modules are unavailable.
+COLLECTION_SETTINGS = None
+ARCHIVE_CAPTURE = False
+try:
+    if "__file__" in globals():
+        _repository_root = _BootstrapPath(__file__).resolve().parents[1]
+        sys.path.insert(0, str(_repository_root / "src"))
+        from screener.profiles import load_settings, evaluate_filters, float_mask, cache_identity, fingerprint
+        from screener.archive import begin_capture, complete_capture
+        _settings_path = os.environ.get("SCREENER_SETTINGS_FILE", str(_repository_root / "config/system.json"))
+        COLLECTION_SETTINGS = load_settings(_settings_path)
+        CURRENT_PROFILE = COLLECTION_SETTINGS["profiles"]["current"]
+        EXPANDED_PROFILE = COLLECTION_SETTINGS["profiles"]["expanded"]
+        MIN_PRICE = CURRENT_PROFILE["min_price"]
+        MIN_MARKET_CAP = CURRENT_PROFILE["min_market_cap"]
+        MAX_MARKET_CAP = CURRENT_PROFILE["max_market_cap"]
+        MIN_AVG_VOLUME = CURRENT_PROFILE["min_average_volume"]
+        MIN_FLOAT = CURRENT_PROFILE["min_float"]
+        MAX_FLOAT = CURRENT_PROFILE["max_float"]
+        MIN_RELATIVE_VOLUME = CURRENT_PROFILE["min_relative_volume"]
+        MIN_MONTH_PERFORMANCE = CURRENT_PROFILE["min_month_performance_pct"]
+        MIN_WEEK_PERFORMANCE = CURRENT_PROFILE["min_week_performance_pct"]
+        ARCHIVE_CAPTURE = True
+except ImportError:
+    print("Repository profile/archive modules unavailable; using standalone defaults.")
+
 # Runtime / reliability settings.
 DAILY_BATCH_SIZE = 40
 DOWNLOAD_BATCH_WORKERS = min(
@@ -525,19 +552,18 @@ def consecutive_days(close):
 
 def yahoo_prefilter():
     """Use Yahoo's equity screener to reduce the market universe quickly."""
-    query = EquityQuery(
-        "and",
-        [
-            EquityQuery("eq", ["region", "us"]),
-            EquityQuery("is-in", ["exchange", "NMS", "NGM", "NCM", "NYQ"]),
-            EquityQuery("gt", ["intradayprice", MIN_PRICE]),
-            EquityQuery(
-                "btwn",
-                ["intradaymarketcap", MIN_MARKET_CAP, MAX_MARKET_CAP],
-            ),
-            EquityQuery("gt", ["avgdailyvol3m", MIN_AVG_VOLUME]),
-        ],
-    )
+    allowed = CURRENT_PROFILE["exchanges"] if ARCHIVE_CAPTURE else ["NASDAQ", "NYSE"]
+    exchange_codes = [code for exchange in allowed for code in
+                      ({"NASDAQ": ["NMS", "NGM", "NCM"], "NYSE": ["NYQ"]}[exchange])]
+    terms = [EquityQuery("eq", ["region", "us"]),
+             EquityQuery("is-in", ["exchange", *exchange_codes])]
+    for field, cutoff, comparison in [
+        ("intradayprice", MIN_PRICE, "gt"), ("avgdailyvol3m", MIN_AVG_VOLUME, "gt"),
+        ("intradaymarketcap", MIN_MARKET_CAP, "gte"), ("intradaymarketcap", MAX_MARKET_CAP, "lte"),
+    ]:
+        if cutoff is not None:
+            terms.append(EquityQuery(comparison, [field, cutoff]))
+    query = EquityQuery("and", terms)
 
     all_quotes = []
     page_size = 250
@@ -560,6 +586,8 @@ def yahoo_prefilter():
         all_quotes.extend(quotes)
         if len(quotes) < page_size:
             break
+        if page == max_pages - 1:
+            raise RuntimeError("Yahoo prefilter page limit reached; use the full exchange fallback")
 
         time.sleep(0.15)
 
@@ -671,6 +699,26 @@ def nasdaq_trader_fallback():
 
 
 def build_starting_universe():
+    if ARCHIVE_CAPTURE:
+        # Numeric cuts must never constrain archive capture. Keep the current
+        # Yahoo candidate set separately to preserve its production gating.
+        broad = nasdaq_trader_fallback()
+        allowed = COLLECTION_SETTINGS["profiles"]["archive"]["exchanges"]
+        broad = broad[broad["Prefilter Exchange"].isin(allowed)].copy()
+        prefilter = None
+        source = "Nasdaq Trader broad exchange universe"
+        if USE_YAHOO_PREFILTER:
+            try:
+                prefilter = yahoo_prefilter()
+                broad = pd.concat([prefilter, broad], ignore_index=True).drop_duplicates("Yahoo Ticker", keep="last")
+                source += "; current Yahoo prefilter recorded separately"
+            except Exception as exc:
+                print(f"Current Yahoo prefilter failed; current view uses exchange fallback: {type(exc).__name__}")
+                source += "; current Yahoo prefilter unavailable"
+        broad["Current Prefilter Match"] = (broad["Yahoo Ticker"].isin(prefilter["Yahoo Ticker"])
+                                             if prefilter is not None else True)
+        broad["Listing Retrieved At UTC"] = utc_now_iso()
+        return broad.reset_index(drop=True), source
     if USE_YAHOO_PREFILTER:
         try:
             return yahoo_prefilter(), "Yahoo EquityQuery prefilter"
@@ -682,9 +730,12 @@ def build_starting_universe():
 
 
 universe_cache = load_pickle_file(UNIVERSE_CACHE_FILE, {})
-if cache_record_is_fresh(universe_cache, CACHE_UNIVERSE_DAYS):
+_universe_identity = cache_identity(COLLECTION_SETTINGS, USE_YAHOO_PREFILTER) if ARCHIVE_CAPTURE else "standalone-v1"
+if (cache_record_is_fresh(universe_cache, CACHE_UNIVERSE_DAYS) and
+        universe_cache.get("settings_identity") == _universe_identity and
+        (not ARCHIVE_CAPTURE or universe_cache.get("target_date") == TARGET_DATE_STR)):
     universe_df = universe_cache["data"].copy()
-    universe_source = "Nasdaq Trader cached universe"
+    universe_source = universe_cache.get("source", "Nasdaq Trader cached universe")
     print(f"Loaded {len(universe_df):,} universe symbols from cache.")
 else:
     universe_df, universe_source = build_starting_universe()
@@ -693,6 +744,9 @@ else:
         {
             "updated_at": utc_now_iso(),
             "data": universe_df,
+            "source": universe_source,
+            "settings_identity": _universe_identity,
+            "target_date": TARGET_DATE_STR,
         },
     )
 
@@ -1645,16 +1699,27 @@ technical_df["Relative Strength vs QQQ (Month)"] = (
 # APPLY PRICE-BASED FINVIZ FILTERS
 # ============================================================
 
-price_filtered = technical_df[
-    (technical_df["Price"] > MIN_PRICE) &
-    (technical_df["Average Volume"] > MIN_AVG_VOLUME) &
-    (technical_df["Relative Volume"] >= MIN_RELATIVE_VOLUME) &
-    (technical_df["Performance (Month)"] > MIN_MONTH_PERFORMANCE) &
-    (technical_df["Performance (Week)"] > MIN_WEEK_PERFORMANCE)
-].copy()
+if ARCHIVE_CAPTURE:
+    _current_price_mask, _ = evaluate_filters(technical_df, CURRENT_PROFILE, stage="price")
+    _current_prefilter = universe_df.set_index("Yahoo Ticker")["Current Prefilter Match"]
+    technical_df["Current Price Filter Match"] = _current_price_mask & technical_df["Yahoo Ticker"].map(_current_prefilter).fillna(False)
+    # Save immutable cheap inputs before the slower provider stages. Failed
+    # attempts still leave a security list and bars in the Actions backup.
+    _archive_root = os.environ.get("SCREENER_ARCHIVE_DIR", str(RESULTS_DIR / "archives/evening"))
+    _capture_context = begin_capture(_archive_root, TARGET_DATE_STR, COLLECTION_SETTINGS,
+                                     universe_df, technical_df, history_by_symbol, price_source_map, universe_source)
+    price_filtered = technical_df.sort_values("Current Price Filter Match", ascending=False, kind="stable").copy()
+else:
+    price_filtered = technical_df[
+        (technical_df["Price"] > MIN_PRICE) &
+        (technical_df["Average Volume"] > MIN_AVG_VOLUME) &
+        (technical_df["Relative Volume"] >= MIN_RELATIVE_VOLUME) &
+        (technical_df["Performance (Month)"] > MIN_MONTH_PERFORMANCE) &
+        (technical_df["Performance (Week)"] > MIN_WEEK_PERFORMANCE)
+    ].copy()
 
 print(
-    f"Passed price, volume, relative-volume, month, and week filters: "
+    f"Stocks proceeding to data collection (archive before numeric cuts): "
     f"{len(price_filtered):,}"
 )
 
@@ -3228,6 +3293,8 @@ universe_merge_columns = [
         "Ticker",
         "Security Name",
         "Prefilter Exchange",
+        "Current Prefilter Match",
+        "Listing Retrieved At UTC",
     ]
     if column in universe_df.columns
 ]
@@ -3248,6 +3315,7 @@ if "Security Name" in result_df.columns:
     )
 
 if "Prefilter Exchange" in result_df.columns:
+    result_df["Listing Exchange"] = result_df["Prefilter Exchange"]
     if "Exchange" not in result_df.columns:
         result_df["Exchange"] = np.nan
     result_df["Exchange"] = result_df["Exchange"].fillna(
@@ -3320,28 +3388,30 @@ result_df["Foreign Check"] = np.select(
 result_df["Market Cap Verified"] = result_df["Market Cap"].notna()
 result_df["Float Verified"] = result_df["Shares Float"].notna()
 
-market_cap_in_range = result_df["Market Cap"].between(
-    MIN_MARKET_CAP,
-    MAX_MARKET_CAP,
-    inclusive="both",
-)
-
-float_in_range_or_missing = (
-    result_df["Shares Float"].isna() |
-    result_df["Shares Float"].between(
-        MIN_FLOAT,
-        MAX_FLOAT,
+if ARCHIVE_CAPTURE:
+    for _name, _profile in [("Current", CURRENT_PROFILE), ("Expanded", EXPANDED_PROFILE)]:
+        _mask, _reasons = evaluate_filters(result_df, _profile)
+        if _name == "Current":
+            _mask &= result_df["Current Price Filter Match"].fillna(False)
+            _reasons.loc[~result_df["Current Prefilter Match"].fillna(False)] += ";yahoo_prefilter"
+        result_df[f"{_name} Preliminary Match"] = _mask
+        result_df[f"{_name} Filter Match"] = _mask
+        result_df[f"{_name} Filter Exclusion Reasons"] = _reasons.str.strip(";")
+    # Spend existing bounded enrichment budgets on current candidates first.
+    result_df = result_df.sort_values(["Current Preliminary Match", "Expanded Preliminary Match"],
+                                     ascending=[False, False], kind="stable").reset_index(drop=True)
+else:
+    market_cap_in_range = result_df["Market Cap"].between(
+        MIN_MARKET_CAP,
+        MAX_MARKET_CAP,
         inclusive="both",
     )
-)
-
-final_mask = (
-    ~result_df["Foreign Issuer Flag"] &
-    market_cap_in_range &
-    float_in_range_or_missing
-)
-
-result_df = result_df[final_mask].copy()
+    float_in_range_or_missing = (
+        result_df["Shares Float"].isna() |
+        result_df["Shares Float"].between(MIN_FLOAT, MAX_FLOAT, inclusive="both")
+    )
+    final_mask = (~result_df["Foreign Issuer Flag"] & market_cap_in_range & float_in_range_or_missing)
+    result_df = result_df[final_mask].copy()
 
 result_df["Float Status"] = np.where(
     result_df["Shares Float"].isna(),
@@ -3349,7 +3419,8 @@ result_df["Float Status"] = np.where(
     "Float Verified In Range",
 )
 
-result_df["Size Status"] = "Market Cap Verified In Range"
+result_df["Size Status"] = np.where(result_df["Current Filter Match"],
+    "Market Cap Verified In Range", "Archive - See Profile Eligibility") if ARCHIVE_CAPTURE else "Market Cap Verified In Range"
 
 print(
     f"Final U.S. small-cap results: {len(result_df):,}"
@@ -4483,14 +4554,16 @@ except Exception:
 # Recalculate float checks after enrichment. A known out-of-range float is
 # removed; unknown float remains allowed and clearly marked.
 result_df["Float Verified"] = result_df["Shares Float"].notna()
-result_df = result_df[
-    result_df["Shares Float"].isna() |
-    result_df["Shares Float"].between(
-        MIN_FLOAT,
-        MAX_FLOAT,
-        inclusive="both",
-    )
-].copy()
+if ARCHIVE_CAPTURE:
+    for _name, _profile in [("Current", CURRENT_PROFILE), ("Expanded", EXPANDED_PROFILE)]:
+        _float_ok = float_mask(result_df, _profile)
+        result_df[f"{_name} Filter Match"] = result_df[f"{_name} Preliminary Match"] & _float_ok
+        result_df.loc[~_float_ok, f"{_name} Filter Exclusion Reasons"] += ";float_after_enrichment"
+else:
+    result_df = result_df[
+        result_df["Shares Float"].isna() |
+        result_df["Shares Float"].between(MIN_FLOAT, MAX_FLOAT, inclusive="both")
+    ].copy()
 
 result_df["Float Status"] = np.where(
     result_df["Shares Float"].isna(),
@@ -5949,7 +6022,7 @@ result_df["Run Timestamp ET"] = NOW_ET.strftime(
     "%Y-%m-%d %I:%M:%S %p %Z"
 )
 result_df["Universe Source"] = universe_source
-result_df["Filter Match"] = True
+result_df["Filter Match"] = result_df["Current Filter Match"] if ARCHIVE_CAPTURE else True
 
 _core_metadata_columns = [
     "Company",
@@ -6212,6 +6285,18 @@ for column in (
         column not in ordered_columns
     ):
         ordered_columns.append(column)
+
+if ARCHIVE_CAPTURE:
+    for _label, _cache in [("Fundamental", fundamental_cache), ("News", news_cache), ("SEC", sec_cache)]:
+        result_df[f"{_label} Cache Updated At UTC"] = result_df["Yahoo Ticker"].map(
+            lambda symbol: _cache.get(symbol, {}).get("updated_at"))
+    _capture_context = complete_capture(_capture_context, result_df, universe_df)
+    _pointer = os.environ.get("SCREENER_CAPTURE_MANIFEST")
+    if _pointer:
+        from screener.ledger import atomic_json as _write_capture_pointer
+        _write_capture_pointer(_capture_context, _BootstrapPath(_pointer))
+    # Existing standalone-style export stays the current filtered view.
+    result_df = result_df[result_df["Current Filter Match"]].copy()
 
 internal_columns = {
     "Yahoo Ticker",

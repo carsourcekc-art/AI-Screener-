@@ -136,13 +136,18 @@ def _gemini_digest_batch(
 
 
 def _gemini_digests(
-    records: dict[str, list[dict[str, Any]]], api_key: str
+    records: dict[str, list[dict[str, Any]]], api_key: str,
+    priority_tickers: set[str] | None = None,
 ) -> tuple[dict[str, str], dict[str, str], str]:
     """Send bounded batches while retaining each ticker's independent outcome."""
     grouped = [(symbol, articles) for symbol, articles in records.items() if articles]
     if not grouped:
         return {}, {}, "NO_QUALIFYING_NEWS"
     grouped.sort(key=lambda pair: pair[1][0]["published_at_utc"], reverse=True)
+    if priority_tickers is not None:
+        # Stable partition: preserve recency within each group, but do not let
+        # a larger research universe consume the current strategy's call budget.
+        grouped.sort(key=lambda pair: pair[0] not in priority_tickers)
 
     batches: list[list[tuple[str, list[dict[str, Any]]]]] = []
     statuses: dict[str, str] = {}
@@ -208,6 +213,7 @@ def enrich_news_frame(
     *,
     gemini_key: str | None = None,
     now: datetime | None = None,
+    priority_tickers: set[str] | None = None,
 ) -> pd.DataFrame:
     """Summarize current dated collector headlines without fetching another news feed.
 
@@ -249,7 +255,10 @@ def enrich_news_frame(
     ai_status = "GEMINI_API_KEY_MISSING" if not gemini_key else "NO_QUALIFYING_NEWS"
     if gemini_key and records_by_ticker:
         try:
-            digests, ai_status_by_ticker, ai_status = _gemini_digests(records_by_ticker, gemini_key)
+            if priority_tickers is None:
+                digests, ai_status_by_ticker, ai_status = _gemini_digests(records_by_ticker, gemini_key)
+            else:
+                digests, ai_status_by_ticker, ai_status = _gemini_digests(records_by_ticker, gemini_key, priority_tickers)
         except Exception as exc:
             code = getattr(getattr(exc, "response", None), "status_code", None)
             ai_status = f"GEMINI_ERROR_{code or type(exc).__name__.upper()}"
@@ -272,4 +281,8 @@ def enrich_news_frame(
 
 
 def enrich_from_environment(frame: pd.DataFrame) -> pd.DataFrame:
-    return enrich_news_frame(frame, gemini_key=os.getenv("GEMINI_API_KEY"))
+    priority = None
+    if "Current Filter Match" in frame and "Ticker" in frame:
+        from .profiles import truth_values
+        priority = {_ticker(value) for value in frame.loc[truth_values(frame["Current Filter Match"]), "Ticker"]}
+    return enrich_news_frame(frame, gemini_key=os.getenv("GEMINI_API_KEY"), priority_tickers=priority)

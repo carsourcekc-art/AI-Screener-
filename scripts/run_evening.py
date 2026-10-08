@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -15,6 +16,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from screener.calendar import inside_window, latest_completed_session
 from screener.news_digest import enrich_from_environment
 from screener.runner import run_snapshot
+from screener.archive import read_archive, publish_archive, write_frame
+from screener.profiles import profile_view
 
 
 def main() -> None:
@@ -32,41 +35,66 @@ def main() -> None:
             f"Immutable EVENING snapshot already exists for {expected_session}; "
             "skipping duplicate collection."
         )
+        if pd.read_csv(target, nrows=1).empty:
+            print("Saved current profile has no candidates; no pick run to recover")
+            return
+        # Preserve the file but allow recovery if pick freezing was interrupted.
+        run_snapshot(target, ROOT, "EVENING")
         return
 
     work = ROOT / ".cache/evening_run"
     work.mkdir(parents=True, exist_ok=True)
+    archive_root = ROOT / "data/archives/evening"
+    archive_manifest = archive_root / expected_session / "manifest.json"
+    pointer = work / "capture_manifest.json"
+    if archive_manifest.exists():
+        frame, saved = read_archive(archive_manifest)
+        views = {name: profile_view(frame, saved["settings"], name) for name in ["current", "expanded"]}
+        print("Reusing completed archive; no provider collection or digest requests")
+    else:
+        views = None
     env = os.environ.copy()
     env["SCREENER_CACHE_DIR"] = str(ROOT / ".cache/smcolab")
     env["SCREENER_RESULTS_DIR"] = str(ROOT / ".cache/collector_results")
     env["SCREENER_EVIDENCE_DIR"] = str(ROOT / "data/source_snapshots")
-    subprocess.run([sys.executable, str(ROOT / "collectors/smcolab_extended.py")], cwd=work, env=env, check=True)
-    candidates = sorted(work.glob("*smcolab.csv"), key=lambda path: path.stat().st_mtime, reverse=True)
-    if not candidates:
-        raise RuntimeError("Collector did not create a CSV")
-    source = candidates[0]
-    frame = pd.read_csv(source, low_memory=False)
-    try:
-        frame = enrich_from_environment(frame)
-        print("News status counts:", frame["News Status"].value_counts(dropna=False).to_dict())
-        print("Digest status counts:", frame["Daily Digest AI Status"].value_counts(dropna=False).to_dict())
-    except Exception as exc:
-        # Optional news enrichment must not block the core screener snapshot.
-        print(f"Optional Gemini digest enrichment failed: {type(exc).__name__}")
-    data_date = pd.to_datetime(frame["Data Date"], errors="raise").iloc[0].strftime("%Y-%m-%d")
-    now_et = pd.Timestamp.now(tz="America/New_York")
-    bootstrap = os.environ.get("SCREENER_BOOTSTRAP", "0") == "1"
-    frame["Snapshot Type"] = "EVENING"
-    frame["Snapshot Timestamp ET"] = now_et.isoformat()
-    frame["Snapshot Status"] = (
-        "BOOTSTRAP_WEEKEND_FOR_NEXT_OPEN"
-        if bootstrap
-        else "FINAL_SESSION_PLUS_EXTENDED_FIELDS"
-    )
-    frame["Source Collector"] = "smcolab_extended"
+    env["SCREENER_ARCHIVE_DIR"] = str(archive_root)
+    env["SCREENER_SETTINGS_FILE"] = str(ROOT / "config/system.json")
+    env["SCREENER_CAPTURE_MANIFEST"] = str(pointer)
+    if views is None:
+        pointer.unlink(missing_ok=True)
+        subprocess.run([sys.executable, str(ROOT / "collectors/smcolab_extended.py")], cwd=work, env=env, check=True)
+        if not pointer.exists():
+            raise RuntimeError("Collector did not create the broad capture manifest")
+        context = json.loads(pointer.read_text())
+        if context["session_date"] != expected_session:
+            raise RuntimeError("Collector returned an unexpected market session")
+        frame = pd.read_csv(context["collector_file"], low_memory=False)
+        try:
+            # Current candidates precede expanded/archive-only candidates. The
+            # existing four-call limit stays intact; all raw headlines survive.
+            frame = enrich_from_environment(frame)
+            print("News status counts:", frame["News Status"].value_counts(dropna=False).to_dict())
+            print("Digest status counts:", frame["Daily Digest AI Status"].value_counts(dropna=False).to_dict())
+        except Exception as exc:
+            print(f"Optional Gemini digest enrichment failed: {type(exc).__name__}")
+        frame["Snapshot Type"] = "EVENING"
+        frame["Snapshot Timestamp ET"] = pd.Timestamp.now(tz="America/New_York").isoformat()
+        frame["Snapshot Status"] = (
+            "BOOTSTRAP_WEEKEND_FOR_NEXT_OPEN" if os.environ.get("SCREENER_BOOTSTRAP", "0") == "1"
+            else "FINAL_SESSION_PLUS_EXTENDED_FIELDS"
+        )
+        frame["Source Collector"] = "smcolab_extended"
+        views = publish_archive(archive_root, context, frame)
+        print(f"Saved broad archive: {len(frame)} rows; expanded daily: {len(views['expanded'])} rows")
+    frame = views["current"]
+    data_date = expected_session
     target = ROOT / f"data/snapshots/evening/{data_date}_evening_full.csv"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    frame.to_csv(target, index=False)
+    expanded_target = ROOT / f"data/snapshots/expanded/{data_date}_evening_expanded.csv"
+    write_frame(expanded_target, views["expanded"])
+    write_frame(target, frame)
+    if frame.empty:
+        print("Current profile has no candidates; archive and expanded file saved; no pick run frozen")
+        return
     runs, picks = run_snapshot(target, ROOT, "EVENING")
     print(f"Saved {target.relative_to(ROOT)}")
     print(f"Frozen {len(picks)} picks across {len(runs)} separate strategies/tiers")

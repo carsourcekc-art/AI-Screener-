@@ -292,3 +292,26 @@ def test_ticker_limit_stops_after_four_batches_with_explicit_status(monkeypatch)
     assert calls == 4
     assert (result.iloc[:4]["Daily Digest AI Status"] == "OK").all()
     assert (result.iloc[4:]["Daily Digest AI Status"] == "AI_INPUT_LIMIT").all()
+
+
+def test_current_candidates_keep_digest_budget_in_broad_archive(monkeypatch):
+    import screener.news_digest as module
+    observed = []
+    monkeypatch.setattr(module, 'MAX_GEMINI_TICKERS', 2)
+    monkeypatch.setattr(module, 'MAX_GEMINI_BATCHES', 1)
+    def batch(grouped, key):
+        observed.append([symbol for symbol, _ in grouped])
+        return {symbol: 'Dated evidence [' + articles[0]['evidence_id'] + ']'
+                for symbol, articles in grouped}, 'OK'
+    monkeypatch.setattr(module, '_gemini_digest_batch', batch)
+    records = {
+        'RESEARCH1': [{'published_at_utc': '2026-10-07T22:00:00Z', 'evidence_id': 'RESEARCH1-1'}],
+        'RESEARCH2': [{'published_at_utc': '2026-10-07T21:00:00Z', 'evidence_id': 'RESEARCH2-1'}],
+        'CURRENT1': [{'published_at_utc': '2026-10-07T18:00:00Z', 'evidence_id': 'CURRENT1-1'}],
+        'CURRENT2': [{'published_at_utc': '2026-10-07T17:00:00Z', 'evidence_id': 'CURRENT2-1'}],
+    }
+    digests, statuses, _ = module._gemini_digests(records, 'test-only', {'CURRENT1', 'CURRENT2'})
+    assert observed == [['CURRENT1', 'CURRENT2']]
+    assert set(digests) == {'CURRENT1', 'CURRENT2'}
+    assert statuses['RESEARCH1'] == statuses['RESEARCH2'] == 'AI_INPUT_LIMIT'
+

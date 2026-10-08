@@ -6,7 +6,7 @@ Recovered baseline inspected at ee7dd8a3bc1285538bbe835dd1edbeda13cad58f.
 Four-hour fix applied at 7850525152e8f3dd29e5f2b3b463c148e0e306e7.
 This is a recovery checkpoint, not proof every field is independently validated.
 
-Latest checkpoint: see **Latest user clarification and evidence — October 8 UTC** at the end and docs/FUTURE_DATA_PLAN.md. No live universe/filter changes have been applied.
+Latest checkpoint: **Archive/settings build — October 8, 2026 (Chicago)** below and docs/DAILY_ARCHIVE_AND_FILTERS.md. Effective settings, broad archive and separate expanded daily export are now implemented; next-new-session live verification remains pending.
 
 ## Current priority — October 7 acceptance batch
 
@@ -189,3 +189,24 @@ This section supersedes the prior attachment-unavailable statement. User uploade
 - Real easy settings require code wiring and versioned cache invalidation: current declared config is not consumed by runtime collector. Save effective settings with each file.
 - Historical prices/volume/technical inputs can usually be backfilled. A complete historical 72-field replay is not implemented; old estimates/float/ownership/news need dated sources, and financials require filing-date controls. Archive coverage is not recoverable from today's values.
 - Next recommended five deliverables: four-hour definition evidence; effective settings/cache wiring; broad pre-filter archive; broader separate daily test export; dated settings/source/history preservation. Next true new digest output is still a separate live validation task. Optional ratios are not blockers.
+
+## Archive/settings build — October 8, 2026 (Chicago)
+
+The user authorized the next batch with “Continue.” This checkpoint supersedes the preceding proposal-only statements. Code/config are implemented, tested and published with this checkpoint; live broad-universe output remains to be verified on the next new evening session. Existing dated snapshots, frozen prompts/strategy formulas and their original numerical current-profile settings are preserved.
+
+Completed five deliverables:
+1. Effective settings: config/system.json now controls current and expanded cuts through src/screener/profiles.py. Monthly positivity is explicit; null removes an optional cut. Validation, supported exchange/country policy, source/schema/profile hashing and per-session universe-cache identity prevent stale filtered universes after settings changes.
+2. Broad capture: Nasdaq Trader exchange/security candidates are gathered without numeric cap/price/volume/float/RVOL/performance cuts. Current Yahoo-prefilter membership is recorded separately, not used to shrink the archive. Security-type/name exclusions remain the existing supported scope; unknown/foreign issuer candidates are retained with flags and excluded from USA daily views when known.
+3. Current file: original threshold rules, current prefilter gating and staged float checks remain the production view. The current file alone goes to existing pick calculations; expanded/archive rows never enter production ranks. Existing capture/pick files are reused without provider requests or overwrites.
+4. Expanded file: data/snapshots/expanded/YYYY-MM-DD_evening_expanded.csv uses $25M–$25B, keeps price >$2 and average volume >100K, and removes Week/Month/RVOL/float cuts. It is separate research data; no expanded picks are promoted.
+5. Recovery/replay data: data/archives/evening/YYYY-MM-DD/manifest.json points to immutable compressed source/security/price/technical/full captures, original effective settings, timestamps, source cache dates, profile hashes, exclusions, field coverage and checksums. Missing/short-history stocks remain recorded. scripts/export_archive_view.py creates a research view from saved data using original or changed settings without provider downloads.
+
+News handling: existing four-call Gemini budget retained. Current candidates get priority over newer research-only headlines; available raw dated evidence remains archived for all collected rows. Provider-limited summaries remain explicitly missing/limited. No new ticker-specific corrections or source rules added.
+
+Verification: 106 tests and 19 subtests passed; 8 frozen prompt files verified; changed Python modules compiled. Tests cover actual collector broad-universe and price-capture branches, current boundary/missing rules, wider negative-performance selection, archive security completeness, checksum/immutability guards, offline changed-filter export, current-only pick routing and interrupted-output recovery. Existing strategy regression tests pass. One old source-slicing test was changed to execute the same actual statements by AST after they moved into a branch; its float assertion remains intact.
+
+Four-hour decision: the noon-to-close completed-bar calculation remains unchanged. Different Finviz windows can produce different valid values. Comparison mismatch is not a demonstrated error and is no longer an archive-build blocker. Reopen only an actual process defect, not a request to force matching values.
+
+Live limits: broader first-run runtime and source coverage are not yet measured; no duplicate Oct7 collection or past-file rewriting was launched. Next new evening run must confirm saved archive/expanded/current row counts, COMPLETE manifest/checksums, source coverage, digest statuses and preserved current pick routing. Morning production continues using the current evening file; this build adds evening archives, not full independent broad morning snapshots. Separate split/dividend history, delisting outcomes and 7–90-session outcome tracking are future work, not claimed complete.
+
+Usage and exact paths: docs/DAILY_ARCHIVE_AND_FILTERS.md. Optional financial/share-percentage perfection stays parked; working fields are retained.
