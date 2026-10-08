@@ -6,7 +6,7 @@ Recovered baseline inspected at ee7dd8a3bc1285538bbe835dd1edbeda13cad58f.
 Four-hour fix applied at 7850525152e8f3dd29e5f2b3b463c148e0e306e7.
 This is a recovery checkpoint, not proof every field is independently validated.
 
-Latest checkpoint: **Field batch 5 — October 8, 2026** below. [FIELD_WORK_QUEUE.md](FIELD_WORK_QUEUE.md) remains the authoritative current queue. Archive/settings and new-source live validation remain pending.
+Latest checkpoint: **Field batch 6 — October 8, 2026** below. [FIELD_WORK_QUEUE.md](FIELD_WORK_QUEUE.md) remains the authoritative current queue. Archive/settings and new-source live validation remain pending.
 
 ## Current priority — October 7 acceptance batch
 
@@ -250,3 +250,14 @@ Next batch: Institutional Transactions % Est / Institutional Transactions Source
 
 
 Post-save verification: implementation 4af725e249c06c49ea786026c00e1062305818ee is applied on main. Daily Automated Screener [37762232892](https://github.com/thedukeryan/AI-Screener-/actions/runs/37762232892) and Quick Enrichment Verification [37762232991](https://github.com/thedukeryan/AI-Screener-/actions/runs/37762232991) both succeeded. Daily logs confirm 151 tests and 22 subtests passed in 9.48 seconds, eight frozen prompts verified, and immutable Oct7 evening snapshot skipped. Seven changed/new files read back exactly. This is code/integration verification, not next-session population or Finviz percentage acceptance.
+
+
+## Field batch 6 — October 8, 2026
+
+Institutional Transactions % Est / Institutional Transactions Source shared calculation and attribution tasks are implemented/tested; see docs/BATCH_6_RESULTS_2026-10-08.md and the current docs/FIELD_WORK_QUEUE.md. Removed magnitude-based percent-unit guessing; enforce finite amounts, recoverable implied prior positions and one valid report date; invalid rows are never a silent subset. Known raw pctChange fractions and explicit percentage strings have explicit units. Verified duplicate records collapse; conflicting holder duplicates remain unavailable. Empty/unavailable source is not zero activity. Canonical output remains a labeled listed-holder sample; total institutional ownership change/filing availability and historical reconstruction are not established. Added Basis/Status/Report Date/Holder Count/Retrieved At metadata.
+
+Field-specific advanced-cache schema 1 saves raw holder inputs for no-request rechecks. Fresh legacy entries refresh the institutional source alone, retaining cached revenue/debt facts; no ticker-specific values/routing, filter changes or frozen strategy edits. Failed refreshes do not erase unrelated accepted values. Internal raw tables are kept out of CSVs.
+
+Evidence: saved Oct7 27/289 populated, 26 Finviz comparisons, only 1 within 0.5 pp / 4 within 1 pp; median absolute gap 6.3499 pp, max120.3991 pp. Inputs retained under docs/evidence/batch6_institutional_comparison_2026-10-08.json. One 35-second-capped live FTK Yahoo probe was rate limited (HTTP429), no rows; stopped without retries. No fresh numeric accuracy or coverage acceptance. Numeric total-ownership comparability remains a later source task, separate from closed process fixes.
+
+Local validation: 181 tests plus 22 subtests passed, including 30 new helper/actual collector/cache/header checks. Both changed modules compile; eight frozen prompts verified. Do not overwrite Oct7. Next new output checks institutional statuses/cache migration and previous insider/archive/digest evidence once. Next existing-field batch: Quick Ratio, Total Debt/Equity, LT Debt/Equity; park any blocked item instead of repeating old comparisons.

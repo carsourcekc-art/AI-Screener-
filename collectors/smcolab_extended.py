@@ -5238,7 +5238,7 @@ def _find_index_label(series_or_df, candidates):
     return None
 
 
-def fetch_advanced_fundamental_fields(symbol):
+def fetch_advanced_fundamental_fields(symbol, cached_fields=None, institutional_only=False):
     out = {
         "Yahoo Ticker": symbol,
         "Revenue Surprise %": np.nan,
@@ -5252,178 +5252,146 @@ def fetch_advanced_fundamental_fields(symbol):
         "LT Debt/Equity Source": np.nan,
     }
 
+    if isinstance(cached_fields, dict):
+        out.update(cached_fields)
+    out["_institutional_holder_input"] = None
+    try:
+        from institutional_fields import institutional_transactions
+    except ImportError:
+        institutional_transactions = None
+
     t = yf.Ticker(symbol)
 
     # Revenue surprise: use Yahoo historical earnings table only when
     # both revenue estimate and reported revenue are actually supplied.
-    try:
-        ed = t.get_earnings_dates(limit=12)
-        if isinstance(ed, pd.DataFrame) and not ed.empty:
-            rev_est_col = _find_col(
-                ed,
-                [
-                    "Revenue Estimate",
-                    "RevenueEstimate",
-                    "Revenue Est.",
-                ],
-            )
-            rev_actual_col = _find_col(
-                ed,
-                [
-                    "Reported Revenue",
-                    "ReportedRevenue",
-                    "Revenue Actual",
-                    "Actual Revenue",
-                ],
-            )
-
-            if rev_est_col is not None and rev_actual_col is not None:
-                work = ed.copy()
-                work.index = pd.to_datetime(
-                    work.index,
-                    errors="coerce",
+    if not institutional_only:
+        try:
+            ed = t.get_earnings_dates(limit=12)
+            if isinstance(ed, pd.DataFrame) and not ed.empty:
+                rev_est_col = _find_col(
+                    ed,
+                    [
+                        "Revenue Estimate",
+                        "RevenueEstimate",
+                        "Revenue Est.",
+                    ],
                 )
-                work = work[work.index.notna()]
-                if getattr(work.index, "tz", None) is not None:
-                    work.index = work.index.tz_convert(
-                        "America/New_York"
-                    ).tz_localize(None)
-
-                work = work[
-                    work.index.normalize() <=
-                    pd.Timestamp(TARGET_DATE_STR)
-                ].sort_index(ascending=False)
-
-                for dt, row in work.iterrows():
-                    est = safe_number(row.get(rev_est_col))
-                    actual = safe_number(row.get(rev_actual_col))
-                    if (
-                        pd.notna(est) and
-                        pd.notna(actual) and
-                        est != 0
-                    ):
-                        out["Revenue Surprise Estimate"] = est
-                        out["Revenue Surprise Actual"] = actual
-                        out["Revenue Surprise %"] = (
-                            (actual / est) - 1
-                        ) * 100.0
-                        out["Revenue Surprise Date"] = (
-                            pd.Timestamp(dt).strftime("%Y-%m-%d")
-                        )
-                        out["Revenue Surprise Source"] = (
-                            "Yahoo Earnings Dates"
-                        )
-                        break
-    except Exception:
-        pass
-
-    # Institutional transactions: Yahoo may expose each holder's
-    # reported position-change percentage. When present, reconstruct
-    # aggregate prior shares and compare with current reported shares.
-    try:
-        ih = t.get_institutional_holders()
-        if isinstance(ih, pd.DataFrame) and not ih.empty:
-            shares_col = _find_col(
-                ih,
-                ["Shares", "Position", "shares"],
-            )
-            change_col = _find_col(
-                ih,
-                [
-                    "% Change",
-                    "pctChange",
-                    "Percent Change",
-                    "Change %",
-                ],
-            )
-
-            if shares_col is not None and change_col is not None:
-                shares = pd.to_numeric(
-                    ih[shares_col],
-                    errors="coerce",
-                )
-                change = pd.to_numeric(
-                    ih[change_col],
-                    errors="coerce",
+                rev_actual_col = _find_col(
+                    ed,
+                    [
+                        "Reported Revenue",
+                        "ReportedRevenue",
+                        "Revenue Actual",
+                        "Actual Revenue",
+                    ],
                 )
 
-                # Yahoo versions may return 0.05 or 5.0 for 5%.
-                abs_median = change.abs().median(skipna=True)
-                if pd.notna(abs_median) and abs_median > 2:
-                    change = change / 100.0
+                if rev_est_col is not None and rev_actual_col is not None:
+                    work = ed.copy()
+                    work.index = pd.to_datetime(
+                        work.index,
+                        errors="coerce",
+                    )
+                    work = work[work.index.notna()]
+                    if getattr(work.index, "tz", None) is not None:
+                        work.index = work.index.tz_convert(
+                            "America/New_York"
+                        ).tz_localize(None)
 
-                valid = (
-                    shares.notna() &
-                    change.notna() &
-                    (change > -0.999999)
-                )
+                    work = work[
+                        work.index.normalize() <=
+                        pd.Timestamp(TARGET_DATE_STR)
+                    ].sort_index(ascending=False)
 
-                if valid.any():
-                    current_total = shares[valid].sum()
-                    prior_total = (
-                        shares[valid] /
-                        (1.0 + change[valid])
-                    ).sum()
+                    for dt, row in work.iterrows():
+                        est = safe_number(row.get(rev_est_col))
+                        actual = safe_number(row.get(rev_actual_col))
+                        if (
+                            pd.notna(est) and
+                            pd.notna(actual) and
+                            est != 0
+                        ):
+                            out["Revenue Surprise Estimate"] = est
+                            out["Revenue Surprise Actual"] = actual
+                            out["Revenue Surprise %"] = (
+                                (actual / est) - 1
+                            ) * 100.0
+                            out["Revenue Surprise Date"] = (
+                                pd.Timestamp(dt).strftime("%Y-%m-%d")
+                            )
+                            out["Revenue Surprise Source"] = (
+                                "Yahoo Earnings Dates"
+                            )
+                            break
+        except Exception:
+            pass
 
-                    if prior_total > 0:
-                        out[
-                            "Institutional Transactions % Est"
-                        ] = (
-                            (current_total / prior_total) - 1
-                        ) * 100.0
-                        out[
-                            "Institutional Transactions Source"
-                        ] = (
-                            "Yahoo institutional-holder position "
-                            "changes; aggregate estimate"
-                        )
-    except Exception:
-        pass
+    # Yahoo listed-holder sample only; explicit units/date checks, no total
+    # ownership-change claim and no fabricated previous-quarter baseline.
+    if institutional_transactions is None:
+        out["Institutional Transactions % Est"] = np.nan
+        out["Institutional Transactions Source"] = "Unavailable"
+        out["Institutional Transactions Status"] = "PROCESS_MODULE_UNAVAILABLE"
+    else:
+        retrieved_at = utc_now_iso()
+        out.update(institutional_transactions(None, TARGET_DATE_STR, retrieved_at))
+        try:
+            ih = t.get_institutional_holders()
+            out.update(institutional_transactions(ih, TARGET_DATE_STR, retrieved_at))
+            if isinstance(ih, pd.DataFrame):
+                out["_institutional_holder_input"] = ih.to_dict("records")
+        except Exception:
+            out["Institutional Transactions Status"] = "SOURCE_REQUEST_FAILED"
 
     # Long-term debt / shareholder equity.
-    try:
-        bs = t.get_balance_sheet(freq="quarterly")
-        if isinstance(bs, pd.DataFrame) and not bs.empty:
-            latest = bs.iloc[:, 0]
+    if not institutional_only:
+        try:
+            bs = t.get_balance_sheet(freq="quarterly")
+            if isinstance(bs, pd.DataFrame) and not bs.empty:
+                latest = bs.iloc[:, 0]
 
-            debt_label = _find_index_label(
-                latest,
-                [
-                    "Long Term Debt",
-                    "Long Term Debt And Capital Lease Obligation",
-                    "Long Term Debt Noncurrent",
-                ],
-            )
-            equity_label = _find_index_label(
-                latest,
-                [
-                    "Stockholders Equity",
-                    "Total Stockholder Equity",
-                    "Common Stock Equity",
-                    "Total Equity Gross Minority Interest",
-                ],
-            )
+                debt_label = _find_index_label(
+                    latest,
+                    [
+                        "Long Term Debt",
+                        "Long Term Debt And Capital Lease Obligation",
+                        "Long Term Debt Noncurrent",
+                    ],
+                )
+                equity_label = _find_index_label(
+                    latest,
+                    [
+                        "Stockholders Equity",
+                        "Total Stockholder Equity",
+                        "Common Stock Equity",
+                        "Total Equity Gross Minority Interest",
+                    ],
+                )
 
-            if debt_label is not None and equity_label is not None:
-                long_debt = safe_number(latest.loc[debt_label])
-                equity = safe_number(latest.loc[equity_label])
+                if debt_label is not None and equity_label is not None:
+                    long_debt = safe_number(latest.loc[debt_label])
+                    equity = safe_number(latest.loc[equity_label])
 
-                if (
-                    pd.notna(long_debt) and
-                    pd.notna(equity) and
-                    equity != 0
-                ):
-                    out["LT Debt/Equity"] = long_debt / equity
-                    out["LT Debt/Equity Source"] = (
-                        "Yahoo quarterly balance sheet"
-                    )
-    except Exception:
-        pass
+                    if (
+                        pd.notna(long_debt) and
+                        pd.notna(equity) and
+                        equity != 0
+                    ):
+                        out["LT Debt/Equity"] = long_debt / equity
+                        out["LT Debt/Equity Source"] = (
+                            "Yahoo quarterly balance sheet"
+                        )
+        except Exception:
+            pass
 
     return out
 
 
 # Retry/cache the slower fundamental additions.
+try:
+    from institutional_fields import institutional_cached_result
+except ImportError:
+    institutional_cached_result = None
 advanced_cache = load_pickle_file(
     ADVANCED_FINVIZ_CACHE_FILE,
     {},
@@ -5436,9 +5404,16 @@ for symbol in result_df["Yahoo Ticker"].drop_duplicates().tolist():
     if cache_record_is_fresh(record, 7):
         data = record.get("data", {})
         if isinstance(data, dict):
-            advanced_rows.append(dict(data))
+            checked = (institutional_cached_result(record, TARGET_DATE_STR)
+                       if institutional_cached_result is not None else None)
+            if checked is not None:
+                advanced_rows.append(checked)
+                continue
+            # Old institutional calculations cannot hide the repair. Refresh
+            # only this source; retained revenue/debt facts need no new calls.
+            advanced_fetch.append((symbol, dict(data), True))
             continue
-    advanced_fetch.append(symbol)
+    advanced_fetch.append((symbol, None, False))
 
 if advanced_fetch:
     print(f"Adding advanced fundamentals for {len(advanced_fetch):,} tickers.", flush=True)
@@ -5446,9 +5421,9 @@ if advanced_fetch:
         future_map = {
             executor.submit(
                 fetch_advanced_fundamental_fields,
-                symbol,
-            ): symbol
-            for symbol in advanced_fetch
+                symbol, cached_fields, institutional_only,
+            ): (symbol, cached_fields)
+            for symbol, cached_fields, institutional_only in advanced_fetch
         }
 
         for future in tqdm(
@@ -5456,17 +5431,27 @@ if advanced_fetch:
             total=len(future_map),
             desc="Adding advanced Finviz-like fundamentals",
         ):
-            symbol = future_map[future]
+            symbol, cached_fields = future_map[future]
             try:
                 data = future.result()
             except Exception:
-                data = {"Yahoo Ticker": symbol}
+                data = dict(cached_fields) if isinstance(cached_fields, dict) else {}
+                data.update({key: np.nan for key in data if key.startswith("Institutional Transactions")})
+                data.update({"Yahoo Ticker": symbol,
+                             "Institutional Transactions % Est": np.nan,
+                             "Institutional Transactions Source": "Yahoo institutional holders",
+                             "Institutional Transactions Status": "SOURCE_REQUEST_FAILED",
+                             "Institutional Transactions Retrieved At": utc_now_iso()})
 
+            holder_input = data.pop("_institutional_holder_input", None)
             advanced_rows.append(data)
 
-            # Cache successful values; blanks can be retried after 7 days.
+            # Field-specific raw inputs permit date/unit rechecks without
+            # refetching or invalidating unrelated accepted financial facts.
             advanced_cache[symbol] = {
                 "updated_at": utc_now_iso(),
+                "institutional_schema_version": 1,
+                "institutional_holder_input": holder_input,
                 "data": data,
             }
 
@@ -5499,6 +5484,11 @@ if advanced_rows:
         "Revenue Surprise Source",
         "Institutional Transactions % Est",
         "Institutional Transactions Source",
+        "Institutional Transactions Basis",
+        "Institutional Transactions Status",
+        "Institutional Transactions Report Date",
+        "Institutional Transactions Holder Count",
+        "Institutional Transactions Retrieved At",
         "LT Debt/Equity",
         "LT Debt/Equity Source",
     ]
@@ -5534,6 +5524,11 @@ for _field in [
     "Revenue Surprise Source",
     "Institutional Transactions % Est",
     "Institutional Transactions Source",
+    "Institutional Transactions Basis",
+    "Institutional Transactions Status",
+    "Institutional Transactions Report Date",
+    "Institutional Transactions Holder Count",
+    "Institutional Transactions Retrieved At",
     "LT Debt/Equity",
     "LT Debt/Equity Source",
 ]:
@@ -6328,6 +6323,11 @@ fundamental_columns = [
     "Institutional Ownership Retrieved At",
     "Institutional Transactions % Est",
     "Institutional Transactions Source",
+    "Institutional Transactions Basis",
+    "Institutional Transactions Status",
+    "Institutional Transactions Report Date",
+    "Institutional Transactions Holder Count",
+    "Institutional Transactions Retrieved At",
     "Short Float",
     "Short Ratio",
     "Short Interest",

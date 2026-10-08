@@ -10,7 +10,19 @@ Statuses: **accepted** = adequate saved comparison for daily use; **implemented*
 
 All existing output columns remain retained, including source/status metadata and existing working technical/fundamental columns without a separate acceptance study. This file tracks the known repair/validation backlog, not a claim that every existing column has been independently validated.
 
-## Latest batch: five insider transaction fields
+## Latest batch: Institutional Transactions and source
+
+| Field/process | Status | Completed work / remaining evidence |
+|---|---|---|
+| Institutional Transactions % Est | Unit/date/sample calculation repaired and tested; broad accuracy acceptance later | Removed magnitude-based unit guessing; known Yahoo raw pctChange fractions retain their units even above 200%; other numeric aliases are not guessed, explicit percent strings are supported. Require finite amounts, recoverable prior positions and one dated, nonfuture/nonstale reporting period. Invalid rows cannot silently become a partial aggregate. Verified identical holder records deduplicated; conflicting duplicates rejected. |
+| Institutional Transactions Source | Completed/tested provenance process | Source plus Basis, Status, Report Date, Holder Count and Retrieved At retained in final CSV. Explicitly a listed-holder sample, not total institutional ownership; exited/unlisted holders and filing availability are unknown. No claimed historical ownership reconstruction. |
+| Institutional cache | Completed/tested process | Field-specific schema 1 saves raw holder inputs for no-request date/unit rechecks. Fresh legacy entries refresh only institutional holders; saved accepted revenue/debt fields are preserved without new calls to those sources. |
+
+Saved comparison: 27/289 output values; 26 comparable with Finviz, only 1 within 0.5 pp / 4 within 1 pp, median absolute difference 6.3499 pp. This is not close enough for accuracy acceptance. One bounded live source sample was rate limited (HTTP 429), so no fresh coverage improvement is claimed. See [BATCH_6_RESULTS_2026-10-08.md](BATCH_6_RESULTS_2026-10-08.md); comparison inputs are retained under docs/evidence.
+
+Shared calculation/source attribution tasks are closed as implemented/tested. Keep broad population and total-ownership comparability separate; do not repeat the same failed comparison. Next batch: Quick Ratio and the two debt/equity fields, looking for a general source/definition fix; park any blocked ratio and continue.
+
+## Previous batch: five insider transaction fields
 
 Shared calculation defects are **fixed/tested**, not five recurring open calculation tasks. This is process completion; broad live population and Finviz equivalence are separate evidence tasks. See [BATCH_5_RESULTS_2026-10-08.md](BATCH_5_RESULTS_2026-10-08.md).
 
@@ -23,7 +35,7 @@ Shared calculation defects are **fixed/tested**, not five recurring open calcula
 
 Insider cache schema **5** invalidates older aggregates and still requires matching ownership/shares inputs. Related buy/sell shares/value/latest metadata use the same repaired process. No ticker-specific values/routing, new provider calls or increased request budgets.
 
-**Parked separately:** exact amendment-to-original-line reconciliation; access/filing-budget limits and older submission pages; source/class/report-date alignment and Finviz ownership-change equivalence. These are not undone calculation repairs. Move to Institutional Transactions/source next, unless the next genuinely new daily output reveals a specific new defect.
+**Parked separately:** exact amendment-to-original-line reconciliation; access/filing-budget limits and older submission pages; source/class/report-date alignment and Finviz ownership-change equivalence. These are not undone calculation repairs. Institutional Transactions/source was addressed in batch 6. Next new daily output still checks insider population once; hard insider source cases remain later.
 
 Applied on main at `4af725e249c06c49ea786026c00e1062305818ee`. Both GitHub checks passed; 151 tests and 22 subtests plus eight frozen prompts verified. Oct7 existing snapshot skipped; next-new-output live evidence remains pending.
 
@@ -53,8 +65,8 @@ Related safeguard (superseded by batch 5 schema **5**): insider cache schema **4
 | 1: insider calculations / R18 | Insider Transactions % Est; Insider Transactions % Basis; Insider Activity Flag; Insider Source; related counts/shares/value/latest metadata | Shared calculations implemented/tested in batch 5. One next-new-output population check covers this family. Numeric equivalence remains later; retain native R18 input behavior with no substitutes. |
 | 1: insider difficult source cases | SEC Form 4/A, inaccessible/over-budget filings, archived submission pages, security/report-date alignment | Later. Explicit unverified flags prevent double counting, partial histories and false zeros. Reopen only with general source/linkage evidence; do not repeat the completed calculation batch. |
 | 2: shares / ownership comparison | Shares Outstanding; Float %; Insider Ownership; Institutional Ownership | Later; calculation/source-attribution repairs complete in batch 4. Current export lacks direct Shares Outstanding; 18 bounded public quote checks were unavailable. Saved same-provider candidate: 238/282 Float % within 0.5 pp, 260/282 within 1 pp; ownership comparisons 106/283 and 23/283 within 0.5 pp. Reopen source accuracy only with a new general basis or dated evidence, not another identical comparison. Accepted Market Cap and Shares Float remain closed. |
-| 3: institutional history | Institutional Transactions % Est; Institutional Transactions Source | Next batch. Quarter/as-of alignment and comparable ownership basis; no invented current-to-historical baseline. |
-| 4: ratios | Quick Ratio; Quick Ratio Source; Quick Ratio Period End; Quick Ratio Filed; Total Debt/Equity; LT Debt/Equity; LT Debt/Equity Source | Later. Existing values/fallbacks retained. Saved current comparison Quick 67/269, Total Debt/Equity 212/253, LT Debt/Equity 8/24 within report tolerances; diagnose a shared provider/definition rule before spending another batch. Low coverage of LT Debt/Equity alone is not justification for deletion. |
+| 3: institutional history | Institutional Transactions % Est; Institutional Transactions Source; new Basis/Status/Report Date/Holder Count/Retrieved At metadata | Shared process implemented/tested in batch 6. One next-new-output coverage check; total-ownership/source comparability later. No invented historical baseline or repeated identical comparison. |
+| 4: ratios | Quick Ratio; Quick Ratio Source; Quick Ratio Period End; Quick Ratio Filed; Total Debt/Equity; LT Debt/Equity; LT Debt/Equity Source | Next batch; blocked ratios stay later. Existing values/fallbacks retained. Saved current comparison Quick 67/269, Total Debt/Equity 212/253, LT Debt/Equity 8/24 within report tolerances; diagnose a shared provider/definition rule before spending another batch. Low coverage of LT Debt/Equity alone is not justification for deletion. |
 | 5: optional transaction count | Trades | Later. Dependable daily trade-count source required; rejected Alpaca candidate stays rejected until new evidence. |
 | 6: live news validation | Daily Digest; Daily Digest AI Status; News Evidence JSON; News Status | Implemented, next new scheduled output pending. Bounded Gemini chunking and current-candidate priority tested. Validate actual statuses/provider success; Oct7 old AI_INPUT_LIMIT is historical, not evidence new code failed. |
 | 7: headline completeness | News Title / News URL / News Published At, corresponding 2/3 fields; News Time; News Count 24H; News Count Lookback; News Source Method | Retained, source-limited. Distinguish no qualifying article from parse/provider failure. Improve only a demonstrated shared source defect; do not fabricate news for every stock. |
@@ -76,6 +88,7 @@ Check the next new evening session without overwriting Oct7:
 - Current and expanded CSVs; archive COMPLETE manifest and checksums; actual row/source coverage.
 - Both new calculated columns plus new share/ownership source metadata, matching float/share bases and cache-input checks.
 - Current-profile insider flags/population and R18 input availability using cache schema 5, without substituting missing values.
+- Institutional listed-holder estimate statuses, reporting-date coherence, saved raw inputs and field-only legacy-cache refresh; source metadata population is not numeric accuracy.
 - Digest statuses and current-candidate AI priority.
 - Frozen strategies still receive current-profile data only.
 

@@ -1,0 +1,1351 @@
+{
+  "description": "Saved Oct7 production output versus supplied Finviz export; baseline comparison only, not new process/live-source accuracy evidence",
+  "snapshot": "data/snapshots/evening/2026-10-07_evening_full.csv",
+  "benchmark": "107Smuni.csv",
+  "baseline_rows": 289,
+  "baseline_populated": 27,
+  "benchmark_rows": 297,
+  "benchmark_populated": 286,
+  "baseline_populated_records": [
+    {
+      "Ticker": "FTK",
+      "Institutional Transactions % Est": 8.874054632277705,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "MRVI",
+      "Institutional Transactions % Est": 17.036320201369826,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "RIGL",
+      "Institutional Transactions % Est": 35.58358995208337,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "INN",
+      "Institutional Transactions % Est": 23.935896197667983,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "SLAB",
+      "Institutional Transactions % Est": 16.842196643257413,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "RLJ",
+      "Institutional Transactions % Est": 5.951684882469221,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "INDV",
+      "Institutional Transactions % Est": 1.9011846660818232,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "LAUR",
+      "Institutional Transactions % Est": 1.7563984315224657,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "VCEL",
+      "Institutional Transactions % Est": 2.0314980459055443,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "LOPE",
+      "Institutional Transactions % Est": -5.520335204728422,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "SYM",
+      "Institutional Transactions % Est": 5.10921321072495,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "VIR",
+      "Institutional Transactions % Est": 17.029776348209857,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "QLYS",
+      "Institutional Transactions % Est": 10.222516692660877,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "AP",
+      "Institutional Transactions % Est": 9.532321934405765,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "EMBC",
+      "Institutional Transactions % Est": -5.1074434066522905,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "IBTA",
+      "Institutional Transactions % Est": -0.5754594696286919,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "MTN",
+      "Institutional Transactions % Est": 9.569523073390872,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "PARR",
+      "Institutional Transactions % Est": 2.179233845813955,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "CON",
+      "Institutional Transactions % Est": 4.810605725479777,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "MYRG",
+      "Institutional Transactions % Est": 16.31414769618267,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "POWL",
+      "Institutional Transactions % Est": -4.114965671193904,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "CLMT",
+      "Institutional Transactions % Est": 0.8766184603855809,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "OPTX",
+      "Institutional Transactions % Est": 99.87910303845348,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "MTRN",
+      "Institutional Transactions % Est": -0.1647906505628626,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "ELMT",
+      "Institutional Transactions % Est": 100.0,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "PAYS",
+      "Institutional Transactions % Est": 8.846208255856624,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    },
+    {
+      "Ticker": "WOLF",
+      "Institutional Transactions % Est": 27.92759248658241,
+      "Institutional Transactions Source": "Yahoo institutional-holder position changes; aggregate estimate"
+    }
+  ],
+  "benchmark_records": [
+    {
+      "Ticker": "OSUR",
+      "Institutional Transactions": "-1.79%"
+    },
+    {
+      "Ticker": "CNTN",
+      "Institutional Transactions": "16.74%"
+    },
+    {
+      "Ticker": "MASS",
+      "Institutional Transactions": "1.67%"
+    },
+    {
+      "Ticker": "FTK",
+      "Institutional Transactions": "3.95%"
+    },
+    {
+      "Ticker": "ASST",
+      "Institutional Transactions": "15.45%"
+    },
+    {
+      "Ticker": "KOD",
+      "Institutional Transactions": "4.78%"
+    },
+    {
+      "Ticker": "VUZI",
+      "Institutional Transactions": "-1.61%"
+    },
+    {
+      "Ticker": "INOD",
+      "Institutional Transactions": "12.07%"
+    },
+    {
+      "Ticker": "DMAC",
+      "Institutional Transactions": "1.41%"
+    },
+    {
+      "Ticker": "PPLI",
+      "Institutional Transactions": "-9.65%"
+    },
+    {
+      "Ticker": "USPH",
+      "Institutional Transactions": "1.01%"
+    },
+    {
+      "Ticker": "ODC",
+      "Institutional Transactions": "0.95%"
+    },
+    {
+      "Ticker": "HSDT",
+      "Institutional Transactions": "-1.74%"
+    },
+    {
+      "Ticker": "CDNA",
+      "Institutional Transactions": "0.12%"
+    },
+    {
+      "Ticker": "MRVI",
+      "Institutional Transactions": "7.93%"
+    },
+    {
+      "Ticker": "GCTS",
+      "Institutional Transactions": "12.30%"
+    },
+    {
+      "Ticker": "INSP",
+      "Institutional Transactions": "-4.62%"
+    },
+    {
+      "Ticker": "DBI",
+      "Institutional Transactions": "2.01%"
+    },
+    {
+      "Ticker": "CERT",
+      "Institutional Transactions": "1.24%"
+    },
+    {
+      "Ticker": "MNTK",
+      "Institutional Transactions": "4.98%"
+    },
+    {
+      "Ticker": "HHH",
+      "Institutional Transactions": "1.14%"
+    },
+    {
+      "Ticker": "OFIX",
+      "Institutional Transactions": "2.60%"
+    },
+    {
+      "Ticker": "TKNO",
+      "Institutional Transactions": "4.51%"
+    },
+    {
+      "Ticker": "LFCR",
+      "Institutional Transactions": "0.11%"
+    },
+    {
+      "Ticker": "QMCO",
+      "Institutional Transactions": "13.23%"
+    },
+    {
+      "Ticker": "BATRK",
+      "Institutional Transactions": null
+    },
+    {
+      "Ticker": "CROX",
+      "Institutional Transactions": "-1.96%"
+    },
+    {
+      "Ticker": "SPSC",
+      "Institutional Transactions": "1.38%"
+    },
+    {
+      "Ticker": "KROS",
+      "Institutional Transactions": "-0.59%"
+    },
+    {
+      "Ticker": "PRLB",
+      "Institutional Transactions": "2.07%"
+    },
+    {
+      "Ticker": "PLSE",
+      "Institutional Transactions": "28.93%"
+    },
+    {
+      "Ticker": "DGII",
+      "Institutional Transactions": "1.16%"
+    },
+    {
+      "Ticker": "JOE",
+      "Institutional Transactions": "-0.26%"
+    },
+    {
+      "Ticker": "TCMD",
+      "Institutional Transactions": "-2.81%"
+    },
+    {
+      "Ticker": "PBYI",
+      "Institutional Transactions": "1.82%"
+    },
+    {
+      "Ticker": "OSPN",
+      "Institutional Transactions": "4.57%"
+    },
+    {
+      "Ticker": "XHR",
+      "Institutional Transactions": "-1.54%"
+    },
+    {
+      "Ticker": "AMPH",
+      "Institutional Transactions": "-9.77%"
+    },
+    {
+      "Ticker": "CHEF",
+      "Institutional Transactions": "-1.26%"
+    },
+    {
+      "Ticker": "AIP",
+      "Institutional Transactions": "10.92%"
+    },
+    {
+      "Ticker": "ANIP",
+      "Institutional Transactions": "-2.06%"
+    },
+    {
+      "Ticker": "RARE",
+      "Institutional Transactions": "1.19%"
+    },
+    {
+      "Ticker": "POWW",
+      "Institutional Transactions": "3.85%"
+    },
+    {
+      "Ticker": "IRMD",
+      "Institutional Transactions": "2.72%"
+    },
+    {
+      "Ticker": "MG",
+      "Institutional Transactions": "4.26%"
+    },
+    {
+      "Ticker": "PUBM",
+      "Institutional Transactions": "5.51%"
+    },
+    {
+      "Ticker": "SSYS",
+      "Institutional Transactions": "1.79%"
+    },
+    {
+      "Ticker": "HTFL",
+      "Institutional Transactions": "35.56%"
+    },
+    {
+      "Ticker": "MYGN",
+      "Institutional Transactions": "-6.05%"
+    },
+    {
+      "Ticker": "CTS",
+      "Institutional Transactions": "2.25%"
+    },
+    {
+      "Ticker": "ATEC",
+      "Institutional Transactions": "-1.34%"
+    },
+    {
+      "Ticker": "FIVN",
+      "Institutional Transactions": "9.75%"
+    },
+    {
+      "Ticker": "ENS",
+      "Institutional Transactions": "1.54%"
+    },
+    {
+      "Ticker": "EFT",
+      "Institutional Transactions": null
+    },
+    {
+      "Ticker": "SHOO",
+      "Institutional Transactions": "-2.51%"
+    },
+    {
+      "Ticker": "RIGL",
+      "Institutional Transactions": "-10.21%"
+    },
+    {
+      "Ticker": "SKYW",
+      "Institutional Transactions": "-1.48%"
+    },
+    {
+      "Ticker": "CYRX",
+      "Institutional Transactions": "3.31%"
+    },
+    {
+      "Ticker": "NTCT",
+      "Institutional Transactions": "2.60%"
+    },
+    {
+      "Ticker": "PEB",
+      "Institutional Transactions": "-1.81%"
+    },
+    {
+      "Ticker": "PRTH",
+      "Institutional Transactions": "6.40%"
+    },
+    {
+      "Ticker": "MGRC",
+      "Institutional Transactions": "1.56%"
+    },
+    {
+      "Ticker": "MH",
+      "Institutional Transactions": "-3.23%"
+    },
+    {
+      "Ticker": "MSGS",
+      "Institutional Transactions": "1.30%"
+    },
+    {
+      "Ticker": "EBF",
+      "Institutional Transactions": "0.54%"
+    },
+    {
+      "Ticker": "CUB",
+      "Institutional Transactions": null
+    },
+    {
+      "Ticker": "INN",
+      "Institutional Transactions": "-4.83%"
+    },
+    {
+      "Ticker": "TTC",
+      "Institutional Transactions": "1.75%"
+    },
+    {
+      "Ticker": "SUPN",
+      "Institutional Transactions": "1.47%"
+    },
+    {
+      "Ticker": "CSR",
+      "Institutional Transactions": "-0.03%"
+    },
+    {
+      "Ticker": "LLYVA",
+      "Institutional Transactions": null
+    },
+    {
+      "Ticker": "BWIN",
+      "Institutional Transactions": "0.48%"
+    },
+    {
+      "Ticker": "LXP",
+      "Institutional Transactions": "-5.30%"
+    },
+    {
+      "Ticker": "ATKR",
+      "Institutional Transactions": "3.85%"
+    },
+    {
+      "Ticker": "CBZ",
+      "Institutional Transactions": "-9.29%"
+    },
+    {
+      "Ticker": "SLAB",
+      "Institutional Transactions": "1.08%"
+    },
+    {
+      "Ticker": "ACA",
+      "Institutional Transactions": "-2.27%"
+    },
+    {
+      "Ticker": "ATII",
+      "Institutional Transactions": null
+    },
+    {
+      "Ticker": "BZH",
+      "Institutional Transactions": "-5.12%"
+    },
+    {
+      "Ticker": "CVLT",
+      "Institutional Transactions": "8.32%"
+    },
+    {
+      "Ticker": "NGVT",
+      "Institutional Transactions": "-2.43%"
+    },
+    {
+      "Ticker": "IDT",
+      "Institutional Transactions": "3.62%"
+    },
+    {
+      "Ticker": "HZO",
+      "Institutional Transactions": "-1.37%"
+    },
+    {
+      "Ticker": "MQ",
+      "Institutional Transactions": "-2.82%"
+    },
+    {
+      "Ticker": "WMK",
+      "Institutional Transactions": "4.87%"
+    },
+    {
+      "Ticker": "BHE",
+      "Institutional Transactions": "31.89%"
+    },
+    {
+      "Ticker": "SVAQ",
+      "Institutional Transactions": null
+    },
+    {
+      "Ticker": "IMKTA",
+      "Institutional Transactions": null
+    },
+    {
+      "Ticker": "TRNS",
+      "Institutional Transactions": "1.79%"
+    },
+    {
+      "Ticker": "CEVA",
+      "Institutional Transactions": "2.94%"
+    },
+    {
+      "Ticker": "DSGR",
+      "Institutional Transactions": "-7.40%"
+    },
+    {
+      "Ticker": "SBH",
+      "Institutional Transactions": "0.61%"
+    },
+    {
+      "Ticker": "WH",
+      "Institutional Transactions": "-6.33%"
+    },
+    {
+      "Ticker": "OLLI",
+      "Institutional Transactions": "3.40%"
+    },
+    {
+      "Ticker": "ROG",
+      "Institutional Transactions": "2.45%"
+    },
+    {
+      "Ticker": "HNGE",
+      "Institutional Transactions": "14.55%"
+    },
+    {
+      "Ticker": "ALGT",
+      "Institutional Transactions": "47.41%"
+    },
+    {
+      "Ticker": "LYTS",
+      "Institutional Transactions": "13.26%"
+    },
+    {
+      "Ticker": "ANIX",
+      "Institutional Transactions": "1.06%"
+    },
+    {
+      "Ticker": "ENR",
+      "Institutional Transactions": "1.48%"
+    },
+    {
+      "Ticker": "RLJ",
+      "Institutional Transactions": "10.44%"
+    },
+    {
+      "Ticker": "BALY",
+      "Institutional Transactions": "0.79%"
+    },
+    {
+      "Ticker": "BOW",
+      "Institutional Transactions": "1.10%"
+    },
+    {
+      "Ticker": "INDV",
+      "Institutional Transactions": "-10.03%"
+    },
+    {
+      "Ticker": "VIA",
+      "Institutional Transactions": "-0.33%"
+    },
+    {
+      "Ticker": "EGBN",
+      "Institutional Transactions": "2.83%"
+    },
+    {
+      "Ticker": "AAMI",
+      "Institutional Transactions": "5.90%"
+    },
+    {
+      "Ticker": "NEU",
+      "Institutional Transactions": "1.33%"
+    },
+    {
+      "Ticker": "KIDS",
+      "Institutional Transactions": "1.36%"
+    },
+    {
+      "Ticker": "LAUR",
+      "Institutional Transactions": "-2.97%"
+    },
+    {
+      "Ticker": "CHH",
+      "Institutional Transactions": "-4.87%"
+    },
+    {
+      "Ticker": "TDC",
+      "Institutional Transactions": "19.36%"
+    },
+    {
+      "Ticker": "REYN",
+      "Institutional Transactions": "5.32%"
+    },
+    {
+      "Ticker": "VCEL",
+      "Institutional Transactions": "1.16%"
+    },
+    {
+      "Ticker": "ALNT",
+      "Institutional Transactions": "0.23%"
+    },
+    {
+      "Ticker": "KRT",
+      "Institutional Transactions": "10.50%"
+    },
+    {
+      "Ticker": "BKE",
+      "Institutional Transactions": "-0.97%"
+    },
+    {
+      "Ticker": "PNTG",
+      "Institutional Transactions": "-0.40%"
+    },
+    {
+      "Ticker": "SIBN",
+      "Institutional Transactions": "6.72%"
+    },
+    {
+      "Ticker": "SCSC",
+      "Institutional Transactions": "-0.73%"
+    },
+    {
+      "Ticker": "PHR",
+      "Institutional Transactions": "-1.29%"
+    },
+    {
+      "Ticker": "FET",
+      "Institutional Transactions": "10.04%"
+    },
+    {
+      "Ticker": "ULCC",
+      "Institutional Transactions": "9.97%"
+    },
+    {
+      "Ticker": "WAY",
+      "Institutional Transactions": "4.90%"
+    },
+    {
+      "Ticker": "FRNM",
+      "Institutional Transactions": "9.08%"
+    },
+    {
+      "Ticker": "PD",
+      "Institutional Transactions": "1.88%"
+    },
+    {
+      "Ticker": "AMN",
+      "Institutional Transactions": "9.51%"
+    },
+    {
+      "Ticker": "ALGM",
+      "Institutional Transactions": "5.69%"
+    },
+    {
+      "Ticker": "SMA",
+      "Institutional Transactions": "2.12%"
+    },
+    {
+      "Ticker": "CNXN",
+      "Institutional Transactions": "0.87%"
+    },
+    {
+      "Ticker": "VVV",
+      "Institutional Transactions": "-1.54%"
+    },
+    {
+      "Ticker": "CLMB",
+      "Institutional Transactions": "2.99%"
+    },
+    {
+      "Ticker": "REX",
+      "Institutional Transactions": "-0.15%"
+    },
+    {
+      "Ticker": "LPG",
+      "Institutional Transactions": "3.80%"
+    },
+    {
+      "Ticker": "XGN",
+      "Institutional Transactions": "-10.03%"
+    },
+    {
+      "Ticker": "PLXS",
+      "Institutional Transactions": "-0.69%"
+    },
+    {
+      "Ticker": "WLY",
+      "Institutional Transactions": "0.57%"
+    },
+    {
+      "Ticker": "IOSP",
+      "Institutional Transactions": "-1.69%"
+    },
+    {
+      "Ticker": "RPD",
+      "Institutional Transactions": "10.56%"
+    },
+    {
+      "Ticker": "CAL",
+      "Institutional Transactions": "-1.03%"
+    },
+    {
+      "Ticker": "OPRT",
+      "Institutional Transactions": "-2.59%"
+    },
+    {
+      "Ticker": "MSGE",
+      "Institutional Transactions": "-4.83%"
+    },
+    {
+      "Ticker": "OPRX",
+      "Institutional Transactions": "-11.03%"
+    },
+    {
+      "Ticker": "KODK",
+      "Institutional Transactions": "4.34%"
+    },
+    {
+      "Ticker": "NSIT",
+      "Institutional Transactions": "2.83%"
+    },
+    {
+      "Ticker": "AVT",
+      "Institutional Transactions": "0.56%"
+    },
+    {
+      "Ticker": "CRVL",
+      "Institutional Transactions": "0.56%"
+    },
+    {
+      "Ticker": "GIC",
+      "Institutional Transactions": "2.28%"
+    },
+    {
+      "Ticker": "VSTM",
+      "Institutional Transactions": "13.84%"
+    },
+    {
+      "Ticker": "LOPE",
+      "Institutional Transactions": "0.78%"
+    },
+    {
+      "Ticker": "MTW",
+      "Institutional Transactions": "1.05%"
+    },
+    {
+      "Ticker": "AZTA",
+      "Institutional Transactions": "-7.11%"
+    },
+    {
+      "Ticker": "VMD",
+      "Institutional Transactions": "3.80%"
+    },
+    {
+      "Ticker": "EIG",
+      "Institutional Transactions": "-5.78%"
+    },
+    {
+      "Ticker": "VIR",
+      "Institutional Transactions": "4.77%"
+    },
+    {
+      "Ticker": "FTRE",
+      "Institutional Transactions": "0.39%"
+    },
+    {
+      "Ticker": "PLUS",
+      "Institutional Transactions": "-2.66%"
+    },
+    {
+      "Ticker": "AMG",
+      "Institutional Transactions": "-0.24%"
+    },
+    {
+      "Ticker": "VECO",
+      "Institutional Transactions": "5.88%"
+    },
+    {
+      "Ticker": "VRNS",
+      "Institutional Transactions": "2.32%"
+    },
+    {
+      "Ticker": "SWBI",
+      "Institutional Transactions": "9.15%"
+    },
+    {
+      "Ticker": "SVIA",
+      "Institutional Transactions": "-14.37%"
+    },
+    {
+      "Ticker": "OUST",
+      "Institutional Transactions": "10.07%"
+    },
+    {
+      "Ticker": "IPGP",
+      "Institutional Transactions": "3.18%"
+    },
+    {
+      "Ticker": "EAF",
+      "Institutional Transactions": "-0.17%"
+    },
+    {
+      "Ticker": "OMCL",
+      "Institutional Transactions": "3.21%"
+    },
+    {
+      "Ticker": "CALX",
+      "Institutional Transactions": "0.21%"
+    },
+    {
+      "Ticker": "RGR",
+      "Institutional Transactions": "-0.72%"
+    },
+    {
+      "Ticker": "HGTY",
+      "Institutional Transactions": "2.93%"
+    },
+    {
+      "Ticker": "CTRI",
+      "Institutional Transactions": "-2.58%"
+    },
+    {
+      "Ticker": "GNK",
+      "Institutional Transactions": "0.46%"
+    },
+    {
+      "Ticker": "CRI",
+      "Institutional Transactions": "-2.79%"
+    },
+    {
+      "Ticker": "NPO",
+      "Institutional Transactions": "1.00%"
+    },
+    {
+      "Ticker": "PCTY",
+      "Institutional Transactions": "1.16%"
+    },
+    {
+      "Ticker": "COHU",
+      "Institutional Transactions": "8.75%"
+    },
+    {
+      "Ticker": "PRCH",
+      "Institutional Transactions": "2.06%"
+    },
+    {
+      "Ticker": "ARHS",
+      "Institutional Transactions": "1.16%"
+    },
+    {
+      "Ticker": "DIOD",
+      "Institutional Transactions": "1.01%"
+    },
+    {
+      "Ticker": "NTGR",
+      "Institutional Transactions": "-3.43%"
+    },
+    {
+      "Ticker": "QLYS",
+      "Institutional Transactions": "-1.25%"
+    },
+    {
+      "Ticker": "PRAA",
+      "Institutional Transactions": "-4.61%"
+    },
+    {
+      "Ticker": "PANL",
+      "Institutional Transactions": "2.44%"
+    },
+    {
+      "Ticker": "PDFS",
+      "Institutional Transactions": "22.01%"
+    },
+    {
+      "Ticker": "CVSA",
+      "Institutional Transactions": "-1.00%"
+    },
+    {
+      "Ticker": "AP",
+      "Institutional Transactions": "8.07%"
+    },
+    {
+      "Ticker": "HLF",
+      "Institutional Transactions": "-11.33%"
+    },
+    {
+      "Ticker": "WKC",
+      "Institutional Transactions": "6.47%"
+    },
+    {
+      "Ticker": "VSTS",
+      "Institutional Transactions": "-2.94%"
+    },
+    {
+      "Ticker": "SJT",
+      "Institutional Transactions": "6.03%"
+    },
+    {
+      "Ticker": "HPK",
+      "Institutional Transactions": "25.47%"
+    },
+    {
+      "Ticker": "URBN",
+      "Institutional Transactions": "-1.79%"
+    },
+    {
+      "Ticker": "EMBC",
+      "Institutional Transactions": "-16.18%"
+    },
+    {
+      "Ticker": "BSTZ",
+      "Institutional Transactions": null
+    },
+    {
+      "Ticker": "UFCS",
+      "Institutional Transactions": "1.92%"
+    },
+    {
+      "Ticker": "III",
+      "Institutional Transactions": "1.35%"
+    },
+    {
+      "Ticker": "XMTR",
+      "Institutional Transactions": "8.84%"
+    },
+    {
+      "Ticker": "ECVT",
+      "Institutional Transactions": "0.62%"
+    },
+    {
+      "Ticker": "BFAM",
+      "Institutional Transactions": "-4.44%"
+    },
+    {
+      "Ticker": "KMT",
+      "Institutional Transactions": "2.57%"
+    },
+    {
+      "Ticker": "WLTH",
+      "Institutional Transactions": "-1.24%"
+    },
+    {
+      "Ticker": "ECPG",
+      "Institutional Transactions": "0.62%"
+    },
+    {
+      "Ticker": "MTUS",
+      "Institutional Transactions": "-0.31%"
+    },
+    {
+      "Ticker": "ATEN",
+      "Institutional Transactions": "5.57%"
+    },
+    {
+      "Ticker": "ACIC",
+      "Institutional Transactions": "-6.60%"
+    },
+    {
+      "Ticker": "ARDT",
+      "Institutional Transactions": "1.19%"
+    },
+    {
+      "Ticker": "IA",
+      "Institutional Transactions": "3.73%"
+    },
+    {
+      "Ticker": "AAON",
+      "Institutional Transactions": "-0.06%"
+    },
+    {
+      "Ticker": "SPOK",
+      "Institutional Transactions": "2.37%"
+    },
+    {
+      "Ticker": "MSM",
+      "Institutional Transactions": "-2.51%"
+    },
+    {
+      "Ticker": "EXPO",
+      "Institutional Transactions": "-2.18%"
+    },
+    {
+      "Ticker": "IBTA",
+      "Institutional Transactions": "-1.10%"
+    },
+    {
+      "Ticker": "RAL",
+      "Institutional Transactions": "-0.30%"
+    },
+    {
+      "Ticker": "MTN",
+      "Institutional Transactions": "3.17%"
+    },
+    {
+      "Ticker": "ACLS",
+      "Institutional Transactions": "-6.28%"
+    },
+    {
+      "Ticker": "PARR",
+      "Institutional Transactions": "-3.93%"
+    },
+    {
+      "Ticker": "PAHC",
+      "Institutional Transactions": "-0.14%"
+    },
+    {
+      "Ticker": "SXI",
+      "Institutional Transactions": "1.53%"
+    },
+    {
+      "Ticker": "PRSU",
+      "Institutional Transactions": "3.99%"
+    },
+    {
+      "Ticker": "MORN",
+      "Institutional Transactions": "1.82%"
+    },
+    {
+      "Ticker": "BIPC",
+      "Institutional Transactions": "4.17%"
+    },
+    {
+      "Ticker": "CON",
+      "Institutional Transactions": "1.86%"
+    },
+    {
+      "Ticker": "PVH",
+      "Institutional Transactions": "1.79%"
+    },
+    {
+      "Ticker": "AII",
+      "Institutional Transactions": "-1.57%"
+    },
+    {
+      "Ticker": "CRNC",
+      "Institutional Transactions": "2.84%"
+    },
+    {
+      "Ticker": "ANGI",
+      "Institutional Transactions": "-1.56%"
+    },
+    {
+      "Ticker": "NUS",
+      "Institutional Transactions": "0.25%"
+    },
+    {
+      "Ticker": "EFOR",
+      "Institutional Transactions": "-1.16%"
+    },
+    {
+      "Ticker": "INSW",
+      "Institutional Transactions": "5.28%"
+    },
+    {
+      "Ticker": "TSSI",
+      "Institutional Transactions": "18.95%"
+    },
+    {
+      "Ticker": "ACHC",
+      "Institutional Transactions": "0.10%"
+    },
+    {
+      "Ticker": "KE",
+      "Institutional Transactions": "0.37%"
+    },
+    {
+      "Ticker": "DUOL",
+      "Institutional Transactions": "1.94%"
+    },
+    {
+      "Ticker": "PI",
+      "Institutional Transactions": "1.67%"
+    },
+    {
+      "Ticker": "AMPL",
+      "Institutional Transactions": "-3.32%"
+    },
+    {
+      "Ticker": "ALTG",
+      "Institutional Transactions": "2.01%"
+    },
+    {
+      "Ticker": "ECG",
+      "Institutional Transactions": "0.90%"
+    },
+    {
+      "Ticker": "BOX",
+      "Institutional Transactions": "-1.09%"
+    },
+    {
+      "Ticker": "CMRC",
+      "Institutional Transactions": "3.45%"
+    },
+    {
+      "Ticker": "TENB",
+      "Institutional Transactions": "0.96%"
+    },
+    {
+      "Ticker": "MYRG",
+      "Institutional Transactions": "0.78%"
+    },
+    {
+      "Ticker": "APPN",
+      "Institutional Transactions": "2.08%"
+    },
+    {
+      "Ticker": "EBS",
+      "Institutional Transactions": "2.77%"
+    },
+    {
+      "Ticker": "POWL",
+      "Institutional Transactions": "-3.90%"
+    },
+    {
+      "Ticker": "EVCM",
+      "Institutional Transactions": "0.37%"
+    },
+    {
+      "Ticker": "HCI",
+      "Institutional Transactions": "-3.95%"
+    },
+    {
+      "Ticker": "CLMT",
+      "Institutional Transactions": "-0.00%"
+    },
+    {
+      "Ticker": "UVE",
+      "Institutional Transactions": "2.16%"
+    },
+    {
+      "Ticker": "LILAK",
+      "Institutional Transactions": null
+    },
+    {
+      "Ticker": "OPTX",
+      "Institutional Transactions": "-20.52%"
+    },
+    {
+      "Ticker": "XPOF",
+      "Institutional Transactions": "-3.12%"
+    },
+    {
+      "Ticker": "MTRN",
+      "Institutional Transactions": "1.99%"
+    },
+    {
+      "Ticker": "SCHL",
+      "Institutional Transactions": "-9.00%"
+    },
+    {
+      "Ticker": "HSTM",
+      "Institutional Transactions": "3.02%"
+    },
+    {
+      "Ticker": "SPT",
+      "Institutional Transactions": "4.46%"
+    },
+    {
+      "Ticker": "SBC",
+      "Institutional Transactions": "138.52%"
+    },
+    {
+      "Ticker": "ATLC",
+      "Institutional Transactions": "10.35%"
+    },
+    {
+      "Ticker": "NWE",
+      "Institutional Transactions": "-2.77%"
+    },
+    {
+      "Ticker": "BKH",
+      "Institutional Transactions": "2.25%"
+    },
+    {
+      "Ticker": "GCT",
+      "Institutional Transactions": "11.18%"
+    },
+    {
+      "Ticker": "ELMT",
+      "Institutional Transactions": "11.66%"
+    },
+    {
+      "Ticker": "CSV",
+      "Institutional Transactions": "6.52%"
+    },
+    {
+      "Ticker": "SKWD",
+      "Institutional Transactions": "4.05%"
+    },
+    {
+      "Ticker": "KSS",
+      "Institutional Transactions": "-1.53%"
+    },
+    {
+      "Ticker": "AMSC",
+      "Institutional Transactions": "4.33%"
+    },
+    {
+      "Ticker": "APEI",
+      "Institutional Transactions": "-3.34%"
+    },
+    {
+      "Ticker": "NABL",
+      "Institutional Transactions": "1.88%"
+    },
+    {
+      "Ticker": "PGNY",
+      "Institutional Transactions": "-2.35%"
+    },
+    {
+      "Ticker": "ASO",
+      "Institutional Transactions": "1.73%"
+    },
+    {
+      "Ticker": "NNBR",
+      "Institutional Transactions": "23.29%"
+    },
+    {
+      "Ticker": "MEI",
+      "Institutional Transactions": "3.34%"
+    },
+    {
+      "Ticker": "ZSQR",
+      "Institutional Transactions": "19.35%"
+    },
+    {
+      "Ticker": "PRIM",
+      "Institutional Transactions": "-1.64%"
+    },
+    {
+      "Ticker": "SLDE",
+      "Institutional Transactions": "9.20%"
+    },
+    {
+      "Ticker": "INGN",
+      "Institutional Transactions": "1.13%"
+    },
+    {
+      "Ticker": "ASAN",
+      "Institutional Transactions": "4.13%"
+    },
+    {
+      "Ticker": "WING",
+      "Institutional Transactions": "-0.42%"
+    },
+    {
+      "Ticker": "PAYS",
+      "Institutional Transactions": "13.97%"
+    },
+    {
+      "Ticker": "RYZ",
+      "Institutional Transactions": "-3.30%"
+    },
+    {
+      "Ticker": "LIND",
+      "Institutional Transactions": "10.32%"
+    },
+    {
+      "Ticker": "WOLF",
+      "Institutional Transactions": "47.78%"
+    },
+    {
+      "Ticker": "FCEL",
+      "Institutional Transactions": "34.50%"
+    },
+    {
+      "Ticker": "BOT",
+      "Institutional Transactions": null
+    },
+    {
+      "Ticker": "TDAY",
+      "Institutional Transactions": "0.41%"
+    },
+    {
+      "Ticker": "PSIX",
+      "Institutional Transactions": "0.40%"
+    },
+    {
+      "Ticker": "RELL",
+      "Institutional Transactions": "10.91%"
+    },
+    {
+      "Ticker": "ADTN",
+      "Institutional Transactions": "4.59%"
+    },
+    {
+      "Ticker": "DMRC",
+      "Institutional Transactions": "25.83%"
+    },
+    {
+      "Ticker": "EXTR",
+      "Institutional Transactions": "1.14%"
+    },
+    {
+      "Ticker": "APOG",
+      "Institutional Transactions": "0.09%"
+    },
+    {
+      "Ticker": "FNKO",
+      "Institutional Transactions": "-1.63%"
+    },
+    {
+      "Ticker": "SYNA",
+      "Institutional Transactions": "-2.05%"
+    },
+    {
+      "Ticker": "MXL",
+      "Institutional Transactions": "-1.52%"
+    },
+    {
+      "Ticker": "CCOI",
+      "Institutional Transactions": "-4.07%"
+    },
+    {
+      "Ticker": "PRME",
+      "Institutional Transactions": "6.28%"
+    },
+    {
+      "Ticker": "PENG",
+      "Institutional Transactions": "9.81%"
+    },
+    {
+      "Ticker": "XRPN",
+      "Institutional Transactions": null
+    },
+    {
+      "Ticker": "CD",
+      "Institutional Transactions": "5.47%"
+    }
+  ],
+  "comparison": {
+    "comparable": 26,
+    "within_0_5pp": 1,
+    "within_1pp": 4,
+    "median_absolute_pp": 6.349929139059647,
+    "max_absolute_pp": 120.39910303845348
+  },
+  "live_probe": {
+    "ticker": "FTK",
+    "method": "one bounded yfinance institutionOwnership request; 35-second external cap",
+    "result": "YFRateLimitError / HTTP 429",
+    "rows_received": 0,
+    "retry": false,
+    "yfinance_version": "1.7.0"
+  }
+}
