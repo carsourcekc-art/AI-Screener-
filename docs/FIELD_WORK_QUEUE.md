@@ -12,7 +12,7 @@ All existing output columns remain retained, including source/status metadata an
 
 ## Latest autonomous work pass: implemented, awaiting one fresh output
 
-Five agents worked on separate owned modules/tests; root reviewed and integrated shared collector changes. Ratio recovery and scheduler health were saved independently; news/insider/drawdown changes were integrated together. Full local suite: **339 tests +31subtests**, eight frozen prompts verified, collector and dispatcher compile.
+Five agents worked on separate owned modules/tests; root reviewed and integrated shared collector changes. Ratio recovery and scheduler health were saved independently; news/insider/drawdown changes were integrated together. Full local suite: **344 tests +31subtests**, eight frozen prompts verified, collector and dispatcher compile.
 
 | Group | Completed/tested | Next check |
 |---|---|---|
@@ -25,6 +25,8 @@ Five agents worked on separate owned modules/tests; root reviewed and integrated
 See [AUTONOMOUS_PROGRESS_2026-10-08.md](AUTONOMOUS_PROGRESS_2026-10-08.md) for the exact15-output work pass and morning evidence. These are implemented process fixes/additions, not15 newly accepted numerical fields. All earlier accepted fields remain closed.
 
 Morning investigation: no Oct8 morning snapshot or recorded morning trigger at checkpoint. An older delayed morning schedule returned success after doing no work. The scheduler repair now records that distinction; Oct8 morning was not fabricated using afternoon prices. Scheduler CI run37826600608 succeeded (254tests+22subtests,8 frozen prompts) with explicit **existing Oct7 evening** status. Ratio commitb1298813dc3de36659bfefd18899bb4ebc577b70 passed both GitHub checks.
+
+**Automatic follow-through:** each verified snapshot saves descriptive outputs/field_coverage/{kind}/{date}/{run-id}.json with finite value counts, missing columns, status distributions, source SHA/timestamps and new/reused flag. It never promotes coverage to accuracy; inherited morning values remain explicit. Reporting failures are visible in run health. Field CI at ec521f0265f512c60b1121053bb67aad9f6f6623 passed both checks (339+31subtests,8 frozen prompts); final coverage addition local344+31subtests passed.
 
 **Next action:** inspect one genuinely new scheduled artifact for these15 outputs plus prior Average Dollar Volume(20D), ATR %, Institutional Transactions and archive/profile coverage. Keep original precision/source hard cases later until a new practical source/evidence appears. Do not recycle tested processes as unresolved code repairs or reopen accepted fields over small differences.
 

@@ -1,7 +1,7 @@
 {
   "date": "2026-10-08",
   "local": {
-    "tests": 339,
+    "tests": 344,
     "subtests": 31,
     "frozen_prompts": 8,
     "collector_sha256": "dfc05dfe3885fe1db93ada2d8ea394f0ba068ca447c17ea037eff6611bcd9814"
@@ -18,5 +18,45 @@
     "scheduler_ci": 37826600608
   },
   "acceptance": "Implementation verified; new-file coverage pending; no new numeric-accuracy acceptances",
-  "scope": "four news outputs; eight insider count/share/value outputs share one history repair; three new drawdowns"
+  "scope": "four news outputs; eight insider count/share/value outputs share one history repair; three new drawdowns",
+  "field_ci": {
+    "commit": "ec521f0265f512c60b1121053bb67aad9f6f6623",
+    "runs": [
+      {
+        "id": 37827323294,
+        "name": "Daily Automated Screener",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 37827323339,
+        "name": "Quick Enrichment Verification",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "evidence": [
+      {
+        "job": 113483414077,
+        "lines": [
+          "2026-10-08T18:50:51.3626927Z 339 passed, 1020 warnings, 31 subtests passed in 18.07s",
+          "2026-10-08T18:50:51.7180351Z Verified 8 frozen prompt files",
+          "2026-10-08T18:50:52.5738085Z Screener health: started (evening); outputs/run_health/2026-10-08/37827323294-2026-10-08T145051.805125-0400.json",
+          "2026-10-08T18:50:54.6276130Z Immutable EVENING snapshot already exists for 2026-10-07; skipping duplicate collection.",
+          "2026-10-08T18:50:55.1751451Z Screener health: existing (evening); outputs/run_health/2026-10-08/37827323294-2026-10-08T145051.805125-0400.json"
+        ]
+      },
+      {
+        "job": 113483412850,
+        "lines": [
+          "2026-10-08T18:50:39.0856151Z 339 passed, 1020 warnings, 31 subtests passed in 10.08s"
+        ]
+      }
+    ]
+  },
+  "automatic_coverage": {
+    "tests": 5,
+    "status": "descriptive only",
+    "live_next_file": "pending"
+  }
 }

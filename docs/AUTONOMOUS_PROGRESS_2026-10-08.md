@@ -39,3 +39,9 @@ Check one genuinely new scheduled output for these changes plus previously imple
 ## Integrated verification
 
 All339 local tests+31subtests passed; eight frozen prompts verified; collector and dispatcher compile. The three field families were integrated together after isolated agent checks to avoid overlapping edits to the shared collector. GitHub final code checks and new-output collection are separate follow-through checks.
+
+## GitHub checks and automatic follow-through
+
+Field implementation commit `ec521f0265f512c60b1121053bb67aad9f6f6623` passed both GitHub checks (runs37827323294 and37827323339), each339 tests+31subtests. Daily check verified8 frozen prompts and reported existing Oct7 evening, not new data.
+
+Every verified snapshot now produces a descriptive report under outputs/field_coverage/{kind}/{date}/{run-id}.json. It includes the15 field outputs, four prior pending checks, source file SHA/timestamps, populated/missing column counts and source status distributions. Reused files have snapshot_is_new=false. Morning inherited fundamentals/news are explicitly identified as inherited. Coverage is not accuracy acceptance. Reporting errors remain visible in run health without discarding valid snapshots/picks. Five actual-CSV tests cover zero versus blanks/NaN/infinite/nonnumeric values, missing headers, status distributions, reused timestamps, duplicate headers and visible reporting failure. Final local suite344 tests+31subtests and8 frozen prompts passed.

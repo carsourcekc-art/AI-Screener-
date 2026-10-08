@@ -118,6 +118,19 @@ def dispatch(mode: str, now: datetime, root: Path = ROOT) -> dict:
             raise RuntimeError("Snapshot was not produced; see collection logs (for example, missing prior evening input).")
         record.update(status="scored" if target is None else "existing" if existed else "collected")
         record["detail"] = "Scoring completed." if target is None else f"Verified {record['expected_snapshot']}; immutable snapshots and frozen picks preserved."
+        if target is not None:
+            try:
+                sys.path.insert(0, str(ROOT / "scripts"))
+                from field_coverage import write_coverage
+                coverage = write_coverage(target, root, kind, record["session_date"], record["workflow_run_id"], existed)
+                record.update(coverage_status="descriptive_only", coverage_report=str(coverage.relative_to(root)))
+                print(f"Saved descriptive field coverage: {record['coverage_report']}")
+            except Exception as exc:
+                # A reporting failure must be visible, but cannot invalidate already
+                # collected immutable snapshots or successfully frozen picks.
+                record.update(coverage_status="failed", coverage_error_type=type(exc).__name__, coverage_error=str(exc))
+                record["detail"] += f" Field coverage report failed: {type(exc).__name__}: {exc}"
+                print(record["detail"])
         record["finished_at_et"] = datetime.now(ET).isoformat()
         health_record(record, root)
         return record
