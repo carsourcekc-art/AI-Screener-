@@ -19,8 +19,9 @@ GEMINI_URL = (
 )
 LOOKBACK = timedelta(days=4)
 MAX_ARTICLES_PER_TICKER = 3
-MAX_GEMINI_TICKERS = 100
+MAX_GEMINI_TICKERS = 40
 MAX_GEMINI_INPUT_CHARS = 60_000
+MAX_GEMINI_BATCHES = 4
 
 
 def _ticker(value: Any) -> str:
@@ -83,22 +84,14 @@ def _headline_records(row: pd.Series, symbol: str, now: datetime) -> list[dict[s
     return records
 
 
-def _gemini_digests(
-    records: dict[str, list[dict[str, Any]]], api_key: str
+def _gemini_digest_batch(
+    grouped: list[tuple[str, list[dict[str, Any]]]], api_key: str
 ) -> tuple[dict[str, str], str]:
-    grouped = [(symbol, articles) for symbol, articles in records.items() if articles]
-    if not grouped:
-        return {}, "NO_QUALIFYING_NEWS"
-    grouped.sort(key=lambda pair: pair[1][0]["published_at_utc"], reverse=True)
-    if len(grouped) > MAX_GEMINI_TICKERS:
-        return {}, "AI_INPUT_LIMIT"
     data = json.dumps(
         [{"ticker": symbol, "headlines": articles} for symbol, articles in grouped],
         ensure_ascii=False,
         separators=(",", ":"),
     )
-    if len(data) > MAX_GEMINI_INPUT_CHARS:
-        return {}, "AI_INPUT_LIMIT"
     prompt = (
         "Write one factual, concise sentence for each ticker, summarizing only the dated "
         "headlines provided. You have headlines and links, not article text: do not imply "
@@ -142,6 +135,74 @@ def _gemini_digests(
     return digests, "OK" if len(digests) == len(grouped) else "PARTIAL"
 
 
+def _gemini_digests(
+    records: dict[str, list[dict[str, Any]]], api_key: str
+) -> tuple[dict[str, str], dict[str, str], str]:
+    """Send bounded batches while retaining each ticker's independent outcome."""
+    grouped = [(symbol, articles) for symbol, articles in records.items() if articles]
+    if not grouped:
+        return {}, {}, "NO_QUALIFYING_NEWS"
+    grouped.sort(key=lambda pair: pair[1][0]["published_at_utc"], reverse=True)
+
+    batches: list[list[tuple[str, list[dict[str, Any]]]]] = []
+    statuses: dict[str, str] = {}
+    pending: list[tuple[str, list[dict[str, Any]]]] = []
+    for item in grouped:
+        item_json = json.dumps(
+            {"ticker": item[0], "headlines": item[1]},
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        if len(item_json) + 2 > MAX_GEMINI_INPUT_CHARS:
+            statuses[item[0]] = "AI_INPUT_LIMIT"
+            continue
+        candidate = pending + [item]
+        candidate_json = json.dumps(
+            [{"ticker": symbol, "headlines": articles} for symbol, articles in candidate],
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        if pending and (
+            len(candidate) > MAX_GEMINI_TICKERS
+            or len(candidate_json) > MAX_GEMINI_INPUT_CHARS
+        ):
+            batches.append(pending)
+            pending = [item]
+        else:
+            pending = candidate
+    if pending:
+        batches.append(pending)
+
+    digests: dict[str, str] = {}
+    for batch_index, batch in enumerate(batches):
+        if batch_index >= MAX_GEMINI_BATCHES:
+            statuses.update({symbol: "AI_INPUT_LIMIT" for symbol, _ in batch})
+            continue
+        try:
+            batch_digests, batch_status = _gemini_digest_batch(batch, api_key)
+        except Exception as exc:
+            code = getattr(getattr(exc, "response", None), "status_code", None)
+            failure = f"GEMINI_ERROR_{code or type(exc).__name__.upper()}"
+            statuses.update({symbol: failure for symbol, _ in batch})
+            continue
+        digests.update(batch_digests)
+        for symbol, _ in batch:
+            statuses[symbol] = (
+                "OK" if symbol in batch_digests
+                else "NO_DIGEST_RETURNED" if batch_status == "PARTIAL"
+                else batch_status
+            )
+
+    successes = sum(status == "OK" for status in statuses.values())
+    if successes == len(statuses) and len(statuses) == len(grouped):
+        overall = "OK"
+    elif successes:
+        overall = "PARTIAL"
+    else:
+        overall = next(iter(statuses.values()), "NO_VALID_DIGESTS")
+    return digests, statuses, overall
+
+
 def enrich_news_frame(
     frame: pd.DataFrame,
     *,
@@ -150,8 +211,8 @@ def enrich_news_frame(
 ) -> pd.DataFrame:
     """Summarize current dated collector headlines without fetching another news feed.
 
-    Existing headline fields and digests are preserved. Gemini receives a single bounded
-    batch containing only headlines, their collector dates, source method, and URLs.
+    Existing headline fields and digests are preserved. Gemini receives bounded
+    batches containing only headlines, their collector dates, source method, and URLs.
     """
     out = frame.copy()
     columns = [
@@ -184,10 +245,11 @@ def enrich_news_frame(
             existing.extend(item for item in records if item["evidence_id"] not in existing_ids)
 
     digests: dict[str, str] = {}
+    ai_status_by_ticker: dict[str, str] = {}
     ai_status = "GEMINI_API_KEY_MISSING" if not gemini_key else "NO_QUALIFYING_NEWS"
     if gemini_key and records_by_ticker:
         try:
-            digests, ai_status = _gemini_digests(records_by_ticker, gemini_key)
+            digests, ai_status_by_ticker, ai_status = _gemini_digests(records_by_ticker, gemini_key)
         except Exception as exc:
             code = getattr(getattr(exc, "response", None), "status_code", None)
             ai_status = f"GEMINI_ERROR_{code or type(exc).__name__.upper()}"
@@ -203,7 +265,7 @@ def enrich_news_frame(
         out.at[index, "Daily Digest AI Status"] = (
             "OK" if symbol in digests and _blank(row.get("Daily Digest"))
             else "EXISTING_DIGEST" if not _blank(row.get("Daily Digest"))
-            else ai_status if records
+            else ai_status_by_ticker.get(symbol, ai_status) if records
             else "NO_QUALIFYING_NEWS"
         )
     return out

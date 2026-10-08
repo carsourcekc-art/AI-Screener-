@@ -163,3 +163,132 @@ def test_missing_gemini_key_is_graceful_and_never_makes_request(monkeypatch):
         now=datetime(2026, 10, 6, 18, tzinfo=timezone.utc),
     )
     assert result.loc[0, "Daily Digest AI Status"] == "GEMINI_API_KEY_MISSING"
+
+
+def _bulk_news_frame(count, oversized_ticker=None):
+    rows = []
+    for index in range(count):
+        ticker = f"T{index:03d}"
+        suffix = "x" * 61_000 if ticker == oversized_ticker else "headline"
+        rows.append({
+            "Ticker": ticker,
+            "News Title": f"Current {suffix}",
+            "News URL": f"https://news.example.com/{suffix}",
+            "News Published At": "2026-10-06T17:00:00+00:00",
+        })
+    return pd.DataFrame(rows)
+
+
+def _response_for_prompt(kwargs):
+    prompt = kwargs["json"]["contents"][0]["parts"][0]["text"]
+    evidence = json.loads(prompt.split("Headline evidence JSON:\n", 1)[1])
+    digests = [{
+        "ticker": item["ticker"],
+        "digest": f"A dated headline is available [{item['headlines'][0]['evidence_id']}].",
+    } for item in evidence]
+    return Response({"candidates": [{"content": {"parts": [{
+        "text": json.dumps({"digests": digests})
+    }]}}]})
+
+
+def test_118_tickers_are_summarized_in_three_bounded_requests(monkeypatch):
+    captured_sizes = []
+
+    def post(*args, **kwargs):
+        prompt = kwargs["json"]["contents"][0]["parts"][0]["text"]
+        evidence = json.loads(prompt.split("Headline evidence JSON:\n", 1)[1])
+        captured_sizes.append(len(evidence))
+        return _response_for_prompt(kwargs)
+
+    monkeypatch.setattr("screener.news_digest.requests.post", post)
+    result = enrich_news_frame(
+        _bulk_news_frame(118), gemini_key="gemini-test",
+        now=datetime(2026, 10, 6, 18, tzinfo=timezone.utc),
+    )
+    assert captured_sizes == [40, 40, 38]
+    assert (result["Daily Digest AI Status"] == "OK").all()
+    assert result["Daily Digest"].str.len().gt(0).all()
+
+
+def test_later_batch_failure_preserves_other_batch_successes(monkeypatch):
+    calls = 0
+
+    def post(*args, **kwargs):
+        nonlocal calls
+        calls += 1
+        if calls == 2:
+            raise RuntimeError("mocked later-batch failure")
+        return _response_for_prompt(kwargs)
+
+    monkeypatch.setattr("screener.news_digest.requests.post", post)
+    result = enrich_news_frame(
+        _bulk_news_frame(118), gemini_key="gemini-test",
+        now=datetime(2026, 10, 6, 18, tzinfo=timezone.utc),
+    )
+    assert calls == 3
+    assert (result.iloc[:40]["Daily Digest AI Status"] == "OK").all()
+    assert (result.iloc[40:80]["Daily Digest AI Status"] == "GEMINI_ERROR_RUNTIMEERROR").all()
+    assert result.iloc[40:80]["Daily Digest"].eq("").all()
+    assert (result.iloc[80:]["Daily Digest AI Status"] == "OK").all()
+    assert result.iloc[80:]["Daily Digest"].str.len().gt(0).all()
+
+
+def test_character_limit_splits_before_ticker_limit(monkeypatch):
+    input_lengths = []
+
+    def post(*args, **kwargs):
+        prompt = kwargs["json"]["contents"][0]["parts"][0]["text"]
+        data = prompt.split("Headline evidence JSON:\n", 1)[1]
+        input_lengths.append(len(data))
+        return _response_for_prompt(kwargs)
+
+    monkeypatch.setattr("screener.news_digest.requests.post", post)
+    monkeypatch.setattr("screener.news_digest.MAX_GEMINI_INPUT_CHARS", 400)
+    result = enrich_news_frame(
+        _bulk_news_frame(3), gemini_key="gemini-test",
+        now=datetime(2026, 10, 6, 18, tzinfo=timezone.utc),
+    )
+    assert 2 <= len(input_lengths) <= 3
+    assert all(length <= 400 for length in input_lengths)
+    assert (result["Daily Digest AI Status"] == "OK").all()
+
+
+def test_oversized_ticker_is_skipped_with_explicit_status(monkeypatch):
+    captured = []
+
+    def post(*args, **kwargs):
+        prompt = kwargs["json"]["contents"][0]["parts"][0]["text"]
+        captured.append(json.loads(prompt.split("Headline evidence JSON:\n", 1)[1]))
+        return _response_for_prompt(kwargs)
+
+    monkeypatch.setattr("screener.news_digest.requests.post", post)
+    frame = _bulk_news_frame(2, oversized_ticker="T000")
+    result = enrich_news_frame(
+        frame, gemini_key="gemini-test",
+        now=datetime(2026, 10, 6, 18, tzinfo=timezone.utc),
+    )
+    assert len(captured) == 1
+    assert [item["ticker"] for item in captured[0]] == ["T001"]
+    assert result.loc[0, "Daily Digest AI Status"] == "AI_INPUT_LIMIT"
+    assert result.loc[0, "Daily Digest"] == ""
+    assert result.loc[1, "Daily Digest AI Status"] == "OK"
+
+
+def test_ticker_limit_stops_after_four_batches_with_explicit_status(monkeypatch):
+    calls = 0
+
+    def post(*args, **kwargs):
+        nonlocal calls
+        calls += 1
+        return _response_for_prompt(kwargs)
+
+    monkeypatch.setattr("screener.news_digest.requests.post", post)
+    monkeypatch.setattr("screener.news_digest.MAX_GEMINI_TICKERS", 1)
+    monkeypatch.setattr("screener.news_digest.MAX_GEMINI_BATCHES", 4)
+    result = enrich_news_frame(
+        _bulk_news_frame(6), gemini_key="gemini-test",
+        now=datetime(2026, 10, 6, 18, tzinfo=timezone.utc),
+    )
+    assert calls == 4
+    assert (result.iloc[:4]["Daily Digest AI Status"] == "OK").all()
+    assert (result.iloc[4:]["Daily Digest AI Status"] == "AI_INPUT_LIMIT").all()

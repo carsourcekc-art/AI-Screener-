@@ -49,7 +49,7 @@ This section and docs/LOCKED_FIELDS_2026-10-04.md supersede older unresolved-fie
 
 ### Accepted for daily use; preserve
 
-Shares Float; Short Interest; Short Float; Short Ratio; EPS Surprise; Revenue Surprise % (notes also call it Revenue Surprise); Gross Margin; Operating Margin; EV/EBITDA; Analyst Recom (notes call it Analyst Recommendation); Performance (Week), Performance (Month), Performance (Quarter), Performance (Half Year), Performance (YTD), Performance (Year); After-Hours Close; Market Cap; EPS Growth This Year; EPS Next Q; EPS Growth Quarter Over Quarter; Beta; After-Hours Change.
+Shares Float; Short Interest; Short Float; Short Ratio; EPS Surprise; Revenue Surprise % (notes also call it Revenue Surprise); Gross Margin; Operating Margin; EV/EBITDA; Analyst Recom (notes call it Analyst Recommendation); Performance (Week), Performance (Month), Performance (Quarter), Performance (Half Year), Performance (YTD), Performance (Year); After-Hours Close; After-Hours Volume; Market Cap; EPS Growth This Year; EPS Next Q; EPS Growth Quarter Over Quarter; Beta; After-Hours Change.
 Authority: docs/LOCKED_FIELDS_2026-10-04.md.
 Acceptance means close enough in tested comparisons, not every ticker verified.
 
@@ -67,7 +67,7 @@ Core Price, Change, Volume, Average Volume, Relative Volume, Gap, Average True R
 - Shares Outstanding / Float %: general denominator issues remain. Market Cap is accepted for screening by the user's October 7 instruction; minor share-class/vendor differences are no longer an open task.
 - Quick Ratio: SEC fallback exists; review current implementation/evidence before labeling it empty.
 - LT Debt/Equity: prior export 36/281; input coverage and definition unresolved.
-- After-Hours Volume: prior export 225/281; saved SIP trial 10/10 within 1%, but broader coverage remains to review. After-Hours Change is accepted; do not reopen over its recorded outlier.
+- After-Hours Volume and After-Hours Change are accepted: Oct7 SIP volume coverage 275/289 and saved 10/10 within 1%. Missing rows remain missing; no more minor-difference tuning.
 - All-Time High / From All-Time High % / All-Time Low / From All-Time Low %: five-year implementation complete and tested. Legacy names retained for consumers; All-Time High/Low Period explicitly labels the rolling window. Dedicated cache, snapshot-boundary requests, positive finite prices and available short-listing history are implemented. Full-run source confirmation pending.
 - News Title / News URL / News Published At / News Title 2 / News Title 3: prior coverage 88/281, 88/281, 88/281, 33/281, 11/281. Source-limited coverage is distinct from pipeline failure.
 - Insider Ownership / Institutional Ownership: values exist; bases and aggregation not fully validated.
@@ -159,3 +159,11 @@ Run 37697686228 completed successfully after the output-save fix. The Oct7 CSV i
 - All 289 range rows explicitly identify a 2021-10-07 to 2026-10-07 rolling window, with available data covering those dates. The implemented period is present in actual output.
 - News Evidence JSON parses on all 289 rows; 118 have evidence, 171 are empty. News Status is EXISTING_SOURCE 118 / NO_QUALIFYING_NEWS 171.
 - Daily Digest AI Status: AI_INPUT_LIMIT 118 / NO_QUALIFYING_NEWS 171. The old small smoke checks did not cover >100 news-bearing tickers. The provider stage rejects the whole batch above MAX_GEMINI_TICKERS=100, so this snapshot has no generated Gemini summaries. General bounded chunking is being repaired; do not call Daily Digest finished until validated.
+
+## Batch 2 completion checkpoint — October 7
+
+See docs/BATCH_2_RESULTS_2026-10-07.md. After-Hours Volume accepted and saved in the lock. Quick Ratio, Total Debt/Equity, Float % and Shares Outstanding are explicitly parked with their evidence gaps; no ticker-specific repairs were added. Avoid treating parked fields as repeated easy tasks.
+
+The Daily Digest all-input rejection is repaired in src/screener/news_digest.py with bounded character/ticker chunks, max four provider requests, per-ticker error/skip status and independent success retention. Ten local provider-mocked tests pass. Actual large-batch live summaries remain pending; the preserved Oct7 CSV still correctly records the old AI_INPUT_LIMIT. No immutable snapshots or frozen strategies were changed.
+
+Full-run four-hour timestamp/status verification and five-year period-output verification are complete on the saved Oct7 CSV; unknown Finviz equivalence and individual source-price accuracy are not claimed. Output-save failure is resolved for this new run, and artifacts provide an additional fallback. This supersedes prior unavailable-output and pending-full-snapshot statements above.
