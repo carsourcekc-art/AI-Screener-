@@ -20,6 +20,8 @@ All existing output columns remain retained, including source/status metadata an
 | Quick Ratio; LT Debt/Equity | Repaired processes remain completed; specific evidence tasks retained | Quick broader source comparison remains later. LT dated/missing-only fallback needs one new-output population check. Do not repeat completed batch7 calculation repairs. |
 | News issuer matching | **Implemented/tested shared fix**; next new-output check | Normalize moved "The" and truncated comma-delimited legal endings without weakening issuer-word, date, URL or peer checks. Bounded AI web trial verified two current issuer releases; automated daily AI web search is not enabled. |
 
+Applied on main at `2ff3a44ceed54496acc5fd73a5ab8c7789f3fe04`; both GitHub checks passed with 225 tests and 22 subtests, eight frozen prompts verified. Oct7 output was skipped unchanged; the next-new-output check remains separate.
+
 See [BATCH_8_RESULTS_2026-10-08.md](BATCH_8_RESULTS_2026-10-08.md) and its compact evidence file. These purpose-based acceptances follow Mike's approximate daily-use preference; do not promote them to exact Finviz equivalence or historical reconstruction.
 
 Next priority: bounded ownership/transaction source work plus one next-new-output check. Keep targeted AI news recovery active if current issuer articles remain missing. New drawdown additions are retained below and can wait while original fields are finished.

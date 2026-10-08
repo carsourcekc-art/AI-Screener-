@@ -16,9 +16,9 @@ Accepted for daily use with documented limits: **Shares Outstanding, Float %, To
 
 Quick Ratio broader source comparability remains later; LT fallback needs the next genuinely new output. Their completed process repairs remain completed. News is active: bounded AI-assisted web search verified two current issuer releases and exposed a general legal-name/article-position alias defect, now repaired/tested. No ticker-specific routing or new daily AI web-search integration. Existing dated-headline Gemini digests remain intact.
 
-Details, checksums, source comparisons, limitations and next step: [BATCH_8_RESULTS_2026-10-08.md](BATCH_8_RESULTS_2026-10-08.md). Targeted 39 parser/collector checks and full local 225 tests / 22 subtests passed; full GitHub checks are recorded after saving. Existing Oct7 outputs remain immutable.
+Details, checksums, source comparisons, limitations and next step: [BATCH_8_RESULTS_2026-10-08.md](BATCH_8_RESULTS_2026-10-08.md). Targeted 39 parser/collector checks and full local 225 tests / 22 subtests passed; full GitHub checks are recorded after saving. Implementation `2ff3a44ceed54496acc5fd73a5ab8c7789f3fe04` is applied on main; both GitHub checks passed, 225 tests and 22 subtests plus eight frozen prompts verified. Eight files read back exactly. Existing Oct7 output skipped unchanged; next-new-output population remains pending.
 
-## Current priority — October 7 acceptance batch
+## Historical checkpoint — October 7 acceptance batch
 
 This section and docs/LOCKED_FIELDS_2026-10-04.md supersede older unresolved-field lists below and in historical reports.
 
