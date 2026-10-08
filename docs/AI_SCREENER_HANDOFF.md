@@ -6,6 +6,8 @@ Recovered baseline inspected at ee7dd8a3bc1285538bbe835dd1edbeda13cad58f.
 Four-hour fix applied at 7850525152e8f3dd29e5f2b3b463c148e0e306e7.
 This is a recovery checkpoint, not proof every field is independently validated.
 
+Latest checkpoint: see **Latest user clarification and evidence — October 8 UTC** at the end and docs/FUTURE_DATA_PLAN.md. No live universe/filter changes have been applied.
+
 ## Current priority — October 7 acceptance batch
 
 This section and docs/LOCKED_FIELDS_2026-10-04.md supersede older unresolved-field lists below and in historical reports.
@@ -173,3 +175,17 @@ Post-batch2 automatic validation: [37708230339](https://github.com/thedukeryan/A
 ## Future data design review — October 7, 22:06 request
 
 Read-only production audit and recommendations saved in docs/FUTURE_DATA_PLAN.md. No filters, columns, strategies or collection behavior changed. Proposed next priority is real configurable collection plus a broad dated archive and separate unchanged current strategy views; existing filtered CSVs and rolling cache do not preserve all future candidates. Optional missing fields need not block current deployment, but Insider Transactions is a direct R18 dependency and Shares Outstanding an upstream cap/float dependency. The current Finviz attachment was not available; do not pretend a new accuracy comparison occurred. Review proposed plan before implementing new universe/archiving changes.
+
+## Latest user clarification and evidence — October 8 UTC
+
+This section supersedes the prior attachment-unavailable statement. User uploaded 107Smuni.csv (297 rows, 72 columns) and the exact current Finviz filter URL. Review saved in docs/FINVIZ_COMPARISON_2026-10-07.md; revised practical settings/archive proposal in docs/FUTURE_DATA_PLAN.md. Documentation only; production settings, working columns, strategies, providers and immutable snapshots unchanged.
+
+- Preserve every working field. Park sourcing/perfection of optional hard fields; do not delete columns or imply they are useless for unspecified future strategies.
+- 283 matched tickers: Price 283/283 equal at cents; Shares Float 280/283 within 1% (or 1,000 shares) after explicit millions conversion. Shares Float stays accepted.
+- Four-hour return only 18/276 within 0.10 percentage point. Earlier completed-bar/timestamp validation remains valid but did not prove Finviz equivalence. Prioritize general baseline/window/source-definition evidence; unknown upload capture time prevents a cause verdict. No ticker patches.
+- Quick Ratio 67/269 within stated tolerance; Total Debt/Equity 212/253; LT Debt/Equity 8/24; Float % 232/280. These stay parked with evidence. Upload lacks Shares Outstanding; no direct check.
+- User's full archive plus screened daily file understanding is correct. Current full.csv is filtered; proposed architecture must capture before selection. Keep original strategy view and add a broader daily test view, since universe changes alter percentile rankings/picks.
+- Concrete proposed broader daily settings: cap $25M–$25B; no Week/Month/RVOL/float cuts; initially retain USA, NASDAQ/NYSE, price above $2 and average volume above 100K. Broad archive must not inherit these selection cuts. These values were proposed, not approved or applied.
+- Real easy settings require code wiring and versioned cache invalidation: current declared config is not consumed by runtime collector. Save effective settings with each file.
+- Historical prices/volume/technical inputs can usually be backfilled. A complete historical 72-field replay is not implemented; old estimates/float/ownership/news need dated sources, and financials require filing-date controls. Archive coverage is not recoverable from today's values.
+- Next recommended five deliverables: four-hour definition evidence; effective settings/cache wiring; broad pre-filter archive; broader separate daily test export; dated settings/source/history preservation. Next true new digest output is still a separate live validation task. Optional ratios are not blockers.

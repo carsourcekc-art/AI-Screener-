@@ -1,6 +1,44 @@
 # Future screener data plan — proposed, October 7, 2026 (Chicago)
 
-Status: read-only design recommendations. No collector, strategy, schema, filters, schedules or snapshot data were changed for this review. Current active-strategy and upstream dependencies were checked; this is not a guarantee about unspecified future prompts. The newly mentioned Finviz attachment was not available: latest CSV uploads found remain the previously supplied October 2/5 files. A new comparable export is still needed for the pending accuracy comparison.
+Status: read-only design recommendations. No collector, strategy, schema, filters, schedules or snapshot data were changed for this review. Current active-strategy and upstream dependencies were checked; this is not a guarantee about unspecified future prompts. Update October 8 UTC: the user supplied 107Smuni.csv (297 rows, 72 columns) and the current Finviz filter URL. The bounded comparison is saved in docs/FINVIZ_COMPARISON_2026-10-07.md; it supersedes the earlier attachment-unavailable note.
+
+
+## Latest clarification and concrete starting proposal — October 8 UTC
+
+The user does not want any working fields removed or changed. Only difficult, low-value repairs should be parked. Five-year high/low is already implemented; do not restart lifetime-price sourcing. Keep existing working columns in daily exports and the archive. This is a proposal, not an applied production change.
+
+Yes: save a broad daily archive before stock-selection filters, then create daily files from that archive. Changing settings should regenerate a view without downloading all sources again, provided the required ticker/data was captured. Keep the existing strategy file and picks reproducible; add an expanded daily file for testing before choosing it as the default.
+
+The supplied URL declares USA, NASDAQ/NYSE, market cap $100M–$10B, average volume above 100K shares, float 7.5M–140M shares, price above $2, relative volume at least 0.7, positive monthly performance and a weekly floor of -5%. The elite page was inaccessible; these filters were decoded from the supplied URL and checked against local collector settings, not read from a signed-in Finviz session.
+
+| Setting | Current | Proposed broader daily file |
+|---|---|---|
+| Market cap | $100M–$10B | $25M–$25B as an initial file-size/runtime test |
+| Monthly performance | Positive | No cut; retain the return field |
+| Weekly performance | Floor -5% | No cut; retain the return field |
+| Shares Float | 7.5M–140M | No selection bounds; retain the field |
+| Relative Volume | At least 0.7 | No cut; retain the field |
+| Price / Average Volume | Above $2 / 100K shares | Keep initially; allow later profile changes |
+| Exchange / Country | NASDAQ or NYSE / USA | Keep initially |
+
+These proposed numbers are research coverage settings, not trading recommendations or proven optimal thresholds. The broader archive should not inherit these cap/price/volume/float/performance/RVOL cuts; it should retain the declared exchange/country/security scope plus explicit source availability. A low-priced stock excluded from the daily file should still be present in the archive. Full means broad stock coverage; missing provider values remain missing with status. Broad enrichment coverage and runtime must be checked before promising every working field for every security.
+
+The complete file is for storage and code-based research; prompts can receive a selected view. There is no need to send thousands of rows to an AI model or generate thousands of AI digests. Preserve available dated raw headlines for broader stocks when practical; create AI summaries for the daily shortlist. Explicitly record uncovered news rather than pretending it can be recovered later.
+
+Genuine new research fields to prioritize: 20-session average dollar volume; ATR as a percentage of price; SPY and IWM relative strength alongside existing QQQ strength; sector return/breadth; and separately stored 7/14/30/60/90-session outcomes as they become known. Raw price history, splits/dividends, stable security identity and collection/source/settings dates matter more than adding dozens of calculated columns. Do not duplicate existing Dollar Volume, ATR, QQQ relative strength, moving averages or Days to Earnings.
+
+Historical week/month backfill is feasible for daily prices, volume and derived technical values, subject to provider coverage and corporate-action handling. It is not a complete historical rerun of all 72 Finviz columns. Some financial values can be reconstructed from filings available at the target time; this needs a deliberate filing-date process. Historical float, ownership, analyst expectations and news/digests need dated source records or a historical provider, not today's values. Intraday Yahoo history is limited (yfinance documents a recent 60-day window); retained intraday records are needed for longer-term four-hour replay. Preserve delisted stocks and the historical eligible universe, not just today's surviving tickers.
+
+Primary references: https://ranaroussi.github.io/yfinance/reference/yfinance.price_history.html and https://www.sec.gov/search-filings/edgar-application-programming-interfaces . These support source capabilities, not a claim that a complete historical loader already exists.
+
+Next recommended batch of five deliverables:
+1. Resolve four-hour definition/window equivalence using the new comparison; no ticker-specific patches. Saved calculation timestamps are valid, but only 18/276 pairs match Finviz within 0.10 percentage point. Timing/definition needs evidence before changing the calculation.
+2. Wire one effective settings profile into collector/prefilters and cache keys; editing config alone is currently insufficient.
+3. Save a broad daily archive before strategy cuts, with unchanged current daily export derived separately.
+4. Add a broader daily test export with the proposed settings, measure row count/runtime/coverage and compare picks separately.
+5. Save the original effective settings and capture/source dates with each file; establish price/corporate-action preservation for historical replay.
+
+Validate the next new large-batch digest output when it becomes available; do not launch duplicate collection merely to retest. Required insider-transaction work remains separately tracked. Optional ratio/share-percentage perfection is parked, not deleted or falsely accepted.
 
 ## Recommendation
 
@@ -20,11 +58,11 @@ Shares Outstanding is not a direct selector input, but it supports the existing 
 
 | Group | Recommendation |
 |---|---|
-| Trades | Hide from compact daily view and stop treating a free dependable trade count as a launch blocker. Retain blank/status in archive if needed for compatibility. Price, volume, average volume and Dollar Volume are more practical existing liquidity inputs for current workflows. |
+| Trades | Park sourcing work and stop treating a free dependable trade count as a launch blocker. Retain blank/status in archive if needed for compatibility. Price, volume, average volume and Dollar Volume are more practical existing liquidity inputs for current workflows. |
 | Institutional Transactions % Est | Park accuracy/aggregation work; not consumed by current selectors. Keep available dated source evidence for future research rather than extending ticker-specific exceptions. |
-| Latest insider name/relation and detailed buy/sell share/value breakdowns | Optional daily view; preserve source records when available. This does not remove required Insider Transactions or its estimator dependency. |
+| Latest insider name/relation and detailed buy/sell share/value breakdowns | Park low-value sourcing work; keep existing working columns and source records when available. This does not remove required Insider Transactions or its estimator dependency. |
 | Quick Ratio, Total Debt/Equity, LT Debt/Equity, ownership percentages, Float % | Optional current selection inputs: preserve values/conflicts and park perfection work instead of blocking launch. They may matter to future fundamental/risk research. Float % consistency must not be confused with validated share classes. |
-| Already working EPS/margin/valuation/Beta/longer-performance values | Keep in archive: deleting inexpensive existing values yields little collection savings and sacrifices research options. A compact view may omit them. |
+| Already working EPS/margin/valuation/Beta/longer-performance values | Keep in archive: deleting inexpensive existing values yields little collection savings and sacrifices research options. Keep them in the daily export as requested. |
 | Dates, source/period/status fields and raw evidence | Retain in archive and automated audits. They distinguish unavailable values, stale data and values actually known at the decision time. |
 
 No destructive column deletion is recommended in this review. A narrower exported view is separate from the full schema/archive; unchanged production validators and strategies must continue receiving their required headers.
