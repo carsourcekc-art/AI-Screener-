@@ -149,3 +149,13 @@ Audit found older ticker-specific handling: WTTR/CRCT share-class policies in co
 Batch 1 is applied on main, not merely prepared: acceptance register commits plus production five-year/save fixes at 1535886fdceaf7bbd4d5107b607036968b36753b. Five accepted fields required status locks, not new code. Group related fields by shared source/process, aiming around five per progress report, rather than forcing separate fixes/tests/downloads per field. Save each completed independent change promptly.
 
 Main-chat recommendation: remain GPT-6.1 Sol Medium for coordination. The coordinator may spawn new bounded workers with explicitly chosen model/effort (Luna for routine work, Sol High for difficult review); existing workers are not reconfigured in place and the main-chat setting remains user-controlled.
+
+## New full-snapshot verification — October 7 batch 2
+
+Run 37697686228 completed successfully after the output-save fix. The Oct7 CSV is now saved remotely at data/snapshots/evening/2026-10-07_evening_full.csv, blob 1318dfc3a604f20549a788b8072528d642d97951, 289 rows. This supersedes the earlier unavailable-output blocker; the old failed run's contents were not recovered or rewritten.
+
+- Batch2 coverage: Quick Ratio 286/289, Total Debt/Equity 260/289, After-Hours Volume 275/289, Float % 286/289, Shares Outstanding 289/289. Coverage is not accuracy acceptance.
+- Performance (4 Hours): 281 OK, 7 BASELINE_TOO_OLD, 1 ENDPOINT_PRICE_INVALID. All OK endpoints are Oct7 16:00 Eastern; baselines are 12:00 or 11:55, gaps 240–245 minutes. All 8 rejected rows have missing return values. Full-snapshot timestamp/status validation is complete; no Finviz equivalence is asserted.
+- All 289 range rows explicitly identify a 2021-10-07 to 2026-10-07 rolling window, with available data covering those dates. The implemented period is present in actual output.
+- News Evidence JSON parses on all 289 rows; 118 have evidence, 171 are empty. News Status is EXISTING_SOURCE 118 / NO_QUALIFYING_NEWS 171.
+- Daily Digest AI Status: AI_INPUT_LIMIT 118 / NO_QUALIFYING_NEWS 171. The old small smoke checks did not cover >100 news-bearing tickers. The provider stage rejects the whole batch above MAX_GEMINI_TICKERS=100, so this snapshot has no generated Gemini summaries. General bounded chunking is being repaired; do not call Daily Digest finished until validated.
