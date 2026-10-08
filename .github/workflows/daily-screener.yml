@@ -21,10 +21,12 @@ on:
         type: choice
         options: [auto, morning, evening, score, all]
   schedule:
-    - cron: "55 13 * * 1-5"
-    - cron: "55 14 * * 1-5"
-    - cron: "30 21 * * 1-5"
-    - cron: "30 22 * * 1-5"
+    # Initial target plus bounded ten-minute retries, covering both US clock offsets.
+    # The actual ET window gate below rejects irrelevant or delayed triggers.
+    - cron: "55 13,14 * * 1-5"
+    - cron: "5,15 14,15 * * 1-5"
+    - cron: "30,40,50 21,22 * * 1-5"
+    - cron: "0,10 22,23 * * 1-5"
 
 permissions:
   contents: write
@@ -39,12 +41,21 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
+      - name: Check actual collection window
+        id: window
+        env:
+          SCREENER_SCHEDULE: ${{ github.event.schedule }}
+        run: >-
+          python scripts/scheduled_dispatch.py --gate
+          --mode "${{ github.event_name == 'push' && 'evening' || github.event.inputs.mode || 'auto' }}"
       - uses: actions/setup-python@v5
+        if: steps.window.outputs.eligible == 'true'
         with:
           python-version: "3.12"
           cache: pip
       - name: Restore collector cache
         id: collector-cache
+        if: steps.window.outputs.eligible == 'true'
         uses: actions/cache/restore@v4
         with:
           path: .cache/smcolab
@@ -52,12 +63,17 @@ jobs:
           restore-keys: |
             screener-data-${{ runner.os }}-
       - run: python -m pip install --prefer-binary -e ".[test]"
+        if: steps.window.outputs.eligible == 'true'
       - name: Check screener code and saved-strategy tests
+        if: steps.window.outputs.eligible == 'true'
         run: |
           python -m py_compile collectors/smcolab_extended.py collectors/field_enrichment.py
           python -m pytest
       - run: python scripts/verify_frozen_prompts.py
+        if: steps.window.outputs.eligible == 'true'
       - name: Run screener
+        id: screener
+        if: steps.window.outputs.eligible == 'true'
         env:
           SEC_CONTACT_EMAIL: michaelmt8665@gmail.com
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
@@ -66,6 +82,7 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           PYTHONUNBUFFERED: "1"
+          SCREENER_SCHEDULE: ${{ github.event.schedule }}
           SCREENER_USE_YAHOO_PREFILTER: "1"
           SCREENER_BOOTSTRAP: ${{ github.event_name == 'push' && '1' || '0' }}
         run: |
@@ -78,14 +95,21 @@ jobs:
             else
               result=$?
               echo "Screener attempt ${attempt} failed with exit code ${result}."
+              if [ "${result}" -eq 78 ]; then
+                echo "Collection window expired; refusing to collect late or publish partial data."
+                exit 78
+              fi
             fi
             if [ "${attempt}" -eq 1 ]; then
               echo "Retrying once with any collector cache saved so far."
             fi
           done
           exit 1
+      - name: Mark interrupted collection failures
+        if: always() && steps.screener.outcome == 'failure'
+        run: python scripts/scheduled_dispatch.py --finalize-failure
       - name: Save collector cache after success or failure
-        if: always() && steps.collector-cache.outputs.cache-hit != 'true'
+        if: always() && steps.window.outputs.eligible == 'true' && steps.collector-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: .cache/smcolab
@@ -101,12 +125,22 @@ jobs:
             state/
           if-no-files-found: ignore
           retention-days: 30
-      - name: Commit immutable outputs
+      - name: Commit outputs or failure health only
+        if: always()
+        env:
+          COLLECTION_OUTCOME: ${{ steps.screener.outcome }}
         run: |
           set -euo pipefail
           git config user.name "automated-screener"
           git config user.email "actions@users.noreply.github.com"
-          git add data outputs state
+          if [ "${COLLECTION_OUTCOME}" = "success" ]; then
+            git add data outputs state
+          elif [ -d outputs/run_health ]; then
+            # Do not publish partially produced immutable data after a failure.
+            git add outputs/run_health
+          else
+            exit 0
+          fi
           git diff --cached --quiet && exit 0
           git commit -m "Automated screener run $(date -u +%F)"
           git fetch origin main

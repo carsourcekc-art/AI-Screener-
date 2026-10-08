@@ -15,7 +15,7 @@ All existing output columns remain retained, including source/status metadata an
 User authorized agents and autonomous batches targeting up to 15 useful field outputs. Completed fixes are saved independently; numerical acceptance remains separate from implementation. Do not repeat finished source repairs as open tasks.
 
 - Ratio cache recovery completed: malformed input uses targeted refresh; unavailable tables clear stale LT metadata. 42 targeted tests +13 subtests; full local suite at this checkpoint 242 tests +27 subtests, eight frozen prompts preserved. Quick/LT precision remains deferred, next new LT population check pending.
-- Run health, shared news failure/status repair, bounded insider history paging, and three derived drawdowns are in progress. Today's morning directory contains no snapshot; no Oct8 morning scheduled run was recorded at the investigation checkpoint. Older delayed schedules were observed to return success without collecting.
+- Run health completed/tested (22 cases): local ET window gate, extra bounded cron retries, durable status records, snapshot-presence checks and health-only saving after failure. See BATCH_9_RUN_HEALTH_2026-10-08.md. Shared news failure/status repair, bounded insider history paging and three derived drawdowns are in final integration. Today's morning directory contains no snapshot; no Oct8 morning scheduled run was recorded at the investigation checkpoint. Older delayed schedules were observed to return success without collecting.
 
 See [BATCH_11_RATIOS_2026-10-08.md](BATCH_11_RATIOS_2026-10-08.md).
 
