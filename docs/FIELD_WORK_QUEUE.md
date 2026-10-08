@@ -10,13 +10,24 @@ Statuses: **accepted** = adequate saved comparison for daily use; **implemented*
 
 All existing output columns remain retained, including source/status metadata and existing working technical/fundamental columns without a separate acceptance study. This file tracks the known repair/validation backlog, not a claim that every existing column has been independently validated.
 
-## Latest batch: insider process + two calculated additions
+## Latest batch: five shares / ownership fields
+
+| Field/process | Status | What changed / next evidence |
+|---|---|---|
+| Shares Outstanding | Process repaired/tested; broad accuracy acceptance later | SEC fallback uses dated positive instant shares only, never EPS average shares; unidentified legacy share cache cannot hide this fix. Where accepted TradingView float and current listed-share count match in the same response, use that base with recorded scope/source. No cap changes. |
+| Float % | Calculation/basis repaired and tested; provider comparison later | Explicit denominator/source; invalid pairs remain missing; reviewed SEC class/quarter bases preserved. Saved research replay valid 288/289; 238/282 within 0.5 pp, 260/282 within 1 pp; these differences are not a full accuracy lock. |
+| Insider Ownership Source | Completed/tested process | Assigned from actual matching fundamental input independently of SEC transaction availability/budget; retrieval timestamp is distinct from unavailable holder report date. This closes source attribution, not ownership-value accuracy. |
+| Insider Ownership; Institutional Ownership | Retained; source comparability later | Oct7 saved output both 289/289. Insider only 106/283 within 0.5 pp; institutional 23/283. Values are preserved; no replacement/zero filling or invented historical date. Added explicit ownership basis/retrieval metadata and Institutional Ownership Source. |
+
+Related safeguard: insider cache schema **4** requires matching ownership/shares inputs. The XML repair from batch 3 remains implemented; transaction-source coverage still awaits next new output. See [BATCH_4_RESULTS_2026-10-08.md](BATCH_4_RESULTS_2026-10-08.md).
+
+## Previous completed batch: insider process + two calculated additions
 
 | Field/process | Status | What changed / next evidence |
 |---|---|---|
 | Average Dollar Volume (20D) | Implemented; next new output check | Mean of daily Close × Volume over 20 completed sessions including target session, in dollars/day. Requires 20 valid observations; missing/negative/nonfinite volume stays missing. No extra provider calls. |
 | ATR % | Implemented; next new output check | Existing 14-session Wilder ATR divided by target close × 100, in percentage points; invalid/nonpositive close stays missing. Existing ATR is preserved. |
-| Insider Transactions % Est / % Basis and SEC insider family | Open; general XML repair implemented | Remove SEC xslF345X display directory to request raw ownership XML; support optional namespaces; reject invalid/missing documents instead of aggregating partial history. Cache schema 3 invalidates old schema-2 results. Raw SEC sample and actual-function offline tests pass. Broad population, ownership-change equivalence, filings limits, historical coverage and amendments remain open. See BATCH_3_RESULTS_2026-10-08.md. |
+| Insider Transactions % Est / % Basis and SEC insider family | Open; general XML repair implemented | Remove SEC xslF345X display directory to request raw ownership XML; support optional namespaces; reject invalid/missing documents instead of aggregating partial history. Cache schema is now 4 with denominator-input checks; raw XML repair remains applied. Raw SEC sample and actual-function offline tests pass. Broad population, ownership-change equivalence, filings limits, historical coverage and amendments remain open. See BATCH_3_RESULTS_2026-10-08.md. |
 
 ## Existing fields still needing work
 
@@ -24,7 +35,7 @@ All existing output columns remain retained, including source/status metadata an
 |---|---|---|
 | 1: insider / active R18 input | Insider Transactions % Est; Insider Transactions % Basis; Insider Activity Flag; Insider Source | Open. Inspect next new current-profile output after XML fix; separate access failures, filing-limit exclusions and parse failures. Next source pass must resolve complete eligible history and amendment handling, plus establish whether P/S-based ownership estimate is adequate for R18. Finviz total ownership change is not assumed identical. Keep native/canonical prompt behavior unchanged. |
 | 1: related insider outputs | Insider Buy Count 180D; Insider Sell Count 180D; Insider Buy Shares 180D; Insider Sell Shares 180D; Insider Net Shares 180D; Insider Buy Value 180D; Insider Sell Value 180D; Insider Net Value 180D; Latest Insider Transaction Date; Latest Insider Transaction Type; Latest Insider Name; Latest Insider Relation | Open, same source/process as above. Improve together, not 12 isolated ticker fixes. Validate transaction dates, missing shares/prices, security classes, and all eligible filings before claiming completeness. Corresponding SECInsider merge-suffix columns are retained; do not use their existence as proof of successful canonical enrichment. |
-| 2: shares / ownership batch | Shares Outstanding; Float %; Insider Ownership; Insider Ownership Source; Institutional Ownership | Later, next existing-field batch after insider result check. General share-class/denominator and dated ownership rules with provider/filing evidence. Shares Outstanding has no direct column in uploaded Finviz file. Float % comparison 232/280 within 0.5 pp is not a lock. Accepted Market Cap and Shares Float remain closed. |
+| 2: shares / ownership comparison | Shares Outstanding; Float %; Insider Ownership; Institutional Ownership | Later; calculation/source-attribution repairs complete in batch 4. Current export lacks direct Shares Outstanding; 18 bounded public quote checks were unavailable. Saved same-provider candidate: 238/282 Float % within 0.5 pp, 260/282 within 1 pp; ownership comparisons 106/283 and 23/283 within 0.5 pp. Reopen source accuracy only with a new general basis or dated evidence, not another identical comparison. Accepted Market Cap and Shares Float remain closed. |
 | 3: institutional history | Institutional Transactions % Est; Institutional Transactions Source | Later. Quarter/as-of alignment and comparable ownership basis; no invented current-to-historical baseline. |
 | 4: ratios | Quick Ratio; Quick Ratio Source; Quick Ratio Period End; Quick Ratio Filed; Total Debt/Equity; LT Debt/Equity; LT Debt/Equity Source | Later. Existing values/fallbacks retained. Saved current comparison Quick 67/269, Total Debt/Equity 212/253, LT Debt/Equity 8/24 within report tolerances; diagnose a shared provider/definition rule before spending another batch. Low coverage of LT Debt/Equity alone is not justification for deletion. |
 | 5: optional transaction count | Trades | Later. Dependable daily trade-count source required; rejected Alpaca candidate stays rejected until new evidence. |
@@ -46,8 +57,8 @@ Output-save race repair and immutable snapshot preservation are checked. Broad a
 
 Check the next new evening session without overwriting Oct7:
 - Current and expanded CSVs; archive COMPLETE manifest and checksums; actual row/source coverage.
-- Both new calculated columns, including missing reasons/input history and definitions.
-- Current-profile insider flags/population and R18 input availability, without substituting missing values.
+- Both new calculated columns plus new share/ownership source metadata, matching float/share bases and cache-input checks.
+- Current-profile insider flags/population and R18 input availability using cache schema 4, without substituting missing values.
 - Digest statuses and current-candidate AI priority.
 - Frozen strategies still receive current-profile data only.
 

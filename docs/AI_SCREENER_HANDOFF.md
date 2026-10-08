@@ -6,7 +6,7 @@ Recovered baseline inspected at ee7dd8a3bc1285538bbe835dd1edbeda13cad58f.
 Four-hour fix applied at 7850525152e8f3dd29e5f2b3b463c148e0e306e7.
 This is a recovery checkpoint, not proof every field is independently validated.
 
-Latest checkpoint: **Field batch 3 — October 8, 2026** below. [FIELD_WORK_QUEUE.md](FIELD_WORK_QUEUE.md) is the authoritative current field queue; older lists below are historical. Archive/settings live validation remains pending.
+Latest checkpoint: **Field batch 4 — October 8, 2026** below. [FIELD_WORK_QUEUE.md](FIELD_WORK_QUEUE.md) remains the authoritative current queue. Archive/settings and new-source live validation remain pending.
 
 ## Current priority — October 7 acceptance batch
 
@@ -224,3 +224,13 @@ Insider Transactions is still open: bounded raw/display requests confirmed the s
 Local validation: 110 tests and 22 subtests passed; eight frozen prompt files verified; collector compiled. Saved-fixture derived values recorded for Sept29, clearly distinct from fresh live data. Archive/settings and revised full-batch digest still await the next new evening session.
 
 Post-save verification: implementation commit 71d28dbf3f5113f4eda85148de654776b30aaf7e is applied on main. Daily Automated Screener [37737333668](https://github.com/thedukeryan/AI-Screener-/actions/runs/37737333668) and Quick Enrichment Verification [37737333728](https://github.com/thedukeryan/AI-Screener-/actions/runs/37737333728) both succeeded. Daily logs confirm 110 tests and 22 subtests passed in 7.24 seconds, eight frozen prompts verified, and immutable Oct7 evening file skipped. Seven changed/new files read back exactly. New daily-column/insider population and broad archive/digest live evidence remain pending, not established by CI.
+
+## Field batch 4 — October 8, 2026
+
+Five existing fields reviewed: Shares Outstanding, Float %, Insider Ownership, Insider Ownership Source, Institutional Ownership. See docs/BATCH_4_RESULTS_2026-10-08.md. Source attribution is completed/tested; ownership percentages remain intact and numeric broad accuracy locks are not claimed. Parked is later, not removed. Do not rerun the same comparisons without new process evidence.
+
+General repairs: SEC outstanding-share fallback excludes weighted-average EPS denominators and uses dated instant facts with evidence; unidentified legacy share-cache values cannot hide the fix while other facts remain cached. TradingView current listed shares pair with the exact accepted float from one response; explicit float denominator/source and reviewed SEC quarter/class basis remain consistent. No new ticker routing or accepted Market Cap/Shares Float change. Ownership source/basis/retrieval metadata derives from actual matching inputs independently of SEC transaction availability. Institutional source metadata is added; missing holder-report dates are disclosed, not fabricated. Insider cache schema 4 additionally validates its ownership/shares input basis so changed denominators cannot reuse old derived estimates.
+
+Evidence: Oct7 ownership both 289/289 populated, but only 106/283 insider and 23/283 institutional within 0.5 pp. Oct8 bounded two-call research scanner probe supplies 286 pairs; actual helper replay has 288/289 valid floats (was 286/289), 238/282 within 0.5 pp and 260/282 within 1 pp; one impossible pair stays missing. Market Cap, Shares Float, prices and both ownership values preserved. These are research-source checks, not production past-file edits. Eighteen direct Finviz quote checks unavailable; indirect denominator comparison is explicitly not independent Shares Outstanding evidence.
+
+Validation: full local 118 tests plus 22 subtests passed; added saved-probe regression passed separately (119 checked tests total), changed modules compile, eight frozen prompts verified. Source fixture retains complete probe/selected baseline/benchmark for reproducible checks. Latest real full output remains Oct7; do not duplicate or overwrite it. The next new session must validate new metadata, schema-4 insider population and previous archive/digest/derived-field live checks.

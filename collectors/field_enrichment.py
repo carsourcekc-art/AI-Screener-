@@ -29,6 +29,7 @@ TV_COLUMNS = [
     'revenue_forecast_fq', 'gross_margin', 'operating_margin',
     'enterprise_value_ebitda_ttm', 'fiscal_period_end_fq', 'fiscal_period_end_fy',
     'earnings_release_trading_date_fq', 'beta_5_year', 'recommendation_mark',
+    'total_shares_outstanding_current',
 ]
 DIRECT_FIELDS = {
     'Shares Float': 'float_shares_outstanding_current',
@@ -88,7 +89,7 @@ def differs(field, candidate, previous):
         return abs(a-b) > .05
     if field == 'Analyst Recom':
         return abs(a-b) > .15
-    if field == 'Shares Float':
+    if field in ('Shares Float', 'Shares Outstanding'):
         return abs(a-b) > max(.005, abs(b)*.01)
     if field == 'EPS Next Q':
         return abs(a-b) > max(.02, abs(b)*.05)

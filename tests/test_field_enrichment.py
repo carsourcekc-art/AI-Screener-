@@ -78,6 +78,7 @@ class EnrichmentChecks(unittest.TestCase):
         frame=pd.DataFrame([{'Ticker':'WTTR','Yahoo Ticker':'WTTR','Shares Float':5_000_000.,
                              'Foreign Issuer Flag':False}])
         ns={'result_df':frame,'TARGET_DATE':pd.Timestamp(SAMPLE['asof']),
+            'fundamental_cache':{}, 'sec_cache':{},
             'NOW_ET':pd.Timestamp(SAMPLE['cutoff']),'CACHE_DIR':Path(self.temp.name),
             'RESULTS_DIR':Path(self.temp.name),'os':__import__('os'),
             'MARKET_CLOSE_ET':pd.Timestamp(SAMPLE['asof']+' 16:00',tz='America/New_York')}

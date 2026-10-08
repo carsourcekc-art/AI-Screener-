@@ -2785,6 +2785,10 @@ def fetch_sec_bundle(symbol, need_facts=True):
         "SEC Quick Ratio Evidence": None,
         "SEC EPS Fiscal Transition Evidence": None,
         "SEC Shares Outstanding": np.nan,
+        "SEC Shares Outstanding Basis": np.nan,
+        "SEC Shares Outstanding As Of": np.nan,
+        "SEC Shares Outstanding Filed": np.nan,
+        "SEC Shares Outstanding Status": np.nan,
         "SEC Sales Latest": np.nan,
         "SEC Sales TTM Period End": np.nan,
         "SEC Sales TTM Filed": np.nan,
@@ -2841,16 +2845,16 @@ def fetch_sec_bundle(symbol, need_facts=True):
                 base["SEC Data Available"] = True
                 base["SEC Facts Complete"] = True
 
-                shares, _, _ = latest_sec_fact(
-                    companyfacts,
-                    ["dei", "us-gaap"],
-                    [
-                        "EntityCommonStockSharesOutstanding",
-                        "CommonStockSharesOutstanding",
-                        "WeightedAverageNumberOfSharesOutstandingBasic",
-                    ],
-                    ["shares"],
-                )
+                try:
+                    from ownership_fields import sec_outstanding_shares
+                    share_candidate = sec_outstanding_shares(companyfacts, TARGET_DATE.date())
+                except ImportError:
+                    share_candidate = {"value": np.nan, "status": "SHARE_HELPER_UNAVAILABLE"}
+                shares = safe_number(share_candidate.get("value"))
+                base["SEC Shares Outstanding Basis"] = share_candidate.get("basis")
+                base["SEC Shares Outstanding As Of"] = share_candidate.get("as_of")
+                base["SEC Shares Outstanding Filed"] = share_candidate.get("filed")
+                base["SEC Shares Outstanding Status"] = share_candidate.get("status")
                 sales_ttm = sec_ttm_sales(companyfacts, TARGET_DATE.date())
                 sales = sales_ttm["value"] if sales_ttm else np.nan
                 if sales_ttm:
@@ -3078,7 +3082,12 @@ if USE_SEC_FALLBACK and SEC_TICKER_MAP:
         )
 
         if record_is_usable:
-            cached_data = dict(record["data"])
+            try:
+                from ownership_fields import sanitize_sec_share_cache
+                cached_data = sanitize_sec_share_cache(record["data"])
+            except ImportError:
+                cached_data = dict(record["data"])
+                cached_data["SEC Shares Outstanding"] = np.nan
             cached_data["SEC Cache Status"] = "Cached"
             sec_rows.append(cached_data)
         else:
@@ -3272,6 +3281,11 @@ result_df.loc[
 
 
 # Tested float shares must be applied before the existing float filter.
+try:
+    from ownership_fields import annotate_ownership_sources
+    result_df = annotate_ownership_sources(result_df, fundamental_cache, sec_cache)
+except ImportError:
+    pass
 _tested_enrichment = None
 try:
     from field_enrichment import TestedEnrichment
@@ -3281,6 +3295,8 @@ try:
         market_close=MARKET_CLOSE_ET,
     )
     result_df = _tested_enrichment.apply_tradingview(result_df, float_only=True)
+    from ownership_fields import apply_current_share_basis
+    result_df = apply_current_share_basis(result_df, _tested_enrichment)
     from sec_share_snapshots import apply_share_exceptions
     result_df = apply_share_exceptions(result_df, _tested_enrichment)
 except ImportError:
@@ -5025,6 +5041,12 @@ for column in insider_columns:
         result_df[column] = np.nan
 
 insider_cache = load_pickle_file(INSIDER_CACHE_FILE, {})
+try:
+    from ownership_fields import insider_input_basis
+except ImportError:
+    def insider_input_basis(ownership_percent, shares_outstanding):
+        values = [safe_number(ownership_percent), safe_number(shares_outstanding)]
+        return [value if pd.notna(value) else None for value in values]
 insider_rows = []
 fetch_jobs = []
 
@@ -5034,7 +5056,10 @@ for _, row in result_df.iterrows():
     if (
         isinstance(record, dict) and
         record.get("target_date") == TARGET_DATE_STR and
-        record.get("schema_version") == 3 and
+        record.get("schema_version") == 4 and
+        record.get("input_basis") == insider_input_basis(
+            row.get("Insider Ownership"), row.get("Shares Outstanding")
+        ) and
         isinstance(record.get("data"), dict)
     ):
         insider_rows.append(dict(record["data"]))
@@ -5055,7 +5080,7 @@ if fetch_jobs:
                 symbol,
                 ownership_pct,
                 shares_out,
-            ): symbol
+            ): (symbol, ownership_pct, shares_out)
             for symbol, ownership_pct, shares_out in fetch_jobs
         }
 
@@ -5064,7 +5089,7 @@ if fetch_jobs:
             total=len(future_map),
             desc="Adding SEC insider activity",
         ):
-            symbol = future_map[future]
+            symbol, ownership_pct, shares_out = future_map[future]
             try:
                 data = future.result()
             except Exception:
@@ -5075,7 +5100,8 @@ if fetch_jobs:
             insider_rows.append(data)
             insider_cache[symbol] = {
                 "target_date": TARGET_DATE_STR,
-                "schema_version": 3,
+                "schema_version": 4,
+                "input_basis": insider_input_basis(ownership_pct, shares_out),
                 "updated_at": utc_now_iso(),
                 "data": data,
             }
@@ -5982,6 +6008,8 @@ if _tested_enrichment is not None:
         result_df = apply_sec_fiscal_eps(result_df, _tested_enrichment)
         from sec_share_snapshots import apply_share_exceptions
         result_df = apply_share_exceptions(result_df, _tested_enrichment)
+        from ownership_fields import apply_current_share_basis
+        result_df = apply_current_share_basis(result_df, _tested_enrichment)
         from short_history_fields import apply_short_history
         result_df = apply_short_history(result_df, _tested_enrichment)
         from market_fields import apply_sip_after_hours
@@ -6128,6 +6156,14 @@ primary_columns = [
     "Float %",
     "Float % Status",
     "Shares Outstanding",
+    "Shares Outstanding Source",
+    "Shares Outstanding Basis",
+    "Shares Outstanding As Of",
+    "Shares Outstanding Filed",
+    "Shares Outstanding Retrieved At",
+    "Float % Source",
+    "Float % Basis",
+    "Float Denominator Shares",
     "Price",
     "Change",
     "Performance (Week)",
@@ -6208,6 +6244,8 @@ fundamental_columns = [
     "Total Debt",
     "Insider Ownership",
     "Insider Ownership Source",
+    "Insider Ownership Basis",
+    "Insider Ownership Retrieved At",
     "Insider Transactions % Est",
     "Insider Transactions % Basis",
     "Insider Buy Count 180D",
@@ -6225,6 +6263,9 @@ fundamental_columns = [
     "Insider Activity Flag",
     "Insider Source",
     "Institutional Ownership",
+    "Institutional Ownership Source",
+    "Institutional Ownership Basis",
+    "Institutional Ownership Retrieved At",
     "Institutional Transactions % Est",
     "Institutional Transactions Source",
     "Short Float",
