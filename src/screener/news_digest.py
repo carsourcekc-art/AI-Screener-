@@ -23,6 +23,13 @@ MAX_GEMINI_TICKERS = 40
 MAX_GEMINI_INPUT_CHARS = 60_000
 MAX_GEMINI_BATCHES = 4
 
+# Collector statuses that mean the feed could not establish an observed zero.
+# Keep these outcomes visible when there is no dated evidence for Gemini.
+UNAVAILABLE_NEWS_STATUSES = frozenset({
+    "NEWS_SOURCE_FAILED", "NEWS_SOURCE_PARTIAL_NO_MATCH",
+    "NEWS_SOURCE_UNVERIFIED", "NEWS_DISABLED",
+})
+
 
 def _ticker(value: Any) -> str:
     if value is None:
@@ -267,7 +274,11 @@ def enrich_news_frame(
         symbol = _ticker(row.get("Ticker"))
         records = records_by_index.get(index, [])
         if _blank(row.get("News Status")):
-            out.at[index, "News Status"] = "EXISTING_SOURCE" if records else "NO_QUALIFYING_NEWS"
+            out.at[index, "News Status"] = (
+                "EXISTING_SOURCE" if records
+                else "NEWS_SOURCE_FAILED" if not _blank(row.get("News Error"))
+                else "NO_QUALIFYING_NEWS"
+            )
         out.at[index, "News Evidence JSON"] = json.dumps(records, ensure_ascii=False)
         if _blank(row.get("Daily Digest")) and symbol in digests:
             out.at[index, "Daily Digest"] = digests[symbol]
@@ -275,6 +286,8 @@ def enrich_news_frame(
             "OK" if symbol in digests and _blank(row.get("Daily Digest"))
             else "EXISTING_DIGEST" if not _blank(row.get("Daily Digest"))
             else ai_status_by_ticker.get(symbol, ai_status) if records
+            else str(out.at[index, "News Status"])
+            if str(out.at[index, "News Status"]) in UNAVAILABLE_NEWS_STATUSES
             else "NO_QUALIFYING_NEWS"
         )
     return out

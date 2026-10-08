@@ -265,6 +265,12 @@ NOW_ET = session_info["now_et"]
 MARKET_OPEN_ET = session_info["market_open_et"]
 MARKET_CLOSE_ET = session_info["market_close_et"]
 
+# One local calendar for the three adjusted-close research windows.
+DRAWDOWN_SESSIONS = mcal.get_calendar("NYSE").schedule(
+    start_date=(TARGET_DATE - pd.Timedelta(days=400)).date(),
+    end_date=TARGET_DATE.date(),
+).index
+
 # User-requested filename format: month without leading zero + two-digit day.
 DATE_CODE = f"{TARGET_DATE.month}{TARGET_DATE.day:02d}"
 OUTPUT_STEM = f"{DATE_CODE}smcolab"
@@ -1059,6 +1065,17 @@ def technical_snapshot(frame, symbol, price_source="Yahoo"):
         frame.index = frame.index.tz_convert("America/New_York").tz_localize(None)
 
     frame = frame[frame.index.normalize() <= TARGET_DATE.normalize()]
+    try:
+        try:
+            from drawdown_fields import drawdown_fields
+        except ImportError:
+            from collectors.drawdown_fields import drawdown_fields
+        drawdowns = drawdown_fields(
+            frame, TARGET_DATE, globals().get("DRAWDOWN_SESSIONS")
+        )
+    except ImportError:
+        # Standalone Colab copies can still emit all existing working fields.
+        drawdowns = {f"Maximum Drawdown ({n}D)": np.nan for n in (20, 63, 126)}
     # Capture the original 20-session window before dropping bad OHLC rows.
     # Otherwise missing prices could silently extend the liquidity lookback.
     dollar_window = frame.tail(20)
@@ -1182,6 +1199,7 @@ def technical_snapshot(frame, symbol, price_source="Yahoo"):
         "Ticker": output_symbol(symbol),
         "Price Source": price_source,
         "Data Date": TARGET_DATE_STR,
+        **drawdowns,
         "Performance (Week)": pct_change_from_latest(close, 5),
         "Performance (Month)": pct_change_from_latest(close, 21),
         "Performance (Quarter)": pct_change_from_latest(close, 63),
@@ -1874,6 +1892,76 @@ def parse_news_items(raw_items, symbol, company_name=None):
     return parsed
 
 def fetch_recent_news(symbol, company_name=None):
+    try:
+        from news_status import NewsAttempts
+    except ModuleNotFoundError:
+        try:
+            from collectors.news_status import NewsAttempts
+        except ModuleNotFoundError:
+            # Bundled copy of collectors/news_status.py for standalone Colab.
+            from dataclasses import dataclass, field
+            from typing import Any
+
+
+            UNAVAILABLE_NEWS_STATUSES = frozenset({
+                "NEWS_SOURCE_FAILED", "NEWS_SOURCE_PARTIAL_NO_MATCH",
+                "NEWS_SOURCE_UNVERIFIED", "NEWS_DISABLED",
+            })
+
+
+            @dataclass
+            class NewsAttempts:
+                enabled: bool = True
+                successes: list[str] = field(default_factory=list)
+                failures: list[str] = field(default_factory=list)
+
+                def success(self, method: str, items: Any) -> list:
+                    """Validate the provider's collection before counting it as a success."""
+                    if not isinstance(items, (list, tuple)):
+                        raise ValueError("News response is not a collection")
+                    if any(not isinstance(item, dict) for item in items):
+                        raise ValueError("News response contains malformed items")
+                    self.successes.append(method)
+                    return list(items)
+
+                def failure(self, method: str) -> None:
+                    # Method labels only: never persist credentials or provider error payloads.
+                    self.failures.append(method)
+
+                def search_success(self, method: str, search: Any) -> list:
+                    # Current yfinance can swallow malformed JSON into response={} even
+                    # with raise_errors=True. Inspect its public raw-response property when
+                    # available; a legitimate empty search contains an explicit news list.
+                    if hasattr(search, "response"):
+                        response = search.response
+                        if not isinstance(response, dict) or not isinstance(response.get("news"), list):
+                            raise ValueError("Yahoo Search response has no valid news collection")
+                    return self.success(method, search.news)
+
+                def fields(self, lookback_count: int = 0, count_24h: int = 0) -> dict:
+                    if count_24h < 0 or lookback_count < count_24h:
+                        raise ValueError("Invalid observed headline counts")
+                    if not self.enabled:
+                        status = "NEWS_DISABLED"
+                    elif lookback_count:
+                        status = "EXISTING_SOURCE_PARTIAL" if self.failures else "EXISTING_SOURCE"
+                    elif not self.successes:
+                        status = "NEWS_SOURCE_FAILED" if self.failures else "NEWS_SOURCE_UNVERIFIED"
+                    elif self.failures:
+                        status = "NEWS_SOURCE_PARTIAL_NO_MATCH"
+                    else:
+                        status = "NO_QUALIFYING_NEWS"
+
+                    unavailable = status in UNAVAILABLE_NEWS_STATUSES
+                    methods = list(dict.fromkeys(self.successes))
+                    methods.extend(f"FAILED:{method}" for method in dict.fromkeys(self.failures))
+                    return {
+                        "News Status": status,
+                        "News Source Method": ", ".join(methods) or "None",
+                        "News Count Lookback": None if unavailable else lookback_count,
+                        "News Count 24H": None if unavailable else count_24h,
+                    }
+    attempts = NewsAttempts(enabled=ADD_NEWS_AND_CATALYSTS)
     result = {
         "Yahoo Ticker": symbol,
         "News Time": np.nan,
@@ -1900,6 +1988,7 @@ def fetch_recent_news(symbol, company_name=None):
     }
 
     if not ADD_NEWS_AND_CATALYSTS:
+        result.update(attempts.fields())
         return result
 
     target_end = pd.Timestamp(
@@ -1913,23 +2002,18 @@ def fetch_recent_news(symbol, company_name=None):
     lookback_start = target_end - pd.Timedelta(days=NEWS_LOOKBACK_DAYS)
 
     raw_items = []
-    methods = []
 
     try:
         ticker_object = yf.Ticker(symbol)
-        raw_items.extend(
-            ticker_object.get_news(
-                count=12,
-                tab="all",
-            ) or []
-        )
-        methods.append("Ticker.get_news")
+        raw_items.extend(attempts.success(
+            "Ticker.get_news", ticker_object.get_news(count=12, tab="all")
+        ))
     except Exception:
+        attempts.failure("Ticker.get_news")
         try:
-            raw_items.extend(yf.Ticker(symbol).news or [])
-            methods.append("Ticker.news")
+            raw_items.extend(attempts.success("Ticker.news", yf.Ticker(symbol).news))
         except Exception:
-            pass
+            attempts.failure("Ticker.news")
 
     parsed = parse_news_items(raw_items, symbol, company_name)
 
@@ -1949,14 +2033,12 @@ def fetch_recent_news(symbol, company_name=None):
                 include_nav_links=False,
                 include_research=False,
                 timeout=8,
-                raise_errors=False,
+                raise_errors=True,
             )
-            parsed.extend(
-                parse_news_items(search_result.news, symbol, company_name)
-            )
-            methods.append("Yahoo Search ticker")
+            items = attempts.search_success("Yahoo Search ticker", search_result)
+            parsed.extend(parse_news_items(items, symbol, company_name))
         except Exception:
-            pass
+            attempts.failure("Yahoo Search ticker")
 
     recent_count = sum(
         lookback_start <= timestamp <= target_end
@@ -1979,14 +2061,12 @@ def fetch_recent_news(symbol, company_name=None):
                 include_nav_links=False,
                 include_research=False,
                 timeout=8,
-                raise_errors=False,
+                raise_errors=True,
             )
-            parsed.extend(
-                parse_news_items(search_result.news, symbol, company_name)
-            )
-            methods.append("Yahoo Search company")
+            items = attempts.search_success("Yahoo Search company", search_result)
+            parsed.extend(parse_news_items(items, symbol, company_name))
         except Exception:
-            pass
+            attempts.failure("Yahoo Search company")
 
     # Keep only recent headlines and remove duplicate titles.
     recent = []
@@ -2013,7 +2093,7 @@ def fetch_recent_news(symbol, company_name=None):
         recent.append((timestamp, title, url))
 
     if not recent:
-        result["News Source Method"] = ", ".join(dict.fromkeys(methods))
+        result.update(attempts.fields())
         return result
 
     titles = [title for _, title, _ in recent[:MAX_NEWS_HEADLINES]]
@@ -2087,9 +2167,9 @@ def fetch_recent_news(symbol, company_name=None):
 
     result["Catalyst Flags"] = ", ".join(flags)
     # Daily Digest is filled later by the optional evidence-only Gemini step.
-    result["News Source Method"] = ", ".join(
-        dict.fromkeys(methods)
-    )
+    result.update(attempts.fields(
+        lookback_count=len(recent), count_24h=result["News Count 24H"]
+    ))
     return result
 
 
@@ -2568,7 +2648,7 @@ company_lookup = (
 for symbol in result_df["Yahoo Ticker"].tolist():
     record = news_cache.get(symbol)
 
-    if same_session_cache_record(record):
+    if same_session_cache_record(record) and record.get("news_status_schema_version") == 1:
         cached_data = dict(record["data"])
         cached_data["News Cache Status"] = "Cached same session"
         news_rows.append(cached_data)
@@ -2603,11 +2683,15 @@ if news_fetch_requests:
                 data = {
                     "Yahoo Ticker": symbol,
                     "News Error": str(exc)[:200],
+                    "News Status": "NEWS_SOURCE_FAILED",
+                    "News Count 24H": np.nan,
+                    "News Count Lookback": np.nan,
                 }
 
             data["News Cache Status"] = "Fresh"
             news_rows.append(data)
             news_cache[symbol] = {
+                "news_status_schema_version": 1,
                 "updated_at": utc_now_iso(),
                 "target_date": TARGET_DATE_STR,
                 "data": {
@@ -4507,10 +4591,14 @@ if ADD_NEWS_AND_CATALYSTS and missing_news_symbols:
             "Contract/Partnership Flag",
             "Analyst News Flag",
             "News Source Method",
+            "News Status",
             "News URL", "News URL 2", "News URL 3", "News Published At",
             "News Published At 2", "News Published At 3",
         ]
-        retry_success = result_df["News Title"].isna() & result_df.get("News Title Retry", pd.Series(np.nan, index=result_df.index)).notna()
+        retry_success = result_df["News Title"].isna() & (
+            result_df.get("News Title Retry", pd.Series(np.nan, index=result_df.index)).notna()
+            | result_df.get("News Status Retry", pd.Series("", index=result_df.index)).eq("NO_QUALIFYING_NEWS")
+        )
         for column in news_retry_fields:
             retry_column = f"{column} Retry"
             if retry_column not in result_df.columns:
@@ -4955,79 +5043,95 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
             return result
 
         submission_filings = response.json().get("filings", {})
-        recent = submission_filings.get("recent", {})
-        forms = recent.get("form", [])
-        accessions = recent.get("accessionNumber", [])
-        docs = recent.get("primaryDocument", [])
-        dates = recent.get("filingDate", [])
 
         cutoff = (
             pd.Timestamp(TARGET_DATE_STR) -
             pd.Timedelta(days=INSIDER_LOOKBACK_DAYS)
         ).date()
 
-        # A historical as-of window can reach older submission pages. Never
-        # claim a complete history from only the recent index in that case.
-        for page in submission_filings.get("files", []):
+        try:
+            from insider_history import form4_history_candidates
+        except ImportError:
             try:
-                page_start = pd.Timestamp(page["filingFrom"])
-                page_end = pd.Timestamp(page["filingTo"])
-                if pd.isna(page_start) or pd.isna(page_end) or page_start > page_end:
-                    raise ValueError("Invalid submission page dates")
-                overlaps = (page_start.date() <= pd.Timestamp(TARGET_DATE_STR).date()
-                            and page_end.date() >= cutoff)
-            except Exception:
-                result["Insider Activity Flag"] = "Not Verified (older SEC submission coverage unknown)"
-                return result
-            if overlaps:
-                result["Insider Activity Flag"] = "Not Verified (older SEC submission page required)"
-                return result
+                from collectors.insider_history import form4_history_candidates
+            except ImportError:
+                from types import SimpleNamespace
 
-        if len({len(forms), len(accessions), len(docs), len(dates)}) != 1:
-            result["Insider Activity Flag"] = "Not Verified (incomplete SEC submission index)"
-            return result
-        candidates = []
-        seen_accessions = {}
-        for form, accession, doc, filing_date in zip(
-            forms, accessions, docs, dates
-        ):
-            if str(form).strip() not in {"4", "4/A"}:
-                continue
-            try:
-                parsed_filing_date = pd.Timestamp(filing_date)
-                if pd.isna(parsed_filing_date):
-                    raise ValueError("Missing filing date")
-                filing_date_obj = parsed_filing_date.date()
-            except Exception:
-                result["Insider Activity Flag"] = "Not Verified (SEC Form 4 filing date unavailable)"
-                return result
-            if filing_date_obj < cutoff:
-                continue
-            if filing_date_obj > pd.Timestamp(TARGET_DATE_STR).date():
-                continue
-            if not accession or not doc:
-                result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; missing document)"
-                return result
-            key = str(accession).replace("-", "")
-            signature = (filing_date_obj, _form4_raw_document(doc), str(form).strip())
-            if key in seen_accessions:
-                if seen_accessions[key] != signature:
-                    result["Insider Activity Flag"] = "Not Verified (conflicting duplicate SEC accession)"
-                    return result
-                continue
-            seen_accessions[key] = signature
-            candidates.append((filing_date_obj, accession, doc, str(form).strip()))
+                def form4_history_candidates(submission_filings, cutoff, target_date,
+                                             cik, load_page, *, max_pages=2, max_filings=20):
+                    # Single-cell Colab retains the verified recent-only path.
+                    # Continuations stay explicitly unavailable without module.
+                    def finish(reason="", candidates=()):
+                        return SimpleNamespace(reason=reason, candidates=candidates)
 
-        # Form 4/A may add, replace, or explain only selected lines. Without
-        # explicit original-line linkage, summing or replacing a whole filing is
-        # unsafe. Park this history instead of double counting either version.
-        if any(form == "4/A" for _, _, _, form in candidates):
-            result["Insider Activity Flag"] = "Not Verified (SEC Form 4/A requires original-line reconciliation)"
+                    try:
+                        start = pd.Timestamp(cutoff).date()
+                        end = pd.Timestamp(target_date).date()
+                        recent = submission_filings["recent"]
+                        for page in submission_filings.get("files", []):
+                            page_start = pd.Timestamp(page["filingFrom"])
+                            page_end = pd.Timestamp(page["filingTo"])
+                            if pd.isna(page_start) or pd.isna(page_end) or page_start > page_end:
+                                return finish("older SEC submission coverage unknown")
+                            if page_start.date() <= end and page_end.date() >= start:
+                                return finish("older SEC submission page required (standalone mode)")
+                        arrays = [recent.get(key, []) for key in
+                                  ("form", "accessionNumber", "primaryDocument", "filingDate")]
+                        if any(not isinstance(a, list) for a in arrays) or len({len(a) for a in arrays}) != 1:
+                            return finish("incomplete SEC submission index")
+                        seen = {}
+                        for form, accession, doc, filed in zip(*arrays):
+                            form = str(form).strip()
+                            if form not in {"4", "4/A"}:
+                                continue
+                            filed = pd.Timestamp(filed)
+                            if pd.isna(filed):
+                                return finish("SEC Form 4 filing date unavailable")
+                            if not start <= filed.date() <= end:
+                                continue
+                            if not accession or not doc:
+                                return finish("incomplete SEC Form 4 history; missing document")
+                            key = str(accession).replace("-", "")
+                            signature = (filed.date(), _form4_raw_document(doc), form)
+                            if key in seen and seen[key][0] != signature:
+                                return finish("conflicting duplicate SEC accession")
+                            seen.setdefault(key, (signature, (filed.date(), accession, doc, form)))
+                        candidates = tuple(sorted((value[1] for value in seen.values()), reverse=True))
+                        if any(row[3] == "4/A" for row in candidates):
+                            return finish("SEC Form 4/A requires original-line reconciliation")
+                        if len(candidates) > max_filings:
+                            return finish("SEC Form 4 history exceeds filing limit")
+                        return finish(candidates=candidates)
+                    except Exception:
+                        return finish("incomplete SEC submission index or older coverage unavailable")
+
+        def load_submission_page(name):
+            if time.monotonic() >= issuer_deadline:
+                raise TimeoutError("SEC issuer time budget")
+            page_response = requests.get(
+                f"https://data.sec.gov/submissions/{name}",
+                headers=SEC_HEADERS,
+                timeout=min(5.0, max(0.1, issuer_deadline - time.monotonic())),
+            )
+            if not page_response.ok:
+                raise RuntimeError("SEC continuation request failed")
+            payload = page_response.json()
+            if time.monotonic() >= issuer_deadline:
+                raise TimeoutError("SEC issuer time budget")
+            return payload
+
+        history = form4_history_candidates(
+            submission_filings, cutoff, pd.Timestamp(TARGET_DATE_STR).date(),
+            cik, load_submission_page, max_pages=2,
+            max_filings=INSIDER_MAX_FORM4_FILINGS,
+        )
+        if history.reason:
+            result["Insider Activity Flag"] = "Not Verified (" + history.reason + ")"
             return result
-        candidates.sort(reverse=True)
-        if len(candidates) > INSIDER_MAX_FORM4_FILINGS:
-            result["Insider Activity Flag"] = "Not Verified (SEC Form 4 history exceeds filing limit)"
+        if time.monotonic() >= issuer_deadline:
+            result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; time budget)"
             return result
+        candidates = list(history.candidates)
 
         if not candidates:
             result["Insider Source"] = "SEC Form 4 checked"
@@ -5137,7 +5241,7 @@ for _, row in result_df.iterrows():
     if (
         isinstance(record, dict) and
         record.get("target_date") == TARGET_DATE_STR and
-        record.get("schema_version") == 5 and
+        record.get("schema_version") == 6 and
         record.get("input_basis") == insider_input_basis(
             row.get("Insider Ownership"), row.get("Shares Outstanding")
         ) and
@@ -5181,7 +5285,7 @@ if fetch_jobs:
             insider_rows.append(data)
             insider_cache[symbol] = {
                 "target_date": TARGET_DATE_STR,
-                "schema_version": 5,
+                "schema_version": 6,
                 "input_basis": insider_input_basis(ownership_pct, shares_out),
                 "updated_at": utc_now_iso(),
                 "data": data,
@@ -6414,9 +6518,13 @@ news_columns = [
     "Contract/Partnership Flag",
     "Analyst News Flag",
     "News Source Method",
+    "News Status",
 ]
 
 added_technical_columns = [
+    "Maximum Drawdown (20D)",
+    "Maximum Drawdown (63D)",
+    "Maximum Drawdown (126D)",
     "Data Date",
     "Price Source",
     "Average Volume (20D)",

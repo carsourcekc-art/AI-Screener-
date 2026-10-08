@@ -200,4 +200,139 @@ def test_older_submission_page_overlap_is_not_mistaken_for_complete_zero_history
         assert result['Insider Buy Count 180D'] == 0
     else:
         assert pd.isna(result['Insider Buy Count 180D'])
-        assert 'older SEC submission page required' in result['Insider Activity Flag']
+        assert 'older SEC submission page name unavailable or invalid' in result['Insider Activity Flag']
+
+
+def continuation_setup(page_index, recent=None, clock=None):
+    """Load actual production fetch with a same-CIK continuation fixture."""
+    response = SimpleNamespace(ok=True, json=lambda: {'filings': {
+        'recent': recent or {}, 'files': [{
+            'name': 'CIK0000000001-submissions-001.json',
+            'filingFrom': '2026-09-25', 'filingTo': '2026-09-25',
+            'filingCount': len(page_index.get('form', [])),
+        }]}})
+    fn, get = insider_function(clock or (lambda: 1.), response)
+    return fn, get, response, SimpleNamespace(ok=True, json=lambda: page_index)
+
+
+def test_actual_fetch_checks_empty_continuation_before_returning_real_zero():
+    page_index = {'form': [], 'accessionNumber': [], 'primaryDocument': [], 'filingDate': []}
+    fn, get, response, page_response = continuation_setup(page_index)
+    get.side_effect = [response, page_response]
+    result = fn('TEST', 10., 1000.)
+    assert get.call_count == 2
+    assert get.call_args_list[1].args[0] == 'https://data.sec.gov/submissions/CIK0000000001-submissions-001.json'
+    assert result['Insider Buy Count 180D'] == 0
+    assert result['Insider Net Shares 180D'] == 0
+    assert pd.isna(result['Insider Transactions % Est'])
+
+
+def test_actual_fetch_recovered_page_document_populates_existing_shared_fields():
+    page_index = {'form': ['4'], 'accessionNumber': ['1'],
+                  'primaryDocument': ['form4.xml'], 'filingDate': ['2026-09-25']}
+    fn, get, response, page_response = continuation_setup(page_index)
+    get.side_effect = [response, page_response, SimpleNamespace(ok=True, text=RAW_XML)]
+    result = fn('TEST', 10., 1000.)
+    assert get.call_count == 3
+    assert result['Insider Buy Count 180D'] == 1
+    assert result['Insider Sell Count 180D'] == 0
+    assert result['Insider Net Shares 180D'] == 10
+    assert result['Insider Net Value 180D'] == 50
+    assert result['Insider Transactions % Est'] == pytest.approx(10 / 90 * 100)
+
+
+def test_actual_fetch_duplicate_recent_and_page_accession_requests_xml_once():
+    index = {'form': ['4'], 'accessionNumber': ['1'],
+             'primaryDocument': ['form4.xml'], 'filingDate': ['2026-09-25']}
+    fn, get, response, page_response = continuation_setup(index, recent=index)
+    get.side_effect = [response, page_response, SimpleNamespace(ok=True, text=RAW_XML)]
+    result = fn('TEST', 10., 1000.)
+    assert get.call_count == 3
+    assert result['Insider Buy Count 180D'] == 1
+
+
+def test_actual_fetch_failed_continuation_keeps_recent_partial_aggregate_missing():
+    index = {'form': ['4'], 'accessionNumber': ['1'],
+             'primaryDocument': ['form4.xml'], 'filingDate': ['2026-09-25']}
+    fn, get, response, _ = continuation_setup(index, recent=index)
+    get.side_effect = [response, SimpleNamespace(ok=False)]
+    result = fn('TEST', 10., 1000.)
+    assert get.call_count == 2
+    assert pd.isna(result['Insider Buy Count 180D'])
+    assert pd.isna(result['Insider Net Value 180D'])
+    assert 'page request failed' in result['Insider Activity Flag']
+
+
+@pytest.mark.parametrize('clock_values,expected_requests', [
+    ([1., 1., 1., 22.], 1),  # Budget expired before continuation HTTP.
+    ([1., 1., 1., 1., 1., 22.], 2),  # HTTP/JSON consumed remaining budget.
+])
+def test_actual_fetch_page_deadline_never_turns_incomplete_history_into_zero(clock_values, expected_requests):
+    index = {'form': [], 'accessionNumber': [], 'primaryDocument': [], 'filingDate': []}
+    values = iter(clock_values)
+    fn, get, response, page_response = continuation_setup(index, clock=lambda: next(values))
+    get.side_effect = [response, page_response]
+    result = fn('TEST', 10., 1000.)
+    assert get.call_count == expected_requests
+    assert pd.isna(result['Insider Buy Count 180D'])
+    assert 'time budget' in result['Insider Activity Flag']
+
+
+def test_actual_fetch_budget_expiring_during_index_plan_does_not_create_verified_zero():
+    response = SimpleNamespace(ok=True, json=lambda: {'filings': {'recent': {}}})
+    values = iter([1., 1., 1., 22.])
+    fn, get = insider_function(lambda: next(values), response)
+    result = fn('TEST', 10., 1000.)
+    assert get.call_count == 1
+    assert pd.isna(result['Insider Buy Count 180D'])
+    assert 'time budget' in result['Insider Activity Flag']
+
+
+def block_insider_history_imports(monkeypatch):
+    """Simulate the documented single-cell Colab without repository modules."""
+    import builtins
+    real_import = builtins.__import__
+
+    def standalone_import(name, *args, **kwargs):
+        if name in {'insider_history', 'collectors.insider_history'}:
+            raise ImportError('No sibling collector modules in single-cell Colab')
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, '__import__', standalone_import)
+
+
+def test_standalone_colab_preserves_verified_recent_purchase_fields(monkeypatch):
+    block_insider_history_imports(monkeypatch)
+    result, get = fetch(['4'], [RAW_XML])
+    assert get.call_count == 2
+    assert result['Insider Buy Count 180D'] == 1
+    assert result['Insider Net Shares 180D'] == 10
+    assert result['Insider Net Value 180D'] == 50
+
+
+def test_standalone_colab_preserves_checked_empty_recent_history(monkeypatch):
+    block_insider_history_imports(monkeypatch)
+    result, get = fetch([], [])
+    assert get.call_count == 1
+    assert result['Insider Buy Count 180D'] == 0
+    assert result['Insider Net Shares 180D'] == 0
+
+
+def test_standalone_colab_rejects_overlapping_page_without_new_requests(monkeypatch):
+    block_insider_history_imports(monkeypatch)
+    index = {'form': ['4'], 'accessionNumber': ['1'],
+             'primaryDocument': ['form4.xml'], 'filingDate': ['2026-09-25']}
+    fn, get, response, _ = continuation_setup(index, recent=index)
+    get.side_effect = [response]
+    result = fn('TEST', 10., 1000.)
+    assert get.call_count == 1
+    assert pd.isna(result['Insider Buy Count 180D'])
+    assert 'older SEC submission page required' in result['Insider Activity Flag']
+
+
+def test_standalone_colab_does_not_guess_ambiguous_amendments(monkeypatch):
+    block_insider_history_imports(monkeypatch)
+    result, get = fetch(['4', '4/A'], [])
+    assert get.call_count == 1
+    assert pd.isna(result['Insider Buy Count 180D'])
+    assert 'original-line reconciliation' in result['Insider Activity Flag']

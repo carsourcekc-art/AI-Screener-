@@ -127,10 +127,10 @@ def test_actual_collector_cache_queue_rejects_changed_denominators():
     rows = [{'Yahoo Ticker': 'SAME', 'Insider Ownership': 10., 'Shares Outstanding': 100.},
             {'Yahoo Ticker': 'CHANGED', 'Insider Ownership': 10., 'Shares Outstanding': 200.},
             {'Yahoo Ticker': 'OLD_SCHEMA', 'Insider Ownership': 10., 'Shares Outstanding': 100.}]
-    records = {r['Yahoo Ticker']: {'target_date': '2026-10-07', 'schema_version': 5,
+    records = {r['Yahoo Ticker']: {'target_date': '2026-10-07', 'schema_version': 6,
                                   'input_basis': insider_input_basis(10, 100),
                                   'data': {'Yahoo Ticker': r['Yahoo Ticker']}} for r in rows}
-    records['OLD_SCHEMA']['schema_version'] = 4
+    records['OLD_SCHEMA']['schema_version'] = 5
     ns = {'result_df': pd.DataFrame(rows), 'load_pickle_file': lambda *args: records,
           'INSIDER_CACHE_FILE': None, 'TARGET_DATE_STR': '2026-10-07', 'pd': pd, 'np': np}
     exec(source[start:end], ns)

@@ -60,6 +60,28 @@ def mock_info(ns, info):
 
 
 class CollectorFields(unittest.TestCase):
+    def test_drawdowns_use_adjusted_history_before_invalid_ohlc_rows_are_dropped(self):
+        import pandas_market_calendars as mcal
+        ns = functions()
+        target = ns['TARGET_DATE']
+        sessions = mcal.get_calendar('NYSE').schedule(
+            start_date=(target-pd.Timedelta(days=400)).date(),
+            end_date=target.date()).index
+        ns['DRAWDOWN_SESSIONS'] = sessions
+        dates = sessions[-127:]
+        adjusted = np.full(127, 100.)
+        adjusted[-5] = 80.
+        frame = pd.DataFrame({'Open':100., 'High':101., 'Low':99.,
+                              'Close':100., 'Adj Close':adjusted, 'Volume':10000.}, index=dates)
+        # The adjusted close is the research input even when raw Close is flat.
+        frame.loc[dates[-5], 'Open'] = np.nan
+        result = ns['technical_snapshot'](frame, 'EXAMPLE')
+        for days in (20, 63, 126):
+            self.assertAlmostEqual(result[f'Maximum Drawdown ({days}D)'], -20.)
+        frame.loc[dates[-5], 'Adj Close'] = np.nan
+        result = ns['technical_snapshot'](frame, 'EXAMPLE')
+        self.assertTrue(pd.isna(result['Maximum Drawdown (20D)']))
+
     def test_average_dollar_volume_uses_daily_products_and_atr_percent(self):
         ns = functions()
         close = np.arange(1., 33.)
@@ -201,7 +223,10 @@ class CollectorFields(unittest.TestCase):
         parsed=ns['parse_news_items'](payload,'APPS','Digital Turbine, Inc.')
         self.assertEqual(len(parsed),2)
         self.assertTrue(all('Similarweb' not in title for _,title,_ in parsed))
-        ns['yf']=types.SimpleNamespace(Ticker=lambda symbol:types.SimpleNamespace(get_news=lambda **kwargs:payload))
+        ns['yf']=types.SimpleNamespace(
+            Ticker=lambda symbol:types.SimpleNamespace(get_news=lambda **kwargs:payload),
+            Search=lambda *args, **kwargs:types.SimpleNamespace(news=[], response={'news': []}),
+        )
         out=ns['fetch_recent_news']('APPS','Digital Turbine, Inc.')
         self.assertEqual(out['News Count Lookback'],2)
         self.assertTrue(out['News URL'].startswith('https://'))

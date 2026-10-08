@@ -1,3 +1,9 @@
+# Latest autonomous checkpoint — 2026-10-08 (integrated)
+
+Morning snapshot is absent; no Oct8 morning trigger was recorded at investigation. Scheduler retries/reporting are saved and passed CI; its push check explicitly reused immutable Oct7 evening output. Five agent workstreams completed tested implementation: shared news failure/status repair, bounded insider continuation history, three adjusted-close drawdowns, ratio cache recovery and run health. Full integrated local339 tests+31subtests;8 frozen prompts verified. Exact15 touched/additional outputs and remaining fresh-file checks: docs/AUTONOMOUS_PROGRESS_2026-10-08.md. No15-new-accuracy acceptance claim; all previously accepted fields stayclosed. Nextactionis one genuine new scheduled-output validation, not repeating old comparison/code fixes. Shared collector integrations were reviewed together; no ticker corrections, frozen filter changes or fabricated morning/history data.
+
+## Previous checkpoint history
+
 # Latest autonomous checkpoint — 2026-10-08
 
 User authorized independent agents and automatic continuation toward up to15 field outputs, preserving existing accepted fields and frozen strategies. Authoritative state remains docs/FIELD_WORK_QUEUE.md. Ratio cache recovery is saved; targeted42 tests+13subtests, full local242+27subtests, eight frozen prompts verified. News, insider history, run health and three derived drawdowns are in progress. No morning snapshot exists yet; do not claim CI skips create a fresh daily output.

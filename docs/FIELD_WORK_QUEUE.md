@@ -10,14 +10,23 @@ Statuses: **accepted** = adequate saved comparison for daily use; **implemented*
 
 All existing output columns remain retained, including source/status metadata and existing working technical/fundamental columns without a separate acceptance study. This file tracks the known repair/validation backlog, not a claim that every existing column has been independently validated.
 
-## Autonomous follow-through: Oct8
+## Latest autonomous work pass: implemented, awaiting one fresh output
 
-User authorized agents and autonomous batches targeting up to 15 useful field outputs. Completed fixes are saved independently; numerical acceptance remains separate from implementation. Do not repeat finished source repairs as open tasks.
+Five agents worked on separate owned modules/tests; root reviewed and integrated shared collector changes. Ratio recovery and scheduler health were saved independently; news/insider/drawdown changes were integrated together. Full local suite: **339 tests +31subtests**, eight frozen prompts verified, collector and dispatcher compile.
 
-- Ratio cache recovery completed: malformed input uses targeted refresh; unavailable tables clear stale LT metadata. 42 targeted tests +13 subtests; full local suite at this checkpoint 242 tests +27 subtests, eight frozen prompts preserved. Quick/LT precision remains deferred, next new LT population check pending.
-- Run health completed/tested (22 cases): local ET window gate, extra bounded cron retries, durable status records, snapshot-presence checks and health-only saving after failure. See BATCH_9_RUN_HEALTH_2026-10-08.md. Shared news failure/status repair, bounded insider history paging and three derived drawdowns are in final integration. Today's morning directory contains no snapshot; no Oct8 morning scheduled run was recorded at the investigation checkpoint. Older delayed schedules were observed to return success without collecting.
+| Group | Completed/tested | Next check |
+|---|---|---|
+| Run health | ET gate, bounded retry crons, durable collected/existing/skipped/failed records, missing-output failure and failure-only health commits | One real scheduled collection; GitHub can still omit all triggers |
+| News (four outputs) | News Status, News Count24H/Lookback and Daily Digest AI Status distinguish failed/partial/observed-empty feeds; preserved dated evidence; old same-session caches migrate once | New-file statuses and headline coverage; no daily grounded-AI expansion |
+| Insider history (eight count/share/value outputs) | At most two validated continuation indexes within existing issuer/stage/filing limits; accession dedup; fail incomplete history; schema6; standalone recent-history path preserved | New-file population; this is one coverage fix, not eight new accuracy acceptances; amendments remain later |
+| Three drawdowns | Maximum Drawdown(20D/63D/126D) from existing adjusted closes and complete sessions; no requests, no lookahead, missing inputs stay missing | New-file population and source checks |
+| Ratio cache | Malformed tables use targeted refresh; unavailable tables clear stale LT status/date/basis | New LT population check; Quick/LT precision remains later |
 
-See [BATCH_11_RATIOS_2026-10-08.md](BATCH_11_RATIOS_2026-10-08.md).
+See [AUTONOMOUS_PROGRESS_2026-10-08.md](AUTONOMOUS_PROGRESS_2026-10-08.md) for the exact15-output work pass and morning evidence. These are implemented process fixes/additions, not15 newly accepted numerical fields. All earlier accepted fields remain closed.
+
+Morning investigation: no Oct8 morning snapshot or recorded morning trigger at checkpoint. An older delayed morning schedule returned success after doing no work. The scheduler repair now records that distinction; Oct8 morning was not fabricated using afternoon prices. Scheduler CI run37826600608 succeeded (254tests+22subtests,8 frozen prompts) with explicit **existing Oct7 evening** status. Ratio commitb1298813dc3de36659bfefd18899bb4ebc577b70 passed both GitHub checks.
+
+**Next action:** inspect one genuinely new scheduled artifact for these15 outputs plus prior Average Dollar Volume(20D), ATR %, Institutional Transactions and archive/profile coverage. Keep original precision/source hard cases later until a new practical source/evidence appears. Do not recycle tested processes as unresolved code repairs or reopen accepted fields over small differences.
 
 ## Latest batch: three daily-use acceptances and shared news repair
 
@@ -33,7 +42,7 @@ Applied on main at `2ff3a44ceed54496acc5fd73a5ab8c7789f3fe04`; both GitHub check
 
 See [BATCH_8_RESULTS_2026-10-08.md](BATCH_8_RESULTS_2026-10-08.md) and its compact evidence file. These purpose-based acceptances follow Mike's approximate daily-use preference; do not promote them to exact Finviz equivalence or historical reconstruction.
 
-Next priority: bounded ownership/transaction source work plus one next-new-output check. Keep targeted AI news recovery active if current issuer articles remain missing. New drawdown additions are retained below and can wait while original fields are finished.
+Historical batch8 next step is superseded by the autonomous work pass above. Drawdowns are now implemented; remaining ownership/transaction precision and headline completeness require new evidence, not repetition of completed repairs.
 
 ## Previous batch: Quick Ratio and two debt/equity fields
 
