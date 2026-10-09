@@ -1,6 +1,18 @@
 # Field work queue
 
-Updated: 2026-10-08 UTC. This is the current queue; historical unresolved lists in the handoff do not override it.
+Updated: 2026-10-09 UTC. This is the current queue; historical unresolved lists in the handoff do not override it.
+
+## Current source batches — October 9
+
+Today's supplied Finviz reference is `109Smuni.csv`: 402 rows, 72 columns, SHA256 `6fc96771befdd1d59618ae90478968ca7358984aaeadd3acb8a79b4141bfd29e`. New source comparisons use this reference and explicitly check dates and price alignment; the older October 7 comparison is not current verification.
+
+Four parallel source batches are active: Quick Ratio / LT Debt/Equity; Insider Ownership / Institutional Ownership / Institutional Transactions; incremental SEC insider filing recovery; additional dated issuer news feeds. Each batch must save implementation, meaningful checks and actual source evidence separately from numerical acceptance. Existing accepted fields remain closed.
+
+**Trades is removed from the active backlog.** Current frozen strategies do not use daily market trade count. Preserve its column and existing behavior; do not spend further implementation time unless a strategy needs a defined count. A possible aggregate-count source is documented in [BATCH_18_LOW_VALUE_FIELDS_2026-10-09.md](BATCH_18_LOW_VALUE_FIELDS_2026-10-09.md); feasibility is not accuracy acceptance.
+
+Plugin news trials found useful headlines but also a ticker-tagged article about a different issuer. Ticker tags alone are insufficient. Daily source recovery should use bounded public feeds with issuer, publication time and canonical URL checks, without requiring a daily AI research pass.
+
+This section supersedes historical next-step lists below. The pending fresh daily-file check remains separate from these active source repairs.
 
 ## Rules and batch rhythm
 
@@ -120,7 +132,7 @@ Related safeguard (superseded by batch 5 schema **5**): insider cache schema **4
 | 2: ownership comparison | Insider Ownership; Institutional Ownership | Source comparability later; attribution complete. Saved comparisons 106/283 and 23/283 within 0.5 pp remain insufficient. Shares Outstanding and Float % are accepted in batch8 and removed from this recurring comparison queue. |
 | 3: institutional history | Institutional Transactions % Est; Institutional Transactions Source; new Basis/Status/Report Date/Holder Count/Retrieved At metadata | Shared process implemented/tested in batch 6. One next-new-output coverage check; total-ownership/source comparability later. No invented historical baseline or repeated identical comparison. |
 | 4: remaining ratios | Quick Ratio; Quick Ratio Source; Quick Ratio Period End; Quick Ratio Filed; LT Debt/Equity; LT Debt/Equity Source; related basis/date/status metadata | Shared process work completed in batch7. One next-new-output metadata/LT fallback check; Quick and LT source comparability later. Total Debt/Equity is accepted for broad daily screening in batch8 and removed from recurring repairs. |
-| 5: optional transaction count | Trades | Later. Dependable daily trade-count source required; rejected Alpaca candidate stays rejected until new evidence. |
+| 5: optional transaction count | Trades | Closed from active backlog as low value for current strategies. Column retained; reopen only for a specific strategy use and validated count definition. See batch18. |
 | 6: live news validation | Daily Digest; Daily Digest AI Status; News Evidence JSON; News Status | Implemented, next new scheduled output pending. Bounded Gemini chunking and current-candidate priority tested. Validate actual statuses/provider success; Oct7 old AI_INPUT_LIMIT is historical, not evidence new code failed. |
 | 7: headline completeness / targeted AI recovery | News Title / News URL / News Published At, corresponding 2/3 fields; News Time; News Count 24H; News Count Lookback; News Source Method | Active bounded source work. Shared legal-name alias defect implemented/tested in batch8; one new-output check. AI web search verified two current issuer releases; no daily automated AI search is enabled. Use dated, linked issuer evidence for limited targeted recovery; older Finviz headlines are not missing recent news. Provider-failure/no-news distinctions still need source evidence. |
 | 8: legacy routing | Existing WTTR/CRCT share-class and LFCR fiscal-transition branches | Later process generalization. These predate current batches; preserve working output while replacing named routing with evidenced general rules. |
