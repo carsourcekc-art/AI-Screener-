@@ -34,3 +34,24 @@ Saved implementation commit: `21fdf941204c987454054594d02b539b6667a927`. All 43 
 [Daily collection run37899409617](https://github.com/thedukeryan/AI-Screener-/actions/runs/37899409617) passed its code tests and frozen-prompt check and entered **Run screener**. At this checkpoint it is still collecting; the latest committed evening snapshot remains October 7. Fresh October 8 output and population are not yet verified. Code push requests the latest completed session, not a fabricated morning snapshot. The job saves descriptive coverage after a verified output and preserves failure health separately.
 
 Inspect the actual artifact and coverage report when this run finishes; never label a still-running collection, a reused file, or unit fixtures as new-file verification. This is a fresh-output operational check, not a reason to reopen the accepted ratio source work.
+
+## Work continued during the saved daily run
+
+Batches20/22 saved at `a6427bb56b9ecd4ea4bb031612ba9494fea1e4e6`;
+Quick Verification run37902133180 succeeded. The saved daily collection
+run37899409617 remains in progress at this checkpoint and uses the older
+21fdf implementation; it was not restarted or interrupted.
+
+Batch21 now integrates deterministic full-restatement reconciliation after
+complete index, exact linkage, scope and whole-window checks. Real historical
+family evidence and explicitly synthetic complete-window process tests are
+distinguished in the batch report. Actual current whole-issuer amendment
+coverage, partial corrections and complicated chains remain unresolved. No
+per-ticker fixes, extra daily AI calls or larger request/time budgets were added.
+
+Full local validation: **499 tests +31 subtests**, four changed production
+modules compile, and all eight frozen prompts verify unchanged. Actual collector
+tests check replacement once, preservation of unrelated originals, cached
+replay, and blank totals for partial or missing amendments. GitHub commit and
+workflow status follow after saving. Next population checks must use a new
+collection running the new code, rather than an immutable snapshot replay.

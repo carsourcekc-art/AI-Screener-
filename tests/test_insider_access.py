@@ -98,6 +98,23 @@ def test_namespaced_real_xml_is_verified():
     assert validate_ownership_xml(namespaced, CIK).findtext("issuer/issuerCik") == "0001341439"
 
 
+def test_expected_amendment_xml_can_be_cached_without_becoming_a_form4(tmp_path):
+    xml = Path('tests/fixtures/amendments_oct9/0001610717-26-000328.xml').read_text()
+    http = SimpleNamespace(get=Mock(return_value=response(xml)))
+    cache = InsiderDocumentCache(tmp_path, monotonic=lambda: 1)
+    kwargs = dict(http=http, headers={}, deadline=100, expected_form='4/A')
+    first = cache.fetch(1611115, '0001610717-26-000328', 'form4a.xml', **kwargs)
+    assert not first.from_cache
+    second = InsiderDocumentCache(tmp_path, monotonic=lambda: 1).fetch(
+        1611115, '0001610717-26-000328', 'form4a.xml', **kwargs)
+    assert second.from_cache
+    assert http.get.call_count == 1
+    with pytest.raises(InsiderDocumentError):
+        validate_ownership_xml(xml, 1611115)
+    with pytest.raises(InsiderDocumentError):
+        validate_ownership_xml(RAW, CIK, expected_form='4/A')
+
+
 @pytest.mark.parametrize("field,value", [
     ("accession", "000134143926000099"), ("cik", 1362468),
     ("url", "https://www.sec.gov/Archives/edgar/data/1341439/000134143926000099/form4.xml"),

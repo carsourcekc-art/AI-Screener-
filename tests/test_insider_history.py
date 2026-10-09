@@ -215,6 +215,14 @@ def test_larger_history_still_rejects_amendment_before_page_requests():
     loader.assert_not_called()
 
 
+def test_amendment_opt_in_only_plans_documents_and_still_checks_all_indexes():
+    result, loader = plan(index(['4', '4/A']), allow_amendments=True)
+    assert not result.reason and len(result.candidates) == 2
+    loader.assert_not_called()
+    result, loader = plan(index(['4/A']), [page()], Mock(side_effect=RuntimeError()), allow_amendments=True)
+    assert not result.candidates and 'request failed' in result.reason
+
+
 @pytest.mark.parametrize("missing", ["form", "accessionNumber", "primaryDocument", "filingDate"])
 def test_empty_recent_requires_all_arrays_to_verify_complete_empty_history(missing):
     recent = index()

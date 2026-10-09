@@ -180,3 +180,70 @@ def test_actual_collector_completes_25_filing_history_with_per_issuer_20_request
         else:
             assert pd.isna(result['Insider Buy Count 180D'])
             assert 'XML request limit' in result['Insider Activity Flag']
+
+
+def _amendment_collector(tmp_path, *, partial=False, missing=False):
+    """Synthetic complete index with three real SEC XMLs; not live issuer coverage."""
+    from collectors.insider_access import InsiderDocumentCache
+    from collectors.insider_amendments import reconcile_verified_history
+    fixture = Path('tests/fixtures/amendments_oct9')
+    accessions = ['0001610717-26-000328', '0001610717-26-000292', '0001610717-26-000291']
+    recent = {'form': ['4/A', '4', '4'], 'accessionNumber': accessions,
+              'primaryDocument': ['form4a.xml', 'form4.xml', 'form4.xml'],
+              'filingDate': ['2026-07-08', '2026-06-24', '2026-06-24']}
+    index = SimpleNamespace(ok=True, json=lambda: {'filings': {'files': [], 'recent': recent}})
+    documents = [(fixture / (a + '.xml')).read_text() for a in accessions]
+    if partial:
+        documents[0] = documents[0].replace('restates in its entirety', 'corrects selected lines in')
+    fn, get = insider_function(lambda: 1., index)
+    fn.__globals__.update({'TARGET_DATE_STR': '2026-07-08',
+                          'SEC_TICKER_MAP': {'TEST': {'SEC CIK': 1611115}},
+                          '_insider_amendment_resolver': reconcile_verified_history,
+                          '_insider_document_cache': InsiderDocumentCache(tmp_path, monotonic=lambda: 1.)})
+    get.side_effect = ([index, SimpleNamespace(ok=False)] if missing else
+                      [index] + [SimpleNamespace(ok=True, text=x) for x in documents])
+    return fn, get, documents
+
+
+def test_actual_collector_replaces_verified_full_restatement_once(tmp_path):
+    fn, get, documents = _amendment_collector(tmp_path)
+    result = fn('TEST', 10., 1000000.)
+    # Expected totals come only from effective sources, including the unrelated owner.
+    parse = fn.__globals__['_parse_form4_transactions']
+    effective = parse(documents[0], filing_date='2026-07-08', filing_accession='328')
+    effective += parse(documents[2], filing_date='2026-06-24', filing_accession='291')
+    expected = fn.__globals__['_summarize_form4_transactions'](
+        effective, pd.Timestamp('2026-07-08').date() - pd.Timedelta(days=180),
+        '2026-07-08', 10., 1000000.)
+    assert get.call_count == 4
+    assert result['Insider Sell Count 180D'] == expected['Insider Sell Count 180D'] == 2
+    assert result['Insider Sell Shares 180D'] == expected['Insider Sell Shares 180D']
+    assert result['Insider Sell Shares 180D'] < expected['Insider Sell Shares 180D'] + 17950
+    assert result['Insider Source'] == 'SEC Form 4; uniquely linked full restatements'
+    # Warm repeat validates cached XMLs without spending more document requests.
+    get.reset_mock()
+    get.side_effect = [SimpleNamespace(ok=True, json=lambda: {'filings': {'files': [], 'recent': {
+        'form': ['4/A', '4', '4'],
+        'accessionNumber': ['0001610717-26-000328', '0001610717-26-000292', '0001610717-26-000291'],
+        'primaryDocument': ['form4a.xml', 'form4.xml', 'form4.xml'],
+        'filingDate': ['2026-07-08', '2026-06-24', '2026-06-24']}}})]
+    again = fn('TEST', 10., 1000000.)
+    assert get.call_count == 1
+    assert again['Insider Sell Shares 180D'] == result['Insider Sell Shares 180D']
+
+
+def test_actual_collector_partial_restatement_rejects_entire_aggregate(tmp_path):
+    fn, get, _ = _amendment_collector(tmp_path, partial=True)
+    result = fn('TEST', 10., 1000000.)
+    assert get.call_count == 4
+    assert pd.isna(result['Insider Sell Count 180D'])
+    assert pd.isna(result['Insider Transactions % Est'])
+    assert 'amendment reconciliation' in result['Insider Activity Flag']
+
+
+def test_actual_collector_missing_amendment_rejects_entire_aggregate(tmp_path):
+    fn, get, _ = _amendment_collector(tmp_path, missing=True)
+    result = fn('TEST', 10., 1000000.)
+    assert get.call_count == 2
+    assert pd.isna(result['Insider Sell Count 180D'])
+    assert pd.isna(result['Insider Transactions % Est'])

@@ -69,7 +69,8 @@ def _index_candidates(index, start, end, seen):
 
 def form4_history_candidates(submission_filings, cutoff, target_date, cik,
                              load_page, *, max_pages=2,
-                             max_filings=DEFAULT_MAX_HISTORY_FILINGS):
+                             max_filings=DEFAULT_MAX_HISTORY_FILINGS,
+                             allow_amendments=False):
     """Merge recent and at most two overlapping continuation indexes.
 
     ``load_page(name)`` returns the continuation JSON object or raises. It must
@@ -96,7 +97,7 @@ def form4_history_candidates(submission_filings, cutoff, target_date, cik,
         return Form4History(reason=reason)
     # Already ambiguous/over-limit recent records cannot improve by spending
     # more page requests. Check those blockers before retrieving continuations.
-    if any(value[0][2] == "4/A" for value in seen.values()):
+    if not allow_amendments and any(value[0][2] == "4/A" for value in seen.values()):
         return Form4History(reason="SEC Form 4/A requires original-line reconciliation")
     if len(seen) > max_filings:
         return Form4History(reason="SEC Form 4 history exceeds filing limit")
@@ -151,7 +152,7 @@ def form4_history_candidates(submission_filings, cutoff, target_date, cik,
                 raise ValueError("Continuation records outside advertised page")
         except (ValueError, TypeError):
             return Form4History(reason="older SEC submission page dates inconsistent", pages_loaded=loaded)
-        if any(value[0][2] == "4/A" for value in seen.values()):
+        if not allow_amendments and any(value[0][2] == "4/A" for value in seen.values()):
             return Form4History(reason="SEC Form 4/A requires original-line reconciliation", pages_loaded=loaded)
         if len(seen) > max_filings:
             return Form4History(reason="SEC Form 4 history exceeds filing limit", pages_loaded=loaded)

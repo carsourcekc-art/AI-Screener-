@@ -1,0 +1,243 @@
+{
+  "as_of": "2026-10-09",
+  "status": "blocked_incomplete_amendment_chain_and_scope",
+  "runtime_code_changed": false,
+  "bounded_web_calls": 6,
+  "real_amendments_inspected": 3,
+  "real_original_candidates_inspected": 3,
+  "runtime_sec_requests": 0,
+  "cases_are_research_examples_not_ticker_overrides": true,
+  "original_candidates_are_not_uniqueness_proof": false,
+  "sources": [
+    {
+      "url": "https://www.sec.gov/files/form4.pdf",
+      "section": "General Instruction 9(a)-(c), March 2026 revision",
+      "refs": [
+        "turn65view0",
+        "turn66view3"
+      ],
+      "finding": "Amendments may add lines, amend selected complete lines, or change other matters through footnotes. Unchanged original lines are omitted for selected-line amendments."
+    },
+    {
+      "url": "https://www.sec.gov/info/edgar/ownershipxmltechspec-v3.pdf",
+      "section": "Historical Version 3, section 3.5 and Appendix C",
+      "refs": [
+        "turn67view0",
+        "turn68view2"
+      ],
+      "finding": "dateOfOriginalSubmission is typed as a date and maps to the date original filed. Historical specification is not asserted to be the current taxonomy."
+    },
+    {
+      "url": "https://www.sec.gov/files/info/edgar/specifications/ownershipxmltechspec.htm",
+      "section": "Version 5.2 index, February 2021",
+      "refs": [
+        "turn69view2"
+      ],
+      "finding": "Official later ownership taxonomy index inspected. Its linked compressed schema package was not downloaded in the bounded pass; no current-schema uniqueness claim is made."
+    }
+  ],
+  "cases": [
+    {
+      "issuer_cik": "1611115",
+      "ticker": "OMDA",
+      "reporting_owner": "Cook Steven L.",
+      "amendment_accession": "0001610717-26-000328",
+      "amendment_url": "https://www.sec.gov/Archives/edgar/data/1611115/000161071726000328/xslF345X06/form4a.xml",
+      "original_candidate_accession": "0001610717-26-000292",
+      "original_candidate_url": "https://www.sec.gov/Archives/edgar/data/1611115/000161071726000292/xslF345X06/form4.xml",
+      "original_date_identified_by_amendment": "2026-06-24",
+      "amendment_signature_date": "2026-07-08",
+      "source_full_restatement_declared": true,
+      "source_explicit_original_accession": null,
+      "source_refs": [
+        "turn66view0",
+        "turn69view0"
+      ],
+      "original_table_i_transactions": [
+        {
+          "date": "2026-06-22",
+          "code": "S",
+          "shares": 17950,
+          "price": "18.1278",
+          "shares_owned_following": 169259
+        }
+      ],
+      "amendment_table_i_transactions": [
+        {
+          "date": "2026-06-22",
+          "code": "M",
+          "shares": 6839,
+          "price": "8.01",
+          "shares_owned_following": 194048
+        },
+        {
+          "date": "2026-06-22",
+          "code": "M",
+          "shares": 11111,
+          "price": "7.68",
+          "shares_owned_following": 205159
+        },
+        {
+          "date": "2026-06-22",
+          "code": "S",
+          "shares": 17950,
+          "price": "18.1278",
+          "shares_owned_following": 187209
+        }
+      ],
+      "original_ps_sale_shares": 17950,
+      "amendment_ps_sale_shares": 17950,
+      "assessment": "Full replacement scope is declared. Follow-up complete-date enumeration and exact issuer/owner CIK/report-period XML matches prove the original link without an explicit accession; the competing original has a different owner CIK. Full amendment-chain and class-scope checks are still incomplete.",
+      "unique_original_link_proven_by_followup": true
+    },
+    {
+      "issuer_cik": "1050446",
+      "ticker": "MSTR",
+      "reporting_owner": "Kang Andrew",
+      "amendment_accession": "0001825170-26-000004",
+      "amendment_url": "https://www.sec.gov/Archives/edgar/data/1050446/000182517026000004/xslF345X06/ownership.xml",
+      "original_candidate_accession": "0001825170-26-000002",
+      "original_candidate_url": "https://www.sec.gov/Archives/edgar/data/1050446/000182517026000002/xslF345X06/ownership.xml",
+      "original_date_identified_by_amendment": "2026-05-20",
+      "amendment_signature_date": "2026-05-21",
+      "source_full_restatement_declared": false,
+      "source_explicit_original_accession": null,
+      "source_refs": [
+        "turn66view1",
+        "turn68view0"
+      ],
+      "original_table_i_transactions": [
+        {
+          "date": "2026-05-18",
+          "code": "M",
+          "shares": 12500,
+          "price": null,
+          "shares_owned_following": 39272
+        },
+        {
+          "date": "2026-05-19",
+          "code": "S",
+          "shares": 5597,
+          "price": "165.779",
+          "shares_owned_following": 33675
+        }
+      ],
+      "amendment_table_i_transactions": [
+        {
+          "date": "2026-05-19",
+          "code": "S",
+          "shares": 565,
+          "price": "163.98",
+          "shares_owned_following": 38707
+        },
+        {
+          "date": "2026-05-19",
+          "code": "S",
+          "shares": 5032,
+          "price": "165.981",
+          "shares_owned_following": 33675
+        }
+      ],
+      "original_ps_sale_shares": 5597,
+      "amendment_ps_sale_shares": 5597,
+      "assessment": "Price correction replaces one sale with two lines, while other original items remain unchanged. Replacing the whole original drops its exercise, derivative transaction and three preferred stock holdings. Adding both doubles the sales shares. Same numeric total does not prove filing or class-scope equivalence."
+    },
+    {
+      "issuer_cik": "2086587",
+      "ticker": "YSS",
+      "reporting_owner": "BlackRock Portfolio Management LLC",
+      "amendment_accession": "0002052113-26-000810",
+      "amendment_url": "https://www.sec.gov/Archives/edgar/data/2086587/000205211326000810/xslF345X06/primary_doc.xml",
+      "original_candidate_accession": "0002052113-26-000809",
+      "original_candidate_url": "https://www.sec.gov/Archives/edgar/data/2086587/000205211326000809/xslF345X03/primary_doc.xml",
+      "original_date_identified_by_amendment": "2026-08-06",
+      "amendment_signature_date": "2026-08-10",
+      "source_full_restatement_declared": false,
+      "source_explicit_original_accession": null,
+      "source_refs": [
+        "turn66view2",
+        "turn69view1"
+      ],
+      "original_table_i_transactions": [
+        {
+          "date": "2026-08-04",
+          "code": "S",
+          "shares": 77743,
+          "price": "15.02",
+          "shares_owned_following": 17515650
+        },
+        {
+          "date": "2026-08-04",
+          "code": "S",
+          "shares": 456310,
+          "price": "15.58",
+          "shares_owned_following": 17059340
+        },
+        {
+          "date": "2026-08-05",
+          "code": "S",
+          "shares": 116162,
+          "price": "13.49",
+          "shares_owned_following": 16943178
+        },
+        {
+          "date": "2026-08-05",
+          "code": "S",
+          "shares": 11784,
+          "price": "15.28",
+          "shares_owned_following": 16931394
+        }
+      ],
+      "amendment_table_i_transactions": [
+        {
+          "date": "2026-08-04",
+          "code": "S",
+          "shares": 78082,
+          "price": "15.02",
+          "shares_owned_following": 17515311
+        },
+        {
+          "date": "2026-08-04",
+          "code": "S",
+          "shares": 468476,
+          "price": "15.58",
+          "shares_owned_following": 17046835
+        },
+        {
+          "date": "2026-08-05",
+          "code": "S",
+          "shares": 116162,
+          "price": "13.49",
+          "shares_owned_following": 16930673
+        },
+        {
+          "date": "2026-08-05",
+          "code": "S",
+          "shares": 11884,
+          "price": "15.28",
+          "shares_owned_following": 16918789
+        }
+      ],
+      "original_ps_sale_shares": 661999,
+      "amendment_ps_sale_shares": 674604,
+      "sale_share_delta": 12605,
+      "assessment": "The filing describes omitted sales of 12505 and 100 shares, but reports changed grouped rows with changed quantities and includes a numerically unchanged sale row. This is not an add-only set of missing transactions. No full replacement declaration or explicit original accession was observed; adding both filings is unsafe."
+    }
+  ],
+  "rejected_approaches": [
+    "Linking by dateOfOriginalSubmission alone",
+    "Selecting a nearest filing accession or matching only issuer/date/reporter without explicit lineage",
+    "Adding original and amendment transactions",
+    "Replacing every original with the entire amendment",
+    "Matching transaction rows only by numerical P/S counts while ignoring class, owner and footnote scope",
+    "Using manual AI numerical reconciliation as an unattended collector fill"
+  ],
+  "next_requirements": [
+    "An explicit original accession OR complete checked original-date enumeration with exact issuer/owner CIK sets, period and relevant security identity, zero other matching originals, explicit full replacement scope and complete amendment-chain coverage.",
+    "Or a licensed runtime insider aggregate/API with documented amendment, duplicate-reporter, class and complete-window rules; connected plugin results alone do not supply GitHub Actions credentials",
+    "Manual reviewed filing reconciliation may produce evidence or a reviewed dataset; it does not resolve unattended collection."
+  ],
+  "followup_evidence": "batch21_insider_unique_link_probe_2026-10-09.json",
+  "manual_candidates_alone_are_not_uniqueness_proof": true,
+  "research_sec_requests": 4
+}

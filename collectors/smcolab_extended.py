@@ -5042,6 +5042,13 @@ except ImportError:
         InsiderDocumentCache = None
         InsiderDocumentRequestLimit = ()
 _insider_document_cache = InsiderDocumentCache(CACHE_DIR) if InsiderDocumentCache else None
+try:
+    from insider_amendments import reconcile_verified_history as _insider_amendment_resolver
+except ImportError:
+    try:
+        from collectors.insider_amendments import reconcile_verified_history as _insider_amendment_resolver
+    except ImportError:
+        _insider_amendment_resolver = None
 
 
 def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.nan):
@@ -5110,7 +5117,8 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                 from types import SimpleNamespace
 
                 def form4_history_candidates(submission_filings, cutoff, target_date,
-                                             cik, load_page, *, max_pages=2, max_filings=20):
+                                             cik, load_page, *, max_pages=2, max_filings=20,
+                                             allow_amendments=False):
                     # Single-cell Colab retains the verified recent-only path.
                     # Continuations stay explicitly unavailable without module.
                     def finish(reason="", candidates=()):
@@ -5152,7 +5160,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                                 return finish("conflicting duplicate SEC accession")
                             seen.setdefault(key, (signature, (filed.date(), accession, doc, form)))
                         candidates = tuple(sorted((value[1] for value in seen.values()), reverse=True))
-                        if any(row[3] == "4/A" for row in candidates):
+                        if not allow_amendments and any(row[3] == "4/A" for row in candidates):
                             return finish("SEC Form 4/A requires original-line reconciliation")
                         if len(candidates) > max_filings:
                             return finish("SEC Form 4 history exceeds filing limit")
@@ -5175,10 +5183,13 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                 raise TimeoutError("SEC issuer time budget")
             return payload
 
+        amendment_resolver = globals().get("_insider_amendment_resolver")
+        allow_amendments = amendment_resolver is not None and submission_filings.get("files") == []
         history = form4_history_candidates(
             submission_filings, cutoff, pd.Timestamp(TARGET_DATE_STR).date(),
             cik, load_submission_page, max_pages=2,
             max_filings=globals().get("INSIDER_MAX_FORM4_HISTORY_FILINGS", 150),
+            allow_amendments=allow_amendments,
         )
         if history.reason:
             result["Insider Activity Flag"] = "Not Verified (" + history.reason + ")"
@@ -5202,6 +5213,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
             return result
 
         transactions = []
+        filing_documents = {}
         new_xml_requests = 0
         for filing_date_obj, accession, doc, form in candidates:
             if time.monotonic() >= issuer_deadline:
@@ -5224,6 +5236,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                         cik, accession, doc, http=requests, headers=SEC_HEADERS,
                         deadline=issuer_deadline, request_timeout=10.0,
                         allow_network=new_xml_requests < INSIDER_MAX_FORM4_FILINGS,
+                        expected_form=str(form).strip(),
                     )
                     filing_text = document.text
                     document_from_cache = document.from_cache
@@ -5251,14 +5264,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                             and filing_root.find("derivativeTable") is None):
                         result["Insider Activity Flag"] = "Not Verified (ownership transaction tables unavailable)"
                         return result
-                    transactions.extend(
-                        _parse_form4_transactions(
-                            filing_text,
-                            filing_date=filing_date_obj.isoformat(),
-                            filing_accession=accession,
-                            is_amendment=str(form).strip() == "4/A",
-                        )
-                    )
+                    filing_documents[accession] = filing_text
             except Exception as exc:
                 request_limited = isinstance(exc, globals().get("InsiderDocumentRequestLimit", ()))
                 reason = "XML request limit" if request_limited else "filing request failed"
@@ -5267,9 +5273,38 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
             if not document_from_cache:
                 time.sleep(0.10)
 
+        has_amendments = any(str(row[3]).strip() == "4/A" for row in candidates)
+        if has_amendments:
+            if time.monotonic() >= issuer_deadline:
+                result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; time budget)"
+                return result
+            resolution = amendment_resolver(
+                submission_filings, filing_documents, candidates, cik,
+                TARGET_DATE_STR, cutoff=cutoff.isoformat(),
+            )
+            if resolution.reason:
+                result["Insider Activity Flag"] = "Not Verified (SEC amendment reconciliation: " + resolution.reason + ")"
+                return result
+            effective = [(r.filed, r.accession, r.xml) for r in resolution.records]
+        else:
+            effective = [(filed, accession, filing_documents[accession])
+                         for filed, accession, doc, form in candidates]
+        for filed, accession, xml in effective:
+            if time.monotonic() >= issuer_deadline:
+                result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; time budget)"
+                return result
+            transactions.extend(_parse_form4_transactions(
+                xml, filing_date=filed.isoformat(), filing_accession=accession,
+                is_amendment=False,  # amendments enter only after complete verified replacement
+            ))
+        if time.monotonic() >= issuer_deadline:
+            result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; time budget)"
+            return result
         result.update(_summarize_form4_transactions(
             transactions, cutoff, TARGET_DATE_STR, ownership_pct, shares_out
         ))
+        if has_amendments:
+            result["Insider Source"] = "SEC Form 4; uniquely linked full restatements"
 
     except Exception:
         pass

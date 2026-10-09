@@ -59,7 +59,7 @@ def document_identity(cik, accession, document):
     return issuer, cleaned, raw, url
 
 
-def validate_ownership_xml(xml_text, cik):
+def validate_ownership_xml(xml_text, cik, *, expected_form="4"):
     """Require issuer identity, unamended Form 4, and ownership tables.
 
     SEC Form 4 XML need not contain its accession. That identity comes from the
@@ -80,7 +80,10 @@ def validate_ownership_xml(xml_text, cik):
     actual_cik = (root.findtext("issuer/issuerCik") or "").strip()
     if not actual_cik.isdigit() or int(actual_cik) != int(cik):
         raise InsiderDocumentError("SEC ownership XML issuer CIK mismatch or unavailable")
-    if (root.findtext("documentType") or "").strip() != "4":
+    if expected_form not in {"4", "4/A"}:
+        raise InsiderDocumentError("unsupported SEC ownership document type")
+    actual_form = (root.findtext("documentType") or "").strip()
+    if actual_form != expected_form:
         raise InsiderDocumentError("SEC Form 4/A or document type requires reconciliation")
     if root.find("nonDerivativeTable") is None and root.find("derivativeTable") is None:
         raise InsiderDocumentError("ownership transaction tables unavailable")
@@ -127,7 +130,7 @@ class InsiderDocumentCache:
         except OSError:
             pass
 
-    def _read(self, identity):
+    def _read(self, identity, expected_form):
         path = self._path(identity)
         try:
             if path.stat().st_size > MAX_DOCUMENT_BYTES * 2:
@@ -150,7 +153,7 @@ class InsiderDocumentCache:
                 raise ValueError("cache XML type invalid")
             if hashlib.sha256(xml_text.encode()).hexdigest() != record["sha256"]:
                 raise ValueError("cache digest mismatch")
-            validate_ownership_xml(xml_text, issuer)
+            validate_ownership_xml(xml_text, issuer, expected_form=expected_form)
             self.cache_hits += 1
             return InsiderDocument(xml_text, url, True)
         except (OSError, ValueError, TypeError, KeyError, OverflowError):
@@ -212,7 +215,7 @@ class InsiderDocumentCache:
             count -= 1
 
     def fetch(self, cik, accession, document, *, http, headers, deadline,
-              request_timeout=10.0, allow_network=True):
+              request_timeout=10.0, allow_network=True, expected_form="4"):
         """Return one verified document, with at most one bounded HTTP request.
 
         ``http`` may be requests or a Session. A validated late response is saved
@@ -224,9 +227,11 @@ class InsiderDocumentCache:
         suitable for that allowance when multiple issuer workers run together.
         """
         identity = document_identity(cik, accession, document)
+        if expected_form not in {"4", "4/A"}:
+            raise InsiderDocumentError("unsupported SEC ownership document type")
         if self.monotonic() >= deadline:
             raise TimeoutError("SEC issuer time budget")
-        cached = self._read(identity)
+        cached = self._read(identity, expected_form)
         if cached is not None:
             if self.monotonic() >= deadline:
                 raise TimeoutError("SEC issuer time budget")
@@ -247,7 +252,7 @@ class InsiderDocumentCache:
         if isinstance(response_url, str) and response_url != identity[3]:
             raise InsiderDocumentError("SEC filing response accession URL mismatch")
         xml_text = response.text
-        validate_ownership_xml(xml_text, identity[0])
+        validate_ownership_xml(xml_text, identity[0], expected_form=expected_form)
         self._save(identity, xml_text)
         if self.monotonic() >= deadline:
             raise TimeoutError("SEC issuer time budget")

@@ -1,0 +1,126 @@
+{
+  "research_asof": "2026-10-09",
+  "fixture_cutoff": "2026-07-08",
+  "xml_requests": 11,
+  "elapsed_seconds": 8.465,
+  "requests": [
+    {
+      "accession": "0001610717-26-000335",
+      "url": "https://www.sec.gov/Archives/edgar/data/1611115/000161071726000335/form4a.xml",
+      "status": 200,
+      "bytes": 24288,
+      "elapsed": 4.677
+    },
+    {
+      "accession": "0001610717-26-000334",
+      "url": "https://www.sec.gov/Archives/edgar/data/1611115/000161071726000334/form4a.xml",
+      "status": 200,
+      "bytes": 12856,
+      "elapsed": 4.593
+    },
+    {
+      "accession": "0001610717-26-000333",
+      "url": "https://www.sec.gov/Archives/edgar/data/1611115/000161071726000333/form4a.xml",
+      "status": 200,
+      "bytes": 8407,
+      "elapsed": 4.775
+    },
+    {
+      "accession": "0001610717-26-000332",
+      "url": "https://www.sec.gov/Archives/edgar/data/1611115/000161071726000332/form4a.xml",
+      "status": 200,
+      "bytes": 7949,
+      "elapsed": 4.616
+    },
+    {
+      "accession": "0001610717-26-000331",
+      "url": "https://www.sec.gov/Archives/edgar/data/1611115/000161071726000331/form4a.xml",
+      "status": 200,
+      "bytes": 8407,
+      "elapsed": 4.654
+    },
+    {
+      "accession": "0001610717-26-000330",
+      "url": "https://www.sec.gov/Archives/edgar/data/1611115/000161071726000330/form4a.xml",
+      "status": 200,
+      "bytes": 16841,
+      "elapsed": 4.743
+    },
+    {
+      "accession": "0001610717-26-000329",
+      "url": "https://www.sec.gov/Archives/edgar/data/1611115/000161071726000329/form4a.xml",
+      "status": 200,
+      "bytes": 13712,
+      "elapsed": 3.73
+    },
+    {
+      "accession": "0001610717-26-000328",
+      "url": "https://www.sec.gov/Archives/edgar/data/1611115/000161071726000328/form4a.xml",
+      "status": 200,
+      "bytes": 12151,
+      "elapsed": 3.838
+    },
+    {
+      "accession": "0001610717-26-000295",
+      "url": "https://www.sec.gov/Archives/edgar/data/1611115/000161071726000295/form4.xml",
+      "status": 200,
+      "bytes": 4182,
+      "elapsed": 3.764
+    },
+    {
+      "accession": "0001610717-26-000292",
+      "url": "https://www.sec.gov/Archives/edgar/data/1611115/000161071726000292/form4.xml",
+      "status": 200,
+      "bytes": 3637,
+      "elapsed": 3.719
+    },
+    {
+      "accession": "0001610717-26-000291",
+      "url": "https://www.sec.gov/Archives/edgar/data/1611115/000161071726000291/form4.xml",
+      "status": 200,
+      "bytes": 3170,
+      "elapsed": 3.611
+    }
+  ],
+  "index_requests": 1,
+  "total_requests": 12,
+  "max_concurrent_xml_requests": 6,
+  "index_url": "https://data.sec.gov/submissions/CIK0001611115.json",
+  "fixture_sha256": {
+    "0001610717-26-000292.xml": "858952a3baac911e919fb69c7ab027dce84366ef5506d639d5adbddcde5e4467",
+    "0001610717-26-000334.xml": "5f88ac18fb22c8e384543b0a3982fff4e5a5386d8852ab1c6508862ed6eeb61b",
+    "0001610717-26-000329.xml": "c930f8585891a63ccbc44ddc1c7e574ea5a086f2b23a639e1b87d2f93777803a",
+    "0001610717-26-000333.xml": "64427591f5f5bc4d55bde30b321252bf63f32da573d34ea75f4e60bf149da9a3",
+    "0001610717-26-000295.xml": "a75a6798b28a11433eccb974dd3a72ea846184a828f336071790fdc3fb70a0e1",
+    "0001610717-26-000291.xml": "cf5c2a433c77c74e2e146d5959265b35888c58c3bcd9251a8cfe507c70dbf572",
+    "0001610717-26-000328.xml": "5988de5c9dc4bd2c40f3b50a2f82886283aed2d6db4a1c312a34d3f123c9c575",
+    "0001610717-26-000331.xml": "119573ec400333b5843e495f15673700c68fefae456eab4fb0ef095738e50df5",
+    "0001610717-26-000332.xml": "3d585276de9b2b425c119f440ed4ed832a2cfe7b312b40f802566a39aeaa7e56",
+    "0001610717-26-000335.xml": "1c0743cbca5b398a32e327622f0bc30285145c1d0ede35b933d8c720028a57b2",
+    "0001610717-26-000330.xml": "00d653efbb254d8e0c0a2a0b4c4faa66893c9b30d105f3c99ae84b087f1ca6c4",
+    "issuer_submissions.json": "d602ee596a82ca4b0dc6291f262f74d48781514bfa0e4bc8deb1bebf8a58ebd4"
+  },
+  "validated_family_result": {
+    "original_accession": "0001610717-26-000292",
+    "effective_accession": "0001610717-26-000328",
+    "replaced_accessions": [
+      "0001610717-26-000292"
+    ],
+    "as_of": "2026-07-08",
+    "index_amendments_examined_from_original_date": 9,
+    "source_xml_preserved_exactly": true,
+    "whole_issuer_window_claimed": false,
+    "current_cutoff": "2026-10-09",
+    "current_result_reason": "missing or oversized XML"
+  },
+  "tests_passed": 30,
+  "runtime_integration": false,
+  "whole_window_verification": {
+    "synthetic_index_with_real_xml_triplet_passes": true,
+    "synthetic_positive_is_not_live_window_coverage": true,
+    "actual_historical_window_eligible_records": 24,
+    "actual_historical_window_complete_aggregate_claimed": false,
+    "actual_historical_window_rejected": true,
+    "all_amendments_must_be_consumed_once": true
+  }
+}
