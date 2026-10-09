@@ -20,14 +20,40 @@ The ratio source acceptance is based on a current, date-aligned capture. New pro
 
 **Institutional Transactions % Est** is retained as the existing dated holder-sample estimate but moved out of active precision work. No frozen strategy uses it, and tested sources cannot reconstruct complete current/prior aggregate ownership. Reopen when a strategy needs it or a verified general source becomes available. Its values, metadata and column are preserved.
 
-## Operational follow-through
+## Latest runtime repair — batches23/24
 
-Delayed automatic evening triggers may recover until 23:59 ET on the same completed trading date, with actual capture timestamps. Cron intent prevents a delayed evening event from becoming morning. Morning timing stays unchanged. Immutable snapshots are preserved; no missing morning file is fabricated.
+The October8 daily file was genuinely collected and saved:375 rows. Quick Ratio
+has358 values; LT Debt/Equity345. Maximum Drawdown20D/63D, Average Dollar Volume20D
+and ATR% have375 values; Drawdown126D has372. These are population checks, not
+new accuracy claims. Insider aggregates and all six five-year outputs were blank.
 
-The next actual collection must check ratio selection, insider counts/source flags, headline recovery, the previously added drawdowns, Average Dollar Volume (20D), and ATR %. A reused October 7 file cannot verify these changes. Descriptive coverage reports already run automatically.
+Every current ticker appears in the original job's Yahoo rate-limit failures;
+3297 archive tickers succeeded later. Batch23 adds one limited late retry for
+missing current five-year histories, preserving exact dates and existing values.
+The actual collector→archive→daily CSV process passes offline verification. A
+new25-symbol live check was still rate-limited and recovered zero; availability
+and next-new-file coverage remain open. Definitions stay accepted.
 
-Saved implementation: `21fdf941204c987454054594d02b539b6667a927`. GitHub quick verification passed **443 tests +31 subtests** and a bounded live source check. [New daily collection](https://github.com/thedukeryan/AI-Screener-/actions/runs/37899409617) passed code/prompt checks and is collecting at this checkpoint; fresh output is not yet verified.
+Batch23 also rejects malformed fresh CIK caches, retries unknown/failed insider
+aggregates, preserves verified data and promotes fresh statuses over old failed
+placeholders. Mapping, HTTP, JSON and processing failures have distinct flags.
+The original375 generic insider failures were not enough to identify their root
+cause. Three bounded SEC checks succeeded locally; a new GitHub-runner probe
+will distinguish actual runner access. No numerical insider fill is claimed.
 
-While that run collects its saved version, batches20/22 passed **464 local tests +31 subtests**, compile checks and eight unchanged frozen prompts. Aggregate cache schema7 requires the new complete-index rules; immutable document-cache schema1 remains reusable. The running job is unaffected and cannot verify later changes; their population check belongs to the next collection using those changes.
+Queued run37903551470 failed while saving a second October8 capture from an old
+checkout; the first saved outputs remain intact. Batch24 fast-forwards to latest
+saved main before gating/collection, records the actual source SHA and reuses
+published immutable outputs. Startup divergence and final conflicts remain
+refused. No archived snapshot is overwritten.
 
-Evidence and tests: batches 14–19 and [AUTONOMOUS_PROGRESS_2026-10-09.md](AUTONOMOUS_PROGRESS_2026-10-09.md). No additional daily GPT research is required by these changes.
+Full local validation:550 tests+31subtests, changed Python compiles and all eight
+frozen prompts unchanged. Save/remote verification checkpoints follow. A replay
+of October8 cannot verify new-code population; inspect the next genuinely new
+collection. Total Debt/Equity missing coverage (241/375) remains an operational
+follow-up without reopening accepted source accuracy. Ownership accuracy and
+headline coverage keep their existing source work; accepted fields stay closed.
+
+See BATCH_23_RUNTIME_RECOVERY_2026-10-09.md,
+BATCH_24_QUEUED_OUTPUT_REUSE_2026-10-09.md and
+FIELD_STATUS_FRESH_RUN_2026-10-09.md for the exact field list and evidence.

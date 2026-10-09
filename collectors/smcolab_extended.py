@@ -2793,6 +2793,25 @@ def load_sec_ticker_map():
         return {}
 
 
+def sec_ticker_map_is_valid(data):
+    """A recent timestamp cannot make an empty or malformed identity map usable."""
+    if not isinstance(data, dict) or not data:
+        return False
+    for ticker, record in data.items():
+        if not isinstance(ticker, str) or not ticker.strip() or not isinstance(record, dict):
+            return False
+        value = record.get("SEC CIK")
+        if isinstance(value, (bool, np.bool_)):
+            return False
+        try:
+            cik = int(value)
+            if cik <= 0 or cik >= 10**10 or cik != float(value):
+                return False
+        except (TypeError, ValueError, OverflowError):
+            return False
+    return True
+
+
 sec_ticker_map_cache = load_pickle_file(
     SEC_TICKER_MAP_CACHE_FILE,
     {},
@@ -2800,6 +2819,7 @@ sec_ticker_map_cache = load_pickle_file(
 
 if (
     USE_SEC_FALLBACK and
+    sec_ticker_map_is_valid(sec_ticker_map_cache.get("data") if isinstance(sec_ticker_map_cache, dict) else None) and
     cache_record_is_fresh(
         sec_ticker_map_cache,
         CACHE_SEC_DAYS,
@@ -5089,19 +5109,34 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
 
     sec_lookup = SEC_TICKER_MAP.get(output_symbol(symbol))
     if not sec_lookup:
+        result["Insider Activity Flag"] = "Not Verified (SEC ticker mapping unavailable)"
         return result
-
     try:
         cik = int(sec_lookup["SEC CIK"])
+        if cik <= 0:
+            raise ValueError("invalid CIK")
+    except (KeyError, TypeError, ValueError, OverflowError):
+        result["Insider Activity Flag"] = "Not Verified (invalid CIK mapping)"
+        return result
+    try:
         response = requests.get(
             f"https://data.sec.gov/submissions/CIK{cik:010d}.json",
             headers=SEC_HEADERS,
             timeout=min(10.0, max(0.1, issuer_deadline - time.monotonic())),
         )
         if not response.ok:
+            result["Insider Activity Flag"] = (
+                "Not Verified (submission index HTTP " + str(getattr(response, "status_code", "unknown")) + ")"
+            )
             return result
-
         submission_filings = response.json().get("filings", {})
+    except Exception as exc:
+        result["Insider Activity Flag"] = (
+            "Not Verified (submission index unavailable: " + type(exc).__name__ + ")"
+        )
+        return result
+
+    try:
 
         cutoff = (
             pd.Timestamp(TARGET_DATE_STR) -
@@ -5306,8 +5341,10 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
         if has_amendments:
             result["Insider Source"] = "SEC Form 4; uniquely linked full restatements"
 
-    except Exception:
-        pass
+    except Exception as exc:
+        result["Insider Activity Flag"] = (
+            "Not Verified (SEC processing unavailable: " + type(exc).__name__ + ")"
+        )
 
     return result
 
@@ -5357,7 +5394,13 @@ for _, row in result_df.iterrows():
             row.get("Insider Ownership"), row.get("Shares Outstanding")
         ) and
         isinstance(record.get("data"), dict) and
-        not str(record["data"].get("Insider Activity Flag", "Not Verified")).startswith("Not Verified")
+        (
+            str(record["data"].get("Insider Activity Flag", "")).startswith((
+                "No Form 4 filings", "No non-derivative P/S transactions", "Verified P/S counts"
+            )) or str(record["data"].get("Insider Activity Flag", "")) in {
+                "Net Insider Buying", "Net Insider Selling", "Mixed/Flat Insider Activity"
+            }
+        )
     ):
         insider_rows.append(dict(record["data"]))
     else:
@@ -5425,6 +5468,14 @@ if insider_rows:
     for column in insider_columns:
         sec_column = f"{column} SECInsider"
         if sec_column in result_df.columns:
+            if column == "Insider Activity Flag":
+                _prior_flag = result_df[column].fillna("").astype(str)
+                _failed_flag = (
+                    _prior_flag.str.startswith("Not Verified") |
+                    _prior_flag.isin(["", "Insider Data Unavailable"])
+                )
+                _promote_flag = _failed_flag & result_df[sec_column].notna()
+                result_df.loc[_promote_flag, column] = result_df.loc[_promote_flag, sec_column]
             result_df[column] = result_df[column].where(
                 result_df[column].notna(),
                 result_df[sec_column],
@@ -5948,6 +5999,25 @@ if missing_all_time:
 
             # Preserve completed batches if a later request fails.
             save_pickle_file(FIVE_YEAR_CACHE_FILE, all_time_cache)
+
+# Current candidates that hit provider rate limits early get one bounded late pass.
+# Existing values and the exact five-year/session definition remain unchanged.
+try:
+    from five_year_recovery import recover_priority_histories
+except ImportError:
+    try:
+        from collectors.five_year_recovery import recover_priority_histories
+    except ImportError:
+        recover_priority_histories = None
+if recover_priority_histories is not None and missing_all_time:
+    _five_year_recovery = recover_priority_histories(
+        result_df, all_time_cache, TARGET_DATE, archive_capture=ARCHIVE_CAPTURE,
+        fetch_batch=fetch_all_time_batch, extract_frame=_extract_symbol_frame,
+        calculate_extremes=five_year_extremes,
+        save_cache=lambda cache: save_pickle_file(FIVE_YEAR_CACHE_FILE, cache),
+        updated_at=utc_now_iso,
+    )
+    print("Five-year current-profile recovery:", _five_year_recovery, flush=True)
 
 all_time_rows = []
 for _, row in result_df.iterrows():

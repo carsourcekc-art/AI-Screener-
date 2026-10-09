@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-10-09T16:56:09.131649+00:00",
+  "request_limit": 3,
+  "budget_seconds": 20.0,
+  "diagnostic_only": true,
+  "probes": [
+    {
+      "kind": "submission_index",
+      "cik": 903651,
+      "url": "https://data.sec.gov/submissions/CIK0000903651.json",
+      "http_status": 200,
+      "result": "verified_index",
+      "elapsed_seconds": 4.873
+    },
+    {
+      "kind": "submission_index",
+      "cik": 1611115,
+      "url": "https://data.sec.gov/submissions/CIK0001611115.json",
+      "http_status": 200,
+      "result": "verified_index",
+      "elapsed_seconds": 3.232
+    },
+    {
+      "kind": "ownership_xml",
+      "cik": 1611115,
+      "url": "https://www.sec.gov/Archives/edgar/data/1611115/000161071726000292/form4.xml",
+      "http_status": 200,
+      "result": "verified_xml",
+      "elapsed_seconds": 2.98
+    }
+  ]
+}

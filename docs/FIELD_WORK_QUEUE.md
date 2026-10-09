@@ -1,5 +1,12 @@
 # Field work queue
 
+Latest follow-through: batches23/24 fix bounded current-five-year retries,
+malformed insider identity caches, failed aggregate reuse, hidden failure flags
+and queued duplicate-day collection.550 tests+31subtests pass. Yahoo live retry
+still failed25/25; GitHub SEC access awaits the new probe. Current short authority:
+FIELD_STATUS_CURRENT.md. Older batch notes below are historical and do not
+reopen accepted ratios or five-year definitions.
+
 Updated: 2026-10-09 UTC. This is the current queue; historical unresolved lists in the handoff do not override it.
 
 ## Current source batches — October 9

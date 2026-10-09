@@ -55,3 +55,20 @@ tests check replacement once, preservation of unrelated originals, cached
 replay, and blank totals for partial or missing amendments. GitHub commit and
 workflow status follow after saving. Next population checks must use a new
 collection running the new code, rather than an immutable snapshot replay.
+
+## Batches23/24: fresh-file failure repairs
+
+Original run37899409617 completed and saved a genuinely new375-row October8
+file. Its current five-year tickers all hit logged Yahoo rate limits while3297
+archive tickers succeeded; bounded late current retry is implemented. A live
+25-symbol check remains rate-limited with zero recovery. Do not call availability
+solved. Insider current aggregates are all blank; precise failure flags and three
+new shared cache/merge safeguards are implemented. Local SEC probes verified two
+indices and one XML; GitHub's environment is checked separately.
+
+Queued run37903551470 recollected from an old checkout and failed final output
+rebase; original files remain intact. Startup now refreshes main before any
+gate or collection and records actual source SHA. Real Git tests prove snapshot
+reuse and conflict refusal. Full local550 tests+31subtests, compile and eight
+frozen prompts pass. Code/source fixes are separate from the next-new-file
+population check; source access problems and ownership/news work remain open.

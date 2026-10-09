@@ -41,6 +41,20 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Refresh latest saved code and immutable outputs
+        id: refresh
+        run: |
+          set -euo pipefail
+          # Queued triggers can predate a preceding run's saved snapshots.
+          # Refresh before any date checks, scoring, or collection.
+          git fetch origin main
+          git merge --ff-only origin/main
+          actual_sha=$(git rev-parse HEAD)
+          echo "collection_sha=${actual_sha}" >> "$GITHUB_OUTPUT"
+          echo "Collection checkout: ${actual_sha}"
+          echo "Collection checkout: \`${actual_sha}\` (latest saved main before collection)." >> "$GITHUB_STEP_SUMMARY"
       - name: Check actual collection window
         id: window
         env:

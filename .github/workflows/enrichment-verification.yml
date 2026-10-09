@@ -7,6 +7,7 @@ on:
       - tests/test_field_enrichment.py
       - tests/fixtures/enrichment_samples.json
       - scripts/verify_field_enrichment.py
+      - scripts/verify_sec_access.py
       - .github/workflows/enrichment-verification.yml
   workflow_dispatch:
 permissions:
@@ -31,6 +32,11 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: timeout 150s python scripts/verify_field_enrichment.py
+      - name: Bounded SEC access check
+        if: always()
+        env:
+          SEC_CONTACT_EMAIL: michaelmt8665@gmail.com
+        run: timeout 25s python scripts/verify_sec_access.py --output outputs/enrichment-verification/sec_access.json
       - name: Save comparison, sample output and source evidence
         if: always()
         uses: actions/upload-artifact@v4
