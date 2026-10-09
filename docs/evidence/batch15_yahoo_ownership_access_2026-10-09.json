@@ -1,0 +1,38 @@
+{
+  "retrieved_date": "2026-10-09",
+  "method": "yfinance.Ticker(ticker).info followed by major_holders only if info succeeds",
+  "observations": [
+    {
+      "ticker": "CVCO",
+      "status": "YFRateLimitError",
+      "message": "Too Many Requests. Rate limited. Try after a while.",
+      "new_ownership_values_obtained": false
+    },
+    {
+      "ticker": "ROG",
+      "status": "YFRateLimitError",
+      "message": "Too Many Requests. Rate limited. Try after a while.",
+      "new_ownership_values_obtained": false
+    },
+    {
+      "ticker": "SCSC",
+      "status": "YFRateLimitError",
+      "message": "Too Many Requests. Rate limited. Try after a while.",
+      "new_ownership_values_obtained": false
+    },
+    {
+      "ticker": "OSUR",
+      "status": "YFRateLimitError",
+      "message": "Too Many Requests. Rate limited. Try after a while.",
+      "new_ownership_values_obtained": false
+    },
+    {
+      "ticker": "FTK",
+      "status": "YFRateLimitError",
+      "message": "Too Many Requests. Rate limited. Try after a while.",
+      "new_ownership_values_obtained": false
+    }
+  ],
+  "upstream_message": "Crumb fetch rate-limited (HTTP 429), continuing without crumb",
+  "note": "Captured from actual console responses, not raw HTTP response archive."
+}

@@ -1,0 +1,181 @@
+{
+  "request": {
+    "url": "https://scanner.tradingview.com/america/scan",
+    "payload": {
+      "symbols": {
+        "tickers": [
+          "NASDAQ:AAPL",
+          "NASDAQ:NVDA",
+          "NASDAQ:MSFT",
+          "NASDAQ:COST",
+          "NYSE:CAT",
+          "NYSE:KO",
+          "NYSE:JPM",
+          "NYSE:XOM"
+        ]
+      },
+      "columns": [
+        "name",
+        "is_primary",
+        "quick_ratio_fq",
+        "long_term_debt_to_equity_fq",
+        "fiscal_period_end_fq",
+        "earnings_release_trading_date_fq",
+        "total_current_assets_fq",
+        "total_current_liabilities_fq",
+        "inventories_fq",
+        "long_term_debt_fq",
+        "stockholders_equity_fq"
+      ],
+      "range": [
+        0,
+        24
+      ],
+      "filter": [
+        {
+          "left": "is_primary",
+          "operation": "equal",
+          "right": true
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "fetched_at": "2026-10-09T07:01:57.205533+00:00",
+    "purpose": "bounded_live_ratio_source_research_not_historical_oct7_replacement",
+    "http_status": 200
+  },
+  "response": {
+    "totalCount": 8,
+    "data": [
+      {
+        "s": "NASDAQ:AAPL",
+        "d": [
+          "AAPL",
+          true,
+          0.929014371241445,
+          0.6635044642857143,
+          1782777600,
+          1785369600,
+          149818000000,
+          149326000000,
+          null,
+          71340000000,
+          null
+        ]
+      },
+      {
+        "s": "NASDAQ:NVDA",
+        "d": [
+          "NVDA",
+          true,
+          3.85497105929938,
+          0.16311620025853335,
+          1785456000,
+          1787702400,
+          197412000000,
+          43019000000,
+          null,
+          37351000000,
+          null
+        ]
+      },
+      {
+        "s": "NASDAQ:MSFT",
+        "d": [
+          "MSFT",
+          true,
+          1.22205242114616,
+          0.24843180292368447,
+          1782777600,
+          1785283200,
+          207710000000,
+          168825000000,
+          null,
+          109903000000,
+          null
+        ]
+      },
+      {
+        "s": "NASDAQ:COST",
+        "d": [
+          "COST",
+          true,
+          0.620176556243174,
+          0.21358545373292742,
+          1788134400,
+          1790208000,
+          46582000000,
+          43952000000,
+          null,
+          7647000000,
+          null
+        ]
+      },
+      {
+        "s": "NYSE:CAT",
+        "d": [
+          "CAT",
+          true,
+          0.850037697914049,
+          1.6519205980922917,
+          1782777600,
+          1785801600,
+          54450000000,
+          39790000000,
+          null,
+          32039000000,
+          null
+        ]
+      },
+      {
+        "s": "NYSE:KO",
+        "d": [
+          "KO",
+          true,
+          1.12019841269841,
+          1.0235408022130015,
+          1782777600,
+          1785196800,
+          32876000000,
+          25200000000,
+          null,
+          37001000000,
+          null
+        ]
+      },
+      {
+        "s": "NYSE:JPM",
+        "d": [
+          "JPM",
+          true,
+          null,
+          1.3333520200321411,
+          1782777600,
+          1783987200,
+          2360733000000,
+          2057579000000,
+          null,
+          499471000000,
+          null
+        ]
+      },
+      {
+        "s": "NYSE:XOM",
+        "d": [
+          "XOM",
+          true,
+          0.846898570302826,
+          0.12425399028452463,
+          1782777600,
+          1785456000,
+          100793000000,
+          88830000000,
+          null,
+          32229000000,
+          null
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "observed_at_utc": "2026-10-09T07:19:48.490523+00:00",
+  "benchmark_rows": 402,
+  "shared_feed_items": 40,
+  "shared_successes": [
+    "PRNewswire public RSS",
+    "GlobeNewswire public RSS"
+  ],
+  "shared_failures": [],
+  "shared_benchmark_matches": [],
+  "issuer_discovery": [
+    {
+      "ticker": "JOE",
+      "company": "The St. Joe Company",
+      "verified_website": "https://ir.joe.com/",
+      "successes": [
+        "Issuer RSS discovery"
+      ],
+      "failures": [],
+      "returned": 8,
+      "latest": [
+        {
+          "content": {
+            "title": "The St. Joe Company Announces the Launch of Custom Homesite Sales in Its Newest Watersound\u00ae Community",
+            "canonicalUrl": {
+              "url": "https://ir.joe.com/news-releases/news-release-details/st-joe-company-announces-launch-custom-homesite-sales-its-newest"
+            },
+            "pubDate": "2026-10-06T20:05:00+00:00"
+          }
+        },
+        {
+          "content": {
+            "title": "The St. Joe Company Announces Year-Over-Year Growth Across Its Portfolio of 12 Hotels and Resorts During the Summer Season",
+            "canonicalUrl": {
+              "url": "https://ir.joe.com/news-releases/news-release-details/st-joe-company-announces-year-over-year-growth-across-its"
+            },
+            "pubDate": "2026-09-24T21:00:00+00:00"
+          }
+        },
+        {
+          "content": {
+            "title": "The St. Joe Company Announces Plans for Additional 3,500 Homes in the Latitude Margaritaville Watersound\u00ae Community",
+            "canonicalUrl": {
+              "url": "https://ir.joe.com/news-releases/news-release-details/st-joe-company-announces-plans-additional-3500-homes-latitude"
+            },
+            "pubDate": "2026-09-17T20:19:00+00:00"
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "DSGR",
+      "company": "Distribution Solutions Group Inc",
+      "verified_website": "https://investor.distributionsolutionsgroup.com/",
+      "successes": [
+        "Issuer RSS discovery"
+      ],
+      "failures": [],
+      "returned": 10,
+      "latest": [
+        {
+          "content": {
+            "title": "Distribution Solutions Group Announces Senior Notes Offering Upsizing From $700 Million to $800 Million and Pricing",
+            "canonicalUrl": {
+              "url": "https://investor.distributionsolutionsgroup.com/news-releases/news-release-details/distribution-solutions-group-announces-senior-notes-offering"
+            },
+            "pubDate": "2026-10-07T19:30:00+00:00"
+          }
+        },
+        {
+          "content": {
+            "title": "Distribution Solutions Group Announces Proposed $700 Million Senior Notes Offering",
+            "canonicalUrl": {
+              "url": "https://investor.distributionsolutionsgroup.com/news-releases/news-release-details/distribution-solutions-group-announces-proposed-700-million"
+            },
+            "pubDate": "2026-10-05T11:30:00+00:00"
+          }
+        },
+        {
+          "content": {
+            "title": "Distribution Solutions Group Announces Acquisition of American Fasteners Corp.",
+            "canonicalUrl": {
+              "url": "https://investor.distributionsolutionsgroup.com/news-releases/news-release-details/distribution-solutions-group-announces-acquisition-american"
+            },
+            "pubDate": "2026-09-02T11:30:00+00:00"
+          }
+        }
+      ]
+    }
+  ],
+  "issuer_requests": [
+    {
+      "url": "https://ir.joe.com/",
+      "status": 200,
+      "bytes": 38699
+    },
+    {
+      "url": "https://ir.joe.com/rss-news-feeds",
+      "status": 200,
+      "bytes": 22066
+    },
+    {
+      "url": "https://ir.joe.com/rss/news-releases.xml",
+      "status": 200,
+      "bytes": 7972
+    },
+    {
+      "url": "https://investor.distributionsolutionsgroup.com/",
+      "status": 200,
+      "bytes": 32813
+    },
+    {
+      "url": "https://investor.distributionsolutionsgroup.com/rss/news-releases.xml",
+      "status": 200,
+      "bytes": 8034
+    }
+  ],
+  "issuer_observed_at_utc": "2026-10-09T07:20:40.468639+00:00",
+  "yahoo_ticker_rss_probe": {
+    "tickers": [
+      "JOE",
+      "DSGR",
+      "FTK"
+    ],
+    "http_statuses": [
+      429,
+      429,
+      429
+    ],
+    "added_to_production": false
+  },
+  "main_website_discovery": [
+    {
+      "ticker": "JOE",
+      "company": "The St. Joe Company",
+      "verified_website": "https://www.joe.com/",
+      "successes": [
+        "Issuer RSS discovery"
+      ],
+      "failures": [],
+      "returned": 8,
+      "latest": [
+        {
+          "content": {
+            "title": "The St. Joe Company Announces the Launch of Custom Homesite Sales in Its Newest Watersound\u00ae Community",
+            "canonicalUrl": {
+              "url": "https://ir.joe.com/news-releases/news-release-details/st-joe-company-announces-launch-custom-homesite-sales-its-newest"
+            },
+            "pubDate": "2026-10-06T20:05:00+00:00"
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "DSGR",
+      "company": "Distribution Solutions Group Inc",
+      "verified_website": "https://www.distributionsolutionsgroup.com/",
+      "successes": [
+        "Issuer RSS discovery"
+      ],
+      "failures": [],
+      "returned": 10,
+      "latest": [
+        {
+          "content": {
+            "title": "Distribution Solutions Group Announces Senior Notes Offering Upsizing From $700 Million to $800 Million and Pricing",
+            "canonicalUrl": {
+              "url": "https://investor.distributionsolutionsgroup.com/news-releases/news-release-details/distribution-solutions-group-announces-senior-notes-offering"
+            },
+            "pubDate": "2026-10-07T19:30:00+00:00"
+          }
+        }
+      ]
+    }
+  ],
+  "main_website_requests": [
+    {
+      "url": "https://www.joe.com/",
+      "status": 200,
+      "bytes": 69692
+    },
+    {
+      "url": "http://ir.joe.com/",
+      "status": 200,
+      "bytes": 39728
+    },
+    {
+      "url": "https://ir.joe.com/rss-news-feeds",
+      "status": 200,
+      "bytes": 22066
+    },
+    {
+      "url": "https://ir.joe.com/rss/news-releases.xml",
+      "status": 200,
+      "bytes": 7972
+    },
+    {
+      "url": "https://www.distributionsolutionsgroup.com/",
+      "status": 200,
+      "bytes": 75202
+    },
+    {
+      "url": "https://distributionsolutionsgroup.com/investor-relations/",
+      "status": 200,
+      "bytes": 68750
+    },
+    {
+      "url": "https://investor.distributionsolutionsgroup.com/financials/sec-filings",
+      "status": 200,
+      "bytes": 63236
+    },
+    {
+      "url": "https://investor.distributionsolutionsgroup.com/rss/news-releases.xml",
+      "status": 200,
+      "bytes": 8034
+    }
+  ],
+  "main_website_observed_at_utc": "2026-10-09T07:24:46.902730+00:00"
+}

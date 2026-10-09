@@ -30,6 +30,8 @@ TV_COLUMNS = [
     'enterprise_value_ebitda_ttm', 'fiscal_period_end_fq', 'fiscal_period_end_fy',
     'earnings_release_trading_date_fq', 'beta_5_year', 'recommendation_mark',
     'total_shares_outstanding_current',
+    'quick_ratio_fq', 'long_term_debt_to_equity_fq',
+    'long_term_debt_fq', 'shrhldrs_equity_fq',
 ]
 DIRECT_FIELDS = {
     'Shares Float': 'float_shares_outstanding_current',

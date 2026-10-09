@@ -21,8 +21,8 @@ def records(root):
     return [json.loads(path.read_text()) for path in (root / "outputs/run_health").glob("*/*.json")]
 
 
-@pytest.mark.parametrize("hour,minute,expected", [(9,39,None), (9,40,"morning"), (9,55,"morning"), (10,15,"morning"), (10,16,None), (17,14,None), (17,15,"evening"), (18,15,"evening"), (18,16,None)])
-def test_existing_windows_are_unchanged(hour, minute, expected):
+@pytest.mark.parametrize("hour,minute,expected", [(0,0,None), (9,39,None), (9,40,"morning"), (9,55,"morning"), (10,15,"morning"), (10,16,None), (16,59,None), (17,14,None), (17,15,"evening"), (18,15,"evening"), (18,16,"evening"), (23,59,"evening")])
+def test_morning_window_and_same_date_evening_expiry(hour, minute, expected):
     assert dispatcher.scheduled_kind(at(hour, minute)) == expected
 
 
@@ -46,6 +46,7 @@ def test_explicit_morning_cannot_force_afternoon(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("mode,hour,kind,date", [("auto",9,"morning","2026-10-08"), ("auto",17,"evening","2026-10-08"), ("evening",13,"evening","2026-10-07")])
 def test_collection_verifies_expected_output_and_preserves_bootstrap(tmp_path, monkeypatch, mode, hour, kind, date):
+    freeze_clock(monkeypatch, at(hour,55 if hour == 9 else 30))
     calls = []
     def fake_run(script, *args):
         calls.append((script, *args))
@@ -121,3 +122,102 @@ def test_cli_expired_window_returns_non_publishable_exit(monkeypatch):
     with pytest.raises(SystemExit) as result:
         dispatcher.main()
     assert result.value.code == 78
+
+
+def freeze_clock(monkeypatch, value):
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return value.astimezone(tz) if tz else value.replace(tzinfo=None)
+    monkeypatch.setattr(dispatcher, "datetime", Clock)
+
+
+@pytest.mark.parametrize("cron,hour,minute", [
+    ("55 13,14 * * 1-5", 21, 17),
+    ("5,15 14,15 * * 1-5", 17, 30),
+    ("30,40,50 21,22 * * 1-5", 9, 55),
+    ("0,10 22,23 * * 1-5", 0, 0),
+    ("unknown schedule", 21, 17),
+])
+def test_cron_intent_cannot_change_with_delay(tmp_path, monkeypatch, cron, hour, minute):
+    monkeypatch.setenv("SCREENER_SCHEDULE", cron)
+    monkeypatch.setattr(dispatcher, "run", lambda *args: pytest.fail("expired or mismatched cron must not collect"))
+    assert not dispatcher.gate("auto", at(hour, minute), tmp_path)
+    assert dispatcher.dispatch("auto", at(hour, minute), tmp_path)["status"] == "outside_window"
+
+
+@pytest.mark.parametrize("timestamp,date", [
+    ("2026-10-09T01:17:00+00:00", "2026-10-08"),
+    ("2026-12-09T02:31:00+00:00", "2026-12-08"),
+])
+def test_delayed_evening_collects_same_et_session_with_actual_time(tmp_path, monkeypatch, timestamp, date):
+    now = datetime.fromisoformat(timestamp)
+    freeze_clock(monkeypatch, now)
+    monkeypatch.setenv("SCREENER_SCHEDULE", "30,40,50 21,22 * * 1-5")
+    calls = []
+    target = tmp_path / f"data/snapshots/evening/{date}_evening_full.csv"
+    def fake_run(script, *args):
+        calls.append((script, *args))
+        if script == "run_evening.py":
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("Ticker,Snapshot Timestamp ET\nTEST," + now.astimezone(ET).isoformat() + "\n")
+    monkeypatch.setattr(dispatcher, "run", fake_run)
+    assert dispatcher.gate("auto", now, tmp_path)
+    result = dispatcher.dispatch("auto", now, tmp_path)
+    assert result["status"] == "collected"
+    assert result["session_date"] == date
+    assert result["started_at_et"] == now.astimezone(ET).isoformat()
+    assert result["collection_timing"] == "delayed_evening_actual_capture"
+    assert calls == [("score_due.py",), ("run_evening.py", "--force")]
+    assert now.astimezone(ET).isoformat() in target.read_text()
+
+
+def test_delayed_evening_existing_snapshot_stays_immutable(tmp_path, monkeypatch):
+    now = at(21, 17)
+    freeze_clock(monkeypatch, now)
+    target = tmp_path / "data/snapshots/evening/2026-10-08_evening_full.csv"
+    target.parent.mkdir(parents=True)
+    content = "Ticker,Price\nTEST,1\n"
+    target.write_text(content)
+    calls = []
+    monkeypatch.setattr(dispatcher, "run", lambda *args: calls.append(args))
+    result = dispatcher.dispatch("auto", now, tmp_path)
+    assert result["status"] == "existing"
+    assert calls == [("score_due.py",), ("run_evening.py", "--force")]
+    assert target.read_text() == content
+
+
+@pytest.mark.parametrize("month,day", [(10,10), (12,25)])
+def test_delayed_evening_weekend_or_holiday_never_uses_prior_session(tmp_path, monkeypatch, month, day):
+    monkeypatch.setattr(dispatcher, "run", lambda *args: pytest.fail("non-session must not collect"))
+    assert dispatcher.dispatch("auto", at(21,17,month=month,day=day), tmp_path)["status"] == "non_trading_day"
+
+
+def test_evening_rejects_a_latest_completed_session_from_prior_day(tmp_path, monkeypatch):
+    import pandas as pd
+    from screener import calendar
+    monkeypatch.setattr(calendar, "latest_completed_session", lambda *args: pd.Timestamp("2026-10-07"))
+    monkeypatch.setattr(dispatcher, "run", lambda *args: pytest.fail("prior date must not collect"))
+    assert dispatcher.dispatch("auto", at(21,17), tmp_path)["status"] == "outside_window"
+
+
+def test_delayed_evening_expires_if_scoring_crosses_midnight(tmp_path, monkeypatch):
+    freeze_clock(monkeypatch, at(0,0,day=9))
+    calls = []
+    monkeypatch.setattr(dispatcher, "run", lambda *args: calls.append(args))
+    result = dispatcher.dispatch("auto", at(23,59), tmp_path)
+    assert result["status"] == "outside_window"
+    assert calls == [("score_due.py",)]
+
+
+def test_on_time_evening_crossing_normal_window_uses_validated_delay(tmp_path, monkeypatch):
+    freeze_clock(monkeypatch, at(18,16))
+    calls = []
+    target = tmp_path / "data/snapshots/evening/2026-10-08_evening_full.csv"
+    target.parent.mkdir(parents=True)
+    target.write_text("Ticker,Price\nTEST,1\n")
+    monkeypatch.setattr(dispatcher, "run", lambda *args: calls.append(args))
+    result = dispatcher.dispatch("auto", at(18,15), tmp_path)
+    assert result["status"] == "existing"
+    assert result["collection_timing"] == "delayed_evening_actual_capture"
+    assert calls == [("score_due.py",), ("run_evening.py", "--force")]

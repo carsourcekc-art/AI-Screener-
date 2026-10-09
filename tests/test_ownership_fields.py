@@ -129,7 +129,8 @@ def test_actual_collector_cache_queue_rejects_changed_denominators():
             {'Yahoo Ticker': 'OLD_SCHEMA', 'Insider Ownership': 10., 'Shares Outstanding': 100.}]
     records = {r['Yahoo Ticker']: {'target_date': '2026-10-07', 'schema_version': 6,
                                   'input_basis': insider_input_basis(10, 100),
-                                  'data': {'Yahoo Ticker': r['Yahoo Ticker']}} for r in rows}
+                                  'data': {'Yahoo Ticker': r['Yahoo Ticker'],
+                                           'Insider Activity Flag': 'No Form 4 filings in lookback'}} for r in rows}
     records['OLD_SCHEMA']['schema_version'] = 5
     ns = {'result_df': pd.DataFrame(rows), 'load_pickle_file': lambda *args: records,
           'INSIDER_CACHE_FILE': None, 'TARGET_DATE_STR': '2026-10-07', 'pd': pd, 'np': np}

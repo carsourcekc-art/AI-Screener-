@@ -1891,6 +1891,17 @@ def parse_news_items(raw_items, symbol, company_name=None):
             parsed.append((timestamp, str(title).strip(), url))
     return parsed
 
+try:
+    from news_sources import SharedNewsFeeds
+except ImportError:
+    try:
+        from collectors.news_sources import SharedNewsFeeds
+    except ImportError:
+        SharedNewsFeeds = None
+_shared_news_feeds = SharedNewsFeeds(issuer_request_budget=30) if SharedNewsFeeds else None
+_issuer_news_recovery_enabled = False
+
+
 def fetch_recent_news(symbol, company_name=None):
     try:
         from news_status import NewsAttempts
@@ -2067,6 +2078,27 @@ def fetch_recent_news(symbol, company_name=None):
             parsed.extend(parse_news_items(items, symbol, company_name))
         except Exception:
             attempts.failure("Yahoo Search company")
+
+    # Public feeds are shared across workers; issuer discovery uses an already
+    # returned website, never another fundamental lookup or a guessed domain.
+    feed_source = globals().get("_shared_news_feeds")
+    if feed_source is not None:
+        try:
+            feed_results = [feed_source.items_for(symbol, company_name)]
+            recent_count = sum(lookback_start <= stamp <= target_end for stamp, _, _ in parsed)
+            if recent_count < 2 and globals().get("_issuer_news_recovery_enabled", True):
+                cached_fundamentals = globals().get("fundamental_cache", {}).get(symbol, {})
+                website = cached_fundamentals.get("data", {}).get("Company Website")
+                feed_results.append(feed_source.issuer_items_for(symbol, company_name, website))
+            for feed_result in feed_results:
+                for method in feed_result.successes:
+                    attempts.success(method, [])
+                for method in feed_result.failures:
+                    attempts.failure(method)
+                parsed.extend(parse_news_items(list(feed_result.items), symbol, company_name))
+        except Exception:
+            # Feed recovery cannot discard otherwise valid Yahoo evidence.
+            attempts.failure("Public RSS recovery")
 
     # Keep only recent headlines and remove duplicate titles.
     recent = []
@@ -2408,6 +2440,7 @@ def fetch_company_bundle(symbol):
         base.update(
             {
                 "Company": first_value(info, "shortName", "longName"),
+                "Company Website": info.get("website"),
                 "Sector": info.get("sector"),
                 "Industry": info.get("industry"),
                 "Country": info.get("country"),
@@ -2648,7 +2681,7 @@ company_lookup = (
 for symbol in result_df["Yahoo Ticker"].tolist():
     record = news_cache.get(symbol)
 
-    if same_session_cache_record(record) and record.get("news_status_schema_version") == 1:
+    if same_session_cache_record(record) and record.get("news_status_schema_version") == 2:
         cached_data = dict(record["data"])
         cached_data["News Cache Status"] = "Cached same session"
         news_rows.append(cached_data)
@@ -2691,7 +2724,7 @@ if news_fetch_requests:
             data["News Cache Status"] = "Fresh"
             news_rows.append(data)
             news_cache[symbol] = {
-                "news_status_schema_version": 1,
+                "news_status_schema_version": 2,
                 "updated_at": utc_now_iso(),
                 "target_date": TARGET_DATE_STR,
                 "data": {
@@ -4543,6 +4576,8 @@ missing_news_symbols = result_df.loc[
 ].drop_duplicates().tolist()
 
 if ADD_NEWS_AND_CATALYSTS and missing_news_symbols:
+    # Reserve the bounded issuer-discovery budget for missing final selections.
+    _issuer_news_recovery_enabled = True
     retry_company_lookup = result_df.set_index("Yahoo Ticker")["Company"].to_dict()
     retry_news_rows = []
     with ThreadPoolExecutor(max_workers=8) as executor:
@@ -4992,6 +5027,16 @@ def _summarize_form4_transactions(transactions, cutoff, target_date,
     return result
 
 
+try:
+    from insider_access import InsiderDocumentCache
+except ImportError:
+    try:
+        from collectors.insider_access import InsiderDocumentCache
+    except ImportError:
+        InsiderDocumentCache = None
+_insider_document_cache = InsiderDocumentCache(CACHE_DIR) if InsiderDocumentCache else None
+
+
 def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.nan):
     result = {
         "Yahoo Ticker": symbol,
@@ -5037,7 +5082,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
         response = requests.get(
             f"https://data.sec.gov/submissions/CIK{cik:010d}.json",
             headers=SEC_HEADERS,
-            timeout=min(5.0, max(0.1, issuer_deadline - time.monotonic())),
+            timeout=min(10.0, max(0.1, issuer_deadline - time.monotonic())),
         )
         if not response.ok:
             return result
@@ -5161,16 +5206,23 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                 f"{cik}/{accession_clean}/{raw_doc}"
             )
             try:
-                filing = requests.get(
-                    url,
-                    headers=SEC_HEADERS,
-                    timeout=min(5.0, max(0.1, issuer_deadline - time.monotonic())),
-                )
-                if not filing.ok:
-                    result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; filing request failed)"
-                    return result
-                if filing.ok:
-                    filing_root = _form4_xml_root(filing.text)
+                document_cache = globals().get("_insider_document_cache")
+                if document_cache is not None:
+                    filing_text = document_cache.fetch(
+                        cik, accession, doc, http=requests, headers=SEC_HEADERS,
+                        deadline=issuer_deadline, request_timeout=10.0,
+                    ).text
+                else:
+                    filing = requests.get(
+                        url, headers=SEC_HEADERS,
+                        timeout=min(5.0, max(0.1, issuer_deadline - time.monotonic())),
+                    )
+                    if not filing.ok:
+                        result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; filing request failed)"
+                        return result
+                    filing_text = filing.text
+                if filing_text:
+                    filing_root = _form4_xml_root(filing_text)
                     if filing_root is None:
                         result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; invalid ownership XML)"
                         return result
@@ -5180,7 +5232,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                         return result
                     transactions.extend(
                         _parse_form4_transactions(
-                            filing.text,
+                            filing_text,
                             filing_date=filing_date_obj.isoformat(),
                             filing_accession=accession,
                             is_amendment=str(form).strip() == "4/A",
@@ -5245,7 +5297,8 @@ for _, row in result_df.iterrows():
         record.get("input_basis") == insider_input_basis(
             row.get("Insider Ownership"), row.get("Shares Outstanding")
         ) and
-        isinstance(record.get("data"), dict)
+        isinstance(record.get("data"), dict) and
+        not str(record["data"].get("Insider Activity Flag", "Not Verified")).startswith("Not Verified")
     ):
         insider_rows.append(dict(record["data"]))
     else:
@@ -6190,6 +6243,8 @@ if _tested_enrichment is not None:
         from sec_fields import apply_sec_quick_ratios, apply_sec_long_term_debt_equity
         result_df = apply_sec_quick_ratios(result_df, _tested_enrichment)
         result_df = apply_sec_long_term_debt_equity(result_df, _tested_enrichment)
+        from ratio_source_candidates import apply_tradingview_ratio_candidates
+        result_df = apply_tradingview_ratio_candidates(result_df, _tested_enrichment)
         from sec_fiscal_eps import apply_sec_fiscal_eps
         result_df = apply_sec_fiscal_eps(result_df, _tested_enrichment)
         from sec_share_snapshots import apply_share_exceptions

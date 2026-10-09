@@ -140,6 +140,54 @@ def news_api(primary, search):
     return SimpleNamespace(Ticker=Ticker, Search=Search)
 
 
+def test_actual_collector_recovers_dated_issuer_feed_without_ai_or_new_info_calls():
+    from unittest.mock import Mock
+    from collectors.news_sources import FeedResult
+    ns = collector_news_functions()
+    ns['yf'] = news_api([], [])
+    item = {'content': {'title': 'Acme (ACME) announces contract',
+                       'canonicalUrl': {'url': 'https://issuer.example/news'},
+                       'pubDate': '2026-10-08T19:00:00Z'}}
+    source = SimpleNamespace(
+        items_for=Mock(return_value=FeedResult((), ('Shared public RSS',))),
+        issuer_items_for=Mock(return_value=FeedResult((item,), ('Issuer advertised RSS',))))
+    ns['_shared_news_feeds'] = source
+    ns['fundamental_cache'] = {'ACME': {'data': {'Company Website': 'https://issuer.example'}}}
+    result = ns['fetch_recent_news']('ACME', 'Acme Inc.')
+    assert result['News Title'] == 'Acme (ACME) announces contract'
+    assert result['News URL'] == 'https://issuer.example/news'
+    assert result['News Count Lookback'] == 1
+    assert result['News Count 24H'] == 1
+    assert 'Issuer advertised RSS' in result['News Source Method']
+    source.issuer_items_for.assert_called_once_with('ACME', 'Acme Inc.', 'https://issuer.example')
+
+
+def test_actual_collector_feed_recovery_failure_preserves_existing_headlines():
+    from unittest.mock import Mock
+    ns = collector_news_functions()
+    item = {'title': 'Acme (ACME) announces contract', 'link': 'https://issuer.example/news',
+            'pubDate': '2026-10-08T19:00:00Z'}
+    ns['yf'] = news_api([item], [])
+    ns['_shared_news_feeds'] = SimpleNamespace(items_for=Mock(side_effect=ValueError('bad feed')))
+    result = ns['fetch_recent_news']('ACME', 'Acme Inc.')
+    assert result['News Title'] == item['title']
+    assert result['News Count Lookback'] == 1
+    assert result['News Status'] == 'EXISTING_SOURCE_PARTIAL'
+
+
+def test_initial_news_stage_reserves_issuer_budget_for_selected_names():
+    from unittest.mock import Mock
+    from collectors.news_sources import FeedResult
+    ns = collector_news_functions()
+    ns['yf'] = news_api([], [])
+    source = SimpleNamespace(items_for=Mock(return_value=FeedResult()), issuer_items_for=Mock())
+    ns['_shared_news_feeds'] = source
+    ns['_issuer_news_recovery_enabled'] = False
+    ns['fetch_recent_news']('ACME', 'Acme Inc.')
+    source.items_for.assert_called_once()
+    source.issuer_items_for.assert_not_called()
+
+
 def test_actual_collector_all_failures_leave_counts_missing():
     ns = collector_news_functions()
     ns["yf"] = news_api(RuntimeError("feed failed"), RuntimeError("search failed"))

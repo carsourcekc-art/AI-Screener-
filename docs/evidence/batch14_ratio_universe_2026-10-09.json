@@ -1,0 +1,215 @@
+{
+  "request": {
+    "url": "https://scanner.tradingview.com/america/scan",
+    "payload": {
+      "symbols": {
+        "tickers": [
+          "NASDAQ:OSUR",
+          "NASDAQ:CNTN",
+          "NASDAQ:MASS",
+          "NYSE:FTK",
+          "NASDAQ:ASST",
+          "NASDAQ:KOD",
+          "NASDAQ:VUZI",
+          "NASDAQ:INOD",
+          "NYSE:KO",
+          "NYSE:XOM"
+        ]
+      },
+      "columns": [
+        "name",
+        "is_primary",
+        "quick_ratio_fq",
+        "long_term_debt_to_equity_fq",
+        "fiscal_period_end_fq",
+        "earnings_release_trading_date_fq",
+        "long_term_debt_fq",
+        "total_equity_fq",
+        "shrhldrs_equity_fq",
+        "long_term_debt_excl_capital_lease_fq",
+        "common_equity_total_fq"
+      ],
+      "range": [
+        0,
+        30
+      ],
+      "filter": [
+        {
+          "left": "is_primary",
+          "operation": "equal",
+          "right": true
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "fetched_at": "2026-10-09T07:03:50.556012+00:00",
+    "purpose": "bounded_live_saved_universe_ratio_research_not_historical_replacement",
+    "http_status": 200
+  },
+  "response": {
+    "totalCount": 10,
+    "data": [
+      {
+        "s": "NASDAQ:OSUR",
+        "d": [
+          "OSUR",
+          true,
+          7.67809228074366,
+          0.0477630539655167,
+          1782777600,
+          1785888000,
+          15178000,
+          317777000,
+          317777000,
+          null,
+          null
+        ]
+      },
+      {
+        "s": "NASDAQ:CNTN",
+        "d": [
+          "CNTN",
+          true,
+          15.6956075366394,
+          0,
+          1782777600,
+          1774915200,
+          0,
+          454902612,
+          454902612,
+          null,
+          null
+        ]
+      },
+      {
+        "s": "NASDAQ:MASS",
+        "d": [
+          "MASS",
+          true,
+          2.38047832948889,
+          0.028256788097754917,
+          1782777600,
+          1786406400,
+          3582000,
+          126766000,
+          126766000,
+          null,
+          null
+        ]
+      },
+      {
+        "s": "NYSE:FTK",
+        "d": [
+          "FTK",
+          true,
+          1.4967443836635,
+          0.34534450867946725,
+          1782777600,
+          1785801600,
+          44623000,
+          129213000,
+          129213000,
+          null,
+          null
+        ]
+      },
+      {
+        "s": "NASDAQ:ASST",
+        "d": [
+          "ASST",
+          true,
+          7.62287229831367,
+          0.0024612021404079114,
+          1782777600,
+          1786320000,
+          3319000,
+          1348528000,
+          1348528000,
+          null,
+          null
+        ]
+      },
+      {
+        "s": "NASDAQ:KOD",
+        "d": [
+          "KOD",
+          true,
+          2.4892552586697,
+          2.339678538693204,
+          1782777600,
+          1786579200,
+          142945000,
+          61096000,
+          61096000,
+          null,
+          null
+        ]
+      },
+      {
+        "s": "NASDAQ:VUZI",
+        "d": [
+          "VUZI",
+          true,
+          5.14873134266105,
+          0.007727104253715963,
+          1782777600,
+          1786579200,
+          240418,
+          31113596,
+          31113596,
+          null,
+          null
+        ]
+      },
+      {
+        "s": "NASDAQ:INOD",
+        "d": [
+          "INOD",
+          true,
+          1.72337731609942,
+          0.015944416948069442,
+          1782777600,
+          1785974400,
+          2545000,
+          159534000,
+          159617000,
+          null,
+          null
+        ]
+      },
+      {
+        "s": "NYSE:KO",
+        "d": [
+          "KO",
+          true,
+          1.12019841269841,
+          1.0235408022130015,
+          1782777600,
+          1785196800,
+          37001000000,
+          38315000000,
+          36150000000,
+          null,
+          null
+        ]
+      },
+      {
+        "s": "NYSE:XOM",
+        "d": [
+          "XOM",
+          true,
+          0.846898570302826,
+          0.12425399028452463,
+          1782777600,
+          1785456000,
+          32229000000,
+          266111000000,
+          259380000000,
+          null,
+          null
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,942 @@
+[
+  {
+    "ticker": "CVCO",
+    "url": "https://api.nasdaq.com/api/company/CVCO/institutional-holdings?limit=10&type=TOTAL",
+    "retrieved_at": "2026-10-09T07:16:52.992639+00:00",
+    "status": 200,
+    "response": {
+      "data": {
+        "ownershipSummary": {
+          "SharesOutstandingPCT": {
+            "label": "Institutional Ownership",
+            "value": "111.13%"
+          },
+          "ShareoutstandingTotal": {
+            "label": "Total Shares Outstanding (millions)",
+            "value": "8"
+          },
+          "TotalHoldingsValue": {
+            "label": "Total Value of Holdings (millions)",
+            "value": "$4,689"
+          }
+        },
+        "activePositions": {
+          "asOf": null,
+          "headers": {
+            "positions": "Active Positions",
+            "holders": "Holders",
+            "shares": "Shares"
+          },
+          "rows": [
+            {
+              "positions": "Increased Positions",
+              "holders": "203",
+              "shares": "721,428"
+            },
+            {
+              "positions": "Decreased Positions",
+              "holders": "157",
+              "shares": "817,180"
+            },
+            {
+              "positions": "Held Positions",
+              "holders": "50",
+              "shares": "7,006,561"
+            },
+            {
+              "positions": "Total Institutional Shares",
+              "holders": "410",
+              "shares": "8,545,169"
+            }
+          ]
+        },
+        "newSoldOutPositions": {
+          "asOf": null,
+          "headers": {
+            "positions": "Active Positions",
+            "holders": "Holders",
+            "shares": "Shares"
+          },
+          "rows": [
+            {
+              "positions": "New Positions",
+              "holders": "58",
+              "shares": "235,775"
+            },
+            {
+              "positions": "Sold Out Positions",
+              "holders": "39",
+              "shares": "232,950"
+            }
+          ]
+        },
+        "holdingsTransactions": {
+          "totalRecords": "410",
+          "institutionalHolders": "410 Institutional Holders",
+          "sharesHeld": "8,545,169 Total Shares Held",
+          "table": {
+            "asOf": null,
+            "headers": {
+              "ownerName": "Owner Name",
+              "date": "Date",
+              "sharesHeld": "Shares Held",
+              "sharesChange": "Change (Shares)",
+              "sharesChangePCT": "Change (%)",
+              "marketValue": "Value (In 1,000s)"
+            },
+            "rows": [
+              {
+                "ownerName": "Blackrock, Inc.",
+                "date": "6/30/2026",
+                "sharesHeld": "1,248,595",
+                "sharesChange": "50,279",
+                "sharesChangePCT": "4.196%",
+                "marketValue": "$685,129",
+                "url": "/market-activity/institutional-portfolio/blackrock-inc-1287173"
+              },
+              {
+                "ownerName": "Vanguard Group Inc",
+                "date": "12/31/2025",
+                "sharesHeld": "750,274",
+                "sharesChange": "-21,559",
+                "sharesChangePCT": "-2.793%",
+                "marketValue": "$411,690",
+                "url": "/market-activity/institutional-portfolio/vanguard-group-inc-61322"
+              },
+              {
+                "ownerName": "Capital World Investors",
+                "date": "6/30/2026",
+                "sharesHeld": "528,190",
+                "sharesChange": "-88,389",
+                "sharesChangePCT": "-14.335%",
+                "marketValue": "$289,828",
+                "url": "/market-activity/institutional-portfolio/capital-world-investors-767199"
+              },
+              {
+                "ownerName": "State Street Corp",
+                "date": "6/30/2026",
+                "sharesHeld": "419,204",
+                "sharesChange": "17,299",
+                "sharesChangePCT": "4.304%",
+                "marketValue": "$230,026",
+                "url": "/market-activity/institutional-portfolio/state-street-corp-6697"
+              },
+              {
+                "ownerName": "Vanguard Capital Management Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "347,619",
+                "sharesChange": "-504",
+                "sharesChangePCT": "-0.145%",
+                "marketValue": "$190,745",
+                "url": "/market-activity/institutional-portfolio/vanguard-capital-management-llc-1383464"
+              },
+              {
+                "ownerName": "Vanguard Portfolio Management Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "331,162",
+                "sharesChange": "13,440",
+                "sharesChangePCT": "4.23%",
+                "marketValue": "$181,715",
+                "url": "/market-activity/institutional-portfolio/vanguard-portfolio-management-llc-1366704"
+              },
+              {
+                "ownerName": "Boston Partners",
+                "date": "6/30/2026",
+                "sharesHeld": "325,596",
+                "sharesChange": "25,936",
+                "sharesChangePCT": "8.655%",
+                "marketValue": "$178,661",
+                "url": "/market-activity/institutional-portfolio/boston-partners-741535"
+              },
+              {
+                "ownerName": "Geode Capital Management, Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "259,180",
+                "sharesChange": "18,507",
+                "sharesChangePCT": "7.69%",
+                "marketValue": "$142,217",
+                "url": "/market-activity/institutional-portfolio/geode-capital-management-llc-396991"
+              },
+              {
+                "ownerName": "Fiduciary Management Inc /Wi/",
+                "date": "6/30/2026",
+                "sharesHeld": "250,135",
+                "sharesChange": "-17,379",
+                "sharesChangePCT": "-6.496%",
+                "marketValue": "$137,254",
+                "url": "/market-activity/institutional-portfolio/fiduciary-management-inc-wi-50431"
+              },
+              {
+                "ownerName": "Dimensional Fund Advisors Lp",
+                "date": "6/30/2026",
+                "sharesHeld": "203,458",
+                "sharesChange": "2,506",
+                "sharesChangePCT": "1.247%",
+                "marketValue": "$111,641",
+                "url": "/market-activity/institutional-portfolio/dimensional-fund-advisors-lp-24027"
+              }
+            ]
+          }
+        }
+      },
+      "message": null,
+      "status": {
+        "rCode": 200,
+        "bCodeMessage": null,
+        "developerMessage": null
+      }
+    }
+  },
+  {
+    "ticker": "ROG",
+    "url": "https://api.nasdaq.com/api/company/ROG/institutional-holdings?limit=10&type=TOTAL",
+    "retrieved_at": "2026-10-09T07:16:53.052983+00:00",
+    "status": 200,
+    "response": {
+      "data": {
+        "ownershipSummary": {
+          "SharesOutstandingPCT": {
+            "label": "Institutional Ownership",
+            "value": "113.90%"
+          },
+          "ShareoutstandingTotal": {
+            "label": "Total Shares Outstanding (millions)",
+            "value": "18"
+          },
+          "TotalHoldingsValue": {
+            "label": "Total Value of Holdings (millions)",
+            "value": "$3,015"
+          }
+        },
+        "activePositions": {
+          "asOf": null,
+          "headers": {
+            "positions": "Active Positions",
+            "holders": "Holders",
+            "shares": "Shares"
+          },
+          "rows": [
+            {
+              "positions": "Increased Positions",
+              "holders": "187",
+              "shares": "2,948,314"
+            },
+            {
+              "positions": "Decreased Positions",
+              "holders": "108",
+              "shares": "2,928,678"
+            },
+            {
+              "positions": "Held Positions",
+              "holders": "45",
+              "shares": "14,475,421"
+            },
+            {
+              "positions": "Total Institutional Shares",
+              "holders": "340",
+              "shares": "20,352,413"
+            }
+          ]
+        },
+        "newSoldOutPositions": {
+          "asOf": null,
+          "headers": {
+            "positions": "Active Positions",
+            "holders": "Holders",
+            "shares": "Shares"
+          },
+          "rows": [
+            {
+              "positions": "New Positions",
+              "holders": "74",
+              "shares": "896,175"
+            },
+            {
+              "positions": "Sold Out Positions",
+              "holders": "21",
+              "shares": "1,237,218"
+            }
+          ]
+        },
+        "holdingsTransactions": {
+          "totalRecords": "340",
+          "institutionalHolders": "340 Institutional Holders",
+          "sharesHeld": "20,352,413 Total Shares Held",
+          "table": {
+            "asOf": null,
+            "headers": {
+              "ownerName": "Owner Name",
+              "date": "Date",
+              "sharesHeld": "Shares Held",
+              "sharesChange": "Change (Shares)",
+              "sharesChangePCT": "Change (%)",
+              "marketValue": "Value (In 1,000s)"
+            },
+            "rows": [
+              {
+                "ownerName": "Blackrock, Inc.",
+                "date": "6/30/2026",
+                "sharesHeld": "3,398,846",
+                "sharesChange": "86,927",
+                "sharesChangePCT": "2.625%",
+                "marketValue": "$503,437",
+                "url": "/market-activity/institutional-portfolio/blackrock-inc-1287173"
+              },
+              {
+                "ownerName": "Vanguard Group Inc",
+                "date": "12/31/2025",
+                "sharesHeld": "2,235,697",
+                "sharesChange": "-69,772",
+                "sharesChangePCT": "-3.026%",
+                "marketValue": "$331,151",
+                "url": "/market-activity/institutional-portfolio/vanguard-group-inc-61322"
+              },
+              {
+                "ownerName": "Vanguard Portfolio Management Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "1,362,118",
+                "sharesChange": "13,837",
+                "sharesChangePCT": "1.026%",
+                "marketValue": "$201,757",
+                "url": "/market-activity/institutional-portfolio/vanguard-portfolio-management-llc-1366704"
+              },
+              {
+                "ownerName": "Capital Research Global Investors",
+                "date": "6/30/2026",
+                "sharesHeld": "1,113,813",
+                "sharesChange": "-405,227",
+                "sharesChangePCT": "-26.677%",
+                "marketValue": "$164,978",
+                "url": "/market-activity/institutional-portfolio/capital-research-global-investors-767200"
+              },
+              {
+                "ownerName": "Norges Bank",
+                "date": "6/30/2026",
+                "sharesHeld": "952,212",
+                "sharesChange": "-349,058",
+                "sharesChangePCT": "-26.824%",
+                "marketValue": "$141,042",
+                "url": "/market-activity/institutional-portfolio/norges-bank-720003"
+              },
+              {
+                "ownerName": "Vanguard Capital Management Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "789,641",
+                "sharesChange": "-8,563",
+                "sharesChangePCT": "-1.073%",
+                "marketValue": "$116,962",
+                "url": "/market-activity/institutional-portfolio/vanguard-capital-management-llc-1383464"
+              },
+              {
+                "ownerName": "State Street Corp",
+                "date": "6/30/2026",
+                "sharesHeld": "701,828",
+                "sharesChange": "-3,140",
+                "sharesChangePCT": "-0.445%",
+                "marketValue": "$103,955",
+                "url": "/market-activity/institutional-portfolio/state-street-corp-6697"
+              },
+              {
+                "ownerName": "Dimensional Fund Advisors Lp",
+                "date": "6/30/2026",
+                "sharesHeld": "601,760",
+                "sharesChange": "-119,043",
+                "sharesChangePCT": "-16.515%",
+                "marketValue": "$89,133",
+                "url": "/market-activity/institutional-portfolio/dimensional-fund-advisors-lp-24027"
+              },
+              {
+                "ownerName": "Geode Capital Management, Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "500,183",
+                "sharesChange": "76,416",
+                "sharesChangePCT": "18.033%",
+                "marketValue": "$74,087",
+                "url": "/market-activity/institutional-portfolio/geode-capital-management-llc-396991"
+              },
+              {
+                "ownerName": "Goldman Sachs Group Inc",
+                "date": "6/30/2026",
+                "sharesHeld": "352,147",
+                "sharesChange": "137,621",
+                "sharesChangePCT": "64.151%",
+                "marketValue": "$52,160",
+                "url": "/market-activity/institutional-portfolio/goldman-sachs-group-inc-11158"
+              }
+            ]
+          }
+        }
+      },
+      "message": null,
+      "status": {
+        "rCode": 200,
+        "bCodeMessage": null,
+        "developerMessage": null
+      }
+    }
+  },
+  {
+    "ticker": "SCSC",
+    "url": "https://api.nasdaq.com/api/company/SCSC/institutional-holdings?limit=10&type=TOTAL",
+    "retrieved_at": "2026-10-09T07:16:52.908692+00:00",
+    "status": 200,
+    "response": {
+      "data": {
+        "ownershipSummary": {
+          "SharesOutstandingPCT": {
+            "label": "Institutional Ownership",
+            "value": "121.86%"
+          },
+          "ShareoutstandingTotal": {
+            "label": "Total Shares Outstanding (millions)",
+            "value": "20"
+          },
+          "TotalHoldingsValue": {
+            "label": "Total Value of Holdings (millions)",
+            "value": "$1,452"
+          }
+        },
+        "activePositions": {
+          "asOf": null,
+          "headers": {
+            "positions": "Active Positions",
+            "holders": "Holders",
+            "shares": "Shares"
+          },
+          "rows": [
+            {
+              "positions": "Increased Positions",
+              "holders": "118",
+              "shares": "1,929,965"
+            },
+            {
+              "positions": "Decreased Positions",
+              "holders": "102",
+              "shares": "1,995,140"
+            },
+            {
+              "positions": "Held Positions",
+              "holders": "29",
+              "shares": "20,620,540"
+            },
+            {
+              "positions": "Total Institutional Shares",
+              "holders": "249",
+              "shares": "24,545,645"
+            }
+          ]
+        },
+        "newSoldOutPositions": {
+          "asOf": null,
+          "headers": {
+            "positions": "Active Positions",
+            "holders": "Holders",
+            "shares": "Shares"
+          },
+          "rows": [
+            {
+              "positions": "New Positions",
+              "holders": "40",
+              "shares": "809,227"
+            },
+            {
+              "positions": "Sold Out Positions",
+              "holders": "27",
+              "shares": "775,578"
+            }
+          ]
+        },
+        "holdingsTransactions": {
+          "totalRecords": "249",
+          "institutionalHolders": "249 Institutional Holders",
+          "sharesHeld": "24,545,645 Total Shares Held",
+          "table": {
+            "asOf": null,
+            "headers": {
+              "ownerName": "Owner Name",
+              "date": "Date",
+              "sharesHeld": "Shares Held",
+              "sharesChange": "Change (Shares)",
+              "sharesChangePCT": "Change (%)",
+              "marketValue": "Value (In 1,000s)"
+            },
+            "rows": [
+              {
+                "ownerName": "Blackrock, Inc.",
+                "date": "6/30/2026",
+                "sharesHeld": "3,842,195",
+                "sharesChange": "163,473",
+                "sharesChangePCT": "4.444%",
+                "marketValue": "$227,304",
+                "url": "/market-activity/institutional-portfolio/blackrock-inc-1287173"
+              },
+              {
+                "ownerName": "Vanguard Group Inc",
+                "date": "12/31/2025",
+                "sharesHeld": "2,827,007",
+                "sharesChange": "78,993",
+                "sharesChangePCT": "2.875%",
+                "marketValue": "$167,246",
+                "url": "/market-activity/institutional-portfolio/vanguard-group-inc-61322"
+              },
+              {
+                "ownerName": "Vanguard Portfolio Management Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "1,714,277",
+                "sharesChange": "-50,714",
+                "sharesChangePCT": "-2.873%",
+                "marketValue": "$101,417",
+                "url": "/market-activity/institutional-portfolio/vanguard-portfolio-management-llc-1366704"
+              },
+              {
+                "ownerName": "Dimensional Fund Advisors Lp",
+                "date": "6/30/2026",
+                "sharesHeld": "1,640,833",
+                "sharesChange": "-20,117",
+                "sharesChangePCT": "-1.211%",
+                "marketValue": "$97,072",
+                "url": "/market-activity/institutional-portfolio/dimensional-fund-advisors-lp-24027"
+              },
+              {
+                "ownerName": "Pzena Investment Management Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "1,109,743",
+                "sharesChange": "196,504",
+                "sharesChangePCT": "21.517%",
+                "marketValue": "$65,652",
+                "url": "/market-activity/institutional-portfolio/pzena-investment-management-llc-86989"
+              },
+              {
+                "ownerName": "Wasatch Advisors Lp",
+                "date": "6/30/2026",
+                "sharesHeld": "1,071,657",
+                "sharesChange": "-28,335",
+                "sharesChangePCT": "-2.576%",
+                "marketValue": "$63,399",
+                "url": "/market-activity/institutional-portfolio/wasatch-advisors-lp-87012"
+              },
+              {
+                "ownerName": "State Street Corp",
+                "date": "6/30/2026",
+                "sharesHeld": "898,977",
+                "sharesChange": "46,368",
+                "sharesChangePCT": "5.438%",
+                "marketValue": "$53,183",
+                "url": "/market-activity/institutional-portfolio/state-street-corp-6697"
+              },
+              {
+                "ownerName": "Lsv Asset Management",
+                "date": "6/30/2026",
+                "sharesHeld": "857,217",
+                "sharesChange": "5,054",
+                "sharesChangePCT": "0.593%",
+                "marketValue": "$50,713",
+                "url": "/market-activity/institutional-portfolio/lsv-asset-management-62699"
+              },
+              {
+                "ownerName": "Vanguard Capital Management Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "845,640",
+                "sharesChange": "-54,272",
+                "sharesChangePCT": "-6.031%",
+                "marketValue": "$50,028",
+                "url": "/market-activity/institutional-portfolio/vanguard-capital-management-llc-1383464"
+              },
+              {
+                "ownerName": "American Century Companies Inc",
+                "date": "6/30/2026",
+                "sharesHeld": "681,535",
+                "sharesChange": "92,699",
+                "sharesChangePCT": "15.743%",
+                "marketValue": "$40,320",
+                "url": "/market-activity/institutional-portfolio/american-century-companies-inc-13603"
+              }
+            ]
+          }
+        }
+      },
+      "message": null,
+      "status": {
+        "rCode": 200,
+        "bCodeMessage": null,
+        "developerMessage": null
+      }
+    }
+  },
+  {
+    "ticker": "OSUR",
+    "url": "https://api.nasdaq.com/api/company/OSUR/institutional-holdings?limit=10&type=TOTAL",
+    "retrieved_at": "2026-10-09T07:16:52.918934+00:00",
+    "status": 200,
+    "response": {
+      "data": {
+        "ownershipSummary": {
+          "SharesOutstandingPCT": {
+            "label": "Institutional Ownership",
+            "value": "88.05%"
+          },
+          "ShareoutstandingTotal": {
+            "label": "Total Shares Outstanding (millions)",
+            "value": "69"
+          },
+          "TotalHoldingsValue": {
+            "label": "Total Value of Holdings (millions)",
+            "value": "$230"
+          }
+        },
+        "activePositions": {
+          "asOf": null,
+          "headers": {
+            "positions": "Active Positions",
+            "holders": "Holders",
+            "shares": "Shares"
+          },
+          "rows": [
+            {
+              "positions": "Increased Positions",
+              "holders": "70",
+              "shares": "5,568,432"
+            },
+            {
+              "positions": "Decreased Positions",
+              "holders": "69",
+              "shares": "5,975,390"
+            },
+            {
+              "positions": "Held Positions",
+              "holders": "35",
+              "shares": "49,182,018"
+            },
+            {
+              "positions": "Total Institutional Shares",
+              "holders": "174",
+              "shares": "60,725,840"
+            }
+          ]
+        },
+        "newSoldOutPositions": {
+          "asOf": null,
+          "headers": {
+            "positions": "Active Positions",
+            "holders": "Holders",
+            "shares": "Shares"
+          },
+          "rows": [
+            {
+              "positions": "New Positions",
+              "holders": "27",
+              "shares": "3,686,879"
+            },
+            {
+              "positions": "Sold Out Positions",
+              "holders": "15",
+              "shares": "1,039,751"
+            }
+          ]
+        },
+        "holdingsTransactions": {
+          "totalRecords": "174",
+          "institutionalHolders": "174 Institutional Holders",
+          "sharesHeld": "60,725,840 Total Shares Held",
+          "table": {
+            "asOf": null,
+            "headers": {
+              "ownerName": "Owner Name",
+              "date": "Date",
+              "sharesHeld": "Shares Held",
+              "sharesChange": "Change (Shares)",
+              "sharesChangePCT": "Change (%)",
+              "marketValue": "Value (In 1,000s)"
+            },
+            "rows": [
+              {
+                "ownerName": "Blackrock, Inc.",
+                "date": "6/30/2026",
+                "sharesHeld": "6,256,762",
+                "sharesChange": "-259,454",
+                "sharesChangePCT": "-3.982%",
+                "marketValue": "$23,744",
+                "url": "/market-activity/institutional-portfolio/blackrock-inc-1287173"
+              },
+              {
+                "ownerName": "Neuberger Berman Group Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "4,685,432",
+                "sharesChange": "323,531",
+                "sharesChangePCT": "7.417%",
+                "marketValue": "$17,781",
+                "url": "/market-activity/institutional-portfolio/neuberger-berman-group-llc-806551"
+              },
+              {
+                "ownerName": "Vanguard Group Inc",
+                "date": "12/31/2025",
+                "sharesHeld": "4,102,632",
+                "sharesChange": "-31,508",
+                "sharesChangePCT": "-0.762%",
+                "marketValue": "$15,569",
+                "url": "/market-activity/institutional-portfolio/vanguard-group-inc-61322"
+              },
+              {
+                "ownerName": "Private Management Group Inc",
+                "date": "6/30/2026",
+                "sharesHeld": "3,797,682",
+                "sharesChange": "-1,624,447",
+                "sharesChangePCT": "-29.96%",
+                "marketValue": "$14,412",
+                "url": "/market-activity/institutional-portfolio/private-management-group-inc-86983"
+              },
+              {
+                "ownerName": "Altai Capital Management, L.P.",
+                "date": "6/30/2026",
+                "sharesHeld": "3,613,836",
+                "sharesChange": "0",
+                "sharesChangePCT": "0%",
+                "marketValue": "$13,715",
+                "url": "/market-activity/institutional-portfolio/altai-capital-management-lp-818222"
+              },
+              {
+                "ownerName": "Vanguard Capital Management Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "3,018,907",
+                "sharesChange": "-11,981",
+                "sharesChangePCT": "-0.395%",
+                "marketValue": "$11,457",
+                "url": "/market-activity/institutional-portfolio/vanguard-capital-management-llc-1383464"
+              },
+              {
+                "ownerName": "Systematic Financial Management Lp",
+                "date": "6/30/2026",
+                "sharesHeld": "2,857,974",
+                "sharesChange": "377,491",
+                "sharesChangePCT": "15.218%",
+                "marketValue": "$10,846",
+                "url": "/market-activity/institutional-portfolio/systematic-financial-management-lp-67197"
+              },
+              {
+                "ownerName": "Dimensional Fund Advisors Lp",
+                "date": "6/30/2026",
+                "sharesHeld": "2,340,901",
+                "sharesChange": "-479,929",
+                "sharesChangePCT": "-17.014%",
+                "marketValue": "$8,884",
+                "url": "/market-activity/institutional-portfolio/dimensional-fund-advisors-lp-24027"
+              },
+              {
+                "ownerName": "Acadian Asset Management Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "2,022,119",
+                "sharesChange": "0",
+                "sharesChangePCT": "0%",
+                "marketValue": "$7,674",
+                "url": "/market-activity/institutional-portfolio/acadian-asset-management-llc-66432"
+              },
+              {
+                "ownerName": "Renaissance Technologies Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "2,014,903",
+                "sharesChange": "-68,400",
+                "sharesChangePCT": "-3.283%",
+                "marketValue": "$7,647",
+                "url": "/market-activity/institutional-portfolio/renaissance-technologies-llc-63203"
+              }
+            ]
+          }
+        }
+      },
+      "message": null,
+      "status": {
+        "rCode": 200,
+        "bCodeMessage": null,
+        "developerMessage": null
+      }
+    }
+  },
+  {
+    "ticker": "FTK",
+    "url": "https://api.nasdaq.com/api/company/FTK/institutional-holdings?limit=10&type=TOTAL",
+    "retrieved_at": "2026-10-09T07:16:52.936959+00:00",
+    "status": 200,
+    "response": {
+      "data": {
+        "ownershipSummary": {
+          "SharesOutstandingPCT": {
+            "label": "Institutional Ownership",
+            "value": "36.10%"
+          },
+          "ShareoutstandingTotal": {
+            "label": "Total Shares Outstanding (millions)",
+            "value": "36"
+          },
+          "TotalHoldingsValue": {
+            "label": "Total Value of Holdings (millions)",
+            "value": "$356"
+          }
+        },
+        "activePositions": {
+          "asOf": null,
+          "headers": {
+            "positions": "Active Positions",
+            "holders": "Holders",
+            "shares": "Shares"
+          },
+          "rows": [
+            {
+              "positions": "Increased Positions",
+              "holders": "68",
+              "shares": "2,526,947"
+            },
+            {
+              "positions": "Decreased Positions",
+              "holders": "55",
+              "shares": "1,421,975"
+            },
+            {
+              "positions": "Held Positions",
+              "holders": "11",
+              "shares": "9,127,828"
+            },
+            {
+              "positions": "Total Institutional Shares",
+              "holders": "134",
+              "shares": "13,076,750"
+            }
+          ]
+        },
+        "newSoldOutPositions": {
+          "asOf": null,
+          "headers": {
+            "positions": "Active Positions",
+            "holders": "Holders",
+            "shares": "Shares"
+          },
+          "rows": [
+            {
+              "positions": "New Positions",
+              "holders": "27",
+              "shares": "807,981"
+            },
+            {
+              "positions": "Sold Out Positions",
+              "holders": "18",
+              "shares": "674,775"
+            }
+          ]
+        },
+        "holdingsTransactions": {
+          "totalRecords": "134",
+          "institutionalHolders": "134 Institutional Holders",
+          "sharesHeld": "13,076,750 Total Shares Held",
+          "table": {
+            "asOf": null,
+            "headers": {
+              "ownerName": "Owner Name",
+              "date": "Date",
+              "sharesHeld": "Shares Held",
+              "sharesChange": "Change (Shares)",
+              "sharesChangePCT": "Change (%)",
+              "marketValue": "Value (In 1,000s)"
+            },
+            "rows": [
+              {
+                "ownerName": "Driehaus Capital Management Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "1,136,326",
+                "sharesChange": "167,669",
+                "sharesChangePCT": "17.309%",
+                "marketValue": "$30,931",
+                "url": "/market-activity/institutional-portfolio/driehaus-capital-management-llc-44222"
+              },
+              {
+                "ownerName": "Royce & Associates Lp",
+                "date": "6/30/2026",
+                "sharesHeld": "1,105,132",
+                "sharesChange": "267,007",
+                "sharesChangePCT": "31.858%",
+                "marketValue": "$30,082",
+                "url": "/market-activity/institutional-portfolio/royce--associates-lp-77808"
+              },
+              {
+                "ownerName": "Masters Capital Management Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "1,000,000",
+                "sharesChange": "-89,438",
+                "sharesChangePCT": "-8.21%",
+                "marketValue": "$27,220",
+                "url": "/market-activity/institutional-portfolio/masters-capital-management-llc-72853"
+              },
+              {
+                "ownerName": "Blackrock, Inc.",
+                "date": "6/30/2026",
+                "sharesHeld": "856,775",
+                "sharesChange": "47,198",
+                "sharesChangePCT": "5.83%",
+                "marketValue": "$23,321",
+                "url": "/market-activity/institutional-portfolio/blackrock-inc-1287173"
+              },
+              {
+                "ownerName": "Vanguard Group Inc",
+                "date": "12/31/2025",
+                "sharesHeld": "792,032",
+                "sharesChange": "42,639",
+                "sharesChangePCT": "5.69%",
+                "marketValue": "$21,559",
+                "url": "/market-activity/institutional-portfolio/vanguard-group-inc-61322"
+              },
+              {
+                "ownerName": "Dimensional Fund Advisors Lp",
+                "date": "6/30/2026",
+                "sharesHeld": "704,371",
+                "sharesChange": "12,778",
+                "sharesChangePCT": "1.848%",
+                "marketValue": "$19,173",
+                "url": "/market-activity/institutional-portfolio/dimensional-fund-advisors-lp-24027"
+              },
+              {
+                "ownerName": "Vanguard Capital Management Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "639,794",
+                "sharesChange": "49,327",
+                "sharesChangePCT": "8.354%",
+                "marketValue": "$17,415",
+                "url": "/market-activity/institutional-portfolio/vanguard-capital-management-llc-1383464"
+              },
+              {
+                "ownerName": "Nuveen, Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "612,926",
+                "sharesChange": "79,743",
+                "sharesChangePCT": "14.956%",
+                "marketValue": "$16,684",
+                "url": "/market-activity/institutional-portfolio/nuveen-llc-1334899"
+              },
+              {
+                "ownerName": "Geode Capital Management, Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "359,725",
+                "sharesChange": "32,966",
+                "sharesChangePCT": "10.089%",
+                "marketValue": "$9,792",
+                "url": "/market-activity/institutional-portfolio/geode-capital-management-llc-396991"
+              },
+              {
+                "ownerName": "S Squared Technology, Llc",
+                "date": "6/30/2026",
+                "sharesHeld": "309,807",
+                "sharesChange": "6,081",
+                "sharesChangePCT": "2.002%",
+                "marketValue": "$8,433",
+                "url": "/market-activity/institutional-portfolio/s-squared-technology-llc-673667"
+              }
+            ]
+          }
+        }
+      },
+      "message": null,
+      "status": {
+        "rCode": 200,
+        "bCodeMessage": null,
+        "developerMessage": null
+      }
+    }
+  }
+]

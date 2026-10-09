@@ -1,0 +1,58 @@
+{
+  "benchmark_file": "109Smuni.csv",
+  "benchmark_sha256": "6fc96771befdd1d59618ae90478968ca7358984aaeadd3acb8a79b4141bfd29e",
+  "benchmark_rows": 402,
+  "scanner_rows": 398,
+  "reference_capture_date": "2026-10-09",
+  "aligned_quote_session": "2026-10-08",
+  "legacy_input_date": "2026-10-07",
+  "legacy_input_notice": "The old collector output is used only to test adapter preservation/replacement behavior. Before/after accuracy is descriptive and temporally unaligned; no new production collection is represented.",
+  "metrics": {
+    "Quick Ratio": {
+      "benchmark_finite": 373,
+      "eligible_selected_candidates": 356,
+      "eligible_reference_pairs": 356,
+      "rounding_matches_abs_le_0_005": 356,
+      "practical_matches_abs_le_max_0_01_or_5pct": 356,
+      "selected_candidate_missing_reference": 0,
+      "selected_previous_missing": 151,
+      "selected_previous_finite": 205,
+      "retained_where_ineligible": 22,
+      "replay_full_universe_finite_after": 378,
+      "adapter_no_requests": true
+    },
+    "LT Debt/Equity": {
+      "benchmark_finite": 374,
+      "eligible_selected_candidates": 359,
+      "eligible_reference_pairs": 359,
+      "rounding_matches_abs_le_0_005": 357,
+      "practical_matches_abs_le_max_0_01_or_5pct": 359,
+      "selected_candidate_missing_reference": 0,
+      "selected_previous_missing": 340,
+      "selected_previous_finite": 19,
+      "retained_where_ineligible": 4,
+      "replay_full_universe_finite_after": 363,
+      "adapter_no_requests": true
+    }
+  },
+  "source_checks": {
+    "price_pairs": 398,
+    "price_matches_abs_le_0_01": 398,
+    "lt_component_pairs": 373,
+    "lt_component_matches_abs_le_1e_9": 373,
+    "missing_release_date_returned_listings": 12,
+    "release_before_period_returned_listings": 3,
+    "missing_primary_listings": [
+      "BATRK",
+      "BIPC",
+      "CENTA",
+      "LILAK"
+    ],
+    "inventory_alias_nonnull_counts": {
+      "inventories_fq": 0,
+      "total_inventory_fq": 0,
+      "inventory_fq": 0,
+      "inventories_total_fq": 0
+    }
+  }
+}

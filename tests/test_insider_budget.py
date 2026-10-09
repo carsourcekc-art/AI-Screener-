@@ -112,3 +112,46 @@ def test_actual_sec_sample_and_namespaced_variant_parse_same_transaction():
     raw_document=fn.__globals__['_form4_raw_document']
     assert raw_document('xslF345X05/ownership.xml') == 'ownership.xml'
     assert raw_document('form4.xml') == 'form4.xml'
+
+
+def test_actual_collector_resumes_sources_without_publishing_partial_counts(tmp_path):
+    from collectors.insider_access import InsiderDocumentCache
+    recent = {'form': ['4', '4'],
+              'accessionNumber': ['0000000001-26-000001', '0000000001-26-000002'],
+              'primaryDocument': ['form4.xml'] * 2, 'filingDate': ['2026-09-25'] * 2}
+    index = SimpleNamespace(ok=True, json=lambda: {'filings': {'recent': recent}})
+    valid = RAW_XML.replace('<ownershipDocument>',
+        '<ownershipDocument><documentType>4</documentType><issuer><issuerCik>1</issuerCik></issuer>')
+    fn, get = insider_function(lambda: 1., index)
+    fn.__globals__['_insider_document_cache'] = InsiderDocumentCache(tmp_path, monotonic=lambda: 1.)
+    get.side_effect = [index, SimpleNamespace(ok=True, text=valid), TimeoutError('slow second filing')]
+    partial = fn('TEST', 10., 1000.)
+    assert pd.isna(partial['Insider Buy Count 180D'])
+    assert len(list((tmp_path / 'insider_form4_documents').glob('*.json'))) == 1
+    get.reset_mock()
+    get.side_effect = [index, SimpleNamespace(ok=True, text=valid)]
+    fn.__globals__['_insider_document_cache'] = InsiderDocumentCache(tmp_path, monotonic=lambda: 1.)
+    complete = fn('TEST', 10., 1000.)
+    assert get.call_count == 2  # index plus only the previously unavailable document
+    assert complete['Insider Buy Count 180D'] == 2
+    assert complete['Insider Buy Shares 180D'] == 20
+
+
+def test_same_session_failed_aggregate_retries_while_checked_zero_is_reused():
+    from collectors.ownership_fields import insider_input_basis
+    tree = ast.parse(Path('collectors/smcolab_extended.py').read_text())
+    loop = next(node for node in tree.body if isinstance(node, ast.For)
+                and 'insider_input_basis' in ast.unparse(node))
+    basis = insider_input_basis(10., 1000.)
+    def record(flag):
+        return {'target_date': '2026-10-02', 'schema_version': 6,
+                'input_basis': basis, 'data': {'Insider Activity Flag': flag}}
+    env = {'pd': pd, 'np': np, 'TARGET_DATE_STR': '2026-10-02',
+           'insider_input_basis': insider_input_basis, 'insider_rows': [], 'fetch_jobs': [],
+           'insider_cache': {'FAILED': record('Not Verified (filing request failed)'),
+                             'EMPTY': record('No Form 4 filings in lookback')},
+           'result_df': pd.DataFrame([{'Yahoo Ticker': ticker, 'Insider Ownership': 10.,
+                                      'Shares Outstanding': 1000.} for ticker in ['FAILED', 'EMPTY']])}
+    exec(compile(ast.Module(body=[loop], type_ignores=[]), '<actual insider cache loop>', 'exec'), env)
+    assert env['fetch_jobs'] == [('FAILED', 10., 1000.)]
+    assert env['insider_rows'] == [{'Insider Activity Flag': 'No Form 4 filings in lookback'}]

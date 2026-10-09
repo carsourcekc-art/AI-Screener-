@@ -1,0 +1,20 @@
+# October 9 source work checkpoint
+
+The user supplied `109Smuni.csv` (402 rows, 72 columns; SHA256 `6fc96771befdd1d59618ae90478968ca7358984aaeadd3acb8a79b4141bfd29e`). Five agents independently handled ratios, ownership, insider sources, news sources and delayed evening collection. Root integrated and checked the shared collector. The earlier low-value-field report was also retained.
+
+The concise authority is [FIELD_STATUS_CURRENT.md](FIELD_STATUS_CURRENT.md). Historical backlog sections must not reopen accepted fields.
+
+| Batch | Result | Evidence / limitation |
+|---|---|---|
+| 14 | Quick Ratio and LT Debt/Equity accepted for daily use with exceptions; shared preferred-source adapter | All 398 returned prices match current reference within $0.01. Dated eligible Quick 356/356 match rounding; LT 357/359 rounding and 359/359 practical tolerance. Fallback rows are not asserted accurate. Four extra columns on existing bounded scanner requests; no additional requests. |
+| 15 | Ownership alternatives rejected; existing production values preserved | Current-reference comparison plus actual Nasdaq, Zacks, Yahoo-access and TradingView evidence. Float complement is not insider ownership. Institutional Transactions precision is deprioritized because current prompts do not use it and no complete aggregate source was found. Diagnostic helpers are not imported by production. |
+| 16 | Durable, identity-verified Form 4 document recovery | Actual issuer 6 → 12 → 14 documents over bounded passes; warm 14-document pass 0.006 seconds with zero HTTP. Exact index coverage remains required. Global90s/issuer20s/20filings limits retained. XML request cap10s stays inside issuer budget. Failed same-session aggregates retry; checked results reuse. Amendments and over-limit histories remain unverified. |
+| 17 | Cheap dated news recovery implemented | Actual corporate-homepage discovery recovered JOE8 and DSGR10 issuer releases, four calls each. Shared feeds alone matched zero current benchmark issuers at observed capture. Thirty issuer calls reserved for missing final selections, website retained from already fetched Yahoo data. No AI calls or hardcoded issuer routes. |
+| 18 | Trades removed from active backlog | No current frozen strategy use. Column retained, no trading behavior changed. Possible aggregate-count source documented for a future specific need. |
+| 19 | Delayed same-date evening recovery implemented | Cron intent, calendar/completed-session/date checks, midnight expiry, immutable-output replay and actual delayed-capture labels. Morning timing unchanged. GitHub delays past midnight still skip. |
+
+All numerical acceptance uses the current date-aligned source capture, not old output values. The adapter replay uses the old October 7 file solely to exercise replacement and preservation, explicitly disclosed in its report. No October 7 snapshot was modified or retrospectively enriched.
+
+Root integration additionally tests real collector news recovery/failure preservation, real insider partial → complete processing, and same-session failed aggregate retry. Full local suite passed **442 tests +31 subtests**. The final news/insider follow-up passed **59 tests +9 subtests**, including the last issuer-budget reservation check. All changed production modules compile; **eight frozen prompt files** verify unchanged. Remote workflow status is recorded after saving.
+
+The code push starts an actual evening collection for the latest completed session, provided no immutable output already exists. Its run can be lengthy. Inspect its actual artifact and descriptive coverage report; never label a still-running collection, a reused file, or unit fixtures as new-file verification.

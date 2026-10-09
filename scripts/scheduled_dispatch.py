@@ -19,14 +19,30 @@ def run(script: str, *args: str) -> None:
 
 
 def scheduled_kind(now: datetime) -> str | None:
-    """Keep the existing collection windows; a delayed trigger cannot backdate data."""
+    """Morning stays narrow; evening retries expire at midnight in New York."""
     now = now.astimezone(ET)
     minutes = now.hour * 60 + now.minute
     if 9 * 60 + 40 <= minutes <= 10 * 60 + 15:
         return "morning"
-    if 17 * 60 + 15 <= minutes <= 18 * 60 + 15:
+    if 17 * 60 + 15 <= minutes <= 23 * 60 + 59:
         return "evening"
     return None
+
+
+def auto_kind(now: datetime) -> str | None:
+    """Do not reinterpret a delayed morning cron as evening, or vice versa."""
+    kind = scheduled_kind(now)
+    cron = os.environ.get("SCREENER_SCHEDULE")
+    if cron:
+        intent = {
+            "55 13,14 * * 1-5": "morning",
+            "5,15 14,15 * * 1-5": "morning",
+            "30,40,50 21,22 * * 1-5": "evening",
+            "0,10 22,23 * * 1-5": "evening",
+        }.get(cron.strip())
+        if intent != kind:
+            return None
+    return kind
 
 
 def health_record(record: dict, root: Path = ROOT) -> Path:
@@ -58,7 +74,7 @@ def base_record(mode: str, now: datetime) -> dict:
 
 
 def gate(mode: str, now: datetime, root: Path = ROOT) -> bool:
-    eligible = mode != "auto" or scheduled_kind(now) is not None
+    eligible = mode != "auto" or auto_kind(now) is not None
     # An explicit morning request also cannot label afternoon prices as morning.
     if mode == "morning":
         eligible = scheduled_kind(now) == "morning"
@@ -75,10 +91,15 @@ def gate(mode: str, now: datetime, root: Path = ROOT) -> bool:
 
 def dispatch(mode: str, now: datetime, root: Path = ROOT) -> dict:
     record = base_record(mode, now)
-    kind = scheduled_kind(now) if mode == "auto" else mode
+    kind = auto_kind(now) if mode == "auto" else mode
     if mode == "all":
         kind = "evening"
     record["kind"] = kind
+    delayed_evening = mode == "auto" and kind == "evening" and (
+        now.astimezone(ET).hour * 60 + now.astimezone(ET).minute > 18 * 60 + 15
+    )
+    if delayed_evening:
+        record["collection_timing"] = "delayed_evening_actual_capture"
     if kind is None or (kind == "morning" and scheduled_kind(now) != "morning"):
         record.update(status="outside_window", detail="No collection: actual start time is outside the requested collection window.")
         health_record(record, root)
@@ -95,12 +116,16 @@ def dispatch(mode: str, now: datetime, root: Path = ROOT) -> dict:
             market_now = pd.Timestamp(now)
             if mode == "auto":
                 try:
-                    current_session(market_now)
+                    today_session = current_session(market_now)
                 except ValueError:
                     record.update(status="non_trading_day", detail="No collection: today is not an NYSE session.")
                     health_record(record, root)
                     return record
             session = current_session(market_now) if kind == "morning" else latest_completed_session(market_now)
+            if mode == "auto" and kind == "evening" and session != today_session:
+                record.update(status="outside_window", detail="No collection: today's NYSE session has not completed.")
+                health_record(record, root)
+                return record
             session_date = session.strftime("%Y-%m-%d")
             target = root / f"data/snapshots/{kind}/{session_date}_{kind}_full.csv"
             record.update(session_date=session_date, expected_snapshot=str(target.relative_to(root)))
@@ -111,13 +136,26 @@ def dispatch(mode: str, now: datetime, root: Path = ROOT) -> dict:
             run("run_morning.py")
         elif kind == "evening":
             run("score_due.py")
-            run("run_evening.py", *([] if mode == "auto" else ["--force"]))
+            if mode == "auto":
+                # Scoring may cross midnight. Never start delayed collection for
+                # the preceding date; its existing snapshot remains immutable.
+                actual_now = datetime.now(ET)
+                if auto_kind(actual_now) != "evening" or actual_now.date() != now.astimezone(ET).date():
+                    record.update(status="outside_window", detail="No collection: delayed evening eligibility expired before collection.")
+                    health_record(record, root)
+                    return record
+                delayed_evening = actual_now.hour * 60 + actual_now.minute > 18 * 60 + 15
+                if delayed_evening:
+                    record["collection_timing"] = "delayed_evening_actual_capture"
+            run("run_evening.py", *(["--force"] if mode != "auto" or delayed_evening else []))
         elif kind == "score":
             run("score_due.py")
         if target is not None and (not target.exists() or target.stat().st_size == 0):
             raise RuntimeError("Snapshot was not produced; see collection logs (for example, missing prior evening input).")
         record.update(status="scored" if target is None else "existing" if existed else "collected")
         record["detail"] = "Scoring completed." if target is None else f"Verified {record['expected_snapshot']}; immutable snapshots and frozen picks preserved."
+        if delayed_evening:
+            record["detail"] += " Delayed same-date evening run; collection timestamps reflect actual capture time, not the scheduled time."
         if target is not None:
             try:
                 sys.path.insert(0, str(ROOT / "scripts"))
