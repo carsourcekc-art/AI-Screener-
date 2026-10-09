@@ -87,3 +87,9 @@ individual value patches, provider substitutions or immutable output changes.
 Batch25 full local validation: **574 tests + 31 subtests** passed; changed
 production modules compile and all eight frozen prompts remain unchanged.
 Publication and remote verification follow in the next saved checkpoint.
+
+Batch25 published5480b1a506347a3dce02563f4c794c59a2ccc0ca; all9 blobs verified,
+3 critical exact readbacks. Daily37965210118 and Quick37965210141 succeeded,
+574 tests+31subtests each. All3 runner SEC probesHTTP200/verified; bounded
+source errors empty. Daily reused October8. New production population remains
+separate. CONTINUE_HERE_2026-10-09.md is the next recovery starting point.

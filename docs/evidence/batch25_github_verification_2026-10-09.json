@@ -1,0 +1,58 @@
+{
+  "code_commit": "5480b1a506347a3dce02563f4c794c59a2ccc0ca",
+  "daily": {
+    "run_id": 37965210118,
+    "job_id": 113937728747,
+    "conclusion": "success",
+    "tests_passed": 574,
+    "subtests_passed": 31,
+    "reused_snapshot": "2026-10-08",
+    "new_field_population_verified": false
+  },
+  "quick": {
+    "run_id": 37965210141,
+    "job_id": 113937728831,
+    "conclusion": "success",
+    "tests_passed": 574,
+    "subtests_passed": 31,
+    "source_errors": [],
+    "sec_access": {
+      "schema_version": 1,
+      "captured_at_utc": "2026-10-09T17:18:26.281327+00:00",
+      "request_limit": 3,
+      "budget_seconds": 20,
+      "diagnostic_only": true,
+      "probes": [
+        {
+          "kind": "submission_index",
+          "cik": 903651,
+          "url": "https://data.sec.gov/submissions/CIK0000903651.json",
+          "http_status": 200,
+          "result": "verified_index",
+          "elapsed_seconds": 0.09
+        },
+        {
+          "kind": "submission_index",
+          "cik": 1611115,
+          "url": "https://data.sec.gov/submissions/CIK0001611115.json",
+          "http_status": 200,
+          "result": "verified_index",
+          "elapsed_seconds": 0.195
+        },
+        {
+          "kind": "ownership_xml",
+          "cik": 1611115,
+          "url": "https://www.sec.gov/Archives/edgar/data/1611115/000161071726000292/form4.xml",
+          "http_status": 200,
+          "result": "verified_xml",
+          "elapsed_seconds": 0.066
+        }
+      ]
+    }
+  },
+  "published_blob_verification": {
+    "files": 9,
+    "exact_sha_match": true,
+    "critical_readbacks": 3
+  }
+}

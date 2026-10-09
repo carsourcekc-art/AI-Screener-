@@ -20,59 +20,35 @@ The ratio source acceptance is based on a current, date-aligned capture. New pro
 
 **Institutional Transactions % Est** is retained as the existing dated holder-sample estimate but moved out of active precision work. No frozen strategy uses it, and tested sources cannot reconstruct complete current/prior aggregate ownership. Reopen when a strategy needs it or a verified general source becomes available. Its values, metadata and column are preserved.
 
-## Latest runtime repair — batches23/24
+## Latest completed process repairs — batches23–25
 
-The October8 daily file was genuinely collected and saved:375 rows. Quick Ratio
-has358 values; LT Debt/Equity345. Maximum Drawdown20D/63D, Average Dollar Volume20D
-and ATR% have375 values; Drawdown126D has372. These are population checks, not
-new accuracy claims. Insider aggregates and all six five-year outputs were blank.
+Saved code: `5480b1a506347a3dce02563f4c794c59a2ccc0ca`.
+GitHub Daily37965210118 and Quick37965210141 both passed **574 tests +31
+subtests**. All three bounded runner SEC probes returned HTTP200/verified data.
+Daily correctly reused the existing immutable October8 file. That verifies the
+save/reuse process; it does not prove new field population.
 
-Every current ticker appears in the original job's Yahoo rate-limit failures;
-3297 archive tickers succeeded later. Batch23 adds one limited late retry for
-missing current five-year histories, preserving exact dates and existing values.
-The actual collector→archive→daily CSV process passes offline verification. A
-new25-symbol live check was still rate-limited and recovered zero; availability
-and next-new-file coverage remain open. Definitions stay accepted.
+- Queued jobs refresh latest saved main before collecting. The demonstrated
+  duplicate-output save conflict is fixed; existing snapshots stay immutable.
+- Malformed CIK caches and failed insider aggregates no longer prevent retries.
+  Failure flags now distinguish mapping, access, parsing and time budgets.
+- All root SEC requests share one8-starts/second gate. Verified late XML is saved
+  for the next pass while incomplete histories keep numerical totals blank.
+- Missing current five-year histories receive one bounded late recovery pass,
+  preserving their accepted five-year definition and working values.
 
-Batch23 also rejects malformed fresh CIK caches, retries unknown/failed insider
-aggregates, preserves verified data and promotes fresh statuses over old failed
-placeholders. Mapping, HTTP, JSON and processing failures have distinct flags.
-The original375 generic insider failures were not enough to identify their root
-cause. Three bounded SEC checks succeeded locally; a new GitHub-runner probe
-will distinguish actual runner access. No numerical insider fill is claimed.
+A live cold insider check saved nine verified XMLs across three issuers; their
+histories remained incomplete. The live25-symbol Yahoo recovery remained
+rate-limited with zero recovery. These source availability problems stay open.
+The original375 generic insider failures do not prove a single cause.
 
-Queued run37903551470 failed while saving a second October8 capture from an old
-checkout; the first saved outputs remain intact. Batch24 fast-forwards to latest
-saved main before gating/collection, records the actual source SHA and reuses
-published immutable outputs. Startup divergence and final conflicts remain
-refused. No archived snapshot is overwritten.
+## Next checks
 
-Full local validation:550 tests+31subtests, changed Python compiles and all eight
-frozen prompts unchanged. Save/remote verification checkpoints follow. A replay
-of October8 cannot verify new-code population; inspect the next genuinely new
-collection. Total Debt/Equity missing coverage (241/375) remains an operational
-follow-up without reopening accepted source accuracy. Ownership accuracy and
-headline coverage keep their existing source work; accepted fields stay closed.
+Inspect the next genuinely new collection made with the saved code. Check
+five-year high/low values/dates, complete insider totals and explicit failure
+flags, news recovery, and Total Debt/Equity coverage. Original October8 coverage:
+Quick Ratio358/375; LT Debt/Equity345/375; Total Debt/Equity241/375. These are
+operational checks; accepted source accuracy stays accepted.
 
-See BATCH_23_RUNTIME_RECOVERY_2026-10-09.md,
-BATCH_24_QUEUED_OUTPUT_REUSE_2026-10-09.md and
-FIELD_STATUS_FRESH_RUN_2026-10-09.md for the exact field list and evidence.
-
-## Confirmed follow-through and batch25
-
-Batches23/24 saved at be52c9874358cebb586d980bf69dc7c4d98ea95f. GitHub Quick and
-Daily verification succeeded (550 tests+31subtests); all three actual-runner SEC
-probes returnedHTTP200/verified data. Daily startup reused the immutable October8
-file without recollection. This closes the demonstrated queued-save race, not
-fresh-field population.
-
-The actual insider collector downloaded/saved nine checked XMLs across three
-cold issuers, but all windows remained incomplete within20 seconds; no partial
-totals were released. Batch25 now shares one8-starts/second SEC gate and retains
-verified late XML before signaling timeout. Existing issuer/stage limits and
-working values remain unchanged. Next actually new production collection checks
-full-window population. Yahoo's live five-year rate limits remain unresolved.
-
-Batch25 full local validation: **574 tests + 31 subtests** passed; changed
-production modules compile and all eight frozen prompts remain unchanged.
-Publication and remote verification follow in the next saved checkpoint.
+Use **CONTINUE_HERE_2026-10-09.md** for exact commits, successful runs, evidence,
+and next steps. Older batch documents are historical evidence, not new backlog.

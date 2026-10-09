@@ -32,3 +32,9 @@ remain unchanged. Remote verification follows after publishing.
 
 Official access policy checked: https://www.sec.gov/about/webmaster-frequently-asked-questions
 (Developers/programmatic downloads).
+
+Remote verification passed at5480b1a506347a3dce02563f4c794c59a2ccc0ca:
+Daily37965210118 and Quick37965210141 each574 tests+31subtests; all3 SEC
+probes verifiedHTTP200 and bounded source errors empty. Nine published blobs
+match local Git hashes; three critical files have exact plaintext readback.
+Daily reused October8; source population still needs a genuinely new run.
