@@ -17,4 +17,10 @@ All numerical acceptance uses the current date-aligned source capture, not old o
 
 Root integration additionally tests real collector news recovery/failure preservation, real insider partial → complete processing, and same-session failed aggregate retry. Full local suite passed **442 tests +31 subtests**. The final news/insider follow-up passed **59 tests +9 subtests**, including the last issuer-budget reservation check. All changed production modules compile; **eight frozen prompt files** verify unchanged. Remote workflow status is recorded after saving.
 
-The code push starts an actual evening collection for the latest completed session, provided no immutable output already exists. Its run can be lengthy. Inspect its actual artifact and descriptive coverage report; never label a still-running collection, a reused file, or unit fixtures as new-file verification.
+Saved implementation commit: `21fdf941204c987454054594d02b539b6667a927`. All 43 saved blobs were verified against their exact local Git blob hashes; six critical files were also read back byte-for-byte.
+
+[Quick verification run37899409547](https://github.com/thedukeryan/AI-Screener-/actions/runs/37899409547) completed successfully: **443 tests +31 subtests**, unchanged frozen prompts, bounded live source check with `source_errors: []`, and the comparison/source artifact uploaded.
+
+[Daily collection run37899409617](https://github.com/thedukeryan/AI-Screener-/actions/runs/37899409617) passed its code tests and frozen-prompt check and entered **Run screener**. At this checkpoint it is still collecting; the latest committed evening snapshot remains October 7. Fresh October 8 output and population are not yet verified. Code push requests the latest completed session, not a fabricated morning snapshot. The job saves descriptive coverage after a verified output and preserves failure health separately.
+
+Inspect the actual artifact and coverage report when this run finishes; never label a still-running collection, a reused file, or unit fixtures as new-file verification. This is a fresh-output operational check, not a reason to reopen the accepted ratio source work.

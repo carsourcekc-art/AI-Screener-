@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "21fdf941204c987454054594d02b539b6667a927",
+  "verified_repository_blobs": 43,
+  "reference": {
+    "filename": "109Smuni.csv",
+    "rows": 402,
+    "columns": 72,
+    "sha256": "6fc96771befdd1d59618ae90478968ca7358984aaeadd3acb8a79b4141bfd29e",
+    "aligned_price_session": "2026-10-08"
+  },
+  "tests": {
+    "local_full_passed": 442,
+    "local_subtests_passed": 31,
+    "final_focused_passed": 59,
+    "final_focused_subtests_passed": 9,
+    "github_full_passed": 443,
+    "github_subtests_passed": 31,
+    "frozen_prompt_files": 8
+  },
+  "quick_verification": {
+    "run_id": 37899409547,
+    "job_id": 113718198012,
+    "status": "completed",
+    "conclusion": "success",
+    "bounded_live_source_errors": [],
+    "artifact_id": 11601816080
+  },
+  "daily_collection": {
+    "run_id": 37899409617,
+    "job_id": 113718199092,
+    "status_at_checkpoint": "in_progress",
+    "code_and_prompt_checks": "success",
+    "active_step": "Run screener",
+    "latest_committed_evening_session_at_checkpoint": "2026-10-07",
+    "fresh_output_verified": false
+  },
+  "ratios": {
+    "quick": {
+      "eligible": 356,
+      "within_rounding": 356,
+      "finite_reference": 373
+    },
+    "long_term_debt_equity": {
+      "eligible": 359,
+      "within_rounding": 357,
+      "within_practical_tolerance": 359,
+      "finite_reference": 374
+    },
+    "practical_tolerance": "max(0.01, 5% of reference)",
+    "runtime_added_requests": 0
+  },
+  "news": {
+    "daily_ai_calls_added": 0,
+    "shared_request_budget": 2,
+    "issuer_global_request_budget": 30,
+    "issuer_per_company_request_budget": 4,
+    "issuer_budget_reserved_for_missing_final_selections": true
+  },
+  "insider": {
+    "stage_seconds": 90,
+    "issuer_seconds": 20,
+    "max_filings": 20,
+    "cache_progress_live": [
+      6,
+      12,
+      14
+    ],
+    "warm_14_document_seconds": 0.006,
+    "partial_aggregate_released": false
+  },
+  "production_ticker_overrides_added": false
+}
