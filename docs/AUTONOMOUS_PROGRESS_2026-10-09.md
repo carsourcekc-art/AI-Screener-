@@ -1,5 +1,15 @@
 # October 9 source work checkpoint
 
+## Additional independent pass while daily collection runs
+
+Batches20/22 are implemented and locally checked: **464 tests +31 subtests**, changed modules compile, eight frozen prompts unchanged. Batch20 admits complete insider metadata histories up to150 while keeping per-issuer20 new XML requests,20-second issuer deadlines and90-second stage deadlines. Cache-only reads remain available when requests are exhausted. The real collector's25-document test releases no partial totals, completes via20 then5 requests, and reuses all documents with zero requests. An actual SEC index has22 eligible filings above the prior limit; this live check is metadata only. Malformed empty index objects remain unknown in repository and standalone paths. Aggregate cache schema7 refreshes older aggregates once; verified XML schema1 is preserved.
+
+Batch22 retains an observed website from an already existing selected-company Yahoo request and reuses its cache for missing issuer news. Two actual-function checks prove no additional information request. No issuer-specific routes or daily AI calls were added. See BATCH_20_INSIDER_LIMITS_2026-10-09.md and BATCH_22_NEWS_WEBSITE_CACHE_2026-10-09.md.
+
+Daily run37899409617 still collects the prior saved version at this checkpoint. Later source changes cannot be verified by its old checkout. It is not cancelled or restarted. New code can be saved safely; a later workflow uses the newer version. Numerical ownership acceptance and comprehensive amendment reconciliation remain separate evidence tasks.
+
+## Earlier source pass
+
 The user supplied `109Smuni.csv` (402 rows, 72 columns; SHA256 `6fc96771befdd1d59618ae90478968ca7358984aaeadd3acb8a79b4141bfd29e`). Five agents independently handled ratios, ownership, insider sources, news sources and delayed evening collection. Root integrated and checked the shared collector. The earlier low-value-field report was also retained.
 
 The concise authority is [FIELD_STATUS_CURRENT.md](FIELD_STATUS_CURRENT.md). Historical backlog sections must not reopen accepted fields.

@@ -2089,6 +2089,9 @@ def fetch_recent_news(symbol, company_name=None):
             if recent_count < 2 and globals().get("_issuer_news_recovery_enabled", True):
                 cached_fundamentals = globals().get("fundamental_cache", {}).get(symbol, {})
                 website = cached_fundamentals.get("data", {}).get("Company Website")
+                if not isinstance(website, str) or not website.strip():
+                    cached_selection = globals().get("selected_cache", {}).get(symbol, {})
+                    website = cached_selection.get("data", {}).get("Company Website Enriched")
                 feed_results.append(feed_source.issuer_items_for(symbol, company_name, website))
             for feed_result in feed_results:
                 for method in feed_result.successes:
@@ -3960,6 +3963,7 @@ def yahoo_earnings_retry(ticker_object):
 def fetch_selected_enrichment(symbol):
     result = {
         "Yahoo Ticker": symbol,
+        "Company Website Enriched": np.nan,
         "Shares Float Enriched": np.nan,
         "Float Source Enriched": np.nan,
         "Float Date Enriched": np.nan,
@@ -3990,6 +3994,7 @@ def fetch_selected_enrichment(symbol):
     # Yahoo retry for slow/missing company fields.
     try:
         info = ticker_object.get_info() or {}
+        result["Company Website Enriched"] = info.get("website")
 
         float_value = safe_number(info.get("floatShares"))
         if pd.notna(float_value):
@@ -4806,6 +4811,7 @@ print(
 
 INSIDER_LOOKBACK_DAYS = 180
 INSIDER_MAX_FORM4_FILINGS = 20
+INSIDER_MAX_FORM4_HISTORY_FILINGS = 150
 
 
 def _xml_value(node, path):
@@ -5028,12 +5034,13 @@ def _summarize_form4_transactions(transactions, cutoff, target_date,
 
 
 try:
-    from insider_access import InsiderDocumentCache
+    from insider_access import InsiderDocumentCache, InsiderDocumentRequestLimit
 except ImportError:
     try:
-        from collectors.insider_access import InsiderDocumentCache
+        from collectors.insider_access import InsiderDocumentCache, InsiderDocumentRequestLimit
     except ImportError:
         InsiderDocumentCache = None
+        InsiderDocumentRequestLimit = ()
 _insider_document_cache = InsiderDocumentCache(CACHE_DIR) if InsiderDocumentCache else None
 
 
@@ -5113,6 +5120,9 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                         start = pd.Timestamp(cutoff).date()
                         end = pd.Timestamp(target_date).date()
                         recent = submission_filings["recent"]
+                        required_keys = ("form", "accessionNumber", "primaryDocument", "filingDate")
+                        if not isinstance(recent, dict) or any(key not in recent for key in required_keys):
+                            return finish("incomplete SEC submission index")
                         for page in submission_filings.get("files", []):
                             page_start = pd.Timestamp(page["filingFrom"])
                             page_end = pd.Timestamp(page["filingTo"])
@@ -5168,7 +5178,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
         history = form4_history_candidates(
             submission_filings, cutoff, pd.Timestamp(TARGET_DATE_STR).date(),
             cik, load_submission_page, max_pages=2,
-            max_filings=INSIDER_MAX_FORM4_FILINGS,
+            max_filings=globals().get("INSIDER_MAX_FORM4_HISTORY_FILINGS", 150),
         )
         if history.reason:
             result["Insider Activity Flag"] = "Not Verified (" + history.reason + ")"
@@ -5192,6 +5202,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
             return result
 
         transactions = []
+        new_xml_requests = 0
         for filing_date_obj, accession, doc, form in candidates:
             if time.monotonic() >= issuer_deadline:
                 result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; time budget)"
@@ -5207,12 +5218,22 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
             )
             try:
                 document_cache = globals().get("_insider_document_cache")
+                document_from_cache = False
                 if document_cache is not None:
-                    filing_text = document_cache.fetch(
+                    document = document_cache.fetch(
                         cik, accession, doc, http=requests, headers=SEC_HEADERS,
                         deadline=issuer_deadline, request_timeout=10.0,
-                    ).text
+                        allow_network=new_xml_requests < INSIDER_MAX_FORM4_FILINGS,
+                    )
+                    filing_text = document.text
+                    document_from_cache = document.from_cache
+                    if not document_from_cache:
+                        new_xml_requests += 1
                 else:
+                    if new_xml_requests >= INSIDER_MAX_FORM4_FILINGS:
+                        result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; XML request limit)"
+                        return result
+                    new_xml_requests += 1
                     filing = requests.get(
                         url, headers=SEC_HEADERS,
                         timeout=min(5.0, max(0.1, issuer_deadline - time.monotonic())),
@@ -5238,10 +5259,13 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                             is_amendment=str(form).strip() == "4/A",
                         )
                     )
-            except Exception:
-                result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; filing request failed)"
+            except Exception as exc:
+                request_limited = isinstance(exc, globals().get("InsiderDocumentRequestLimit", ()))
+                reason = "XML request limit" if request_limited else "filing request failed"
+                result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; " + reason + ")"
                 return result
-            time.sleep(0.10)
+            if not document_from_cache:
+                time.sleep(0.10)
 
         result.update(_summarize_form4_transactions(
             transactions, cutoff, TARGET_DATE_STR, ownership_pct, shares_out
@@ -5293,7 +5317,7 @@ for _, row in result_df.iterrows():
     if (
         isinstance(record, dict) and
         record.get("target_date") == TARGET_DATE_STR and
-        record.get("schema_version") == 6 and
+        record.get("schema_version") == 7 and
         record.get("input_basis") == insider_input_basis(
             row.get("Insider Ownership"), row.get("Shares Outstanding")
         ) and
@@ -5338,7 +5362,7 @@ if fetch_jobs:
             insider_rows.append(data)
             insider_cache[symbol] = {
                 "target_date": TARGET_DATE_STR,
-                "schema_version": 6,
+                "schema_version": 7,
                 "input_basis": insider_input_basis(ownership_pct, shares_out),
                 "updated_at": utc_now_iso(),
                 "data": data,

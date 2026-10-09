@@ -34,8 +34,8 @@ def test_expired_budget_returns_missing_without_requests():
     assert 'budget' in result['Insider Activity Flag']
 
 
-def test_too_many_filings_is_unverified_not_partial_percentage():
-    recent={'form':['4']*21,'accessionNumber':[str(i) for i in range(21)],'primaryDocument':['x.xml']*21,'filingDate':['2026-09-25']*21}
+def test_too_large_history_is_unverified_not_partial_percentage():
+    recent={'form':['4']*151,'accessionNumber':[str(i) for i in range(151)],'primaryDocument':['x.xml']*151,'filingDate':['2026-09-25']*151}
     response=SimpleNamespace(ok=True,json=lambda:{'filings':{'recent':recent}})
     fn, get=insider_function(lambda:1.,response)
     result=fn('TEST',10.,1000.)
@@ -144,7 +144,7 @@ def test_same_session_failed_aggregate_retries_while_checked_zero_is_reused():
                 and 'insider_input_basis' in ast.unparse(node))
     basis = insider_input_basis(10., 1000.)
     def record(flag):
-        return {'target_date': '2026-10-02', 'schema_version': 6,
+        return {'target_date': '2026-10-02', 'schema_version': 7,
                 'input_basis': basis, 'data': {'Insider Activity Flag': flag}}
     env = {'pd': pd, 'np': np, 'TARGET_DATE_STR': '2026-10-02',
            'insider_input_basis': insider_input_basis, 'insider_rows': [], 'fetch_jobs': [],
@@ -155,3 +155,28 @@ def test_same_session_failed_aggregate_retries_while_checked_zero_is_reused():
     exec(compile(ast.Module(body=[loop], type_ignores=[]), '<actual insider cache loop>', 'exec'), env)
     assert env['fetch_jobs'] == [('FAILED', 10., 1000.)]
     assert env['insider_rows'] == [{'Insider Activity Flag': 'No Form 4 filings in lookback'}]
+
+
+def test_actual_collector_completes_25_filing_history_with_per_issuer_20_request_cap(tmp_path):
+    from collectors.insider_access import InsiderDocumentCache, InsiderDocumentRequestLimit
+    recent = {'form': ['4'] * 25,
+              'accessionNumber': [f'0000000001-26-{i:06d}' for i in range(1, 26)],
+              'primaryDocument': ['form4.xml'] * 25, 'filingDate': ['2026-09-25'] * 25}
+    index = SimpleNamespace(ok=True, json=lambda: {'filings': {'recent': recent}})
+    valid = RAW_XML.replace('<ownershipDocument>',
+        '<ownershipDocument><documentType>4</documentType><issuer><issuerCik>1</issuerCik></issuer>')
+    fn, get = insider_function(lambda: 1., index)
+    fn.__globals__['InsiderDocumentRequestLimit'] = InsiderDocumentRequestLimit
+    for expected_requests, expected_saved, complete in [(20, 20, False), (5, 25, True), (0, 25, True)]:
+        get.reset_mock()
+        get.side_effect = [index] + [SimpleNamespace(ok=True, text=valid)] * expected_requests
+        fn.__globals__['_insider_document_cache'] = InsiderDocumentCache(tmp_path, monotonic=lambda: 1.)
+        result = fn('TEST', 10., 10000.)
+        assert get.call_count == expected_requests + 1  # submission index has a separate bound
+        assert len(list((tmp_path / 'insider_form4_documents').glob('*.json'))) == expected_saved
+        if complete:
+            assert result['Insider Buy Count 180D'] == 25
+            assert result['Insider Buy Shares 180D'] == 250
+        else:
+            assert pd.isna(result['Insider Buy Count 180D'])
+            assert 'XML request limit' in result['Insider Activity Flag']

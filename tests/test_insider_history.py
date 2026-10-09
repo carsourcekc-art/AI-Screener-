@@ -4,7 +4,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from collectors.insider_history import form4_history_candidates
+from collectors.insider_history import DEFAULT_MAX_HISTORY_FILINGS, form4_history_candidates
 
 
 START, END = date(2026, 4, 5), "2026-10-02"
@@ -153,12 +153,12 @@ def test_amendment_found_in_page_is_parked_without_false_aggregate():
 
 def test_form4_limit_applies_after_dedup_across_pages():
     recent = index(["4"] * 20, accessions=[str(i) for i in range(20)])
-    result, _ = plan(recent, [page()], Mock(return_value=index(["4"], accessions=["21"])))
+    result, _ = plan(recent, [page()], Mock(return_value=index(["4"], accessions=["21"])), max_filings=20)
     assert not result.candidates and "filing limit" in result.reason
 
 
 def test_over_limit_recent_does_not_spend_more_requests():
-    result, loader = plan(index(["4"] * 21), [page()])
+    result, loader = plan(index(["4"] * 21), [page()], max_filings=20)
     assert "filing limit" in result.reason
     loader.assert_not_called()
 
@@ -178,3 +178,47 @@ def test_unverifiable_form4_date_is_not_silently_ignored(date_value):
 def test_missing_recent_payload_is_not_a_checked_empty_history():
     result = form4_history_candidates({}, START, END, 1, Mock())
     assert "incomplete SEC submission index" in result.reason
+
+
+@pytest.mark.parametrize("count", [21, 25, DEFAULT_MAX_HISTORY_FILINGS])
+def test_complete_history_metadata_can_exceed_new_xml_request_allowance(count):
+    result, loader = plan(index(["4"] * count))
+    assert not result.reason and len(result.candidates) == count
+    loader.assert_not_called()
+
+
+def test_default_history_cap_rejects_without_loading_continuations():
+    result, loader = plan(index(["4"] * (DEFAULT_MAX_HISTORY_FILINGS + 1)), [page()])
+    assert not result.candidates and "filing limit" in result.reason
+    loader.assert_not_called()
+
+
+def test_continuation_can_complete_history_above_twenty_after_deduplication():
+    recent = index(["4"] * 20, accessions=[str(i) for i in range(20)])
+    older = index(["4"] * 10, accessions=[str(i) for i in range(15, 25)])
+    result, _ = plan(recent, [page(count=10)], Mock(return_value=older))
+    assert not result.reason and len(result.candidates) == 25
+    assert result.pages_loaded == 1
+
+
+def test_page_pushes_metadata_over_cap_without_releasing_partial_history():
+    recent = index(["4"] * DEFAULT_MAX_HISTORY_FILINGS)
+    older = index(["4"], accessions=["extra"])
+    result, _ = plan(recent, [page(count=1)], Mock(return_value=older))
+    assert not result.candidates and "filing limit" in result.reason
+    assert result.pages_loaded == 1
+
+
+def test_larger_history_still_rejects_amendment_before_page_requests():
+    result, loader = plan(index(["4"] * 25 + ["4/A"]), [page()])
+    assert not result.candidates and "original-line reconciliation" in result.reason
+    loader.assert_not_called()
+
+
+@pytest.mark.parametrize("missing", ["form", "accessionNumber", "primaryDocument", "filingDate"])
+def test_empty_recent_requires_all_arrays_to_verify_complete_empty_history(missing):
+    recent = index()
+    del recent[missing]
+    result, loader = plan(recent)
+    assert not result.candidates and "incomplete SEC submission index" in result.reason
+    loader.assert_not_called()

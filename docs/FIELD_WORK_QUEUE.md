@@ -16,6 +16,8 @@ Plugin news trials found useful headlines but also a ticker-tagged article about
 
 This section supersedes historical next-step lists below. The pending fresh daily-file check remains separate from these active source repairs.
 
+**Next independent pass, completed while the saved daily job runs:** batch20 removes the blanket>20 insider-history rejection by separating150 checked metadata records from20 new XML requests, with existing20s/90s deadlines. Cached records remain usable after the request cap; incomplete histories stay blank. Required recent-index arrays cannot become false zero. Batch22 reuses websites already returned in selected-company enrichment to help news recovery despite old fundamental-cache records. Full local464 tests+31subtests and eight frozen prompts pass. These changes do not modify the running job's checkout or old snapshots. Amendment linkage research continues separately; no amendment values are guessed. The short current authority remains FIELD_STATUS_CURRENT.md.
+
 ## Rules and batch rhythm
 
 Preserve every working column and accepted field. Repair source/date/unit/denominator/calculation rules for all eligible tickers; never add ticker-specific values or routing. Existing fields remain the main workstream: normally tackle 3–5 related fields per batch, and add useful derived fields when they share available inputs. Save each completed independent batch to GitHub with evidence and the next step.

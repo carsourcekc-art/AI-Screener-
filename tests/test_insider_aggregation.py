@@ -192,7 +192,8 @@ def test_missing_filing_date_rejects_unverifiable_asof_index():
 @pytest.mark.parametrize('period,verified', [('2026-09-01', False), ('2025-01-01', True)])
 def test_older_submission_page_overlap_is_not_mistaken_for_complete_zero_history(period, verified):
     response = SimpleNamespace(ok=True, json=lambda: {'filings': {
-        'recent': {}, 'files': [{'filingFrom': period, 'filingTo': period}]}})
+        'recent': {'form': [], 'accessionNumber': [], 'primaryDocument': [], 'filingDate': []},
+        'files': [{'filingFrom': period, 'filingTo': period}]}})
     fn, get = insider_function(lambda: 1., response)
     result = fn('TEST', 10., 1000.)
     assert get.call_count == 1
@@ -206,7 +207,8 @@ def test_older_submission_page_overlap_is_not_mistaken_for_complete_zero_history
 def continuation_setup(page_index, recent=None, clock=None):
     """Load actual production fetch with a same-CIK continuation fixture."""
     response = SimpleNamespace(ok=True, json=lambda: {'filings': {
-        'recent': recent or {}, 'files': [{
+        'recent': recent if recent is not None else {
+            'form': [], 'accessionNumber': [], 'primaryDocument': [], 'filingDate': []}, 'files': [{
             'name': 'CIK0000000001-submissions-001.json',
             'filingFrom': '2026-09-25', 'filingTo': '2026-09-25',
             'filingCount': len(page_index.get('form', [])),
@@ -279,7 +281,8 @@ def test_actual_fetch_page_deadline_never_turns_incomplete_history_into_zero(clo
 
 
 def test_actual_fetch_budget_expiring_during_index_plan_does_not_create_verified_zero():
-    response = SimpleNamespace(ok=True, json=lambda: {'filings': {'recent': {}}})
+    response = SimpleNamespace(ok=True, json=lambda: {'filings': {'recent': {
+        'form': [], 'accessionNumber': [], 'primaryDocument': [], 'filingDate': []}}})
     values = iter([1., 1., 1., 22.])
     fn, get = insider_function(lambda: next(values), response)
     result = fn('TEST', 10., 1000.)
@@ -299,6 +302,18 @@ def block_insider_history_imports(monkeypatch):
         return real_import(name, *args, **kwargs)
 
     monkeypatch.setattr(builtins, '__import__', standalone_import)
+
+
+@pytest.mark.parametrize('standalone', [False, True])
+def test_malformed_empty_recent_is_unknown_in_repository_and_standalone(monkeypatch, standalone):
+    if standalone:
+        block_insider_history_imports(monkeypatch)
+    response = SimpleNamespace(ok=True, json=lambda: {'filings': {'recent': {}}})
+    fn, get = insider_function(lambda: 1., response)
+    result = fn('TEST', 10., 1000.)
+    assert get.call_count == 1
+    assert pd.isna(result['Insider Buy Count 180D'])
+    assert 'incomplete SEC submission index' in result['Insider Activity Flag']
 
 
 def test_standalone_colab_preserves_verified_recent_purchase_fields(monkeypatch):

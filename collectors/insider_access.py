@@ -25,6 +25,10 @@ class InsiderDocumentError(ValueError):
     """Unavailable or unverified filing; do not turn this into a zero."""
 
 
+class InsiderDocumentRequestLimit(InsiderDocumentError):
+    """A required document is uncached after the caller's request allowance."""
+
+
 @dataclass(frozen=True)
 class InsiderDocument:
     text: str
@@ -208,12 +212,16 @@ class InsiderDocumentCache:
             count -= 1
 
     def fetch(self, cik, accession, document, *, http, headers, deadline,
-              request_timeout=10.0):
+              request_timeout=10.0, allow_network=True):
         """Return one verified document, with at most one bounded HTTP request.
 
         ``http`` may be requests or a Session. A validated late response is saved
         before raising TimeoutError, allowing the next run to resume. No retries,
         ticker routing, submission-index assumptions, or aggregates live here.
+        ``allow_network=False`` still permits verified cache reads, but raises
+        InsiderDocumentRequestLimit on a miss without starting an HTTP request.
+        The caller owns a per-issuer allowance; shared cache counters are not
+        suitable for that allowance when multiple issuer workers run together.
         """
         identity = document_identity(cik, accession, document)
         if self.monotonic() >= deadline:
@@ -223,6 +231,8 @@ class InsiderDocumentCache:
             if self.monotonic() >= deadline:
                 raise TimeoutError("SEC issuer time budget")
             return cached
+        if not allow_network:
+            raise InsiderDocumentRequestLimit("SEC Form 4 XML request limit")
         remaining = deadline - self.monotonic()
         if remaining <= 0:
             raise TimeoutError("SEC issuer time budget")

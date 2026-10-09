@@ -9,7 +9,8 @@ from unittest.mock import Mock
 import pytest
 
 from collectors.insider_access import (
-    MAX_DOCUMENT_BYTES, InsiderDocumentCache, InsiderDocumentError, document_identity,
+    MAX_DOCUMENT_BYTES, InsiderDocumentCache, InsiderDocumentError,
+    InsiderDocumentRequestLimit, document_identity,
     validate_ownership_xml,
 )
 
@@ -209,3 +210,78 @@ def test_stale_interrupted_writes_pruned_without_removing_active_write(tmp_path)
     cache.prune()
     assert not stale.exists()
     assert fresh.exists()
+
+
+def test_request_allowance_exhaustion_permits_cache_hit_but_never_missing_request(tmp_path):
+    cache = InsiderDocumentCache(tmp_path, monotonic=lambda: 1)
+    http = SimpleNamespace(get=Mock(return_value=response()))
+    fetch(cache, http)
+    assert fetch(cache, http, allow_network=False).from_cache
+    with pytest.raises(InsiderDocumentRequestLimit, match="XML request limit"):
+        fetch(cache, http, accession="0001341439-26-000043", allow_network=False)
+    assert http.get.call_count == 1 and cache.network_requests == 1
+
+
+def test_twenty_five_document_history_completes_incrementally_without_larger_request_cap(tmp_path):
+    accessions = [f"0001341439-26-{number:06d}" for number in range(25)]
+    http = SimpleNamespace(get=Mock(return_value=response()))
+    statuses = []
+    # Each process starts at the same full index and owns its XML allowance.
+    # Twenty successes survive the incomplete first run; five finish the next.
+    for _ in range(3):
+        cache = InsiderDocumentCache(tmp_path, monotonic=lambda: 1)
+        new_requests, documents = 0, []
+        try:
+            for accession in accessions:
+                document = fetch(cache, http, accession=accession,
+                                 allow_network=new_requests < 20)
+                documents.append(document)
+                new_requests += not document.from_cache
+        except InsiderDocumentRequestLimit:
+            complete = False
+        else:
+            complete = True
+        # No caller aggregate is usable until every required document returns.
+        statuses.append((complete, len(documents), cache.network_requests, cache.cache_hits))
+        assert cache.network_requests <= 20
+    assert statuses == [(False, 20, 20, 0), (True, 25, 5, 20), (True, 25, 0, 25)]
+    assert http.get.call_count == 25
+
+
+def test_cached_remainder_can_complete_after_twentieth_new_request(tmp_path):
+    http = SimpleNamespace(get=Mock(return_value=response()))
+    accessions = [f"0001341439-26-{number:06d}" for number in range(25)]
+    cache = InsiderDocumentCache(tmp_path, monotonic=lambda: 1)
+    for accession in accessions[20:]:
+        fetch(cache, http, accession=accession)
+    cache = InsiderDocumentCache(tmp_path, monotonic=lambda: 1)
+    new_requests = 0
+    for accession in accessions:
+        document = fetch(cache, http, accession=accession, allow_network=new_requests < 20)
+        new_requests += not document.from_cache
+    assert new_requests == cache.network_requests == 20
+    assert cache.cache_hits == 5
+
+
+def test_expired_or_corrupt_cache_is_not_a_hit_after_allowance_exhaustion(tmp_path):
+    cache = InsiderDocumentCache(tmp_path, monotonic=lambda: 1)
+    http = SimpleNamespace(get=Mock(return_value=response()))
+    fetch(cache, http)
+    path, = cache.directory.glob("*.json")
+    record = json.loads(path.read_text())
+    record["sha256"] = "corrupt"
+    path.write_text(json.dumps(record))
+    with pytest.raises(InsiderDocumentRequestLimit):
+        fetch(cache, http, allow_network=False)
+    assert not path.exists() and http.get.call_count == 1
+
+
+def test_cached_document_still_observes_deadline_without_network_allowance(tmp_path):
+    elapsed = [1]
+    cache = InsiderDocumentCache(tmp_path, monotonic=lambda: elapsed[0])
+    http = SimpleNamespace(get=Mock(return_value=response()))
+    fetch(cache, http)
+    elapsed[0] = 20
+    with pytest.raises(TimeoutError):
+        fetch(cache, http, deadline=20, allow_network=False)
+    assert http.get.call_count == 1

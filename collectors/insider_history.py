@@ -10,6 +10,11 @@ from datetime import date, datetime
 import re
 
 
+# This bounds complete source history metadata, not newly fetched XML requests.
+# The caller separately limits new document requests and its elapsed deadline.
+DEFAULT_MAX_HISTORY_FILINGS = 150
+
+
 @dataclass(frozen=True)
 class Form4History:
     candidates: tuple = ()
@@ -31,6 +36,8 @@ def _index_candidates(index, start, end, seen):
     if not isinstance(index, dict):
         return "incomplete SEC submission index"
     keys = ("form", "accessionNumber", "primaryDocument", "filingDate")
+    if any(key not in index for key in keys):
+        return "incomplete SEC submission index"
     arrays = [index.get(key, []) for key in keys]
     if (any(not isinstance(values, list) for values in arrays)
             or len({len(values) for values in arrays}) != 1):
@@ -61,7 +68,8 @@ def _index_candidates(index, start, end, seen):
 
 
 def form4_history_candidates(submission_filings, cutoff, target_date, cik,
-                             load_page, *, max_pages=2, max_filings=20):
+                             load_page, *, max_pages=2,
+                             max_filings=DEFAULT_MAX_HISTORY_FILINGS):
     """Merge recent and at most two overlapping continuation indexes.
 
     ``load_page(name)`` returns the continuation JSON object or raises. It must
@@ -69,6 +77,9 @@ def form4_history_candidates(submission_filings, cutoff, target_date, cik,
     candidates, so incomplete coverage cannot become an apparently real zero.
     A continuation page has the index arrays at its top level, not under
     ``filings.recent``. No HTTP, retries, credentials, or ticker routing live here.
+    ``max_filings`` bounds eligible metadata after deduplication. It must not be
+    reused as a per-run XML request limit: previously verified documents may
+    complete a larger history without spending another network request.
     """
     try:
         start, end = _date(cutoff), _date(target_date)
@@ -83,7 +94,7 @@ def form4_history_candidates(submission_filings, cutoff, target_date, cik,
     reason = _index_candidates(submission_filings["recent"], start, end, seen)
     if reason:
         return Form4History(reason=reason)
-    # Already ambiguous/over-budget recent records cannot improve by spending
+    # Already ambiguous/over-limit recent records cannot improve by spending
     # more page requests. Check those blockers before retrieving continuations.
     if any(value[0][2] == "4/A" for value in seen.values()):
         return Form4History(reason="SEC Form 4/A requires original-line reconciliation")

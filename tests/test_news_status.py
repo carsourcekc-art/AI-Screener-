@@ -188,6 +188,35 @@ def test_initial_news_stage_reserves_issuer_budget_for_selected_names():
     source.issuer_items_for.assert_not_called()
 
 
+def test_news_recovery_reuses_website_from_existing_selected_enrichment_cache():
+    from unittest.mock import Mock
+    from collectors.news_sources import FeedResult
+    ns = collector_news_functions()
+    ns['yf'] = news_api([], [])
+    source = SimpleNamespace(items_for=Mock(return_value=FeedResult()),
+                             issuer_items_for=Mock(return_value=FeedResult()))
+    ns['_shared_news_feeds'] = source
+    ns['fundamental_cache'] = {'ACME': {'data': {'Company Website': None}}}
+    ns['selected_cache'] = {'ACME': {'data': {'Company Website Enriched': 'https://issuer.example'}}}
+    ns['fetch_recent_news']('ACME', 'Acme Inc.')
+    source.issuer_items_for.assert_called_once_with('ACME', 'Acme Inc.', 'https://issuer.example')
+
+
+def test_selected_enrichment_retains_website_without_an_additional_info_request():
+    from unittest.mock import Mock
+    tree = ast.parse((Path(__file__).resolve().parents[1] / 'collectors/smcolab_extended.py').read_text())
+    names = {'fetch_selected_enrichment', 'safe_number', 'safe_percent'}
+    nodes = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in names]
+    ticker = SimpleNamespace(get_info=Mock(return_value={'website': 'https://issuer.example'}))
+    ns = {'pd': pd, 'np': np, 'math': __import__('math'), 'FMP_API_KEY': None,
+          'yf': SimpleNamespace(Ticker=Mock(return_value=ticker)),
+          'yahoo_earnings_retry': lambda obj: {}}
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), '<actual selected enrichment>', 'exec'), ns)
+    result = ns['fetch_selected_enrichment']('ACME')
+    assert result['Company Website Enriched'] == 'https://issuer.example'
+    ticker.get_info.assert_called_once_with()
+
+
 def test_actual_collector_all_failures_leave_counts_missing():
     ns = collector_news_functions()
     ns["yf"] = news_api(RuntimeError("feed failed"), RuntimeError("search failed"))
