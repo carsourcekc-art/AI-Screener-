@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "status": "DESCRIPTIVE_COVERAGE_ONLY",
+  "accuracy_accepted": false,
+  "limitation": "Populated counts are not source accuracy, completeness, or acceptance checks. Existing snapshots retain their original data; morning news/digest and insider fields may be inherited from the evening input and are not newly sourced by this report.",
+  "generated_at_utc": "2026-10-09T08:36:31.270538+00:00",
+  "workflow_run_id": "37899409617",
+  "snapshot_kind": "evening",
+  "session_date": "2026-10-08",
+  "snapshot_reused": false,
+  "snapshot_is_new": true,
+  "snapshot_state": "new",
+  "data_file": "data/snapshots/evening/2026-10-08_evening_full.csv",
+  "data_sha256": "0e14f469018f36fdfe485f4da71b150c5f5e4010e5070a35b605446242e225b5",
+  "data_bytes": 2234155,
+  "snapshot_timestamps_et": [
+    "2026-10-09T04:36:28.337202-04:00"
+  ],
+  "rows": 375,
+  "present_columns": [
+    "Insider Buy Count 180D",
+    "Insider Sell Count 180D",
+    "Insider Buy Shares 180D",
+    "Insider Sell Shares 180D",
+    "Insider Net Shares 180D",
+    "Insider Buy Value 180D",
+    "Insider Sell Value 180D",
+    "Insider Net Value 180D",
+    "News Status",
+    "News Count 24H",
+    "News Count Lookback",
+    "Daily Digest AI Status",
+    "Maximum Drawdown (20D)",
+    "Maximum Drawdown (63D)",
+    "Maximum Drawdown (126D)",
+    "Average Dollar Volume (20D)",
+    "ATR %",
+    "Institutional Transactions % Est",
+    "LT Debt/Equity",
+    "Insider Activity Flag",
+    "Insider Source",
+    "Institutional Transactions Source",
+    "Institutional Transactions Basis",
+    "Institutional Transactions Status",
+    "Institutional Transactions Report Date",
+    "Institutional Transactions Holder Count",
+    "Institutional Transactions Retrieved At",
+    "LT Debt/Equity Source",
+    "LT Debt/Equity Basis",
+    "LT Debt/Equity Status",
+    "LT Debt/Equity Period End",
+    "LT Debt/Equity Retrieved At"
+  ],
+  "missing_columns": [],
+  "groups": {
+    "insider_8": [
+      "Insider Buy Count 180D",
+      "Insider Sell Count 180D",
+      "Insider Buy Shares 180D",
+      "Insider Sell Shares 180D",
+      "Insider Net Shares 180D",
+      "Insider Buy Value 180D",
+      "Insider Sell Value 180D",
+      "Insider Net Value 180D"
+    ],
+    "news_4": [
+      "News Status",
+      "News Count 24H",
+      "News Count Lookback",
+      "Daily Digest AI Status"
+    ],
+    "drawdowns_3": [
+      "Maximum Drawdown (20D)",
+      "Maximum Drawdown (63D)",
+      "Maximum Drawdown (126D)"
+    ],
+    "prior_checks": [
+      "Average Dollar Volume (20D)",
+      "ATR %",
+      "Institutional Transactions % Est",
+      "LT Debt/Equity"
+    ],
+    "metadata": [
+      "Insider Activity Flag",
+      "Insider Source",
+      "Institutional Transactions Source",
+      "Institutional Transactions Basis",
+      "Institutional Transactions Status",
+      "Institutional Transactions Report Date",
+      "Institutional Transactions Holder Count",
+      "Institutional Transactions Retrieved At",
+      "LT Debt/Equity Source",
+      "LT Debt/Equity Basis",
+      "LT Debt/Equity Status",
+      "LT Debt/Equity Period End",
+      "LT Debt/Equity Retrieved At"
+    ]
+  },
+  "fields": {
+    "Insider Buy Count 180D": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 0,
+      "missing_or_invalid": 375
+    },
+    "Insider Sell Count 180D": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 0,
+      "missing_or_invalid": 375
+    },
+    "Insider Buy Shares 180D": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 0,
+      "missing_or_invalid": 375
+    },
+    "Insider Sell Shares 180D": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 0,
+      "missing_or_invalid": 375
+    },
+    "Insider Net Shares 180D": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 0,
+      "missing_or_invalid": 375
+    },
+    "Insider Buy Value 180D": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 0,
+      "missing_or_invalid": 375
+    },
+    "Insider Sell Value 180D": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 0,
+      "missing_or_invalid": 375
+    },
+    "Insider Net Value 180D": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 0,
+      "missing_or_invalid": 375
+    },
+    "News Status": {
+      "column_present": true,
+      "value_type": "text",
+      "populated": 375,
+      "missing_or_invalid": 0
+    },
+    "News Count 24H": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 11,
+      "missing_or_invalid": 364
+    },
+    "News Count Lookback": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 11,
+      "missing_or_invalid": 364
+    },
+    "Daily Digest AI Status": {
+      "column_present": true,
+      "value_type": "text",
+      "populated": 375,
+      "missing_or_invalid": 0
+    },
+    "Maximum Drawdown (20D)": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 375,
+      "missing_or_invalid": 0
+    },
+    "Maximum Drawdown (63D)": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 375,
+      "missing_or_invalid": 0
+    },
+    "Maximum Drawdown (126D)": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 372,
+      "missing_or_invalid": 3
+    },
+    "Average Dollar Volume (20D)": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 375,
+      "missing_or_invalid": 0
+    },
+    "ATR %": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 375,
+      "missing_or_invalid": 0
+    },
+    "Institutional Transactions % Est": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 0,
+      "missing_or_invalid": 375
+    },
+    "LT Debt/Equity": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 345,
+      "missing_or_invalid": 30
+    },
+    "Insider Activity Flag": {
+      "column_present": true,
+      "value_type": "text",
+      "populated": 375,
+      "missing_or_invalid": 0
+    },
+    "Insider Source": {
+      "column_present": true,
+      "value_type": "text",
+      "populated": 0,
+      "missing_or_invalid": 375
+    },
+    "Institutional Transactions Source": {
+      "column_present": true,
+      "value_type": "text",
+      "populated": 375,
+      "missing_or_invalid": 0
+    },
+    "Institutional Transactions Basis": {
+      "column_present": true,
+      "value_type": "text",
+      "populated": 375,
+      "missing_or_invalid": 0
+    },
+    "Institutional Transactions Status": {
+      "column_present": true,
+      "value_type": "text",
+      "populated": 375,
+      "missing_or_invalid": 0
+    },
+    "Institutional Transactions Report Date": {
+      "column_present": true,
+      "value_type": "text",
+      "populated": 0,
+      "missing_or_invalid": 375
+    },
+    "Institutional Transactions Holder Count": {
+      "column_present": true,
+      "value_type": "finite_number",
+      "populated": 0,
+      "missing_or_invalid": 375
+    },
+    "Institutional Transactions Retrieved At": {
+      "column_present": true,
+      "value_type": "text",
+      "populated": 375,
+      "missing_or_invalid": 0
+    },
+    "LT Debt/Equity Source": {
+      "column_present": true,
+      "value_type": "text",
+      "populated": 375,
+      "missing_or_invalid": 0
+    },
+    "LT Debt/Equity Basis": {
+      "column_present": true,
+      "value_type": "text",
+      "populated": 375,
+      "missing_or_invalid": 0
+    },
+    "LT Debt/Equity Status": {
+      "column_present": true,
+      "value_type": "text",
+      "populated": 375,
+      "missing_or_invalid": 0
+    },
+    "LT Debt/Equity Period End": {
+      "column_present": true,
+      "value_type": "text",
+      "populated": 345,
+      "missing_or_invalid": 30
+    },
+    "LT Debt/Equity Retrieved At": {
+      "column_present": true,
+      "value_type": "text",
+      "populated": 375,
+      "missing_or_invalid": 0
+    }
+  },
+  "status_distributions": {
+    "News Status": {
+      "EXISTING_SOURCE_PARTIAL": 11,
+      "NEWS_SOURCE_PARTIAL_NO_MATCH": 364
+    },
+    "Daily Digest AI Status": {
+      "NEWS_SOURCE_PARTIAL_NO_MATCH": 364,
+      "NO_DIGEST_RETURNED": 4,
+      "OK": 7
+    },
+    "Insider Activity Flag": {
+      "Not Verified (SEC data unavailable or unparsed)": 375
+    },
+    "Institutional Transactions Status": {
+      "NO_LISTED_HOLDER_DATA": 4,
+      "SOURCE_REQUEST_FAILED": 371
+    },
+    "LT Debt/Equity Status": {
+      "OK_SEC_FALLBACK": 6,
+      "OK_TRADINGVIEW_DATED": 339,
+      "SOURCE_UNAVAILABLE": 30
+    }
+  }
+}

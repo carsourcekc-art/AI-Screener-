@@ -1,12 +1,12 @@
 # Evening Screener Picks
 
 - **V3R18-0213:** NO PICKS
-- **V3R17-0313:** [VIA](https://robinhood.com/stocks/VIA), [PD](https://robinhood.com/stocks/PD), [EFOR](https://robinhood.com/stocks/EFOR), [OLLI](https://robinhood.com/stocks/OLLI)
-- **V3R8-1073:** [PD](https://robinhood.com/stocks/PD), [EFOR](https://robinhood.com/stocks/EFOR), [OLLI](https://robinhood.com/stocks/OLLI), [VIA](https://robinhood.com/stocks/VIA)
-- **MECHANICAL_BULL_V6_BUY:** [XRPN](https://robinhood.com/stocks/XRPN)
-- **MECHANICAL_BULL_V6_HOLD:** [CRVL](https://robinhood.com/stocks/CRVL), [OPRT](https://robinhood.com/stocks/OPRT), [AII](https://robinhood.com/stocks/AII), [BOW](https://robinhood.com/stocks/BOW), [PRAA](https://robinhood.com/stocks/PRAA), [HGTY](https://robinhood.com/stocks/HGTY), [PRCH](https://robinhood.com/stocks/PRCH), [UFCS](https://robinhood.com/stocks/UFCS), [UVE](https://robinhood.com/stocks/UVE)
-- **MECHANICAL_BULL_V6_MICRO_TOP5:** [CANG](https://robinhood.com/stocks/CANG), [HSDT](https://robinhood.com/stocks/HSDT), [CUB](https://robinhood.com/stocks/CUB)
-- **MECHANICAL_BULL_V6_COMBINED_TOP5:** [XRPN](https://robinhood.com/stocks/XRPN), [SVIA](https://robinhood.com/stocks/SVIA), [CANG](https://robinhood.com/stocks/CANG), [IDT](https://robinhood.com/stocks/IDT), [CRVL](https://robinhood.com/stocks/CRVL)
+- **V3R17-0313:** [MUR](https://robinhood.com/stocks/MUR)
+- **V3R8-1073:** [CALX](https://robinhood.com/stocks/CALX), [EXTR](https://robinhood.com/stocks/EXTR), [MUR](https://robinhood.com/stocks/MUR)
+- **MECHANICAL_BULL_V6_BUY:** [XRPN](https://robinhood.com/stocks/XRPN), [SVIA](https://robinhood.com/stocks/SVIA), [CRVL](https://robinhood.com/stocks/CRVL)
+- **MECHANICAL_BULL_V6_HOLD:** [OPRT](https://robinhood.com/stocks/OPRT), [LPG](https://robinhood.com/stocks/LPG), [PARR](https://robinhood.com/stocks/PARR), [EGBN](https://robinhood.com/stocks/EGBN), [AII](https://robinhood.com/stocks/AII), [HPK](https://robinhood.com/stocks/HPK), [BCAL](https://robinhood.com/stocks/BCAL)
+- **MECHANICAL_BULL_V6_MICRO_TOP5:** [CANG](https://robinhood.com/stocks/CANG), [NAKA](https://robinhood.com/stocks/NAKA)
+- **MECHANICAL_BULL_V6_COMBINED_TOP5:** [XRPN](https://robinhood.com/stocks/XRPN), [CANG](https://robinhood.com/stocks/CANG), [SVIA](https://robinhood.com/stocks/SVIA), [CVI](https://robinhood.com/stocks/CVI), [SG](https://robinhood.com/stocks/SG)
 
-Signal date: 2026-10-07
-Entry session: 2026-10-08
+Signal date: 2026-10-08
+Entry session: 2026-10-09

@@ -1,0 +1,72 @@
+{
+  "capture_directory": "/home/runner/work/AI-Screener-/AI-Screener-/data/archives/evening/2026-10-08/captures/e81aa83d747e4fd3",
+  "capture_started_at_utc": "2026-10-09T07:38:07.528077+00:00",
+  "collection_id": "e81aa83d747e4fd3",
+  "collector_completed_at_utc": "2026-10-09T08:35:35.826418+00:00",
+  "collector_file": "/home/runner/work/AI-Screener-/AI-Screener-/data/archives/evening/2026-10-08/captures/e81aa83d747e4fd3/collector_full.csv.gz",
+  "collector_rows": 4894,
+  "listing_rows": 4894,
+  "schema_version": 1,
+  "session_date": "2026-10-08",
+  "settings": {
+    "filter_version": 1,
+    "profiles": {
+      "archive": {
+        "allow_missing_float": true,
+        "country": "USA",
+        "exchanges": [
+          "NASDAQ",
+          "NYSE"
+        ],
+        "max_float": null,
+        "max_market_cap": null,
+        "min_average_volume": null,
+        "min_float": null,
+        "min_market_cap": null,
+        "min_month_performance_pct": null,
+        "min_price": null,
+        "min_relative_volume": null,
+        "min_week_performance_pct": null
+      },
+      "current": {
+        "allow_missing_float": true,
+        "country": "USA",
+        "exchanges": [
+          "NASDAQ",
+          "NYSE"
+        ],
+        "max_float": 140000000,
+        "max_market_cap": 10000000000,
+        "min_average_volume": 100000,
+        "min_float": 7500000,
+        "min_market_cap": 100000000,
+        "min_month_performance_pct": 0.0,
+        "min_price": 2.0,
+        "min_relative_volume": 0.7,
+        "min_week_performance_pct": -5.0
+      },
+      "expanded": {
+        "allow_missing_float": true,
+        "country": "USA",
+        "exchanges": [
+          "NASDAQ",
+          "NYSE"
+        ],
+        "max_float": null,
+        "max_market_cap": 25000000000,
+        "min_average_volume": 100000,
+        "min_float": null,
+        "min_market_cap": 25000000,
+        "min_month_performance_pct": null,
+        "min_price": 2.0,
+        "min_relative_volume": null,
+        "min_week_performance_pct": null
+      }
+    },
+    "schema_version": 1
+  },
+  "settings_sha256": "ba55c676ec946bcfad051cc1640f0b89084dccd0dbad0ad06774bb5df9abd3f8",
+  "status": "COLLECTOR_COMPLETE",
+  "technical_rows": 4873,
+  "universe_source": "Nasdaq Trader broad exchange universe; current Yahoo prefilter recorded separately"
+}
