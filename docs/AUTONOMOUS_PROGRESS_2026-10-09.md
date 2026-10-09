@@ -72,3 +72,18 @@ gate or collection and records actual source SHA. Real Git tests prove snapshot
 reuse and conflict refusal. Full local550 tests+31subtests, compile and eight
 frozen prompts pass. Code/source fixes are separate from the next-new-file
 population check; source access problems and ownership/news work remain open.
+
+Batches23/24 remote verification: be52c9874358cebb586d980bf69dc7c4d98ea95f; all17
+saved blobs verified and five critical exact readbacks. Quick37963380501 and
+Daily37963380511 succeeded,550 tests+31subtests. SEC runner indices/XML allHTTP200;
+Daily reused originalOctober8 snapshot. Bounded cold actual insider check saved9
+verified documents across3 issuers; no complete-window totals yet.
+
+Batch25 adds one shared SEC request gate, preserves issuer/stage budgets and
+validates/saves late XML before timeout.24 deterministic tests include actual
+collector cold/warm and late/resumed complete processing. No new AI calls,
+individual value patches, provider substitutions or immutable output changes.
+
+Batch25 full local validation: **574 tests + 31 subtests** passed; changed
+production modules compile and all eight frozen prompts remain unchanged.
+Publication and remote verification follow in the next saved checkpoint.

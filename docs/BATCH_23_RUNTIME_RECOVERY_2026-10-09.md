@@ -63,3 +63,20 @@ coverage and ownership accuracy remain their existing separate source problems.
 Evidence: docs/evidence/batch23_runtime_rate_limits_2026-10-09.json,
 batch23_five_year_live_recovery_2026-10-09.json and
 batch23_sec_access_local_2026-10-09.json. The save-race correction is batch24.
+
+## Saved and remote-verified follow-through
+
+Implementation be52c9874358cebb586d980bf69dc7c4d98ea95f saved17 files verified by
+Git blob hashes and five exact readbacks. Quick37963380501 and Daily37963380511
+both succeeded on GitHub:550 tests+31subtests. The quick source check had no
+source errors, and all three SEC probes returnedHTTP200 with verified identities.
+Daily startup recorded the correct implementation and reused the saved October8
+snapshot, avoiding duplicate collection/save conflict. This replay does not
+verify new-field population.
+
+A bounded actual-collector check on the first three current-file rows saved nine
+verified immutable XML documents but did not complete any issuer window within
+the existing20-second budgets. Totals correctly remain blank; cached source
+identities/hashes are recorded in batch23_insider_live_process_2026-10-09.json.
+Neither this sample nor the SEC connectivity probe establishes overall coverage
+or Finviz equivalence. Shared request pacing follows as batch25.

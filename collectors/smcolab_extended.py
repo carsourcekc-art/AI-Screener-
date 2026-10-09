@@ -2759,9 +2759,18 @@ SEC_HEADERS = {
     "Accept-Encoding": "gzip, deflate",
 }
 
+try:
+    from sec_request_limiter import SecRequestClient
+except ImportError:
+    try:
+        from collectors.sec_request_limiter import SecRequestClient
+    except ImportError:
+        SecRequestClient = None
+_SEC_HTTP = SecRequestClient(requests) if SecRequestClient is not None else None
+
 def load_sec_ticker_map():
     try:
-        response = requests.get(
+        response = (globals().get("_SEC_HTTP") or requests).get(
             "https://www.sec.gov/files/company_tickers.json",
             headers=SEC_HEADERS,
             timeout=30,
@@ -2964,7 +2973,7 @@ def fetch_sec_bundle(symbol, need_facts=True):
 
     if need_facts:
         try:
-            facts_response = requests.get(
+            facts_response = (globals().get("_SEC_HTTP") or requests).get(
                 f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik_padded}.json",
                 headers=SEC_HEADERS,
                 timeout=35,
@@ -3082,7 +3091,7 @@ def fetch_sec_bundle(symbol, need_facts=True):
             pass
 
     try:
-        submissions_response = requests.get(
+        submissions_response = (globals().get("_SEC_HTTP") or requests).get(
             f"https://data.sec.gov/submissions/CIK{cik_padded}.json",
             headers=SEC_HEADERS,
             timeout=35,
@@ -3716,7 +3725,7 @@ def fetch_sector_industry(symbol):
 
     try:
         cik = int(lookup["SEC CIK"])
-        response = requests.get(
+        response = (globals().get("_SEC_HTTP") or requests).get(
             f"https://data.sec.gov/submissions/CIK{cik:010d}.json",
             headers=SEC_HEADERS,
             timeout=30,
@@ -5100,6 +5109,12 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
         return result
     issuer_deadline = min(INSIDER_STAGE_DEADLINE, time.monotonic() + 20.0)
 
+    sec_http = globals().get("_SEC_HTTP") or requests
+    document_http = sec_http
+    if hasattr(sec_http, "with_deadline"):
+        document_http = sec_http.with_deadline(issuer_deadline, retain_late_response=True)
+        sec_http = sec_http.with_deadline(issuer_deadline)
+
     ownership_pct = safe_number(known_ownership_pct)
     shares_out = safe_number(known_shares_out)
 
@@ -5119,7 +5134,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
         result["Insider Activity Flag"] = "Not Verified (invalid CIK mapping)"
         return result
     try:
-        response = requests.get(
+        response = sec_http.get(
             f"https://data.sec.gov/submissions/CIK{cik:010d}.json",
             headers=SEC_HEADERS,
             timeout=min(10.0, max(0.1, issuer_deadline - time.monotonic())),
@@ -5206,7 +5221,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
         def load_submission_page(name):
             if time.monotonic() >= issuer_deadline:
                 raise TimeoutError("SEC issuer time budget")
-            page_response = requests.get(
+            page_response = sec_http.get(
                 f"https://data.sec.gov/submissions/{name}",
                 headers=SEC_HEADERS,
                 timeout=min(5.0, max(0.1, issuer_deadline - time.monotonic())),
@@ -5268,7 +5283,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                 document_from_cache = False
                 if document_cache is not None:
                     document = document_cache.fetch(
-                        cik, accession, doc, http=requests, headers=SEC_HEADERS,
+                        cik, accession, doc, http=document_http, headers=SEC_HEADERS,
                         deadline=issuer_deadline, request_timeout=10.0,
                         allow_network=new_xml_requests < INSIDER_MAX_FORM4_FILINGS,
                         expected_form=str(form).strip(),
@@ -5282,7 +5297,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                         result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; XML request limit)"
                         return result
                     new_xml_requests += 1
-                    filing = requests.get(
+                    filing = sec_http.get(
                         url, headers=SEC_HEADERS,
                         timeout=min(5.0, max(0.1, issuer_deadline - time.monotonic())),
                     )
@@ -5302,7 +5317,12 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                     filing_documents[accession] = filing_text
             except Exception as exc:
                 request_limited = isinstance(exc, globals().get("InsiderDocumentRequestLimit", ()))
-                reason = "XML request limit" if request_limited else "filing request failed"
+                if request_limited:
+                    reason = "XML request limit"
+                elif isinstance(exc, TimeoutError) and time.monotonic() >= issuer_deadline:
+                    reason = "time budget"
+                else:
+                    reason = "filing request failed"
                 result["Insider Activity Flag"] = "Not Verified (incomplete SEC Form 4 history; " + reason + ")"
                 return result
             if not document_from_cache:

@@ -57,3 +57,22 @@ headline coverage keep their existing source work; accepted fields stay closed.
 See BATCH_23_RUNTIME_RECOVERY_2026-10-09.md,
 BATCH_24_QUEUED_OUTPUT_REUSE_2026-10-09.md and
 FIELD_STATUS_FRESH_RUN_2026-10-09.md for the exact field list and evidence.
+
+## Confirmed follow-through and batch25
+
+Batches23/24 saved at be52c9874358cebb586d980bf69dc7c4d98ea95f. GitHub Quick and
+Daily verification succeeded (550 tests+31subtests); all three actual-runner SEC
+probes returnedHTTP200/verified data. Daily startup reused the immutable October8
+file without recollection. This closes the demonstrated queued-save race, not
+fresh-field population.
+
+The actual insider collector downloaded/saved nine checked XMLs across three
+cold issuers, but all windows remained incomplete within20 seconds; no partial
+totals were released. Batch25 now shares one8-starts/second SEC gate and retains
+verified late XML before signaling timeout. Existing issuer/stage limits and
+working values remain unchanged. Next actually new production collection checks
+full-window population. Yahoo's live five-year rate limits remain unresolved.
+
+Batch25 full local validation: **574 tests + 31 subtests** passed; changed
+production modules compile and all eight frozen prompts remain unchanged.
+Publication and remote verification follow in the next saved checkpoint.
