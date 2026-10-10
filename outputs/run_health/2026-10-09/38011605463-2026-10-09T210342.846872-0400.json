@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "mode": "auto",
+  "started_at_et": "2026-10-09T21:03:42.846872-04:00",
+  "workflow_run_id": "38011605463",
+  "workflow_event": "schedule",
+  "scheduled_cron": "30,40,50 21,22 * * 1-5",
+  "kind": "evening",
+  "collection_timing": "delayed_evening_actual_capture",
+  "session_date": "2026-10-09",
+  "expected_snapshot": "data/snapshots/evening/2026-10-09_evening_full.csv",
+  "status": "collected",
+  "detail": "Verified data/snapshots/evening/2026-10-09_evening_full.csv; immutable snapshots and frozen picks preserved. Delayed same-date evening run; collection timestamps reflect actual capture time, not the scheduled time.",
+  "coverage_status": "descriptive_only",
+  "coverage_report": "outputs/field_coverage/evening/2026-10-09/38011605463.json",
+  "finished_at_et": "2026-10-09T21:18:39.729306-04:00"
+}
