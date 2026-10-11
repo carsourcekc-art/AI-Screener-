@@ -1,0 +1,89 @@
+name: Fresh Full Screener Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/dispatches/fresh-full-validation-2026-10-10.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  fresh-full-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install project and test dependencies
+        run: python -m pip install --prefer-binary -e ".[test]"
+      - name: Run code and saved-strategy checks
+        run: |
+          python -m py_compile collectors/smcolab_extended.py collectors/field_enrichment.py
+          python -m pytest
+          python scripts/verify_frozen_prompts.py
+      - name: Clear old saved data from this test workspace
+        run: rm -rf data outputs state .cache
+      - name: Fresh full evening collection using latest completed market session
+        env:
+          SEC_CONTACT_EMAIL: michaelmt8665@gmail.com
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          ALPHA_VANTAGE: ${{ secrets.ALPHAVANTAGE || secrets.ALPHA_VANTAGE }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          PYTHONUNBUFFERED: "1"
+          SCREENER_USE_YAHOO_PREFILTER: "1"
+        run: python -u scripts/run_evening.py --force
+      - name: Check fresh archive and write field coverage
+        env:
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          import pandas as pd
+          from scripts.field_coverage import write_coverage
+          root = Path.cwd()
+          snapshots = sorted((root / "data/snapshots/evening").glob("*_evening_full.csv"))
+          if len(snapshots) != 1:
+              raise SystemExit(f"Expected one fresh evening snapshot, found {len(snapshots)}")
+          snapshot = snapshots[0]
+          session = snapshot.name[:10]
+          manifest_path = root / "data/archives/evening" / session / "manifest.json"
+          if not manifest_path.exists():
+              raise SystemExit("Fresh archive manifest is missing")
+          manifest = json.loads(manifest_path.read_text())
+          if manifest.get("status") != "COMPLETE":
+              raise SystemExit(f"Archive is not complete: {manifest.get('status')}")
+          frame = pd.read_csv(snapshot, low_memory=False)
+          dates = sorted(str(x) for x in frame.get("Data Date", pd.Series(dtype=str)).dropna().unique())
+          if dates and dates != [session]:
+              raise SystemExit(f"Snapshot market dates do not match {session}: {dates}")
+          report = write_coverage(snapshot, root, "evening", session, os.environ["GITHUB_RUN_ID"], False)
+          expanded = root / f"data/snapshots/expanded/{session}_evening_expanded.csv"
+          expanded_rows = max(0, sum(1 for _ in expanded.open(encoding="utf-8")) - 1) if expanded.exists() else 0
+          print(f"Fresh GitHub run: {os.environ['GITHUB_RUN_ID']}")
+          print(f"Market data date: {session}")
+          print(f"New broad archive rows: {manifest.get('archive_rows')}")
+          print(f"Current screened rows: {len(frame)}")
+          print(f"Expanded screened rows: {expanded_rows}")
+          print(f"Fresh coverage report: {report.relative_to(root)}")
+          print(f"Coverage confirms new snapshot: {json.loads(report.read_text()).get('snapshot_is_new')}")
+      - name: Save run files for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fresh-full-screener-${{ github.run_id }}
+          path: |
+            data/
+            outputs/
+            state/
+          if-no-files-found: ignore
+          retention-days: 30
