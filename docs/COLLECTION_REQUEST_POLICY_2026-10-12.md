@@ -34,3 +34,9 @@ Evidence: docs/evidence/collection_policy_replay_2026-10-12.json and docs/eviden
 ## Next validation
 
 Verify GitHub tests and its small source probe. Then check the next genuinely new scheduled evening output, archive counts, detail statuses, HTTP report and total runtime. A small source success or code-test pass does not establish full-universe reliability. The one-second setting is a starting point, not a guaranteed Yahoo allowance; a first broad history download can take much longer than before. Persistent Yahoo blocking remains an external limitation and missing values must remain explicit.
+
+## Saved GitHub verification
+
+Implementation commit 0e3ab4a1910626118a3a3aa4911cde9fe0f3d023 is applied on main; all 16 saved files were read back exactly. Daily Automated Screener [38238211295](https://github.com/thedukeryan/AI-Screener-/actions/runs/38238211295), Quick Enrichment Verification [38238211536](https://github.com/thedukeryan/AI-Screener-/actions/runs/38238211536), and Yahoo Collection Policy Check [38238211292](https://github.com/thedukeryan/AI-Screener-/actions/runs/38238211292) all succeeded. Both full checks confirm 604 tests and31 subtests passed; focused policy check confirms22 cases and8 frozen prompts. GitHub's live Yahoo probe returned both requested price histories, six HTTP calls, zero429 responses, and minimum measured spacing 1.000092 seconds. This verifies transport/source access from that runner, not full-scale reliability. The daily workflow explicitly reused the existing immutable Oct9 output; no new broad production collection is claimed. The local blocked probe remains separately recorded.
+
+Consolidated saved evidence: docs/evidence/collection_policy_github_2026-10-12.json.
