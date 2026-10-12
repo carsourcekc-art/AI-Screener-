@@ -16,6 +16,13 @@
   },
   "collection": {
     "schema_version": 1,
+    "request_policy": {
+      "research_detail_limit": 500,
+      "yahoo_max_inflight": 2,
+      "yahoo_spacing_seconds": 1.0,
+      "yahoo_cooldown_seconds": 60.0,
+      "yahoo_optional_request_limit": 1000
+    },
     "exchanges": ["NASDAQ", "NYSE"],
     "expanded_daily": {
       "exchanges": ["NASDAQ", "NYSE"],
@@ -50,4 +57,5 @@
   "morning_target_time_et": "09:55",
   "evening_target_time_et": "17:30"
 }
+
 

@@ -8,6 +8,8 @@ import pandas as pd
 import yfinance as yf
 
 from .calendar import current_session
+from .profiles import load_settings
+from .yahoo_requests import PacedYahooClient
 
 ET = "America/New_York"
 
@@ -37,9 +39,12 @@ def _symbol_frame(download: pd.DataFrame, symbol: str) -> pd.DataFrame:
 def download_intraday(symbols: list[str]) -> dict[str, pd.DataFrame]:
     result: dict[str, pd.DataFrame] = {}
     unique = sorted(set(symbols))
-    for start in range(0, len(unique), 100):
-        batch = unique[start : start + 100]
-        downloaded = yf.download(
+    settings = load_settings(Path(__file__).resolve().parents[2] / "config/system.json")
+    client = PacedYahooClient(yf, settings["request_policy"])
+    client.set_detail_priority(unique)
+    for start in range(0, len(unique), 40):
+        batch = unique[start : start + 40]
+        downloaded = client.download(
             batch,
             period="2d",
             interval="5m",
@@ -47,7 +52,7 @@ def download_intraday(symbols: list[str]) -> dict[str, pd.DataFrame]:
             auto_adjust=False,
             actions=False,
             group_by="ticker",
-            threads=True,
+            threads=False,
             progress=False,
         )
         for symbol in batch:
@@ -164,3 +169,4 @@ def build_morning_snapshot(
     output.parent.mkdir(parents=True, exist_ok=True)
     frame.to_csv(output, index=False)
     return frame
+

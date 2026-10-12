@@ -100,6 +100,25 @@ def complete_capture(context: dict, enriched: pd.DataFrame, universe: pd.DataFra
         raise ValueError("Duplicate capture security")
     frame = enriched.copy()
     frame["Archive Data Status"] = "TECHNICAL_AND_ENRICHMENT_ATTEMPTED"
+    # Detail sampling must not drop broad daily price/volume history. Restore
+    # deferred technical rows from this capture, never a different day's file.
+    directory = Path(context["capture_directory"])
+    technical = pd.read_csv(directory / "technical.csv.gz", dtype={"Yahoo Ticker": str})
+    deferred = technical.loc[~technical["Yahoo Ticker"].isin(frame["Yahoo Ticker"])].copy()
+    if not deferred.empty:
+        if "Current Price Filter Match" in deferred and truth_values(deferred["Current Price Filter Match"]).any():
+            raise ValueError("Daily candidate omitted from detailed collection")
+        listing = universe.set_index("Yahoo Ticker")
+        deferred["Company"] = deferred["Yahoo Ticker"].map(
+            listing.get("Security Name", listing.get("Ticker")))
+        deferred["Listing Exchange"] = deferred["Yahoo Ticker"].map(listing.get("Prefilter Exchange"))
+        deferred["Detail Collection Tier"] = "PRICE_ONLY_ARCHIVE"
+        deferred["Detail Collection Status"] = "NOT_REQUESTED_RESEARCH_LIMIT"
+        deferred["Archive Data Status"] = "PRICE_VOLUME_ONLY_DETAILS_DEFERRED"
+        for name in ("Current", "Expanded"):
+            deferred[f"{name} Filter Match"] = False
+            deferred[f"{name} Filter Exclusion Reasons"] = "details_not_collected"
+        frame = pd.concat([frame, deferred], ignore_index=True, sort=False)
     missing = universe.loc[~universe["Yahoo Ticker"].isin(frame["Yahoo Ticker"])].copy()
     missing["Archive Data Status"] = "TECHNICAL_UNAVAILABLE_OR_SHORT_HISTORY"
     missing["Company"] = missing.get("Security Name", missing.get("Prefilter Company", pd.Series(index=missing.index, dtype=object)))
@@ -117,7 +136,6 @@ def complete_capture(context: dict, enriched: pd.DataFrame, universe: pd.DataFra
         if key not in frame:
             raise ValueError(f"Collector omitted {key}")
         frame[key] = truth_values(frame[key])
-    directory = Path(context["capture_directory"])
     write_frame(directory / "collector_full.csv.gz", frame)
     context = {**context, "collector_completed_at_utc": _now(), "collector_rows": len(frame),
                "collector_file": str((directory / "collector_full.csv.gz").resolve()),
@@ -148,6 +166,7 @@ def publish_archive(root: str | Path, context: dict, frame: pd.DataFrame) -> dic
                 "limits": ["Listing candidates may include unknown or foreign issuers; daily USA policy excludes known foreign issuers.",
                            "Provider-limited fields remain missing; enrichment attempted does not imply all fields valid.",
                            "Cached fundamentals are recorded as captured, with cache dates; effective vendor dates can be unknown.",
+                           "Broad daily prices retained; research details are sampled. Expanded views include only rows with sufficient collected evidence, not the complete expanded universe.",
                            "Daily bars retained; splits/dividends and historical delisting outcomes are not separately implemented here.",
                            "This is an evening archive; current morning production still overlays the current evening view."]}
     # This dated pointer is the commit marker; failed attempts leave captures but no COMPLETE marker.
@@ -167,3 +186,4 @@ def read_archive(manifest_path: str | Path) -> tuple[pd.DataFrame, dict]:
     if hashlib.sha256(archive.read_bytes()).hexdigest() != record["sha256"]:
         raise ValueError("Archive checksum mismatch")
     return pd.read_csv(archive, low_memory=False), manifest
+

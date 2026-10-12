@@ -116,12 +116,13 @@ def test_cached_raw_inputs_are_rechecked_for_asof_while_other_values_are_preserv
 
 def load_actual_fetch(ticker):
     tree = ast.parse((ROOT / 'collectors/smcolab_extended.py').read_text())
-    names = {'fetch_advanced_fundamental_fields', '_find_col', '_find_index_label'}
+    names = {'fetch_advanced_fundamental_fields', '_find_col', '_find_index_label', 'submit_detail_jobs'}
     nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names]
     namespace = {'np': np, 'pd': pd, 'yf': SimpleNamespace(Ticker=Mock(return_value=ticker)),
                  're': __import__('re'), 'TARGET_DATE_STR': '2026-10-07',
                  'utc_now_iso': lambda: '2026-10-07T22:00:00Z',
-                 'safe_number': lambda x: pd.to_numeric(x, errors='coerce')}
+                 'safe_number': lambda x: pd.to_numeric(x, errors='coerce'),
+                 'FUNDAMENTAL_WORKERS': 2}
     exec(compile(ast.Module(body=nodes, type_ignores=[]), '<actual collector>', 'exec'), namespace)
     return namespace['fetch_advanced_fundamental_fields'], namespace
 
@@ -207,3 +208,4 @@ def test_new_metadata_is_merged_and_retained_in_final_csv_headers():
     for node in lists:
         values = {x.value for x in node.elts if isinstance(x, ast.Constant)}
         assert set(INSTITUTIONAL_FIELDS) <= values
+

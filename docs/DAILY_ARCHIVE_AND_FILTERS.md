@@ -1,5 +1,7 @@
 # Daily archive and adjustable filters
 
+Updated collection policy, October 12: broad daily prices/volume remain captured, while detailed provider work prioritizes all current price candidates plus a stable 500-symbol research cohort. Expanded research detail coverage is now partial; omitted details are labeled, not treated as failed prices or zero values. Yahoo requests share pacing and bounded retry/research limits. Exact settings, tests and remaining live limits: [COLLECTION_REQUEST_POLICY_2026-10-12.md](COLLECTION_REQUEST_POLICY_2026-10-12.md).
+
 Implemented October 8, 2026 (America/Chicago). Code/config and offline checks are complete. First new live evening archive still needs coverage/runtime verification. Nothing was rewritten in older dated files.
 
 ## What runs daily
@@ -74,3 +76,4 @@ The next new evening collection must measure runtime, row counts, source coverag
 Daily OHLCV is preserved with explicit vendor/adjustment labels. Separate split/dividend records, complete historical delisting outcomes and 7–90-session return tables are not part of this batch. Cached fundamentals preserve what this run had, not a claim that vendor effective dates are known. This is an evening archive; current morning operation remains separate and overlays the current evening selection.
 
 Four-hour performance is unchanged: completed regular-session bars roughly noon to close, allowing the established five-minute baseline tolerance. A different Finviz window can legitimately differ; matching its values is not a repair requirement.
+

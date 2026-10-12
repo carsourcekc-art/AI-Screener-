@@ -1,4 +1,8 @@
-# Latest recovery checkpoint — 2026-10-12
+# Latest collection checkpoint — 2026-10-12
+
+Daily-first request policy implemented: retain broad prices/volume, collect detailed fields for every current price candidate plus a stable 500-symbol research cohort, and pace actual Yahoo HTTP starts with shared concurrency/cooldown/retry/research limits. Morning pulls use the same pacing. Full local 604 tests and 31 subtests passed; eight frozen prompts verified. Offline Oct9 replay reduces detail work 4,877 to840 (82.8%) while preserving all241 current members/fields and all available prices/volumes. Local Yahoo remains blocked (two429 responses); cooldown and research stops worked, not a source-access restoration claim. GitHub checks/source probe and the next new full scheduled file remain the live validation steps. Exact changes/evidence/limits: [COLLECTION_REQUEST_POLICY_2026-10-12.md](COLLECTION_REQUEST_POLICY_2026-10-12.md).
+
+# Previous recovery checkpoint — 2026-10-12
 
 Interrupted fresh-run repair save recovered. SEC XML/timezone collision and strict provenance JSON serialization are repaired; bounded news priority/retry and Yahoo concurrency changes are also saved. See [FRESH_RUN_REPAIRS_2026-10-12.md](FRESH_RUN_REPAIRS_2026-10-12.md) for exact changes, prior local test results and remaining limits. Live GRC history succeeded; NGVT filing access still failed. GitHub checks and the next genuinely new scheduled file remain the validation steps. Source outages and broad coverage are not claimed solved.
 
@@ -306,3 +310,4 @@ Next additions: Maximum Drawdown (20D), (63D), (126D) using existing daily close
 
 
 Post-save verification: implementation fd219ee30328cbbcaba7c31b74adc3844c6f7cd3 is applied on main. Daily Automated Screener [37775072767](https://github.com/thedukeryan/AI-Screener-/actions/runs/37775072767) and Quick Enrichment Verification [37775072660](https://github.com/thedukeryan/AI-Screener-/actions/runs/37775072660) both succeeded. Daily logs confirm 210 tests and 22 subtests passed in 8.88 seconds, eight frozen prompts verified, and immutable Oct7 evening snapshot skipped. Eight changed/new files read back exactly. These checks establish code/integration, not next-session live population or broad numeric acceptance.
+

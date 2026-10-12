@@ -152,15 +152,37 @@ except ImportError:
 # Runtime / reliability settings.
 DAILY_BATCH_SIZE = 40
 DOWNLOAD_BATCH_WORKERS = min(
-    4,
-    max(1, int(os.environ.get("SCREENER_DOWNLOAD_WORKERS", "3"))),
+    2,
+    max(1, int(os.environ.get("SCREENER_DOWNLOAD_WORKERS", "1"))),
 )
-FUNDAMENTAL_WORKERS = 8
+FUNDAMENTAL_WORKERS = 2
 STOOQ_WORKERS = 4
 STOOQ_MAX_FALLBACK_SYMBOLS = 150
 SEC_WORKERS = 8
 DOWNLOAD_PAUSE_SECONDS = 0.20
 MARKET_CLOSE_BUFFER_MINUTES = 10
+
+# All Yahoo endpoints, including cookies and news, share one HTTP start gate.
+# Standalone copies lacking these repository modules retain their fallback.
+_YAHOO_CLIENT = None
+try:
+    from screener.collection_policy import validate_collection_policy
+    from screener.yahoo_requests import PacedYahooClient
+    _request_policy = validate_collection_policy(
+        COLLECTION_SETTINGS.get("request_policy") if COLLECTION_SETTINGS else None)
+    _YAHOO_CLIENT = PacedYahooClient(yf, _request_policy)
+    yf = _YAHOO_CLIENT
+except ImportError:
+    if ARCHIVE_CAPTURE:
+        raise
+    print("Repository Yahoo pacing unavailable; standalone defaults retained.")
+
+
+def submit_detail_jobs(executor, function, arguments):
+    client = globals().get("_YAHOO_CLIENT")
+    if client is not None:
+        return client.submit_details(executor, function, arguments)
+    return {executor.submit(function, *args): args for args in arguments}
 
 def env_bool(name, default):
     """Read an optional automation flag without changing Colab defaults."""
@@ -1743,12 +1765,23 @@ if ARCHIVE_CAPTURE:
     _current_price_mask, _ = evaluate_filters(technical_df, CURRENT_PROFILE, stage="price")
     _current_prefilter = universe_df.set_index("Yahoo Ticker")["Current Prefilter Match"]
     technical_df["Current Price Filter Match"] = _current_price_mask & technical_df["Yahoo Ticker"].map(_current_prefilter).fillna(False)
+    from screener.collection_policy import plan_details
+    technical_df, price_filtered, _detail_report = plan_details(
+        technical_df, universe_df["Yahoo Ticker"],
+        COLLECTION_SETTINGS["request_policy"]["research_detail_limit"])
+    _client = globals().get("_YAHOO_CLIENT")
+    if _client is not None:
+        _client.set_detail_priority(technical_df.loc[
+            technical_df["Current Price Filter Match"], "Yahoo Ticker"])
+    print(f"Detail plan: {_detail_report['current_candidate_rows']} daily candidates, "
+          f"{_detail_report['research_detail_rows']} research rows; "
+          f"{_detail_report['price_only_rows']} retain basic prices only.")
     # Save immutable cheap inputs before the slower provider stages. Failed
     # attempts still leave a security list and bars in the Actions backup.
     _archive_root = os.environ.get("SCREENER_ARCHIVE_DIR", str(RESULTS_DIR / "archives/evening"))
     _capture_context = begin_capture(_archive_root, TARGET_DATE_STR, COLLECTION_SETTINGS,
                                      universe_df, technical_df, history_by_symbol, price_source_map, universe_source)
-    price_filtered = technical_df.sort_values("Current Price Filter Match", ascending=False, kind="stable").copy()
+    _capture_context["detail_collection"] = _detail_report
 else:
     price_filtered = technical_df[
         (technical_df["Price"] > MIN_PRICE) &
@@ -1759,7 +1792,7 @@ else:
     ].copy()
 
 print(
-    f"Stocks proceeding to data collection (archive before numeric cuts): "
+    f"Stocks proceeding to detailed data collection: "
     f"{len(price_filtered):,}"
 )
 
@@ -2595,10 +2628,8 @@ if fundamental_fetch_symbols:
     with ThreadPoolExecutor(
         max_workers=FUNDAMENTAL_WORKERS
     ) as executor:
-        future_map = {
-            executor.submit(fetch_company_bundle, symbol): symbol
-            for symbol in fundamental_fetch_symbols
-        }
+        future_map = {future: args[0] for future, args in submit_detail_jobs(
+            executor, fetch_company_bundle, [(symbol,) for symbol in fundamental_fetch_symbols]).items()}
 
         for future in tqdm(
             as_completed(future_map),
@@ -2701,14 +2732,8 @@ if news_fetch_requests:
     with ThreadPoolExecutor(
         max_workers=FUNDAMENTAL_WORKERS
     ) as executor:
-        future_map = {
-            executor.submit(
-                fetch_recent_news,
-                symbol,
-                company_name,
-            ): symbol
-            for symbol, company_name in news_fetch_requests
-        }
+        future_map = {future: args[0] for future, args in submit_detail_jobs(
+            executor, fetch_recent_news, news_fetch_requests).items()}
 
         for future in tqdm(
             as_completed(future_map),
@@ -3790,11 +3815,9 @@ for symbol in result_df.loc[
         sector_fetch_symbols.append(symbol)
 
 if sector_fetch_symbols:
-    with ThreadPoolExecutor(max_workers=8) as executor:
-        future_map = {
-            executor.submit(fetch_sector_industry, symbol): symbol
-            for symbol in sector_fetch_symbols
-        }
+    with ThreadPoolExecutor(max_workers=FUNDAMENTAL_WORKERS) as executor:
+        future_map = {future: args[0] for future, args in submit_detail_jobs(
+            executor, fetch_sector_industry, [(symbol,) for symbol in sector_fetch_symbols]).items()}
 
         for future in tqdm(
             as_completed(future_map),
@@ -4460,15 +4483,10 @@ for symbol in result_df["Yahoo Ticker"].drop_duplicates().tolist():
 
 if fetch_symbols:
     with ThreadPoolExecutor(
-        max_workers=FMP_WORKERS if FMP_API_KEY else 8
+        max_workers=FMP_WORKERS if FMP_API_KEY else FUNDAMENTAL_WORKERS
     ) as executor:
-        future_map = {
-            executor.submit(
-                fetch_selected_enrichment,
-                symbol,
-            ): symbol
-            for symbol in fetch_symbols
-        }
+        future_map = {future: args[0] for future, args in submit_detail_jobs(
+            executor, fetch_selected_enrichment, [(symbol,) for symbol in fetch_symbols]).items()}
 
         for future in tqdm(
             as_completed(future_map),
@@ -4621,11 +4639,10 @@ if ADD_NEWS_AND_CATALYSTS and missing_news_symbols:
     _issuer_news_recovery_enabled = True
     retry_company_lookup = result_df.set_index("Yahoo Ticker")["Company"].to_dict()
     retry_news_rows = []
-    with ThreadPoolExecutor(max_workers=8) as executor:
-        future_map = {
-            executor.submit(fetch_recent_news, symbol, retry_company_lookup.get(symbol)): symbol
-            for symbol in missing_news_symbols
-        }
+    with ThreadPoolExecutor(max_workers=FUNDAMENTAL_WORKERS) as executor:
+        future_map = {future: args[0] for future, args in submit_detail_jobs(
+            executor, fetch_recent_news,
+            [(symbol, retry_company_lookup.get(symbol)) for symbol in missing_news_symbols]).items()}
         for future in tqdm(
             as_completed(future_map),
             total=len(future_map),
@@ -5725,14 +5742,8 @@ for symbol in result_df["Yahoo Ticker"].drop_duplicates().tolist():
 
 if advanced_fetch:
     print(f"Adding advanced fundamentals for {len(advanced_fetch):,} tickers.", flush=True)
-    with ThreadPoolExecutor(max_workers=8) as executor:
-        future_map = {
-            executor.submit(
-                fetch_advanced_fundamental_fields,
-                symbol, cached_fields, institutional_only, ratio_only, refresh_ratios,
-            ): (symbol, cached_fields, institutional_only, ratio_only, refresh_ratios)
-            for symbol, cached_fields, institutional_only, ratio_only, refresh_ratios in advanced_fetch
-        }
+    with ThreadPoolExecutor(max_workers=FUNDAMENTAL_WORKERS) as executor:
+        future_map = submit_detail_jobs(executor, fetch_advanced_fundamental_fields, advanced_fetch)
 
         for future in tqdm(
             as_completed(future_map),
@@ -6792,6 +6803,13 @@ for column in (
         ordered_columns.append(column)
 
 if ARCHIVE_CAPTURE:
+    if _YAHOO_CLIENT is not None:
+        _capture_context["yahoo_request_report"] = _YAHOO_CLIENT.gate.report()
+        result_df["Detail Collection Status"] = "DETAILS_ATTEMPTED"
+        if _capture_context["yahoo_request_report"]["optional_stops"]:
+            result_df.loc[result_df["Detail Collection Tier"].eq("RESEARCH_SAMPLE"),
+                          "Detail Collection Status"] = "RESEARCH_YAHOO_BUDGET_OR_RATE_LIMIT"
+        print(f"Yahoo request report: {_capture_context['yahoo_request_report']}")
     for _label, _cache in [("Fundamental", fundamental_cache), ("News", news_cache), ("SEC", sec_cache)]:
         result_df[f"{_label} Cache Updated At UTC"] = result_df["Yahoo Ticker"].map(
             lambda symbol: _cache.get(symbol, {}).get("updated_at"))

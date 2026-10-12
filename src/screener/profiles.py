@@ -70,7 +70,10 @@ def load_settings(path: str | Path) -> dict:
     for name, profile in [("current", current), ("expanded", expanded)]:
         if not set(profile["exchanges"]) <= set(archive["exchanges"]):
             raise ValueError(f"{name} requests exchanges outside archive coverage")
+    from .collection_policy import validate_collection_policy
+    policy = validate_collection_policy(collection.get("request_policy"))
     return {"schema_version": 1, "filter_version": FILTER_VERSION,
+            "request_policy": policy,
             "profiles": {"archive": archive, "current": current, "expanded": expanded}}
 
 
@@ -161,3 +164,4 @@ def profile_view(frame: pd.DataFrame, settings: dict, name: str) -> pd.DataFrame
     view = view.drop(columns=["No."], errors="ignore")
     view.insert(0, "No.", range(1, len(view) + 1))
     return view
+
