@@ -1,0 +1,1920 @@
+{
+  "cutoff_utc": "2026-10-12T22:36:09.632599+00:00",
+  "lower_bound_utc": "2026-10-08T22:36:09.632599+00:00",
+  "input": "/workspace/scratch/995d37e572d9/latest_run/data/snapshots/evening/2026-10-09_evening_full.csv",
+  "sampling": "Six previous continuity names plus 24 evenly spaced market-cap order statistics, sorted ascending with ticker tie break; no source-response selection.",
+  "request_timeout_seconds": 8,
+  "max_requests": 90,
+  "max_retries": 0,
+  "stage_budget_seconds": 300,
+  "requests": [
+    {
+      "url": "https://www.prnewswire.com/rss/news-releases-list.rss",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 4.734
+    },
+    {
+      "url": "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20Releases",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 4.376
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22GORMAN+RUPP+CO%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": null,
+      "error": "URLError: <urlopen error timed out>",
+      "elapsed_seconds": 6.055
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22Ingevity+Corp%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 4.641
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22ST+JOE+Co%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 6.06
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22Vir+Biotechnology%2C+Inc.%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 3.635
+    },
+    {
+      "url": "https://www.vir.bio",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 4.906
+    },
+    {
+      "url": "https://investors.vir.bio/overview/default.aspx",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 3.968
+    },
+    {
+      "url": "https://investors.vir.bio/rss/news-releases.xml",
+      "status": 404,
+      "error": "HTTPError: HTTP Error 404: Not Found",
+      "elapsed_seconds": 3.834
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22Stagwell+Inc.%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 3.357
+    },
+    {
+      "url": "https://www.stagwellglobal.com",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 4.392
+    },
+    {
+      "url": "https://www.stagwellglobal.com/investors/",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 4.434
+    },
+    {
+      "url": "https://www.stagwellglobal.com/investors/financials/",
+      "status": null,
+      "error": "URLError: <urlopen error timed out>",
+      "elapsed_seconds": 6.055
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22UNITED+NATURAL+FOODS+INC%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 3.587
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22Anixa+Biosciences%2C+Inc.%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 6.103
+    },
+    {
+      "url": "https://www.anixa.com",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 4.372
+    },
+    {
+      "url": "https://ir.anixa.com/stock",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 5.835
+    },
+    {
+      "url": "https://ir.anixa.com/rss/news-releases.xml",
+      "status": 404,
+      "error": "HTTPError: HTTP Error 404: Not Found",
+      "elapsed_seconds": 4.082
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22Keros+Therapeutics%2C+Inc.%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 4.514
+    },
+    {
+      "url": "https://www.kerostx.com",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 7.86
+    },
+    {
+      "url": "https://ir.kerostx.com/",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 3.784
+    },
+    {
+      "url": "https://ir.kerostx.com/rss/news-releases.xml",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 4.118
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22BICYCLE+THERAPEUTICS+PLC%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 5.163
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22Cypherpunk+Technologies+Inc.%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": null,
+      "error": "URLError: <urlopen error timed out>",
+      "elapsed_seconds": 6.049
+    },
+    {
+      "url": "https://www.cypherpunk.com",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 3.815
+    },
+    {
+      "url": "https://www.cypherpunk.com/investors/releases",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 5.059
+    },
+    {
+      "url": "https://www.cypherpunk.com/investors/financials",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 4.474
+    },
+    {
+      "url": "https://www.cypherpunk.com/investors/leadership",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 5.252
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22Barnes+%26+Noble+Education%2C+Inc.%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": null,
+      "error": "URLError: <urlopen error timed out>",
+      "elapsed_seconds": 6.051
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22Puma+Biotechnology+Inc%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 2.988
+    },
+    {
+      "url": "https://www.pumabiotechnology.com",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 3.997
+    },
+    {
+      "url": "https://investor.pumabiotechnology.com/",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 3.767
+    },
+    {
+      "url": "https://investor.pumabiotechnology.com/ir-resources/rss-feeds",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 4.279
+    },
+    {
+      "url": "https://investor.pumabiotechnology.com/ir-resources/rss-feeds",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 6.122
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22Priority+Technology+Holdings%2C+I%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 4.211
+    },
+    {
+      "url": "https://prioritycommerce.com",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 4.445
+    },
+    {
+      "url": "https://ir.prioritycommerce.com/news-events/news-releases",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 6.176
+    },
+    {
+      "url": "https://ir.prioritycommerce.com/rss/news-releases.xml",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 5.538
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22Scholastic+Corporation%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": null,
+      "error": "URLError: <urlopen error timed out>",
+      "elapsed_seconds": 6.051
+    },
+    {
+      "url": "https://www.scholastic.com",
+      "status": null,
+      "error": "WALL_TIMEOUT",
+      "elapsed_seconds": 8.01
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22Eagle+Bancorp%2C+Inc.%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 3.093
+    },
+    {
+      "url": "https://www.eaglebankcorp.com",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 3.848
+    },
+    {
+      "url": "https://ir.eaglebankcorp.com/",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 6.967
+    },
+    {
+      "url": "https://ir.eaglebankcorp.com/rss/news-releases.xml",
+      "status": 404,
+      "error": "HTTPError: HTTP Error 404: Not Found",
+      "elapsed_seconds": 4.638
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22Chaince+Digital+Holdings+Inc.+-%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 3.28
+    },
+    {
+      "url": "https://chaincedigital.com",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 3.681
+    },
+    {
+      "url": "https://chaincedigital.com/investors/",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 4.4
+    },
+    {
+      "url": "https://chaincedigital.com/feed/",
+      "status": null,
+      "error": "URLError: <urlopen error timed out>",
+      "elapsed_seconds": 6.055
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22HighPeak+Energy%2C+Inc.%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 6.185
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22The+Pennant+Group%2C+Inc.%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 6.326
+    },
+    {
+      "url": "https://news.google.com/rss/search?q=%22Maze+Therapeutics%2C+Inc.%22+stock+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": 200,
+      "error": null,
+      "elapsed_seconds": 4.403
+    }
+  ],
+  "companies": [
+    {
+      "ticker": "GRC",
+      "company": "GORMAN RUPP CO",
+      "google_status": "SOURCE_FAILED",
+      "google_items": [],
+      "google_error": "URLError: <urlopen error timed out>",
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [],
+      "issuer_status": "NO_VERIFIED_SITE_OR_BUDGET_DEFERRED",
+      "google_relevant_dated_discovery_count": 0
+    },
+    {
+      "ticker": "NGVT",
+      "company": "Ingevity Corp",
+      "google_status": "SEARCHED",
+      "google_items": [
+        {
+          "title": "Putnam VT Small Cap Value Fund's Ingevity Corp(NGVT) Holding History - GuruFocus",
+          "google_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZDV4ZG13NmtEOWZDUHFQeG5Zejlyc1VYS2FlWEhPSmFzX09BN0poeWoyVjdKMlN6bG1INk5aa2lIMXhhVUtpTTRsY2RVcHFJWnpqMVh5X3pENWhKSkgycEI2YVkxYm5rek9neHJxN21oTVgwbkpGSmtFTFZLeW5yMkF3S093Q2dTTDVEWGR0OA?oc=5",
+          "publisher": "GuruFocus",
+          "rss_date": "Sat, 10 Oct 2026 07:54:17 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Ingevity Corporation (NGVT) Stock Forecasts - Yahoo Finance",
+          "google_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNb0p1b21kUjd2YXg1WGYzd1k4NnZFMmhrdFVlaGVYUEt6dy1xN2FoQ1pnWUVWcTJZSUtGaWVKM3l2X1I4a3c1SjhvdlVZS0gxa3FVRF9zTEJ2bFFENGFNUW5LRFVQTVhpOXRUUngxRXlseGozemcwTVpKZUZwTnhIcXd0dVdxTkRFQTdXVnRjZw?oc=5",
+          "publisher": "Yahoo Finance",
+          "rss_date": "Fri, 09 Oct 2026 21:12:39 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        }
+      ],
+      "google_raw_count": 2,
+      "google_relevant_dated_discovery_count": 0,
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [],
+      "issuer_status": "NO_VERIFIED_SITE_OR_BUDGET_DEFERRED"
+    },
+    {
+      "ticker": "JOE",
+      "company": "ST JOE Co",
+      "google_status": "SEARCHED",
+      "google_items": [
+        {
+          "title": "The St. Joe Company (JOE) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA4WE9JV2xPdVZRbTdOUzNURnhpOVUwY1ladXVNeDlhUXFablZpcHhqbFhCMGZfUUcwMmZyQi1JckpUV19aS0xxSTdvQlB3NzA4?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Fri, 09 Oct 2026 20:00:02 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Dauntless Investment Group, LLC Expands Stake in Kazia Therapeutics Ltd (KZIA) with 488,132-Share Purchase - GuruFocus",
+          "google_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOT00yZGwzakpnUFppay1RUHFIR1dsMzE4Qmt2eVd1VGxoS2I3Y0ExV19XWHRRQWM2c3ZBaDhuekR0U2ZyQnc3Q2h6dmFDbGMxZWE2anphSy1KSDM1d3h3QzMtSENjUXlhVENfS21VUnllRWZlWHdiOVlrVWw1LVFrUEI5SzN4cmg3MnVYR21uOWhWX1U0UWRwRlQwQ3B6QlNsWENtX0JKWjlpSjF6Z21ucHhBM2t3dk9EQ0FCekthVmQ2eVp5d2RzTk1Ra3lpalhwYlFMeXhjNA?oc=5",
+          "publisher": "GuruFocus",
+          "rss_date": "Fri, 09 Oct 2026 01:03:19 GMT",
+          "rejections": [
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        }
+      ],
+      "google_raw_count": 2,
+      "google_relevant_dated_discovery_count": 0,
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [],
+      "issuer_status": "NO_VERIFIED_SITE_OR_BUDGET_DEFERRED"
+    },
+    {
+      "ticker": "VIR",
+      "company": "Vir Biotechnology, Inc.",
+      "google_status": "SEARCHED",
+      "google_items": [
+        {
+          "title": "Why Did Vir Biotechnology Stock Surge 60% After-Hours Today? - Stocktwits",
+          "google_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSGpqV09Qc0RwZVU4cm1RODdrSUJFdWNYYmw5ZVNMTmhDRVhCTm15aTZSajhRckF6R194Q1hqTjZKQXJlbmJDMC1XT21TRDVfZ2xidWd4NzdxVE5oV1RURFhRMkFqajJUTnRQWm1GeUp6V1VJMzdKTzh0OGczWkp4M1VzdmR5Um43dVlSVnF2Tk1jTU9peTJvdkpHQUNjNlpSSmp0UEZwSWwzcnZZSUtJbVdiNnREOGtpaThF?oc=5",
+          "publisher": "Stocktwits",
+          "rss_date": "Sun, 11 Oct 2026 22:24:28 GMT",
+          "rejections": [
+            "PUBLISHER_DATE_MARCH_5_2026_OUTSIDE_WINDOW"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED",
+          "resolved_original_url": "https://stocktwits.com/news-articles/markets/equity/why-did-vir-biotechnology-stock-surge-after-hours-today/cZRvizgR4zI"
+        },
+        {
+          "title": "Vir Biotechnology Stock Price Forecast. Should You Buy VIR? - StockInvest.us",
+          "google_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5oTVhCREtNRHlRUmxES1R3V3pSek1vMnRlcXhEUWNqS0ljMDBYUVNQYkwycTFiMFBka1FLZGhCS1VxYzZBVGw0?oc=5",
+          "publisher": "StockInvest.us",
+          "rss_date": "Fri, 09 Oct 2026 22:22:28 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Vir Biotechnology, Inc. (VIR) Stock Forecasts - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPdmF3M0loTWZWZXY3VWtkTWNzU0FRR01VOXFYNDJDVi02VmNCdUQ0c3JGVFRhQmJnYV9Hbzhia1YwZzJOWXFQMWZZeHNyRVpYTUdDWVF4bnF6TVRnT3NBczJOWVlQS04wWk5fQlJZWTZPV2psV1pzMmVJNVo0eFFQUEo0VkNZQzMtNU1yc3ZrUy1RN3M?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Sat, 10 Oct 2026 19:25:15 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Vir Biotechnology stock hits 52-week high at 11.96 USD - Investing.com India",
+          "google_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMk5FWnZ4ZUcwVXQtVkVMSWU5U24ySE5PQlQyQlN5emF6VGdfVHR3enFoTE5mZnBESUhpTHNLUXpQR3pZRlhIT21meEpqSkhOTDJJSTNCeFp5ZE5KdXdpNlJ5ZWlrU3ZVdVVJRExtRlg4cW0wcWFXUm5sLTcyS1ZDZC1tOE1sQlJVUzBCRVpXRDBNdUdNWlNDOFVaUFlNZ1JNS3JqZk1oR1Q3cWhCaWNlRGVGOA?oc=5",
+          "publisher": "Investing.com India",
+          "rss_date": "Fri, 09 Oct 2026 17:41:14 GMT",
+          "rejections": [],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Vir Biotechnology (NASDAQ:VIR) Shares Climb 6.1% - Here's Why - MarketBeat",
+          "google_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNUXNPT3lva3BvejlRLWgzcVdFRkF3VHo2RG5RaERxQ2NNOUhNdklpZlk5blBGWDJENmZMMTFSNkRja2I5RmtLQmgycXQxYU91Mlo4MlVTOHpCUnRJa3lEVDhHQ09NMElhOHVwVk9USGVBbjVKZ2pJS05ibmVzQmxla1REVlMtZ1Bpb0ktLTNPemd3czE5ZUI0aV80aEFhZEE3TU5YcC1lUFRxcUtaUkFNZXpZV0Q?oc=5",
+          "publisher": "MarketBeat",
+          "rss_date": "Fri, 09 Oct 2026 16:18:00 GMT",
+          "rejections": [],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Vir Biotechnology (NASDAQ:VIR) Hits New 52-Week High - Here's What Happened - MarketBeat",
+          "google_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVHVkT2tJNzFqOElHaWc2WVg4RXZRU2ZmejdLSXlYTTN6Q195b1V2amNqYktDbHlILW9MUjFDYXRDeXAxREdNei1Qb2tBdmVUMS1nMzZMWkVqRmJmTkZ6SkxqNFBHTHlnV3I4ZFJwdjJEVWVrYnBtNmg4Y1l6VTRjYlFqejEtV3lJUWRORTYxUnQyWi12ZUVpbUMxRXlZWndPckIxUFA5WXNrYW8yeHh3QURmLS1CWkVFN1ZwZl9mT3JPWGI0ZTlEVml3?oc=5",
+          "publisher": "MarketBeat",
+          "rss_date": "Sat, 10 Oct 2026 08:08:31 GMT",
+          "rejections": [],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "What is HC Wainwright's Forecast for VIR FY2028 Earnings? - MarketBeat",
+          "google_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWUNHUHhmOWpucGZmcnpBcTZMSVJndEU5RjBVcnZxaWtlTFJBTnVQalN2VThxRzkyTmlDWURBS3hNWHlyaFdsUlhCeHFuOXJ6NEp1LTM0R0Y2WHptT3AyTWc0TlRkY3FPVkFoVGhQcXpqczJfNVBLRm1LZWNGalphNWtDajBVdmlGR2ZwX20tWTdCanZibFBrY0ZPYTh6WkRxVUg5UFpEdFR5azNESGdmMnF0eF8zNDhZeGNj?oc=5",
+          "publisher": "MarketBeat",
+          "rss_date": "Fri, 09 Oct 2026 11:11:09 GMT",
+          "rejections": [
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        }
+      ],
+      "google_raw_count": 7,
+      "google_relevant_dated_discovery_count": 3,
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [
+        "Issuer RSS discovery"
+      ],
+      "issuer_status": "SOURCE_FAILED_OR_NO_FEED"
+    },
+    {
+      "ticker": "STGW",
+      "company": "Stagwell Inc.",
+      "google_status": "SEARCHED",
+      "google_items": [
+        {
+          "title": "Stagwell Inc. (STGW) stock price, news, quote and history - Yahoo Finance UK",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE81b3BMWHo3WVRta2FxUmZ6cVZGc0QzclNVN1pGelZVLWItd2lYR0tERTM3cEJTVmRDeVlMTGFFc181MDAtTm5paDlsYzhmOUk4LUE?oc=5",
+          "publisher": "Yahoo Finance UK",
+          "rss_date": "Fri, 09 Oct 2026 17:43:56 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Stagwell Inc. (STGW) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5LNUdzNlJRVkJqN3I4eVFMSWdxbkNtdFBqNVFsQkNsSXp6MkN6bUk0OHExNXJPMm4xZ0ZCR2kxX3p3ZTZKMUUtVi1zZHE4NG9WU0E?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Fri, 09 Oct 2026 11:50:08 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "HAO Stock Price, Quote & Chart - ChartMill",
+          "google_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1SRGlDTkxDWDRPODBxdzg5cXRCR25LTXdnSi1qcTdDbTNPQkkxM0tsVXlINFJkdTNzb1BxamlmZzZubllFUkd0cjhEaURhdWFCa3NLcDJFcXNHczRjYUE?oc=5",
+          "publisher": "ChartMill",
+          "rss_date": "Fri, 09 Oct 2026 07:00:00 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Omnicom Group Inc. (OMC) stock price, news, quote and history - Yahoo Finance Australia",
+          "google_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE45bXAwTVlOTTNoay00Q3B3a3NaQTBqOEJGT1NtcDNrZWlpQlg5MWhtZ2tFSE9FbmxISkpIS1hDUjZWbjFrcExQZHNDTXc4WjZp?oc=5",
+          "publisher": "Yahoo Finance Australia",
+          "rss_date": "Sat, 10 Oct 2026 02:38:52 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        }
+      ],
+      "google_raw_count": 4,
+      "google_relevant_dated_discovery_count": 0,
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [
+        "Issuer RSS discovery"
+      ],
+      "issuer_status": "SOURCE_FAILED_OR_NO_FEED"
+    },
+    {
+      "ticker": "UNFI",
+      "company": "UNITED NATURAL FOODS INC",
+      "google_status": "SEARCHED",
+      "google_items": [
+        {
+          "title": "United Natural Foods, Inc. (UNFI) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9qc1l0cEdfSXJtX3JDejBIODJoNTRlRnZCeWxtUXpZUHRtMVN4U2I3Q3ZaakFiS3BSUEZPcUt4SG4wc203cDFxdHQwVHJsWEtYbUE?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Sat, 10 Oct 2026 21:44:24 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "United Natural Foods, Inc. (UNFI) stock price, news, quote and history - Yahoo Finance UK",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE11VzFYQnhJazBpanFMU1NCWjdYVDVNeFBSdk5YRjRVV2dvTlNXXzlpREU4b08tR3VTVEFhaEdHci13aXluZEZULWdEU3pac0FpcHc?oc=5",
+          "publisher": "Yahoo Finance UK",
+          "rss_date": "Sat, 10 Oct 2026 17:15:17 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "UNFI Stock Edges Higher: United Natural Foods Gains 1.00% to $44.51 - MAMA Signal - https://www.siam.in/",
+          "google_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQOTF1YkFCQnJEMjhqSEJkdnNteVlVRTVjWm9YZjh1RHM3WjNyTWVETy1BRl81dWFTdnZPN3dUWUdZNXhrTlhoNTJyZUxhMm1qekRDVXVtMXZwVTY3LTQ0VEtabEhzbjBCS2xQYVJSV0ZBd1k1TFlYWkpRVGRac0s3UVBqalVnbTIwWFktX2h6SmNBckdlZkxIMWJrUVNTWjN3NEV6T2I0eGU?oc=5",
+          "publisher": "https://www.siam.in/",
+          "rss_date": "Sun, 11 Oct 2026 10:35:15 GMT",
+          "rejections": [
+            "PUBLISHER_NOT_TRUSTED_FOR_PILOT"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Form 4 United Natural Foods Inc For: 12 October By Investing.com - Investing.com Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNZEZhLW5EOVFwRExWeWtiTER1UnlwN2NUY3l2ek8zWldfekhJbmZJcjh2eHNUcmhINjljRVdiaHVxdS1UVHlTNXdtV2NGT1gzamxDeDJSTVVwUXlYTGxRM0ZxQ2ZaQlZZUklXTFpZSXoxUFRKSmFTSnQ4VUJCTThnQnE5dEM3QXp2RmJwVm4xcS13YkpVMDAyTV81UUlyN2R3aTNkeVkydXVlek0?oc=5",
+          "publisher": "Investing.com Canada",
+          "rss_date": "Mon, 12 Oct 2026 09:54:48 GMT",
+          "rejections": [],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Sysco Corporation (SYY) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8xTHUzRlV1YXo4X3FNMlhzNUE0SEpTc01ySFdjSzZzbFE2R09KNkQzZ3BPdm9aazFuZ3Y0QlRNYVJNeFBEbGE2c3MzWnF0cENu?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Mon, 12 Oct 2026 02:15:20 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Innovative Food Holdings, Inc. (IVFH) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9jMXBzMUdWMmJIMUtIY05nYnRLZ3hCYl9iZHd1MGp3bXV0VWxjLTJ4ZUxiNGJjdWxMRTNlYl9abXY2N1BVY1JJTHhWU0FlUlJ3ZGc?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Fri, 09 Oct 2026 20:00:00 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        }
+      ],
+      "google_raw_count": 6,
+      "google_relevant_dated_discovery_count": 1,
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [],
+      "issuer_status": "NO_VERIFIED_SITE_OR_BUDGET_DEFERRED"
+    },
+    {
+      "ticker": "ANIX",
+      "company": "Anixa Biosciences, Inc.",
+      "google_status": "SEARCHED",
+      "google_items": [
+        {
+          "title": "Anixa Biosciences (Nasdaq:ANIX) - Stock Analysis - Simply Wall Street",
+          "google_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSVVEdkZqeW1uNnJUT3A1X0xLZVdUWDBRdHNzNDhUcGpHSHJfSk8tWjF4bkdORDBGcFRwVHlUdklHQ21rT1N5dy1HS2UxeHZ6UE11a2JTNzZzZDJBdE9CeWpOWFdJdXA1ZlRYUHFZbENMVzByNXRXRGVKSjJlLXR2d1BRRDNBQS1CQ0NYbjVR?oc=5",
+          "publisher": "Simply Wall Street",
+          "rss_date": "Fri, 09 Oct 2026 07:00:00 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Earnings Calendar for: - Yahoo Finance",
+          "google_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNejUzSGQxaU9HM1A2cEdHVHFmdWNvWXQyQVVhZlhLcDBYZlRiaHBqa015ZGg5ZFFfQnBCMHpHTmt1WXlZeWlRRjVyTERudzRyRy1zSDlRVnpCLWRQd3ZsaXprdzRDZ2kxeHZhaEhlQTlFX2NLZHhVZzNBU1J3NWo2UzJtbUdJVDZiM3A4TDhOZWw4Zw?oc=5",
+          "publisher": "Yahoo Finance",
+          "rss_date": "Sun, 11 Oct 2026 10:21:19 GMT",
+          "rejections": [
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        }
+      ],
+      "google_raw_count": 2,
+      "google_relevant_dated_discovery_count": 0,
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [
+        "Issuer RSS discovery"
+      ],
+      "issuer_status": "SOURCE_FAILED_OR_NO_FEED"
+    },
+    {
+      "ticker": "KROS",
+      "company": "Keros Therapeutics, Inc.",
+      "google_status": "SEARCHED",
+      "google_items": [
+        {
+          "title": "Keros Therapeutics (NASDAQ:KROS) Raised to \"Sell\" at Wall Street Zen - MarketBeat",
+          "google_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPdDIyM3R6X1g4Y1VsUGZMamtpZGFuNlBDNndlQlZtQUhjMWdob256Tmx1UmdsNUMxQzBuMmJ0THNybFhSa0djb2N4YU5CbHAxbDh0MnhxT0s4MjVVRE16RGpCVmpDN0F2MUdZaVNlTUdydk9GUGVST0U0QkJpTEo0Z1EtR09aaDBlZG9HMV9IM25wQ3FhTExNbWtrSTFfV1lDdEJTQXdxem1NcFBoSTMtbzZxUXRHUmlSLVZGN3IyRTZRVzdE?oc=5",
+          "publisher": "MarketBeat",
+          "rss_date": "Sat, 10 Oct 2026 05:38:12 GMT",
+          "rejections": [],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Silence Therapeutics plc (SLN) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5GaHU5aXhCdmo1SkF6dFVrTF9RdUZYUTJpa3Q1dG8tc2NERDdaVHRscE13b2ktX3pWYUg3SmZ4OU1nQWxoekNZMlRpSzJKU0NQ?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Fri, 09 Oct 2026 20:00:00 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Keros Therapeutics (KROS) Climbs 3.84% to $11.64 as Shares Push Toward Range Resistance - Dynamic Hedging - https://www.siam.in/",
+          "google_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxONlVYeTlReUlFcDktSWIyRWxVUS1aSWtYdkhGUk5zQkZwS2Y5S01XcjM5WGpuMGY4TzFvcV9jbTJBUkFlRC1fWjhFb1h3VzZKVTh0anVDTGUxVlQ5QTd0eVJreVBIX0tpOUdKTU1SS2E3b2lMcXNQdDR6S3dQTTJlVFprMGZIQWRCUXRqMnY2Y2FtckpBNzhkbTJleUxUREZVSDZvXzhKYXl3bV9Wb1pDUnd5eVF4Q0pIT3JhMWpzLWo4QQ?oc=5",
+          "publisher": "https://www.siam.in/",
+          "rss_date": "Thu, 08 Oct 2026 23:31:03 GMT",
+          "rejections": [
+            "PUBLISHER_NOT_TRUSTED_FOR_PILOT"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "ORIC Pharmaceuticals, Inc. (ORIC) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9yS2hfWjQ1d0JuMnlSaEZIY0p0V0taTmZEek1QN2JZU29sck0yeGVTV2lQY2w2dEZ2b2lNQzBSU21uQWRjTDY1SWJuTFFNREd4Qmc?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Fri, 09 Oct 2026 18:54:37 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Fortrea Holdings Inc. (FTRE) stock price, news, quote and history - Yahoo Finance UK",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5vR09DYWk2UUJFRkFudUJLS1c2RzVsaGZ6SWh3ZFZkQ2x0eU53SEF4SVlJRGpNOGZtdS1LM1dPVVFqZXRYNjVoS2wtZnRZZkxtUVE?oc=5",
+          "publisher": "Yahoo Finance UK",
+          "rss_date": "Sat, 10 Oct 2026 21:01:59 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Harmony Biosciences Holdings, Inc. (HRMY) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBtVC1laTZHZ1R3UTNRVERCOENWUE9lV0hhMDNDam9Ia1hCdVI1VmFqWWZPX0pNNjlFZmF5YWhvWkRjNHhNSDZRUTVwNFhBb25GSGc?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Fri, 09 Oct 2026 13:56:30 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Immunocore Holdings plc (IMCR) stock price, news, quote and history - Yahoo Finance Singapore",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5jOC1jN05xZ3hNZklPbnpuVUNDVWdYR1Q1MllsNWNPS2xIX0wtTVI2amFDUGhGb2R0LURkUk53OG9vOWM5X3BZcU5fZ0VQekxNMFE?oc=5",
+          "publisher": "Yahoo Finance Singapore",
+          "rss_date": "Sun, 11 Oct 2026 02:27:10 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Harmony Biosciences Holdings, Inc. (HRMY) stock price, news, quote and history - Yahoo Finance Australia",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE03dWxVd2R0Ym5ZZERkMGxONlFaSVJIR245Tjc1YkFULUZzT29wWGJVbmFLVEFMcEZ0ejF1ZnFHM0N3VUhYUGRYVHlPcm42VXN1Nnc?oc=5",
+          "publisher": "Yahoo Finance Australia",
+          "rss_date": "Fri, 09 Oct 2026 17:20:06 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Fortrea Holdings Inc. (FTRE) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE03cFR5VnJvWGpBMHBBYnhwRGJsemFUN0VQYmpKWnNCR2FqTjVGdjBlcmVyN2ZwQkF5Q2EzYzA1dTBDVGZVTEZxUFRlUmRyejVMdXc?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Fri, 09 Oct 2026 23:12:45 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        }
+      ],
+      "google_raw_count": 9,
+      "google_relevant_dated_discovery_count": 1,
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [
+        "Issuer RSS discovery"
+      ],
+      "issuer_failures": [],
+      "issuer_status": "SEARCHED_FEED"
+    },
+    {
+      "ticker": "BCYC",
+      "company": "BICYCLE THERAPEUTICS PLC",
+      "google_status": "SEARCHED",
+      "google_items": [
+        {
+          "title": "Form 4 BICYCLE THERAPEUTICS PLC For: 11 October By Investing.com - Investing.com South Africa",
+          "google_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWEZDRUhER2tNa2hhd3h2VjNleW9EYVhiZXdKSXluSmhBSlU3N1c1WHBXSl9DZF96RF9NNk1XVmU3TGpHYjFPam96a00yN0lKX3RDaXJpSThOeGRKY1gtVjV0TjA1c1hWZWh0S21CU0pHLTY4WWYzU3hDb0paM2VieWpJM2hzVF9DeXNuVWs3dmFqRmlJWmxkN2phS0NhdDFMOGpiTHpwRWRzM2M?oc=5",
+          "publisher": "Investing.com South Africa",
+          "rss_date": "Sun, 11 Oct 2026 10:42:24 GMT",
+          "rejections": [],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Silence Therapeutics plc (SLN) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5GaHU5aXhCdmo1SkF6dFVrTF9RdUZYUTJpa3Q1dG8tc2NERDdaVHRscE13b2ktX3pWYUg3SmZ4OU1nQWxoekNZMlRpSzJKU0NQ?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Fri, 09 Oct 2026 20:00:00 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Immunocore Holdings plc (IMCR) stock price, news, quote and history - Yahoo Finance Singapore",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5jOC1jN05xZ3hNZklPbnpuVUNDVWdYR1Q1MllsNWNPS2xIX0wtTVI2amFDUGhGb2R0LURkUk53OG9vOWM5X3BZcU5fZ0VQekxNMFE?oc=5",
+          "publisher": "Yahoo Finance Singapore",
+          "rss_date": "Sun, 11 Oct 2026 02:27:10 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Immunocore Holdings plc (IMCR) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBpYU82emJ4YWthdVNtWGg5Yndaa2tGcjNTeTBsVGoyd2t1bklxWWZtSURIV3BjcmNkM19NRzhra1UwWHNQNEFpTVVyZXQ0aThwaVE?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Sun, 11 Oct 2026 07:56:33 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        }
+      ],
+      "google_raw_count": 4,
+      "google_relevant_dated_discovery_count": 1,
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [],
+      "issuer_status": "NO_VERIFIED_SITE_OR_BUDGET_DEFERRED"
+    },
+    {
+      "ticker": "CYPH",
+      "company": "Cypherpunk Technologies Inc.",
+      "google_status": "SOURCE_FAILED",
+      "google_items": [],
+      "google_error": "URLError: <urlopen error timed out>",
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [
+        "Issuer RSS discovery"
+      ],
+      "issuer_status": "SOURCE_FAILED_OR_NO_FEED",
+      "google_relevant_dated_discovery_count": 0
+    },
+    {
+      "ticker": "BNED",
+      "company": "Barnes & Noble Education, Inc.",
+      "google_status": "SOURCE_FAILED",
+      "google_items": [],
+      "google_error": "URLError: <urlopen error timed out>",
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [],
+      "issuer_status": "NO_VERIFIED_SITE_OR_BUDGET_DEFERRED",
+      "google_relevant_dated_discovery_count": 0
+    },
+    {
+      "ticker": "PBYI",
+      "company": "Puma Biotechnology Inc",
+      "google_status": "SEARCHED",
+      "google_items": [
+        {
+          "title": "how InvestingPro\u2019s fair value caught Puma Biotech\u2019s 95% surge By Investing.com - Investing.com",
+          "google_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbldvcEt4b0llRHdqdEpYaFpZejNJaVp4emxicHJiaEpfM2FzOWJHOGhyeGU1T2lqQVl4el9veGFNTGtBS3pzLTA0bG1ZSE5QN1lDVUlNVFdrb1BMbnI0RnBUcHYySHdOZG81RU5hMXlqOGJ6SjF6YVo0aGk1Uk9LSjBlN0lyNDNxSHUyZnhVdGlkV3lhT1daOXRwMkZrTzBxV2hQSzJ3aTRNcnlDLXNmX2FUcE5lVTFqUTBF?oc=5",
+          "publisher": "Investing.com",
+          "rss_date": "Fri, 09 Oct 2026 11:28:12 GMT",
+          "rejections": [
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Puma Biotechnology Reports Q2 2026 Results: Full Earnings Call Transcript - Benzinga",
+          "google_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOb0U3ZTludWhXSzVSSkg1eFlfOUNTRWZQN1lsYWxzaVFmd3lFWmhiMXBSejNqSkQyS2FMQXNkWG9iU1QtUFV3WjY3bXZkbWJ5Y1JFZUxHa0VlX0RDamZVNGtVbDFvb0w1dTMzTEhCeWx0SlpTbW55aWx5c2NyRk1JcnBQVXVMaFBTY3NTN1lwekNCYVdWdnFzdkIzLXFwZDV4Zk1lZ1c0ZWV2ZC1wYVBJV3J1SlczZURt?oc=5",
+          "publisher": "Benzinga",
+          "rss_date": "Mon, 12 Oct 2026 09:18:30 GMT",
+          "rejections": [],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Agios Pharmaceuticals, Inc. (AGIO) stock price, news, quote and history - Yahoo Finance UK",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9aX24zeHVIUjB0WTl3NWIzRVh4eFdCcXdoWVJ6a0lBNWp3MFFBOThGY05nNHZWS3E3djNOWC0zN2NIYXJGTFJ4dGxzUWtKY3Q3REE?oc=5",
+          "publisher": "Yahoo Finance UK",
+          "rss_date": "Sat, 10 Oct 2026 03:58:00 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Agios Pharmaceuticals, Inc. (AGIO) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9jQXlYcXVUNkt1aFpZVDE0ZlBxYWdTVVNjS2kzbldSSXBXTE4wbko4Q0dLdXlOM0kzN1BHNTROdXZWb0d6aEdvd09DMGUtLXJpQkE?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Sat, 10 Oct 2026 02:26:46 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Niagen Bioscience, Inc. (NAGE) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE81b3N1c1NtdGtvQVZ6c0NaTzhwYWFkY29zQ1Y1WlAxNkd3UWJpS1d6SzZabkVwZEgtTjR1UDQ5cXlwTVpxVm1qM1poVlA1Xzk4OEE?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Fri, 09 Oct 2026 11:51:33 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        }
+      ],
+      "google_raw_count": 5,
+      "google_relevant_dated_discovery_count": 1,
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [
+        "Issuer RSS discovery"
+      ],
+      "issuer_status": "SOURCE_FAILED_OR_NO_FEED"
+    },
+    {
+      "ticker": "PRTH",
+      "company": "Priority Technology Holdings, I",
+      "google_status": "SEARCHED",
+      "google_items": [],
+      "google_raw_count": 0,
+      "google_relevant_dated_discovery_count": 0,
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [
+        "Issuer RSS discovery"
+      ],
+      "issuer_failures": [],
+      "issuer_status": "SEARCHED_FEED"
+    },
+    {
+      "ticker": "SCHL",
+      "company": "Scholastic Corporation",
+      "google_status": "SOURCE_FAILED",
+      "google_items": [],
+      "google_error": "URLError: <urlopen error timed out>",
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [
+        "Issuer RSS discovery"
+      ],
+      "issuer_status": "SOURCE_FAILED_OR_NO_FEED",
+      "google_relevant_dated_discovery_count": 0
+    },
+    {
+      "ticker": "EGBN",
+      "company": "Eagle Bancorp, Inc.",
+      "google_status": "SEARCHED",
+      "google_items": [
+        {
+          "title": "United Bankshares, Inc. (UBSI) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5ROVBMSVRPeFc3Z0tYdjZjbE9Fck1PRVpwRmZNZlEwamRtWHRyak1IQ0JYME9rVk03U3FnTllfSTdSdmc2ZE5xekVEaGJpR0xrbmc?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Fri, 09 Oct 2026 21:38:24 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "The Technical Signals Behind (EGBN) That Institutions Follow - Stock Traders Daily",
+          "google_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQc1VuQVdNUG80QnhiS01pRWdsTDNuU3Q3MUc0aGZQbHVpMHpWbVh1d2dzQy1RMmU5OUc3NnhLb2hOLVpncWxBckpNV3l6c2VSY3Y0Q1YwNm5ZMWRYMWFxMnpzd1FPRnctTTBadTR4QlZqUmZ6TmpiRHVpbWQ0Tk13dXNGM0lLcVQyOFE1bURMRllHVmxYR2NEOFMwR3RmVTFCdmRvdEZrM1VZYUd6T0dtYlp2aW1VNFV3SEd3eE5CWGhjQy1aV1BvUTJCajdOYVZMVk9jY3pn?oc=5",
+          "publisher": "Stock Traders Daily",
+          "rss_date": "Sun, 11 Oct 2026 13:14:02 GMT",
+          "rejections": [],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        }
+      ],
+      "google_raw_count": 2,
+      "google_relevant_dated_discovery_count": 1,
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [
+        "Issuer RSS discovery"
+      ],
+      "issuer_status": "SOURCE_FAILED_OR_NO_FEED"
+    },
+    {
+      "ticker": "CD",
+      "company": "Chaince Digital Holdings Inc. -",
+      "google_status": "SEARCHED",
+      "google_items": [
+        {
+          "title": "A Look at Chaince Digital Holdings Inc (CD) After 7.5% Gain -- G - GuruFocus",
+          "google_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPQnp6cGhiaHR6RTMwYzJ1OEhXTFJDazA0RklNd0RwSFVNZHB6RFZCQktrcjJZU0J4cDNDMjJ5NDRnTnVvdF9YZjBNQ2gyQ1M5UURmUk9kTGtvRmJFRjBHZHdUdllXZWExU2VWdlVHVXNPSUdlLTQ2SkxTVkRVektNZTBoQVA4VGpsektaSV9HUjA0NmdtR1VXMHVVZXQ1czdPYXZ5NVVKVGhZUU9JY0t2bEh4cWZHeWQ4OXZ1U1Nn?oc=5",
+          "publisher": "GuruFocus",
+          "rss_date": "Fri, 09 Oct 2026 03:41:04 GMT",
+          "rejections": [],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Chaince Digital Holdings Inc Stock Historical Valuations - GuruFocus",
+          "google_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBJYjNyY21RMXZNUjdwX0hmbm5sTm1OZUNCbUxZd2Z3NEthNFhodXQ4SmJ4OURvVWYzYkV6Z0tOMFU0ajktOWw2WXdzNVJ6MjNTbG41cEFPVU5oY3dQSDQtb2thQzk2Sm9LRkFSVg?oc=5",
+          "publisher": "GuruFocus",
+          "rss_date": "Fri, 09 Oct 2026 07:29:55 GMT",
+          "rejections": [],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Gapping stocks in Friday's session - ChartMill",
+          "google_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPTmZMS2M3WGdnVnRpYXZ4Z0RSb09ldUxzZGktNUlxNUxmOGNNT1VIWEVZM2ZMRTVxMHo1SkUtUVhQbHd5cmR3andPaG5qWHptWmwzQmtwdTFLQVdVRlZxSXFNRjBMU1pRR2hCdW9KYU9kb04tZHQ4eWxzblJ1LWJWM3kyUFdoWTNUQm5CaEdn?oc=5",
+          "publisher": "ChartMill",
+          "rss_date": "Fri, 09 Oct 2026 14:30:00 GMT",
+          "rejections": [
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Let's have a look at the top gainers and losers in the middle of the day of today's session. - ChartMill",
+          "google_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPRXNkR1NXOWR1N3dwcjFDYS1MQ3YxRXdvRGl4VTNUT2JQa3ZmZGt6WWFEVVRvY0h4ZC1PVW5FX2JpajJZNnFGMTl0WUQ1OEJEcndIbmhVc3Z4TUhvSG5CM09OYWxjd2tFTVNCRWR0QVVhX2JWc1dwWUlkY3ZMS3lBNjRpZDkwQ3o5NWt5T291ZmFmcmF2WjVMSkJWQmRDZUx5N0dyS0N6VTJMTGhpTUItODMtbHYtOXhzVTZzM0tLeVlfdTZSRkpKN1V0bkprTWJRYlEtRlltcVI?oc=5",
+          "publisher": "ChartMill",
+          "rss_date": "Fri, 09 Oct 2026 16:30:00 GMT",
+          "rejections": [
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Chaince Digital Holdings Inc. (CD) \u2014 share price and filings - Howl.link",
+          "google_url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE12cEQyVXNHWl9HT05jM2ZEMWdfOFVvSXNmbWxqYjdZTzJ3d05tZDJlUl8zVmVlZWZfME8w?oc=5",
+          "publisher": "Howl.link",
+          "rss_date": "Fri, 09 Oct 2026 07:00:00 GMT",
+          "rejections": [],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        }
+      ],
+      "google_raw_count": 5,
+      "google_relevant_dated_discovery_count": 3,
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [
+        "Issuer RSS discovery"
+      ],
+      "issuer_status": "SOURCE_FAILED_OR_NO_FEED"
+    },
+    {
+      "ticker": "HPK",
+      "company": "HighPeak Energy, Inc.",
+      "google_status": "SEARCHED",
+      "google_items": [
+        {
+          "title": "HighPeak Energy, Inc. (HPK) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1aaWQ5SlBFbnE4UGZxbVlkd2xtNHpCTXpWNFM0RU9hVnlKRlQtbHFVWTM0ZVlENFZmTHlrY3FsVnhMbVM5aDdjYldFMmdfVEla?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Fri, 09 Oct 2026 03:31:12 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Highpeak Energy stock hits 52-week high at 9.2 USD - Investing.com",
+          "google_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVmZFS3A0UGRNWGxIY25BZ0dPZzBpd0dxUnlIb3JqQndhaGp3RjhfdHVjblpYeEtmbnFsMnE2LUVTeWtzRE52aHQ3VnlaWUNCYVhaYjRqLWc2eXpqTXl6d2JFUUx3MGkzNVBNS2IwSGZFOFp3ZFFvMmwtWXFyUWo3NHNQV2NzNTlwZHVoLUdwV1hnZEkyN2ZpSy00MU5SM0p2WlNrVUpZTmQ?oc=5",
+          "publisher": "Investing.com",
+          "rss_date": "Fri, 09 Oct 2026 14:39:43 GMT",
+          "rejections": [],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "HighPeak Energy (NASDAQ:HPK) Sets New 12-Month High - Here's Why - MarketBeat",
+          "google_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOZ0htdHh1Sk5mckRsa3BwRk1PSHZiYTZCTWQ0NUdjb1VKcHVhc0JjUW14SWZzSmMxcGV5a3F2bUFxWldMR0pXT21UVnNPZzlFcUFHYWpfbDFPZXViX2VwTEZUNHRBRnpLQlBlZ010TThSU2NlYlZXN2YwcVVlOXFjUzBWMDJ0ZURjUGlpQklaOWNWZlV2VUhycndpei1MUlBRUW5WM1VMNGlhZ3hVZlc1ZmhscjZqNDdLcjh3?oc=5",
+          "publisher": "MarketBeat",
+          "rss_date": "Fri, 09 Oct 2026 16:25:05 GMT",
+          "rejections": [],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Understanding Momentum Shifts in (HPK) - Stock Traders Daily",
+          "google_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSWdSSndfWFFQemRvNGpOdDdkMkJVYXlNZ1A3RU85ZmplU0NsNlRQVVRLRG5PaG1qMzd1V2dLQ1hrdi05MC1KVi1TUVFlVXNYT00tbEdhbk9tQm80N3BnTTJEM1FBeXA3R2dpV0d4R01BNnFzOC03Mi1WVFc2dG5SSUhSZVBySGR3YWo1LUNJMjBpUE1NRi10RF81RUZHWGVTSmlWQWJVeDdjSW1NSDlmWWJyWTM1akU?oc=5",
+          "publisher": "Stock Traders Daily",
+          "rss_date": "Mon, 12 Oct 2026 09:14:01 GMT",
+          "rejections": [],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Riley Exploration Permian, Inc. (REPX) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9fZG8yY3AycWdUT0ZUWWR3WUxJazlIdXJGQjl4TVJwdUJfdFpNdVZfYUNycHZDSHNWR0ZoRVctUVlBV3ZKbjhLUzhEZUJmV3JuZUE?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Sat, 10 Oct 2026 16:57:20 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        }
+      ],
+      "google_raw_count": 5,
+      "google_relevant_dated_discovery_count": 3,
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [],
+      "issuer_status": "NO_VERIFIED_SITE_OR_BUDGET_DEFERRED"
+    },
+    {
+      "ticker": "PNTG",
+      "company": "The Pennant Group, Inc.",
+      "google_status": "SEARCHED",
+      "google_items": [
+        {
+          "title": "Aveanna Healthcare Holdings Inc. (AVAH) stock price, news, quote and history - Yahoo Finance UK",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9MemplZHFQY2FULTBOQmRpcGVaeWhoc2JKamdPM0ZXTFVYR0hGOU5TeWhYa3R6X3B4Y2RBZE5UTGpmSEJhZXduQkZvbXZCbzU0a0E?oc=5",
+          "publisher": "Yahoo Finance UK",
+          "rss_date": "Sat, 10 Oct 2026 01:27:57 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Aveanna Healthcare Holdings Inc. (AVAH) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBuajFVWFZDdU55NjRnU3pXUk1LTElERVFIV1RnX25jNUhvZ19ZQ3NoUTVkcEVYQjh4dFhFMGdSUG55bVRnbkk0ZjN1bWttNmtXamc?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Sat, 10 Oct 2026 03:09:42 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Artivion, Inc. (AORT) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1hYVo0VS0zUGRocE8xUHgtLWxPOU41UjBDSDFCSWFfaXlySVVJRTQwSnIwU2ExZVJKcFdRZlI2bEV3eGU4LUxpZGdRYW5UX0RxV2c?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Fri, 09 Oct 2026 21:47:31 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Artivion, Inc. (AORT) stock price, news, quote and history - Yahoo Finance UK",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5CVGtxU0tRM2t0Qmt5OTRKYWlHeWNLVEZsQ05zYlRKajdDTnA4ZXh3R0hNeDc2N1dBWFFJZ2ZXZ05VMExqTmV0RXFoT1l5aEtoZVE?oc=5",
+          "publisher": "Yahoo Finance UK",
+          "rss_date": "Fri, 09 Oct 2026 07:02:12 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Chemed Corporation (CHE) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB2Z3MtdTVBc2ZyZEoxVXNIRmVIRDRMZFFRTjFqMzNpNTNrSzFCV3J3UzgxV2pXbHI1SF9sc2dFakxqWENaWUR3YlpaM1FwMkI5?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Fri, 09 Oct 2026 16:43:21 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        }
+      ],
+      "google_raw_count": 5,
+      "google_relevant_dated_discovery_count": 0,
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [],
+      "issuer_status": "NO_VERIFIED_SITE_OR_BUDGET_DEFERRED"
+    },
+    {
+      "ticker": "MAZE",
+      "company": "Maze Therapeutics, Inc.",
+      "google_status": "SEARCHED",
+      "google_items": [
+        {
+          "title": "Sionna Therapeutics, Inc. (SION) stock price, news, quote and history - Yahoo Finance Singapore",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBDX1pybXZJa2JmM2kzUGNJdFloWkZsUl9Fb1RwUXV4cDI4R2tCbXdVYmNHQm5vV0RPdnBPaDNNMGxEQWFwcHY2VDRFM19rRzlaekE?oc=5",
+          "publisher": "Yahoo Finance Singapore",
+          "rss_date": "Fri, 09 Oct 2026 18:50:56 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Analysts Have Conflicting Sentiments on These Healthcare Companies: Bausch Health Companies (BHC), Arvinas Holding Company (ARVN) and Ovid Therapeutics (OVID) - The Globe and Mail",
+          "google_url": "https://news.google.com/rss/articles/CBMi2AJBVV95cUxPNnZYUXJRZ1c1Z016SDJIZndHX09pWmh6bllRSzVLMnVfeDg5RnFYb0kzOUJsVlBSN0h6VDFKT1dySW5BbHlnY0p5MllpQXZTQjZTdDRWWXFQb3ZlZHUtZTJHckc0dTgxaW9FYmExczI3UHYtWGdjeEdKR3VoZkFIb2RqaVAxT3JJcld3TnhKakl0SXVOU0Jwc3NBSGRhQ3Vab1hhRm93UWZwM3ZJY18yazdOVG9Uc2QxMGdPU3VCVktuOHAtSHo2N2U3WkY1RTlLYjhNTVBLZ0ZfWExuTkExenVwRGFaX0hBbnBVbVctMzlzeTNJS3o2bk1hQWpZV2NTTWhHc3pUclQ4VHdvNFlUdDBBYXJmSXJfYUl5YkZ4NFBobEFqR2ZGSlc4UmMyVjd1QUhQX254Y3lsOENoUVdzNGFzQVJ1LVNvRG04QXh2QU9fc0ZLRFlaMQ?oc=5",
+          "publisher": "The Globe and Mail",
+          "rss_date": "Fri, 09 Oct 2026 12:40:00 GMT",
+          "rejections": [
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        },
+        {
+          "title": "Beta Bionics, Inc. (BBNX) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "google_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1SUUpXckp0cXhIbVFSS3lOVkhLSXJteUswRFlUOWNzNllkRnpyVTN3OGFpSzh1R3l0bVZraW0yVXNSWHFXd1N5blJnVDJRTlEyaHc?oc=5",
+          "publisher": "Yahoo! Finance Canada",
+          "rss_date": "Sat, 10 Oct 2026 03:34:43 GMT",
+          "rejections": [
+            "QUOTE_OR_GENERIC_PAGE",
+            "ISSUER_TITLE_NOT_VERIFIED"
+          ],
+          "original_url_status": "UNRESOLVED",
+          "original_publication_status": "UNVERIFIED"
+        }
+      ],
+      "google_raw_count": 3,
+      "google_relevant_dated_discovery_count": 0,
+      "wire_eligible_items": [],
+      "issuer_eligible_items": [],
+      "issuer_successes": [],
+      "issuer_failures": [],
+      "issuer_status": "NO_VERIFIED_SITE_OR_BUDGET_DEFERRED"
+    }
+  ],
+  "newscatcher": {
+    "normal_install": "FAILED_OLD_FEEDPARSER_USE_2TO3",
+    "compatibility_install": "SUCCEEDED_NO_DEPS_MODERN_FEEDPARSER",
+    "import_status": "FAILED_MISSING_PKG_RESOURCES",
+    "adaptation": "Queried installed packaged SQLite feed catalog directly, then passed five selected endpoints through an 8-second wall bounded stdlib reader; no further package changes.",
+    "feed_results": [
+      {
+        "status": 502,
+        "error": "HTTPError: HTTP Error 502: Bad Gateway",
+        "website": "reuters.com",
+        "feed": "http://feeds.reuters.com/reuters/businessNews",
+        "items": []
+      },
+      {
+        "website": "marketwatch.com",
+        "feed": "http://www.marketwatch.com/rss/topstories",
+        "error": "TimeoutExpired"
+      },
+      {
+        "status": 403,
+        "error": "HTTPError: HTTP Error 403: Forbidden",
+        "website": "cnbc.com",
+        "feed": "http://www.cnbc.com/id/10001147/device/rss/rss.html",
+        "items": []
+      },
+      {
+        "website": "globenewswire.com",
+        "feed": "http://globenewswire.com/Rss/subjectcode/27/Mergers%20And%20Acquisitions",
+        "error": "TimeoutExpired"
+      },
+      {
+        "status": 404,
+        "error": "HTTPError: HTTP Error 404: Not Found",
+        "website": "yahoo.com",
+        "feed": "http://finance.yahoo.com/rss/topstories",
+        "items": []
+      }
+    ],
+    "recommendation": "Retain concept as source catalog; do not use unchanged package as daily dependency. These five legacy endpoints added no usable records."
+  },
+  "untested_keyed_sources": [
+    "FreeNewsAPI.io",
+    "Massive",
+    "Eulerpool",
+    "Exa",
+    "Marketaux",
+    "Finnhub",
+    "TheNewsAPI",
+    "NewsData.io"
+  ],
+  "sample": [
+    {
+      "ticker": "GRC",
+      "company": "GORMAN RUPP CO",
+      "market_cap": "1954093823.1516345",
+      "website": ""
+    },
+    {
+      "ticker": "NGVT",
+      "company": "Ingevity Corp",
+      "market_cap": "2398203912.1591644",
+      "website": ""
+    },
+    {
+      "ticker": "JOE",
+      "company": "ST JOE Co",
+      "market_cap": "3692509086.6075897",
+      "website": ""
+    },
+    {
+      "ticker": "VIR",
+      "company": "Vir Biotechnology, Inc.",
+      "market_cap": "1979826560.0",
+      "website": "https://www.vir.bio"
+    },
+    {
+      "ticker": "STGW",
+      "company": "Stagwell Inc.",
+      "market_cap": "2114712576.0",
+      "website": "https://www.stagwellglobal.com"
+    },
+    {
+      "ticker": "UNFI",
+      "company": "UNITED NATURAL FOODS INC",
+      "market_cap": "2684713307.599777",
+      "website": ""
+    },
+    {
+      "ticker": "ANIX",
+      "company": "Anixa Biosciences, Inc.",
+      "market_cap": "100815024.0",
+      "website": "https://www.anixa.com"
+    },
+    {
+      "ticker": "KROS",
+      "company": "Keros Therapeutics, Inc.",
+      "market_cap": "236934896.0",
+      "website": "https://www.kerostx.com"
+    },
+    {
+      "ticker": "BCYC",
+      "company": "BICYCLE THERAPEUTICS PLC",
+      "market_cap": "271577031.3737953",
+      "website": ""
+    },
+    {
+      "ticker": "CYPH",
+      "company": "Cypherpunk Technologies Inc.",
+      "market_cap": "316827296.0",
+      "website": "https://www.cypherpunk.com"
+    },
+    {
+      "ticker": "BNED",
+      "company": "Barnes & Noble Education, Inc.",
+      "market_cap": "433658907.73418427",
+      "website": ""
+    },
+    {
+      "ticker": "PBYI",
+      "company": "Puma Biotechnology Inc",
+      "market_cap": "531170464.0",
+      "website": "https://www.pumabiotechnology.com"
+    },
+    {
+      "ticker": "PRTH",
+      "company": "Priority Technology Holdings, I",
+      "market_cap": "644108096.0",
+      "website": "https://prioritycommerce.com"
+    },
+    {
+      "ticker": "SCHL",
+      "company": "Scholastic Corporation",
+      "market_cap": "710604480.0",
+      "website": "https://www.scholastic.com"
+    },
+    {
+      "ticker": "EGBN",
+      "company": "Eagle Bancorp, Inc.",
+      "market_cap": "860257664.0",
+      "website": "https://www.eaglebankcorp.com"
+    },
+    {
+      "ticker": "CD",
+      "company": "Chaince Digital Holdings Inc. -",
+      "market_cap": "952632896.0",
+      "website": "https://chaincedigital.com"
+    },
+    {
+      "ticker": "HPK",
+      "company": "HighPeak Energy, Inc.",
+      "market_cap": "1207624320.0",
+      "website": "https://www.highpeakenergy.com"
+    },
+    {
+      "ticker": "PNTG",
+      "company": "The Pennant Group, Inc.",
+      "market_cap": "1387731968.0",
+      "website": "https://pennantgroup.com"
+    },
+    {
+      "ticker": "MAZE",
+      "company": "Maze Therapeutics, Inc.",
+      "market_cap": "1505937920.0",
+      "website": "https://www.mazetx.com"
+    },
+    {
+      "ticker": "ATEX",
+      "company": "Anterix Inc.",
+      "market_cap": "1657615232.0",
+      "website": "https://www.anterix.com"
+    },
+    {
+      "ticker": "WS",
+      "company": "Worthington Steel, Inc.",
+      "market_cap": "1836680624.429649",
+      "website": ""
+    },
+    {
+      "ticker": "IOSP",
+      "company": "Innospec Inc.",
+      "market_cap": "2355959808.0",
+      "website": "https://innospec.com"
+    },
+    {
+      "ticker": "COLM",
+      "company": "Columbia Sportswear Company",
+      "market_cap": "2920059648.0",
+      "website": "https://www.columbia.com"
+    },
+    {
+      "ticker": "BFAM",
+      "company": "BRIGHT HORIZONS FAMILY SOLUTIONS INC.",
+      "market_cap": "3377721853.276825",
+      "website": ""
+    },
+    {
+      "ticker": "PENG",
+      "company": "Penguin Solutions, Inc.",
+      "market_cap": "3908793088.0",
+      "website": "https://www.penguinsolutions.com"
+    },
+    {
+      "ticker": "OPLN",
+      "company": "OPENLANE, Inc.",
+      "market_cap": "4507894460.625572",
+      "website": ""
+    },
+    {
+      "ticker": "MTN",
+      "company": "VAIL RESORTS INC",
+      "market_cap": "5203822523.43988",
+      "website": ""
+    },
+    {
+      "ticker": "SAIC",
+      "company": "Science Applications Internatio",
+      "market_cap": "5641935872.0",
+      "website": "https://www.saic.com"
+    },
+    {
+      "ticker": "VCTR",
+      "company": "Victory Capital Holdings, Inc. ",
+      "market_cap": "6916136448.0",
+      "website": "https://vcm.com"
+    },
+    {
+      "ticker": "MUSA",
+      "company": "Murphy USA Inc.",
+      "market_cap": "9725777080.823364",
+      "website": ""
+    }
+  ],
+  "wire_feed_successes": [
+    "PRNewswire public RSS",
+    "GlobeNewswire public RSS"
+  ],
+  "wire_feed_failures": [],
+  "wire_feed_observed_items": 40,
+  "elapsed_seconds": 273.315,
+  "stopped_at_utc": "2026-10-12T22:41:20.794529+00:00",
+  "completion_status": "PARTIAL_STOPPED_AT_COORDINATOR_CHECKPOINT",
+  "planned_companies": 30,
+  "unattempted_companies": [
+    "ATEX",
+    "WS",
+    "IOSP",
+    "COLM",
+    "BFAM",
+    "PENG",
+    "OPLN",
+    "MTN",
+    "SAIC",
+    "VCTR",
+    "MUSA"
+  ],
+  "normalized_name_variant": [
+    {
+      "status": 200,
+      "url": "https://news.google.com/rss/search?q=%22Gorman-Rupp%22+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "ticker": "GRC",
+      "query": "Gorman-Rupp",
+      "items": [
+        {
+          "title": "(GRC) and the Role of Price-Sensitive Allocations - Stock Traders Daily",
+          "date": "Mon, 12 Oct 2026 05:42:01 GMT",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQaUpSRllMUnhNdXVRellSVzBoNk94V3FhbFREd0lLOXZaeHY1M1BzQ1BTR25JSExkWGdEX3BnaWYxZW5FX1JPdmJyQ3NpcTBvWXdjd0Fna1liQmRrUlVQZ1JEZFlUT0xjZTVQY29YZ0J2OU5PUmd1dEg4aFRSMTdIZXNJLTRnaWp6MjlCSkRZVWFEcFZsNldXN2tFS05ZZmNBX19QTTdEU1BxM2luLUZvb0d4ZnlPUXF3Zl9ZNjZvVThPQzg5d0E?oc=5",
+          "publisher": "Stock Traders Daily"
+        },
+        {
+          "title": "Top Elmet Group (ELMT) Competitors 2026 - MarketBeat",
+          "date": "Sun, 11 Oct 2026 11:06:30 GMT",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOckppam90emRaOVo4czZOVUlQZDRjVFQ0eHdZdllwWWxfSEdxYnFCWEpDanF6dlBuekhjelpRdnIyTGt0Q21FaWlYQ3BBSUFYeUgxaUc2TFoxVVZuZEh6b2tqV3pJdFFUcEZUOG5DbXNrRDFBQkhuY3d6VDIwdVpEaA?oc=5",
+          "publisher": "MarketBeat"
+        },
+        {
+          "title": "Graham Corporation (GHM) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "date": "Sat, 10 Oct 2026 20:29:06 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE56MmZIRFlWbkp5QXc1WTJsdXAyc2R1bTUwY0IwS3RXZTB4U0lVN3FZeFBTamp0YXNqaGxJUTJ2YW81REs2X3lITjJnYlA4SG1E?oc=5",
+          "publisher": "Yahoo! Finance Canada"
+        },
+        {
+          "title": "Graham Corporation (GHM) stock price, news, quote and history - Yahoo Finance UK",
+          "date": "Sat, 10 Oct 2026 21:38:56 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBmMjdyaGJ0bllZemJfVTBUa19aZjBWVXZUUk9MT0VDc2F1RzFqSGdEX0I0ekpWVTIxSVVSVm9UTnRHdmlRWVhIeGtiTURkTW1F?oc=5",
+          "publisher": "Yahoo Finance UK"
+        },
+        {
+          "title": "Top AZZ (AZZ) Competitors 2026 - MarketBeat",
+          "date": "Fri, 09 Oct 2026 07:00:00 GMT",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1VT0lQYmpFd0xfQ25lVDRJdTVDS1BKckJmSU90ZUluaWsxZXFlS1NlYlYxNlM0YkN2QWJIaFhYZlg2RWltLUVNcmM4Uk82MWNGUjFTVUZqVjlzTWF5cG1qeWN1NXdYWUhBUHZCcmRodno4R3dXQVVGcVpxODY?oc=5",
+          "publisher": "MarketBeat"
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "url": "https://news.google.com/rss/search?q=%22Ingevity%22+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "ticker": "NGVT",
+      "query": "Ingevity",
+      "items": [
+        {
+          "title": "Ingevity (NGVT) Just Gave Investors Something To Think About - Simply Wall Street",
+          "date": "Fri, 09 Oct 2026 06:07:48 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOTWlnVGpfazFjaHZacXdSY29CSHhsVmpBZ18tSjVOWGp5OVJYSkp1UEJSTWl0ZzFBblBUb0JBenNwSU0zcmx6V1R1LVRnTHVmOW5PQUI0NzgtekVJZVgya0tEMmY5dGwtR3NWcG10TUlFcmlSenU5ck5DTkNRckgyVGhVRmlqVjFsZjRSNWxHbXhnSk1Gc2ZrOER4WkVBcFRrUTZycnF6U3JkV2kteFFUV1NVWGxHeWtiOHRGNk1WOU9oQdIBxwFBVV95cUxObDdYYzVsRmdscjVweEdxZ2dGNUNCUXFWWXpUTE44T2ZkRkRjeGttbDVVYU1YV3Z4TnppeVNaLTZUWGRhUEFwSlc5OWhxUHZ0V2d0aXJmcFA2UkU2MTVHQmpZTVZjX1JZTjdJc0FSZWRKTmxpaHRUT3diaVpvUC1GcFZSbGg0ZlRuNXREZTFDUy1qZ3NFbDVoNXlfRVdVbXZOYU9CRHdZRjFaY0h3MjktRFlBdndZTUJFYU4waWJjaWEwWGVyd1Zz?oc=5",
+          "publisher": "Simply Wall Street"
+        },
+        {
+          "title": "Ingevity Corporation (NGVT) Stock Forecasts - Yahoo Finance",
+          "date": "Fri, 09 Oct 2026 21:12:39 GMT",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNb0p1b21kUjd2YXg1WGYzd1k4NnZFMmhrdFVlaGVYUEt6dy1xN2FoQ1pnWUVWcTJZSUtGaWVKM3l2X1I4a3c1SjhvdlVZS0gxa3FVRF9zTEJ2bFFENGFNUW5LRFVQTVhpOXRUUngxRXlseGozemcwTVpKZUZwTnhIcXd0dVdxTkRFQTdXVnRjZw?oc=5",
+          "publisher": "Yahoo Finance"
+        },
+        {
+          "title": "Putnam VT Small Cap Value Fund's Ingevity Corp(NGVT) Holding History - GuruFocus",
+          "date": "Sat, 10 Oct 2026 07:54:17 GMT",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZDV4ZG13NmtEOWZDUHFQeG5Zejlyc1VYS2FlWEhPSmFzX09BN0poeWoyVjdKMlN6bG1INk5aa2lIMXhhVUtpTTRsY2RVcHFJWnpqMVh5X3pENWhKSkgycEI2YVkxYm5rek9neHJxN21oTVgwbkpGSmtFTFZLeW5yMkF3S093Q2dTTDVEWGR0OA?oc=5",
+          "publisher": "GuruFocus"
+        },
+        {
+          "title": "Top Flotek Industries (FTK) Competitors 2026 - MarketBeat",
+          "date": "Fri, 09 Oct 2026 07:00:00 GMT",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBhTHFfYkxTd0Z1MnFpMFlSd1JQV3BxRlc0aDQ3MW84dHE5NVpNb1ducmxfd1NrWWZHeEJMaXduWV82aGtNVjl5WTl4eDJjX0Flc0puMEFBSWRTUU5ydkxhaTVZWVNRakFhdVE0Z1lwRFU0ZmJmRDAySlladTI?oc=5",
+          "publisher": "MarketBeat"
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "url": "https://news.google.com/rss/search?q=%22St+Joe+Company%22+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "ticker": "JOE",
+      "query": "St Joe Company",
+      "items": [
+        {
+          "title": "The St. Joe Company Provides Preliminary Update on Northwest Florida Properties Post Hurricane Isaias - Business Wire",
+          "date": "Mon, 12 Oct 2026 21:00:00 GMT",
+          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPTjB6WXFjdW16Q3ktTlExNHhzU0RpWnAtaG9XQUcxUWdqQlRodmlwY0lNTHo1QVAyelllUFd5U0c1TUlRb0FFQmZjdXpqWV9DR2xvMHJxbk9qcEZEb2Ria1p3Q0d1cVZDdVZySk9oOUZRX3VPTW5xLUM0aHJGQ3ItN01PYjF4TVdhbnVSTl9ZZUNxMTZVN2NVTnhKNlk3LWQtYUhuc2djWHZHdTFwU2FwNlBadi0zTEQxWHVYUjk1TFU0cG9QRENzUVRwVFlnZGMxSndlWEZlZERhUmhCNXlOSXlUOWxZWVBmdnFXQTVfaw?oc=5",
+          "publisher": "Business Wire"
+        },
+        {
+          "title": "The St. Joe Company (JOE) Reports Post-Hurricane Isaias Recovery Progress in Northwest Florida - GuruFocus",
+          "date": "Mon, 12 Oct 2026 21:41:13 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQSUEySFp4VWJid1ZHMGJaVGw1elBZRnBVcFB3bHBCdlFuMTFTNXFhenBma1NKd29mX1ZodEtrZTVvdVRTNzdqS3JaUkZoeGRSU0lfNkUtUUdoV0xELTZZS3hfTkdaNktuQVc3TjRaS0VkUDkwOTdJemY3T0w3RU9hMUhDVnpncXI1Mkl6VVdhaFF0anpqN0l6d2VCTlhNa3B1Q2ZxUzd4NGhNdEFyYmoxc0N2TUE3QTB3OGdrNld4OTdnQ2pkWFA4Mw?oc=5",
+          "publisher": "GuruFocus"
+        },
+        {
+          "title": "St. Joe properties reopen as cleanup continues after Hurricane Isaias - WJHG",
+          "date": "Mon, 12 Oct 2026 21:30:00 GMT",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQa3lsa3N1MG0tU2gyVkYzUXVzNEQ4NnpQR3RMRzloUEhkdUt6REZWYnpGeFBXbnBfa2RtclhHMkM3aUtXa2NnRGREWXU4UFlubzVoRjVEZV9vczRQZEVRQ1dZd054SXctUVpBX0wzVk81RWVWeVNDNkxhYnMyRXB0SmVUT1VlWXFlcklnTV9zSTE4dWVvOGp4cTF3VHEyYTg?oc=5",
+          "publisher": "WJHG"
+        },
+        {
+          "title": "St. Joe says all of its commercial properties in northwest Florida are open - TradingView",
+          "date": "Mon, 12 Oct 2026 21:11:12 GMT",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNdURVRXlJcW51Xzd4MHFtb3dESFNHMXh5Z3ItNkxZTW5IUzljbjEwaV9WSnVLWjNENXJyb1pMSWZXUHJHWDVvejgzWXUxNy1UV1AzcjcyX29Ec09yWW1lczVOUl94NEZBSkNyZmlmQmFEc3I1VWtXVWgzVEJzeGFJMmVZNUIwbEdMSHFfc1luMmlvdkpYRVpyMVJuVnJMX1BGNFREOFJEUXdjX2tiYlIxX0dVajc0YnVDZEs1YjJ5akdkUWNlc3B2X3BMNF9uaEhwUEE4?oc=5",
+          "publisher": "TradingView"
+        },
+        {
+          "title": "St. Joe properties reopen after Hurricane Isaias with golf courses pending - StreetInsider",
+          "date": "Mon, 12 Oct 2026 21:02:46 GMT",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNYzBPZVJkaTIxN0V4SWJyeldpRHlobS1uZS00ZmNVakhYTDdseUxYWjlNX3VOTlY3eEZZRnZkY0JXNm1JZzctLUhvRnZDRkQ5Z25QLS04aVJ3WUtIVk9zRjV2UGFNODV2U2pkcGNuQ29WVDAzRTE2OXdmNVRvcVJ0Yk9WMFE2eVRMUnNoSWkyenpMQnFPWDFDWG5PNTJFMk4yRnN2NHJINTI3Q21oak1hZVpYNGdkVVBidGh5T1RJc3dPaDVFLUU1NlhEdWpHZw?oc=5",
+          "publisher": "StreetInsider"
+        },
+        {
+          "title": "St. Joe Company (JOE) Hospitality and Commercial Properties Full - GuruFocus",
+          "date": "Mon, 12 Oct 2026 22:05:21 GMT",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOR1R5a1JwY3c1aGIyeXVxaHNIWHFUblBpTzlNVDdJMkxmUWE0Z2Fwcjc2THpKQ2wxVUE4WnFtalIySkFxNUEtNnVBUEMwNGNjTjdTSUIwZkNuRUllU1BPOEdzUkZQX3lfb2lvV0ZqVHNQSTNHMnZOSVhaMWZoTW05ZVU0dHZ4ZG9zSE1UVkpZemxSLUhEdWlpcFRKc1VDUlhNcUxvbDBrbDlBX0hnNmwybG82TWptM3FHTVRKZGwyTmc0UEtVNlRvSzFpVU11RVpJ?oc=5",
+          "publisher": "GuruFocus"
+        },
+        {
+          "title": "The St. Joe Company (JOE) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "date": "Fri, 09 Oct 2026 20:00:02 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA4WE9JV2xPdVZRbTdOUzNURnhpOVUwY1ladXVNeDlhUXFablZpcHhqbFhCMGZfUUcwMmZyQi1JckpUV19aS0xxSTdvQlB3NzA4?oc=5",
+          "publisher": "Yahoo! Finance Canada"
+        },
+        {
+          "title": "A national operator runs an Indiana auto-service site FCPT bought for $2.3 million. - Stock Titan",
+          "date": "Fri, 09 Oct 2026 22:20:00 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdUZ2Wkk1aEs5VzdqamFlQ250c2hlNzVZd0NUaVRybGZ6UV9UT1U5SVhtZi1NbksxVS1iQWxfMlZ3UnRhd25LLURvYXRrS3RJeHNHbW9kUjE0amNucGV2eWo4R0Q5MmtOalJlb3B0OTVBTUo2T19lY2tXTUtMOHc3MjhJSmtMY2NaekZ1TDl2SHJXUUx1b1dZRkg4bENlSFhLYjJzRC1rVFdrYjdnLVpSMC13d2ZZemI1?oc=5",
+          "publisher": "Stock Titan"
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "url": "https://news.google.com/rss/search?q=%22Vir+Biotechnology%22+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "ticker": "VIR",
+      "query": "Vir Biotechnology",
+      "items": [
+        {
+          "title": "Why Did Vir Biotechnology Stock Surge 60% After-Hours Today? - Stocktwits",
+          "date": "Sun, 11 Oct 2026 22:24:28 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSGpqV09Qc0RwZVU4cm1RODdrSUJFdWNYYmw5ZVNMTmhDRVhCTm15aTZSajhRckF6R194Q1hqTjZKQXJlbmJDMC1XT21TRDVfZ2xidWd4NzdxVE5oV1RURFhRMkFqajJUTnRQWm1GeUp6V1VJMzdKTzh0OGczWkp4M1VzdmR5Um43dVlSVnF2Tk1jTU9peTJvdkpHQUNjNlpSSmp0UEZwSWwzcnZZSUtJbVdiNnREOGtpaThF?oc=5",
+          "publisher": "Stocktwits"
+        },
+        {
+          "title": "Vir Biotechnology Stock Price Forecast. Should You Buy VIR? - StockInvest.us",
+          "date": "Fri, 09 Oct 2026 22:22:28 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5oTVhCREtNRHlRUmxES1R3V3pSek1vMnRlcXhEUWNqS0ljMDBYUVNQYkwycTFiMFBka1FLZGhCS1VxYzZBVGw0?oc=5",
+          "publisher": "StockInvest.us"
+        },
+        {
+          "title": "Is Vir Biotechnology (VIR) Cheap On Fast Track News And SOLSTICE Data Hopes? - Simply Wall Street",
+          "date": "Sat, 10 Oct 2026 16:53:37 GMT",
+          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPdnZiX0hqRzhsMWVxOHd3NG9ZZTF2VWhpU2JVM1Nuc0diaVNGcHBxUFI4ZmQ2bUUwY0pGc2lGTHRSak9ZeVQ4c0dEemZYVzVUS2x5TllQYVhra3daM0hzaGxWNGJxazBaNzBQYWdGcnBSR2tQbVpVSWk0QjkyTGxkWl9lVWtXbmFjcWZmU3hIaU9mNElFQ19QaUVxWXFCT1NjYmhmR280MWx6OXJfcnVlT1NCME9LWUZ5X21JOG9kMnZueElRaHVseWFRTG1PeVhJUG1EbEVjRmRNcmgzUGdwZ05majnSAeoBQVVfeXFMTjlES0FIdkJpYW5qcnk4YXNTUTBWaHNRVS1fN0pvR0JhMWJpdkJuamgtWHJ3a1VEbnZhTkpWS0syVklGbWtoN1RaYUZXcjFWTXB5Zl9KVlRocUJoUUpCV2Nxd3BtWlE3bURVYlZFbVR3T29sdGpNOURPMmZma094Wk5QRDg0eU1HRURwbEZlNEdnTjdsTFFOQ2VpNzg1ZFNHRXpDbDVOWGRpMzBmS0J5U1RRYVJHbE5ocHJhaWp1WXo4Mld6VjdKWDNOZ2RfeFRWdkswdjI3d2hDeVVBM0VYeXJ0NkJScE1kVnV3?oc=5",
+          "publisher": "Simply Wall Street"
+        },
+        {
+          "title": "Chutes & Ladders\u2014Vir looks to Liu to lead late-stage push - Fierce Biotech",
+          "date": "Fri, 09 Oct 2026 12:30:00 GMT",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUEVpQ1dFRHpsR2VCZ0x4a2tZY0lZZ3JYVXlSenFqQ1o2R3p5R2ZzbzRHVHZwalVrQWRrQUdQZmh0SUotdW9ESXpvOG9Db2V1MERST2ZLM3dSMHNpZGpGcVQxcmhrM2hLV0JRa19kV3VINnFnZllISFdtWWo1SzFrTFRNVHpJektpazUxYUR0Z28?oc=5",
+          "publisher": "Fierce Biotech"
+        },
+        {
+          "title": "FDA grants fast track designation to VIR-5500 for mCRPC - Urology Times",
+          "date": "Fri, 09 Oct 2026 10:07:54 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQN0dwd2ZwTGVBbFFaRDQ1SU9HWnQyMlpoTHowMjR1eWloRUR1ZndrRE9OdFdtYTYwRzBQblJGeDg2T0h0cUw1MjhLU3U0a0l5XzdaOWlBOEROcFNaQlU0cGg4Wk9wb0Z2Qkw2V1VtUFhzRE1ocnF2d1ByRGhSV1gzNDJvajNzVlVJUkE?oc=5",
+          "publisher": "Urology Times"
+        },
+        {
+          "title": "Vir Biotechnology (NASDAQ:VIR) Shares Climb 6.1% - Here's Why - MarketBeat",
+          "date": "Fri, 09 Oct 2026 16:18:00 GMT",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNUXNPT3lva3BvejlRLWgzcVdFRkF3VHo2RG5RaERxQ2NNOUhNdklpZlk5blBGWDJENmZMMTFSNkRja2I5RmtLQmgycXQxYU91Mlo4MlVTOHpCUnRJa3lEVDhHQ09NMElhOHVwVk9USGVBbjVKZ2pJS05ibmVzQmxla1REVlMtZ1Bpb0ktLTNPemd3czE5ZUI0aV80aEFhZEE3TU5YcC1lUFRxcUtaUkFNZXpZV0Q?oc=5",
+          "publisher": "MarketBeat"
+        },
+        {
+          "title": "Vir Biotechnology, Inc. (VIR) Stock Forecasts - Yahoo! Finance Canada",
+          "date": "Sat, 10 Oct 2026 19:25:15 GMT",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPdmF3M0loTWZWZXY3VWtkTWNzU0FRR01VOXFYNDJDVi02VmNCdUQ0c3JGVFRhQmJnYV9Hbzhia1YwZzJOWXFQMWZZeHNyRVpYTUdDWVF4bnF6TVRnT3NBczJOWVlQS04wWk5fQlJZWTZPV2psV1pzMmVJNVo0eFFQUEo0VkNZQzMtNU1yc3ZrUy1RN3M?oc=5",
+          "publisher": "Yahoo! Finance Canada"
+        },
+        {
+          "title": "VIR-5500 Receives FDA Fast Track Designation for Late-Line Metastatic CRPC - CancerNetwork",
+          "date": "Fri, 09 Oct 2026 15:03:47 GMT",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOeDV3cG1mbnAwWWtGUEFIeWp5cGdacXFWenRpZnJMVG03MXNxOXRGaG01X1JfS0dDdEFpNWFBU0RseDRwYlhROHhibHVCeWxEc2x2UHRLZ0pDYmJWMmk1MTd5TkJkTVUtQ2h4QkM1cWdhb2hwZjNZWVItY19lX2FoVTNQSVhJUHRuQ3lqaDNwVVYwbjFvSHlucEdkZUpKSGlPbVhvT2NzcjdhTGY1TEE?oc=5",
+          "publisher": "CancerNetwork"
+        },
+        {
+          "title": "Vir Biotechnology stock hits 52-week high at 11.96 USD By Investing.com - Investing.com UK",
+          "date": "Fri, 09 Oct 2026 17:22:00 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVUJiME5nMUxiT0JPSldjOC1tZTVvQl9lQlhXTjVuYUJwcENZbWkxUnRxZlFKU3J2NHJ6SS1LYmZHQ2tOUUhrXzRYM09BUElkMHNyTVQ2V1RPcVFlZlNnYWI5ZTd1clQxOEV2ZnZOZFVSUEJGR1lXTG1hUEhwQUpSczhyb3VXbGtzSVVWMWpFS25vc2N4TzNkSHNYek4xR0c0VVhHbkNHS2tvR0JSem1VdGowdw?oc=5",
+          "publisher": "Investing.com UK"
+        },
+        {
+          "title": "Vir Biotechnology (NASDAQ:VIR) Hits New 52-Week High - Here's What Happened - MarketBeat",
+          "date": "Sat, 10 Oct 2026 08:08:31 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVHVkT2tJNzFqOElHaWc2WVg4RXZRU2ZmejdLSXlYTTN6Q195b1V2amNqYktDbHlILW9MUjFDYXRDeXAxREdNei1Qb2tBdmVUMS1nMzZMWkVqRmJmTkZ6SkxqNFBHTHlnV3I4ZFJwdjJEVWVrYnBtNmg4Y1l6VTRjYlFqejEtV3lJUWRORTYxUnQyWi12ZUVpbUMxRXlZWndPckIxUFA5WXNrYW8yeHh3QURmLS1CWkVFN1ZwZl9mT3JPWGI0ZTlEVml3?oc=5",
+          "publisher": "MarketBeat"
+        },
+        {
+          "title": "What is HC Wainwright's Forecast for VIR FY2028 Earnings? - MarketBeat",
+          "date": "Fri, 09 Oct 2026 11:11:09 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWUNHUHhmOWpucGZmcnpBcTZMSVJndEU5RjBVcnZxaWtlTFJBTnVQalN2VThxRzkyTmlDWURBS3hNWHlyaFdsUlhCeHFuOXJ6NEp1LTM0R0Y2WHptT3AyTWc0TlRkY3FPVkFoVGhQcXpqczJfNVBLRm1LZWNGalphNWtDajBVdmlGR2ZwX20tWTdCanZibFBrY0ZPYTh6WkRxVUg5UFpEdFR5azNESGdmMnF0eF8zNDhZeGNj?oc=5",
+          "publisher": "MarketBeat"
+        },
+        {
+          "title": "FDA Grants Fast Track Status to Vir Biotechnology\u2019s VIR-5500 for Prostate Cancer - Voice of Healthcare",
+          "date": "Sat, 10 Oct 2026 10:08:14 GMT",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxONUlCaDB6d2FIdk5kaDZVRWFsLWhPSTlKb0hNdks0Vm5VTlJBWU9QWnNxNVFBM0F6UUhtYmtQeDdNZkZ4cUg5VWZqZ0o2ZnAyOHc2Zm9fRDRMaW1DMndxYk42dnhaczVicGpIRFQ5WUdiazdfMmtqVlNvZmF1QlZpc3FCY29EQ1NjdFJqUFlrTTlZeUNvS3c0QWg2TVFubVpNN2NrdVN4em9FZEN5cmtEOVEwLWVGN1JyY3g0a21vcjFJYnRWeXpHNDJzZmtEcnl4QndmcjRQY1R2U0k?oc=5",
+          "publisher": "Voice of Healthcare"
+        }
+      ]
+    },
+    {
+      "status": null,
+      "error": "URLError: <urlopen error timed out>",
+      "ticker": "STGW",
+      "query": "Stagwell",
+      "items": []
+    },
+    {
+      "status": 200,
+      "url": "https://news.google.com/rss/search?q=%22United+Natural+Foods%22+when%3A4d&hl=en-US&gl=US&ceid=US%3Aen",
+      "ticker": "UNFI",
+      "query": "United Natural Foods",
+      "items": [
+        {
+          "title": "United Natural Foods, Inc. (UNFI) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "date": "Sat, 10 Oct 2026 21:44:24 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9qc1l0cEdfSXJtX3JDejBIODJoNTRlRnZCeWxtUXpZUHRtMVN4U2I3Q3ZaakFiS3BSUEZPcUt4SG4wc203cDFxdHQwVHJsWEtYbUE?oc=5",
+          "publisher": "Yahoo! Finance Canada"
+        },
+        {
+          "title": "Form 4 United Natural Foods Inc For: 12 October By Investing.com - Investing.com India",
+          "date": "Mon, 12 Oct 2026 09:40:17 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZUo0ZzdnT25FeElzMi1qQmNaaWFmQ1h2Ymp5Nm1KWENtdW56eWJrUzhzTWs5bGNwLU4wa3U3ZXp6VjBQSTdUT04xZTdWbVFOZzRSNDhPOTd0UFEwSU04amxRbXpSUXo2UW80XzZzbzBGWFctYjFDb1lsamUxekgyODM3czVNT3J3WHp5SmlLUG4xdTZuel9iWGhtQzJLMUgtQmsxRVFfZ0xTQ2s?oc=5",
+          "publisher": "Investing.com India"
+        },
+        {
+          "title": "United Natural Foods, Inc. (UNFI) stock price, news, quote and history - Yahoo Finance UK",
+          "date": "Sat, 10 Oct 2026 17:15:17 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE11VzFYQnhJazBpanFMU1NCWjdYVDVNeFBSdk5YRjRVV2dvTlNXXzlpREU4b08tR3VTVEFhaEdHci13aXluZEZULWdEU3pac0FpcHc?oc=5",
+          "publisher": "Yahoo Finance UK"
+        },
+        {
+          "title": "How Earnings Beat Will Impact United Natural Foods Stock Investors - Simply Wall Street",
+          "date": "Fri, 09 Oct 2026 13:59:24 GMT",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOZ181LW9pa3RSVnc1MmNETHBGN3lOM21xVnhULU9yMUtLRmU2Sm55d0ZwdmhpWW55d0VyVTk5UUpHZU5yRHFFMVk2R2ZzQUNBRExmV3NNSEpTaVhMaEJKcnhOYXRmLWZjbVFSWXYwWGMwLVYyMnVSdEthdkpNN2t5LUhoTklGN2VoS2VZQnF2WWRCNDdsbXJJQTNsMmw5RXpSV2dhQkQycVFZNVNtZUVQbTlQc1N4MzhIbTJzRnNLa0JnalA1ZllTMEo1WVF1dXU3bzNWTWkwMUhNNTlxRUU2YdIB5gFBVV95cUxOcV9yZ1cyLW9JRkdoUTh4Y2phazBOcWZsdVdWMmpmdGJ4MGVkSFAwbURwMDdBTlJ5OC1xSkx4cFV3dS02X0I0RTZ1NWRLMVZ0a0prNDJDNXdxU2NVVEs1MUpEXy01dEh0Q25qMW9xZERjRHdubExPRW1yTmhEMzM4UVVjbU1QTnRxN0hURzQ4Y1YzU01Ga0lDQWE0QmxlM0w2d1RIOUFtdG5pT21DOElzR2dpNUZRNW90RzJlOUhqTlNnd0hpblkzbXVfWGlaMllnT1huMWQtQW1XNkcyRHAydVJxYWlHUQ?oc=5",
+          "publisher": "Simply Wall Street"
+        },
+        {
+          "title": "UNFI Stock Edges Higher: United Natural Foods Gains 1.00% to $44.51 - MAMA Signal - https://www.siam.in/",
+          "date": "Sun, 11 Oct 2026 10:35:15 GMT",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQOTF1YkFCQnJEMjhqSEJkdnNteVlVRTVjWm9YZjh1RHM3WjNyTWVETy1BRl81dWFTdnZPN3dUWUdZNXhrTlhoNTJyZUxhMm1qekRDVXVtMXZwVTY3LTQ0VEtabEhzbjBCS2xQYVJSV0ZBd1k1TFlYWkpRVGRac0s3UVBqalVnbTIwWFktX2h6SmNBckdlZkxIMWJrUVNTWjN3NEV6T2I0eGU?oc=5",
+          "publisher": "https://www.siam.in/"
+        },
+        {
+          "title": "It\u2019s time to take action on cybersecurity in agrifood - AgFunderNews",
+          "date": "Mon, 12 Oct 2026 21:35:30 GMT",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOSXo3c1pVVVBzSVJxcUFTendPOHNwVFNTVDk4MkdPZzk2VkR4QlZMNTFWMTlod1JNUURMZW5qSnRwcnlXb0VqTFJTNVNJUU1IdGRKS3dBUU5rclRmQ3hFNm5QOVVweF9YOTZqdEMyVWZVV1JCZVV1akdVYUNZRW82cUhYMA?oc=5",
+          "publisher": "AgFunderNews"
+        },
+        {
+          "title": "3 US Retail Stocks Tied To Social Security COLA Spending In 2027 - Simply Wall Street",
+          "date": "Sun, 11 Oct 2026 09:34:41 GMT",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNOE92X09ndWt5U19vcXRubzZUZ3ItOHhpdjNRY1JiWThMMlRxbUJMREU3XzZTSi1qc1ItX2hydUpyWTB2TXJYbTAtcVNkdUdIazJyZHFINDZISXZHbElQN2Rmc0FaaTJLZDM3WG5ndThMQ3JTM1dGQUtlamZwMU9VUHhaY2d2djJ1TnNiTHNHOWFLXzFIdTJyTEhITHkzcGd0d3AzV2ZKU2M0TFd0Z1Z6M0RFWmVuWEhOM1h3WnNoQmp0cjB1djJPQVZOV2RJZDTSAc8BQVVfeXFMTThPdl9PZ3VreVNfb3F0bm82VGdyLTh4aXYzUWNSYlk4TDJUcW1CTERFN182U0otanNSLV9ocnVKclkwdk1yWG0wLXFTZHVHSGsycmRxSDQ2SEl2R2xJUDdkZnNBWmkyS2QzN1huZ3U4TENyUzNXRkFLZWpmcDFPVVB4WmNndnYydU5zYkxzRzlhS18xSHUyckxISEx5M3BndHdwM1dmSlNjNExXdGdWejNERVplblhITjNYd1pzaEJqdHIwdXYyT0FWTldkSWQ0?oc=5",
+          "publisher": "Simply Wall Street"
+        }
+      ]
+    }
+  ],
+  "publisher_date_checks": [
+    {
+      "status": 200,
+      "url": "https://ca.investing.com/news/stock-market-news/vir-biotechnology-stock-hits-52week-high-at-1196-usd-93CH-4873947",
+      "ticker": "VIR",
+      "original_url": "https://ca.investing.com/news/stock-market-news/vir-biotechnology-stock-hits-52week-high-at-1196-usd-93CH-4873947",
+      "date_metadata": [
+        "datePublished\":\"2026-10-09T17:22:09.000+00:00\",\"dateModified\":\"2026-10-09T17:22:09.000+00:00\",\"expires\":\"2028-10-09\",\"descr"
+      ],
+      "date_snippets": [
+        "at 11.96 USD\",\"inLanguage\":\"en-ca\",\"dateCreated\":\"2026-10-09T17:22:09.000+00:00\",\"datePublished\":\"2026-10-09T17:22:09.000+00:00\",\"dateModified\":\"2026-10-09T17:22",
+        "se},\"newsType\":\"Investing.com AI\",\"published_at\":\"2026-10-09T17:22:09Z\",\"source_external_link\":\"\",\"source_id\":93,\"source_name\":\"Investing.com\",\"source_image\":\"ht",
+        "ock hits 52-week high at 11.96 USD\",\"updated_at\":\"2026-10-09T17:22:09Z\",\"commentsCount\":0,\"category\":\"\",\"categoryLink\":\"\",\"provider\":\"Investing.com\",\"date\":\"2026",
+        "adata\":{},\"newsType\":\"AkapiAdmin\",\"published_at\":\"2026-10-12T09:57:13Z\",\"source_external_link\":\"\",\"source_id\":10,\"source_name\":\"Investing.com\",\"source_image\":\"ht",
+        "these Canadian blue-chip breakouts\",\"updated_at\":\"2026-10-12T09:57:13Z\",\"commentsCount\":0,\"category\":\"\",\"categoryLink\":\"\",\"provider\":\"Investing.com\",\"date\":\"2026",
+        "adata\":{},\"newsType\":\"AkapiAdmin\",\"published_at\":\"2026-10-12T09:36:09Z\",\"source_external_link\":\"\",\"source_id\":10,\"source_name\":\"Investing.com\",\"source_image\":\"ht",
+        "hed earnings \u2014 see who\u2019s in for Q3\",\"updated_at\":\"2026-10-12T09:36:09Z\",\"commentsCount\":0,\"category\":\"\",\"categoryLink\":\"\",\"provider\":\"Investing.com\",\"date\":\"2026",
+        "adata\":{},\"newsType\":\"AkapiAdmin\",\"published_at\":\"2026-10-12T12:58:57Z\",\"source_external_link\":\"\",\"source_id\":10,\"source_name\":\"Investing.com\",\"source_image\":\"ht"
+      ],
+      "verified_original_publication_utc": "2026-10-09T17:22:09.000+00:00"
+    },
+    {
+      "status": 200,
+      "url": "https://simplywall.st/stocks/us/materials/nyse-ngvt/ingevity/news/ingevity-ngvt-just-gave-investors-something-to-think-about",
+      "ticker": "NGVT",
+      "original_url": "https://simplywall.st/stocks/us/materials/nyse-ngvt/ingevity/news/ingevity-ngvt-just-gave-investors-something-to-think-about",
+      "date_metadata": [
+        "dateModified\":\"2026-10-09T05:37:51.931Z\",\"datePublished\":\"2026-10-09T05:37:51.931Z\",\"thumbnailUrl\":\"https://images.simplyw",
+        "dateModified\\\":\\\"2026-10-09T05:37:51.931Z\\\",\\\"datePublished\\\":\\\"2026-10-09T05:37:51.931Z\\\",\\\"thumbnailUrl\\\":\\\"https://imag"
+      ],
+      "date_snippets": [
+        "ews\"/><meta name=\"iso-8601-publish-date\" content=\"2026-10-09T05:37:51.931Z\"/><meta name=\"contentType\" content=\"article\"/><link rel=\"canonical\" href=\"https://simp",
+        "vestors Something To Think About\",\"dateModified\":\"2026-10-09T05:37:51.931Z\",\"datePublished\":\"2026-10-09T05:37:51.931Z\",\"thumbnailUrl\":\"https://images.simplywall.",
+        "vestors-something-to-think-about\",\"lastReviewed\":\"2026-10-09T05:37:51.931Z\",\"dateCreated\":\"2026-10-09T05:37:51.931Z\",\"description\":\"Ingevity (NGVT) has set a fir",
+        "div class=\"sc-d368d378-1 cLaUhA\"> <time dateTime=\"October 09, 2026\">October 09, 2026</time></div><div class=\"flex items-center gap-2 text-sm\"><div class=\"border relat",
+        "6.75Z\"></path></svg>0</span></div><time dateTime=\"2026-10-09T00:31:48.848Z\">Oct 9, 2026</time></div></a><div style=\"gap:24px\" class=\"sc-jHbxoU gJOttd\"><div class",
+        "t-soft\"> <!-- -->\u00b7<!-- --> </span><time dateTime=\"2026-10-09T04:29:08.211Z\" class=\"text-tiny text-soft\">about 1 hour ago</time></div></div><a href=\"/community/na",
+        "t-soft\"> <!-- -->\u00b7<!-- --> </span><time dateTime=\"2026-10-09T03:22:55.592Z\" class=\"text-tiny text-soft\">about 2 hours ago</time></div></div><a href=\"/community/n",
+        "t-soft\"> <!-- -->\u00b7<!-- --> </span><time dateTime=\"2026-10-09T03:19:01.158Z\" class=\"text-tiny text-soft\">about 2 hours ago</time></div></div><a href=\"/community/n"
+      ],
+      "verified_original_publication_utc": "2026-10-09T05:37:51.931Z"
+    },
+    {
+      "status": 200,
+      "url": "https://www.marketbeat.com/instant-alerts/analyst-keros-therapeutics-nasdaq-kros-raised-to-sell-at-wall-street-zen-2026-10-10/",
+      "ticker": "KROS",
+      "original_url": "https://www.marketbeat.com/instant-alerts/analyst-keros-therapeutics-nasdaq-kros-raised-to-sell-at-wall-street-zen-2026-10-10/",
+      "date_metadata": [
+        "datePublished\": \"2026-10-10T05:24:33.9230000Z\", \"dateModified\": \"2026-10-10T05:24:33.9230000Z\", \"author\": { \"@type\": \"Perso"
+      ],
+      "date_snippets": [
+        " with Healthcare background\" }, \"datePublished\": \"2026-10-10T05:24:33.9230000Z\", \"dateModified\": \"2026-10-10T05:24:33.9230000Z\", \"author\": { \"@type\": \"Person\", \"",
+        "le:tag\" content=\"\"/><meta name=\"revised\" content=\"2026-10-10T05:24:33.9230000Z\" /><meta name=\"last-modified\" content=\"2026-10-10T05:24:33.9230000Z\" />\r",
+        "t</div><div class=\"d-block c-gray-8 font-smaller\">October 10, 2026</div></div></div><style>@media (max-width:1099px){.byline-row .preferred-source-wrapper{display:non",
+        "ck mx-1\">|</span> <time class=\"timeago\" datetime=\"2026-10-09T17:31:00Z\" title=\"October 9, 2026\">October 9, 2026</time></div></div></div><a href=\"/videos/keith-ka"
+      ],
+      "verified_original_publication_utc": "2026-10-10T05:24:33.9230000Z"
+    },
+    {
+      "status": 200,
+      "url": "https://www.businesswire.com/news/home/20261012478634/en/The-St.-Joe-Company-Provides-Preliminary-Update-on-Northwest-Florida-Properties-Post-Hurricane-Isaias",
+      "ticker": "JOE",
+      "original_url": "https://www.businesswire.com/news/home/20261012478634/en/The-St.-Joe-Company-Provides-Preliminary-Update-on-Northwest-Florida-Properties-Post-Hurricane-Isaias",
+      "date_metadata": [
+        "datePublished\":\"2026-10-12T21:00:00+00:00\",\"dateModified\":\"2026-10-12T21:00:00+00:00\",\"author\":{\"@type\":\"Person\",\"name\":\"St",
+        "datePublished\\\\\\\":\\\\\\\"2026-10-12T21:00:00+00:00\\\\\\\",\\\\\\\"dateModified\\\\\\\":\\\\\\\"2026-10-12T21:00:00+00:00\\\\\\\",\\\\\\\"author\\\\\\\":{"
+      ],
+      "date_snippets": [
+        "53442/22/StJoe_Logo_500x165.jpg\",\"datePublished\":\"2026-10-12T21:00:00+00:00\",\"dateModified\":\"2026-10-12T21:00:00+00:00\",\"author\":{\"@type\":\"Person\",\"name\":\"St. Jo",
+        "\\\"salesOrderId\\\":\\\"6196517\\\",\\\"releaseDateISO\\\":\\\"2026-10-12T21:00:00+00:00\\\",\\\"confirmationNumber\\\":\\\"5922128c\\\",\\\"agentId\\\":\\\"\\\",\\\"customerId\\\":\\\"407290\\\",\\\"co",
+        "oe_Logo_500x165.jpg\\\\\\\",\\\\\\\"datePublished\\\\\\\":\\\\\\\"2026-10-12T21:00:00+00:00\\\\\\\",\\\\\\\"dateModified\\\\\\\":\\\\\\\"2026-10-12T21:00:00+00:00\\\\\\\",\\\\\\\"author\\\\\\\":{\\\\\\\"@type\\",
+        "ildren\\\":[[\\\"$\\\",\\\"$L2b\\\",null,{\\\"releaseDate\\\":\\\"2026-10-12T21:00:00+00:00\\\"}],[\\\"$\\\",\\\"h1\\\",null,{\\\"className\\\":\\\"block font-figtree whitespace-pre-line [\\u002",
+        "\\\"salesOrderId\\\":\\\"6196517\\\",\\\"releaseDateISO\\\":\\\"2026-10-12T21:00:00+00:00\\\",\\\"confirmationNumber\\\":\\\"5922128c\\\",\\\"agentId\\\":\\\"\\\",\\\"customerId\\\":\\\"407290\\\",\\\"co",
+        "\\\"salesOrderId\\\":\\\"6196517\\\",\\\"releaseDateISO\\\":\\\"2026-10-12T21:00:00+00:00\\\",\\\"eSheetNumber\\\":\\\"54620661\\\",\\\"confirmationNumber\\\":\\\"5922128c\\\",\\\"slug\\\":\\\"FL-ST."
+      ],
+      "verified_original_publication_utc": "2026-10-12T21:00:00+00:00"
+    }
+  ],
+  "verified_articles": [
+    {
+      "ticker": "VIR",
+      "original_url": "https://ca.investing.com/news/stock-market-news/vir-biotechnology-stock-hits-52week-high-at-1196-usd-93CH-4873947",
+      "original_published_at": "2026-10-09T17:22:09.000+00:00",
+      "verification": "HTTP200 publisher own article datePublished metadata, issuer-specific article title independently checked.",
+      "discovery_strategy": "strict_company_name_google_plus_manual_web_url_resolution"
+    },
+    {
+      "ticker": "NGVT",
+      "original_url": "https://simplywall.st/stocks/us/materials/nyse-ngvt/ingevity/news/ingevity-ngvt-just-gave-investors-something-to-think-about",
+      "original_published_at": "2026-10-09T05:37:51.931Z",
+      "verification": "HTTP200 publisher own article datePublished metadata, issuer-specific article title independently checked.",
+      "discovery_strategy": "normalized_company_name_google_plus_manual_web_url_resolution"
+    },
+    {
+      "ticker": "KROS",
+      "original_url": "https://www.marketbeat.com/instant-alerts/analyst-keros-therapeutics-nasdaq-kros-raised-to-sell-at-wall-street-zen-2026-10-10/",
+      "original_published_at": "2026-10-10T05:24:33.9230000Z",
+      "verification": "HTTP200 publisher own article datePublished metadata, issuer-specific article title independently checked.",
+      "discovery_strategy": "strict_company_name_google_plus_manual_web_url_resolution"
+    },
+    {
+      "ticker": "JOE",
+      "original_url": "https://www.businesswire.com/news/home/20261012478634/en/The-St.-Joe-Company-Provides-Preliminary-Update-on-Northwest-Florida-Properties-Post-Hurricane-Isaias",
+      "original_published_at": "2026-10-12T21:00:00+00:00",
+      "verification": "HTTP200 publisher own article datePublished metadata, issuer-specific article title independently checked.",
+      "discovery_strategy": "normalized_company_name_google_plus_manual_web_url_resolution"
+    }
+  ],
+  "summary": {
+    "planned_companies": 30,
+    "companies_with_completed_checkpoint": 19,
+    "google_attempted": 19,
+    "google_searched": 15,
+    "google_source_failures": 4,
+    "google_raw_items": 61,
+    "google_with_relevant_dated_discovery_unverified": 8,
+    "wire_feed_successes": 2,
+    "wire_observed_items": 40,
+    "wire_with_eligible_publisher_records": 0,
+    "issuer_feed_successful_companies": 2,
+    "issuer_with_eligible_publisher_records": 0,
+    "strict_google_with_manually_resolved_verified_article": 2,
+    "normalized_google_added_verified_companies": 2,
+    "combined_manually_resolved_verified_companies": 4,
+    "newscatcher_adapted_feed_successes": 0,
+    "automatically_completed_google_original_url_and_date": 0,
+    "caution": "Partial live test, not all 30. Manual original URL recovery is not an automated deployed adapter and not a source-wide complete coverage measure. No winning production combination established."
+  },
+  "harness_revision_note": "Live main run used redirect-following urllib; recorded request count is logical getter calls, not HTTP hops. Final persisted harness disables redirects, adds post-spacing deadline check, rejects naive timestamps and unsafe/oversized Google XML. Compatibility/name/date side probes have independent local per-domain pacing; their overlap is not claimed globally spaced."
+}
