@@ -1,0 +1,91 @@
+{
+  "checked_at_utc": "2026-10-12T19:44:02.979711+00:00",
+  "purpose": "Read-only alternatives pilot; no old snapshots or frozen picks changed.",
+  "news": {
+    "companies_checked": [
+      "GRC",
+      "NGVT",
+      "JOE",
+      "VIR",
+      "STGW",
+      "UNFI"
+    ],
+    "tipranks": {
+      "returned_articles": 8,
+      "finding": "Returned publisher URLs and explicit publishTime offsets; also returned ticker-tagged articles about other companies. Issuer/title matching and exact rolling date checks are required.",
+      "usable_example": {
+        "ticker": "VIR",
+        "title": "Vir Biotechnology highlights VIR-5500 Fast Track status as Phase 3 planning targets 2027 in prostate cancer",
+        "url": "https://marketchameleon.com/Blogpost/2026/10/09/vir-vir-5500-fda-fast-track-mcrpc-phase-3-2027",
+        "published_at": "2026-10-09T07:54:27-04:00",
+        "source": "Market Chameleon via TipRanks"
+      }
+    },
+    "the_fly": {
+      "finding": "Retrieved dated issuer headlines; many were outside four days. STGW had an Oct12 headline. Search/full-story payloads did not supply an article canonical URL; the selected story supplied a webinar link, which must not be relabeled an article URL.",
+      "current_example": {
+        "ticker": "STGW",
+        "story_id": "4440069",
+        "date_returned": "2026-10-12 15:03:32"
+      }
+    },
+    "bigdata": {
+      "resolved_entities": {
+        "GRC": "D7F569",
+        "NGVT": "5AF08A",
+        "JOE": "8B1E11"
+      },
+      "finding": "One bounded query, one chunk per entity, returned no documents for the tested query. This is not universal coverage evidence."
+    },
+    "gdelt": {
+      "finding": "The live probe returned HTTP429 with a five-second request-spacing instruction. General news search remains an optional discovery candidate, not a verified replacement."
+    },
+    "api_options": {
+      "marketaux": {
+        "free_requests_per_day": 100,
+        "free_articles_per_request": 3,
+        "basic_monthly_usd": 29,
+        "basic_requests_per_day": 2500,
+        "basic_articles_per_request": 20,
+        "pricing_url": "https://www.marketaux.com/pricing",
+        "live_api_tested": false
+      },
+      "newsapi": {
+        "free_delay_hours": 24,
+        "free_use": "Development/testing only; not production.",
+        "pricing_url": "https://newsapi.org/pricing"
+      }
+    }
+  },
+  "insiders": {
+    "used_strategy_field": "Insider Transactions (canonical alias from Insider Transactions % Est) in V3R18-0213",
+    "tipranks": {
+      "ticker": "NGVT",
+      "returned_rows": 30,
+      "finding": "Returned individual insider records and SEC links, including sales and awards. A supplied three-month net value is not the six-month percentage input. Record limits and transaction-code scope must be checked before aggregating.",
+      "verified_sec_example": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1436880/000143688026000006/wk-form4_1786741576.xml",
+        "http_status": 200,
+        "xml_issuer_cik": "0001653477",
+        "xml_issuer_name": "Ingevity Corp"
+      }
+    },
+    "financial_datasets": {
+      "finding": "Both tested calls were blocked by zero account credit; not a currently usable unattended backup."
+    },
+    "scope": "Prioritize verified complete-window P/S history and the existing R18 estimate basis. Recent record availability alone does not establish a complete six-month statistic."
+  },
+  "recommended_order": [
+    "Headline/URL/date evidence for filtered current candidates only.",
+    "Persistent four-day story ledger; latest-first URL deduplication, retain up to three valid stories.",
+    "Broad RSS/wire/issuer feeds first; connected tools fill missing-company gaps.",
+    "Brief headline-based summaries only for the news-independent prompt candidate union, before final picks freeze.",
+    "SEC filing cache continuation plus plugin SEC-link discovery for missing insider histories."
+  ],
+  "limitations": [
+    "Pilot is six names, not 300-name daily coverage.",
+    "No recurring ChatGPT bridge has been enabled.",
+    "No live Marketaux integration/key or subscription created.",
+    "Old immutable snapshots and already frozen picks must remain intact."
+  ]
+}
