@@ -1,3 +1,7 @@
+# Expanded news source review — 2026-10-12
+
+Read [NEWS_SOURCE_SHORTLIST_2026-10-12.md](NEWS_SOURCE_SHORTLIST_2026-10-12.md) before repeating source research. It preserves Mike's broader API/library list and earlier plugin, SEC and rolling-news suggestions. Small live Google RSS probe returned results for all six companies but included quote pages and an older publisher story with a newer feed date; counts are not verified news coverage. Eulerpool public RSS was empty in two checks; its keyed API remains untested. FreeNewsAPI.io and Massive news are promising documented pilot candidates; keys and actual issuer/date/link coverage remain untested. This checkpoint is research/docs only; rolling ledger, new adapters and automatic plugin handoff are still not deployed.
+
 # Current user priority — news and used insider input (2026-10-12)
 
 Prioritize reliable news for current filtered candidates, persistent four-day headline reuse, brief summaries for initial candidates, and the insider transaction input actually used by V3R18. Exact Finviz matching is not required; reliable sources and explicit definitions remain required. Read [NEWS_AND_INSIDER_SOURCE_PILOT_2026-10-12.md](NEWS_AND_INSIDER_SOURCE_PILOT_2026-10-12.md): connected tools returned useful headlines/SEC-linked insider records but also wrong-company ticker tags; Financial Datasets has zero credits; GDELT probe was throttled. This is tested source research and a proposed two-stage bridge, not a deployed news-ledger/automation implementation. Existing code and snapshots stay intact.
