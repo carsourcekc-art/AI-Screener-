@@ -1,3 +1,7 @@
+# Latest recovery checkpoint — 2026-10-12
+
+Interrupted fresh-run repair save recovered. SEC XML/timezone collision and strict provenance JSON serialization are repaired; bounded news priority/retry and Yahoo concurrency changes are also saved. See [FRESH_RUN_REPAIRS_2026-10-12.md](FRESH_RUN_REPAIRS_2026-10-12.md) for exact changes, prior local test results and remaining limits. Live GRC history succeeded; NGVT filing access still failed. GitHub checks and the next genuinely new scheduled file remain the validation steps. Source outages and broad coverage are not claimed solved.
+
 # Latest autonomous checkpoint — 2026-10-09
 
 Start with [FIELD_STATUS_CURRENT.md](FIELD_STATUS_CURRENT.md), the short authoritative status. Quick Ratio and LT Debt/Equity are accepted for daily use with documented source exceptions after a current402-row benchmark. Durable verified insider XML and bounded primary news feeds are integrated; source coverage is still separate from new daily-file verification. Ownership alternatives failed comparison, so existing values remain. Trades is closed from the active backlog; Institutional Transactions precision is deprioritized with its existing column retained. Same-date delayed evening recovery is implemented; morning timing and frozen prompts remain. Exact evidence and remaining limits: [AUTONOMOUS_PROGRESS_2026-10-09.md](AUTONOMOUS_PROGRESS_2026-10-09.md).

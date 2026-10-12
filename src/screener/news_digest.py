@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 import json
 import os
 import re
+import time
 from typing import Any
 from urllib.parse import urlparse
 
@@ -186,16 +187,28 @@ def _gemini_digests(
         batches.append(pending)
 
     digests: dict[str, str] = {}
-    for batch_index, batch in enumerate(batches):
-        if batch_index >= MAX_GEMINI_BATCHES:
+    calls = 0
+    for batch in batches:
+        if calls >= MAX_GEMINI_BATCHES:
             statuses.update({symbol: "AI_INPUT_LIMIT" for symbol, _ in batch})
             continue
-        try:
-            batch_digests, batch_status = _gemini_digest_batch(batch, api_key)
-        except Exception as exc:
-            code = getattr(getattr(exc, "response", None), "status_code", None)
-            failure = f"GEMINI_ERROR_{code or type(exc).__name__.upper()}"
-            statuses.update({symbol: failure for symbol, _ in batch})
+        batch_digests = None
+        # One retry for a transient server failure, counted inside the existing
+        # four-call limit. The current batch keeps priority over archive batches.
+        for attempt in range(2):
+            calls += 1
+            try:
+                batch_digests, batch_status = _gemini_digest_batch(batch, api_key)
+                break
+            except Exception as exc:
+                code = getattr(getattr(exc, "response", None), "status_code", None)
+                failure = f"GEMINI_ERROR_{code or type(exc).__name__.upper()}"
+                if attempt == 0 and code in {502, 503, 504} and calls < MAX_GEMINI_BATCHES:
+                    time.sleep(2)
+                    continue
+                statuses.update({symbol: failure for symbol, _ in batch})
+                break
+        if batch_digests is None:
             continue
         digests.update(batch_digests)
         for symbol, _ in batch:

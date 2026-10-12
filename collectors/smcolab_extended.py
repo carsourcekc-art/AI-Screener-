@@ -81,7 +81,6 @@ import pickle
 import shutil
 import logging
 import warnings
-import xml.etree.ElementTree as ET
 from datetime import datetime, time as dtime
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from io import StringIO
@@ -2694,6 +2693,11 @@ for symbol in result_df["Yahoo Ticker"].tolist():
         )
 
 if news_fetch_requests:
+    # Archive rows stay recorded, but daily candidates use the source first.
+    # The price-stage flag already includes the unchanged current prefilter.
+    if ARCHIVE_CAPTURE:
+        _news_priority = result_df.set_index("Yahoo Ticker")["Current Price Filter Match"].to_dict()
+        news_fetch_requests.sort(key=lambda item: not bool(_news_priority.get(item[0], False)))
     with ThreadPoolExecutor(
         max_workers=FUNDAMENTAL_WORKERS
     ) as executor:
@@ -4605,7 +4609,10 @@ if fmp_earnings_map:
 # Retry missing news after final selection. The existing function already
 # uses ticker news, Yahoo Search by symbol, and company-name search.
 missing_news_symbols = result_df.loc[
-    result_df["News Title"].isna(),
+    result_df["News Title"].isna() & (
+        result_df["Current Filter Match"].fillna(False).astype(bool)
+        if ARCHIVE_CAPTURE else True
+    ),
     "Yahoo Ticker",
 ].drop_duplicates().tolist()
 
@@ -4860,8 +4867,11 @@ def _form4_raw_document(document):
 
 def _form4_xml_root(xml_text):
     """Validate raw ownership XML and support its optional default namespace."""
+    # ET is the collector's Eastern timezone. Keep XML parsing local so the
+    # actual runtime and standalone Colab cannot shadow this module name.
+    from xml.etree import ElementTree
     try:
-        root = ET.fromstring(xml_text)
+        root = ElementTree.fromstring(xml_text)
     except Exception:
         return None
     for element in root.iter():
@@ -5972,7 +5982,7 @@ if missing_all_time:
                 interval="1d",
                 auto_adjust=False,
                 actions=False,
-                threads=True,
+                threads=False,
                 progress=False,
                 group_by="ticker",
                 timeout=20,

@@ -10,6 +10,7 @@ import gzip
 import io
 import json
 import math
+from numbers import Integral, Real
 import os
 from pathlib import Path
 import re
@@ -58,6 +59,27 @@ def number(value):
         return x if math.isfinite(x) else None
     except (ValueError, TypeError):
         return None
+
+
+def json_safe(value):
+    """Missing numeric metadata is JSON null, never an invalid NaN literal.
+
+    Source values and the live frame are left intact. Broad archive rows can
+    have unavailable prices even when another field has verified evidence.
+    """
+    if value is None or value is pd.NA or value is pd.NaT:
+        return None
+    if isinstance(value, dict):
+        return {key: json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_safe(item) for item in value]
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, Integral):
+        return int(value)
+    if isinstance(value, Real):
+        return float(value) if math.isfinite(value) else None
+    return value
 
 
 def analyst_rating(value):
@@ -144,7 +166,7 @@ class TestedEnrichment:
 
     def save(self, name, value):
         path = self.out/name
-        text=json.dumps(value, indent=2, allow_nan=False, default=str)+'\n'
+        text=json.dumps(json_safe(value), indent=2, allow_nan=False, default=str)+'\n'
         if name.endswith('.gz'):
             with gzip.open(path,'wt',encoding='utf-8') as handle:
                 handle.write(text)

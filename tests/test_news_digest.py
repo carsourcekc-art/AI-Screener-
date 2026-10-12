@@ -6,6 +6,50 @@ import pandas as pd
 from screener.news_digest import enrich_news_frame
 
 
+def test_transient_server_failure_retries_once_within_four_call_budget(monkeypatch):
+    from types import SimpleNamespace
+    import requests
+    from screener import news_digest
+    calls = []
+    sleeps = []
+    records = {f'T{i}': [{'evidence_id': f'T{i}-1', 'published_at_utc': '2026-10-09T17:00:00Z'}]
+               for i in range(4)}
+    monkeypatch.setattr(news_digest, 'MAX_GEMINI_TICKERS', 1)
+    monkeypatch.setattr(news_digest.time, 'sleep', sleeps.append)
+
+    def batch(grouped, key):
+        calls.append(grouped[0][0])
+        if len(calls) == 1:
+            raise requests.HTTPError(response=SimpleNamespace(status_code=503))
+        return {grouped[0][0]: 'Supported summary'}, 'OK'
+
+    monkeypatch.setattr(news_digest, '_gemini_digest_batch', batch)
+    digests, statuses, overall = news_digest._gemini_digests(records, 'test')
+    assert calls == ['T0', 'T0', 'T1', 'T2']
+    assert sleeps == [2]
+    assert statuses == {'T0': 'OK', 'T1': 'OK', 'T2': 'OK', 'T3': 'AI_INPUT_LIMIT'}
+    assert len(digests) == 3 and overall == 'PARTIAL'
+
+
+def test_persistent_server_failure_stops_after_one_retry_per_batch(monkeypatch):
+    from types import SimpleNamespace
+    import requests
+    from screener import news_digest
+    calls = []
+    monkeypatch.setattr(news_digest.time, 'sleep', lambda seconds: None)
+
+    def fail(*args):
+        calls.append(1)
+        raise requests.HTTPError(response=SimpleNamespace(status_code=503))
+
+    monkeypatch.setattr(news_digest, '_gemini_digest_batch', fail)
+    result, statuses, overall = news_digest._gemini_digests(
+        {'TEST': [{'published_at_utc': '2026-10-09T17:00:00Z'}]}, 'test')
+    assert len(calls) == 2
+    assert result == {} and statuses == {'TEST': 'GEMINI_ERROR_503'}
+    assert overall == 'GEMINI_ERROR_503'
+
+
 class Response:
     def __init__(self, body, status=200):
         self.body = body
@@ -314,4 +358,3 @@ def test_current_candidates_keep_digest_budget_in_broad_archive(monkeypatch):
     assert observed == [['CURRENT1', 'CURRENT2']]
     assert set(digests) == {'CURRENT1', 'CURRENT2'}
     assert statuses['RESEARCH1'] == statuses['RESEARCH2'] == 'AI_INPUT_LIMIT'
-
