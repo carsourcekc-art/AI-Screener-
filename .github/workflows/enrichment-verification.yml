@@ -32,6 +32,12 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: timeout 150s python scripts/verify_field_enrichment.py
+      - name: Bounded Alpaca four-day news pilot
+        if: always()
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: timeout 110s python scripts/verify_alpaca_news.py
       - name: Bounded SEC access check
         if: always()
         env:
@@ -42,5 +48,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: verified-production-enrichment
-          path: outputs/enrichment-verification/
+          path: |
+            outputs/enrichment-verification/
+            outputs/alpaca-news-pilot/
           retention-days: 90
