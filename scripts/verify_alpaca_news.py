@@ -129,6 +129,15 @@ def main() -> int:
         f"HTTP {report['http_statuses']}; {report['elapsed_seconds']} seconds.",
         flush=True,
     )
+    covered = [ticker for ticker, count in report["per_ticker_counts"].items() if count]
+    print("Alpaca covered tickers: " + (", ".join(covered) if covered else "none"), flush=True)
+    for item in report["articles"][:12]:
+        print(
+            "Alpaca article: " + ",".join(item["symbols"]) + " | "
+            + (item.get("source") or "unknown source") + " | "
+            + (item.get("title") or "untitled"),
+            flush=True,
+        )
     # Preserve the report as an artifact on 401/403/429, but fail the workflow visibly.
     return 1 if "error" in report else 0
 
