@@ -1,0 +1,53 @@
+name: Keyless News and Insider Connection Check
+on:
+  push:
+    branches: [main]
+    paths:
+      - collectors/**
+      - src/screener/source_runtime.py
+      - src/screener/collection_supervisor.py
+      - scripts/verify_keyless_connection.py
+      - tests/**
+      - .github/workflows/keyless-connection-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install --prefer-binary -e ".[test]"
+      - name: Check connected collection and frozen strategies
+        run: |
+          python -m pytest --disable-warnings
+          python scripts/verify_frozen_prompts.py
+      - name: Current public-source pilot, isolated from daily snapshots
+        run: |
+          # Reuse the repository's declared SEC contact without printing it.
+          python - <<'PY'
+          import os, re, subprocess
+          from pathlib import Path
+          source = Path('.github/workflows/daily-screener.yml').read_text()
+          contact = re.search(r'SEC_CONTACT_EMAIL: ([^\n]+)', source).group(1).strip()
+          env = os.environ.copy()
+          env['SEC_CONTACT_EMAIL'] = contact
+          subprocess.run([
+              'python', '-u', 'scripts/verify_keyless_connection.py',
+              '--limit', '30', '--news-seconds', '180', '--sec-seconds', '120',
+              '--controls', 'tests/fixtures/keyless_publisher_controls.json', '--require-access',
+              '--output', 'outputs/keyless-connection/report.json',
+          ], env=env, check=True, timeout=420)
+          PY
+      - name: Preserve live evidence even when a source fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: keyless-connection-evidence
+          path: outputs/keyless-connection/
+          retention-days: 90

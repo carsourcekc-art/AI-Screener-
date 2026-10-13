@@ -1,0 +1,36 @@
+{
+  "phase": "connected insider cache and resumable catch-up",
+  "date": "2026-10-13",
+  "new_focused_tests": 12,
+  "test_total": 124,
+  "tests_passed": 124,
+  "live_http_tested_here": false,
+  "live_pilot_owner": "root",
+  "verification": [
+    "Two issuers resume four distinct XMLs in six requests total; repeated completed run zero requests",
+    "Same-snapshot submission and continuation pages persist; new snapshot refreshes submissions only",
+    "Offset-aware exact cutoff excludes later same-day acceptance",
+    "Missing same-day acceptance remains unverified; no XML or checked-zero output",
+    "Source failures do not block other issuers or retry the same issuer immediately",
+    "Absolute deadline and stage request cap stop work; cursor rotates next starting issuer"
+  ],
+  "required_root_integration": [
+    "Pass actual aware snapshot cutoff into form4_history_candidates",
+    "Apply submission_filings_at_cutoff before existing amendment resolver",
+    "Use get_cached_submission/get_cached_submission_page for same-snapshot aggregate metadata",
+    "Run catch-up against current filtered candidates with shared bounded SEC HTTP transport",
+    "Keep unknown or incomplete aggregates blank, including ownership-denominator uncertainty"
+  ],
+  "cache_policy": {
+    "ttl_days": 210,
+    "max_files": 20000,
+    "max_bytes": 536870912,
+    "warning": "Capacity eviction can shorten retained histories; full aggregate always revalidates all required XML"
+  },
+  "changed_files": [
+    "collectors/insider_history.py",
+    "collectors/insider_access.py",
+    "collectors/insider_catchup.py",
+    "tests/test_insider_catchup.py"
+  ]
+}

@@ -18,6 +18,7 @@ from screener.news_digest import enrich_from_environment
 from screener.runner import run_snapshot
 from screener.archive import read_archive, publish_archive, write_frame
 from screener.profiles import profile_view
+from screener.collection_supervisor import run_supervised
 
 
 def main() -> None:
@@ -62,7 +63,15 @@ def main() -> None:
     env["SCREENER_CAPTURE_MANIFEST"] = str(pointer)
     if views is None:
         pointer.unlink(missing_ok=True)
-        subprocess.run([sys.executable, str(ROOT / "collectors/smcolab_extended.py")], cwd=work, env=env, check=True)
+        run_supervised(
+            [sys.executable, str(ROOT / "collectors/smcolab_extended.py")],
+            cwd=work, env=env, deadline_seconds=165*60, stall_seconds=180,
+            heartbeat_seconds=30,
+            progress_prefixes=("Collection progress:", "News:", "Insiders:",
+                "Insider catch-up:", "Saved", "Updated", "Checking", "Stocks proceeding",
+                "Market session", "Tested field", "Saving", "Downloading"),
+            checkpoint_file=ROOT / ".cache/smcolab/collection_supervisor.json",
+        )
         if not pointer.exists():
             raise RuntimeError("Collector did not create the broad capture manifest")
         context = json.loads(pointer.read_text())

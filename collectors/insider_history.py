@@ -6,7 +6,8 @@ Form 4/A remains unavailable until original transaction lines can be linked.
 """
 
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 import re
 
 
@@ -32,7 +33,61 @@ def _date(value):
     return date.fromisoformat(value)
 
 
-def _index_candidates(index, start, end, seen):
+def acceptance_timestamp(value):
+    """Parse SEC public acceptance time, rejecting dates and timezone guesses."""
+    if isinstance(value, str):
+        value = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if not isinstance(value, datetime) or value.tzinfo is None or value.utcoffset() is None:
+        raise ValueError("SEC acceptance timestamp needs an explicit timezone")
+    return value.astimezone(timezone.utc)
+
+
+
+def submission_filings_at_cutoff(submission_filings, snapshot_cutoff):
+    """Give the unchanged amendment resolver the verified public recent index.
+
+    Remove only 4/4A rows whose explicit acceptance is later than the snapshot.
+    Unknown times remain present: the history guard must reject uncertainty on
+    the cutoff day. No missing originals or amendment linkage are manufactured.
+    Continuation metadata is preserved, so the existing resolver still rejects
+    unsupported continuation histories. Original input objects are never edited.
+    """
+    cutoff = acceptance_timestamp(snapshot_cutoff)
+    if not isinstance(submission_filings, dict):
+        raise ValueError("incomplete SEC submission index")
+    recent = submission_filings.get("recent")
+    if not isinstance(recent, dict):
+        raise ValueError("incomplete SEC submission index")
+    forms = recent.get("form")
+    acceptance = recent.get("acceptanceDateTime")
+    if not isinstance(forms, list):
+        raise ValueError("incomplete SEC submission index")
+    if acceptance is None:
+        return dict(submission_filings)
+    if not isinstance(acceptance, list) or len(acceptance) != len(forms):
+        raise ValueError("incomplete SEC acceptance timestamp index")
+    keep = []
+    for position, form in enumerate(forms):
+        if str(form).strip() in {"4", "4/A"}:
+            try:
+                accepted = acceptance_timestamp(acceptance[position])
+            except (ValueError, TypeError):
+                accepted = None
+            if accepted is not None and accepted > cutoff:
+                continue
+        keep.append(position)
+    filtered = {}
+    for name, values in recent.items():
+        if isinstance(values, list):
+            if len(values) != len(forms):
+                raise ValueError("incomplete SEC submission index")
+            filtered[name] = [values[position] for position in keep]
+        else:
+            filtered[name] = values
+    return {**submission_filings, "recent": filtered}
+
+
+def _index_candidates(index, start, end, seen, snapshot_cutoff=None):
     if not isinstance(index, dict):
         return "incomplete SEC submission index"
     keys = ("form", "accessionNumber", "primaryDocument", "filingDate")
@@ -42,7 +97,11 @@ def _index_candidates(index, start, end, seen):
     if (any(not isinstance(values, list) for values in arrays)
             or len({len(values) for values in arrays}) != 1):
         return "incomplete SEC submission index"
-    for form, accession, document, filed in zip(*arrays):
+    acceptance = index.get("acceptanceDateTime")
+    if snapshot_cutoff is not None and acceptance is not None and (
+            not isinstance(acceptance, list) or len(acceptance) != len(arrays[0])):
+        return "incomplete SEC acceptance timestamp index"
+    for position, (form, accession, document, filed) in enumerate(zip(*arrays)):
         form = str(form).strip()
         if form not in {"4", "4/A"}:
             continue
@@ -52,6 +111,20 @@ def _index_candidates(index, start, end, seen):
             return "SEC Form 4 filing date unavailable"
         if not start <= filed <= end:
             continue
+        if snapshot_cutoff is not None:
+            value = acceptance[position] if acceptance is not None else None
+            try:
+                accepted = acceptance_timestamp(value)
+            except (ValueError, TypeError):
+                # A filing date earlier than the cutoff's SEC calendar day is a
+                # conservative historical eligibility check. Same-day uncertainty
+                # must never produce a checked zero or an apparent transaction.
+                cutoff_day = snapshot_cutoff.astimezone(ZoneInfo("America/New_York")).date()
+                if filed >= cutoff_day:
+                    return "SEC Form 4 public acceptance timestamp unavailable on cutoff day"
+            else:
+                if accepted > snapshot_cutoff:
+                    continue
         if (not isinstance(accession, str) or not accession.strip()
                 or not isinstance(document, str) or not document.strip()):
             return "incomplete SEC Form 4 history; missing document"
@@ -70,7 +143,7 @@ def _index_candidates(index, start, end, seen):
 def form4_history_candidates(submission_filings, cutoff, target_date, cik,
                              load_page, *, max_pages=2,
                              max_filings=DEFAULT_MAX_HISTORY_FILINGS,
-                             allow_amendments=False):
+                             allow_amendments=False, snapshot_cutoff=None):
     """Merge recent and at most two overlapping continuation indexes.
 
     ``load_page(name)`` returns the continuation JSON object or raises. It must
@@ -84,6 +157,8 @@ def form4_history_candidates(submission_filings, cutoff, target_date, cik,
     """
     try:
         start, end = _date(cutoff), _date(target_date)
+        if snapshot_cutoff is not None:
+            snapshot_cutoff = acceptance_timestamp(snapshot_cutoff)
         cik_padded = f"{int(cik):010d}"
         if start > end or len(cik_padded) != 10 or int(cik) < 0:
             raise ValueError("Invalid window or CIK")
@@ -92,7 +167,7 @@ def form4_history_candidates(submission_filings, cutoff, target_date, cik,
     if not isinstance(submission_filings, dict) or "recent" not in submission_filings:
         return Form4History(reason="incomplete SEC submission index")
     seen = {}
-    reason = _index_candidates(submission_filings["recent"], start, end, seen)
+    reason = _index_candidates(submission_filings["recent"], start, end, seen, snapshot_cutoff)
     if reason:
         return Form4History(reason=reason)
     # Already ambiguous/over-limit recent records cannot improve by spending
@@ -142,7 +217,7 @@ def form4_history_candidates(submission_filings, cutoff, target_date, cik,
         keys = ("form", "accessionNumber", "primaryDocument", "filingDate")
         if not isinstance(index, dict) or any(key not in index for key in keys):
             return Form4History(reason="incomplete older SEC submission index", pages_loaded=loaded)
-        reason = _index_candidates(index, start, end, seen)
+        reason = _index_candidates(index, start, end, seen, snapshot_cutoff)
         if reason:
             return Form4History(reason=reason, pages_loaded=loaded)
         if expected_count is not None and len(index["form"]) != expected_count:

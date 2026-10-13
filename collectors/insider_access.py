@@ -16,9 +16,9 @@ import xml.etree.ElementTree as ET
 
 
 MAX_DOCUMENT_BYTES = 2 * 1024 * 1024
-DEFAULT_TTL_SECONDS = 45 * 24 * 60 * 60
-DEFAULT_MAX_CACHE_BYTES = 128 * 1024 * 1024
-DEFAULT_MAX_CACHE_FILES = 4000
+DEFAULT_TTL_SECONDS = 210 * 24 * 60 * 60
+DEFAULT_MAX_CACHE_BYTES = 512 * 1024 * 1024
+DEFAULT_MAX_CACHE_FILES = 20000
 
 
 class InsiderDocumentError(ValueError):
@@ -213,6 +213,10 @@ class InsiderDocumentCache:
             self._discard(path)
             total -= size
             count -= 1
+
+    def cached(self, cik, accession, document, *, expected_form="4"):
+        """Validate an immutable stored filing without network or deadline waits."""
+        return self._read(document_identity(cik, accession, document), expected_form)
 
     def fetch(self, cik, accession, document, *, http, headers, deadline,
               request_timeout=10.0, allow_network=True, expected_form="4"):

@@ -1,0 +1,159 @@
+"""Daily keyless news enrichment without changing the frozen selection rules."""
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+import tempfile
+import time
+from urllib.parse import urlparse
+
+from .news_ledger import RollingNewsSources, canonical_url
+from .news_sources import publication_time
+from screener.source_runtime import BoundedHttpClient
+
+
+def checkpoint(path, record):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, mode="w", encoding="utf-8",
+                                         delete=False, prefix=".progress-") as stream:
+            temporary = Path(stream.name)
+            json.dump(record, stream, allow_nan=False, indent=2)
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def _text(value):
+    if value is None or str(value).strip().lower() in {"", "nan", "none", "<na>"}:
+        return ""
+    return str(value).strip()
+
+
+def merge_verified_news_fields(existing, observed, cutoff, keyword_groups):
+    """Merge original-date-verified public stories with already collected headlines.
+
+    Existing flags may describe more than three observed headlines; retain true
+    alerts rather than silently clear them when limiting visible story slots.
+    Neither a limited feed nor a failed issuer lookup proves absence of news.
+    """
+    cutoff = cutoff.astimezone(timezone.utc)
+    lower = cutoff - timedelta(days=4)
+    stories = []
+    for slot in range(1, 4):
+        suffix = "" if slot == 1 else f" {slot}"
+        stamp = publication_time(existing.get("News Published At" + suffix))
+        title, url = _text(existing.get("News Title" + suffix)), _text(existing.get("News URL" + suffix))
+        if stamp and lower <= stamp <= cutoff and title and urlparse(url).scheme in {"https", "http"}:
+            stories.append((stamp, title, url))
+    for item in observed.items:
+        content = item.get("content", {})
+        stamp = publication_time(content.get("pubDate"))
+        title = _text(content.get("title"))
+        link = content.get("canonicalUrl", {})
+        url = _text(link.get("url")) if isinstance(link, dict) else ""
+        if item.get("publication_verified") and stamp and lower <= stamp <= cutoff and title and url:
+            stories.append((stamp, title, url))
+    distinct, seen = [], set()
+    for story in sorted(stories, key=lambda row: row[0], reverse=True):
+        identity = canonical_url(story[2])
+        if identity not in seen:
+            distinct.append(story)
+            seen.add(identity)
+    output = {"News Keyless Status": observed.status,
+              "News Coverage Scope": getattr(observed, "coverage_scope", "observed_sources_only"),
+              "News Keyless Pending": observed.pending,
+              "News Publication Cutoff UTC": cutoff.isoformat(),
+              "News Enriched At UTC": datetime.now(timezone.utc).isoformat()}
+    for slot in range(1, 4):
+        suffix = "" if slot == 1 else f" {slot}"
+        story = distinct[slot-1] if len(distinct) >= slot else None
+        output["News Title"+suffix] = story[1] if story else None
+        output["News URL"+suffix] = story[2] if story else None
+        output["News Published At"+suffix] = story[0].isoformat() if story else None
+    methods = [_text(existing.get("News Source Method"))]
+    methods += list(observed.successes) + ["FAILED:"+m for m in observed.failures]
+    output["News Source Method"] = ", ".join(dict.fromkeys(m for m in methods if m and m != "None")) or "None"
+    if distinct:
+        output["News Status"] = "EXISTING_SOURCE_PARTIAL" if observed.failures or observed.status != "checked" else "EXISTING_SOURCE"
+        output["News Count Lookback"] = len(distinct)
+        output["News Count 24H"] = sum(stamp >= cutoff-timedelta(hours=24) for stamp, _, _ in distinct)
+        from zoneinfo import ZoneInfo
+        output["News Time"] = distinct[0][0].astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %I:%M %p ET")
+    else:
+        # Do not turn an observed-window check into a universe-wide checked zero.
+        output["News Status"] = "NEWS_SOURCE_PARTIAL_NO_MATCH" if observed.successes else "NEWS_SOURCE_FAILED" if observed.failures else "NEWS_SOURCE_UNVERIFIED"
+        output["News Count Lookback"] = None
+        output["News Count 24H"] = None
+        output["News Time"] = None
+    combined = " | ".join(title for _, title, _ in distinct).lower()
+    labels = []
+    for column, (words, label) in keyword_groups.items():
+        old = existing.get(column)
+        previous_true = old is True or str(old).lower() == "true"
+        active = previous_true or any(word.lower() in combined for word in words)
+        output[column] = active
+        if active:
+            labels.append(label)
+    output["Catalyst Flags"] = ", ".join(labels)
+    return output
+
+
+def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
+                        stage_seconds=480, request_limit=1200, source=None,
+                        client=None, progress=print):
+    """Visit every current candidate; limits stay visible and persist a fair cursor."""
+    result = frame.copy()
+    mask = result["Current Filter Match"].fillna(False).astype(bool) if "Current Filter Match" in result else result.index.to_series().map(lambda _: True)
+    indices = result.index[mask].tolist()
+    cache_dir = Path(cache_dir)
+    cursor_path = cache_dir / "news_candidate_cursor.json"
+    try:
+        cursor = int(json.loads(cursor_path.read_text()).get("cursor", 0)) % max(1, len(indices))
+    except (OSError, ValueError, TypeError):
+        cursor = 0
+    indices = indices[cursor:] + indices[:cursor]
+    client = client or BoundedHttpClient(request_limit=request_limit, deadline_seconds=stage_seconds,
+                                        min_interval_seconds=.2, max_body_bytes=2_000_000)
+    source = source or RollingNewsSources(cache_dir=cache_dir, cutoff=cutoff,
+                    getter=lambda url, **kw: client.get(url, allow_redirects=True, **kw),
+                    request_budget=request_limit, deadline=stage_seconds)
+    total, checked, with_news, limited = len(indices), 0, 0, 0
+    last_log = 0.
+    for index in indices:
+        row = result.loc[index].to_dict()
+        symbol, company = _text(row.get("Yahoo Ticker") or row.get("Ticker")), _text(row.get("Company"))
+        website = _text(row.get("Company Website")) or _text(row.get("Company Website Enriched"))
+        before = client.report()["requests"]
+        try:
+            observed = source.items_for(symbol, company, website)
+        except Exception:
+            from .news_ledger import RollingFeedResult
+            observed = RollingFeedResult(failures=("Keyless source processing",), status="failed", pending=1)
+        fields = merge_verified_news_fields(row, observed, cutoff, keyword_groups)
+        for column, value in fields.items():
+            if column not in result:
+                result[column] = None
+            if isinstance(value, str) and result[column].dtype.kind not in {"O", "U", "S"}:
+                result[column] = result[column].astype(object)
+            result.at[index, column] = value
+        checked += 1
+        with_news += bool(fields.get("News Title"))
+        limited += observed.status in {"partial", "not_checked", "failed", "error"}
+        # Only actual work advances the next-run start; exhausted tail visits
+        # must not reset the cursor and starve the same later issuers tomorrow.
+        if client.report()["requests"] > before and total:
+            original_order = frame.index[mask].tolist()
+            checkpoint(cursor_path, {"cursor": (original_order.index(index)+1) % total})
+        record = {"stage": "keyless_news", "visited": checked, "total": total,
+                  "companies_with_headlines": with_news, "limited_or_failed": limited,
+                  "snapshot_cutoff": cutoff.isoformat(), "http": client.report()}
+        checkpoint(cache_dir / "news_stage_progress.json", record)
+        if checked == total or time.monotonic()-last_log >= 30:
+            if progress:
+                progress(f"News: {checked}/{total} visited; {with_news} with headlines; {limited} limited/failed", flush=True)
+            last_log = time.monotonic()
+    return result, {"visited": checked, "total": total, "companies_with_headlines": with_news,
+                    "limited_or_failed": limited, "http": client.report()}

@@ -223,7 +223,7 @@ def test_evening_integration_freezes_current_only_and_reuses_completed_archive(t
     def freeze(path, root, kind):
         frozen.append(pd.read_csv(path).Ticker.tolist())
         return pd.DataFrame([{}]), pd.DataFrame()
-    monkeypatch.setattr(script.subprocess, "run", collect)
+    monkeypatch.setattr(script, "run_supervised", collect)
     monkeypatch.setattr(script, "enrich_from_environment", digest)
     monkeypatch.setattr(script, "run_snapshot", freeze)
     script.main()

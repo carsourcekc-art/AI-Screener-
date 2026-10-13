@@ -38,7 +38,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 210
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,7 +61,7 @@ jobs:
           SCREENER_SCHEDULE: ${{ github.event.schedule }}
         run: >-
           python scripts/scheduled_dispatch.py --gate
-          --mode "${{ github.event_name == 'push' && 'evening' || github.event.inputs.mode || 'auto' }}"
+          --mode "${{ github.event_name == 'push' && 'auto' || github.event.inputs.mode || 'auto' }}"
       - uses: actions/setup-python@v5
         if: steps.window.outputs.eligible == 'true'
         with:
@@ -98,27 +98,13 @@ jobs:
           PYTHONUNBUFFERED: "1"
           SCREENER_SCHEDULE: ${{ github.event.schedule }}
           SCREENER_USE_YAHOO_PREFILTER: "1"
-          SCREENER_BOOTSTRAP: ${{ github.event_name == 'push' && '1' || '0' }}
+          SCREENER_BOOTSTRAP: "0"
         run: |
-          for attempt in 1 2; do
-            echo "Screener attempt ${attempt} of 2"
-            if timeout --signal=TERM --kill-after=30s 165m \
-              python -u scripts/scheduled_dispatch.py \
-              --mode "${{ github.event_name == 'push' && 'evening' || github.event.inputs.mode || 'auto' }}"; then
-              exit 0
-            else
-              result=$?
-              echo "Screener attempt ${attempt} failed with exit code ${result}."
-              if [ "${result}" -eq 78 ]; then
-                echo "Collection window expired; refusing to collect late or publish partial data."
-                exit 78
-              fi
-            fi
-            if [ "${attempt}" -eq 1 ]; then
-              echo "Retrying once with any collector cache saved so far."
-            fi
-          done
-          exit 1
+          # The collector supervises stalls and preserves completed checkpoints.
+          # Never restart the entire 165-minute collection after a source failure.
+          timeout --signal=TERM --kill-after=30s 170m \
+            python -u scripts/scheduled_dispatch.py \
+            --mode "${{ github.event_name == 'push' && 'auto' || github.event.inputs.mode || 'auto' }}"
       - name: Mark interrupted collection failures
         if: always() && steps.screener.outcome == 'failure'
         run: python scripts/scheduled_dispatch.py --finalize-failure

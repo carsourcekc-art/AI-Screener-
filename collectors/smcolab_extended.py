@@ -97,7 +97,17 @@ from yfinance import EquityQuery
 # Hide large progress bars to reduce phone/browser memory use.
 def tqdm(iterable=None, *args, **kwargs):
     kwargs.setdefault("disable", True)
-    return _tqdm(iterable, *args, **kwargs)
+    bar = _tqdm(iterable, *args, **kwargs)
+    if iterable is None:
+        return bar
+    def monitored():
+        last = time.monotonic()
+        for count, item in enumerate(bar, 1):
+            yield item
+            if time.monotonic() - last >= 60:
+                print(f"Collection progress: {kwargs.get('desc', 'stage')}: {count} completed", flush=True)
+                last = time.monotonic()
+    return monitored()
 
 warnings.filterwarnings("ignore")
 # Keep provider warnings visible: empty price downloads must be diagnosable.
@@ -285,6 +295,11 @@ TARGET_DATE_STR = TARGET_DATE.strftime("%Y-%m-%d")
 NOW_ET = session_info["now_et"]
 MARKET_OPEN_ET = session_info["market_open_et"]
 MARKET_CLOSE_ET = session_info["market_close_et"]
+SOURCE_SNAPSHOT_CUTOFF = min(
+    pd.Timestamp(NOW_ET),
+    pd.Timestamp(datetime.combine(TARGET_DATE.date(), dtime(23, 59, 59), tzinfo=ET)),
+).tz_convert("UTC").to_pydatetime()
+SOURCE_SNAPSHOT_CUTOFF_ISO = SOURCE_SNAPSHOT_CUTOFF.isoformat()
 
 # One local calendar for the three adjusted-close research windows.
 DRAWDOWN_SESSIONS = mcal.get_calendar("NYSE").schedule(
@@ -1932,6 +1947,7 @@ except ImportError:
         SharedNewsFeeds = None
 _shared_news_feeds = SharedNewsFeeds(issuer_request_budget=30) if SharedNewsFeeds else None
 _issuer_news_recovery_enabled = False
+_keyless_news_primary = ARCHIVE_CAPTURE and os.environ.get("SCREENER_KEYLESS_NEWS_PRIMARY", "0") == "1"
 
 
 def fetch_recent_news(symbol, company_name=None):
@@ -2034,6 +2050,23 @@ def fetch_recent_news(symbol, company_name=None):
         result.update(attempts.fields())
         return result
 
+    # The keyless combination is additive until broader coverage is measured.
+    # An explicit diagnostic setting may run it without the Yahoo fallback.
+    if globals().get("_keyless_news_primary", False):
+        result.update(attempts.fields())
+        return result
+
+    if globals().get("ARCHIVE_CAPTURE", False) and "_news_current_price_symbols" in globals() and symbol not in _news_current_price_symbols:
+        result.update(attempts.fields())
+        result["News Source Method"] = "Research news deferred"
+        return result
+    def news_budget_available():
+        return "LEGACY_NEWS_STAGE_DEADLINE" not in globals() or time.monotonic() < LEGACY_NEWS_STAGE_DEADLINE
+    if not news_budget_available():
+        attempts.failure("Yahoo news stage budget")
+        result.update(attempts.fields())
+        return result
+
     target_end = pd.Timestamp(
         datetime.combine(
             TARGET_DATE.date(),
@@ -2065,7 +2098,7 @@ def fetch_recent_news(symbol, company_name=None):
         for timestamp, _, _ in parsed
     )
 
-    if recent_count < 2:
+    if recent_count < 2 and news_budget_available():
         try:
             search_result = yf.Search(
                 symbol,
@@ -2089,7 +2122,7 @@ def fetch_recent_news(symbol, company_name=None):
     )
 
     if (
-        recent_count < 2 and
+        recent_count < 2 and news_budget_available() and
         company_name and
         str(company_name).strip() and
         str(company_name).lower() != "nan"
@@ -2695,6 +2728,10 @@ result_df = price_filtered.merge(
 # ============================================================
 # SAME-SESSION NEWS CACHE WITH SEARCH FALLBACK
 # ============================================================
+
+_news_current_price_symbols = set(result_df.loc[
+    result_df["Current Price Filter Match"].fillna(False).astype(bool), "Yahoo Ticker"])
+LEGACY_NEWS_STAGE_DEADLINE = time.monotonic() + 300.0
 
 news_cache = load_pickle_file(
     NEWS_CACHE_FILE,
@@ -4624,8 +4661,30 @@ if fmp_earnings_map:
             if pd.isna(result_df.at[index, "Earnings Source"]):
                 result_df.at[index, "Earnings Source"] = "FMP Calendar"
 
-# Retry missing news after final selection. The existing function already
-# uses ticker news, Yahoo Search by symbol, and company-name search.
+# Collect verified current news for every current candidate, including rows
+# that already have cached articles. New adverse headlines must still be checked.
+if ADD_NEWS_AND_CATALYSTS and ARCHIVE_CAPTURE:
+    try:
+        from collectors.keyless_fields import enrich_keyless_news, checkpoint as _source_checkpoint
+        _news_groups = {
+            "Offering/Dilution Flag": (OFFERING_WORDS, "Offering/Dilution"),
+            "FDA/Clinical Flag": (FDA_WORDS, "FDA/Clinical"),
+            "Earnings/Guidance Flag": (EARNINGS_WORDS, "Earnings/Guidance"),
+            "M&A Flag": (MA_WORDS, "M&A"),
+            "Contract/Partnership Flag": (CONTRACT_WORDS, "Contract/Partnership"),
+            "Analyst News Flag": (ANALYST_WORDS, "Analyst Action"),
+        }
+        result_df, _news_stage_report = enrich_keyless_news(
+            result_df, cache_dir=CACHE_DIR, cutoff=SOURCE_SNAPSHOT_CUTOFF,
+            keyword_groups=_news_groups,
+        )
+        _source_checkpoint(CACHE_DIR / "keyless_news_report.json", _news_stage_report)
+    except Exception as exc:
+        print(f"Keyless news stage unavailable: {type(exc).__name__}", flush=True)
+        _current_news_mask = result_df["Current Filter Match"].fillna(False).astype(bool)
+        result_df.loc[_current_news_mask, "News Keyless Status"] = "stage_failed"
+        result_df.loc[_current_news_mask, "News Coverage Scope"] = "unverified"
+
 missing_news_symbols = result_df.loc[
     result_df["News Title"].isna() & (
         result_df["Current Filter Match"].fillna(False).astype(bool)
@@ -4634,74 +4693,80 @@ missing_news_symbols = result_df.loc[
     "Yahoo Ticker",
 ].drop_duplicates().tolist()
 
-if ADD_NEWS_AND_CATALYSTS and missing_news_symbols:
-    # Reserve the bounded issuer-discovery budget for missing final selections.
-    _issuer_news_recovery_enabled = True
-    retry_company_lookup = result_df.set_index("Yahoo Ticker")["Company"].to_dict()
-    retry_news_rows = []
-    with ThreadPoolExecutor(max_workers=FUNDAMENTAL_WORKERS) as executor:
-        future_map = {future: args[0] for future, args in submit_detail_jobs(
-            executor, fetch_recent_news,
-            [(symbol, retry_company_lookup.get(symbol)) for symbol in missing_news_symbols]).items()}
-        for future in tqdm(
-            as_completed(future_map),
-            total=len(future_map),
-            desc="Retrying missing selected-ticker news",
-        ):
-            symbol = future_map[future]
-            try:
-                retry_news_rows.append(future.result())
-            except Exception:
-                retry_news_rows.append(
-                    {"Yahoo Ticker": symbol}
-                )
+if not ARCHIVE_CAPTURE:
+    # Retry missing news after final selection. The existing function already
+    # uses ticker news, Yahoo Search by symbol, and company-name search.
 
-    if retry_news_rows:
-        retry_news_df = (
-            pd.DataFrame(retry_news_rows)
-            .drop_duplicates("Yahoo Ticker", keep="last")
-        )
-        result_df = result_df.merge(
-            retry_news_df,
-            on="Yahoo Ticker",
-            how="left",
-            suffixes=("", " Retry"),
-        )
 
-        news_retry_fields = [
-            "News Time",
-            "News Title",
-            "News Title 2",
-            "News Title 3",
-            "News Count 24H",
-            "News Count Lookback",
-            "Daily Digest",
-            "Catalyst Flags",
-            "Offering/Dilution Flag",
-            "FDA/Clinical Flag",
-            "Earnings/Guidance Flag",
-            "M&A Flag",
-            "Contract/Partnership Flag",
-            "Analyst News Flag",
-            "News Source Method",
-            "News Status",
-            "News URL", "News URL 2", "News URL 3", "News Published At",
-            "News Published At 2", "News Published At 3",
-        ]
-        retry_success = result_df["News Title"].isna() & (
-            result_df.get("News Title Retry", pd.Series(np.nan, index=result_df.index)).notna()
-            | result_df.get("News Status Retry", pd.Series("", index=result_df.index)).eq("NO_QUALIFYING_NEWS")
-        )
-        for column in news_retry_fields:
-            retry_column = f"{column} Retry"
-            if retry_column not in result_df.columns:
-                continue
-            if column not in result_df.columns:
-                result_df[column] = np.nan
-            if result_df[retry_column].dtype == object and result_df[column].dtype != object:
-                result_df[column] = result_df[column].astype(object)
-            result_df.loc[retry_success, column] = result_df.loc[retry_success, retry_column]
-        result_df = result_df.drop(columns=[f"{column} Retry" for column in news_retry_fields], errors="ignore")
+    if ADD_NEWS_AND_CATALYSTS and missing_news_symbols:
+        # Reserve the bounded issuer-discovery budget for missing final selections.
+        _issuer_news_recovery_enabled = True
+        retry_company_lookup = result_df.set_index("Yahoo Ticker")["Company"].to_dict()
+        retry_news_rows = []
+        with ThreadPoolExecutor(max_workers=FUNDAMENTAL_WORKERS) as executor:
+            future_map = {future: args[0] for future, args in submit_detail_jobs(
+                executor, fetch_recent_news,
+                [(symbol, retry_company_lookup.get(symbol)) for symbol in missing_news_symbols]).items()}
+            for future in tqdm(
+                as_completed(future_map),
+                total=len(future_map),
+                desc="Retrying missing selected-ticker news",
+            ):
+                symbol = future_map[future]
+                try:
+                    retry_news_rows.append(future.result())
+                except Exception:
+                    retry_news_rows.append(
+                        {"Yahoo Ticker": symbol}
+                    )
+
+        if retry_news_rows:
+            retry_news_df = (
+                pd.DataFrame(retry_news_rows)
+                .drop_duplicates("Yahoo Ticker", keep="last")
+            )
+            result_df = result_df.merge(
+                retry_news_df,
+                on="Yahoo Ticker",
+                how="left",
+                suffixes=("", " Retry"),
+            )
+
+            news_retry_fields = [
+                "News Time",
+                "News Title",
+                "News Title 2",
+                "News Title 3",
+                "News Count 24H",
+                "News Count Lookback",
+                "Daily Digest",
+                "Catalyst Flags",
+                "Offering/Dilution Flag",
+                "FDA/Clinical Flag",
+                "Earnings/Guidance Flag",
+                "M&A Flag",
+                "Contract/Partnership Flag",
+                "Analyst News Flag",
+                "News Source Method",
+                "News Status",
+                "News URL", "News URL 2", "News URL 3", "News Published At",
+                "News Published At 2", "News Published At 3",
+            ]
+            retry_success = result_df["News Title"].isna() & (
+                result_df.get("News Title Retry", pd.Series(np.nan, index=result_df.index)).notna()
+                | result_df.get("News Status Retry", pd.Series("", index=result_df.index)).eq("NO_QUALIFYING_NEWS")
+            )
+            for column in news_retry_fields:
+                retry_column = f"{column} Retry"
+                if retry_column not in result_df.columns:
+                    continue
+                if column not in result_df.columns:
+                    result_df[column] = np.nan
+                if result_df[retry_column].dtype == object and result_df[column].dtype != object:
+                    result_df[column] = result_df[column].astype(object)
+                result_df.loc[retry_success, column] = result_df.loc[retry_success, retry_column]
+            result_df = result_df.drop(columns=[f"{column} Retry" for column in news_retry_fields], errors="ignore")
+
 
 # Calculate beta locally from adjusted daily closing returns against QQQ.
 def calculate_local_beta(symbol, benchmark_returns):
@@ -5161,17 +5226,24 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
         result["Insider Activity Flag"] = "Not Verified (invalid CIK mapping)"
         return result
     try:
-        response = sec_http.get(
+        cached_submission = None
+        if globals().get("SOURCE_SNAPSHOT_CUTOFF") is not None:
+            from collectors.insider_catchup import get_cached_submission
+            cached_submission = get_cached_submission(CACHE_DIR, cik, SOURCE_SNAPSHOT_CUTOFF)
+        response = None if cached_submission is not None else sec_http.get(
             f"https://data.sec.gov/submissions/CIK{cik:010d}.json",
             headers=SEC_HEADERS,
             timeout=min(10.0, max(0.1, issuer_deadline - time.monotonic())),
         )
-        if not response.ok:
+        if response is not None and not response.ok:
             result["Insider Activity Flag"] = (
                 "Not Verified (submission index HTTP " + str(getattr(response, "status_code", "unknown")) + ")"
             )
             return result
-        submission_filings = response.json().get("filings", {})
+        submission_filings = (cached_submission if cached_submission is not None else response.json()).get("filings", {})
+        if globals().get("SOURCE_SNAPSHOT_CUTOFF") is not None:
+            from collectors.insider_history import submission_filings_at_cutoff
+            submission_filings = submission_filings_at_cutoff(submission_filings, SOURCE_SNAPSHOT_CUTOFF)
     except Exception as exc:
         result["Insider Activity Flag"] = (
             "Not Verified (submission index unavailable: " + type(exc).__name__ + ")"
@@ -5195,13 +5267,15 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
 
                 def form4_history_candidates(submission_filings, cutoff, target_date,
                                              cik, load_page, *, max_pages=2, max_filings=20,
-                                             allow_amendments=False):
+                                             allow_amendments=False, snapshot_cutoff=None):
                     # Single-cell Colab retains the verified recent-only path.
                     # Continuations stay explicitly unavailable without module.
                     def finish(reason="", candidates=()):
                         return SimpleNamespace(reason=reason, candidates=candidates)
 
                     try:
+                        if snapshot_cutoff is not None:
+                            return finish("exact SEC acceptance unavailable (standalone mode)")
                         start = pd.Timestamp(cutoff).date()
                         end = pd.Timestamp(target_date).date()
                         recent = submission_filings["recent"]
@@ -5248,6 +5322,11 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
         def load_submission_page(name):
             if time.monotonic() >= issuer_deadline:
                 raise TimeoutError("SEC issuer time budget")
+            if globals().get("SOURCE_SNAPSHOT_CUTOFF") is not None:
+                from collectors.insider_catchup import get_cached_submission_page
+                cached_page = get_cached_submission_page(CACHE_DIR, cik, SOURCE_SNAPSHOT_CUTOFF, name)
+                if cached_page is not None:
+                    return cached_page
             page_response = sec_http.get(
                 f"https://data.sec.gov/submissions/{name}",
                 headers=SEC_HEADERS,
@@ -5267,6 +5346,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
             cik, load_submission_page, max_pages=2,
             max_filings=globals().get("INSIDER_MAX_FORM4_HISTORY_FILINGS", 150),
             allow_amendments=allow_amendments,
+            snapshot_cutoff=globals().get("SOURCE_SNAPSHOT_CUTOFF"),
         )
         if history.reason:
             result["Insider Activity Flag"] = "Not Verified (" + history.reason + ")"
@@ -5346,7 +5426,7 @@ def fetch_insider_data(symbol, known_ownership_pct=np.nan, known_shares_out=np.n
                 request_limited = isinstance(exc, globals().get("InsiderDocumentRequestLimit", ()))
                 if request_limited:
                     reason = "XML request limit"
-                elif isinstance(exc, TimeoutError) and time.monotonic() >= issuer_deadline:
+                elif time.monotonic() >= issuer_deadline:
                     reason = "time budget"
                 else:
                     reason = "filing request failed"
@@ -5430,13 +5510,43 @@ except ImportError:
 insider_rows = []
 fetch_jobs = []
 
+if globals().get("ARCHIVE_CAPTURE", False):
+    try:
+        from screener.source_runtime import BoundedHttpClient
+        from collectors.insider_catchup import run_insider_catchup
+        from collectors.keyless_fields import checkpoint as _source_checkpoint
+        _sec_bounded = BoundedHttpClient(request_limit=400, deadline_seconds=300,
+                                        min_interval_seconds=.18, max_body_bytes=5_000_000)
+        _SEC_HTTP = SecRequestClient(_sec_bounded)
+        _insider_candidates = result_df.loc[
+            result_df["Current Filter Match"].fillna(False).astype(bool), "Yahoo Ticker"].tolist()
+        _last_insider_log = [0.0]
+        def _insider_progress(record):
+            _source_checkpoint(CACHE_DIR / "insider_stage_progress.json", record)
+            if time.monotonic() - _last_insider_log[0] >= 30:
+                print(f"Insiders: {record['symbol']}: {record.get('available', 0)}/{record.get('required', 0)} filings saved", flush=True)
+                _last_insider_log[0] = time.monotonic()
+        _catchup_report = run_insider_catchup(
+            _insider_candidates, SEC_TICKER_MAP, http=_SEC_HTTP, headers=SEC_HEADERS,
+            snapshot_cutoff=SOURCE_SNAPSHOT_CUTOFF, cache_dir=CACHE_DIR,
+            deadline=time.monotonic()+180, max_requests=100, progress=_insider_progress)
+        _source_checkpoint(CACHE_DIR / "insider_catchup_report.json", _catchup_report)
+        print(f"Insider catch-up: {_catchup_report['documents_saved']} new filings saved; {_catchup_report['stop_reason']}", flush=True)
+    except Exception as exc:
+        print(f"Insider catch-up unavailable: {type(exc).__name__}", flush=True)
+
+
 for _, row in result_df.iterrows():
     symbol = row["Yahoo Ticker"]
+    if globals().get("ARCHIVE_CAPTURE", False) and not bool(row.get("Current Filter Match", False)):
+        insider_rows.append({"Yahoo Ticker": symbol, "Insider Activity Flag": "Not Verified (research history deferred)"})
+        continue
     record = insider_cache.get(symbol)
     if (
         isinstance(record, dict) and
         record.get("target_date") == TARGET_DATE_STR and
         record.get("schema_version") == 7 and
+        record.get("snapshot_cutoff") == globals().get("SOURCE_SNAPSHOT_CUTOFF_ISO") and
         record.get("input_basis") == insider_input_basis(
             row.get("Insider Ownership"), row.get("Shares Outstanding")
         ) and
@@ -5460,7 +5570,7 @@ for _, row in result_df.iterrows():
 if fetch_jobs:
     INSIDER_STAGE_DEADLINE = time.monotonic() + 90.0
     print(f"Checking SEC insider activity for {len(fetch_jobs):,} tickers (90-second budget).", flush=True)
-    with ThreadPoolExecutor(max_workers=6) as executor:
+    with ThreadPoolExecutor(max_workers=2) as executor:
         future_map = {
             executor.submit(
                 fetch_insider_data,
@@ -5488,10 +5598,12 @@ if fetch_jobs:
             insider_cache[symbol] = {
                 "target_date": TARGET_DATE_STR,
                 "schema_version": 7,
+                "snapshot_cutoff": globals().get("SOURCE_SNAPSHOT_CUTOFF_ISO"),
                 "input_basis": insider_input_basis(ownership_pct, shares_out),
                 "updated_at": utc_now_iso(),
                 "data": data,
             }
+            save_pickle_file(INSIDER_CACHE_FILE, insider_cache)
 
     save_pickle_file(INSIDER_CACHE_FILE, insider_cache)
 
