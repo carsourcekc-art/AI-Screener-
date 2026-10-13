@@ -48,6 +48,7 @@ def merge_verified_news_fields(existing, observed, cutoff, keyword_groups):
         title, url = _text(existing.get("News Title" + suffix)), _text(existing.get("News URL" + suffix))
         if stamp and lower <= stamp <= cutoff and title and urlparse(url).scheme in {"https", "http"}:
             stories.append((stamp, title, url))
+    had_valid_existing = bool(stories)
     for item in observed.items:
         content = item.get("content", {})
         stamp = publication_time(content.get("pubDate"))
@@ -78,8 +79,18 @@ def merge_verified_news_fields(existing, observed, cutoff, keyword_groups):
     output["News Source Method"] = ", ".join(dict.fromkeys(m for m in methods if m and m != "None")) or "None"
     if distinct:
         output["News Status"] = "EXISTING_SOURCE_PARTIAL" if observed.failures or observed.status != "checked" else "EXISTING_SOURCE"
-        output["News Count Lookback"] = len(distinct)
-        output["News Count 24H"] = sum(stamp >= cutoff-timedelta(hours=24) for stamp, _, _ in distinct)
+        def retained_count(column, minimum):
+            try:
+                old = float(existing.get(column))
+                import math
+                if had_valid_existing and math.isfinite(old) and old >= minimum:
+                    return int(old)
+            except (TypeError, ValueError):
+                pass
+            return minimum
+        output["News Count Lookback"] = retained_count("News Count Lookback", len(distinct))
+        output["News Count 24H"] = retained_count("News Count 24H", sum(stamp >= cutoff-timedelta(hours=24) for stamp, _, _ in distinct))
+        output["News Count Basis"] = "Minimum distinct observed articles; retained larger existing-source count"
         from zoneinfo import ZoneInfo
         output["News Time"] = distinct[0][0].astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %I:%M %p ET")
     else:
@@ -88,11 +99,12 @@ def merge_verified_news_fields(existing, observed, cutoff, keyword_groups):
         output["News Count Lookback"] = None
         output["News Count 24H"] = None
         output["News Time"] = None
+        output["News Count Basis"] = "Unavailable; observed-source window is not complete news coverage"
     combined = " | ".join(title for _, title, _ in distinct).lower()
     labels = []
     for column, (words, label) in keyword_groups.items():
         old = existing.get(column)
-        previous_true = old is True or str(old).lower() == "true"
+        previous_true = had_valid_existing and (old is True or str(old).lower() == "true")
         active = previous_true or any(word.lower() in combined for word in words)
         output[column] = active
         if active:

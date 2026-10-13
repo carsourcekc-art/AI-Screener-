@@ -2,6 +2,9 @@ from datetime import datetime, timezone
 from types import SimpleNamespace
 import ast
 from pathlib import Path
+import os
+import subprocess
+import sys
 
 import pandas as pd
 
@@ -95,3 +98,36 @@ def test_actual_collector_connections_and_same_cutoff_guard():
     assert "_catchup_report = run_insider_catchup(" in text
     assert "submission_filings_at_cutoff(submission_filings, SOURCE_SNAPSHOT_CUTOFF)" in text
     assert 'record.get("snapshot_cutoff") == globals().get("SOURCE_SNAPSHOT_CUTOFF_ISO")' in text
+
+
+def test_expired_cached_headline_does_not_keep_a_stale_adverse_flag():
+    existing = {"News Title": "Old offering", "News URL": "https://x.example/old",
+                "News Published At": "2026-10-01T00:00:00Z", "Offering/Dilution Flag": True}
+    fields = merge_verified_news_fields(existing, RollingFeedResult(status="partial"), CUTOFF, GROUPS)
+    assert fields["Offering/Dilution Flag"] is False
+    assert fields["News Title"] is None
+
+
+def test_visible_slots_do_not_reduce_larger_existing_observed_counts():
+    existing = {"News Title": "Existing", "News URL": "https://x.example/existing",
+                "News Published At": "2026-10-13T01:00:00Z", "News Count Lookback": 12, "News Count 24H": 8}
+    fields = merge_verified_news_fields(existing, RollingFeedResult(status="partial"), CUTOFF, GROUPS)
+    assert fields["News Count Lookback"] == 12
+    assert fields["News Count 24H"] == 8
+    assert "Minimum" in fields["News Count Basis"]
+
+
+def test_co_in_the_brand_is_not_removed_as_a_legal_suffix():
+    assert direct_issuer_title("Co-Diagnostics announces results", "CODX", "Co-Diagnostics Inc")
+    assert not direct_issuer_title("Acme Diagnostics announces results", "CODX", "Co-Diagnostics Inc")
+
+
+def test_actual_collector_launches_sources_from_separate_work_directory(tmp_path):
+    env = os.environ.copy()
+    env["SCREENER_VERIFY_SOURCE_WIRING"] = "1"
+    env["PYTHONPATH"] = os.pathsep.join(p for p in env.get("PYTHONPATH", "").split(os.pathsep) if p and Path(p).is_absolute())
+    collector = Path("collectors/smcolab_extended.py").resolve()
+    result = subprocess.run([sys.executable, str(collector)], cwd=tmp_path, env=env,
+                            capture_output=True, text=True, timeout=45)
+    assert result.returncode == 0, result.stderr
+    assert "Verified source connections" in result.stdout

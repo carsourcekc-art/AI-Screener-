@@ -139,6 +139,7 @@ ARCHIVE_CAPTURE = False
 try:
     if "__file__" in globals():
         _repository_root = _BootstrapPath(__file__).resolve().parents[1]
+        sys.path.insert(0, str(_repository_root))
         sys.path.insert(0, str(_repository_root / "src"))
         from screener.profiles import load_settings, evaluate_filters, float_mask, cache_identity, fingerprint
         from screener.archive import begin_capture, complete_capture
@@ -158,6 +159,14 @@ try:
         ARCHIVE_CAPTURE = True
 except ImportError:
     print("Repository profile/archive modules unavailable; using standalone defaults.")
+
+if os.environ.get("SCREENER_VERIFY_SOURCE_WIRING") == "1":
+    from collectors.keyless_fields import enrich_keyless_news
+    from collectors.insider_catchup import run_insider_catchup
+    from screener.source_runtime import BoundedHttpClient
+    from screener.collection_supervisor import run_supervised
+    print("Verified source connections from the collector working directory", flush=True)
+    raise SystemExit(0)
 
 # Runtime / reliability settings.
 DAILY_BATCH_SIZE = 40

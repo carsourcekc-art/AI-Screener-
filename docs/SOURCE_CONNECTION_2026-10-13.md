@@ -1,3 +1,11 @@
+# Current verification checkpoint
+
+First code commit 61e965cc58d5a628db85a23050454bf57299a7ea passed all three GitHub checks. The cold source job 38360060575 completed seven of eight insider histories; only LYTS amendments remained unverified. SEC made 102 actual calls, all completed, no errors/timeouts, with 92 warm-up XML saves. Ownership percentage was not supplied as current data and remains unvalidated. News made 115 hops, 113 completed, ten HTTP errors, two worker errors and zero verified fresh articles for thirty companies. This is a negative coverage result, not a complete solution.
+
+The final update verifies the real collector launch directory, clears expired cached catalyst flags, retains larger existing counts with an explicit minimum-count basis, and preserves Co when it belongs to the company brand. Workspace access disconnected after the first code and evidence were saved; the remaining edits are recovered from cached source and verified directly through GitHub. No unobserved local test result is claimed. Final GitHub results will be appended after completion.
+
+New individual diagnostic field: News Count Basis — labels the observed count as a minimum instead of claiming complete market coverage. Existing five diagnostic fields are described below. Publication cutoff and actual observation time remain separate.
+
 # News and insider connections — October 13, 2026
 
 The tested pieces are now connected to the regular evening collector. **This is a code and reliability improvement, not a claim that fresh-news coverage or the insider percentage field is solved.** Existing Yahoo news remains an additive fallback; the unproven keyless combination does not replace it.

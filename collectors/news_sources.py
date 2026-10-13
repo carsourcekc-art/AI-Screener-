@@ -55,7 +55,8 @@ def _alias(company_name):
     name = re.sub(r"\s*\(the\)\s*$", "", name, flags=re.I)
     name = re.sub(r"^the\s+", "", name, flags=re.I)
     name = re.sub(r",\s*(?:i|in|inc|incorporated|corporation|corp|limited|ltd|plc)\.?\s*$", "", name, flags=re.I)
-    name = re.sub(r"\b(?:incorporated|inc|corporation|corp|limited|ltd|plc|company|co)\.?\b", "", name, flags=re.I)
+    name = re.sub(r"\b(?:incorporated|inc|corporation|corp|limited|ltd|plc)\.?\b", "", name, flags=re.I)
+    name = re.sub(r",?\s+(?:company|co)\.?\s*$", "", name, flags=re.I)
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]+", " ", name.lower())).strip()
 
 
