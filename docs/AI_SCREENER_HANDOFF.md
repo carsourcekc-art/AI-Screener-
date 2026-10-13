@@ -1,8 +1,6 @@
-# Final connection checkpoint — October 13, 2026
+# Latest tested delivery — October13,2026
 
-The sources are connected to evening code; broader news coverage is still not solved. First cold GitHub test: seven of eight complete insider histories (two quiet, five with activity), 92 XML saves and 102 successful SEC calls. New public news sources returned zero verified fresh articles for thirty companies, so existing Yahoo news remains. LYTS amendments and compatible ownership percentages remain open. First GitHub checks passed at 662 tests and eight frozen prompts. Final startup-path, expired-flag, count-basis and company-name checks are being verified on GitHub after the workspace disconnected. All main work is already durable; do not restart the research inventory. No old production snapshot was changed and the outside-window daily job was a skip, not fresh collection.
-
-Read docs/SOURCE_CONNECTION_2026-10-13.md and the final continuation backup before taking further action. Preserve frozen prompts, accepted fields, missing-input rules and immutable snapshots. Morning retains its existing inherited detailed-field behavior; no new morning insider polling is claimed.
+Connected and GitHub-tested evening source pipeline:666tests+31subtests, eight frozen prompts, real separate-directory collector launch. Cold SEC histories complete7/8; LYTS amendments and ownership percentage remain unresolved. New public news discovery0/30, so existing Yahoo fallback remains. Daily green job skipped overnight collection; no new production snapshot is claimed. Read SOURCE_CONNECTION_2026-10-13.md and CONTINUATION_BACKUP_2026-10-13.txt first. The workspace disconnected after earlier saves; final code was recovered from cached source and verified directly on GitHub. Preserve all source suggestions, accepted fields, frozen strategies, missing-input rules and immutable files. Next: targeted direct-link news API test with secure key, amendment/ownership work and genuinely new daily validation.
 
 # Current connection checkpoint — October 13, 2026
 
