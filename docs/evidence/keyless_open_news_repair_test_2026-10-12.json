@@ -1,0 +1,83 @@
+{
+  "repair": "selectolax==0.4.12 to preserve legacy parser and meet declared >=0.4.12; gnewsdecoder current symbol",
+  "setup_note": "Initial0.4.6 pin conflicted with declared minimum; corrected to0.4.12 before any live call. No proxy/browser/LLM.",
+  "start": "2026-10-08T23:54:12.944591+00:00",
+  "cutoff": "2026-10-12T23:54:12.944591+00:00",
+  "records": [
+    {
+      "status": "completed",
+      "result": {
+        "success": false,
+        "message": "Request error fetching params: timed out"
+      },
+      "observable_requests": [
+        {
+          "host": "news.google.com",
+          "at": 2129.50099844
+        }
+      ],
+      "opaque_native_network": false,
+      "operation": "decoder_repair",
+      "ticker": "BNED",
+      "input": {
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOZVF4czF5WmRXNmdVT1c3NGEyNjFSb2VNNEp4MTRaRE80Ymg3QlF4TGFpLUFBNUtyWDFvUUptbUNOUnpqNk5VUFpoUnFkRG1oNmtwdUFVLVdfSGFWSmtWSkhwMjhmcTdQa3NmOWhpX2M1ZUU0WFJPaGF0c0RFZ2h1YnNGaW9TYzQ?oc=5",
+        "title": "Ballast Asset Management, LP's Barnes & Noble Education Inc(BNED) Holding History - GuruFocus"
+      },
+      "elapsed_seconds": 5.289
+    },
+    {
+      "status": "completed",
+      "result": {
+        "success": false,
+        "message": "Failed to fetch data attributes from Google News."
+      },
+      "observable_requests": [
+        {
+          "host": "news.google.com",
+          "at": 2135.786471926,
+          "status": 302
+        }
+      ],
+      "opaque_native_network": false,
+      "operation": "decoder_repair",
+      "ticker": "ANIX",
+      "input": {
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSVVEdkZqeW1uNnJUT3A1X0xLZVdUWDBRdHNzNDhUcGpHSHJfSk8tWjF4bkdORDBGcFRwVHlUdklHQ21rT1N5dy1HS2UxeHZ6UE11a2JTNzZzZDJBdE9CeWpOWFdJdXA1ZlRYUHFZbENMVzByNXRXRGVKSjJlLXR2d1BRRDNBQS1CQ0NYbjVR?oc=5",
+        "title": "Anixa Biosciences (Nasdaq:ANIX) - Stock Analysis - Simply Wall Street"
+      },
+      "elapsed_seconds": 1.912
+    },
+    {
+      "status": "completed",
+      "result": {
+        "success": false,
+        "message": "Failed to fetch data attributes from Google News."
+      },
+      "observable_requests": [
+        {
+          "host": "news.google.com",
+          "at": 2138.694137497,
+          "status": 302
+        }
+      ],
+      "opaque_native_network": false,
+      "operation": "decoder_repair",
+      "ticker": "BCYC",
+      "input": {
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWWZCVlYteDhtanQtbWFJMkVoZzRpbXpKTExtREUwOEktZDItdUNPR0ZXdzRwNS1WeGFoZk8yRDBRVnRwejZYUkZsQ1A2OWZSUUFUdk5WeUNsVXE5S0tqXzBuT2ZPUGRBcGhCcDBHNVVpX2RUXzdqQ0txX1NFTFJkOC1SblhyY1l5MFFNLXRiSW50cFFLV1N0SlJSdFM1WHA5N0Q3QnJzUlU3dEk?oc=5",
+        "title": "Form 4 BICYCLE THERAPEUTICS PLC For: 11 October By Investing.com - Investing.com India"
+      },
+      "elapsed_seconds": 5.261
+    }
+  ],
+  "limits": {
+    "operation_seconds": 8,
+    "stage_seconds": 70,
+    "logical_attempts": 6
+  },
+  "elapsed_seconds": 15.484,
+  "complete": true,
+  "dependency_metadata_caveat": "Scratch environment retains selectolax1.0.0,0.4.6,0.4.12 distribution metadata despite pip uninstall; compatible legacy parser import confirmed after0.4.12 installation. Clean reproducibility remains necessary before production.",
+  "resolved_original_urls": 0,
+  "publisher_date_checks": "Not attempted because zero original URLs resolved"
+}

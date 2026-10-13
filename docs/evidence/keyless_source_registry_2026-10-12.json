@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "session_date_chicago": "2026-10-12",
+  "cutoff_utc": "2026-10-12T23:54:12.944591+00:00",
+  "news_start_utc": "2026-10-08T23:54:12.944591+00:00",
+  "insider_window_days": 180,
+  "production_integrated_this_phase": false,
+  "daily_reliability_validated": false,
+  "scope": "Tested roles/components, not counts of independent providers or coverage. Keyed options remain in source shortlist.",
+  "entries": [
+    {
+      "category": "news",
+      "option_markdown": "[BeautifulSoup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/) with maintained HTTP/feedparser",
+      "status": "working_verification_component",
+      "actual_result": "Five known publisher pages loaded; all five original publication dates recovered. Four fresh controls and one stale rejection. Initial St. Joe name match needed generic legal-suffix normalization, checked offline.",
+      "decision": "**Add lightweight date, canonical URL and issuer verification.** Selected controls establish extraction capability, not discovery coverage. Require metadata attached to the correct article."
+    },
+    {
+      "category": "news",
+      "option_markdown": "Verified issuer investor/press-release pages",
+      "status": "working_primary_index_component",
+      "actual_result": "Vir, Anixa and Keros investor pages and Stagwell homepage reached; bounded inspection found no RSS. Anixa press index supplied ten dated release links, newest October 5, outside the frozen window.",
+      "decision": "**Add verified issuer page/feed registry and HTML index adapters.** Useful primary-source route; original article date still needs checking. No feed found is not proof no feed exists."
+    },
+    {
+      "category": "news",
+      "option_markdown": "[PRNewswire](https://www.prnewswire.com/) public feed",
+      "status": "working_feed_no_incremental_match",
+      "actual_result": "Twenty current items parsed; zero matches in the prior 30-company sample. Latest page covered about 84 minutes.",
+      "decision": "**Keep shared discovery, add rolling storage.** One latest page is not a four-day search. No incremental company coverage demonstrated here."
+    },
+    {
+      "category": "news",
+      "option_markdown": "[GlobeNewswire](https://www.globenewswire.com/) current public feed",
+      "status": "working_feed_no_incremental_match",
+      "actual_result": "Twenty current items parsed; zero sample matches. Current endpoint worked although old newscatcher catalog endpoints had failed.",
+      "decision": "**Keep shared discovery with rolling storage and current endpoints.** Do not reject the publisher because an old URL failed."
+    },
+    {
+      "category": "news",
+      "option_markdown": "[Open News](https://github.com/alphap365/open-news), open-news-api 1.0.4",
+      "status": "partial_extraction_only",
+      "actual_result": "Actual installation succeeded. Ten company searches completed, eight returned 20 raw records; zero automatically resolved original URLs. Article extraction succeeded on five known controls, four fresh. Its publication fallback incorrectly accepts dateModified.",
+      "decision": "**Optional extractor for known resolved URLs. Do not adopt whole discovery pipeline unchanged.** Independent original-date gate and finite worker are mandatory."
+    },
+    {
+      "category": "news",
+      "option_markdown": "[pygooglenews](https://github.com/kotartemiy/pygooglenews) 0.1.3",
+      "status": "partial_discovery_no_completion",
+      "actual_result": "Installed and executed. Four of six paired companies returned 61 raw RSS items; one error and one timeout. Zero complete automatic publisher URL/date records. Shipped parser repeats the same GET.",
+      "decision": "**Do not add unchanged.** Google discovery remains useful through one controlled adapter. Raw feed hits are not finished news."
+    },
+    {
+      "category": "news",
+      "option_markdown": "[GNews Python library](https://github.com/ranahaani/GNews) 0.8.3",
+      "status": "failed_completion_here",
+      "actual_result": "Installed and executed. One of six returned a quote page; four ten-second timeouts and one explicit network error. Zero completed eligible articles.",
+      "decision": "**Do not add unchanged.** This is different from the keyed gnews.io API, which was not tested. Browser URL resolution remains untested."
+    },
+    {
+      "category": "news",
+      "option_markdown": "googlenewsdecoder 0.2.1",
+      "status": "failed_resolution_after_repair_here",
+      "actual_result": "Function-name/parser incompatibilities diagnosed and repaired with selectolax 0.4.12. Five real links across the two agents still failed: timeouts or Google 302 responses without required attributes.",
+      "decision": "**Not a dependable daily resolver here.** Preserve repair findings, but a successful import was not a successful link resolution."
+    },
+    {
+      "category": "news",
+      "option_markdown": "DuckDuckGo through Open News/DDGS",
+      "status": "failed_verified_discovery_here",
+      "actual_result": "Five of six company-tier operations completed, with mostly irrelevant/stale/ambiguous results; one eight-second timeout. Different fallback using three exact headline plus publisher-site queries timed out three times.",
+      "decision": "**Do not rely on it in the daily path yet.** Concrete bounded attempts failed to supply verified original links. Not a universal service failure."
+    },
+    {
+      "category": "news",
+      "option_markdown": "[Newscatcher open-source package](https://github.com/kotartemiy/newscatcher)",
+      "status": "partial_catalog_only",
+      "actual_result": "Read its 4,505-entry SQLite source catalog. Earlier old endpoints failed; refreshed GlobeNewswire endpoint parsed successfully. Original package was not demonstrated end-to-end.",
+      "decision": "**Use catalog ideas, refresh URLs, prefer maintained parser.** Personal use is allowed; reliability and compatibility are the concerns. Commercial NewsCatcher API is separate and untested."
+    },
+    {
+      "category": "news",
+      "option_markdown": "[newspaper3k](https://github.com/codelucas/newspaper) 0.2.8",
+      "status": "working_body_extractor_date_missing",
+      "actual_result": "Actually downloaded/parsed three pages; 3,667–4,978 readable body characters. Built-in publication date was missing on all three. Independent HTML metadata recovered two fresh and one stale date.",
+      "decision": "**Optional body fallback after identity/date validation.** Headlines and links need not wait for body extraction. It is not a stock-news search source."
+    },
+    {
+      "category": "news",
+      "option_markdown": "[Crawl4AI](https://github.com/unclecode/crawl4ai) 0.9.4, HTTP strategy",
+      "status": "working_http_extractor",
+      "actual_result": "Installed and called. Initial HTTP transport missed normal environment proxy; explicitly passing that existing configuration succeeded on two pages. Approximately 14,000 markdown characters each, with navigation.",
+      "decision": "**Working optional extraction alternative.** Compare clean-body quality and runtime before adding dependency. No proxy rotation or access-control bypass was used."
+    },
+    {
+      "category": "news",
+      "option_markdown": "Crawl4AI browser strategy",
+      "status": "setup_failed_browser_not_validated",
+      "actual_result": "Actual call found no Chromium. One bounded browser installation failed with invalid/truncated ZIP downloads.",
+      "decision": "**Browser execution not validated in this environment.** Test setup separately on GitHub only if a needed issuer page requires it. Do not label the library universally broken."
+    },
+    {
+      "category": "news",
+      "option_markdown": "newspaper4k 0.9.6",
+      "status": "not_fully_tested",
+      "actual_result": "Installation attempted; missing requests repaired once, then import stopped on missing tldextract.",
+      "decision": "**Not fully tested.** Do not count as working or reject as broken. Lower priority because other extractors already worked."
+    },
+    {
+      "category": "news",
+      "option_markdown": "[SauravKanchan/NewsAPI](https://github.com/SauravKanchan/NewsAPI) dataset",
+      "status": "failed_currentness",
+      "actual_result": "Hosted endpoint 502. Follow-through using raw GitHub data loaded 64 records; newest May 5, 2022.",
+      "decision": "**Exclude this observed dataset from current news.** Stale content is a decisive failure for this purpose; reusable code is separate."
+    },
+    {
+      "category": "news",
+      "option_markdown": "Exact long Google topic RSS link from Reddit",
+      "status": "working_feed_no_incremental_match",
+      "actual_result": "Recovered correct news.google.com/rss/topics URL and parsed 46 records; zero sample-company matches.",
+      "decision": "**Not a core issuer-news source.** Access works, useful incremental coverage not demonstrated. Exact URL preserved in shortlist and feed evidence."
+    },
+    {
+      "category": "news",
+      "option_markdown": "Eulerpool public RSS, earlier same-day probe",
+      "status": "empty_prior_probe",
+      "actual_result": "Two valid empty RSS responses.",
+      "decision": "**No useful stories in those probes.** Keyed ticker API remains documentation-reviewed, not live-tested."
+    },
+    {
+      "category": "news",
+      "option_markdown": "lite.cnn.com",
+      "status": "not_tested",
+      "actual_result": "Retained from user list; no substantive source test in this phase.",
+      "decision": "**Not tested**, not rejected. Single publisher and lower priority for small-company discovery."
+    },
+    {
+      "category": "news",
+      "option_markdown": "news-please, fundus, news-crawler and news-crawl from free-news-api/news-crawlers",
+      "status": "not_tested",
+      "actual_result": "Directory/repository suggestions retained; individual crawler installations not performed.",
+      "decision": "**Not tested.** Extraction tools do not independently solve issuer discovery. Avoid an indefinite install loop when lighter extractors already work."
+    },
+    {
+      "category": "insider",
+      "option_markdown": "[Direct SEC submissions and Form 4 XML](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)",
+      "status": "partial_mixed_warm_cold",
+      "actual_result": "Eight actual candidates tested. GRC/NGVT complete from verified warm XML; ADX/ATII checked no filings; LYTS amendment blocker; FCEL/STGW/VIR cold partial at 20-second issuer limits. Four of eight histories complete, two with actual sale activity. All 30 required GRC/NGVT documents independently reconciled; counts, shares and values agreed.",
+      "decision": "**Keep primary and add bounded durable catch-up.** This sample is not an expected 50% universe rate. Preserve partial documents but do not publish partial totals as complete."
+    },
+    {
+      "category": "insider",
+      "option_markdown": "SEC cache resume",
+      "status": "working_resume_still_partial",
+      "actual_result": "FCEL first pass saved five documents; next bounded pass reused all five and saved three more. Still incomplete.",
+      "decision": "**Add background queue/checkpoints.** This is demonstrated progress across passes, not a completed history."
+    },
+    {
+      "category": "insider",
+      "option_markdown": "[edgartools](https://github.com/dgunning/edgartools) 5.62.0",
+      "status": "working_single_document_parser",
+      "actual_result": "Installed in a bounded isolated setup; actual GRC XML parsed correctly for 5,153 shares at $77.62. An initial offline call tried a hidden reporter lookup; one controlled identified SEC request enabled success.",
+      "decision": "**Useful independent validation/parser candidate.** Cache and gate hidden network calls. Full history and amendments not tested with this library."
+    },
+    {
+      "category": "insider",
+      "option_markdown": "[OpenInsider](http://openinsider.com/) public pages",
+      "status": "failed_access_here",
+      "actual_result": "Three actual routes returned 502; no usable transactions or filing links.",
+      "decision": "**No daily dependency yet.** Access failed here; no numerical comparison was possible."
+    },
+    {
+      "category": "insider",
+      "option_markdown": "Primary SEC proxy ownership tables",
+      "status": "working_dated_disclosure_incompatible_current_denominator",
+      "actual_result": "GRC: dated 11.6% group ownership as of February 1. NGVT: dated below 1% active group as of March 2, roughly 1% including departed officer. Full NGVT document recheck found the table missed by first 2 MB fetch.",
+      "decision": "**Useful dated evidence, not safe current denominator replacement.** Scope, exercisable awards, date and listed-security shares must align. Insider Transactions % Est remains unresolved."
+    },
+    {
+      "category": "insider",
+      "option_markdown": "SEC daily/current bulk indexes, 8-K/exhibit news",
+      "status": "not_tested_end_to_end",
+      "actual_result": "Preserved proposed approach; no new end-to-end bulk ingestion or 8-K classifier was tested in this phase.",
+      "decision": "**Implementation candidates, not completed fixes.** Daily index timing and reporter-versus-issuer CIK require care."
+    }
+  ],
+  "detailed_reports": [
+    "docs/KEYLESS_CRAWLER_TOOLS_TEST_2026-10-12.md",
+    "docs/KEYLESS_FEED_EXTRACTION_TEST_2026-10-12.md",
+    "docs/KEYLESS_GOOGLE_LIBRARY_TEST_2026-10-12.md",
+    "docs/KEYLESS_INSIDER_SOURCE_TEST_2026-10-12.md",
+    "docs/KEYLESS_OPEN_NEWS_TEST_2026-10-12.md"
+  ],
+  "evidence_files": [
+    "docs/evidence/keyless_crawler_tools_test_2026-10-12.json",
+    "docs/evidence/keyless_feed_extraction_test_2026-10-12.json",
+    "docs/evidence/keyless_google_library_test_2026-10-12.json",
+    "docs/evidence/keyless_insider_source_test_2026-10-12.json",
+    "docs/evidence/keyless_open_news_repair_test_2026-10-12.json",
+    "docs/evidence/keyless_open_news_test_2026-10-12.json",
+    "docs/evidence/keyless_open_news_title_fallback_2026-10-12.json"
+  ],
+  "candidate_fixture": "diagnostics/fixtures/keyless_candidates_2026-10-12.json"
+}

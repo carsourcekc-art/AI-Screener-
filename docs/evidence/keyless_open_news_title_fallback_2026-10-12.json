@@ -1,0 +1,45 @@
+{
+  "start": "2026-10-08T23:54:12.944591+00:00",
+  "cutoff": "2026-10-12T23:54:12.944591+00:00",
+  "strategy": "DDGS.text exact full headline plus original publisher site restriction; only three queries",
+  "limits": {
+    "query_seconds": 8,
+    "stage_seconds": 90,
+    "maximum_queries": 3
+  },
+  "http_counts": "native DDGS HTTP calls opaque; bounded by disposable-process deadline",
+  "records": [
+    {
+      "status": "wall_timeout",
+      "result": [],
+      "ticker": "NGVT",
+      "query": "\"Ingevity (NGVT) Just Gave Investors Something To Think About\" site:simplywall.st",
+      "seconds": 8.011,
+      "known_control_url": "https://simplywall.st/stocks/us/materials/nyse-ngvt/ingevity/news/ingevity-ngvt-just-gave-investors-something-to-think-about",
+      "matched_known_original_urls": 0,
+      "fresh_validated_matches": 0
+    },
+    {
+      "status": "wall_timeout",
+      "result": [],
+      "ticker": "JOE",
+      "query": "\"The St. Joe Company Provides Preliminary Update on Northwest Florida Properties Post Hurricane Isaias\" site:businesswire.com",
+      "seconds": 8.01,
+      "known_control_url": "https://www.businesswire.com/news/home/20261012478634/en/The-St.-Joe-Company-Provides-Preliminary-Update-on-Northwest-Florida-Properties-Post-Hurricane-Isaias",
+      "matched_known_original_urls": 0,
+      "fresh_validated_matches": 0
+    },
+    {
+      "status": "wall_timeout",
+      "result": [],
+      "ticker": "VIR_STALE",
+      "query": "\"Why Did Vir Biotechnology Stock Surge 60% After-Hours Today?\" site:stocktwits.com",
+      "seconds": 8.01,
+      "known_control_url": "https://stocktwits.com/news-articles/markets/equity/why-did-vir-biotechnology-stock-surge-after-hours-today/cZRvizgR4zI",
+      "matched_known_original_urls": 0,
+      "fresh_validated_matches": 0
+    }
+  ],
+  "elapsed_seconds": 27.054,
+  "complete": true
+}

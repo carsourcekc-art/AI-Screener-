@@ -1,0 +1,421 @@
+# Continue here — completed keyless testing, October 12, 2026
+
+Repository: **thedukeryan/AI-Screener-**, main. Local session checkout: `/workspace/scratch/995d37e572d9/AI-Screener-` (partial checkout without local git metadata). Do not assume scratch survives. Durable GitHub reports/evidence are the authority. These October 12 filenames refer to the Chicago session even though tests/save crossed October 13 UTC.
+
+Mike's latest request was to actually test non-API options with multiple agents, preserve all suggestions, list what works/does not, choose components worth adding, and create a backup. **That diagnostic work is complete. Production integration and full daily coverage are not complete.** No new key or paid service was required. No source account was created and no API key should be pasted into chat or committed.
+
+## Read these before taking action
+
+1. `docs/KEYLESS_SOURCE_RESULTS_2026-10-12.md`: current comparison, exact outcomes, integration decisions, limitations and evidence links.
+2. `docs/CONTINUATION_BACKUP_2026-10-12.txt`: this core handoff plus full comparison, current source shortlist and individual-field list, for recovery without reading chat.
+3. `docs/NEWS_SOURCE_SHORTLIST_2026-10-12.md`: preserves every supplied name, corrected links, keyed-source research, plugin results and unresolved candidates.
+4. `docs/COMPLETION_GAME_PLAN_2026-10-12.md` and `docs/DAILY_RUN_SAFEGUARDS_PLAN_2026-10-12.md`: concrete remaining implementation/acceptance requirements.
+5. `docs/FIELD_LIST_PLAIN_2026-10-12.md` and `docs/INDIVIDUAL_FIELD_AUDIT_2026-10-12.md`: exact individual fields, current process, missing/conditional status and suggested repairs. All 362 saved schema columns are in audit evidence; 109 main/diagnostic rows and 100 optional helpers are separately listed. Fifty primary problem rows are not a claim all others work.
+6. `docs/AI_SCREENER_HANDOFF.md`, `docs/CONVERSATION_SETUP.md`, current field queue and accepted-field locks: operating rules and prior implementation history. Latest section supersedes older missing-field assertions.
+
+## What actually worked
+
+- Direct SEC Form 4: eight real candidates tested. GRC and NGVT complete with previously verified XML; ADX and ATII checked no filings. All 30 GRC/NGVT required documents independently parsed, with purchase/sale counts, shares and values matching. FCEL resumes reused five saved documents and added three, proving incremental progress but not completion. No SEC 403/429 in this test.
+- BeautifulSoup/original publisher metadata: five known pages, four fresh dates and one correctly rejected stale story. Generic legal-suffix identity repair checked offline for St. Joe. Original publication must belong to the actual fetched article; dateModified is not datePublished.
+- Verified issuer pages: reachable investor pages; Anixa primary press index had ten dated links, latest October 5 (no observed fresh release in the window).
+- Current PRNewswire and GlobeNewswire public feeds parse. Each latest 20-item page matched zero of the prior 30-company sample; their value is shared low-cost discovery and future rolling accumulation, not demonstrated broad four-day coverage.
+- Optional article extractors: Open News fetched five known controls; newspaper3k fetched/parsed three; Crawl4AI built-in HTTP strategy fetched two after using the runtime's normal proxy configuration. These extractors require known original URLs and independent identity/date checks.
+- edgartools parsed one real cached Form 4 correctly after one controlled reporter metadata request. Useful second parser; hidden network calls need limits.
+- Proxy statements provided dated group ownership evidence; they did not establish a compatible current percentage denominator.
+
+## Concrete failures and unfinished tests
+
+- Google wrappers returned discovery records but zero complete automatically verified original URL/date stories. pygooglenews: four of six raw-feed successes, repeated GET defect. GNews Python: one of six returned only a quote page, four timeouts and one error. Open News: eight of ten had raw records, zero resolved originals.
+- Decoder import/function/parser mismatches were followed through, not merely noted. Compatible selectolax restored execution; five real links across agents still failed from timeout/302 without required metadata. No endless repair loop.
+- DDGS issuer discovery had mostly wrong/old/relative-date results. Different exact-headline plus publisher-site fallback tried three queries; all hit eight-second deadlines.
+- Saurav hosted endpoint failed; raw GitHub dataset successfully checked, newest May 2022. Exclude this dataset from current daily news.
+- OpenInsider: three actual public routes 502. Failed in this runner, not a universal outage claim.
+- LYTS Form 4 amendment history blocked complete aggregation. FCEL/STGW/VIR cold histories remained partial at 20-second issuer limits. Partial totals stay missing.
+- Crawl4AI browser mode: actual call blocked by missing browser; one installation failed corrupted/truncated downloads. Browser collection not validated. HTTP mode did work.
+- newspaper4k: install/import attempted, first missing dependency repaired, second missing dependency stopped. Not fully live-tested.
+- Exact long Google topic RSS: accessible 46 records but zero sample-company matches. Not core company discovery.
+- Newscatcher: 4,505-entry catalog read, current Globe endpoint worked, old URLs/package path not validated unchanged. **Personal use is allowed**; reliability is why unchanged deployment is not recommended.
+- lite.cnn.com and individual news-please/fundus/news-crawler/news-crawl packages were not tested. Do not mark them rejected or pretend every listed service got a live test.
+
+The five detailed agent reports, eight diagnostic Python harnesses, seven evidence JSON files and candidate fixture are saved with the comparison. Original shared four fresh article controls were reused across agents; do not multiply them into coverage. Counts measure separate discovery/extraction/history stages. Per-agent pacing was not globally serialized team traffic, and DDGS internals are opaque.
+
+## Production state, already implemented changes and proof limits
+
+- Last inspected canonical evening file remained October 9 with two rows, ADX/ASG. No new full October 12 evening or morning snapshot was found at these inspections. Latest green morning jobs arrived outside their collection window and did not collect. Reused/skipped files are not fresh-run success.
+- Separate older 241-row full validation was collected October 11 for October 9, before later fixes. It is used for candidate membership and diagnosis, not strictly historical fundamentals/backtesting. Backup fixture `diagnostics/fixtures/keyless_candidates_2026-10-12.json` stores membership and archived inputs with this warning. It is not a new production file.
+- Old 241-row field baseline: first-news coverage 5/241; second and third 4/241; digest absent. Insider Ownership and Institutional Ownership 161/241 but scope/accuracy unresolved. Transaction percentage absent. Eight transaction aggregates had seven checked-zero rows; latest-person fields absent. Earlier 223 invalid XML cases were before the parser repair, not current measured failure counts.
+- SEC XML/timezone collision and strict provenance NaN serialization repaired in commit `0f9e65a661733e531264dd812410d0b9cae07bc2`. Existing SEC header gate was already adequate; latest keyless test confirms this sample did not fail for missing headers.
+- Daily-first Yahoo/detail pacing implemented in `0e3ab4a1910626118a3a3aa4911cde9fe0f3d023`. All current price candidates remain eligible. Stable 500-symbol SHA256 research cohort is only extra detailed research; it does not force the daily screener to repeat the same 500 stocks. Broad price/archive universe remains approximately 4,900. Historical backtest enrichment is lower priority.
+- Policy replay reduced 4,877 detail tasks to 840, preserving 380 price candidates, all 241 final members and available price data. Local 604 tests plus 31 subtests and eight frozen prompts passed. GitHub two-symbol actual Yahoo probe had zero rate errors, max two in-flight starts and one-second spacing. Full new daily runtime/coverage remains unvalidated.
+- Field/source audit saved at `7a4758066be62d78c33658e274d9b53593bd37a5`; clarification/source links at `91d446f8fff19a4aa5838656f799d8dc0981c2fd`; initial bounded-test checkpoint at `f237068c19f606138ccc7d34a0312da2e3f312f4`. Final delivery commit is the commit containing this file; identify it from GitHub history, do not hardcode a guessed self-SHA.
+- Accepted ratio, price, share, float, growth and technical fields stay accepted with recorded exceptions. Trades closed/unused; Institutional Transactions precision deprioritized. Do not reopen these for cosmetic Finviz differences. Preserve all eight frozen strategies, missing-input behavior, morning/evening separation and immutable snapshots.
+- Prior seven-session strategy return discussion was a tiny equal-weight open-to-close/no-cost sample, not a robust performance finding; this phase did not recheck it. Coverage or green CI does not prove investment performance.
+
+## Next implementation plan using separate agents
+
+1. **Reliability agent:** shared source budget/deadline supervisor, actual progress counters, heartbeat every 30 seconds/live line 60 seconds, process-group termination, request caps, explicit stop reasons and durable checkpoints. Fix error-versus-no-match reporting before increasing source volume. Keep optional failures missing, reserve time for saving. Review analyst-action false zeros, unavailable-news false flags, earnings-revision missing-side zeros and fiscal-date mislabeling without altering frozen rules.
+2. **News adapter agent:** maintained HTTP/feedparser/BeautifulSoup, verified issuer endpoint registry and press HTML indexes, current wire feeds into persistent four-day ledger. One bounded Google adapter only if original publisher links are recoverable; don’t add multiple wrappers as independent sources. Story fields: issuer/ticker/title/publisher/original URL/original publication/first observed/source/status. Canonical URL deduplication and exact timezone-aware cutoff. Keep up to three newest distinct valid stories; expired stories removed; cached stories never suppress a check for new adverse news.
+3. **Insider agent:** separate durable 180-day catch-up queue, complete manifests, original/amendment family validation, raw XML retention and current acceptance timestamps. Start ten-minute chunks/100 actual HTTP attempts/two issuer workers, globally paced across workers. Warm daily path processes only new documents. No partial totals or inferred zero ownership. Compatible dated insider ownership and shares are a separate denominator workstream; dated proxy groups are not silent replacements for the used percentage field.
+4. **Independent validation agent:** use the same 30–50 actual company sample, fixed window and known-current/stale/wrong-company controls; classify searched/no-news, blocked, partial and unchecked separately. Independently reconcile at least ten complete insider histories, including amendments. Count unique incremental verified issuer articles, not raw headlines. Scale to 150, then all current candidates. Root integrates and reviews non-overlapping files.
+5. **Acceptance:** meaningful hang/rate-limit/crash-resume/corrupt-cache/expired-date/wrong-issuer/save-conflict checks, existing regression and frozen-prompt checks, isolated full filtered-list GitHub run, then three genuinely new scheduled sessions with coverage/runtime/source-error records. This request’s finished diagnostic backup does not need to wait three days; the daily reliability claim does.
+
+Controls: warning after 120 seconds without task progress, terminate at 180 unless a finite visible cooldown is active. Child call wall limits; one diagnosed retry maximum; stages share total deadline. Proposed warm target 120 minutes including five-minute save reserve, outer 130/workflow 150 only after measured validation. These are proposed production limits, not deployed or measured guarantees. Cold broad research/history work belongs in separate bounded jobs. Keep evidence under diagnostics/docs to avoid production scripts-path triggers.
+
+## All suggestions remain in scope
+
+Earlier model responses (Copilot, Google web, Grok, Gemini, Perplexity, Bing, Deepseek, Muse, Meta, Glade) suggested slowing Yahoo, batching price pulls, screening before optional research, caching, ticker plus company queries, shared public feeds, direct SEC XML, bulk current/daily filing indexes, edgartools, public insider screeners and selected summaries. Preserve useful approaches but do not adopt unverified quota/unlimited-access claims or claim the five-success pattern proved rate limits. Real latest tests identify link/date, cold-history and amendment problems too.
+
+Mike's complete API/library list, corrected links and advertised quotas is attached in the text backup and maintained in NEWS_SOURCE_SHORTLIST. Current vendor keys have not been tested: FreeNewsAPI.io, Massive/Polygon, Eulerpool keyed API, Exa, gnews.io, NewsData.io, TheNewsAPI, Currents, Marketaux, NewsRank, NewsAPI.org, NewsAPI.ai, commercial NewsCatcher, Webz.io, InsightSentry, Sentimentick. Finnhub, Alpha Vantage, API Ninjas and Alpaca are earlier suggestions, not proven new integrations. Alpaca is not selected and credentials are not assumed. GNews API allows personal-use free plan per prior docs; it is distinct from GNews Python. Commercial NewsCatcher is distinct from its open-source catalog.
+
+Unresolved names: Headlinefeed.dev readable docs, Peixe.io identity/access, Oruk.ai current speech service versus older news descriptions, Juhe first-news-api entitlement. Corrected RealtyAPI spelling and firat→first links are retained. public-apis/public-apis and free-news-api/news-crawlers are directories, not news coverage services. Do not lose or overstate them.
+
+Earlier insider alternatives Form4API, XOOMAR, Equibles, Tracefour, FilingPulse, stockdata.dev, Earnings Feed and Insidewell are retained but their actual account entitlements, six-month completeness and precise definitions remain unverified. OpenInsider now has actual failed access evidence. Direct SEC is the tested baseline.
+
+Earlier connected-tool experiments: TipRanks useful articles/SEC links but wrong-company tags; The Fly dated events with selected registration link rather than original article; Bigdata bounded empty sample; Financial Datasets account zero credits; GDELT returned 429 and requested five-second spacing. They are optional complements, not demonstrated daily sources. GitHub Python cannot directly call ChatGPT connector tools. A plugin-search→GitHub bridge is a separate actor/workflow that must be built, source-verified and allowed to fail without stopping daily collection. Never treat plugin access in chat as deployed Python integration.
+
+If keyless combination still leaves major verified discovery gaps, test one direct-link API on the same sample. Preferred previously documented free candidates are FreeNewsAPI.io/Massive; Eulerpool/Exa later. Add securely through GitHub Actions secrets, never chat. Keys are not prerequisites for implementing the working keyless components.
+
+## Reproduction and continuity safeguards
+
+Saved scripts contain actual executed calls, but use isolated scratch dependency paths. Read their reports, recreate clean dependency versions, and adapt input paths before rerunning. Some read the prior validation CSV; the membership fixture is not automatically wired into them. Verified warm insider seed XML was not uploaded; cold behavior must be measured if that cache is gone. Do not promise the 3–4 second warm-history times on a fresh checkout.
+
+All saved evidence JSON parsed and eight new Python harnesses compiled. Live tests ran installed APIs and original public pages/XML; these are not mocked-success claims. No full copyrighted article text or credentials are included. Supplemental evidence limitations and bounded repairs remain visible. Do not repeat completed source research or relaunch a failed search loop merely because a conversation changed.
+
+After every finished task, save code, evidence, status and next step to GitHub; use an expected-SHA/non-force main update and preserve concurrent work. Read back saved files. Update this handoff and source registry together. Give short progress updates while work runs. If a source is persistently blocked, save the concrete reason and continue the independent tasks.
+
+
+===== COMPLETE TEST COMPARISON =====
+
+# Keyless news and insider results — October 12, 2026
+
+Five agents installed libraries, made bounded public-source requests, parsed actual articles and filings, and saved failures as well as successes. These are completed diagnostic tests. **No new source combination, rolling news ledger or production watchdog was deployed in this phase.** The full filtered universe and repeated daily reliability have not yet been established.
+
+Start here after an interruption: [CONTINUATION_BACKUP_2026-10-12.txt](CONTINUATION_BACKUP_2026-10-12.txt). Complete source inventory, including keyed options: [NEWS_SOURCE_SHORTLIST_2026-10-12.md](NEWS_SOURCE_SHORTLIST_2026-10-12.md). Individual fields: [FIELD_LIST_PLAIN_2026-10-12.md](FIELD_LIST_PLAIN_2026-10-12.md).
+
+## News: works, partly works, and fails in this environment
+
+| Option | Actual test result | Decision for the screener |
+|---|---|---|
+| [BeautifulSoup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/) with maintained HTTP/feedparser | Five known publisher pages loaded; all five original publication dates recovered. Four fresh controls and one stale rejection. Initial St. Joe name match needed generic legal-suffix normalization, checked offline. | **Add lightweight date, canonical URL and issuer verification.** Selected controls establish extraction capability, not discovery coverage. Require metadata attached to the correct article. |
+| Verified issuer investor/press-release pages | Vir, Anixa and Keros investor pages and Stagwell homepage reached; bounded inspection found no RSS. Anixa press index supplied ten dated release links, newest October 5, outside the frozen window. | **Add verified issuer page/feed registry and HTML index adapters.** Useful primary-source route; original article date still needs checking. No feed found is not proof no feed exists. |
+| [PRNewswire](https://www.prnewswire.com/) public feed | Twenty current items parsed; zero matches in the prior 30-company sample. Latest page covered about 84 minutes. | **Keep shared discovery, add rolling storage.** One latest page is not a four-day search. No incremental company coverage demonstrated here. |
+| [GlobeNewswire](https://www.globenewswire.com/) current public feed | Twenty current items parsed; zero sample matches. Current endpoint worked although old newscatcher catalog endpoints had failed. | **Keep shared discovery with rolling storage and current endpoints.** Do not reject the publisher because an old URL failed. |
+| [Open News](https://github.com/alphap365/open-news), open-news-api 1.0.4 | Actual installation succeeded. Ten company searches completed, eight returned 20 raw records; zero automatically resolved original URLs. Article extraction succeeded on five known controls, four fresh. Its publication fallback incorrectly accepts dateModified. | **Optional extractor for known resolved URLs. Do not adopt whole discovery pipeline unchanged.** Independent original-date gate and finite worker are mandatory. |
+| [pygooglenews](https://github.com/kotartemiy/pygooglenews) 0.1.3 | Installed and executed. Four of six paired companies returned 61 raw RSS items; one error and one timeout. Zero complete automatic publisher URL/date records. Shipped parser repeats the same GET. | **Do not add unchanged.** Google discovery remains useful through one controlled adapter. Raw feed hits are not finished news. |
+| [GNews Python library](https://github.com/ranahaani/GNews) 0.8.3 | Installed and executed. One of six returned a quote page; four ten-second timeouts and one explicit network error. Zero completed eligible articles. | **Do not add unchanged.** This is different from the keyed gnews.io API, which was not tested. Browser URL resolution remains untested. |
+| googlenewsdecoder 0.2.1 | Function-name/parser incompatibilities diagnosed and repaired with selectolax 0.4.12. Five real links across the two agents still failed: timeouts or Google 302 responses without required attributes. | **Not a dependable daily resolver here.** Preserve repair findings, but a successful import was not a successful link resolution. |
+| DuckDuckGo through Open News/DDGS | Five of six company-tier operations completed, with mostly irrelevant/stale/ambiguous results; one eight-second timeout. Different fallback using three exact headline plus publisher-site queries timed out three times. | **Do not rely on it in the daily path yet.** Concrete bounded attempts failed to supply verified original links. Not a universal service failure. |
+| [Newscatcher open-source package](https://github.com/kotartemiy/newscatcher) | Read its 4,505-entry SQLite source catalog. Earlier old endpoints failed; refreshed GlobeNewswire endpoint parsed successfully. Original package was not demonstrated end-to-end. | **Use catalog ideas, refresh URLs, prefer maintained parser.** Personal use is allowed; reliability and compatibility are the concerns. Commercial NewsCatcher API is separate and untested. |
+| [newspaper3k](https://github.com/codelucas/newspaper) 0.2.8 | Actually downloaded/parsed three pages; 3,667–4,978 readable body characters. Built-in publication date was missing on all three. Independent HTML metadata recovered two fresh and one stale date. | **Optional body fallback after identity/date validation.** Headlines and links need not wait for body extraction. It is not a stock-news search source. |
+| [Crawl4AI](https://github.com/unclecode/crawl4ai) 0.9.4, HTTP strategy | Installed and called. Initial HTTP transport missed normal environment proxy; explicitly passing that existing configuration succeeded on two pages. Approximately 14,000 markdown characters each, with navigation. | **Working optional extraction alternative.** Compare clean-body quality and runtime before adding dependency. No proxy rotation or access-control bypass was used. |
+| Crawl4AI browser strategy | Actual call found no Chromium. One bounded browser installation failed with invalid/truncated ZIP downloads. | **Browser execution not validated in this environment.** Test setup separately on GitHub only if a needed issuer page requires it. Do not label the library universally broken. |
+| newspaper4k 0.9.6 | Installation attempted; missing requests repaired once, then import stopped on missing tldextract. | **Not fully tested.** Do not count as working or reject as broken. Lower priority because other extractors already worked. |
+| [SauravKanchan/NewsAPI](https://github.com/SauravKanchan/NewsAPI) dataset | Hosted endpoint 502. Follow-through using raw GitHub data loaded 64 records; newest May 5, 2022. | **Exclude this observed dataset from current news.** Stale content is a decisive failure for this purpose; reusable code is separate. |
+| Exact long Google topic RSS link from Reddit | Recovered correct news.google.com/rss/topics URL and parsed 46 records; zero sample-company matches. | **Not a core issuer-news source.** Access works, useful incremental coverage not demonstrated. Exact URL preserved in shortlist and feed evidence. |
+| Eulerpool public RSS, earlier same-day probe | Two valid empty RSS responses. | **No useful stories in those probes.** Keyed ticker API remains documentation-reviewed, not live-tested. |
+| lite.cnn.com | Retained from user list; no substantive source test in this phase. | **Not tested**, not rejected. Single publisher and lower priority for small-company discovery. |
+| news-please, fundus, news-crawler and news-crawl from free-news-api/news-crawlers | Directory/repository suggestions retained; individual crawler installations not performed. | **Not tested.** Extraction tools do not independently solve issuer discovery. Avoid an indefinite install loop when lighter extractors already work. |
+
+The same known fresh VIR, NGVT, KROS and JOE articles were reused by several agents to compare extraction. They represent **four distinct controls**, not additive new coverage. Google-based wrappers share one source; they are not three independent providers. Neither these controls nor raw search counts establish an automatic 300-company solution.
+
+## Insider transactions and ownership
+
+| Option | Actual test result | Decision for the screener |
+|---|---|---|
+| [Direct SEC submissions and Form 4 XML](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | Eight actual candidates tested. GRC/NGVT complete from verified warm XML; ADX/ATII checked no filings; LYTS amendment blocker; FCEL/STGW/VIR cold partial at 20-second issuer limits. Four of eight histories complete, two with actual sale activity. All 30 required GRC/NGVT documents independently reconciled; counts, shares and values agreed. | **Keep primary and add bounded durable catch-up.** This sample is not an expected 50% universe rate. Preserve partial documents but do not publish partial totals as complete. |
+| SEC cache resume | FCEL first pass saved five documents; next bounded pass reused all five and saved three more. Still incomplete. | **Add background queue/checkpoints.** This is demonstrated progress across passes, not a completed history. |
+| [edgartools](https://github.com/dgunning/edgartools) 5.62.0 | Installed in a bounded isolated setup; actual GRC XML parsed correctly for 5,153 shares at $77.62. An initial offline call tried a hidden reporter lookup; one controlled identified SEC request enabled success. | **Useful independent validation/parser candidate.** Cache and gate hidden network calls. Full history and amendments not tested with this library. |
+| [OpenInsider](http://openinsider.com/) public pages | Three actual routes returned 502; no usable transactions or filing links. | **No daily dependency yet.** Access failed here; no numerical comparison was possible. |
+| Primary SEC proxy ownership tables | GRC: dated 11.6% group ownership as of February 1. NGVT: dated below 1% active group as of March 2, roughly 1% including departed officer. Full NGVT document recheck found the table missed by first 2 MB fetch. | **Useful dated evidence, not safe current denominator replacement.** Scope, exercisable awards, date and listed-security shares must align. Insider Transactions % Est remains unresolved. |
+| SEC daily/current bulk indexes, 8-K/exhibit news | Preserved proposed approach; no new end-to-end bulk ingestion or 8-K classifier was tested in this phase. | **Implementation candidates, not completed fixes.** Daily index timing and reporter-versus-issuer CIK require care. |
+
+Thirty-seven network attempts in the SEC work, no network retries, no SEC 403/429. Existing headers were adequate in this sample. Failure diagnosis is **incomplete cold history, deadlines, amendments and ownership scope**, not a demonstrated missing-header problem. A compliant header and slower calls alone will not fill the percentage field.
+
+## Combination worth implementing next
+
+1. News: maintained HTTP/feedparser/BeautifulSoup verification; verified issuer feeds and press indexes; shared current wire feeds accumulated in a rolling ledger. Use titles, original publisher links and verified original publication first. Keep one controlled Google discovery adapter only when it can supply a verifiable original URL; do not let repeated decoder failures consume the whole run.
+2. Optional summaries: newspaper3k or bounded Open News extraction for already accepted stories. Crawl4AI HTTP is a tested alternative, but no need to add every overlapping extractor. Summarize only initial candidate union and material alerts.
+3. Insiders: direct SEC immutable documents, pending accession manifests, complete 180-day history and bounded catch-up; daily work processes only new eligible documents. Independently validate amendments and compatible ownership before releasing the percentage input.
+4. Compare this combination on 30–50 actual companies, then 150 and the full filtered list. This phase establishes valuable components; **it does not yet establish a winning complete coverage combination**. If original-link gaps persist, test one direct-link keyed candidate rather than repeat failed wrapper searches.
+
+## Tests, safeguards and reproducibility
+
+- Frozen cutoff: `2026-10-12T23:54:12.944591+00:00`; news lower cutoff: `2026-10-08T23:54:12.944591+00:00`. Work crossed midnight UTC, still October 12 Chicago session. Insider window: 180 days. No historical output was rewritten with current discoveries.
+- Five independent diagnostic agents, eight Python harnesses, seven evidence JSON files, five detailed reports. Each source stage had finite request/operation limits and actual wall deadlines. Hung workers were terminated; results checkpointed. Decoder and transport repairs remained bounded and recorded.
+- Spacing was per agent, not a globally serialized Google team benchmark. Open News/DDGS internal HTTP counts are opaque. Do not pool all agents into an invented total request count or independent-company denominator.
+- The feed agent disclosed seven supplemental outcomes reconstructed from completed tool output after metadata overwrite; do not invent their missing per-request headers/times.
+- Saved harnesses are research diagnostics. Recreate isolated dependency environments and read each report before rerunning. Some use scratch paths and the earlier 241-row artifact; the preserved candidate fixture is membership/reference only. Insider warm timings require verified seed XML that is not included here; a cold checkout will be slower. Fixture is not automatically consumed by every harness.
+- Production safeguards are still a separate implementation task: heartbeat, actual progress, process-group kill, stage/shared deadlines, request caps, limited retries, durable checkpoints and time reserved for saving. See [DAILY_RUN_SAFEGUARDS_PLAN_2026-10-12.md](DAILY_RUN_SAFEGUARDS_PLAN_2026-10-12.md).
+
+## Evidence and owners
+
+| Agent work | Report | Saved evidence |
+|---|---|---|
+| Open News, decoder repair, exact-title fallback | [Open News tests](KEYLESS_OPEN_NEWS_TEST_2026-10-12.md) | [Primary](evidence/keyless_open_news_test_2026-10-12.json), [repair](evidence/keyless_open_news_repair_test_2026-10-12.json), [different fallback](evidence/keyless_open_news_title_fallback_2026-10-12.json) |
+| pygooglenews/GNews/decoder | [Google library tests](KEYLESS_GOOGLE_LIBRARY_TEST_2026-10-12.md) | [JSON](evidence/keyless_google_library_test_2026-10-12.json) |
+| Issuers, wire feeds, catalog and dates | [Feed/extraction tests](KEYLESS_FEED_EXTRACTION_TEST_2026-10-12.md) | [JSON](evidence/keyless_feed_extraction_test_2026-10-12.json) |
+| Direct filings, resume, edgartools, ownership | [Insider tests](KEYLESS_INSIDER_SOURCE_TEST_2026-10-12.md) | [JSON](evidence/keyless_insider_source_test_2026-10-12.json) |
+| newspaper3k and Crawl4AI actual APIs | [Crawler tests](KEYLESS_CRAWLER_TOOLS_TEST_2026-10-12.md) | [JSON](evidence/keyless_crawler_tools_test_2026-10-12.json) |
+
+The master table supersedes local earlier agent statements of “not tested” for newspaper3k and Crawl4AI. Agent reports retain original chronology. Keyed vendor quotas are prior documentation findings, not keyless live results; no account, secret or subscription was needed or created for this phase.
+
+
+===== FULL SOURCE INVENTORY AND EARLIER SUGGESTIONS =====
+
+# Current source status after actual keyless tests — October 12, 2026
+
+The following source rows now include executed tests, not only documentation. Read [KEYLESS_SOURCE_RESULTS_2026-10-12.md](KEYLESS_SOURCE_RESULTS_2026-10-12.md) for source-by-source outcomes and all evidence. It supersedes historical follow-up language saying Open News, Google topic RSS, Crawl4AI or newspaper3k were not tested. Five agents completed bounded installs, calls and follow-through repairs. Retain original earlier probes and vendor quota research below; none of the keyed vendors received a new live account test in this phase.
+
+Recommended next combination: maintained issuer/date verifier, verified issuer pages and current wire feeds with rolling storage; direct SEC complete-history catch-up. Optional body extraction works. Google discovery has an unresolved original-link bottleneck; repeated wrappers are not independent sources. Newscatcher personal use is allowed; its refreshed catalog concept is useful. Final automated coverage and daily reliability are still pending. Complete standalone recovery: [CONTINUATION_BACKUP_2026-10-12.txt](CONTINUATION_BACKUP_2026-10-12.txt).
+
+# News source shortlist and continuity record — 2026-10-12
+
+## Decision
+
+This review broadens the earlier investigation; it does not deploy a replacement collector. Keep the current candidate-first collection policy, four-day rolling window, three headline slots, SEC history work, and headline-first/selected-summary plan. Prioritize free Google News RSS, verified issuer/wire feeds, and bounded tests of FreeNewsAPI.io and Massive news. Eulerpool is still a candidate, but its public RSS returned an empty channel in this probe. Use Exa for selected gaps if access is obtained.
+
+API quotas below were checked against provider pages on October 12, 2026. They are advertised allowances, not measured uptime or coverage. No account, API key, paid subscription, or new scheduled job was created. Distinguish source documentation review from successful live collection.
+
+## Small live access probe
+
+Six companies from the earlier 241-row full validation sample: GRC, NGVT, JOE, VIR, STGW, UNFI. These are sample companies, not a new production shortlist. Probe cutoff: 2026-10-12 20:58 UTC; exact four-day lower bound: 2026-10-08 20:58 UTC.
+
+| Source | Result | Meaning |
+|---|---|---|
+| Google News RSS company-name searches | HTTP200 for all six; 5/4/1/12/9/7 results, 38 total | Search access works on a small sample. These counts are discovery results, not verified articles. |
+| Eulerpool public RSS | HTTP200, valid RSS channel, zero items; second format check also zero RSS items/Atom entries | The public feed did not provide usable stories in these two checks. This does not test the keyed ticker API. |
+| SauravKanchan business/US JSON feed | HTTP502 | One endpoint attempt failed; no universal outage conclusion. |
+
+Google examples demonstrate why raw counts overstate coverage:
+- GRC includes a Graham Corporation quote page and a competitor list.
+- JOE's only sampled result is a stock quote/history page.
+- STGW includes a MediaPost story labeled October 6, although RSS says October 9. The publisher's October 6 edition confirms it is older than the window.
+- NGVT's Simply Wall St article has an October 9 date and an issuer-specific headline; the original publisher URL was recovered with web search. This is a dated company commentary candidate, not a newly verified primary catalyst.
+- The initial probe retained Google redirect URLs. Publisher URL resolution and full item relevance checking are pending; no 6/6 usable-news coverage claim.
+
+Evidence: [news_source_landscape_probe_2026-10-12.json](evidence/news_source_landscape_probe_2026-10-12.json).
+
+Publisher checks:
+https://www.mediapost.com/publications/mediaposts-agency-daily/edition/2026/10/06/
+https://www.mediapost.com/publications/article/418500/sable-ai-is-a-gamechanger-that-should-be-embraced.html?edition=144053
+https://simplywall.st/stocks/us/materials/nyse-ngvt/ingevity/news/ingevity-ngvt-just-gave-investors-something-to-think-about
+
+## Sources worth testing
+
+| Option | Verified offer or role | Fit / next step |
+|---|---|---|
+| Google News RSS / pygooglenews | Actual 0.1.3 install and six paired company calls: four raw-feed successes, repeated GET, zero automatically completed original URL/date articles. | Keep one bounded Google discovery adapter; do not add unchanged wrapper. See KEYLESS_GOOGLE_LIBRARY_TEST_2026-10-12.md. |
+| GNews Python library | Actual 0.8.3 install/calls: one quote result from six, four timeouts, one error; zero eligible complete articles. | Not daily-ready unchanged. This is not the gnews.io API. Browser resolution untested. https://github.com/ranahaani/GNews |
+| Issuer investor-relations feeds, GlobeNewswire, PRNewswire | Already partly integrated, two shared feeds and limited issuer discovery. | Expand reuse of verified feed endpoints; primary releases remain high priority. Business Wire is a source candidate, not a newly validated feed. |
+| FreeNewsAPI.io | Advertises 5,000 requests/day, 2 requests/second, no paid tiers, publication filters and original URLs via details endpoint; key required. | Strong new API pilot candidate by allowance. Small-cap coverage, publication accuracy and source quality untested. |
+| Massive / Polygon stock news | Official news docs include free Stocks Basic, hourly updates, two years of news, ticker/date filters, up to 1,000 results/page and pagination. | Strong financial-news candidate. Test actual account entitlement and bulk-page coverage; do not assume a few pages cover all companies. |
+| Eulerpool | Official news page advertises 100,000 free requests/month, keyed ticker news and public RSS. | Keyed ticker API still worth testing; public RSS was empty in this probe. Own-use access and headline redistribution are separately described by provider. |
+| Exa | Official pricing: $10 recurring monthly credits plus onboarding bonus; Fast/Auto search $7/1,000 requests before extra content/results. News/date search documented. | Gap filler rather than 300 individual searches daily. At this rate, $10 covers about 1,428 basic searches; content or other search modes change cost. |
+| TheNewsAPI.com | Free 100 requests/day, three articles/request, real-time and historical data; Basic $19/month, 2,500/day, 25 articles/request. | Free gap filler; paid option within prior $30 budget if measured coverage justifies it. Key required; no live test. |
+| Currents | Own pricing currently says 250 free requests/day, recent history; paid Builder $69/month. | Possible general-news backup; below 300 one-company daily queries before pagination. Comparison blogs conflict (600/1,000); use current own pricing. |
+| NewsData.io | Provider says 200 credits/day, up to ten articles/credit, 12-hour free delay. | Delayed backup, not primary fresh catalyst source. Key required; allowance does not prove 2,000 relevant stock stories. |
+| NewsRank | 1,000 free credits/month; search/list calls cost two credits, article detail five. | Limited selected gaps; 500 searches/month before other calls. Entity matching may help; stock coverage untested. |
+
+Primary references:
+- https://github.com/kotartemiy/pygooglenews
+- https://github.com/ranahaani/GNews
+- https://freenewsapi.io/ ; https://www.freenewsapi.io/docs/
+- https://massive.com/docs/rest/stocks/news
+- https://eulerpool.com/news-agency
+- https://exa.ai/pricing ; https://exa.ai/blog/best-free-news-apis
+- https://www.thenewsapi.com/pricing ; https://www.thenewsapi.com/documentation
+- https://currentsapi.services/en/product/price
+- https://newsdata.io/blog/top-free-news-apis/
+- https://newsrank.ai/pricing ; https://newsrank.ai/docs/getting-started
+
+## Other user suggestions retained
+
+| Option | Review status and decision |
+|---|---|
+| Open-source newscatcher | Personal use allowed. Read 4,505-entry source catalog; old endpoints/package path unreliable; refreshed current Globe endpoint parsed. | Use refreshed registry ideas and maintained parser, not unchanged dependency. See KEYLESS_FEED_EXTRACTION_TEST_2026-10-12.md. https://github.com/kotartemiy/newscatcher |
+| Commercial NewsCatcher / free-docs.newscatcherapi.com | Old free documentation host failed to load. Current docs describe sales/trial access for News API, and initial free credits for web search. No verified permanently free quota adequate for this project. https://www.newscatcherapi.com/docs/home ; https://www.newscatcherapi.com/pricing |
+| Crawl4AI | Actual 0.9.4 install/API test: HTTP strategy worked on two original pages after normal runtime proxy configuration. Browser call attempted; bounded Chromium installation failed corrupt downloads. | Optional HTTP extractor; browser not validated here. See KEYLESS_CRAWLER_TOOLS_TEST_2026-10-12.md. https://github.com/unclecode/crawl4ai |
+| BeautifulSoup | Actual five original publisher page tests recovered original publication dates, four fresh/one stale. Generic identity normalization checked offline. | Add lightweight original-date/canonical/issuer verifier; not an independent news provider. https://www.crummy.com/software/BeautifulSoup/bs4/doc/ |
+| newspaper3k | Actual 0.2.8 downloads/parses: three of three pages with readable body; built-in date absent all three. | Optional body fallback with independent date gate. See KEYLESS_CRAWLER_TOOLS_TEST_2026-10-12.md. https://github.com/codelucas/newspaper |
+| free-news-api/news-crawlers | Comparison of news-please, fundus, news-crawler, news-crawl and newspaper4k, rather than a guaranteed live free service. https://github.com/free-news-api/news-crawlers |
+| SauravKanchan/NewsAPI | Hosted endpoint 502; raw GitHub follow-through loaded 64 records newest May 5, 2022. | Exclude observed stale dataset from current news; code concept separate. https://github.com/SauravKanchan/NewsAPI |
+| public-apis/public-apis | Directory of services, useful for discovery, not a single provider or a coverage guarantee. https://github.com/public-apis/public-apis |
+| GNews API (gnews.io) | Official pricing/docs verified:100 requests/day, up to10 articles/request,12-hour delay and30-day archive. Free plan explicitly allows noncommercial projects, so Mike's personal-use case is not rejected for commercial restrictions. Keep as a dated-news backup candidate; no live keyed calls yet. Different service from GNews Python RSS wrapper. https://gnews.io/pricing ; https://docs.gnews.io/ |
+| NewsAPI.org | Free100/day, 24-hour delay, development/testing only including restriction outside development. Preserve earlier rejection as daily production source. https://newsapi.org/pricing |
+| NewsAPI.ai | Different service from NewsAPI.org. Own page offers2,000 initial searches, then paid; not recurring unlimited access. https://newsapi.ai/plans |
+| InsightSentry | Pricing lists news under $15/month plan. Free news entitlement was not established; do not infer it from general free-plan marketing. https://insightsentry.com/payment |
+| Sentimentick | Free dashboard, up to three ticker lookups/day; REST API listed on Developer $49/month, above prior budget. https://www.sentimentick.com/ |
+| Webz.io | Current news/search product pages reviewed; recurring free access adequate for this workload not established. Retain for later rather than promise it is free. https://webz.io/products/news-search-api/ |
+| oruk.ai | Current official site is a speech-understanding API, conflicting with older third-party news descriptions. No verified current news endpoint. https://oruk.ai/ |
+| Headlinefeed.dev | Site title resolves to Headliners, but readable pricing/docs were unavailable. Unverified; not rejected permanently. https://headlinefeed.dev/ |
+| Peixe.io | Page inaccessible in this retrieval; current product/quota not verified. https://peixe.io/ |
+| Juhe first-news-api | Corrected apparent typo firat→first. Directory page loaded but did not expose usable news endpoint or quota. https://freeapis.juheapi.com/apis/first-news-api |
+| lite.cnn.com | Single publisher lightweight site, not a broad ticker API; source access here unverified. Can be optional article extraction, lower priority for small caps. |
+| Open News Python library | Actually installed/executed open-news-api 1.0.4. Ten searches, eight with raw results, zero automatic original URLs. Five known articles extracted; independent date gate needed because library accepts dateModified. | Optional bounded extraction only. Decoder repaired then failed on real links; exact-headline DDGS fallback three timeouts. https://github.com/alphap365/open-news ; https://pypi.org/project/open-news-api/ |
+| Long Google RSS topic link | Corrected news.google.com/rss/topics link actually parsed: 46 records, zero sample-company matches. | Accessible, not core issuer coverage. Exact URL: https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx1YlY4U0FtVnVHZ0pWVXlnQVAB?hl=en-US&gl=US&ceid=US:en . |
+| Exa / RealtyAPI comparison posts | Read both. Useful leads, not final authority for another provider's quota or plan. RealtyAPI appears to be the intended spelling of realityapi.io. https://exa.ai/blog/best-free-news-apis ; https://www.realtyapi.io/blog/free-news-apis |
+
+## Earlier options remain in scope
+
+Read [NEWS_AND_INSIDER_SOURCE_PILOT_2026-10-12.md](NEWS_AND_INSIDER_SOURCE_PILOT_2026-10-12.md), which records live connected-tool findings and preserves the original implementation plan.
+
+- TipRanks: usable issuer news and SEC links, but wrong-company tags; verify each result.
+- The Fly: dated headlines, but limited fresh sample coverage and no canonical article URL in selected event.
+- Bigdata: bounded sample returned no articles; no universal coverage conclusion.
+- Financial Datasets: connected account zero credits.
+- Marketaux: financial news,100 free requests/day and three articles/request; Basic$29/month. No live account test.
+- Finnhub, Alpha Vantage: keep as backups where actual key entitlement/coverage is verified. Earlier Alpha Vantage run reported request errors; do not claim upgrading a dependency solves them.
+- GDELT: prior live429 instructed five-second spacing; retain as experimental discovery, not unlimited dependable access.
+- Yahoo: pacing implemented, still optional news fallback; no additional Yahoo news changes here.
+- SEC Form4: existing parser bug repaired; complete six-month history and amendment handling still required for strategy input. Four-day news window does not replace the six-month insider window.
+- SEC8-K/exhibit releases: primary material-event news fallback; not all filings are catalysts and not all catalysts generate filings.
+- Alpaca: suggested by other models; not selected in this review and no existing credentials assumed.
+- Form4API, XOOMAR, Equibles, Tracefour, FilingPulse, stockdata.dev, Earnings Feed, Insidewell and OpenInsider: earlier suggested alternatives retained but current quotas/full six-month completeness not verified. Direct SEC remains the authoritative baseline.
+
+## Next bounded implementation and acceptance checks
+
+1. Build an isolated30–50 issuer pilot using actual filtered names, including small caps and quiet companies. Preserve production outputs and frozen prompt rules.
+2. Start with paced Google RSS plus known issuer/wire endpoints. Add FreeNewsAPI.io, Massive and keyed Eulerpool adapters only with available secure keys; use Exa for gaps.
+3. Measure: successfully searched companies; verified dated issuer articles; distinct publisher URLs; wrong-company/quote-page/old-date rejection; request failures and elapsed time. Report searched-with-no-news separately from blocked/not-searched.
+4. Persist individual stories with issuer,ticker,title,publisher,original URL,actual publish time,discovery time and provider. Use last-four-days relative to snapshot cutoff; keep three distinct newest valid stories.
+5. Continue checking for new material stories even when valid articles are cached. Never relabel refreshed quote pages or rediscovery times as new publication.
+6. Fetch article text only for possible picks or needed date/source verification; brief factual summaries after collection. General feed batching is useful but needs pagination and matching; one global page is not complete coverage.
+7. Keep separate SEC background catch-up to complete six months, then incrementally process new Form4 documents. Validate transaction codes and full-window completeness before publishing the existing estimate.
+8. Treat the automatic ChatGPT-plugin→GitHub handoff as separate work. It is still not deployed; ordinary GitHub Python cannot directly call ChatGPT connector tools.
+
+## Continuity
+
+This document is the master source shortlist. Update each candidate to documentation-reviewed, live-tested, integrated, validated or rejected with dated evidence. The earlier pilot, Yahoo policy and insider repairs remain valid separate records. Future conversations should read this file and the handoff before repeating research. No new source is marked production-ready solely from a blog, stars, quota, or this small probe.
+
+## Follow-up verification and links — October12,18:31 Chicago request
+
+User asked whether every suggestion had been researched deeply. Accurate answer: all names were retained in the registry; many primary documentation pages were read; only selected sources received live tests. Several uncertain names/links were left unresolved rather than fully traced. This was not a completed live comparison of every listed provider.
+
+Follow-up corrected two gaps: Open News package now identified, and the long Google RSS topic URL recovered from https://www.reddit.com/r/learnpython/comments/1k48um9/any_free_api_for_getting_news/ . GNews personal-use eligibility/100daily×10results allowance checked directly in current pricing and docs. Open News is worth a next keyless test before making vendor keys a blanket prerequisite for further news work. No API account/key was created and no Open News live test is claimed.
+
+Headlinefeed's site title resolves but its readable docs/plan still not verified; Peixe remains unidentified as a news service; Oruk's current speech site conflicts with older news descriptions. These are unresolved findings, not proof the user's intended links/products are unusable. Corrected spelling RealtyAPI (rather than realityapi) and Juhe first-news-api (rather than firat) were already reviewed.
+
+Primary links for API accounts: https://freenewsapi.io/ ; https://massive.com/ ; https://gnews.io/ ; https://newsdata.io/ ; https://www.thenewsapi.com/ ; https://newsrank.ai/developers ; https://eulerpool.com/news-agency ; https://exa.ai/ ; https://www.marketaux.com/ ; https://newsapi.org/ ; https://newsapi.ai/ ; https://www.newscatcherapi.com/ ; https://webz.io/ ; https://insightsentry.com/ ; https://www.sentimentick.com/ . Account sites alone do not establish a successful live source test.
+
+
+===== EXACT INDIVIDUAL FIELD LIST =====
+
+# Individual field list in plain language — October 12, 2026
+
+Each row below is one field. The full technical audit preserves exact saved column names and longer evidence: [INDIVIDUAL_FIELD_AUDIT_2026-10-12.md](INDIVIDUAL_FIELD_AUDIT_2026-10-12.md).
+
+These are availability figures from the last meaningful 241-stock full validation sample for October 9, collected October 11, before later fixes. They are not current daily coverage. The committed production file remains two October 9 stocks; no morning file was found. A filled value is not necessarily accurate. Six event flags can say false when news failed. Seven insider totals are verified no-filings zeros, not seven recovered trade histories.
+
+This list also includes accepted fields with source gaps and fields that can legitimately be blank. It does not label every row broken or reopen accepted calculations. Internal optional helper columns are individually listed in the full audit appendix.
+
+| Individual field | Available in sample | Current process or limitation | Suggestion |
+|---|---|---|---|
+| News Time | 5/241 (2.1%) | Yahoo news/search plus two shared press-release feeds and bounded company-feed discovery; display time of newest accepted story. | Add validated Google News news feed and company feeds, retain dated articles across runs, and test keyed sources only after keys are configured. |
+| News Title | 5/241 (2.1%) | Stores newest dated, company-matched headline. | Use persistent four-day article history; check actual company, original publication time and useful article link. |
+| News Title 2 | 4/241 (1.7%) | Stores second newest accepted headline; blank is valid when fewer than two exist. | Keep two real stories when available; never force three articles for every stock. |
+| News Title 3 | 4/241 (1.7%) | Stores third newest accepted headline; blank is valid when fewer than three exist. | Keep three real stories when available and remove expired stories. |
+| News link | 5/241 (2.1%) | Link paired with first headline. | Verify publisher link or clearly identify aggregator link; reject quote pages and unrelated companies. |
+| News link 2 | 4/241 (1.7%) | Link paired with second headline. | Store together with headline and date; preserve identity when slots move. |
+| News link 3 | 4/241 (1.7%) | Link paired with third headline. | Store together with headline and date; preserve identity when slots move. |
+| News publication time | 5/241 (2.1%) | Publication timestamp paired with first headline. | Use original publication time, not feed retrieval time; normalize time zones. |
+| News publication time 2 | 4/241 (1.7%) | Publication timestamp paired with second headline. | Apply the same four-day cutoff when reusing saved stories. |
+| News publication time 3 | 4/241 (1.7%) | Publication timestamp paired with third headline. | Apply the same four-day cutoff when reusing saved stories. |
+| News Count over 24 hours | 5/241 (2.1%) | Counts accepted stories in the preceding twenty-four hours; missing for failed or incomplete empty sources. | Retain unknown on source failure; report observed count without claiming whole-web completeness. |
+| News Count Lookback | 5/241 (2.1%) | Counts accepted stories in the news window. | Measure correctly matched recent stories after deduplication; a stored count is not total market coverage. |
+| Offering/Dilution Flag | 241/241 (100.0%) stored; availability not assured | Keyword detection from fetched headlines; defaults false even when news cannot be fetched. | Require readable news availability beside this flag; check primary offering filings and article evidence before treating false as cleared. |
+| Food and Drug Administration or clinical Flag | 241/241 (100.0%) stored; availability not assured | Keyword detection from fetched headlines; defaults false on missing news. | Check dated issuer releases and material filings; unavailable news means unknown, not no clinical event. |
+| Earnings/Guidance Flag | 241/241 (100.0%) stored; availability not assured | Keyword detection from fetched headlines; defaults false on missing news. | Check dated issuer results and guidance releases; keep evidence and source status. |
+| Merger or acquisition Flag | 241/241 (100.0%) stored; availability not assured | Keyword detection from fetched headlines; defaults false on missing news. | Check acquisition and merger releases or material filings; preserve evidence. |
+| Contract/Partnership Flag | 241/241 (100.0%) stored; availability not assured | Keyword detection from fetched headlines; defaults false on missing news. | Add primary company releases; reject unrelated-company matches. |
+| Analyst News Flag | 241/241 (100.0%) stored; availability not assured | Keyword detection from fetched headlines; all sample rows were false. | Treat unavailable news as unverified and cross-check analyst-action records when present. |
+| Catalyst Flags | 2/241 (0.8%) | Text list of detected event flags; empty when none detected or news failed. | Report unknown separately from a successfully checked empty event list. |
+| Daily Digest | 0/241 (0.0%) | Gemini summarizes supplied dated evidence; all five eligible requests in the historical sample failed with service error503. | Summarize only initial potential picks and material alerts after reliable headline collection; use bounded retries and explicit failure. |
+| Stored news evidence | 5/241 with stories;236 empty arrays | Dated linked evidence for summaries; only five arrays contain stories,236 are empty. | Populate from validated article history; do not confuse an empty serialized array with available news. |
+| Daily summary status | 241/241 (100.0%) | Status distinguishes news absence/failure from summary failure;138 source failures,98 partial no-match,5 summary service failures. | Retain clear status; fresh full run must prove summary success, not only code tests. |
+| News Status | 241/241 (100.0%) | Historical sample:138 failed sources,98 partial no-match and5 partial with evidence. | Keep separate failed, partly checked, checked-empty and evidence-found states; avoid presenting missing news as no news. |
+| Insider Ownership | 161/241 (66.8%) | Yahoo insider-held percentage;161 values. Saved comparison106/283 within half a percentage point was insufficient. | Preserve current values while testing dated actual insider holdings and matching listed-share denominator; do not use nonfloat complement. |
+| Institutional Ownership | 161/241 (66.8%) | Yahoo institutional-held percentage;161 values. Saved comparison23/283 within half a percentage point was insufficient. | Test complete dated holdings with consistent share basis; do not substitute another poorly matching aggregate. |
+| Insider Transactions percentage estimate | 0/241 (0.0%) | Existing estimate from verified180-day purchases and sales (including open-market or private transactions) and implied insider share base; no sample value. Used by frozen strategyV3R18-0213. | Complete six-month filing history in a separate resumable job, preserve existing estimate definition, and validate class/share denominator before releasing values. |
+| Insider Transactions percentage calculation basis | 0/241 (0.0%) | Explanation of the insider estimate calculation or why its denominator is unavailable; historical sample had no explanation. | Save the factual calculation basis and any missing-denominator explanation even when the numeric estimate remains unknown. |
+| Latest Insider Transaction Date | 0/241 (0.0%) | Latest qualifying transaction date from complete checked history; legitimate blank when no qualifying trade exists. | Repair access/history completeness, then report actual transaction date; do not replace with filing date. |
+| Latest Insider Transaction Type | 0/241 (0.0%) | Latest qualifying purchase or sale (including open-market or private transactions) from checked history. | Read actual transaction code and retain no-trade blank when appropriate. |
+| Latest Insider Name | 0/241 (0.0%) | Name of reporting insider for latest qualifying trade. | Read reporting-owner identity from verified filing; check latest-trade linkage. |
+| Latest Insider Relation | 0/241 (0.0%) | Director, officer or beneficial-owner role for latest qualifying trade. | Read reporting-owner relationship; keep unknown role missing. |
+| Insider Activity Flag | 241/241 (100.0%) | 223 invalid filing document histories,11 unresolved amended histories,7 checked no-filing histories in historical sample. | Retain explicit access, parse, incomplete and amendment status; prove the saved parser fix in a fresh full run. |
+| Insider Source | 7/241 (2.9%) | Only7 fully checked no-filing histories had a source label. | Release checked-source labels only with verified history, or separately label attempted source and failed result. |
+| Institutional Transactions percentage estimate | 0/241 (0.0%) | Yahoo dated listed-holder sample estimate;240 source failures and1 no listed data. Historical accuracy poor; no frozen strategy uses it. | Retain the field and missing status; prioritize news and used insider estimate. Reopen only for a verified complete source or strategy need. |
+| Institutional Transactions Report Date | 0/241 (0.0%) | Report date of eligible holder sample; missing because sample requests failed. | Populate only from coherent actual report dates, never retrieval time. |
+| Institutional Transactions Holder Count | 0/241 (0.0%) | Count of eligible holders in same-date sample. | Keep missing when source fails; do not turn failed fetch into zero holders. |
+| Analyst Actions over 30 days | 180/241 (74.7%) | Yahoo upgrades/downgrades counted over thirty days. Code initializes zero and catches request errors, so some zeros may represent failure. | Distinguish checked-empty from failed requests; return unknown on failure and retain per-field source status. |
+| Earnings per share Revisions over 30 days Net | 150/241 (62.2%) | Yahoo next-quarter upward minus downward revisions over thirty days; missing one side currently becomes zero if the other exists. | Require known or explicitly verified-zero values for both directions; report incomplete source separately. |
+| Earnings per share Fiscal Period End | 153/241 (63.5%) | Earnings-history report-date index is assigned to this field; it may be announcement date rather than fiscal quarter end. | Verify provider date meaning; use actual fiscal period end or clearly mark its date basis without silently changing frozen values. |
+| Revenue Estimate Next quarter | 160/241 (66.4%) | Yahoo next-quarter revenue consensus;160 populated, including17 numeric zeros. | Validate genuine zero consensus versus missing provider response; preserve reporting period and estimate date. |
+| Trades | 0/241 (0.0%) | Daily trade count unavailable; no current frozen strategy uses it. | Keep column without invented counts; resume only for a clearly defined strategy need. |
+| Sales Growth Quarter Over Quarter | 143/241 (59.3%) | Yahoo revenueGrowth plus selected financial fallback;143 values. Legacy header may describe quarterly year-over-year growth. | Verify actual comparable fiscal periods and label basis; calculate from dated primary revenue facts when suitable. |
+| Insider Buy Count over 180 days | 7/241 (2.9%); all 7 are checked zeros | Counts verified non-derivative Table I purchase transaction lines in the 180-day window, including open-market or private purchases. Seven historical values are checked zeros. | Run a resumable six-month catch-up job with cached filing documents; publish counts only after complete checked history and shares/value only when their inputs… |
+| Insider Sell Count over 180 days | 7/241 (2.9%); all 7 are checked zeros | Counts verified non-derivative Table I sale transaction lines in the 180-day window, including open-market or private sales. Seven historical values are checked zeros. | Run a resumable six-month catch-up job with cached filing documents; publish counts only after complete checked history and shares/value only when their inputs… |
+| Insider Purchased shares over 180 days | 7/241 (2.9%); all 7 are checked zeros | Verified Securities and Exchange Commission purchase/sale transaction lines over180days;7 sample values are checked zeros, not recovered trading histories. | Run a resumable six-month catch-up job with cached filing documents; publish counts only after complete checked history and shares/value only when their inputs… |
+| Insider Sold shares over 180 days | 7/241 (2.9%); all 7 are checked zeros | Verified Securities and Exchange Commission purchase/sale transaction lines over180days;7 sample values are checked zeros, not recovered trading histories. | Run a resumable six-month catch-up job with cached filing documents; publish counts only after complete checked history and shares/value only when their inputs… |
+| Insider Net shares over 180 days | 7/241 (2.9%); all 7 are checked zeros | Verified Securities and Exchange Commission purchase/sale transaction lines over180days;7 sample values are checked zeros, not recovered trading histories. | Run a resumable six-month catch-up job with cached filing documents; publish counts only after complete checked history and shares/value only when their inputs… |
+| Insider Purchase value over 180 days | 7/241 (2.9%); all 7 are checked zeros | Verified Securities and Exchange Commission purchase/sale transaction lines over180days;7 sample values are checked zeros, not recovered trading histories. | Run a resumable six-month catch-up job with cached filing documents; publish counts only after complete checked history and shares/value only when their inputs… |
+| Insider Sale value over 180 days | 7/241 (2.9%); all 7 are checked zeros | Verified Securities and Exchange Commission purchase/sale transaction lines over180days;7 sample values are checked zeros, not recovered trading histories. | Run a resumable six-month catch-up job with cached filing documents; publish counts only after complete checked history and shares/value only when their inputs… |
+| Insider Net value over 180 days | 7/241 (2.9%); all 7 are checked zeros | Verified Securities and Exchange Commission purchase/sale transaction lines over180days;7 sample values are checked zeros, not recovered trading histories. | Run a resumable six-month catch-up job with cached filing documents; publish counts only after complete checked history and shares/value only when their inputs… |
+| 200-Day Simple Moving Average | 238/241 (98.8%) | Derived from existing completed daily price history. Newly listed companies may lack the required number of sessions. | Keep missing when history is too short; check provider gaps separately without requesting impossible pre-listing history. |
+| Analyst Count | 150/241 (62.2%) | Yahoo analyst estimates and price targets; upside uses mean target divided by stock price. | Distinguish company with no coverage from failed fetch; validate same dated target sample before calculating upside. |
+| Analyst Recommendation | 225/241 (93.4%) | Existing accepted provider calculation and missing-value fallbacks. | Check source availability in a fresh run; preserve accepted values and documented exceptions. |
+| Analyst Target High | 151/241 (62.7%) | Yahoo analyst estimates and price targets; upside uses mean target divided by stock price. | Distinguish company with no coverage from failed fetch; validate same dated target sample before calculating upside. |
+| Analyst Target Low | 151/241 (62.7%) | Yahoo analyst estimates and price targets; upside uses mean target divided by stock price. | Distinguish company with no coverage from failed fetch; validate same dated target sample before calculating upside. |
+| Analyst Target Mean | 151/241 (62.7%) | Yahoo analyst estimates and price targets; upside uses mean target divided by stock price. | Distinguish company with no coverage from failed fetch; validate same dated target sample before calculating upside. |
+| Analyst Target Upside | 151/241 (62.7%) | Yahoo analyst estimates and price targets; upside uses mean target divided by stock price. | Distinguish company with no coverage from failed fetch; validate same dated target sample before calculating upside. |
+| Company Website | 160/241 (66.4%) | Yahoo company website;160 sample values. Existing retry reuses a website already returned with selected-company data. | Cache verified investor-relations/company-feed endpoints and reuse them; validate official company before adding discovered URLs. |
+| Country | 161/241 (66.8%) | Yahoo headquarters country missing after failed company bundle; listing/foreign-company checks are separate. | Use verified issuer metadata when needed; do not infer country solely from exchange. |
+| Current Ratio | 159/241 (66.0%) | Yahoo financial information with existing selected-company enrichment where supported. | Use source-specific failure status and dated primary financial fallback where practical; validate actual definitions before promoting a replacement. |
+| Days to Earnings | 236/241 (97.9%) | Yahoo calendar/history with selected-company retry and existing earnings-calendar fallback. | Validate dated upcoming/report dates and record genuinely unavailable schedules; calculate days only from a real date. |
+| Earnings per share (trailing twelve months) | 160/241 (66.4%) | Yahoo financial information with existing selected-company enrichment where supported. | Use source-specific failure status and dated primary financial fallback where practical; validate actual definitions before promoting a replacement. |
+| Earnings per share Actual Last Report | 153/241 (63.5%) | Yahoo reported-earnings history; accepted surprise field may be recovered elsewhere without these helper inputs. | Keep same-report actual and estimate inputs with dates; recover missing source data without altering accepted surprise values. |
+| Earnings per share Estimate Last Report | 152/241 (63.1%) | Yahoo reported-earnings history; accepted surprise field may be recovered elsewhere without these helper inputs. | Keep same-report actual and estimate inputs with dates; recover missing source data without altering accepted surprise values. |
+| Earnings per share Growth Quarter Over Quarter | 202/241 (83.8%) | Existing accepted provider calculation and missing-value fallbacks. | Check source availability in a fresh run; preserve accepted values and documented exceptions. |
+| Earnings per share Growth This Year | 226/241 (93.8%) | Existing accepted provider calculation and missing-value fallbacks. | Check source availability in a fresh run; preserve accepted values and documented exceptions. |
+| Earnings per share Next quarter | 228/241 (94.6%) | Existing accepted provider calculation and missing-value fallbacks. | Check source availability in a fresh run; preserve accepted values and documented exceptions. |
+| Earnings per share Surprise | 229/241 (95.0%) | Existing accepted provider calculation and missing-value fallbacks. | Check source availability in a fresh run; preserve accepted values and documented exceptions. |
+| Enterprise value divided by earnings before interest, taxes, depreciation and amortization | 219/241 (90.9%) | Existing accepted provider calculation and missing-value fallbacks. | Check source availability in a fresh run; preserve accepted values and documented exceptions. |
+| Earnings Date | 236/241 (97.9%) | Yahoo calendar/history with selected-company retry and existing earnings-calendar fallback. | Validate dated upcoming/report dates and record genuinely unavailable schedules; calculate days only from a real date. |
+| Enterprise Value | 160/241 (66.4%) | Yahoo financial information with existing selected-company enrichment where supported. | Use source-specific failure status and dated primary financial fallback where practical; validate actual definitions before promoting a replacement. |
+| Publicly tradable shares percentage | 238/241 (98.8%) | Listed-security float divided by matched outstanding shares;3 missing sample values. | Preserve accepted basis and impossible-value guards; check source availability on next fresh file. |
+| Float Is Approximate | 180/241 (74.7%) | Provider flag indicating whether a float approximation was used. | Associate flag with actual float source; missing flag is not proof float itself is unavailable. |
+| Forward price divided by earnings | 150/241 (62.2%) | Yahoo financial inputs; blank can be valid with no usable earnings estimate, nonpositive earnings or unavailable/unsuitable equity. | First separate valid undefined values from failed requests; recover only meaningful dated inputs. Never force zero or an invented ratio. |
+| Free Cash Flow | 151/241 (62.7%) | Yahoo financial data with existing selected-company or primary filing fallbacks where supported. | Use dated primary filing facts for suitable missing inputs; keep consistent fiscal periods and debt/cash definitions. |
+| Fundamental Error | 61/241 (25.3%) | 61 sample rows explicitly report Yahoo rate limits; blank means no recorded bundle error. | Retain failed-request reporting; a blank diagnostic is not a missing financial field. |
+| Fundamental Reference Price | 161/241 (66.8%) | Price returned in Yahoo company-information response; not the independently collected daily closing price. | Keep missing where company bundle fails; never replace it with a different-date price when reconciling financial values. |
+| Gross Margin | 234/241 (97.1%) | Existing accepted provider calculation and missing-value fallbacks. | Check source availability in a fresh run; preserve accepted values and documented exceptions. |
+| Long-term debt divided by equity | 217/241 (90.0%) | Retained provider ratio with dated validated fallback where eligible. Quick230/241; long-term217/241; total146/241. | Check fresh-run integration and recover eligible missing source inputs; do not repeat passed accuracy studies or fill undefined ratios. |
+| Last Earnings Report Date | 233/241 (96.7%) | Yahoo calendar/history with selected-company retry and existing earnings-calendar fallback. | Validate dated upcoming/report dates and record genuinely unavailable schedules; calculate days only from a real date. |
+| Latest Analyst Action | 59/241 (24.5%) | Yahoo analyst upgrades/downgrades in the preceding thirty days; blank is correct when no qualifying action exists. | Record checked-empty versus request failure and preserve actual dated analyst evidence; do not require an action for every company. |
+| Latest Analyst Action Date | 59/241 (24.5%) | Yahoo analyst upgrades/downgrades in the preceding thirty days; blank is correct when no qualifying action exists. | Record checked-empty versus request failure and preserve actual dated analyst evidence; do not require an action for every company. |
+| Latest Analyst Firm | 59/241 (24.5%) | Yahoo analyst upgrades/downgrades in the preceding thirty days; blank is correct when no qualifying action exists. | Record checked-empty versus request failure and preserve actual dated analyst evidence; do not require an action for every company. |
+| Latest Securities and Exchange Commission Filing Date | 91/241 (37.8%) | Most recent Securities and Exchange Commission filing metadata from the primary submissions bundle;91 sample companies had that bundle. | Keep filing metadata when the bundle is checked; separately identify unavailable source and ensure an actual dated filing link. |
+| Latest Securities and Exchange Commission Filing Form | 91/241 (37.8%) | Most recent Securities and Exchange Commission filing metadata from the primary submissions bundle;91 sample companies had that bundle. | Keep filing metadata when the bundle is checked; separately identify unavailable source and ensure an actual dated filing link. |
+| Latest Securities and Exchange Commission filing link | 91/241 (37.8%) | Most recent Securities and Exchange Commission filing metadata from the primary submissions bundle;91 sample companies had that bundle. | Keep filing metadata when the bundle is checked; separately identify unavailable source and ensure an actual dated filing link. |
+| Maximum Drawdown (over 126 trading days) | 239/241 (99.2%) | Derived from existing completed daily price history. Newly listed companies may lack the required number of sessions. | Keep missing when history is too short; check provider gaps separately without requesting impossible pre-listing history. |
+| Operating Cash Flow | 157/241 (65.1%) | Yahoo financial data with existing selected-company or primary filing fallbacks where supported. | Use dated primary filing facts for suitable missing inputs; keep consistent fiscal periods and debt/cash definitions. |
+| Operating Margin | 238/241 (98.8%) | Existing accepted provider calculation and missing-value fallbacks. | Check source availability in a fresh run; preserve accepted values and documented exceptions. |
+| Price divided by earnings | 91/241 (37.8%) | Yahoo financial inputs; blank can be valid with no usable earnings estimate, nonpositive earnings or unavailable/unsuitable equity. | First separate valid undefined values from failed requests; recover only meaningful dated inputs. Never force zero or an invented ratio. |
+| Performance (4 Hours) | 230/241 (95.4%) | Uses completed five-minute bars inside the target trading session;11 sample values rejected for unusable window/bar inputs. | Retain rejection guards; test fresh-run bar availability. Different valid four-hour windows need not match another provider. |
+| Performance (Half Year) | 239/241 (99.2%) | Computed from existing daily price history using the accepted definition. | Keep missing when required completed history is unavailable; do not manufacture pre-listing prices. |
+| Performance (year to date) | 238/241 (98.8%) | Computed from existing daily price history using the accepted definition. | Keep missing when required completed history is unavailable; do not manufacture pre-listing prices. |
+| Performance (Year) | 237/241 (98.3%) | Computed from existing daily price history using the accepted definition. | Keep missing when required completed history is unavailable; do not manufacture pre-listing prices. |
+| Price divided by book value | 159/241 (66.0%) | Yahoo financial inputs; blank can be valid with no usable earnings estimate, nonpositive earnings or unavailable/unsuitable equity. | First separate valid undefined values from failed requests; recover only meaningful dated inputs. Never force zero or an invented ratio. |
+| Price divided by sales | 151/241 (62.7%) | Yahoo financial information with existing selected-company enrichment where supported. | Use source-specific failure status and dated primary financial fallback where practical; validate actual definitions before promoting a replacement. |
+| Profit Margin | 161/241 (66.8%) | Yahoo financial information with existing selected-company enrichment where supported. | Use source-specific failure status and dated primary financial fallback where practical; validate actual definitions before promoting a replacement. |
+| Quick Ratio | 230/241 (95.4%) | Retained provider ratio with dated validated fallback where eligible. Quick230/241; long-term217/241; total146/241. | Check fresh-run integration and recover eligible missing source inputs; do not repeat passed accuracy studies or fill undefined ratios. |
+| Return on Assets | 158/241 (65.6%) | Yahoo financial information with existing selected-company enrichment where supported. | Use source-specific failure status and dated primary financial fallback where practical; validate actual definitions before promoting a replacement. |
+| Return on Equity | 149/241 (61.8%) | Yahoo financial inputs; blank can be valid with no usable earnings estimate, nonpositive earnings or unavailable/unsuitable equity. | First separate valid undefined values from failed requests; recover only meaningful dated inputs. Never force zero or an invented ratio. |
+| Revenue Surprise % | 215/241 (89.2%) | Existing accepted provider calculation and missing-value fallbacks. | Check source availability in a fresh run; preserve accepted values and documented exceptions. |
+| Revenue Surprise Actual | 215/241 (89.2%) | TradingView reported revenue versus consensus for the same earnings report;215 sample values support the accepted surprise percentage. | Preserve same-report actual, estimate and date as evidence; do not add current consensus to an older report. |
+| Revenue Surprise Date | 215/241 (89.2%) | TradingView reported revenue versus consensus for the same earnings report;215 sample values support the accepted surprise percentage. | Preserve same-report actual, estimate and date as evidence; do not add current consensus to an older report. |
+| Revenue Surprise Estimate | 215/241 (89.2%) | TradingView reported revenue versus consensus for the same earnings report;215 sample values support the accepted surprise percentage. | Preserve same-report actual, estimate and date as evidence; do not add current consensus to an older report. |
+| Sales | 224/241 (92.9%) | Yahoo financial data with existing selected-company or primary filing fallbacks where supported. | Use dated primary filing facts for suitable missing inputs; keep consistent fiscal periods and debt/cash definitions. |
+| Security Name | 232/241 (96.3%) | Exchange listing metadata;232 names. | Keep separate from verified company identity; recover from listing source when needed for reliable news matching. |
+| Total Cash | 239/241 (99.2%) | Yahoo financial data with existing selected-company or primary filing fallbacks where supported. | Use dated primary filing facts for suitable missing inputs; keep consistent fiscal periods and debt/cash definitions. |
+| Total Debt | 214/241 (88.8%) | Yahoo financial data with existing selected-company or primary filing fallbacks where supported. | Use dated primary filing facts for suitable missing inputs; keep consistent fiscal periods and debt/cash definitions. |
+| Total debt divided by equity | 146/241 (60.6%) | Retained provider ratio with dated validated fallback where eligible. Quick230/241; long-term217/241; total146/241. | Check fresh-run integration and recover eligible missing source inputs; do not repeat passed accuracy studies or fill undefined ratios. |

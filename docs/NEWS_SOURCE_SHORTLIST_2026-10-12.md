@@ -1,3 +1,9 @@
+# Current source status after actual keyless tests — October 12, 2026
+
+The following source rows now include executed tests, not only documentation. Read [KEYLESS_SOURCE_RESULTS_2026-10-12.md](KEYLESS_SOURCE_RESULTS_2026-10-12.md) for source-by-source outcomes and all evidence. It supersedes historical follow-up language saying Open News, Google topic RSS, Crawl4AI or newspaper3k were not tested. Five agents completed bounded installs, calls and follow-through repairs. Retain original earlier probes and vendor quota research below; none of the keyed vendors received a new live account test in this phase.
+
+Recommended next combination: maintained issuer/date verifier, verified issuer pages and current wire feeds with rolling storage; direct SEC complete-history catch-up. Optional body extraction works. Google discovery has an unresolved original-link bottleneck; repeated wrappers are not independent sources. Newscatcher personal use is allowed; its refreshed catalog concept is useful. Final automated coverage and daily reliability are still pending. Complete standalone recovery: [CONTINUATION_BACKUP_2026-10-12.txt](CONTINUATION_BACKUP_2026-10-12.txt).
+
 # News source shortlist and continuity record — 2026-10-12
 
 ## Decision
@@ -34,8 +40,8 @@ https://simplywall.st/stocks/us/materials/nyse-ngvt/ingevity/news/ingevity-ngvt-
 
 | Option | Verified offer or role | Fit / next step |
 |---|---|---|
-| Google News RSS / pygooglenews | Free unofficial RSS search; pygooglenews wraps it and supports date/search helpers. Author notes blocking risk. | First keyless discovery candidate; pace requests, reject quote pages, verify original dates and publisher URLs. Avoid treating multiple wrappers as independent sources. |
-| GNews Python library | ranahaani/GNews also searches Google RSS; docs include optional publisher URL resolution. | Alternative wrapper to evaluate for compatibility and link resolution. Different from paid gnews.io service. Library not installed/tested here. |
+| Google News RSS / pygooglenews | Actual 0.1.3 install and six paired company calls: four raw-feed successes, repeated GET, zero automatically completed original URL/date articles. | Keep one bounded Google discovery adapter; do not add unchanged wrapper. See KEYLESS_GOOGLE_LIBRARY_TEST_2026-10-12.md. |
+| GNews Python library | Actual 0.8.3 install/calls: one quote result from six, four timeouts, one error; zero eligible complete articles. | Not daily-ready unchanged. This is not the gnews.io API. Browser resolution untested. https://github.com/ranahaani/GNews |
 | Issuer investor-relations feeds, GlobeNewswire, PRNewswire | Already partly integrated, two shared feeds and limited issuer discovery. | Expand reuse of verified feed endpoints; primary releases remain high priority. Business Wire is a source candidate, not a newly validated feed. |
 | FreeNewsAPI.io | Advertises 5,000 requests/day, 2 requests/second, no paid tiers, publication filters and original URLs via details endpoint; key required. | Strong new API pilot candidate by allowance. Small-cap coverage, publication accuracy and source quality untested. |
 | Massive / Polygon stock news | Official news docs include free Stocks Basic, hourly updates, two years of news, ticker/date filters, up to 1,000 results/page and pagination. | Strong financial-news candidate. Test actual account entitlement and bulk-page coverage; do not assume a few pages cover all companies. |
@@ -62,13 +68,13 @@ Primary references:
 
 | Option | Review status and decision |
 |---|---|
-| Open-source newscatcher | Personal use is not prohibited. Collects publisher feeds, separate from commercial API. Author's production warning concerns reliability. Bounded pilot attempted normal installation, compatibility adaptation and five catalog endpoints; none added usable sample coverage. An outdated catalog URL failure is not a whole-provider failure. See NEWS_COMBINATION_PILOT_2026-10-12.md. https://github.com/kotartemiy/newscatcher |
+| Open-source newscatcher | Personal use allowed. Read 4,505-entry source catalog; old endpoints/package path unreliable; refreshed current Globe endpoint parsed. | Use refreshed registry ideas and maintained parser, not unchanged dependency. See KEYLESS_FEED_EXTRACTION_TEST_2026-10-12.md. https://github.com/kotartemiy/newscatcher |
 | Commercial NewsCatcher / free-docs.newscatcherapi.com | Old free documentation host failed to load. Current docs describe sales/trial access for News API, and initial free credits for web search. No verified permanently free quota adequate for this project. https://www.newscatcherapi.com/docs/home ; https://www.newscatcherapi.com/pricing |
-| Crawl4AI | Open-source crawler/extractor. Useful to retrieve selected known issuer/article pages, not independently a complete stock-news index. Repo reviewed; installation not tested. https://github.com/unclecode/crawl4ai |
-| BeautifulSoup | HTML/XML parsing tool; good for simple issuer pages once URLs are known. Not a news provider. https://www.crummy.com/software/BeautifulSoup/bs4/doc/ |
-| newspaper3k | Article text/metadata extractor, not comprehensive ticker discovery. Installation/date extraction reliability still needs testing. https://github.com/codelucas/newspaper |
+| Crawl4AI | Actual 0.9.4 install/API test: HTTP strategy worked on two original pages after normal runtime proxy configuration. Browser call attempted; bounded Chromium installation failed corrupt downloads. | Optional HTTP extractor; browser not validated here. See KEYLESS_CRAWLER_TOOLS_TEST_2026-10-12.md. https://github.com/unclecode/crawl4ai |
+| BeautifulSoup | Actual five original publisher page tests recovered original publication dates, four fresh/one stale. Generic identity normalization checked offline. | Add lightweight original-date/canonical/issuer verifier; not an independent news provider. https://www.crummy.com/software/BeautifulSoup/bs4/doc/ |
+| newspaper3k | Actual 0.2.8 downloads/parses: three of three pages with readable body; built-in date absent all three. | Optional body fallback with independent date gate. See KEYLESS_CRAWLER_TOOLS_TEST_2026-10-12.md. https://github.com/codelucas/newspaper |
 | free-news-api/news-crawlers | Comparison of news-please, fundus, news-crawler, news-crawl and newspaper4k, rather than a guaranteed live free service. https://github.com/free-news-api/news-crawlers |
-| SauravKanchan/NewsAPI | Static periodically refreshed source/category files; README says no arbitrary news queries. Access probe failed with502. Lower priority for company coverage. https://github.com/SauravKanchan/NewsAPI |
+| SauravKanchan/NewsAPI | Hosted endpoint 502; raw GitHub follow-through loaded 64 records newest May 5, 2022. | Exclude observed stale dataset from current news; code concept separate. https://github.com/SauravKanchan/NewsAPI |
 | public-apis/public-apis | Directory of services, useful for discovery, not a single provider or a coverage guarantee. https://github.com/public-apis/public-apis |
 | GNews API (gnews.io) | Official pricing/docs verified:100 requests/day, up to10 articles/request,12-hour delay and30-day archive. Free plan explicitly allows noncommercial projects, so Mike's personal-use case is not rejected for commercial restrictions. Keep as a dated-news backup candidate; no live keyed calls yet. Different service from GNews Python RSS wrapper. https://gnews.io/pricing ; https://docs.gnews.io/ |
 | NewsAPI.org | Free100/day, 24-hour delay, development/testing only including restriction outside development. Preserve earlier rejection as daily production source. https://newsapi.org/pricing |
@@ -81,8 +87,8 @@ Primary references:
 | Peixe.io | Page inaccessible in this retrieval; current product/quota not verified. https://peixe.io/ |
 | Juhe first-news-api | Corrected apparent typo firat→first. Directory page loaded but did not expose usable news endpoint or quota. https://freeapis.juheapi.com/apis/first-news-api |
 | lite.cnn.com | Single publisher lightweight site, not a broad ticker API; source access here unverified. Can be optional article extraction, lower priority for small caps. |
-| Open News Python library | Identified in follow-up name search: alphap365/open-news, PyPI open-news-api. Project documents DuckDuckGo news, Google RSS search, feed discovery, article extraction, deduplication and publisher-source attribution. Primary repo/PyPI reviewed; not installed or live-tested here. Worth a bounded keyless original-link/date pilot. Earlier unresolved label was incomplete research. https://github.com/alphap365/open-news ; https://pypi.org/project/open-news-api/ |
-| Long Google RSS topic link | Recovered from the Reddit thread Any free API for getting news; correct hostname/path news.google.com/rss/topics. Exact link: https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx1YlY4U0FtVnVHZ0pWVXlnQVAB?hl=en-US&gl=US&ceid=US:en . Search retrieval cannot render its XML; live parsed content not verified in this follow-up. Topic feed is a broad discovery candidate, not complete ticker coverage. |
+| Open News Python library | Actually installed/executed open-news-api 1.0.4. Ten searches, eight with raw results, zero automatic original URLs. Five known articles extracted; independent date gate needed because library accepts dateModified. | Optional bounded extraction only. Decoder repaired then failed on real links; exact-headline DDGS fallback three timeouts. https://github.com/alphap365/open-news ; https://pypi.org/project/open-news-api/ |
+| Long Google RSS topic link | Corrected news.google.com/rss/topics link actually parsed: 46 records, zero sample-company matches. | Accessible, not core issuer coverage. Exact URL: https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx1YlY4U0FtVnVHZ0pWVXlnQVAB?hl=en-US&gl=US&ceid=US:en . |
 | Exa / RealtyAPI comparison posts | Read both. Useful leads, not final authority for another provider's quota or plan. RealtyAPI appears to be the intended spelling of realityapi.io. https://exa.ai/blog/best-free-news-apis ; https://www.realtyapi.io/blog/free-news-apis |
 
 ## Earlier options remain in scope

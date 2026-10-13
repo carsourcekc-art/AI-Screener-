@@ -1,3 +1,9 @@
+# Latest completed stage — keyless tests, October 12, 2026
+
+Five additional independent agents finished the requested live diagnostic phase. Current decisions/evidence: [KEYLESS_SOURCE_RESULTS_2026-10-12.md](KEYLESS_SOURCE_RESULTS_2026-10-12.md); full continuity instructions: [KEYLESS_HANDOFF_CORE_2026-10-12.md](KEYLESS_HANDOFF_CORE_2026-10-12.md); standalone backup: [CONTINUATION_BACKUP_2026-10-12.txt](CONTINUATION_BACKUP_2026-10-12.txt). Older completed tests below are separate historical stages; do not add their overlapping controls to new coverage.
+
+Ready to implement: maintained article-date/issuer verification, verified issuer pages plus shared current wire feeds into a rolling ledger, and direct SEC complete-history catch-up. Optional bodies: newspaper3k/Open News; Crawl4AI HTTP works as an alternative. Not daily-ready: Google wrappers/resolver, OpenInsider here, unchanged newscatcher package. Exclude observed stale Saurav dataset. Further vendor keys are optional targeted gap tests, not a blanket block on keyless implementation. Full automated coverage ranking and three fresh daily sessions remain pending. Next agents should implement distinct reliability, news and insider tasks, with an independent validator; save each completed task. The current request's diagnostic delivery is finished without pretending these implementation tasks are deployed.
+
 # Completion game plan — October 12, 2026
 
 ## Scope and current delivery

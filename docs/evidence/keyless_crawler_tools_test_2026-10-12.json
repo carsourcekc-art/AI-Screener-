@@ -1,0 +1,238 @@
+{
+  "started_at_utc": "2026-10-12T23:59:34.946403+00:00",
+  "window_start": "2026-10-08T23:54:12.944591+00:00",
+  "window_end": "2026-10-12T23:54:12.944591+00:00",
+  "scope": "selected article extraction, not news discovery or ticker coverage",
+  "tests": [
+    {
+      "backend": "newspaper3k",
+      "ticker": "JOE",
+      "expected_window": "fresh",
+      "url": "https://www.businesswire.com/news/home/20261012478634/en/The-St.-Joe-Company-Provides-Preliminary-Update-on-Northwest-Florida-Properties-Post-Hurricane-Isaias",
+      "exit_code": 0,
+      "elapsed_seconds": 4.445,
+      "stderr_tail": "",
+      "status": "EXTRACTED",
+      "title": "The St. Joe Company Provides Preliminary Update on Northwest Florida Properties Post Hurricane Isaias",
+      "text_chars": 3667,
+      "text_excerpt": "PANAMA CITY BEACH, Fla.--(BUSINESS WIRE)--The St. Joe Company (NYSE: JOE) (\u201cSt. Joe\u201d or the \u201cCompany\u201d) today provided a preliminary update on its Northwest Florida properties following Hurricane Isaias. Power has been restored across the Company's properties, and all hospitality, business services and commercial properties are open for business, with the exception of the Company\u2019s golf courses, which are expected to begin reopening this week as cleanup efforts progress.\n\nAll of the Company\u2019s hotels in Bay and Walton counties are open and accepting reservations, and all restaurants are open for",
+      "library_publish_date": null,
+      "publication_metadata": [
+        {
+          "provenance": "jsonld:datePublished",
+          "value": "2026-10-12T21:00:00+00:00",
+          "timezone_known": true,
+          "in_window": true
+        }
+      ],
+      "meta_lang": "en",
+      "canonical_link": "https://www.businesswire.com/news/home/20261012478634/en/The-St.-Joe-Company-Provides-Preliminary-Update-on-Northwest-Florida-Properties-Post-Hurricane-Isaias"
+    },
+    {
+      "backend": "newspaper3k",
+      "ticker": "VIR",
+      "expected_window": "stale",
+      "url": "https://stocktwits.com/news-articles/markets/equity/why-did-vir-biotechnology-stock-surge-after-hours-today/cZRvizgR4zI",
+      "exit_code": 0,
+      "elapsed_seconds": 3.634,
+      "stderr_tail": "",
+      "status": "EXTRACTED",
+      "title": "Why Did Vir Biotechnology Stock Surge 60% After-Hours Today?",
+      "text_chars": 4978,
+      "text_excerpt": "The company said its current resources are expected to fund operations into the second quarter of 2028.\n\nIn this photo illustration, a Vir Biotechnology logo is seen on a smartphone and a computer screen. (Photo Illustration by Pavlo Gonchar/SOPA Images/LightRocket via Getty Images)\n\nLoading... Loading... Loading... Loading... Loading... Loading... Loading... Loading... Loading... Loading... Loading... Loading... Loading... Loading... Loading... Loading...\n\nVir secured $335 million in upfront and near-term payments from its global collaboration with Astellas to advance VIR-5500.\n\nThe company\u2019s",
+      "library_publish_date": null,
+      "publication_metadata": [
+        {
+          "provenance": "jsonld:datePublished",
+          "value": "2026-02-24T01:58:13Z",
+          "timezone_known": true,
+          "in_window": false
+        }
+      ],
+      "meta_lang": "en",
+      "canonical_link": "https://stocktwits.com/news-articles/markets/equity/why-did-vir-biotechnology-stock-surge-after-hours-today/cZRvizgR4zI"
+    },
+    {
+      "backend": "newspaper3k",
+      "ticker": "NGVT",
+      "expected_window": "fresh",
+      "url": "https://simplywall.st/stocks/us/materials/nyse-ngvt/ingevity/news/ingevity-ngvt-just-gave-investors-something-to-think-about",
+      "exit_code": 0,
+      "elapsed_seconds": 3.467,
+      "stderr_tail": "",
+      "status": "EXTRACTED",
+      "title": "Ingevity (NGVT) Just Gave Investors Something To Think About",
+      "text_chars": 4294,
+      "text_excerpt": "Ingevity (NGVT) has set a firm date for its next financial update. The company plans to release third quarter 2026 results after the market closes on November 4, followed by a webcast on November 5.\n\nRecent trading paints a mixed picture for Ingevity. The share price has a 1-month share price return of 3.3% and a year-to-date share price return of 18.8%. The 1-year total shareholder return of 32.2% and 3-year total shareholder return of 74.3% point to stronger longer-run momentum despite a softer 90-day share price return, setting the stage for investors to reassess expectations as the next ea",
+      "library_publish_date": null,
+      "publication_metadata": [
+        {
+          "provenance": "jsonld:datePublished",
+          "value": "2026-10-09T05:37:51.931Z",
+          "timezone_known": true,
+          "in_window": true
+        }
+      ],
+      "meta_lang": "",
+      "canonical_link": "https://simplywall.st/stocks/us/materials/nyse-ngvt/ingevity/news/ingevity-ngvt-just-gave-investors-something-to-think-about"
+    },
+    {
+      "backend": "crawl4ai",
+      "ticker": "JOE",
+      "expected_window": "fresh",
+      "url": "https://www.businesswire.com/news/home/20261012478634/en/The-St.-Joe-Company-Provides-Preliminary-Update-on-Northwest-Florida-Properties-Post-Hurricane-Isaias",
+      "exit_code": 0,
+      "elapsed_seconds": 1.019,
+      "stderr_tail": "",
+      "status": "WORKER_ERROR",
+      "error_type": "Error",
+      "error": "BrowserType.launch: Executable doesn't exist at /root/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551 Looks like Playwright was just installed or updated.       \u2551\n\u2551 Please run the following command to download new browsers: \u2551\n\u2551                                                            \u2551\n\u2551     playwright install                                     \u2551\n\u2551                                                            \u2551\n\u2551 <3 Playwright Team                                         \u2551\n\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d"
+    },
+    {
+      "backend": "crawl4ai",
+      "ticker": "VIR",
+      "expected_window": "stale",
+      "url": "https://stocktwits.com/news-articles/markets/equity/why-did-vir-biotechnology-stock-surge-after-hours-today/cZRvizgR4zI",
+      "exit_code": 0,
+      "elapsed_seconds": 1.007,
+      "stderr_tail": "",
+      "status": "WORKER_ERROR",
+      "error_type": "Error",
+      "error": "BrowserType.launch: Executable doesn't exist at /root/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551 Looks like Playwright was just installed or updated.       \u2551\n\u2551 Please run the following command to download new browsers: \u2551\n\u2551                                                            \u2551\n\u2551     playwright install                                     \u2551\n\u2551                                                            \u2551\n\u2551 <3 Playwright Team                                         \u2551\n\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d"
+    },
+    {
+      "backend": "crawl4ai",
+      "ticker": "NGVT",
+      "expected_window": "fresh",
+      "url": "https://simplywall.st/stocks/us/materials/nyse-ngvt/ingevity/news/ingevity-ngvt-just-gave-investors-something-to-think-about",
+      "exit_code": 0,
+      "elapsed_seconds": 0.944,
+      "stderr_tail": "",
+      "status": "WORKER_ERROR",
+      "error_type": "Error",
+      "error": "BrowserType.launch: Executable doesn't exist at /root/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551 Looks like Playwright was just installed or updated.       \u2551\n\u2551 Please run the following command to download new browsers: \u2551\n\u2551                                                            \u2551\n\u2551     playwright install                                     \u2551\n\u2551                                                            \u2551\n\u2551 <3 Playwright Team                                         \u2551\n\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d"
+    },
+    {
+      "backend": "crawl4ai_http",
+      "ticker": "JOE",
+      "expected_window": "fresh",
+      "url": "https://www.businesswire.com/news/home/20261012478634/en/The-St.-Joe-Company-Provides-Preliminary-Update-on-Northwest-Florida-Properties-Post-Hurricane-Isaias",
+      "exit_code": 0,
+      "elapsed_seconds": 0.765,
+      "stderr_tail": "[ANTIBOT]. \u2139 https://www.businesswir...s-Post-Hurricane-Isaias  | Error: Proxy direct failed: Connection failed: Cannot connect to host www.businesswire.com:443 ssl:default [Temporary failure in name \nresolution] \n[ERROR]... \u00d7 https://www.businesswir...s-Post-Hurricane-Isaias  | Error: Unexpected error in _crawl_web at line 2814 in _handle_http (../crawler_tool_deps/crawl4ai/async_crawler_strategy.py):\nError: Connection failed: Cannot connect to host www.businesswire.com:443 ssl:default [Temporary failure in name resolution]\n\nCode context:\n2809                   await self.hooks['on_error'](e)\n2810                   raise ConnectionTimeoutError(f\"Request timed out: {str(e)}\")\n2811   \n2812               except aiohttp.ClientConnectorError as e:\n2813                   await self.hooks['on_error'](e)\n2814 \u2192                 raise ConnectionError(f\"Connection failed: {str(e)}\")\n2815   \n2816               except aiohttp.ClientError as e:\n2817                   await self.hooks['on_error'](e)\n2818                   raise HTTPCrawlerError(f\"HTTP client error: {str(e)}\")\n2819    \n",
+      "status": "SOURCE_FAILED",
+      "http_status": null,
+      "title": null,
+      "text_chars": 0,
+      "text_excerpt": "",
+      "publication_metadata": [],
+      "error": "Unexpected error in _crawl_web at line 2814 in _handle_http (../crawler_tool_deps/crawl4ai/async_crawler_strategy.py):\nError: Connection failed: Cannot connect to host www.businesswire.com:443 ssl:default [Temporary failure in name resolution]\n\nCode context:\n2809                   await self.hooks['on_error'](e)\n2810                   raise ConnectionTimeoutError(f\"Request timed out: {str(e)}\")\n2811   \n2812               except aiohttp.ClientConnectorError as e:\n2813                   await self.hooks['on_error'](e)\n2814 \u2192                 raise ConnectionError(f\"Connection failed: {str(e)}\")\n2815   \n2816               except aiohttp.ClientError as e:\n2817                   await self.hooks['on_error'](e)\n2818                   raise HTTPCrawlerError(f\"HTTP client error: {str(e)}\")\n2819   ",
+      "resolved_url": null
+    },
+    {
+      "backend": "crawl4ai_http",
+      "ticker": "VIR",
+      "expected_window": "stale",
+      "url": "https://stocktwits.com/news-articles/markets/equity/why-did-vir-biotechnology-stock-surge-after-hours-today/cZRvizgR4zI",
+      "exit_code": 0,
+      "elapsed_seconds": 0.712,
+      "stderr_tail": "[ANTIBOT]. \u2139 https://stocktwits.com/...hours-today/cZRvizgR4zI  | Error: Proxy direct failed: Connection failed: Cannot connect to host stocktwits.com:443 ssl:default [Temporary failure in name \nresolution] \n[ERROR]... \u00d7 https://stocktwits.com/...hours-today/cZRvizgR4zI  | Error: Unexpected error in _crawl_web at line 2814 in _handle_http (../crawler_tool_deps/crawl4ai/async_crawler_strategy.py):\nError: Connection failed: Cannot connect to host stocktwits.com:443 ssl:default [Temporary failure in name resolution]\n\nCode context:\n2809                   await self.hooks['on_error'](e)\n2810                   raise ConnectionTimeoutError(f\"Request timed out: {str(e)}\")\n2811   \n2812               except aiohttp.ClientConnectorError as e:\n2813                   await self.hooks['on_error'](e)\n2814 \u2192                 raise ConnectionError(f\"Connection failed: {str(e)}\")\n2815   \n2816               except aiohttp.ClientError as e:\n2817                   await self.hooks['on_error'](e)\n2818                   raise HTTPCrawlerError(f\"HTTP client error: {str(e)}\")\n2819    \n",
+      "status": "SOURCE_FAILED",
+      "http_status": null,
+      "title": null,
+      "text_chars": 0,
+      "text_excerpt": "",
+      "publication_metadata": [],
+      "error": "Unexpected error in _crawl_web at line 2814 in _handle_http (../crawler_tool_deps/crawl4ai/async_crawler_strategy.py):\nError: Connection failed: Cannot connect to host stocktwits.com:443 ssl:default [Temporary failure in name resolution]\n\nCode context:\n2809                   await self.hooks['on_error'](e)\n2810                   raise ConnectionTimeoutError(f\"Request timed out: {str(e)}\")\n2811   \n2812               except aiohttp.ClientConnectorError as e:\n2813                   await self.hooks['on_error'](e)\n2814 \u2192                 raise ConnectionError(f\"Connection failed: {str(e)}\")\n2815   \n2816               except aiohttp.ClientError as e:\n2817                   await self.hooks['on_error'](e)\n2818                   raise HTTPCrawlerError(f\"HTTP client error: {str(e)}\")\n2819   ",
+      "resolved_url": null
+    },
+    {
+      "backend": "crawl4ai_http",
+      "ticker": "JOE",
+      "expected_window": "fresh",
+      "url": "https://www.businesswire.com/news/home/20261012478634/en/The-St.-Joe-Company-Provides-Preliminary-Update-on-Northwest-Florida-Properties-Post-Hurricane-Isaias",
+      "environment_proxy_configured": true,
+      "exit_code": 0,
+      "elapsed_seconds": 3.89,
+      "stderr_tail": "[FETCH]... \u2193 https://www.businesswire.com/news/home/202610124...rthwest-Florida-Properties-Post-Hurricane-Isaias  | \u2713 | \u23f1: 3.12s \n[SCRAPE].. \u25c6 https://www.businesswire.com/news/home/202610124...rthwest-Florida-Properties-Post-Hurricane-Isaias  | \u2713 | \u23f1: 0.02s \n[COMPLETE] \u25cf https://www.businesswire.com/news/home/202610124...rthwest-Florida-Properties-Post-Hurricane-Isaias  | \u2713 | \u23f1: 3.20s \n",
+      "status": "EXTRACTED",
+      "http_status": 200,
+      "title": "The St. Joe Company Provides Preliminary Update on Northwest Florida Properties Post Hurricane Isaias",
+      "text_chars": 14073,
+      "text_excerpt": "[](https://www.businesswire.com/)[Contact Us](https://www.businesswire.com/contact-us)\n[Contact Us](https://www.businesswire.com/contact-us)\n[](https://www.businesswire.com/)\n[Newsroom](https://www.businesswire.com/newsroom)\nServices & Solutions \n#### Services & Solutions \n### [Services](https://www.businesswire.com/services)[Press Release Distribution](https://www.businesswire.com/services/distribution)[Included Features](https://www.businesswire.com/services/press-releases/features)[Multimedia & Enhancements](https://www.businesswire.com/services/press-releases)[SEO & AI Visibility](https://",
+      "publication_metadata": [
+        {
+          "provenance": "jsonld:datePublished",
+          "value": "2026-10-12T21:00:00+00:00",
+          "timezone_known": true,
+          "in_window": true
+        }
+      ],
+      "error": "",
+      "resolved_url": "https://www.businesswire.com/news/home/20261012478634/en/The-St.-Joe-Company-Provides-Preliminary-Update-on-Northwest-Florida-Properties-Post-Hurricane-Isaias"
+    },
+    {
+      "backend": "crawl4ai_http",
+      "ticker": "VIR",
+      "expected_window": "stale",
+      "url": "https://stocktwits.com/news-articles/markets/equity/why-did-vir-biotechnology-stock-surge-after-hours-today/cZRvizgR4zI",
+      "environment_proxy_configured": true,
+      "exit_code": 0,
+      "elapsed_seconds": 3.695,
+      "stderr_tail": "[FETCH]... \u2193 https://stocktwits.com/news-articles/markets/equ...nology-stock-surge-after-hours-today/cZRvizgR4zI  | \u2713 | \u23f1: 2.88s \n[SCRAPE].. \u25c6 https://stocktwits.com/news-articles/markets/equ...nology-stock-surge-after-hours-today/cZRvizgR4zI  | \u2713 | \u23f1: 0.02s \n[COMPLETE] \u25cf https://stocktwits.com/news-articles/markets/equ...nology-stock-surge-after-hours-today/cZRvizgR4zI  | \u2713 | \u23f1: 2.98s \n",
+      "status": "EXTRACTED",
+      "http_status": 200,
+      "title": "Why Did Vir Biotechnology Stock Surge 60% After-Hours Today?",
+      "text_chars": 13852,
+      "text_excerpt": "[Use App](https://stocktwits.onelink.me/NjIT/geja8ly0)\n[](https://stocktwits.com/)\n  * [AI Agent](https://ai.stocktwits.com/connect)\n  * [Trending](https://stocktwits.com/sentiment)\n  * [News](https://stocktwits.com/news-articles)\n  * [Earnings](https://stocktwits.com/sentiment/calendar)\n\n\nAll\n[ ![DIA](https://logos.stocktwits-cdn.com/DIA.png?w=24)DIA0.38% ](https://stocktwits.com/symbol/DIA)[ ![SPY](https://logos.stocktwits-cdn.com/SPY.png?w=24)SPY0.18% ](https://stocktwits.com/symbol/SPY)[ ![QQQ](https://logos.stocktwits-cdn.com/QQQ.png?w=24)QQQ0.93% ](https://stocktwits.com/symbol/QQQ)\nTren",
+      "publication_metadata": [
+        {
+          "provenance": "jsonld:datePublished",
+          "value": "2026-02-24T01:58:13Z",
+          "timezone_known": true,
+          "in_window": false
+        }
+      ],
+      "error": "",
+      "resolved_url": "https://stocktwits.com/news-articles/markets/equity/why-did-vir-biotechnology-stock-surge-after-hours-today/cZRvizgR4zI"
+    }
+  ],
+  "setup": [
+    {
+      "operation": "one bounded chromium installation",
+      "exit_code": 1,
+      "elapsed_seconds": 17.692,
+      "stderr_tail": "utilsBundle.js:31029:18\n    at /workspace/scratch/995d37e572d9/crawler_tool_deps/playwright/driver/package/lib/utilsBundle.js:31555:9\n    at /workspace/scratch/995d37e572d9/crawler_tool_deps/playwright/driver/package/lib/utilsBundle.js:30452:11\n    at FSReqCallback.wrapper [as oncomplete] (node:fs:730:5)\nError: End of central directory record signature not found. Either not a zip file, or file is truncated.\n    at /workspace/scratch/995d37e572d9/crawler_tool_deps/playwright/driver/package/lib/utilsBundle.js:31029:18\n    at /workspace/scratch/995d37e572d9/crawler_tool_deps/playwright/driver/package/lib/utilsBundle.js:31555:9\n    at /workspace/scratch/995d37e572d9/crawler_tool_deps/playwright/driver/package/lib/utilsBundle.js:30452:11\n    at FSReqCallback.wrapper [as oncomplete] (node:fs:730:5)\nError: End of central directory record signature not found. Either not a zip file, or file is truncated.\n    at /workspace/scratch/995d37e572d9/crawler_tool_deps/playwright/driver/package/lib/utilsBundle.js:31029:18\n    at /workspace/scratch/995d37e572d9/crawler_tool_deps/playwright/driver/package/lib/utilsBundle.js:31555:9\n    at /workspace/scratch/995d37e572d9/crawler_tool_deps/playwright/driver/package/lib/utilsBundle.js:30452:11\n    at FSReqCallback.wrapper [as oncomplete] (node:fs:730:5)\nError: End of central directory record signature not found. Either not a zip file, or file is truncated.\n    at /workspace/scratch/995d37e572d9/crawler_tool_deps/playwright/driver/package/lib/utilsBundle.js:31029:18\n    at /workspace/scratch/995d37e572d9/crawler_tool_deps/playwright/driver/package/lib/utilsBundle.js:31555:9\n    at /workspace/scratch/995d37e572d9/crawler_tool_deps/playwright/driver/package/lib/utilsBundle.js:30452:11\n    at FSReqCallback.wrapper [as oncomplete] (node:fs:730:5)\n"
+    }
+  ],
+  "finished_at_utc": "2026-10-13T00:01:09.773425+00:00",
+  "packages": {
+    "newspaper3k": "0.2.8",
+    "Crawl4AI": "0.9.4",
+    "playwright": "1.63.0",
+    "lxml": "6.1.3",
+    "lxml_html_clean": "0.4.5"
+  },
+  "installation": {
+    "isolated_target": true,
+    "elapsed_seconds": 49.4,
+    "pip_wall_limit_seconds": 90,
+    "status": "INSTALLED",
+    "compatibility_dependency": "lxml_html_clean installed with initial package set"
+  },
+  "classification": {
+    "newspaper3k": "WORKS_SELECTED_PAGES",
+    "crawl4ai_browser": "NOT_RUN_SETUP_FAILED",
+    "crawl4ai_http": "WORKS_SELECTED_PAGES_AFTER_NORMAL_ENVIRONMENT_PROXY_CONFIGURATION"
+  },
+  "limitations": [
+    "3 selected original publisher pages; no discovery or ticker coverage measured",
+    "newspaper3k publish_date returned null; original HTML datePublished independently recovered",
+    "Crawl4AI default markdown contains navigation; clean article body quality not established",
+    "Browser binary download failed as invalid/truncated zip, not evidence Crawl4AI is defective",
+    "No vendor keys, model calls, sign-in, proxy evasion, or production changes"
+  ],
+  "initial_stage_elapsed_seconds": 32.211,
+  "diagnostic_workers_elapsed_seconds": 23.578,
+  "test_period_wall_seconds": 94.827
+}

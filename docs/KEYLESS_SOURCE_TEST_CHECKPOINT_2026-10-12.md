@@ -1,3 +1,7 @@
+# Completed test checkpoint — October 12, 2026
+
+All five diagnostic agents finished, including the later newspaper3k/Crawl4AI worker. The earlier in-progress note below is historical. Final comparison: [KEYLESS_SOURCE_RESULTS_2026-10-12.md](KEYLESS_SOURCE_RESULTS_2026-10-12.md); recovery: [CONTINUATION_BACKUP_2026-10-12.txt](CONTINUATION_BACKUP_2026-10-12.txt). Saved reports/evidence replace pending filenames. No worker is assumed to survive an ended conversation. No production integration was made in this phase.
+
 # Keyless source test checkpoint — October12,2026
 
 Mike explicitly authorized substantive live keyless/non-vendor news and insider tests with multiple agents. These tests are in progress, not production repairs. Shared news cutoff:2026-10-12T23:54:12.944591+00:00; start:2026-10-08T23:54:12.944591+00:00. Insider transaction window is180days ending at the same cutoff. Historical October9 snapshot is never edited.
