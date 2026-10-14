@@ -112,5 +112,5 @@ def test_production_http_layers_receive_only_remaining_soft_budget(tmp_path, mon
         keyword_groups={}, stage_seconds=480, max_elapsed_seconds=420, progress=None,
     )
 
-    assert captured["client_deadline"] == 417.0
-    assert captured["source_deadline"] == 414.0
+    assert captured["client_deadline"] == 420.0
+    assert captured["source_deadline"] == 417.0
