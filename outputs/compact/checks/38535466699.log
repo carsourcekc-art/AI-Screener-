@@ -1,0 +1,153 @@
+........................................................................ [ 10%]
+...................................................................................................................... [ 27%]
+........................................................................ [ 37%]
+........................................................................ [ 48%]
+........................................................................ [ 58%]
+........................................................................ [ 68%]
+............................................................... [ 78%]
+........................................................................ [ 88%]
+........................................................... [ 96%]
+.....................                                                    [100%]
+=============================== warnings summary ===============================
+collectors/field_enrichment.py:146
+  /home/runner/work/AI-Screener-/AI-Screener-/collectors/field_enrichment.py:146: PytestCollectionWarning: cannot collect test class 'TestedEnrichment' because it has a __init__ constructor (from: tests/test_fresh_run_repairs.py)
+    class TestedEnrichment:
+
+collectors/field_enrichment.py:146
+  /home/runner/work/AI-Screener-/AI-Screener-/collectors/field_enrichment.py:146: PytestCollectionWarning: cannot collect test class 'TestedEnrichment' because it has a __init__ constructor (from: tests/test_parallel_source_fields.py)
+    class TestedEnrichment:
+
+collectors/field_enrichment.py:146
+  /home/runner/work/AI-Screener-/AI-Screener-/collectors/field_enrichment.py:146: PytestCollectionWarning: cannot collect test class 'TestedEnrichment' because it has a __init__ constructor (from: tests/test_rating_fields.py)
+    class TestedEnrichment:
+
+../../../../../opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/exchange_calendars/exchange_calendar.py:65
+  /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/exchange_calendars/exchange_calendar.py:65: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    ONE_HOUR = pd.Timedelta("1h")
+
+collectors/field_enrichment.py:146
+  /home/runner/work/AI-Screener-/AI-Screener-/collectors/field_enrichment.py:146: PytestCollectionWarning: cannot collect test class 'TestedEnrichment' because it has a __init__ constructor (from: tests/test_sec_fields.py)
+    class TestedEnrichment:
+
+tests/test_collector_fields.py: 39 warnings
+tests/test_compact.py: 546 warnings
+tests/test_field_coverage.py: 39 warnings
+tests/test_regression.py: 390 warnings
+tests/test_scheduled_dispatch.py: 975 warnings
+  /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/pandas_market_calendars/market_calendar.py:100: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    return pd.Timedelta(days=day_offset, hours=t.hour, minutes=t.minute, seconds=t.second)
+
+tests/test_collector_fields.py::CollectorFields::test_drawdowns_use_adjusted_history_before_invalid_ohlc_rows_are_dropped
+  /home/runner/work/AI-Screener-/AI-Screener-/tests/test_collector_fields.py:68: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    start_date=(target-pd.Timedelta(days=400)).date(),
+
+tests/test_collector_fields.py::CollectorFields::test_five_year_download_dates_are_snapshot_anchored_and_bad_prices_missing
+  <actual collector functions>:6083: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+
+tests/test_collector_fields.py::CollectorFields::test_six_real_news_items_peer_rejection_urls_cutoff
+tests/test_collector_fields.py::CollectorFields::test_six_real_news_items_peer_rejection_urls_cutoff
+  <actual collector functions>:2104: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+
+tests/test_collector_fields.py::CollectorFields::test_six_real_news_items_peer_rejection_urls_cutoff
+  <actual collector functions>:2245: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+
+tests/test_compact.py: 16 warnings
+tests/test_field_coverage.py: 2 warnings
+tests/test_regression.py: 10 warnings
+tests/test_scheduled_dispatch.py: 36 warnings
+  /home/runner/work/AI-Screener-/AI-Screener-/src/screener/calendar.py:30: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    schedule = _schedule((day - pd.Timedelta(days=7)).date(), (day + pd.Timedelta(days=7)).date())
+
+tests/test_compact.py: 6 warnings
+tests/test_scheduled_dispatch.py: 7 warnings
+  /home/runner/work/AI-Screener-/AI-Screener-/src/screener/calendar.py:21: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    schedule = _schedule((now_et - pd.Timedelta(days=20)).date(), now_et.date())
+
+tests/test_drawdown_fields.py::test_future_rows_are_ignored_and_missing_endpoint_is_not_stale_output
+  /home/runner/work/AI-Screener-/AI-Screener-/tests/test_drawdown_fields.py:81: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    future = pd.DataFrame({"Adj Close": [1.], "Close": [1.]}, index=[dates[-1] + pd.Timedelta(days=3)])
+
+tests/test_drawdown_fields.py::test_non_session_row_or_invalid_index_is_missing
+  /home/runner/work/AI-Screener-/AI-Screener-/tests/test_drawdown_fields.py:125: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    weekend = dates[-1] - pd.Timedelta(days=5)
+
+tests/test_field_enrichment.py::EnrichmentChecks::test_delayed_sip_does_not_use_an_unfinished_regular_session
+tests/test_field_enrichment.py::EnrichmentChecks::test_incomplete_pagination_never_produces_a_ratio
+  /home/runner/work/AI-Screener-/AI-Screener-/collectors/field_enrichment.py:336: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    end=min(self.cutoff, pd.Timestamp.now(tz='UTC')-pd.Timedelta(minutes=16))
+
+tests/test_field_enrichment.py::EnrichmentChecks::test_incomplete_pagination_never_produces_a_ratio
+  /home/runner/work/AI-Screener-/AI-Screener-/collectors/field_enrichment.py:346: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    'start':(pd.Timestamp(self.target)-pd.Timedelta(days=150)).strftime('%Y-%m-%dT00:00:00Z'),
+
+tests/test_field_enrichment.py::EnrichmentChecks::test_short_volume_rejects_future_missing_and_partial_sessions
+  /home/runner/work/AI-Screener-/AI-Screener-/tests/test_field_enrichment.py:133: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    self.assertIsNone(enrichment.summarize_volume(bars,day,cutoff-pd.Timedelta(days=1)))
+
+tests/test_five_year_runtime_recovery.py::test_missing_current_priorities_are_retried_once_through_real_capture_and_export
+tests/test_five_year_runtime_recovery.py::test_missing_current_priorities_are_retried_once_through_real_capture_and_export
+tests/test_five_year_runtime_recovery.py::test_missing_current_priorities_are_retried_once_through_real_capture_and_export
+  <actual five-year functions>:6083: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+
+tests/test_fresh_run_repairs.py: 1 warning
+tests/test_insider_aggregation.py: 23 warnings
+tests/test_insider_budget.py: 13 warnings
+tests/test_insider_runtime_diagnostics.py: 1 warning
+tests/test_sec_request_limiter.py: 4 warnings
+  <actual insider functions>:5309: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+
+tests/test_fresh_run_repairs.py::test_news_retry_uses_only_current_missing_names_in_archive_mode
+  <actual news retry selection>:4730: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+
+tests/test_insider_budget.py::test_actual_collector_replaces_verified_full_restatement_once
+  /home/runner/work/AI-Screener-/AI-Screener-/tests/test_insider_budget.py:216: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    effective, pd.Timestamp('2026-07-08').date() - pd.Timedelta(days=180),
+
+tests/test_news_status.py::test_actual_collector_recovers_dated_issuer_feed_without_ai_or_new_info_calls
+tests/test_news_status.py::test_actual_collector_feed_recovery_failure_preserves_existing_headlines
+tests/test_news_status.py::test_initial_news_stage_reserves_issuer_budget_for_selected_names
+tests/test_news_status.py::test_news_recovery_reuses_website_from_existing_selected_enrichment_cache
+tests/test_news_status.py::test_actual_collector_all_failures_leave_counts_missing
+tests/test_news_status.py::test_actual_collector_mixed_empty_and_failure_is_not_zero
+tests/test_news_status.py::test_actual_collector_successful_empty_feed_is_observed_zero
+tests/test_news_status.py::test_actual_collector_partial_success_keeps_aligned_evidence
+tests/test_news_status.py::test_standalone_colab_without_repo_modules_still_collects_news
+  actual collector news:2104: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+
+tests/test_news_status.py::test_actual_collector_recovers_dated_issuer_feed_without_ai_or_new_info_calls
+tests/test_news_status.py::test_actual_collector_feed_recovery_failure_preserves_existing_headlines
+tests/test_news_status.py::test_actual_collector_partial_success_keeps_aligned_evidence
+tests/test_news_status.py::test_standalone_colab_without_repo_modules_still_collects_news
+  actual collector news:2245: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+
+tests/test_parallel_source_fields.py::SourceChecks::test_market_real_integration_and_incomplete_download_preserves
+tests/test_parallel_source_fields.py::SourceChecks::test_market_real_integration_and_incomplete_download_preserves
+  /home/runner/work/AI-Screener-/AI-Screener-/collectors/market_fields.py:38: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    end=min(client.cutoff,pd.Timestamp.now(tz='UTC')-pd.Timedelta(minutes=16),session_end)
+
+tests/test_performance_4h.py: 13 warnings
+  <production helper>:6335: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+
+tests/test_performance_4h.py: 11 warnings
+  <production helper>:6368: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+
+tests/test_performance_4h.py::PerformanceFourHoursTests::test_1555_bar_is_excluded_until_its_close
+tests/test_performance_4h.py::PerformanceFourHoursTests::test_bar_labeled_1600_is_excluded
+tests/test_performance_4h.py::PerformanceFourHoursTests::test_exact_four_hour_baseline
+tests/test_performance_4h.py::PerformanceFourHoursTests::test_five_minute_boundary_and_stale_baseline
+tests/test_performance_4h.py::PerformanceFourHoursTests::test_five_minute_boundary_and_stale_baseline
+tests/test_performance_4h.py::PerformanceFourHoursTests::test_snapshot_asof_excludes_future_bars
+  <production helper>:6383: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+
+tests/test_regression.py: 10 warnings
+  /home/runner/work/AI-Screener-/AI-Screener-/src/screener/calendar.py:40: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    schedule = _schedule((day + pd.Timedelta(days=1)).date(), (day + pd.Timedelta(days=14)).date())
+
+tests/test_regression.py::test_saved_924_regression_and_immutable_rerun
+tests/test_regression.py::test_scoring_keeps_zero_pick_as_zero
+  /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/pandas/core/internals/concat.py:510: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    return dtype.type("NaT")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+693 passed, 2186 warnings, 48 subtests passed in 35.78s
+Verified 8 frozen prompt files
