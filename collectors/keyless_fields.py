@@ -129,7 +129,11 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
     except (OSError, ValueError, TypeError):
         cursor = 0
     indices = indices[cursor:] + indices[:cursor]
-    client = client or BoundedHttpClient(request_limit=request_limit, deadline_seconds=stage_seconds,
+    # Keep each HTTP layer inside the soft news budget. The stage alarm remains
+    # a last resort; this reserve lets the collector checkpoint and return first.
+    soft_budget = min(float(stage_seconds), float(max_elapsed_seconds))
+    remaining_budget = max(0.0, soft_budget - (time.monotonic() - started))
+    client = client or BoundedHttpClient(request_limit=request_limit, deadline_seconds=remaining_budget,
                                         min_interval_seconds=.2, max_body_bytes=2_000_000)
     discovery = None
     if source is None and os.environ.get('SCREENER_KEYED_NEWS', '0') == '1':
@@ -147,7 +151,9 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
             return discovered
     source = source or RollingNewsSources(cache_dir=cache_dir, cutoff=cutoff,
                     getter=lambda url, **kw: client.get(url, allow_redirects=True, **kw),
-                    request_budget=request_limit, deadline=stage_seconds, discovery=discovery)
+                    request_budget=request_limit,
+                    deadline=max(0.0, soft_budget - (time.monotonic() - started)),
+                    discovery=discovery)
     total, checked, with_news, limited = len(indices), 0, 0, 0
     last_log = 0.
     for position, index in enumerate(indices):
