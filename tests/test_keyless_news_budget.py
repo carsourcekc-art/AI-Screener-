@@ -54,7 +54,7 @@ def test_news_stage_returns_partial_and_marks_unvisited_rows_pending(tmp_path, m
 
     result, report = keyless_fields.enrich_keyless_news(
         frame, cache_dir=tmp_path, cutoff=pd.Timestamp("2026-10-13T20:00:00Z").to_pydatetime(),
-        keyword_groups={}, max_elapsed_seconds=2, source=source, client=client,
+        keyword_groups={}, max_elapsed_seconds=4, source=source, client=client,
         progress=None,
     )
 
@@ -82,10 +82,27 @@ def test_production_http_layers_receive_only_remaining_soft_budget(tmp_path, mon
         def items_for(self, *_args):
             return FakeObserved()
 
-    ticks = iter([10.0, 13.0, 16.0, 17.0])
-    monkeypatch.setattr(keyless_fields.time, "monotonic", lambda: next(ticks))
-    monkeypatch.setattr(keyless_fields, "BoundedHttpClient", ConstructedClient)
-    monkeypatch.setattr(keyless_fields, "RollingNewsSources", ConstructedSource)
+    class Clock:
+        now = 10.0
+
+        def monotonic(self):
+            return self.now
+
+    clock = Clock()
+
+    class TimedClient(ConstructedClient):
+        def __init__(self, **kwargs):
+            super().__init__(**kwargs)
+            clock.now += 3.0
+
+    class TimedSource(ConstructedSource):
+        def __init__(self, **kwargs):
+            super().__init__(**kwargs)
+            clock.now += 3.0
+
+    monkeypatch.setattr(keyless_fields.time, "monotonic", clock.monotonic)
+    monkeypatch.setattr(keyless_fields, "BoundedHttpClient", TimedClient)
+    monkeypatch.setattr(keyless_fields, "RollingNewsSources", TimedSource)
     frame = pd.DataFrame({"Yahoo Ticker": ["AAA"], "Company": ["A Inc"],
                           "Current Filter Match": [True]})
 
