@@ -1,7 +1,11 @@
 {
-  "status": "SETUP_RUNNING",
+  "status": "FAILED",
+  "session": "2026-10-13",
   "run_id": "38533568527",
-  "code_commit": "e8f6cc2240caf90dacdbca440dd1ca53f2a2f56b",
-  "run_url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38533568527",
-  "started_utc": "2026-10-14T08:22:41.461948+00:00"
+  "code_commit": "84ea92902d45b8c10aebbf611b6afc1a8a1eea5a",
+  "started_utc": "2026-10-14T08:23:42.221147+00:00",
+  "runtime_seconds": 866.216,
+  "failure_type": "CalledProcessError",
+  "detail": "Command '['/opt/hostedtoolcache/Python/3.12.15/x64/bin/python', '/home/runner/work/AI-Screener-/AI-Screener-/collectors/smcolab_extended.py']' died with <Signals.SIGKILL: 9>.",
+  "next_action": "RESUME: inspect this run/cache checkpoint; no whole-job automatic retry"
 }
