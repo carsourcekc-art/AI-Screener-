@@ -16,15 +16,15 @@
   },
   "latest_output": null,
   "running_job": null,
-  "last_real_progress_utc": "2026-10-14T08:11:22.372577+00:00",
+  "last_real_progress_utc": "2026-10-14T08:13:05.591955+00:00",
   "blocked": [
     "Aligned Finviz export session unverified",
     "Lifetime all-time ranges and exact ownership transaction change incompatible with existing estimates",
     "Fresh compact source coverage/runtime and full regression pending",
     "Three distinct sessions have not been observed"
   ],
-  "next_command": "RESUME: read latest_attempt andnewest freshcompactworkflow run. Oldevent38531583025 rerun failedatlaunch; do not re-run its oldworkflow. Main nowrefreshes beforewriting sharedhealth, stamps actualsourceSHA andcontainsprimary-onlyfuture delivery. Require newestfresh-event fulltests/livecollection; inspect partialcache/health; enablecompact schedule only aftervalidCSV.",
-  "status": "CORRECTED_LAUNCH_RETEST_PENDING",
+  "next_command": "RESUME: inspectnewestfresh CompactDailyScreener run/latest_attempt. Sourceprogressfix6b andlaunchrace retryare onmain. Prior38533156290 failedbeforecollectionduepushrace; old38531583025 rerunfailedbeforecollectionduerebaseconflict. Requireactualfresh-code regression/liveCSV. Allsourcepricecache/evidence retained; broadcronpaused; compactcronpendingvalidCSV.",
+  "status": "CORRECTED_LAUNCH_RACE_RETEST_PENDING",
   "implementation_commit": "6b9bb63752bc5f283231637f97a59ffae8b1d9a2",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -86,5 +86,12 @@
     "legacy_daily_cron": "PAUSED:fourcombinedcronentriesremoved; manual/pushmodespreserved; norunningjobcancelled",
     "compact_cron": "NOT_ENABLED:pendingactualvalidCSV",
     "reason": "Explicitscope lock keeps broadarchive/strategywork manualduringcompact phase"
+  },
+  "last_launch_failure": {
+    "run_id": "38533156290",
+    "job_id": 115749587628,
+    "stage": "initial health push",
+    "reason": "remote changed betweenfetch andpush; initialstep lacked finalstep race retry",
+    "fixed": "same one-fetch/rebase/nonforcepush retry appliedtoinitialhealthsave"
   }
 }
