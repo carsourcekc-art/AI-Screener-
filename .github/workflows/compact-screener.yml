@@ -1,0 +1,140 @@
+name: Compact Daily Screener
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/compact-screener.yml
+      - src/screener/compact.py
+      - scripts/compact_discovery.py
+      - scripts/run_compact.py
+      - tests/test_compact.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: compact-daily-screener
+  cancel-in-progress: false
+
+jobs:
+  compact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Save actual launch identifier
+        run: |
+          mkdir -p outputs/compact/attempts
+          python - <<'PY'
+          import json, os, pathlib, datetime
+          data = {'status':'SETUP_RUNNING','run_id':os.environ['GITHUB_RUN_ID'],
+                  'code_commit':os.environ['GITHUB_SHA'],
+                  'run_url':os.environ['GITHUB_SERVER_URL']+'/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+os.environ['GITHUB_RUN_ID'],
+                  'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          pathlib.Path('outputs/compact/latest_attempt.json').write_text(json.dumps(data,indent=2)+'\n')
+          pathlib.Path('outputs/compact/attempts/'+data['run_id']+'.json').write_text(json.dumps(data,indent=2)+'\n')
+          PY
+          git config user.name automated-screener
+          git config user.email actions@users.noreply.github.com
+          git add outputs/compact/latest_attempt.json outputs/compact/attempts
+          git commit -m "Compact launch $GITHUB_RUN_ID"
+          git fetch origin main
+          git rebase --autostash origin/main
+          git push origin HEAD:main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install existing dependencies
+        timeout-minutes: 8
+        run: python -m pip install --prefer-binary -e ".[test]"
+      - name: Restore independent compact cache
+        id: compact-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/compact
+          key: compact-data-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            compact-data-${{ runner.os }}-
+      - name: Restore optional earlier cache for read-only first seed
+        if: steps.compact-cache.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/smcolab
+          key: compact-readonly-seed-${{ github.run_id }}
+          restore-keys: |
+            screener-data-${{ runner.os }}-
+      - name: Required regression and frozen-file checks
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          mkdir -p outputs/compact/checks
+          python -m py_compile collectors/smcolab_extended.py src/screener/compact.py scripts/compact_discovery.py scripts/run_compact.py
+          python -m pytest 2>&1 | tee outputs/compact/checks/${GITHUB_RUN_ID}.log
+          python scripts/verify_frozen_prompts.py 2>&1 | tee -a outputs/compact/checks/${GITHUB_RUN_ID}.log
+      - name: Generate compact CSV from latest completed session
+        id: collect
+        timeout-minutes: 31
+        env:
+          SEC_CONTACT_EMAIL: michaelmt8665@gmail.com
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          ALPHA_VANTAGE: ${{ secrets.ALPHAVANTAGE || secrets.ALPHA_VANTAGE }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          NEWSDATA_API_KEY: ${{ secrets.newsdataio || secrets.NEWSDATA_API_KEY }}
+          MARKETAUX_API_TOKEN: ${{ secrets.marketauxcom || secrets.MARKETAUX_API_TOKEN }}
+          GNEWS_API_KEY: ${{ secrets.gnewsio || secrets.GNEWS_API_KEY }}
+          SCREENER_KEYED_NEWS: "1"
+          PYTHONUNBUFFERED: "1"
+        run: |
+          timeout --signal=TERM --kill-after=10s 30m python -u scripts/run_compact.py ${{ github.event_name == 'schedule' && '--scheduled' || '' }}
+      - name: Save partial cache after every attempt
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/compact
+          key: compact-data-${{ runner.os }}-${{ github.run_id }}
+      - name: Preserve evidence, including failed cold-cache passes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compact-evidence-${{ github.run_id }}
+          path: |
+            outputs/compact/
+            .cache/compact/compact*.json
+            .cache/compact/*supervisor.json
+            .cache/compact_run/results/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Save health and outputs without replacing existing snapshots
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import pathlib, json, os, datetime
+          p=pathlib.Path('outputs/compact/attempts/'+os.environ['GITHUB_RUN_ID']+'.json')
+          d=json.loads(p.read_text()) if p.exists() else {}
+          if os.environ['JOB_STATUS'] != 'success' and d.get('status') not in ('FAILED','OUTSIDE_WINDOW'):
+              d.update(status='FAILED',detail='Workflow setup/test/outer deadline failed; inspect saved logs',finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+              p.write_text(json.dumps(d,indent=2)+'\n')
+              pathlib.Path('outputs/compact/latest_attempt.json').write_text(json.dumps(d,indent=2)+'\n')
+          PY
+          git config user.name automated-screener
+          git config user.email actions@users.noreply.github.com
+          git add outputs/compact
+          git diff --cached --quiet && exit 0
+          git commit -m "Compact result $GITHUB_RUN_ID"
+          git fetch origin main
+          git rebase --autostash origin/main
+          if ! git push origin HEAD:main; then
+            git fetch origin main
+            git rebase --autostash origin/main
+            git push origin HEAD:main
+          fi
