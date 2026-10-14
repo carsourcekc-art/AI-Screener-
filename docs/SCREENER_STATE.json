@@ -16,7 +16,7 @@
   },
   "latest_output": null,
   "running_job": null,
-  "last_real_progress_utc": "2026-10-14T08:09:23.687474+00:00",
+  "last_real_progress_utc": "2026-10-14T08:11:22.372577+00:00",
   "blocked": [
     "Aligned Finviz export session unverified",
     "Lifetime all-time ranges and exact ownership transaction change incompatible with existing estimates",
@@ -24,7 +24,7 @@
     "Three distinct sessions have not been observed"
   ],
   "next_command": "RESUME: read latest_attempt andnewest freshcompactworkflow run. Oldevent38531583025 rerun failedatlaunch; do not re-run its oldworkflow. Main nowrefreshes beforewriting sharedhealth, stamps actualsourceSHA andcontainsprimary-onlyfuture delivery. Require newestfresh-event fulltests/livecollection; inspect partialcache/health; enablecompact schedule only aftervalidCSV.",
-  "status": "FIXED_SOURCE_AND_OLD_EVENT_LAUNCH_RETRY_PENDING",
+  "status": "CORRECTED_LAUNCH_RETEST_PENDING",
   "implementation_commit": "6b9bb63752bc5f283231637f97a59ffae8b1d9a2",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -81,5 +81,10 @@
     "job_id": 115748632894,
     "status": "FAILED_AT_LAUNCH_BEFORE_COLLECTION",
     "reason": "Old-event shared-health update before refresh caused conflict; no new source test performed"
+  },
+  "schedules": {
+    "legacy_daily_cron": "PAUSED:fourcombinedcronentriesremoved; manual/pushmodespreserved; norunningjobcancelled",
+    "compact_cron": "NOT_ENABLED:pendingactualvalidCSV",
+    "reason": "Explicitscope lock keeps broadarchive/strategywork manualduringcompact phase"
   }
 }

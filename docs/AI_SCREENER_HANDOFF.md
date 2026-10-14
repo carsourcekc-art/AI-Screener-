@@ -1,3 +1,7 @@
+# Latest schedule/state correction — October14,2026
+
+Broadcombineddailycronis nowpaused forcompactCSVphase; manual/pushworkflows andallhistory preserved. Compactdailycronnotyetenabled. Primary-onlyfundfuture delivery/cachecheckpointfix is saved6b9bb63752bc5f283231637f97a59ffae8b1d9a2. Oldevent38531583025 rerunfailedat sharedhealthrebase; newworkflowrefreshesmain beforewritesand recordsactualcheckout. ReadSCREENER_STATE.json andSCREENER_SCHEDULE_CHANGES.md; noCSV acceptedyet.
+
 # Actual compact source result and progress repair — October14,2026
 
 First live38529942709 passed689tests+40subtests/8frozen prompts; fetchedall3524sourcequotes, calculated3504datedprice rows and554detailcandidates, savedpricecache. It failedbeforeCSV afterfundamentals180s withoutreportedprogress. Cause: primaryworker group blockedfuture-mapreturn, preventingcompleted-row saves/progress. General primary-only delivery and10-row fundamentalcachecheckpoint repairs are nowthe nexttestedchange; noCSV/schedule successclaimed. Evidence: docs/evidence/compact_first_live_2026-10-14.json. Read docs/SCREENER_STATE.json for exactlatest run/nextaction.

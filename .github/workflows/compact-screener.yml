@@ -33,6 +33,7 @@ jobs:
           git fetch origin main
           git merge --ff-only origin/main
           actual_source_sha=$(git rev-parse HEAD)
+          export COLLECT_CODE_COMMIT="${actual_source_sha}"
           echo "COLLECT_CODE_COMMIT=${actual_source_sha}" >> "$GITHUB_ENV"
           mkdir -p outputs/compact/attempts
           python - <<'PY'
