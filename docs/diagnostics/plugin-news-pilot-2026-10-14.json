@@ -1,0 +1,729 @@
+{
+  "pilot_id": "plugin-news-5-company-2026-10-14",
+  "scope": "Read-only supplement-discovery pilot, not a new production daily CSV or a field accuracy study.",
+  "baseline": {
+    "run_id": "38622271875",
+    "artifact_id": 11921564210,
+    "snapshot_cutoff_utc": "2026-10-14T19:17:44.684458+00:00",
+    "window_start_utc": "2026-10-10T19:17:44.684458+00:00",
+    "selection": "First five named companies from the saved 30-company diagnostic, fixed before plugin calls.",
+    "news_values_blank_for_all_five": true,
+    "limitations": "The baseline diagnostic used public/keyless sources, not the full keyed compact collector. Results cannot be added to 44/132 or interpreted as an unbiased all-universe success rate."
+  },
+  "acceptance": {
+    "discovery": "Correct company and a relevant company-specific headline dated inside the existing four-day cutoff; reject old news, namesake noise, generic industry mentions and post-cutoff articles.",
+    "publication": "Preserve original publication-date evidence and publisher URL. No row inserted into production during this pilot. Exact timestamps/timezone or blocked originals remain pending where not established."
+  },
+  "summary": {
+    "sample_size": 5,
+    "bigdata_companies_with_relevant_recent_headlines": 3,
+    "fly_companies_with_relevant_recent_headlines": 2,
+    "combined_companies": 3,
+    "bigdata_search_calls": 5,
+    "bigdata_identity_lookups": 5,
+    "bigdata_document_reads": 3,
+    "fly_search_calls": 10,
+    "newsdata_calls": 0,
+    "alpaca_calls": 0,
+    "plugin_cost": "Not supplied; not measured or assumed free.",
+    "automatic_handoff_tested": false,
+    "cheaper_model_comparison_tested": false
+  },
+  "rows": [
+    {
+      "ticker": "GRC",
+      "company": "Gorman-Rupp",
+      "bigdata": "No accepted company-specific headline; pump-station mention rejected",
+      "fly": "Returned stories dated July 24, 2026 or older; excluded"
+    },
+    {
+      "ticker": "NGVT",
+      "company": "Ingevity",
+      "bigdata": "Industry market reports only; excluded",
+      "fly": "Dated search returned old stories; latest search errored"
+    },
+    {
+      "ticker": "JOE",
+      "company": "The St. Joe Company",
+      "bigdata": "Relevant October 12 hurricane-properties announcement found",
+      "fly": "Relevant October 12 hurricane-properties headline found"
+    },
+    {
+      "ticker": "VIR",
+      "company": "Vir Biotechnology",
+      "bigdata": "Relevant October 14 Gilead collaboration announcement found",
+      "fly": "Both query modes errored"
+    },
+    {
+      "ticker": "STGW",
+      "company": "Stagwell",
+      "bigdata": "Relevant October 14 ServiceNow collaboration announcement found",
+      "fly": "Latest search found October 14 ServiceNow headline; dated search errored"
+    }
+  ],
+  "bigdata_results": [
+    {
+      "ticker": "GRC",
+      "is_error": false,
+      "results": [
+        {
+          "id": "1B4D464D882BB742382B647853FDE153",
+          "title": "Lekwa confirms Ext 8 pump station is operating below capacity",
+          "url": "https://app.bigdata.com/documents/1B4D464D882BB742382B647853FDE153?cnum=1",
+          "timestamp_as_returned": "2026-10-13T07:16:37"
+        }
+      ]
+    },
+    {
+      "ticker": "NGVT",
+      "is_error": false,
+      "results": [
+        {
+          "id": "B3B6758AEE9B2EF70D1DA0A820607A60",
+          "title": "Decolorization Activated Carbon Market - Global Forecast 2026-2032 | Market to Reach USD 755.9 Million as Water Treatment, Sustainable Feedstocks, and AI Optimization Drive 5.92% CAGR",
+          "url": "https://app.bigdata.com/documents/B3B6758AEE9B2EF70D1DA0A820607A60?cnum=9",
+          "timestamp_as_returned": "2026-10-12T08:16:43"
+        },
+        {
+          "id": "DBD3901BDB8A52145E8698CB384DB777",
+          "title": "Decolorization Activated Carbon Market - Global Forecast 2026-2032 | Market to Reach USD 755.9 Million as Water Treatment, Sustainable Feedstocks, and AI Optimization Drive 5.92% CAGR",
+          "url": "https://app.bigdata.com/documents/DBD3901BDB8A52145E8698CB384DB777?cnum=10",
+          "timestamp_as_returned": "2026-10-13T00:00:00"
+        },
+        {
+          "id": "098BC05F5B329E776954AB289D2DCE83",
+          "title": "Micro-Surfacing Emulsion Slurry Market Forecast to 2035: Road Preservation and Electronics Flooring Demand to Drive Growth",
+          "url": "https://app.bigdata.com/documents/098BC05F5B329E776954AB289D2DCE83?cnum=11&cnum=16",
+          "timestamp_as_returned": "2026-10-13T04:01:48"
+        }
+      ]
+    },
+    {
+      "ticker": "JOE",
+      "is_error": false,
+      "results": [
+        {
+          "id": "6FD29CF5193BCBB440A4A73F69977757",
+          "title": "The St. Joe Company Provides Preliminary Update on Northwest Florida Properties Post Hurricane Isaias",
+          "url": "https://app.bigdata.com/documents/6FD29CF5193BCBB440A4A73F69977757?cnum=3&cnum=1&cnum=2&cnum=4&cnum=5",
+          "timestamp_as_returned": "2026-10-12T21:00:00"
+        },
+        {
+          "id": "1B478013F151BE009408B92F98181C5E",
+          "title": "St. Joe Says Hospitality Services Restored Across Northwest Florida Properties Following Hurricane",
+          "url": "https://app.bigdata.com/documents/1B478013F151BE009408B92F98181C5E?cnum=1",
+          "timestamp_as_returned": "2026-10-12T21:30:20"
+        },
+        {
+          "id": "D2DE8DED083C43DE90A1B6968F79B397",
+          "title": "St. Joe (JOE) Reopened Most Northwest Florida Sites After Hurricane Isaias",
+          "url": "https://app.bigdata.com/documents/D2DE8DED083C43DE90A1B6968F79B397?cnum=1&cnum=2&cnum=3",
+          "timestamp_as_returned": "2026-10-13T07:45:45"
+        },
+        {
+          "id": "568BA20AC336B1704CF8D5D0FEA5E7B9",
+          "title": "Saint Joe Co. updates on Florida properties following Hurricane Isaias",
+          "url": "https://app.bigdata.com/documents/568BA20AC336B1704CF8D5D0FEA5E7B9?cnum=1",
+          "timestamp_as_returned": "2026-10-12T21:01:41"
+        },
+        {
+          "id": "BC2EE8B0BD0F014E542C3935D1726EF7",
+          "title": "The St. Joe Company Provides Preliminary Update on Northwest Florida Properties Post Hurricane Isaias",
+          "url": "https://app.bigdata.com/documents/BC2EE8B0BD0F014E542C3935D1726EF7?cnum=1",
+          "timestamp_as_returned": "2026-10-12T21:38:38"
+        },
+        {
+          "id": "0504FC578F5E7317E02F03B7ED5C3F87",
+          "title": "The St. Joe Company Provides Preliminary Update on Northwest Florida Properties Post Hurricane Isaias",
+          "url": "https://app.bigdata.com/documents/0504FC578F5E7317E02F03B7ED5C3F87?cnum=1",
+          "timestamp_as_returned": "2026-10-12T21:01:44"
+        },
+        {
+          "id": "2C62D589A3C94120AC1D35B0319D29B9",
+          "title": "The St. Joe Company Provides Preliminary Update on Northwest Florida Properties Post Hurricane Isaias",
+          "url": "https://app.bigdata.com/documents/2C62D589A3C94120AC1D35B0319D29B9?cnum=2",
+          "timestamp_as_returned": "2026-10-12T21:23:16"
+        },
+        {
+          "id": "8D43F80F3771C3D4FAF282F1F0C17F2C",
+          "title": "Saint Joe Co. updates on Florida properties following Hurricane Isaias",
+          "url": "https://app.bigdata.com/documents/8D43F80F3771C3D4FAF282F1F0C17F2C?cnum=1",
+          "timestamp_as_returned": "2026-10-13T03:26:17"
+        },
+        {
+          "id": "9A5BFB2CEEBF14130C6B5229E95B8C44",
+          "title": "St. Joe (JOE) Stock Still Looks Expensive On Its 56% Run",
+          "url": "https://app.bigdata.com/documents/9A5BFB2CEEBF14130C6B5229E95B8C44?cnum=1&cnum=2&cnum=3",
+          "timestamp_as_returned": "2026-10-13T08:50:30"
+        },
+        {
+          "id": "4D7EDDACED3F723C01AC795E6ABC291A",
+          "title": "St. Joe properties reopen as cleanup continues after Hurricane Isaias",
+          "url": "https://app.bigdata.com/documents/4D7EDDACED3F723C01AC795E6ABC291A?cnum=2&cnum=1",
+          "timestamp_as_returned": "2026-10-12T21:45:03"
+        },
+        {
+          "id": "31DDAB74C4C95D23C1E6D9158F164702",
+          "title": "NCMC awarded $1.5 million talent search grant",
+          "url": "https://app.bigdata.com/documents/31DDAB74C4C95D23C1E6D9158F164702?cnum=2",
+          "timestamp_as_returned": "2026-10-14T18:21:47"
+        }
+      ]
+    },
+    {
+      "ticker": "VIR",
+      "is_error": false,
+      "results": [
+        {
+          "id": "DF9E23BEBC051CBC03ECBAD4A9B5C513",
+          "title": "Vir Biotechnology, Gilead Sciences to Develop Dual-Masked T-Cell Engagers for Solid Tumors",
+          "url": "https://app.bigdata.com/documents/DF9E23BEBC051CBC03ECBAD4A9B5C513?cnum=1",
+          "timestamp_as_returned": "2026-10-14T13:22:03"
+        },
+        {
+          "id": "6CAF45218B9983158DA896E6EF35E419",
+          "title": "Vir Biotechnology enters collaboration, license agreement with Gilead ",
+          "url": "https://app.bigdata.com/documents/6CAF45218B9983158DA896E6EF35E419?cnum=1",
+          "timestamp_as_returned": "2026-10-14T12:35:11"
+        },
+        {
+          "id": "CE4B4D8317A415FD123FC7D907DD6104",
+          "title": "Vir Biotechnology, Gilead Strike Deal for Novel Tumor Treatments",
+          "url": "https://app.bigdata.com/documents/CE4B4D8317A415FD123FC7D907DD6104?cnum=1&cnum=2",
+          "timestamp_as_returned": "2026-10-14T16:58:37"
+        },
+        {
+          "id": "AA3FB37A81DE0D18B51599FD0645F6A8",
+          "title": "Vir Biotechnology Signs Up To $1.875B Gilead Deal For 3 Cancer Drug Candidates; Gilead To Pay $65M Cash Upfront And Buy 1,765,486 Shares At $14.16 Each, For A Total Of $25M, Plus Up To $1.785B In Milestones And Royalties",
+          "url": "https://app.bigdata.com/documents/AA3FB37A81DE0D18B51599FD0645F6A8?cnum=1",
+          "timestamp_as_returned": "2026-10-14T12:40:20"
+        },
+        {
+          "id": "405FF922A58246AA4AA4422CEB1F7543",
+          "title": "Vir Biotechnology Announces Collaboration, License Agreement With Gilead To Discover, Engineer Three PRO-XTEN Dual-Masked T-Cell Engager Development Candidates Targeting Selected Solid Tumor-Associated Antigens",
+          "url": "https://app.bigdata.com/documents/405FF922A58246AA4AA4422CEB1F7543?cnum=1&cnum=2",
+          "timestamp_as_returned": "2026-10-14T12:34:20"
+        },
+        {
+          "id": "4D89004825A3FCF74F163D217F218AC3",
+          "title": "Vir Biotechnology Partners With Gilead On Next-Generation Cancer Immunotherapy Programs",
+          "url": "https://app.bigdata.com/documents/4D89004825A3FCF74F163D217F218AC3?cnum=1&cnum=2",
+          "timestamp_as_returned": "2026-10-14T15:15:03"
+        },
+        {
+          "id": "3FF2FF099008A1E8CF69F3D7F1D42430",
+          "title": "Vir Biotechnology Enters Multi-Program Collaboration and License Agreement with Gilead Sciences to Discover and Develop Novel PRO-XTEN® Dual-masked T-cell Engagers for Solid Tumors",
+          "url": "https://app.bigdata.com/documents/3FF2FF099008A1E8CF69F3D7F1D42430?cnum=1",
+          "timestamp_as_returned": "2026-10-14T12:38:52"
+        },
+        {
+          "id": "1303042CF1B4BAF10A658A2C07DA66A4",
+          "title": "Vir Biotechnology Enters Multi-Program Collaboration and License Agreement with Gilead Sciences to Discover and Develop Novel PRO-XTEN® Dual-masked T-cell Engagers for Solid Tumors",
+          "url": "https://app.bigdata.com/documents/1303042CF1B4BAF10A658A2C07DA66A4?cnum=2&cnum=7",
+          "timestamp_as_returned": "2026-10-14T12:30:03"
+        },
+        {
+          "id": "8A31E1E02BE71B2A12BD5A38E1AB31D2",
+          "title": "Vir Biotechnology rises after striking a $1.9 billion licensing deal with Gilead",
+          "url": "https://app.bigdata.com/documents/8A31E1E02BE71B2A12BD5A38E1AB31D2?cnum=1",
+          "timestamp_as_returned": "2026-10-14T12:59:55"
+        },
+        {
+          "id": "2A2B573F481A22C8F238987D21D17589",
+          "title": "Gilead snags equity stake in Vir with up to $1.87B deal for three T cell engagers",
+          "url": "https://app.bigdata.com/documents/2A2B573F481A22C8F238987D21D17589?cnum=1",
+          "timestamp_as_returned": "2026-10-14T15:11:41"
+        },
+        {
+          "id": "F7CC13DFA51B3092E5CA6D6B7C15FB3B",
+          "title": "Vir, Gilead team up on solid tumor cancer therapies in up to $1.9 billion deal",
+          "url": "https://app.bigdata.com/documents/F7CC13DFA51B3092E5CA6D6B7C15FB3B?cnum=1",
+          "timestamp_as_returned": "2026-10-14T14:10:57"
+        },
+        {
+          "id": "39812B1F95E07BAF72478F08335A1D7B",
+          "title": "Vir and Gilead partner to develop treatments for solid tumor cancers in a deal potentially worth up to $1.9 billion",
+          "url": "https://app.bigdata.com/documents/39812B1F95E07BAF72478F08335A1D7B?cnum=1",
+          "timestamp_as_returned": "2026-10-14T13:23:27"
+        },
+        {
+          "id": "0374290CF62A9F76E7FD2EB4633F2DC7",
+          "title": "Vir, Gilead team up on solid tumor cancer therapies in up to $1.9 billion deal",
+          "url": "https://app.bigdata.com/documents/0374290CF62A9F76E7FD2EB4633F2DC7?cnum=1&cnum=2",
+          "timestamp_as_returned": "2026-10-14T13:30:17"
+        },
+        {
+          "id": "F4D91CC2AC9244E470D3BC8AA7B8D5F8",
+          "title": "Vir Biotechnology reaches licensing agreement with Gilead worth up to $1.9 billion for cancer drugs",
+          "url": "https://app.bigdata.com/documents/F4D91CC2AC9244E470D3BC8AA7B8D5F8?cnum=1",
+          "timestamp_as_returned": "2026-10-14T15:24:58"
+        },
+        {
+          "id": "C7F72348131F2847E84F7D2DFD529FEC",
+          "title": "Vir makes solid tumor T cell engager deal with Gilead",
+          "url": "https://app.bigdata.com/documents/C7F72348131F2847E84F7D2DFD529FEC?cnum=1",
+          "timestamp_as_returned": "2026-10-14T12:48:00"
+        }
+      ]
+    },
+    {
+      "ticker": "STGW",
+      "is_error": false,
+      "results": [
+        {
+          "id": "01FE55F0710E3E4F6655CEFBCA08BD34",
+          "title": "Stagwell Inks Three-Year Deal With ServiceNow To Upgrade Marketing Campaigns For Enterprises",
+          "url": "https://app.bigdata.com/documents/01FE55F0710E3E4F6655CEFBCA08BD34?cnum=1",
+          "timestamp_as_returned": "2026-10-14T13:36:05"
+        },
+        {
+          "id": "7CB3EAAD00B868E68873279E1338D481",
+          "title": "Stagwell (STGW) Closes the AI-Marketing Execution Gap with ServiceNow",
+          "url": "https://app.bigdata.com/documents/7CB3EAAD00B868E68873279E1338D481?cnum=1&cnum=2&cnum=3",
+          "timestamp_as_returned": "2026-10-14T13:33:43"
+        },
+        {
+          "id": "9041B5365AE0948DC0CF96F02B9F065A",
+          "title": "Stagwell announces three-year collaboration with ServiceNow ",
+          "url": "https://app.bigdata.com/documents/9041B5365AE0948DC0CF96F02B9F065A?cnum=1",
+          "timestamp_as_returned": "2026-10-14T13:39:16"
+        },
+        {
+          "id": "0DAB05216B11E3824C5DCC2C679AEB14",
+          "title": "Stagwell rises 8.0%",
+          "url": "https://app.bigdata.com/documents/0DAB05216B11E3824C5DCC2C679AEB14?cnum=1",
+          "timestamp_as_returned": "2026-10-13T16:01:03"
+        },
+        {
+          "id": "7AA30E0439D82D0586B56106DB133FD2",
+          "title": "ADK Holdings Inc. - ADK Group Enters into a Three-Year Strategic Business Partnership with Stagwell - Strengthening Its Global Network to Accelerate the North American Expansion of IP and Support for Multinational Brands",
+          "url": "https://app.bigdata.com/documents/7AA30E0439D82D0586B56106DB133FD2?cnum=1&cnum=3&cnum=4&cnum=5&cnum=6",
+          "timestamp_as_returned": "2026-10-13T05:09:35"
+        },
+        {
+          "id": "3275D8325C415D3682948B47A80F347A",
+          "title": "Stagwell (STGW) Closes the AI-Marketing Execution Gap with ServiceNow",
+          "url": "https://app.bigdata.com/documents/3275D8325C415D3682948B47A80F347A?cnum=1&cnum=3",
+          "timestamp_as_returned": "2026-10-14T13:43:06"
+        },
+        {
+          "id": "6E4AF37193C7B5AD2A8C0E6AB2CCC8AB",
+          "title": "Stagwell (STGW) Closes the AI-Marketing Execution Gap with ServiceNow",
+          "url": "https://app.bigdata.com/documents/6E4AF37193C7B5AD2A8C0E6AB2CCC8AB?cnum=1",
+          "timestamp_as_returned": "2026-10-14T13:54:31"
+        },
+        {
+          "id": "436CDE0CB3206B2F14CDDA05BC3527CF",
+          "title": "Stagwell, ServiceNow Ink Deal To Develop Products, Make Joint Pitches",
+          "url": "https://app.bigdata.com/documents/436CDE0CB3206B2F14CDDA05BC3527CF?cnum=2&cnum=1",
+          "timestamp_as_returned": "2026-10-14T21:32:27"
+        },
+        {
+          "id": "5C449584CA32085C1681298AF533AE84",
+          "title": "Stagwell Wins ServiceNow in the Largest Multi-Agency Deal in Its History",
+          "url": "https://app.bigdata.com/documents/5C449584CA32085C1681298AF533AE84?cnum=1",
+          "timestamp_as_returned": "2026-10-14T10:02:08"
+        },
+        {
+          "id": "EB7FD345864B494BC09167DF4B92A6D3",
+          "title": "Allison Worldwide Names Victoria Brophy to Lead Next Phase of Growth for European Corporate and Technology Practice",
+          "url": "https://app.bigdata.com/documents/EB7FD345864B494BC09167DF4B92A6D3?cnum=3&cnum=4",
+          "timestamp_as_returned": "2026-10-14T13:00:36"
+        },
+        {
+          "id": "A8BE8FDB4834926BA2A99035B99D4A11",
+          "title": "Stagwell (STGW) Closes the AI-Marketing Execution Gap with ServiceNow",
+          "url": "https://app.bigdata.com/documents/A8BE8FDB4834926BA2A99035B99D4A11?cnum=1",
+          "timestamp_as_returned": "2026-10-14T13:38:00"
+        }
+      ]
+    }
+  ],
+  "fly_results": [
+    {
+      "ticker": "GRC",
+      "dated_query": {
+        "is_error": false,
+        "access_type": "restricted",
+        "results": [
+          {
+            "id": "4391674",
+            "title": "Gorman-Rupp says Ronald Stoops to succeed James Kerr as CFO",
+            "date_as_returned": "2026-07-24 06:33:38",
+            "tickers": [
+              "GRC"
+            ]
+          },
+          {
+            "id": "4391671",
+            "title": "Gorman-Rupp reports Q2 EPS 74c vs. 60c last year",
+            "date_as_returned": "2026-07-24 06:31:44",
+            "tickers": [
+              "GRC"
+            ]
+          },
+          {
+            "id": "4356939",
+            "title": "Gorman-Rupp initiated with neutral view at Freedom Broker, here's why",
+            "date_as_returned": "2026-05-18 08:29:25",
+            "tickers": [
+              "GRC"
+            ]
+          },
+          {
+            "id": "4335175",
+            "title": "Gorman-Rupp reports Q1 EPS 68c vs. 46c last year",
+            "date_as_returned": "2026-04-23 06:39:49",
+            "tickers": [
+              "GRC"
+            ]
+          },
+          {
+            "id": "4286950",
+            "title": "Gorman-Rupp reports Q4 adjusted EPS 55c vs. 42c last year",
+            "date_as_returned": "2026-02-06 06:38:53",
+            "tickers": [
+              "GRC"
+            ]
+          },
+          {
+            "id": "4220312",
+            "title": "Gorman-Rupp raises dividend 2.7% to 19c",
+            "date_as_returned": "2025-10-24 06:46:48",
+            "tickers": [
+              "GRC"
+            ]
+          },
+          {
+            "id": "4220280",
+            "title": "Gorman-Rupp reports Q3 adjusted EPS 52c vs. 49 last year",
+            "date_as_returned": "2025-10-24 06:32:42",
+            "tickers": [
+              "GRC"
+            ]
+          }
+        ]
+      },
+      "latest_query": {
+        "is_error": false,
+        "access_type": "restricted",
+        "results": [
+          {
+            "id": "4391674",
+            "title": "Gorman-Rupp says Ronald Stoops to succeed James Kerr as CFO",
+            "date_as_returned": "2026-07-24 06:33:38",
+            "tickers": [
+              "GRC"
+            ]
+          },
+          {
+            "id": "4391671",
+            "title": "Gorman-Rupp reports Q2 EPS 74c vs. 60c last year",
+            "date_as_returned": "2026-07-24 06:31:44",
+            "tickers": [
+              "GRC"
+            ]
+          },
+          {
+            "id": "4356939",
+            "title": "Gorman-Rupp initiated with neutral view at Freedom Broker, here's why",
+            "date_as_returned": "2026-05-18 08:29:25",
+            "tickers": [
+              "GRC"
+            ]
+          },
+          {
+            "id": "4335175",
+            "title": "Gorman-Rupp reports Q1 EPS 68c vs. 46c last year",
+            "date_as_returned": "2026-04-23 06:39:49",
+            "tickers": [
+              "GRC"
+            ]
+          },
+          {
+            "id": "4286950",
+            "title": "Gorman-Rupp reports Q4 adjusted EPS 55c vs. 42c last year",
+            "date_as_returned": "2026-02-06 06:38:53",
+            "tickers": [
+              "GRC"
+            ]
+          },
+          {
+            "id": "4220312",
+            "title": "Gorman-Rupp raises dividend 2.7% to 19c",
+            "date_as_returned": "2025-10-24 06:46:48",
+            "tickers": [
+              "GRC"
+            ]
+          },
+          {
+            "id": "4220280",
+            "title": "Gorman-Rupp reports Q3 adjusted EPS 52c vs. 49 last year",
+            "date_as_returned": "2025-10-24 06:32:42",
+            "tickers": [
+              "GRC"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "NGVT",
+      "dated_query": {
+        "is_error": false,
+        "access_type": "restricted",
+        "results": [
+          {
+            "id": "4395845",
+            "title": "Ingevity raises 2026 adjusted EPS view to $5.00-$5.45 from $4.70-$5.20",
+            "date_as_returned": "2026-07-29 17:24:04",
+            "tickers": [
+              "NGVT"
+            ]
+          },
+          {
+            "id": "4395841",
+            "title": "Ingevity reports Q2 adjusted EPS $1.74, consensus $1.33",
+            "date_as_returned": "2026-07-29 17:22:01",
+            "tickers": [
+              "NGVT"
+            ]
+          },
+          {
+            "id": "4347415",
+            "title": "Ingevity afforms 2026 adjusted EPS outlook $4.70-$5.20, consensus $4.80",
+            "date_as_returned": "2026-05-06 16:30:40",
+            "tickers": [
+              "NGVT"
+            ]
+          },
+          {
+            "id": "4347412",
+            "title": "Ingevity reports Q1 adjusted EPS $1.15, consensus 83c",
+            "date_as_returned": "2026-05-06 16:29:43",
+            "tickers": [
+              "NGVT"
+            ]
+          },
+          {
+            "id": "4330356",
+            "title": "PPG acquires  Ozark Materials for $65M",
+            "date_as_returned": "2026-04-15 16:31:17",
+            "tickers": [
+              "PPG",
+              "NGVT"
+            ]
+          },
+          {
+            "id": "4301185",
+            "title": "Ingevity sees FY26 adjusted EPS $4.80-$5.20, consensus $4.47",
+            "date_as_returned": "2026-02-25 16:22:09",
+            "tickers": [
+              "NGVT"
+            ]
+          },
+          {
+            "id": "4301183",
+            "title": "Ingevity reports Q4 adjusted EPS 64c, consensus 65c",
+            "date_as_returned": "2026-02-25 16:21:17",
+            "tickers": [
+              "NGVT"
+            ]
+          },
+          {
+            "id": "4279503",
+            "title": "Ingevity price target raised by $5 at Wells Fargo, here's why",
+            "date_as_returned": "2026-01-28 09:50:05",
+            "tickers": [
+              "NGVT"
+            ]
+          },
+          {
+            "id": "4263606",
+            "title": "Ingevity completes sale of North Charleston crude tall oil refinery",
+            "date_as_returned": "2026-01-05 06:34:00",
+            "tickers": [
+              "NGVT"
+            ]
+          },
+          {
+            "id": "4253716",
+            "title": "Ingevity price target raised by $6 at BMO Capital, here's why",
+            "date_as_returned": "2025-12-10 07:25:49",
+            "tickers": [
+              "NGVT"
+            ]
+          }
+        ]
+      },
+      "latest_query": {
+        "is_error": true,
+        "access_type": null,
+        "results": []
+      }
+    },
+    {
+      "ticker": "JOE",
+      "dated_query": {
+        "is_error": true,
+        "access_type": null,
+        "results": []
+      },
+      "latest_query": {
+        "is_error": false,
+        "access_type": "restricted",
+        "results": [
+          {
+            "id": "4440139",
+            "title": "Saint Joe Co. updates on Florida properties following Hurricane Isaias",
+            "date_as_returned": "2026-10-12 17:01:40",
+            "tickers": [
+              "JOE"
+            ]
+          },
+          {
+            "id": "4430722",
+            "title": "St. Joe Company reports year-over-year growth in occupancy, ADR across portfolio",
+            "date_as_returned": "2026-09-24 17:02:25",
+            "tickers": [
+              "JOE"
+            ]
+          },
+          {
+            "id": "4427551",
+            "title": "Saint Joe Co. announces plans for additional 3.5K homes in Florida",
+            "date_as_returned": "2026-09-17 16:20:30",
+            "tickers": [
+              "JOE"
+            ]
+          },
+          {
+            "id": "4308045",
+            "title": "PulteGroup,  St. Joe Company announce new builder relationship",
+            "date_as_returned": "2026-03-05 16:15:42",
+            "tickers": [
+              "JOE",
+              "PHM"
+            ]
+          },
+          {
+            "id": "4301146",
+            "title": "Saint Joe Co. reports Q4 EPS 52c vs. 32c last year",
+            "date_as_returned": "2026-02-25 16:16:02",
+            "tickers": [
+              "JOE"
+            ]
+          },
+          {
+            "id": "4224544",
+            "title": "Saint Joe Co. reports Q3 EPS 67c vs 29c last year",
+            "date_as_returned": "2025-10-29 16:17:20",
+            "tickers": [
+              "JOE"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ticker": "VIR",
+      "dated_query": {
+        "is_error": true,
+        "access_type": null,
+        "results": []
+      },
+      "latest_query": {
+        "is_error": true,
+        "access_type": null,
+        "results": []
+      }
+    },
+    {
+      "ticker": "STGW",
+      "dated_query": {
+        "is_error": true,
+        "access_type": null,
+        "results": []
+      },
+      "latest_query": {
+        "is_error": false,
+        "access_type": "restricted",
+        "results": [
+          {
+            "id": "4441567",
+            "title": "Stagwell announces three-year collaboration with ServiceNow",
+            "date_as_returned": "2026-10-14 09:39:17",
+            "tickers": [
+              "STGW",
+              "NOW"
+            ]
+          },
+          {
+            "id": "4440879",
+            "title": "Stagwell rises 8.0%",
+            "date_as_returned": "2026-10-13 12:01:05",
+            "tickers": [
+              "STGW"
+            ]
+          },
+          {
+            "id": "4440069",
+            "title": "Stagwell participates in a conference call with Rosenblatt",
+            "date_as_returned": "2026-10-13 09:55:00",
+            "tickers": [
+              "STGW"
+            ]
+          },
+          {
+            "id": "4440069",
+            "title": "Stagwell participates in a conference call with Rosenblatt",
+            "date_as_returned": "2026-10-13 04:55:00",
+            "tickers": [
+              "STGW"
+            ]
+          },
+          {
+            "id": "4440069",
+            "title": "Stagwell participates in a conference call with Rosenblatt",
+            "date_as_returned": "2026-10-12 15:03:32",
+            "tickers": [
+              "STGW"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "original_source_checks": [
+    {
+      "ticker": "JOE",
+      "url": "https://ir.joe.com/news-releases/news-release-details/st-joe-company-provides-preliminary-update-northwest-florida",
+      "publication_evidence": "Issuer page indexed with October 12, 2026 at 5:00 PM EDT. Matches Bigdata/The Fly announcement.",
+      "publication_utc": "2026-10-12T21:00:00+00:00",
+      "source_check": "Issuer-origin content returned by web search; direct Business Wire open blocked."
+    },
+    {
+      "ticker": "VIR",
+      "url": "https://www.sec.gov/Archives/edgar/data/1706431/000162828026065826/a2026-10x14_8xkxplatinumxp.htm",
+      "publication_evidence": "Company's filed release explicitly dated October 14, 2026; matching Bigdata document at 2026-10-14T12:30:03 (timezone omitted).",
+      "source_check": "Event/company and original release date independently corroborated. Exact original publication time/timezone remains unverified; direct Business Wire open blocked.",
+      "original_link": "https://www.businesswire.com/news/home/20261014783426/en/"
+    },
+    {
+      "ticker": "STGW",
+      "url": "https://www.stagwellglobal.com/stagwell-stgw-closes-the-ai-marketing-execution-gap-with-servicenow/",
+      "publication_evidence": "Issuer-origin release dated October 14, 2026. ACCESS Newswire newsroom associates this headline with 9:32 AM October 14; timezone not explicitly returned.",
+      "source_check": "Company/title/date corroborated by issuer and wire search results. Direct issuer page open failed; exact original timezone and article-level machine-readable timestamp pending.",
+      "wire_listing": "https://www.accessnewswire.com/newsroom"
+    }
+  ],
+  "findings": [
+    "The Fly's since parameter selects an older-results route. Initial dated searches had three errors and two old-result sets. Removing since returned current JOE/STGW headlines, GRC old results, and errors for NGVT/VIR.",
+    "The Fly repeated a single STGW conference story ID with several dates. Do not count these as distinct articles or assume the newest timestamp is original.",
+    "Bigdata returned one STGW item at 21:32:27 on October 14, later than the fixed 19:17 cutoff; excluded from the comparison.",
+    "Bigdata returned duplicate syndicated releases and irrelevant/namesake mentions. Deduplication and company matching remain necessary.",
+    "No evidence of complete no-news coverage for GRC or NGVT; report missing, not verified zero."
+  ],
+  "outcome": "Promising manual gap-fill discovery: Bigdata found relevant news for 3/5 blank diagnostic companies; The Fly found overlapping news for 2/5. Not a production-ready automatic fill, and no accuracy or reliability claim for the full universe.",
+  "next": "Persist verified links/dates in a separately labeled supplement and prove a controlled import. Resolve original timestamp evidence for pending entries before automatic insertion; measure another small predetermined sample without rerunning unrelated live APIs."
+}
