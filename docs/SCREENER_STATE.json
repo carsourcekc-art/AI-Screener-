@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "T5 corrected live collection running",
+  "current_task": "T5 compact cold metadata catch-up/runtime optimization",
   "completed_tasks": [
     "T1",
     "T2"
@@ -16,28 +16,24 @@
   },
   "latest_output": null,
   "running_job": {
-    "id": "38533377234",
-    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38533377234",
-    "job_id": 115750304097,
-    "status": "COLLECTION_RUNNING",
-    "event_commit": "243a09c467522a62251b4d6d47e20f726629cd2e",
-    "regression_and_frozen_checks": "PASSED",
-    "last_observed_utc": "2026-10-14T08:22:44.973118+00:00",
-    "limit": "45min workflow/29min collector/stage hardcaps; cache/evidence/health alwayssaved"
+    "id": "38533568527",
+    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38533568527",
+    "status": "STARTED_BEFORE_DUPLICATE_DETAIL_OPTIMIZATION",
+    "note": "Willreuse190rowmetadata checkpoint; newoptimizationqueuednextcodecheck"
   },
-  "last_real_progress_utc": "2026-10-14T08:22:44.973118+00:00",
+  "last_real_progress_utc": "2026-10-14T08:29:17.863031+00:00",
   "blocked": [
     "Aligned Finviz export session unverified",
     "Lifetime all-time ranges and exact ownership transaction change incompatible with existing estimates",
     "Fresh compact source coverage/runtime and full regression pending",
     "Three distinct sessions have not been observed"
   ],
-  "next_command": "RESUME: inspectactual38533377234 result andnewestlatest_attempt first. Currentprimary-onlysourcefix passedGitHubchecks andiscollecting; newerstartupretry520mayhaveanotherqueuedrun. Useactualcollectionproof, field/sourcecoverage and72columnschema. Preservecachedprices/fundamentals andimmutableoutputs. Ifvalidlatest-code CSV, enableone compactafterclose schedule. Broadcronalreadypaused. Three-session reliability andalignedreferencecomparison remainpending.",
-  "status": "LIVE_COLLECTION_RUNNING_NO_ACCEPTED_CSV",
+  "next_command": "RESUME: inspect38533568527 andnewestfreshlatest_attempt/codeversion. Correctedsource38533377234 saved3504prices and190fundamentalrows then480secondstagecap, notstall. NewcompactprimaryavoidsindividualEPS/action calls, usesexistingacceptedbulkfinalenrichment. ValidateactualCSV/coverage; compactcronstillnotenabled; broadcronpaused; noacceptedCSV yet.",
+  "status": "PROGRESS_FIXED_METADATA_BOOTSTRAP_INCOMPLETE",
   "implementation_commit": "520e2c6782a5091ba29e75dcf497abe323b20500",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
-    "local_tests": "14tests:13pass/1calendar-dependency skip",
+    "local_tests": "15tests:14pass/1calendar-dependency skip",
     "latest_full_gitHub_check": "74b593e63f2a7a663478d9c245161088149c5c93:691tests+48subtests+8frozen passed; primary-onlyprogressfix6b stillrequiresnewlive/GitHubverification",
     "independent_progress_fix": "No must-fix issue found in primary-onlydelivery/10-rowcachecheckpoints;14localtests13pass1calendar skip"
   },
@@ -102,5 +98,24 @@
     "stage": "initial health push",
     "reason": "remote changed betweenfetch andpush; initialstep lacked finalstep race retry",
     "fixed": "same one-fetch/rebase/nonforcepush retry appliedtoinitialhealthsave"
+  },
+  "last_completed_job": {
+    "run_id": "38533377234",
+    "session": "2026-10-13",
+    "code_commit": "243a09c467522a62251b4d6d47e20f726629cd2e",
+    "tests": 692,
+    "subtests": 48,
+    "frozen_prompts": 8,
+    "provider_discovery_rows": 3524,
+    "technical_rows": 3504,
+    "fundamental_checkpoint_completed_rows": 190,
+    "new_fundamental_results_observed": 55,
+    "elapsed_seconds": 594.208,
+    "result": "FAILED_NO_CSV_FUNDAMENTAL_STAGE_BUDGET",
+    "reason": "480second fundamentalhardcap, no180secondstall; primaryfutureprogressrepair demonstrablyworked",
+    "saved_cache_key": "compact-data-Linux-38533377234-1",
+    "changed_approach": "compactprimarykeepsinfo/calendar/corefields; individualEPSsurprise/estimates/actionhistory deferred toexistingacceptedbulkfinalenrichment; legacy code unchanged",
+    "limits": "Currentfieldavailability/completeCSVstillunproved; sourceaccuracytests not currentpopulationproof",
+    "next": "bounded new-code actualrun fromsavedcache"
   }
 }

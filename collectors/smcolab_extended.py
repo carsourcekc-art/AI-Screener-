@@ -2613,9 +2613,16 @@ def fetch_company_bundle(symbol):
             }
         )
 
-        base.update(latest_earnings_surprise(ticker_object))
-        base.update(earnings_estimates(ticker_object))
-        base.update(analyst_actions(ticker_object))
+        if globals().get("COMPACT_MODE", False):
+            # The existing accepted bulk final enrichment supplies EPS estimates
+            # and surprises. Individual analyst-action history is an optional
+            # extended field, not part of the requested 72-column export.
+            # Keep existing cached values; never invent replacement estimates.
+            base["Compact Optional Detail Status"] = "Individual Yahoo EPS/actions deferred to existing bulk final enrichment"
+        else:
+            base.update(latest_earnings_surprise(ticker_object))
+            base.update(earnings_estimates(ticker_object))
+            base.update(analyst_actions(ticker_object))
 
         return base
 

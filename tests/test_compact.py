@@ -114,6 +114,35 @@ class CompactContracts(unittest.TestCase):
             self.assertEqual(len(captured), 1)
             self.assertEqual(ns["price_filtered"]["Ticker"].tolist(), ["TEST"])
 
+    def test_compact_primary_bundle_defers_individual_eps_actions_to_bulk(self):
+        source = Path(__file__).parents[1]/"collectors/smcolab_extended.py"
+        node = next(n for n in ast.parse(source.read_text()).body if isinstance(n, ast.FunctionDef) and n.name == "fetch_company_bundle")
+        from types import SimpleNamespace
+        info = {"country": "United States", "marketCap": 100_000_000, "floatShares": 10_000_000,
+                "sharesOutstanding": 12_000_000, "currentPrice": 10, "trailingEps": 2}
+        ticker = SimpleNamespace(get_info=lambda: info)
+        calls = []
+        def number(x):
+            return float(x) if x is not None else float("nan")
+        ns = {"COMPACT_MODE": True, "yf": SimpleNamespace(Ticker=lambda _: ticker), "pd": pd,
+              "np": __import__("numpy"), "safe_number": number, "safe_percent": lambda x: 100*number(x),
+              "first_value": lambda d,*keys: next((d[k] for k in keys if d.get(k) is not None),None),
+              "next_earnings_date": lambda *a: ("2026-11-01",19),
+              "latest_earnings_surprise": lambda _: calls.append("surprise") or {"EPS Surprise":1},
+              "earnings_estimates": lambda _: calls.append("estimates") or {"EPS Next Q":2},
+              "analyst_actions": lambda _: calls.append("actions") or {"Analyst Actions 30D":3}}
+        exec(compile(ast.Module(body=[node],type_ignores=[]),"actual primary bundle","exec"),ns)
+        compact = ns["fetch_company_bundle"]("TEST")
+        self.assertEqual(calls, [])
+        self.assertEqual(compact["Country"], "United States")
+        self.assertEqual(compact["Shares Float"], 10_000_000)
+        self.assertEqual(compact["EPS (ttm)"], 2)
+        self.assertIn("Compact Optional Detail Status", compact)
+        ns["COMPACT_MODE"] = False
+        legacy = ns["fetch_company_bundle"]("TEST")
+        self.assertEqual(calls, ["surprise", "estimates", "actions"])
+        self.assertEqual(legacy["EPS Next Q"], 2)
+
     def test_interrupted_metadata_preserves_actual_price_checkpoint(self):
         source = Path(__file__).parents[1]/"collectors/smcolab_extended.py"
         tree = ast.parse(source.read_text())

@@ -1,3 +1,7 @@
+# Current source checkpoint — progressive metadata bootstrap
+
+Corrected38533377234 provedprogress/cachesaving:692tests+48subtests/8frozen passed;3524quotes/3504prices;fundamentalcheckpoints140through190saved, then480-secondstagecap. It didnotstall orproduceCSV. Mainnowdeferscompact individualEPS/actions calls toexistingacceptedbulkfinalenrichment while retaininginfo/calendar/corefields andlegacybehavior;15localtests14pass1calendarskip. Running38533568527 predates thisoptimization; inspectnewest actualcode/runbeforeclaims. Evidence:compact_progress_fixed_2026-10-14.json. CompactcronpendingvalidCSV; broadcronpaused. Do notrestartacceptedfieldaudits orlosesaved190metadata/pricecache.
+
 # Current verified live checkpoint — October14,2026
 
 Corrected compactrun38533377234 haspassedGitHubregression/frozenchecks andiscurrentlycollecting. Do not claim completeCSV yet. Main520e2c6782a5091ba29e75dcf497abe323b20500 alsoincludes initialhealthpushrace retry. Firstliveevidence:3524sourcequotes/3504price rows/554detailcandidates saved, thenfundamentalwait-allreporting defect; thatdefect and10-rowcachecheckpointing are fixed. Broadcombinedcronpaused; compactdailycronnotyetenabled. Allsourcekeys, accepteddefinitions, referencebytes and8frozenprompts preserved. ReadSCREENER_STATE.json andexactrun/latest_attempt before launchinganythingnew.
