@@ -1,6 +1,7 @@
 """Boundary, paging, unit and immutability contracts independent of live sources."""
 import json
 import ast
+import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
@@ -112,6 +113,46 @@ class CompactContracts(unittest.TestCase):
             exec(compile(ast.Module(body=[branch], type_ignores=[]), "actual legacy price branch", "exec"), ns)
             self.assertEqual(len(captured), 1)
             self.assertEqual(ns["price_filtered"]["Ticker"].tolist(), ["TEST"])
+
+    def test_interrupted_metadata_preserves_actual_price_checkpoint(self):
+        source = Path(__file__).parents[1]/"collectors/smcolab_extended.py"
+        tree = ast.parse(source.read_text())
+        functions = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in
+                     {"load_price_history_cache", "save_price_history_cache"}]
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            ns = {"pd": pd, "_BootstrapPath": Path, "json": json, "PRICE_CACHE_KEEP_ROWS": 320,
+                  "PRICE_CACHE_FILE": root/"history.pkl.gz", "PRICE_META_FILE": root/"meta.json",
+                  "PRICE_SOURCE_FILE": root/"source.pkl", "TARGET_DATE_STR": "2026-10-13",
+                  "TARGET_DATE": pd.Timestamp("2026-10-13"), "PRICE_CACHE_MAX_STALE_DAYS": 45,
+                  "normalize_price_frame": lambda frame: frame,
+                  "save_pickle_file": lambda *a: None, "load_pickle_file": lambda *a: {},
+                  "utc_now_iso": lambda: "2026-10-14T07:00:00+00:00", "COMPACT_MODE": True}
+            exec(compile(ast.Module(body=functions, type_ignores=[]), "actual cache functions", "exec"), ns)
+            prices = pd.DataFrame({"Close": range(23)}, index=pd.date_range("2026-09-21", periods=23))
+            ns["save_price_history_cache"]({"TEST": prices}, {})
+            self.assertEqual(json.loads((root/"meta.json").read_text())["as_of"], "2026-10-13")
+            (root/"meta.json").write_text("{broken")
+            histories, sources, asof = ns["load_price_history_cache"]()
+            self.assertEqual(len(histories["TEST"]), 23)
+            ns.update(history_by_symbol=histories, price_cache_as_of=asof)
+            start = next(i for i,n in enumerate(tree.body) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="cache_usable" for t in n.targets))
+            exec(compile(ast.Module(body=tree.body[start:start+2], type_ignores=[]), "actual resume check", "exec"), ns)
+            self.assertTrue(ns["cache_usable"])
+
+    @unittest.skipUnless(importlib.util.find_spec("pandas_market_calendars"), "Calendar installed in GitHub dependency gate")
+    def test_actual_schedule_holidays_dst_and_single_daily_window(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("compact_entry_test", Path(__file__).parents[1]/"scripts/run_compact.py")
+        script = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(script)
+        cases = {"2026-10-13T21:30:00Z": True, "2026-10-13T22:30:00Z": False,
+                 "2026-12-08T21:30:00Z": False, "2026-12-08T22:30:00Z": True,
+                 "2026-11-26T22:30:00Z": False, "2026-11-27T22:30:00Z": True,
+                 "2026-10-17T21:30:00Z": False, "2026-10-13T20:00:00Z": False}
+        for timestamp, expected in cases.items():
+            with self.subTest(timestamp=timestamp):
+                self.assertEqual(script.schedule_eligible(pd.Timestamp(timestamp)), expected)
 
 
 if __name__ == "__main__":

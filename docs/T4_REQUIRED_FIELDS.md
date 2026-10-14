@@ -1,6 +1,6 @@
 # Required field integration and unresolved definitions
 
-Filter and technical inputs: existing accepted calculations reused. Positive known-USA/known-float guard precedes final advanced/insider/intraday details; exact final filters are checked again before publication. Percent-distance fields are already percentages; units verified against reference. Compact annual performance252sessions agrees with official Finvizhelp; legacy251 unchanged.
+Filter and technical inputs: existing accepted calculations reused. Price-qualified candidates receive final advanced/insider/intraday details. Early missing float stays eligible for late recovery. Positive known-USA/known-float and all exact final filter guards apply before publication. Percent-distance fields are already percentages; units verified against reference. Compact annual performance252sessions agrees with official Finvizhelp; legacy251 unchanged.
 
 News: existing NewsData+Alpaca original publisher/date verifier and four-day ledger are connected, same secure aliases, same cutoff guards. Earlier30-stock live verification15stocks/30/allpartial is evidence for source behavior, not compact current coverage. News text with percentage signs now has a regression test. Counts/URLs/coverage flags stay in extended file. No forced3stories, zero news assumptions or false clearance claims.
 

@@ -4906,12 +4906,16 @@ result_df["Float Status"] = np.where(
 )
 
 if globals().get("COMPACT_MODE", False):
-    from screener.compact import strict_view as _compact_strict_view, atomic_json as _compact_atomic_json
-    result_df, _compact_exclusions = _compact_strict_view(result_df, CURRENT_PROFILE, TARGET_DATE_STR)
+    # Keep all price-qualified candidates until the later share/float recovery.
+    # An early missing float must neither pass publication nor prevent recovery.
+    _compact_price_mask, _compact_price_reasons = evaluate_filters(result_df, CURRENT_PROFILE, stage="price")
+    _compact_price_mask &= result_df["Current Price Filter Match"].fillna(False).astype(bool)
+    from screener.compact import atomic_json as _compact_atomic_json
     _compact_atomic_json(RESULTS_DIR / "compact_preselection_exclusions.json", {
-        "counts": _compact_exclusions[_compact_exclusions.ne("")].value_counts().to_dict()})
+        "counts": _compact_price_reasons[_compact_price_reasons.ne("")].value_counts().to_dict()})
+    result_df = result_df.loc[_compact_price_mask].copy()
     if result_df.empty:
-        raise RuntimeError("No known-USA/known-float compact candidates after enrichment")
+        raise RuntimeError("No compact price-qualified candidates after enrichment")
 
 def validate_float_percentage(float_shares, shares_outstanding):
     """Validate float percentages for every ticker; never hard-code symbols."""

@@ -109,11 +109,12 @@ def main():
         field_inventory = pd.read_csv(ROOT / "docs/SCREENER_FIELD_STATUS.csv", keep_default_na=False)
         field_status = []
         populated = coverage(output)
+        extended_populated = coverage(selected)
         for _, row in field_inventory.iterrows():
             item = row.to_dict()
             item["deployed"] = True
             item["code_commit"] = os.environ.get("GITHUB_SHA")
-            item["current_populated_rows"] = populated.get(item["field"], coverage(selected).get(item["collector_field"], 0))
+            item["current_populated_rows"] = populated.get(item["field"], extended_populated.get(item["collector_field"], 0))
             item["current_row_count"] = len(output)
             if item["field"] in ("All-Time High", "All-Time Low", "Insider Transactions", "Institutional Transactions"):
                 item["status"] = "STILL_EMPTY"
