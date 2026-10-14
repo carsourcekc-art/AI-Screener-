@@ -174,5 +174,17 @@
       "elapsed_seconds": 1326,
       "result": "Visited 132/338; 44 with headlines, 206 pending; then stopped in advanced fundamentals after no progress."
     }
-  ]
+  ],
+  "news_success_standard": {
+    "rate_reference": "The earlier 44/132 headline result (~one-third) is promising but preliminary; those rows were partial/limited and repeat-session validation is pending.",
+    "policy": "Do not require news for every ticker; prioritize issuer-matched, recent, relevant, non-duplicate items over raw headline counts.",
+    "statuses": [
+      "verified relevant news found",
+      "search completed; no relevant recent news found",
+      "incomplete/failed/not checked"
+    ],
+    "rollout": "Fix pagination and no-progress issues; record provider quota/reset and run usage; add a supported public-search supplement plus original issuer/SEC verification; run a quota-planned 100-150 candidate test and repeat across sessions.",
+    "limits": "Manual web search used in this review is not connected to GitHub Actions. Bigdata stays paused pending billing clarification.",
+    "report": "docs/diagnostics/WEB_NEWS_SOURCE_REVIEW_2026-10-14.md"
+  }
 }
