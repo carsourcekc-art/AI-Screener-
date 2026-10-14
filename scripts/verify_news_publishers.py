@@ -35,12 +35,17 @@ def main():
                 if provider not in item['providers']:
                     item['providers'].append(provider)
                 item['tickers'] = sorted(set(item['tickers'] + row['identity_screened_tickers']))
-    client = BoundedHttpClient(source='news-publisher-check', request_limit=32, deadline_seconds=150, timeout_seconds=8, min_interval_seconds=.2, failure_threshold=10, max_body_bytes=2_000_000)
+    # A blocked publisher must not suppress checks at unrelated publishers.
+    client = BoundedHttpClient(request_limit=32, deadline_seconds=150, timeout_seconds=8, min_interval_seconds=.2, failure_threshold=3, max_body_bytes=2_000_000)
     for item in list(pending.values())[:16]:
         record = item | {'verified': False, 'reason': '', 'stories': []}
         try:
-            response = client.get(item['url'], timeout=8, allow_redirects=True)
+            response = client.get(item['url'], timeout=8, allow_redirects=True, headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/132.0.0.0 Safari/537.36', 'Accept': 'text/html,application/xhtml+xml'})
             record['http'] = response.status_code
+            record['server'] = response.headers.get('Server', '')
+            record['content_type'] = response.headers.get('Content-Type', '')
+            if response.status_code >= 400:
+                record['failure_excerpt'] = response.text[:120]
             response.raise_for_status()
             for ticker in item['tickers']:
                 story, reason = verify_article(response.content, response.url, ticker, names[ticker])
