@@ -21,7 +21,7 @@
     "status": "STARTED_BEFORE_DUPLICATE_DETAIL_OPTIMIZATION",
     "note": "Willreuse190rowmetadata checkpoint; newoptimizationqueuednextcodecheck"
   },
-  "last_real_progress_utc": "2026-10-14T08:29:17.863031+00:00",
+  "last_real_progress_utc": "2026-10-14T08:42:04.262591+00:00",
   "blocked": [
     "Aligned Finviz export session unverified",
     "Lifetime all-time ranges and exact ownership transaction change incompatible with existing estimates",
@@ -33,9 +33,10 @@
   "implementation_commit": "520e2c6782a5091ba29e75dcf497abe323b20500",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
-    "local_tests": "15tests:14pass/1calendar-dependency skip",
+    "local_tests": "16tests:15pass/1calendar-dependency skip",
     "latest_full_gitHub_check": "74b593e63f2a7a663478d9c245161088149c5c93:691tests+48subtests+8frozen passed; primary-onlyprogressfix6b stillrequiresnewlive/GitHubverification",
-    "independent_progress_fix": "No must-fix issue found in primary-onlydelivery/10-rowcachecheckpoints;14localtests13pass1calendar skip"
+    "independent_progress_fix": "No must-fix issue found in primary-onlydelivery/10-rowcachecheckpoints;14localtests13pass1calendar skip",
+    "deferred_details_preservation": "Original per-field retrieval dates retained; <=7daycachedvalues reused, expired/undated priorvalues stored separately. Core refresh cannot resetestimateage; actualmethod anddate-retentiontests pass."
   },
   "attempted_tasks": [
     "T3 compact implementation/live launch",

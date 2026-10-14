@@ -23,6 +23,42 @@ INCOMPATIBLE = {
 ALIASES = {"Revenue Surprise": "Revenue Surprise %"}
 SCALE = {"Market Cap": 1e6, "Sales": 1e6, "Shares Float": 1e6,
          "Short Interest": 1e6, "Average Volume": 1e3}
+DEFERRED_YAHOO_FIELDS = ("EPS Next Q", "EPS Surprise", "EPS Estimate Last Report",
+    "EPS Actual Last Report", "Last Earnings Report Date", "EPS Fiscal Period End",
+    "Revenue Estimate Next Q", "EPS Revisions 30D Net", "Latest Analyst Action Date",
+    "Latest Analyst Firm", "Latest Analyst Action", "Analyst Actions 30D")
+
+
+def preserve_deferred_details(data, previous, now=None):
+    """Retain dated cache evidence; expired estimates cannot appear freshly fetched."""
+    result = dict(data)
+    old = previous.get("data") if isinstance(previous, dict) else None
+    if not isinstance(old, dict):
+        return result
+    stamp = previous.get("updated_at")
+    current = pd.Timestamp.now(tz="UTC") if now is None else pd.Timestamp(now).tz_convert("UTC")
+    kept, dates, retained = [], {}, []
+    for field in DEFERRED_YAHOO_FIELDS:
+        value = old.get(field)
+        if value is None or not pd.notna(value):
+            value = old.get("Previous " + field)
+        if value is None or not pd.notna(value):
+            continue
+        kept.append(field)
+        original = old.get(field + " Cached Retrieved At UTC", stamp)
+        parsed = pd.to_datetime(original, utc=True, errors="coerce")
+        valid = pd.notna(parsed) and pd.Timedelta(0) <= current-parsed <= pd.Timedelta(days=7)
+        dates[field] = original
+        result["Previous " + field] = value
+        result[field + " Cached Retrieved At UTC"] = original
+        if valid and field not in result:
+            result[field] = value
+            retained.append(field)
+    if kept:
+        result["Deferred Yahoo Detail Cache"] = json.dumps({"fields": kept,
+            "retrieved_utc": dates, "retained_current_fields": retained,
+            "status": "DATED_CACHE_RETAINED" if len(retained) == len(kept) else "EXPIRED_OR_UNDATED_PRIOR_VALUES_RETAINED_SEPARATELY"})
+    return result
 
 
 def atomic_json(path, value):

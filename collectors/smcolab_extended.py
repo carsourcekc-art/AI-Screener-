@@ -2720,6 +2720,10 @@ if fundamental_fetch_symbols:
                 len(data) <= 2
             )
 
+            if globals().get("COMPACT_MODE", False) and not fetch_failed:
+                from screener.compact import preserve_deferred_details
+                data = preserve_deferred_details(data, previous_record)
+
             if (
                 fetch_failed and
                 isinstance(previous_record.get("data"), dict)

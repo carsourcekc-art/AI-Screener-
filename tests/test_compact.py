@@ -8,7 +8,7 @@ import unittest
 
 import pandas as pd
 
-from screener.compact import discovery_frame, export_frame, immutable_csv, paged_quotes, strict_view, validate_publication
+from screener.compact import discovery_frame, export_frame, immutable_csv, paged_quotes, strict_view, validate_publication, preserve_deferred_details
 from screener.profiles import validate_profile
 
 
@@ -85,6 +85,23 @@ class CompactContracts(unittest.TestCase):
         out = export_frame(f, ref).iloc[0]
         self.assertEqual(out["News Title"], "Revenue grew 20%")
         self.assertEqual(out["Daily Digest"], "Sales up 20%")
+
+    def test_deferred_cache_keeps_dates_and_never_refreshes_expired_estimate(self):
+        now = pd.Timestamp("2026-10-14T08:00:00Z")
+        old = {"updated_at":"2026-10-13T08:00:00Z", "data":{"EPS Next Q":2.5,"EPS Surprise":0}}
+        result = preserve_deferred_details({"Country":"USA"}, old, now)
+        self.assertEqual(result["EPS Next Q"], 2.5)
+        self.assertEqual(result["EPS Surprise"], 0)
+        self.assertEqual(result["EPS Next Q Cached Retrieved At UTC"], old["updated_at"])
+        old["updated_at"] = "2026-09-01T08:00:00Z"
+        expired = preserve_deferred_details({"Country":"USA"}, old, now)
+        self.assertNotIn("EPS Next Q", expired)
+        self.assertEqual(expired["Previous EPS Next Q"], 2.5)
+        self.assertIn("EXPIRED", expired["Deferred Yahoo Detail Cache"])
+        refreshed_core = {"updated_at":"2026-10-22T08:00:00Z", "data":result}
+        repeated = preserve_deferred_details({"Country":"USA"},refreshed_core,pd.Timestamp("2026-10-22T09:00:00Z"))
+        self.assertNotIn("EPS Next Q", repeated)
+        self.assertEqual(repeated["EPS Next Q Cached Retrieved At UTC"],"2026-10-13T08:00:00Z")
 
     def test_truncated_csv_never_reused(self):
         with tempfile.TemporaryDirectory() as d:
