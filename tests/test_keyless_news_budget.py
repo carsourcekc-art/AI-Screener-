@@ -65,3 +65,35 @@ def test_news_stage_returns_partial_and_marks_unvisited_rows_pending(tmp_path, m
     assert result.loc[1:, "News Keyless Status"].tolist() == ["pending_next_pass", "pending_next_pass"]
     assert result.loc[1:, "News Keyless Pending"].tolist() == [True, True]
     assert json.loads((tmp_path / "news_candidate_cursor.json").read_text())["cursor"] == 1
+
+
+def test_production_http_layers_receive_only_remaining_soft_budget(tmp_path, monkeypatch):
+    captured = {}
+
+    class ConstructedClient(FakeClient):
+        def __init__(self, **kwargs):
+            super().__init__()
+            captured["client_deadline"] = kwargs["deadline_seconds"]
+
+    class ConstructedSource:
+        def __init__(self, **kwargs):
+            captured["source_deadline"] = kwargs["deadline"]
+
+        def items_for(self, *_args):
+            return FakeObserved()
+
+    ticks = iter([10.0, 13.0, 13.0])
+    monkeypatch.setattr(keyless_fields.time, "monotonic", lambda: next(ticks))
+    monkeypatch.setattr(keyless_fields, "BoundedHttpClient", ConstructedClient)
+    monkeypatch.setattr(keyless_fields, "RollingNewsSources", ConstructedSource)
+    frame = pd.DataFrame({"Yahoo Ticker": ["AAA"], "Company": ["A Inc"],
+                          "Current Filter Match": [True]})
+
+    keyless_fields.enrich_keyless_news(
+        frame, cache_dir=tmp_path,
+        cutoff=pd.Timestamp("2026-10-13T20:00:00Z").to_pydatetime(),
+        keyword_groups={}, stage_seconds=480, max_elapsed_seconds=420, progress=None,
+    )
+
+    assert captured["client_deadline"] == 417.0
+    assert captured["source_deadline"] == 414.0
