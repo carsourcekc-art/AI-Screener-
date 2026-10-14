@@ -1,0 +1,115 @@
+{
+  "scope": "isolated discovery test; no production snapshot or independently verified publisher coverage",
+  "window_start_utc": "2026-10-10T03:27:07.192087+00:00",
+  "window_end_utc": "2026-10-14T03:27:07.192087+00:00",
+  "tickers": [
+    "GRC",
+    "NGVT",
+    "JOE",
+    "VIR",
+    "STGW",
+    "UNFI",
+    "SHOO",
+    "LYTS",
+    "SBH",
+    "INSP",
+    "SYNA",
+    "EGBN",
+    "BATRK",
+    "ITGR",
+    "EIG",
+    "FLGT",
+    "AMSC",
+    "CRVL",
+    "COYA",
+    "MTN",
+    "CRNC",
+    "AMPH",
+    "HIPO",
+    "SBC",
+    "SIBN",
+    "BFAM",
+    "DOCS",
+    "SVC",
+    "SEZL",
+    "PCRX"
+  ],
+  "limits": {
+    "per_request_seconds": 8,
+    "total_seconds": 200,
+    "requests_per_provider": 6,
+    "alpaca_requests": 1,
+    "retries": 0
+  },
+  "limitations": [
+    "Provider dates and ticker tags are not independent publisher verification.",
+    "First-page capped retrieval does not prove complete coverage or a checked-zero company.",
+    "NewsData latest market endpoint may expose less than the full four-day window; free delays may apply.",
+    "Alpaca result here is a single-page discovery baseline."
+  ],
+  "providers": {
+    "newsdata": {
+      "credential_available": true,
+      "status": "http_error",
+      "calls": [
+        {
+          "http": 422,
+          "error": "http_error",
+          "error_code": null,
+          "error_details": {
+            "status": "error",
+            "results": {
+              "message": "The symbol parameter is not supported by the /1/market endpoint.",
+              "code": "UnsupportedParameter"
+            }
+          },
+          "seconds": 0.159,
+          "requested_tickers": [
+            "GRC",
+            "NGVT",
+            "JOE",
+            "VIR",
+            "STGW"
+          ],
+          "returned": 0,
+          "has_more": false
+        }
+      ],
+      "articles": [],
+      "covered_tickers": [],
+      "eligible_unique_urls": 0
+    },
+    "gnews": {
+      "credential_available": true,
+      "status": "http_error",
+      "calls": [
+        {
+          "http": 403,
+          "error": "http_error",
+          "error_code": null,
+          "error_details": {
+            "errors": [
+              "You must activate your account to unlock API access. If you have not received the email to verify your email address, you can request a new one here: https://gnews.io/dashboard"
+            ]
+          },
+          "seconds": 0.312,
+          "requested_tickers": [
+            "GRC",
+            "NGVT",
+            "JOE",
+            "VIR",
+            "STGW"
+          ],
+          "returned": 0,
+          "has_more": false
+        }
+      ],
+      "articles": [],
+      "covered_tickers": [],
+      "eligible_unique_urls": 0
+    }
+  },
+  "seconds": 0.475,
+  "combined_covered_tickers": [],
+  "completed": true
+}
