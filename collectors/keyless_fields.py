@@ -115,10 +115,11 @@ def merge_verified_news_fields(existing, observed, cutoff, keyword_groups):
 
 
 def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
-                        stage_seconds=480, request_limit=1200, source=None,
-                        client=None, progress=print):
-    """Visit every current candidate; limits stay visible and persist a fair cursor."""
+                        stage_seconds=480, max_elapsed_seconds=420,
+                        request_limit=1200, source=None, client=None, progress=print):
+    """Visit a bounded candidate slice; save a fair cursor for the next run."""
     result = frame.copy()
+    started = time.monotonic()
     mask = result["Current Filter Match"].fillna(False).astype(bool) if "Current Filter Match" in result else result.index.to_series().map(lambda _: True)
     indices = result.index[mask].tolist()
     cache_dir = Path(cache_dir)
@@ -149,7 +150,27 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
                     request_budget=request_limit, deadline=stage_seconds, discovery=discovery)
     total, checked, with_news, limited = len(indices), 0, 0, 0
     last_log = 0.
-    for index in indices:
+    for position, index in enumerate(indices):
+        if time.monotonic() - started >= max_elapsed_seconds:
+            pending_indices = indices[position:]
+            for pending_index in pending_indices:
+                for column, value in (("News Keyless Status", "pending_next_pass"),
+                                      ("News Coverage Scope", "not_checked_this_pass"),
+                                      ("News Keyless Pending", True)):
+                    if column not in result:
+                        result[column] = None
+                    if result[column].dtype.kind not in {"O", "U", "S"}:
+                        result[column] = result[column].astype(object)
+                    result.at[pending_index, column] = value
+            record = {"stage": "keyless_news", "status": "PARTIAL",
+                      "visited": checked, "total": total, "pending": len(pending_indices),
+                      "companies_with_headlines": with_news, "limited_or_failed": limited,
+                      "snapshot_cutoff": cutoff.isoformat(), "http": client.report()}
+            checkpoint(cache_dir / "news_stage_progress.json", record)
+            if progress:
+                progress(f"News: {checked}/{total} visited; {with_news} with headlines; "
+                         f"{limited} limited/failed; {len(pending_indices)} pending next pass", flush=True)
+            break
         row = result.loc[index].to_dict()
         symbol, company = _text(row.get("Yahoo Ticker") or row.get("Ticker")), _text(row.get("Company"))
         website = _text(row.get("Company Website")) or _text(row.get("Company Website Enriched"))
@@ -182,6 +203,9 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
             if progress:
                 progress(f"News: {checked}/{total} visited; {with_news} with headlines; {limited} limited/failed", flush=True)
             last_log = time.monotonic()
-    return result, {"visited": checked, "total": total, "companies_with_headlines": with_news,
+    pending = total - checked
+    return result, {"status": "PARTIAL" if pending else "COMPLETE",
+                    "visited": checked, "total": total, "pending": pending,
+                    "companies_with_headlines": with_news,
                     "limited_or_failed": limited, "http": client.report()}
 
