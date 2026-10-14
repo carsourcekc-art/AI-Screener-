@@ -106,6 +106,20 @@ def main():
         reference = json.loads((ROOT / "docs/reference/finviz_reference.json").read_text())
         output = export_frame(selected, reference)
         report = json.loads((results / "compact_collection_report.json").read_text())
+        field_inventory = pd.read_csv(ROOT / "docs/SCREENER_FIELD_STATUS.csv", keep_default_na=False)
+        field_status = []
+        populated = coverage(output)
+        for _, row in field_inventory.iterrows():
+            item = row.to_dict()
+            item["deployed"] = True
+            item["code_commit"] = os.environ.get("GITHUB_SHA")
+            item["current_populated_rows"] = populated.get(item["field"], coverage(selected).get(item["collector_field"], 0))
+            item["current_row_count"] = len(output)
+            if item["field"] in ("All-Time High", "All-Time Low", "Insider Transactions", "Institutional Transactions"):
+                item["status"] = "STILL_EMPTY"
+                item["exception"] = "No compatible exact implementation; source-specific estimates/ranges retained in extended file"
+            item["availability_note"] = "Population does not prove accuracy; accepted source evidence and exceptions retained"
+            field_status.append(item)
         health.update(row_count=len(output), requested_columns=len(output.columns),
                       coverage=coverage(output), filters_sha256=fingerprint(settings["profiles"]["current"]),
                       collection=report, limits=["Reference date alignment and >=95% recall unproved",
@@ -113,7 +127,9 @@ def main():
                          "Lifetime ranges and exact ownership transaction changes unavailable",
                          "Three distinct-session reliability runs pending"],
                       all_published_rows_meet_known_required_filters=True,
-                      source_cutoff=selected.get("Run Timestamp ET", pd.Series()).astype(str).max() if "Run Timestamp ET" in selected else None)
+                      news_insider_cutoff_utc=report.get("news_insider_cutoff_utc"),
+                      collected_utc=report.get("collected_utc"),
+                      missing_columns=[c for c, count in populated.items() if count == 0])
         staging = work / ("publication_" + os.environ.get("GITHUB_RUN_ID", "local"))
         if staging.exists():
             shutil.rmtree(staging)
@@ -121,6 +137,9 @@ def main():
         # Extended provenance precedes the exact-schema immutable output.
         immutable_csv(staging / "extended.csv", selected)
         atomic_json(staging / "comparison.json", comparison(output, ROOT/"docs/reference/1013Smuni.csv", reference))
+        atomic_json(staging / "fields.json", field_status)
+        if (results / "compact_preselection_exclusions.json").exists():
+            shutil.copy2(results / "compact_preselection_exclusions.json", staging / "preselection_exclusions.json")
         atomic_json(staging / "exclusions.json", {"counts": reasons[reasons.ne("")].value_counts().to_dict()})
         health.update(status="PARTIAL", runtime_seconds=round(time.monotonic()-started, 3))
         immutable_csv(staging / "screener.csv", output)

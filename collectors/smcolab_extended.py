@@ -4905,6 +4905,14 @@ result_df["Float Status"] = np.where(
     "Float Verified In Range",
 )
 
+if globals().get("COMPACT_MODE", False):
+    from screener.compact import strict_view as _compact_strict_view, atomic_json as _compact_atomic_json
+    result_df, _compact_exclusions = _compact_strict_view(result_df, CURRENT_PROFILE, TARGET_DATE_STR)
+    _compact_atomic_json(RESULTS_DIR / "compact_preselection_exclusions.json", {
+        "counts": _compact_exclusions[_compact_exclusions.ne("")].value_counts().to_dict()})
+    if result_df.empty:
+        raise RuntimeError("No known-USA/known-float compact candidates after enrichment")
+
 def validate_float_percentage(float_shares, shares_outstanding):
     """Validate float percentages for every ticker; never hard-code symbols."""
     float_value = safe_number(float_shares)
@@ -6089,6 +6097,11 @@ missing_all_time = [
     if not isinstance(all_time_cache.get(symbol), dict)
 ]
 
+if globals().get("COMPACT_MODE", False):
+    # Lifetime ranges are unsupported; five-year bootstrap is an optional legacy
+    # extra, not a prerequisite for this exact-schema daily file. Keep cached data.
+    missing_all_time = []
+
 def _extract_symbol_frame(downloaded, symbol):
     if downloaded is None or not isinstance(downloaded, pd.DataFrame):
         return pd.DataFrame()
@@ -6955,7 +6968,9 @@ if globals().get("COMPACT_MODE", False):
     _compact_json(RESULTS_DIR / "compact_collection_report.json", {
         "session": TARGET_DATE_STR, "discovered": len(symbols),
         "technical_rows": len(technical_df), "detail_rows": len(price_filtered),
-        "failed_price_symbols": failed_daily_symbols, "yahoo_request_report": _YAHOO_CLIENT.gate.report() if _YAHOO_CLIENT else None})
+        "failed_price_symbols": failed_daily_symbols,
+        "price_session": TARGET_DATE_STR, "news_insider_cutoff_utc": SOURCE_SNAPSHOT_CUTOFF_ISO,
+        "collected_utc": utc_now_iso(), "yahoo_request_report": _YAHOO_CLIENT.gate.report() if _YAHOO_CLIENT else None})
 
 if ARCHIVE_CAPTURE and not globals().get("COMPACT_MODE", False):
     if _YAHOO_CLIENT is not None:
