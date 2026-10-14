@@ -47,3 +47,21 @@ Yahoo Finance, MarketBeat and Zacks are good candidates for the next source comp
 - Stagwell October 14 company release: https://www.stagwellglobal.com/stagwell-stgw-closes-the-ai-marketing-execution-gap-with-servicenow/
 - MarketBeat SHOO page: https://www.marketbeat.com/stocks/NASDAQ/SHOO/news/
 - Simply Wall St SHOO article: https://simplywall.st/stocks/us/consumer-durables/nasdaq-shoo/steven-madden/news/steven-madden-shoo-could-be-54-below-fair-value-as-q2-beats
+
+## News success standard and rollout recommendation
+A ticker does not need to have a new story every day. A relevant-news rate near one-third can be a promising result for this small-cap universe; the earlier 44/132 result is preliminary because the visited rows were marked partial/limited and have not been validated over repeated sessions. Do not increase the headline count with low-value, promotional, namesake, duplicate, or stale items.
+
+For every candidate, keep these outcomes separate:
+- Relevant, issuer-matched news found, with original publisher and publication time.
+- Search completed; no relevant recent news found.
+- Search incomplete, source blocked/failed, or ticker not checked.
+
+Keep verified items in the rolling four-to-five-day window, deduplicate syndicated copies, and add genuinely new items if the ticker returns in a later run. Evaluate the process over multiple daily runs using unique relevant stories, source failures, completion rate, runtime, and provider usage—not the raw count alone.
+
+Recommended order:
+1. Fix quote-pagination instability and the advanced-fundamentals no-progress stop.
+2. Record each provider's account quota/reset information and per-run request/credit usage. Screener request caps are not provider account quotas.
+3. Add only complementary, permitted sources: existing APIs for broad discovery, a public-web search/feed route as a supplement, and issuer/SEC pages for original-date verification. The manual web-search tool used in this review is not yet connected to GitHub Actions; an automated search route needs a supported feed/API and its own limit/cost record. Bigdata remains paused pending billing clarification.
+4. Run one planned 100–150 candidate test after the relevant daily quota reset, then repeat across multiple sessions before choosing sources or calling coverage reliable.
+
+The 44/132 result should be judged as a promising initial yield, not proof that every remaining ticker lacks news or that all source coverage is complete.
