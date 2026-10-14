@@ -121,5 +121,22 @@
     "failed": 1,
     "subtests_passed": 48,
     "result": "One new timing test expected old values; corrected assertions to client 420s/source 417s. Passing rerun unverified."
+  },
+  "latest_plugin_pilot": {
+    "date": "2026-10-14",
+    "sample": [
+      "GRC",
+      "NGVT",
+      "JOE",
+      "VIR",
+      "STGW"
+    ],
+    "baseline_run": "38622271875",
+    "discovery_result": "Bigdata 3/5; The Fly 2/5; combined 3/5. Sample's public/keyless diagnostic had blank news for all five. Separate from 44/132 compact run.",
+    "scope": "News discovery supplement only; exact original-time validation pending on VIR/STGW; automatic import and cheaper-model reliability untested.",
+    "report": "docs/diagnostics/PLUGIN_NEWS_PILOT_2026-10-14.md",
+    "raw_evidence": "docs/diagnostics/plugin-news-pilot-2026-10-14.json",
+    "code_changed": false,
+    "next": "Build a controlled supplement import after original timestamp checks; retain company/date/source verification and no-news uncertainty."
   }
 }
