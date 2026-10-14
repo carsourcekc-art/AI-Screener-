@@ -1,0 +1,32 @@
+{
+  "run_id": 38514252817,
+  "branch": "news-provider-recovery-2026-10-14",
+  "commit": "1321e4450d529d7022b1dc2a35641cd4bc3ef09e",
+  "scope": "isolated GNews API discovery test after account email verification; no production screener use",
+  "window_start_utc": "2026-10-10T04:59:40.234458+00:00",
+  "window_end_utc": "2026-10-14T04:59:40.234458+00:00",
+  "limits": {
+    "stocks": 30,
+    "requests": 6,
+    "actual_calls": 3,
+    "per_request_wall_seconds": 8,
+    "retries": 0,
+    "workflow_timeout_minutes": 5
+  },
+  "result": {
+    "credential_available": true,
+    "first_two_calls_http": [200, 200],
+    "third_call_http": 429,
+    "articles_returned_per_call": [3, 0, 0],
+    "identity_screened_stocks": ["JOE"],
+    "eligible_discovery_urls": 3,
+    "independently_publisher_verified": false
+  },
+  "notes": [
+    "GNews account activation succeeded; its prior activation-required 403 is resolved.",
+    "The API then returned HTTP 429 for the third request because too many requests were made in a short period.",
+    "The three identity-matched results for JOE include an unrelated school/sports headline, showing that company-name matching can be noisy.",
+    "API article dates and links are discovery hints only; original publisher page, company identity, and original publication date were not verified in this test.",
+    "GNews remains disabled in production pending a better query/rate-limit plan and publisher verification."
+  ]
+}
