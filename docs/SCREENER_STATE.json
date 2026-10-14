@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "T5: validate fresh compact collection using bounded news HTTP deadlines",
+  "current_task": "T5: verify corrected deadline test; diagnose advanced fundamentals no-progress stop",
   "completed_tasks": [
     "T1",
     "T2"
@@ -18,14 +18,14 @@
     "T5_workflow_trigger": "bbb225b3d3480c99823c016d9f79bec447e67716",
     "T5_news_http_deadline_fix": "9e691cf5172e281dc2754ca7f8773b6eeaf35422",
     "T5_news_http_deadline_test": "8cf18a629b3b9a8149d7367ade8586d3f85ce99d",
-    "T5_news_budget_test_clock_fix": "e3823fd9703d0168132cfe4fd1e49c3c5fcb86b3"
+    "T5_news_budget_test_clock_fix": "e3823fd9703d0168132cfe4fd1e49c3c5fcb86b3",
+    "T5_deadline_test_expectations": "2bdc6b6bba70cb8982916e72077f7dd6c0f3bdff"
   },
   "latest_output": null,
   "running_job": {
-    "id": "38615561743",
-    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38615561743",
-    "status": "QUEUED_AFTER_TEST_FIX",
-    "observed_utc": "2026-10-14T13:28:00-05:00"
+    "id": "38622271842",
+    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38622271842",
+    "status": "in_progress"
   },
   "last_real_progress_utc": "2026-10-14T10:09:25Z",
   "blocked": [
@@ -34,8 +34,8 @@
     "Three distinct-session reliability remains pending",
     "Actual new compact CSV and fresh-run coverage pending"
   ],
-  "next_command": "Inspect compact run 38615561743. Confirm regression tests pass, then inspect collection failure or validate CSV and health/schema/filter/coverage. Only enable compact schedule after valid CSV.",
-  "status": "CORRECTED_TESTS_COMMITTED_NEXT_RUN_QUEUED",
+  "next_command": "Check tests from 2bdc6b6. If passing, inspect collector progress and diagnose advanced_fields per-request stall; news stage has already demonstrated graceful return. Do not call fundamentals stall fixed or publish a success without actual CSV.",
+  "status": "TEST_ASSERTION_CORRECTED_FUNDAMENTALS_STALL_UNRESOLVED",
   "implementation_commit": "eedc1df8eb58080294e4381a35c686dd4709c978",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -114,5 +114,12 @@
       "status": "FAILED_BEFORE_COLLECTION",
       "result": "Required checks found two failures in timing tests; 695 passed and 48 subtests passed."
     }
-  ]
+  ],
+  "latest_test_result": {
+    "run_id": "38615561743",
+    "passed": 696,
+    "failed": 1,
+    "subtests_passed": 48,
+    "result": "One new timing test expected old values; corrected assertions to client 420s/source 417s. Passing rerun unverified."
+  }
 }
