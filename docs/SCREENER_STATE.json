@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "T5: bounded live output test after source and metadata-budget repairs",
+  "current_task": "T5: fresh collection after graceful news-stage budget fix",
   "completed_tasks": [
     "T1",
     "T2"
@@ -12,25 +12,27 @@
     "T2": "ec8c97f3b1b4c09205ce2525a1905e8298e40ea7",
     "T3_implementation": "65178fb1921f95d29253d86d2a6ae78fbcdb44bb",
     "T4_integration": "d6ff44f46bc3ed7ef29d7602d8f8ea9c2d67e490",
-    "T6_T7_guards": "0a8fcc0acb8451aebd37b25e574d7eb0a4388cfa"
+    "T6_T7_guards": "0a8fcc0acb8451aebd37b25e574d7eb0a4388cfa",
+    "T5_news_budget_fix": "ea653e8a5243cb50921b219d0f0e6ccd4ed6a0ee",
+    "T5_news_budget_test": "da55715948074f3cc122351276ad981eac843f56",
+    "T5_workflow_trigger": "bbb225b3d3480c99823c016d9f79bec447e67716"
   },
   "latest_output": null,
   "running_job": {
-    "id": "38540615867",
-    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38540615867",
-    "status": "COLLECTION_IN_PROGRESS_OBSERVED",
-    "observed_utc": "2026-10-14T09:14:09.439Z",
-    "job_id": 115774145677
+    "id": "38547268268",
+    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38547268268",
+    "status": "CHECKS_RUNNING_BEFORE_COLLECTION",
+    "observed_utc": "2026-10-14T10:06:50Z"
   },
-  "last_real_progress_utc": "2026-10-14T09:14:09.439Z",
+  "last_real_progress_utc": "2026-10-14T10:06:50Z",
   "blocked": [
     "Reference export session/timestamp remains unverified",
     "Lifetime all-time ranges and exact ownership changes unavailable",
-    "Actual new compact CSV and current field coverage pending",
-    "Three distinct-session reliability remains pending"
+    "Three distinct-session reliability remains pending",
+    "Actual new compact CSV and fresh-run coverage pending"
   ],
-  "next_command": "RESUME: inspect run 38540615867 first, then outputs/compact/latest_attempt.json. Verify actual test counts, stage checkpoints and any published CSV/schema/filters/coverage. If it failed, inspect its specific failure and saved cache before changing code; no unchanged whole-job retry. Enable the compact schedule only after a valid actual CSV. Keep reference alignment and three-session reliability pending.",
-  "status": "LIVE_COLLECTION_RUNNING",
+  "next_command": "RESUME: inspect run 38547268268; confirm required regression/frozen checks (including the new partial-news test) pass, then follow its actual collector stage and saved output. Do not restart unchanged code. Enable compact schedule only after a valid CSV; keep reference alignment and three-session reliability pending.",
+  "status": "CHECKS_RUNNING_BEFORE_COLLECTION",
   "implementation_commit": "eedc1df8eb58080294e4381a35c686dd4709c978",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -48,22 +50,18 @@
     "T7independent review"
   ],
   "last_failed_job": {
-    "run_id": "38536994723",
+    "run_id": "38540615867",
     "session": "2026-10-13",
-    "code_commit": "cf4f95d75ae03835699417d71157b8c36dc46e8f",
-    "tests": 694,
-    "subtests": 48,
-    "frozen_prompts": 8,
-    "result": "FAILED_NO_CSV_DISCOVERY_CHANGED",
-    "failure": "Provider reported 3456 on initial pages, then changed total at offset 500; old/new actual totals available in artifact. No 429 diagnosis is supported.",
-    "runtime_seconds": 4.925,
-    "artifact_id": 11880992131,
-    "cache_key": "compact-data-Linux-38536994723-1",
-    "corrective_changes": [
-      "Discard all partial pages and restart discovery once only on changed total; repeat instability still fails.",
-      "420-second metadata request admission deadline before unchanged 480-second hard cap; deferred rows are not cached as fresh; exact unknown-input exclusions remain.",
-      "Independent review fix: finally restores gate; separate 240-second bulk-filter boundary; uncached duplicate per-stock news/SEC/sector/selected fallbacks deferred while valid caches and accepted bulk adapters retained."
-    ]
+    "code_commit": "4b8698d17a3774095e74604dfaece3539f348cd8",
+    "result": "FAILED_NO_CSV_NEWS_STAGE_ALARM",
+    "runtime_seconds": 1019.181,
+    "stage": "verified_news",
+    "stage_budget_seconds": 480,
+    "news_progress": "160 of 328 candidate rows visited; 40 with headlines",
+    "failure": "The compact stage alarm intentionally sent SIGKILL to the collector at its 480-second limit, preventing later fields/export. This is confirmed in src/screener/compact.py; not a chat/tool hang.",
+    "cache_key": "compact-data-Linux-38540615867-1",
+    "artifact_id": 11883236232,
+    "fix": "collectors/keyless_fields.py now stops at 420 seconds, marks unvisited rows pending, saves resumable cursor, and returns partial so later collector stages can continue."
   },
   "last_retry_job": {
     "id": "38531583025",
