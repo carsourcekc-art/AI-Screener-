@@ -8,6 +8,7 @@ on:
       - collectors/news_ledger.py
       - tests/test_news_provider_discovery.py
       - tests/test_collection_supervisor.py
+      - scripts/verify_news_integration.py
       - .github/workflows/daily-screener.yml
       - .github/workflows/news-integration-check.yml
   workflow_dispatch:
@@ -27,3 +28,17 @@ jobs:
         run: |
           timeout 120s python -m pytest
           python scripts/verify_frozen_prompts.py
+      - name: Bounded actual news-stage launch
+        env:
+          NEWSDATA_API_KEY: ${{ secrets.newsdataio || secrets.NEWSDATA_API_KEY }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          PYTHONUNBUFFERED: '1'
+        run: timeout --signal=TERM --kill-after=5s 130s python -u scripts/verify_news_integration.py
+      - name: Preserve partial and complete integrated evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-integration-check-${{ github.run_id }}
+          path: outputs/news-integration-check/
+          retention-days: 90
