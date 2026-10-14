@@ -98,6 +98,10 @@ def worker():
             body = json.loads(e.read(16384))
             code = body.get('error', {}).get('code') if isinstance(body.get('error'), dict) else None
             result['error_code'] = code
+            # Keep actionable vendor messages, but scrub credentials before
+            # they leave the worker. Never include the request URL.
+            credentials = [str(v) for k, v in job['params'].items() if k in ('apikey', 'api_token')]
+            result['error_details'] = redact(body, credentials + list(job.get('headers', {}).values()))
         except Exception:
             pass
     except Exception as e:
@@ -148,6 +152,12 @@ def save(report, path, secrets):
     temporary.replace(path)
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--providers', default='marketaux,newsdata,gnews,alpaca')
+    args = parser.parse_args()
+    selected = args.providers.split(',')
+    if not selected or any(x not in (*ALIASES, 'alpaca') for x in selected):
+        parser.error('unknown provider')
     root = Path(__file__).resolve().parents[1]
     companies = json.loads((root / 'diagnostics/fixtures/keyless_candidates_2026-10-12.json').read_text())['companies']
     lookup = {r['Ticker']: r for r in companies}
@@ -158,7 +168,7 @@ def main():
     output = root / 'outputs/news-provider-pilot/report.json'
     secrets = [os.environ.get(n, '').strip() for names in ALIASES.values() for n in names] + [os.environ.get(n, '').strip() for n in ('ALPACA_API_KEY', 'ALPACA_SECRET_KEY')]
     report = {'scope': 'isolated discovery test; no production snapshot or independently verified publisher coverage', 'window_start_utc': start.isoformat(), 'window_end_utc': end.isoformat(), 'tickers': TICKERS, 'limits': {'per_request_seconds': CALL_SECONDS, 'total_seconds': MAX_SECONDS, 'requests_per_provider': 6, 'alpaca_requests': 1, 'retries': 0}, 'limitations': ['Provider dates and ticker tags are not independent publisher verification.', 'First-page capped retrieval does not prove complete coverage or a checked-zero company.', 'NewsData latest market endpoint may expose less than the full four-day window; free delays may apply.', 'Alpaca result here is a single-page discovery baseline.'], 'providers': {}}
-    for provider in (*ALIASES, 'alpaca'):
+    for provider in selected:
         if provider == 'alpaca':
             key, secret = os.environ.get('ALPACA_API_KEY', '').strip(), os.environ.get('ALPACA_SECRET_KEY', '').strip()
             available = bool(key and secret)
