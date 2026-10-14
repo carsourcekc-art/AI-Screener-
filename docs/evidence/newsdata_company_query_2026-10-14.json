@@ -1,0 +1,222 @@
+{
+  "scope": "isolated discovery test; no production snapshot or independently verified publisher coverage",
+  "window_start_utc": "2026-10-10T03:28:15.625954+00:00",
+  "window_end_utc": "2026-10-14T03:28:15.625954+00:00",
+  "tickers": [
+    "GRC",
+    "NGVT",
+    "JOE",
+    "VIR",
+    "STGW",
+    "UNFI",
+    "SHOO",
+    "LYTS",
+    "SBH",
+    "INSP",
+    "SYNA",
+    "EGBN",
+    "BATRK",
+    "ITGR",
+    "EIG",
+    "FLGT",
+    "AMSC",
+    "CRVL",
+    "COYA",
+    "MTN",
+    "CRNC",
+    "AMPH",
+    "HIPO",
+    "SBC",
+    "SIBN",
+    "BFAM",
+    "DOCS",
+    "SVC",
+    "SEZL",
+    "PCRX"
+  ],
+  "limits": {
+    "per_request_seconds": 8,
+    "total_seconds": 200,
+    "requests_per_provider": 6,
+    "alpaca_requests": 1,
+    "retries": 0
+  },
+  "limitations": [
+    "Provider dates and ticker tags are not independent publisher verification.",
+    "First-page capped retrieval does not prove complete coverage or a checked-zero company.",
+    "NewsData latest market endpoint may expose less than the full four-day window; free delays may apply.",
+    "Alpaca result here is a single-page discovery baseline."
+  ],
+  "providers": {
+    "newsdata": {
+      "credential_available": true,
+      "status": "http_error",
+      "calls": [
+        {
+          "http": 200,
+          "seconds": 3.083,
+          "requested_tickers": [
+            "GRC",
+            "NGVT",
+            "JOE",
+            "VIR",
+            "STGW"
+          ],
+          "returned": 10,
+          "has_more": true
+        },
+        {
+          "http": 422,
+          "error": "http_error",
+          "error_code": null,
+          "error_details": {
+            "status": "error",
+            "results": {
+              "message": "The length of the q parameter cannot exceed 100 characters.",
+              "code": "UnsupportedQueryLength"
+            }
+          },
+          "seconds": 0.205,
+          "requested_tickers": [
+            "UNFI",
+            "SHOO",
+            "LYTS",
+            "SBH",
+            "INSP"
+          ],
+          "returned": 0,
+          "has_more": false
+        }
+      ],
+      "articles": [
+        {
+          "title": "Stagwell: SPORT BEACH to Host Draft Day, an Invite-Only Pitch Event Headlined by Carmelo Anthony, Eli & Peyton Manning, Christian McCaffrey, Sydney McLaughlin-Levrone and More",
+          "url": "https://www.finanznachrichten.de/nachrichten-2026-10/69825896-stagwell-sport-beach-to-host-draft-day-an-invite-only-pitch-event-headlined-by-carmelo-anthony-eli-peyton-manning-christian-mccaffrey-sydney-mc-200.htm",
+          "provider_publication_time": "2026-10-13 14:02:00+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "STGW"
+          ],
+          "identity_screened_tickers": [
+            "STGW"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "ADK and Stagwell deepen global ties in three-year partnership",
+          "url": "https://www.marketing-interactive.com/adk-and-stagwell-deepen-global-ties-in-three-year-partnership",
+          "provider_publication_time": "2026-10-13 08:34:01+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "STGW"
+          ],
+          "identity_screened_tickers": [
+            "STGW"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Onconetix (NASDAQ:ONCO) versus Alnylam Pharmaceuticals (NASDAQ:ALNY) Head to Head Contrast",
+          "url": "https://www.thelincolnianonline.com/2026/10/13/onconetix-nasdaqonco-versus-alnylam-pharmaceuticals-nasdaqalny-head-to-head-contrast.html",
+          "provider_publication_time": "2026-10-13 07:45:06+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Analyzing Novavax (NASDAQ:NVAX) and Alnylam Pharmaceuticals (NASDAQ:ALNY)",
+          "url": "https://www.defenseworld.net/2026/10/13/analyzing-novavax-nasdaqnvax-and-alnylam-pharmaceuticals-nasdaqalny.html",
+          "provider_publication_time": "2026-10-13 05:29:01+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "ADK Group Enters into a Three-Year Strategic Business Partnership with Stagwell",
+          "url": "https://newshub.medianet.com.au/2026/10/adk-group-enters-into-a-three-year-strategic-business-partnership-with-stagwell/176320/",
+          "provider_publication_time": "2026-10-13 05:07:11+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "STGW"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Is there mail delivery today in Florida and is the stock market open?",
+          "url": "https://www.news-journalonline.com/story/news/state/2026/10/12/florida-columbus-day-closures-mail-banks-usps-isaias-disruptions/92214669007/",
+          "provider_publication_time": "2026-10-12 12:52:26+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Are banks, mail and schools open on Columbus Day?",
+          "url": "https://www.newschief.com/story/news/state/2026/10/12/florida-columbus-day-closures-mail-banks-usps-isaias-disruptions/92214669007/",
+          "provider_publication_time": "2026-10-12 12:52:26+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Contrasting Ingevity (NYSE:NGVT) and Braskem (NYSE:BAK)",
+          "url": "https://www.americanbankingnews.com/2026/10/12/contrasting-ingevity-nysengvt-and-braskem-nysebak.html",
+          "provider_publication_time": "2026-10-12 11:28:47+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "NGVT"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Ethan Allen Mails Letter to Shareholders Detailing its Highly Qualified Nominees and Executable Growth Plan",
+          "url": "https://www.globenewswire.com/news-release/2026/10/12/3378756/31475/en/ethan-allen-mails-letter-to-shareholders-detailing-its-highly-qualified-nominees-and-executable-growth-plan.html",
+          "provider_publication_time": "2026-10-12 10:00:00+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Ingevity Corporation (NYSE:NGVT) Stock Has Consensus Target Price of $80.00 According to Brokerages",
+          "url": "https://www.defenseworld.net/2026/10/12/ingevity-corporation-nysengvt-stock-has-consensus-target-price-of-80-00-according-to-brokerages.html",
+          "provider_publication_time": "2026-10-12 05:29:02+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "NGVT"
+          ],
+          "identity_screened_tickers": [
+            "NGVT"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        }
+      ],
+      "covered_tickers": [
+        "NGVT",
+        "STGW"
+      ],
+      "eligible_unique_urls": 5
+    }
+  },
+  "seconds": 3.929,
+  "combined_covered_tickers": [
+    "NGVT",
+    "STGW"
+  ],
+  "completed": true
+}
