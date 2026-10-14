@@ -1,0 +1,41 @@
+name: Bounded News Provider Pilot
+on:
+  push:
+    branches: [news-provider-recovery-2026-10-14]
+    paths:
+      - scripts/verify_news_providers.py
+      - tests/test_news_provider_pilot.py
+      - .github/workflows/news-provider-pilot.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bounded-news-provider-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check cutoff, identity, credentials and hard deadline guards
+        run: python -m unittest discover -s tests -p test_news_provider_pilot.py -v
+      - name: Test existing news keys with separate saved checkpoints
+        env:
+          MARKETAUX_API_TOKEN: ${{ secrets.marketauxcom || secrets.MARKETAUX_API_TOKEN }}
+          NEWSDATA_API_KEY: ${{ secrets.newsdataio || secrets.NEWSDATA_API_KEY }}
+          GNEWS_API_KEY: ${{ secrets.gnewsio || secrets.GNEWS_API_KEY }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          PYTHONUNBUFFERED: '1'
+        run: timeout --signal=TERM --kill-after=5s 210s python -u scripts/verify_news_providers.py
+      - name: Preserve partial and completed evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-provider-pilot-${{ github.run_id }}
+          path: outputs/news-provider-pilot/
+          retention-days: 90
