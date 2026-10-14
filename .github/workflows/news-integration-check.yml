@@ -1,0 +1,29 @@
+name: Bounded News Integration Check
+on:
+  push:
+    branches: [news-provider-recovery-2026-10-14]
+    paths:
+      - collectors/news_provider_discovery.py
+      - collectors/keyless_fields.py
+      - collectors/news_ledger.py
+      - tests/test_news_provider_discovery.py
+      - tests/test_collection_supervisor.py
+      - .github/workflows/daily-screener.yml
+      - .github/workflows/news-integration-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --prefer-binary -e '.[test]'
+      - name: Full regression and frozen selection checks
+        run: |
+          timeout 120s python -m pytest
+          python scripts/verify_frozen_prompts.py

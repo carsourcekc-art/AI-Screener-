@@ -1,5 +1,6 @@
 """Daily keyless news enrichment without changing the frozen selection rules."""
 from datetime import datetime, timedelta, timezone
+import os
 import json
 from pathlib import Path
 import tempfile
@@ -129,9 +130,19 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
     indices = indices[cursor:] + indices[:cursor]
     client = client or BoundedHttpClient(request_limit=request_limit, deadline_seconds=stage_seconds,
                                         min_interval_seconds=.2, max_body_bytes=2_000_000)
+    discovery = None
+    if source is None and os.environ.get('SCREENER_KEYED_NEWS', '0') == '1':
+        from .news_provider_discovery import KeyedNewsDiscovery
+        candidates = [{'Ticker': _text(result.loc[i].get('Yahoo Ticker')) or _text(result.loc[i].get('Ticker')),
+                       'Company': _text(result.loc[i].get('Company'))} for i in indices]
+        provider = KeyedNewsDiscovery(candidates, cutoff, client)
+        def discovery():
+            discovered = provider.load()
+            checkpoint(cache_dir / 'keyed_news_discovery_report.json', provider.report)
+            return discovered
     source = source or RollingNewsSources(cache_dir=cache_dir, cutoff=cutoff,
                     getter=lambda url, **kw: client.get(url, allow_redirects=True, **kw),
-                    request_budget=request_limit, deadline=stage_seconds)
+                    request_budget=request_limit, deadline=stage_seconds, discovery=discovery)
     total, checked, with_news, limited = len(indices), 0, 0, 0
     last_log = 0.
     for index in indices:
@@ -169,3 +180,4 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
             last_log = time.monotonic()
     return result, {"visited": checked, "total": total, "companies_with_headlines": with_news,
                     "limited_or_failed": limited, "http": client.report()}
+

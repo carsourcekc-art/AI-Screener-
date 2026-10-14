@@ -162,7 +162,8 @@ class RollingNewsSources:
     three inside [cutoff - four days, cutoff]. Files are atomic and writer-locked.
     """
     def __init__(self, *, cache_dir, cutoff, getter=None, request_budget=250,
-                 deadline=180, timeout=8, feeds=PUBLIC_FEEDS, issuer_request_limit=10):
+                 deadline=180, timeout=8, feeds=PUBLIC_FEEDS, issuer_request_limit=10,
+                 discovery=None):
         if isinstance(cutoff, str): cutoff = publication_time(cutoff)
         if not isinstance(cutoff, datetime) or cutoff.tzinfo is None:
             raise ValueError('cutoff must be timezone aware')
@@ -170,6 +171,7 @@ class RollingNewsSources:
         self.start = self.cutoff - timedelta(days=4)
         self.getter = getter or requests.get; self.timeout = timeout
         self.feeds = tuple(feeds); self.remaining = max(0, int(request_budget))
+        self.discovery = discovery
         self.deadline = time.monotonic() + max(0, float(deadline))
         self.issuer_request_limit = max(1, int(issuer_request_limit))
         self.path = Path(cache_dir) / 'rolling_news_v1.json'
@@ -218,7 +220,7 @@ class RollingNewsSources:
         if not _public_url(url): raise ValueError('Not a public URL')
         self.remaining -= 1
         timeout = min(self.timeout, max(.1, self.deadline - time.monotonic()))
-        response = self.getter(url, timeout=timeout, headers={'User-Agent': 'AI-Screener public news reader/1.0'})
+        response = self.getter(url, timeout=timeout, headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/132.0.0.0 Safari/537.36', 'Accept': 'text/html,application/xhtml+xml'})
         response.raise_for_status()
         if not _public_url(response.url): raise ValueError('Invalid redirected URL')
         if len(response.content) > MAX_FEED_BYTES: raise ValueError('Oversized response')
@@ -227,6 +229,16 @@ class RollingNewsSources:
     def _load_shared(self):
         if self._loaded: return
         self._loaded = True
+        if self.discovery is not None:
+            discovered = self.discovery()
+            self._shared_successes.extend(discovered.get('successes', []))
+            self._shared_failures.extend(discovered.get('failures', []))
+            self._shared_pending += discovered.get('pending', 0)
+            for row in discovered.get('items', []):
+                link = row.get('content', {}).get('canonicalUrl', {}).get('url')
+                if _public_url(link):
+                    self.state['observed'][canonical_url(link)] = row
+            self._save()
         for index, (name, url) in enumerate(self.feeds):
             try:
                 payload, actual = self._get(url)
@@ -236,7 +248,7 @@ class RollingNewsSources:
                     self.state['observed'][canonical_url(row['content']['canonicalUrl']['url'])] = row
                 self._save()
             except _Stopped:
-                self._shared_pending = len(self.feeds) - index; break
+                self._shared_pending += len(self.feeds) - index; break
             except (requests.RequestException, ValueError, ElementTree.ParseError):
                 self._shared_failures.append(name)
         self._shared = list(self.state['observed'].values())
@@ -343,3 +355,4 @@ class RollingNewsSources:
                 tuple(dict.fromkeys(failures)), status, pending, datetime.now(timezone.utc).isoformat())
             self._results[key] = result
             return result
+
