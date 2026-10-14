@@ -62,8 +62,18 @@ def public_url(value):
         return None
 
 def plans(provider, rows, start, end, key):
-    for offset in range(0, len(rows), 5):
-        group = rows[offset:offset + 5]
+    groups, group = [], []
+    query_limit = 100 if provider == 'newsdata' else 200
+    for row in rows:
+        proposed = group + [row]
+        query = ' OR '.join('"' + normalize(r['Company']) + '"' for r in proposed)
+        if group and (len(proposed) > 5 or provider != 'marketaux' and len(query) > query_limit):
+            groups.append(group)
+            group = []
+        group.append(row)
+    if group:
+        groups.append(group)
+    for group in groups:
         symbols = ','.join(r['Ticker'] for r in group)
         if provider == 'marketaux':
             params = dict(api_token=key, symbols=symbols, language='en', filter_entities='true', limit=3, published_after=start.strftime('%Y-%m-%dT%H:%M:%S'), published_before=end.strftime('%Y-%m-%dT%H:%M:%S'))
@@ -156,6 +166,7 @@ def save(report, path, secrets):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--providers', default='marketaux,newsdata,gnews,alpaca')
+    parser.add_argument('--cutoff')
     args = parser.parse_args()
     selected = args.providers.split(',')
     if not selected or any(x not in (*ALIASES, 'alpaca') for x in selected):
@@ -164,7 +175,9 @@ def main():
     companies = json.loads((root / 'diagnostics/fixtures/keyless_candidates_2026-10-12.json').read_text())['companies']
     lookup = {r['Ticker']: r for r in companies}
     rows = [lookup[t] for t in TICKERS]
-    end = datetime.now(timezone.utc)
+    end = utc(args.cutoff) if args.cutoff else datetime.now(timezone.utc)
+    if end is None:
+        parser.error('cutoff must have an explicit timezone')
     start = end - timedelta(days=4)
     began = time.monotonic()
     output = root / 'outputs/news-provider-pilot/report.json'
@@ -184,6 +197,9 @@ def main():
             continue
         jobs = [(rows, dict(symbols=','.join(TICKERS), start=start.isoformat(), end=end.isoformat(), limit=50, include_content='false'))] if provider == 'alpaca' else plans(provider, rows, start, end, key)
         for group, params in jobs:
+            if len(result['calls']) >= (12 if provider == 'newsdata' else 6):
+                result['status'] = 'request_budget'
+                break
             if time.monotonic() - began > MAX_SECONDS - CALL_SECONDS:
                 result['status'] = 'time_budget'
                 break

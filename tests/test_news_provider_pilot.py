@@ -58,5 +58,11 @@ class PilotTests(unittest.TestCase):
         self.assertFalse(p.identity('ST JOE Co', 'JOE ticker rose', ''))
         self.assertTrue(p.identity('ST JOE Co', 'St. Joe announces new lease', ''))
 
+    def test_newsdata_queries_obey_observed_100_character_limit(self):
+        rows = [{'Ticker': str(i), 'Company': 'Long company name number ' + str(i) + ' research technology'} for i in range(9)]
+        groups = list(p.plans('newsdata', rows, self.start, self.end, 'SECRET'))
+        self.assertEqual([r['Ticker'] for group, params in groups for r in group], [r['Ticker'] for r in rows])
+        self.assertTrue(all(len(params['q']) <= 100 for group, params in groups))
+
 if __name__ == '__main__':
     unittest.main()
