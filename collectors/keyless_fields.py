@@ -135,7 +135,11 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
         from .news_provider_discovery import KeyedNewsDiscovery
         candidates = [{'Ticker': _text(result.loc[i].get('Yahoo Ticker')) or _text(result.loc[i].get('Ticker')),
                        'Company': _text(result.loc[i].get('Company'))} for i in indices]
-        provider = KeyedNewsDiscovery(candidates, cutoff, client)
+        def save_discovery(report, partial):
+            checkpoint(cache_dir / 'keyed_news_discovery_report.json', report)
+            checkpoint(cache_dir / 'keyed_news_discovery_partial.json', partial)
+        provider = KeyedNewsDiscovery(candidates, cutoff, client,
+                                      progress=progress, checkpoint=save_discovery)
         def discovery():
             discovered = provider.load()
             checkpoint(cache_dir / 'keyed_news_discovery_report.json', provider.report)

@@ -27,10 +27,12 @@ def company_query(rows):
 
 
 class KeyedNewsDiscovery:
-    def __init__(self, rows, cutoff, client, *, env=None, request_caps=None):
+    def __init__(self, rows, cutoff, client, *, env=None, request_caps=None,
+                 progress=None, checkpoint=None):
         self.rows, self.cutoff, self.client = rows, cutoff, client
         self.env = os.environ if env is None else env
         self.caps = request_caps or {'newsdata': 20, 'alpaca': 8}
+        self.progress, self.checkpoint = progress, checkpoint
         self.report = {'scope': 'provider discovery only; original publisher verification required', 'providers': {}}
 
     def load(self):
@@ -110,4 +112,9 @@ class KeyedNewsDiscovery:
                     output['failures'].append(provider + ' discovery failed')
                     output['pending'] += len(jobs) - index
                     break
+                finally:
+                    if self.checkpoint:
+                        self.checkpoint(self.report, output)
+                    if self.progress:
+                        self.progress(f'News: {provider} discovery completed request {record["requests"]}; {record["eligible_records"]} candidate links')
         return output
