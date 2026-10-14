@@ -6,6 +6,8 @@ on:
     paths:
       - .github/workflows/compact-screener.yml
       - src/screener/compact.py
+      - collectors/keyless_fields.py
+      - tests/test_keyless_news_budget.py
       - scripts/compact_discovery.py
       - scripts/run_compact.py
       - tests/test_compact.py
