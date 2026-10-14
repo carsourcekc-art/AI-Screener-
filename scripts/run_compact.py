@@ -39,7 +39,7 @@ def main():
     attempt = ROOT / "outputs/compact/attempts" / (os.environ.get("GITHUB_RUN_ID", "local") + ".json")
     started = time.monotonic()
     health = {"status": "STARTED", "session": session,
-              "run_id": os.environ.get("GITHUB_RUN_ID"), "code_commit": os.environ.get("GITHUB_SHA"),
+              "run_id": os.environ.get("GITHUB_RUN_ID"), "code_commit": os.environ.get("COLLECT_CODE_COMMIT", os.environ.get("GITHUB_SHA")),
               "started_utc": datetime.now(timezone.utc).isoformat()}
     def save(status, **values):
         health.update(status=status, runtime_seconds=round(time.monotonic()-started, 3), **values)
@@ -113,7 +113,7 @@ def main():
         for _, row in field_inventory.iterrows():
             item = row.to_dict()
             item["deployed"] = True
-            item["code_commit"] = os.environ.get("GITHUB_SHA")
+            item["code_commit"] = os.environ.get("COLLECT_CODE_COMMIT", os.environ.get("GITHUB_SHA"))
             item["current_populated_rows"] = populated.get(item["field"], extended_populated.get(item["collector_field"], 0))
             item["current_row_count"] = len(output)
             if item["field"] in ("All-Time High", "All-Time Low", "Insider Transactions", "Institutional Transactions"):

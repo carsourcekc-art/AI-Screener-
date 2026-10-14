@@ -28,11 +28,17 @@ jobs:
           fetch-depth: 0
       - name: Save actual launch identifier
         run: |
+          set -euo pipefail
+          # Refresh before mutating shared health, including reruns of old events.
+          git fetch origin main
+          git merge --ff-only origin/main
+          actual_source_sha=$(git rev-parse HEAD)
+          echo "COLLECT_CODE_COMMIT=${actual_source_sha}" >> "$GITHUB_ENV"
           mkdir -p outputs/compact/attempts
           python - <<'PY'
           import json, os, pathlib, datetime
           data = {'status':'SETUP_RUNNING','run_id':os.environ['GITHUB_RUN_ID'],
-                  'code_commit':os.environ['GITHUB_SHA'],
+                  'code_commit':os.environ.get('COLLECT_CODE_COMMIT',os.environ['GITHUB_SHA']),
                   'run_url':os.environ['GITHUB_SERVER_URL']+'/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+os.environ['GITHUB_RUN_ID'],
                   'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
           pathlib.Path('outputs/compact/latest_attempt.json').write_text(json.dumps(data,indent=2)+'\n')
