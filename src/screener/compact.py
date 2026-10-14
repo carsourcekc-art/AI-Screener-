@@ -81,6 +81,21 @@ def mark_stage(name, seconds, checkpoint):
     print(f"Compact stage: {name}; budget {seconds}s", flush=True)
 
 
+class DiscoveryChanged(RuntimeError):
+    """A live provider query changed membership between pages."""
+
+
+def consistent_quotes(screen, query, checkpoint):
+    """Discard inconsistent pages and restart once; never mix snapshots."""
+    for attempt in range(2):
+        try:
+            return paged_quotes(screen, query, checkpoint)
+        except DiscoveryChanged:
+            if attempt:
+                raise
+            print("Compact discovery: provider total changed; discarding pages and restarting once", flush=True)
+
+
 def paged_quotes(screen, query, checkpoint):
     """No membership cap or full-market-history fallback. Exhaust reported total."""
     quotes, total, seen = [], None, set()
@@ -90,8 +105,10 @@ def paged_quotes(screen, query, checkpoint):
             raise RuntimeError("Discovery did not supply a verifiable total")
         if total is None:
             total = reply["total"]
-        if total <= 0 or reply["total"] != total:
-            raise RuntimeError("Discovery empty or total changed during pagination")
+        if total <= 0:
+            raise RuntimeError("Discovery empty")
+        if reply["total"] != total:
+            raise DiscoveryChanged(f"Discovery total changed from {total} to {reply['total']} at offset {len(quotes)}")
         page = reply.get("quotes") or []
         if not page or len(quotes) + len(page) > total:
             raise RuntimeError("Discovery pagination incomplete/inconsistent")

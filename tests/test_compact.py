@@ -8,7 +8,7 @@ import unittest
 
 import pandas as pd
 
-from screener.compact import discovery_frame, export_frame, immutable_csv, paged_quotes, strict_view, validate_publication, preserve_deferred_details
+from screener.compact import discovery_frame, export_frame, immutable_csv, paged_quotes, consistent_quotes, strict_view, validate_publication, preserve_deferred_details
 from screener.profiles import validate_profile
 
 
@@ -74,6 +74,22 @@ class CompactContracts(unittest.TestCase):
         for reply in ({}, {"total": 10, "quotes": []}, {"total": 2, "quotes": [{"symbol": "A"}, {"symbol": "A"}]}):
             with tempfile.TemporaryDirectory() as d, self.assertRaises(RuntimeError):
                 paged_quotes(lambda *a, **kw: reply, None, Path(d)/"x.json")
+
+    def test_changed_discovery_restarts_without_mixing_pages(self):
+        offsets = []
+        def screen(q, offset, **kw):
+            offsets.append(offset)
+            if len(offsets) == 1:
+                return {"total": 251, "quotes": [{"symbol": f"OLD{i}"} for i in range(250)]}
+            return {"total": 1, "quotes": [{"symbol":"NEW"}]}
+        with tempfile.TemporaryDirectory() as d:
+            rows = consistent_quotes(screen, None, Path(d)/"x.json")
+        self.assertEqual(offsets, [0, 250, 0])
+        self.assertEqual(rows, [{"symbol":"NEW"}])
+        changing = iter([{"total":2,"quotes":[{"symbol":"A"}]}, {"total":3,"quotes":[{"symbol":"B"}]},
+                         {"total":2,"quotes":[{"symbol":"A"}]}, {"total":3,"quotes":[{"symbol":"B"}]}])
+        with tempfile.TemporaryDirectory() as d, self.assertRaises(RuntimeError):
+            consistent_quotes(lambda *a, **kw: next(changing), None, Path(d)/"x.json")
 
     def test_discovery_session_required(self):
         with self.assertRaises(ValueError):
@@ -141,7 +157,7 @@ class CompactContracts(unittest.TestCase):
         calls = []
         def number(x):
             return float(x) if x is not None else float("nan")
-        ns = {"COMPACT_MODE": True, "yf": SimpleNamespace(Ticker=lambda _: ticker), "pd": pd,
+        ns = {"COMPACT_MODE": True, "time": __import__("time"), "yf": SimpleNamespace(Ticker=lambda _: ticker), "pd": pd,
               "np": __import__("numpy"), "safe_number": number, "safe_percent": lambda x: 100*number(x),
               "first_value": lambda d,*keys: next((d[k] for k in keys if d.get(k) is not None),None),
               "next_earnings_date": lambda *a: ("2026-11-01",19),
@@ -155,6 +171,10 @@ class CompactContracts(unittest.TestCase):
         self.assertEqual(compact["Shares Float"], 10_000_000)
         self.assertEqual(compact["EPS (ttm)"], 2)
         self.assertIn("Compact Optional Detail Status", compact)
+        ns["COMPACT_FUNDAMENTAL_DEADLINE"] = 0
+        deferred = ns["fetch_company_bundle"]("COLD")
+        self.assertTrue(deferred["Compact Metadata Deferred"])
+        self.assertNotIn("Country", deferred)
         ns["COMPACT_MODE"] = False
         legacy = ns["fetch_company_bundle"]("TEST")
         self.assertEqual(calls, ["surprise", "estimates", "actions"])

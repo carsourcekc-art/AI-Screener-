@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "T5 compact cold metadata catch-up/runtime optimization",
+  "current_task": "T5: bounded live output test after source and metadata-budget repairs",
   "completed_tasks": [
     "T1",
     "T2"
@@ -15,26 +15,21 @@
     "T6_T7_guards": "0a8fcc0acb8451aebd37b25e574d7eb0a4388cfa"
   },
   "latest_output": null,
-  "running_job": {
-    "id": "38533568527",
-    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38533568527",
-    "status": "STARTED_BEFORE_DUPLICATE_DETAIL_OPTIMIZATION",
-    "note": "Willreuse190rowmetadata checkpoint; newoptimizationqueuednextcodecheck"
-  },
-  "last_real_progress_utc": "2026-10-14T08:42:04.262591+00:00",
+  "running_job": null,
+  "last_real_progress_utc": "2026-10-14T09:09:44.212972+00:00",
   "blocked": [
-    "Aligned Finviz export session unverified",
-    "Lifetime all-time ranges and exact ownership transaction change incompatible with existing estimates",
-    "Fresh compact source coverage/runtime and full regression pending",
-    "Three distinct sessions have not been observed"
+    "Reference export session/timestamp remains unverified",
+    "Lifetime all-time ranges and exact ownership changes unavailable",
+    "Actual new compact CSV and current field coverage pending",
+    "Three distinct-session reliability remains pending"
   ],
-  "next_command": "RESUME: inspect38533568527 andnewestfreshlatest_attempt/codeversion. Correctedsource38533377234 saved3504prices and190fundamentalrows then480secondstagecap, notstall. NewcompactprimaryavoidsindividualEPS/action calls, usesexistingacceptedbulkfinalenrichment. ValidateactualCSV/coverage; compactcronstillnotenabled; broadcronpaused; noacceptedCSV yet.",
-  "status": "PROGRESS_FIXED_METADATA_BOOTSTRAP_INCOMPLETE",
+  "next_command": "RESUME: read outputs/compact/latest_attempt.json for the new run triggered by the consistent-discovery/metadata-budget commit. Inspect its exact tests, stage checkpoints and CSV before claiming success. Do not rerun old events. If failed, inspect the specific saved stage and deferred list; preserve compact cache. Compact schedule remains disabled until a valid CSV exists.",
+  "status": "REPAIRS_READY_FOR_GITHUB_INTEGRATION_CHECK",
   "implementation_commit": "520e2c6782a5091ba29e75dcf497abe323b20500",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
-    "local_tests": "16tests:15pass/1calendar-dependency skip",
-    "latest_full_gitHub_check": "74b593e63f2a7a663478d9c245161088149c5c93:691tests+48subtests+8frozen passed; primary-onlyprogressfix6b stillrequiresnewlive/GitHubverification",
+    "local_tests": "17 tests: 16 passed, calendar dependency skipped.",
+    "latest_full_gitHub_check": "Run 38536994723: 694 tests, 48 subtests, 8 frozen prompts passed; new repair integration check pending.",
     "independent_progress_fix": "No must-fix issue found in primary-onlydelivery/10-rowcachecheckpoints;14localtests13pass1calendar skip",
     "deferred_details_preservation": "Original per-field retrieval dates retained; <=7daycachedvalues reused, expired/undated priorvalues stored separately. Core refresh cannot resetestimateage; actualmethod anddate-retentiontests pass."
   },
@@ -46,41 +41,22 @@
     "T7independent review"
   ],
   "last_failed_job": {
-    "run_id": "38529942709",
-    "code_commit": "21eb21f3214ae42737af2d4315e7a5fb9fd463e8",
-    "regression": {
-      "passed": 689,
-      "subtests": 40,
-      "frozen_files": 8
-    },
+    "run_id": "38536994723",
     "session": "2026-10-13",
-    "discovery": {
-      "reported": 3524,
-      "completed": 3524,
-      "duration_seconds_approx": 17
-    },
-    "prices": {
-      "technical_rows": 3504,
-      "candidate_rows": 554,
-      "cold_histories_requested": 234,
-      "daily_cache_symbols_loaded": 4887,
-      "failed_price_symbols": 20,
-      "cache_saved": true,
-      "cache_key": "compact-data-Linux-38529942709-1"
-    },
-    "outcome": "FAILED_NO_CSV",
-    "runtime_seconds": 771.311,
-    "failure_stage": "fundamentals",
-    "failure": "180s no real-progress watchdog",
-    "root_cause": "submit_details waitedallprimaryfutures beforecaller gotfuturemap; completedfundamentalrows unavailable tosave/report",
+    "code_commit": "cf4f95d75ae03835699417d71157b8c36dc46e8f",
+    "tests": 694,
+    "subtests": 48,
+    "frozen_prompts": 8,
+    "result": "FAILED_NO_CSV_DISCOVERY_CHANGED",
+    "failure": "Provider reported 3456 on initial pages, then changed total at offset 500; old/new actual totals available in artifact. No 429 diagnosis is supported.",
+    "runtime_seconds": 4.925,
+    "artifact_id": 11880992131,
+    "cache_key": "compact-data-Linux-38536994723-1",
     "corrective_changes": [
-      "returnprimary-onlyfuturemap immediately",
-      "savecompletedfundcache every10rows",
-      "retrycachedfundamentalerrors; preserveexisting priority ordering whenresearchpresent"
-    ],
-    "artifact_id": 11877653027,
-    "limits": "Prices/complete provider query are realprogress, not finalmembership completeness or fullCSV accuracy proof",
-    "next": "latest fixedcode GitHubregression/live test"
+      "Discard all partial pages and restart discovery once only on changed total; repeat instability still fails.",
+      "420-second metadata request admission deadline before unchanged 480-second hard cap; deferred rows are not cached as fresh; exact unknown-input exclusions remain.",
+      "Independent review fix: finally restores gate; separate 240-second bulk-filter boundary; uncached duplicate per-stock news/SEC/sector/selected fallbacks deferred while valid caches and accepted bulk adapters retained."
+    ]
   },
   "last_retry_job": {
     "id": "38531583025",
@@ -101,22 +77,16 @@
     "fixed": "same one-fetch/rebase/nonforcepush retry appliedtoinitialhealthsave"
   },
   "last_completed_job": {
-    "run_id": "38533377234",
+    "run_id": "38535466699",
     "session": "2026-10-13",
-    "code_commit": "243a09c467522a62251b4d6d47e20f726629cd2e",
-    "tests": 692,
+    "code_commit": "185b74ebd56ce20207a3856287813f039b94230e",
+    "tests": 693,
     "subtests": 48,
     "frozen_prompts": 8,
-    "provider_discovery_rows": 3524,
-    "technical_rows": 3504,
-    "fundamental_checkpoint_completed_rows": 190,
-    "new_fundamental_results_observed": 55,
-    "elapsed_seconds": 594.208,
+    "provider_discovery_rows": 3455,
+    "fundamental_checkpoint_completed_rows": 350,
     "result": "FAILED_NO_CSV_FUNDAMENTAL_STAGE_BUDGET",
-    "reason": "480second fundamentalhardcap, no180secondstall; primaryfutureprogressrepair demonstrablyworked",
-    "saved_cache_key": "compact-data-Linux-38533377234-1",
-    "changed_approach": "compactprimarykeepsinfo/calendar/corefields; individualEPSsurprise/estimates/actionhistory deferred toexistingacceptedbulkfinalenrichment; legacy code unchanged",
-    "limits": "Currentfieldavailability/completeCSVstillunproved; sourceaccuracytests not currentpopulationproof",
-    "next": "bounded new-code actualrun fromsavedcache"
+    "saved_cache_key": "compact-data-Linux-38535466699-1",
+    "limits": "Completed-row checkpoint includes errors; it is not a count of fully verified stocks."
   }
 }

@@ -2510,8 +2510,12 @@ def fetch_company_bundle(symbol):
     base = {"Yahoo Ticker": symbol}
 
     try:
+        if globals().get("COMPACT_MODE", False) and time.monotonic() >= globals().get("COMPACT_FUNDAMENTAL_DEADLINE", float("inf")):
+            return {**base, "Fundamental Error": "Compact metadata time budget; resumable catch-up deferred", "Compact Metadata Deferred": True}
         ticker_object = yf.Ticker(symbol)
         info = ticker_object.get_info() or {}
+        if globals().get("COMPACT_MODE", False) and not info:
+            raise RuntimeError("No usable Yahoo company info")
 
         float_shares = safe_number(info.get("floatShares"))
         shares_outstanding = safe_number(info.get("sharesOutstanding"))
@@ -2673,6 +2677,7 @@ fundamental_cache = migrate_yahoo_label_cache(fundamental_cache)
 save_pickle_file(FUNDAMENTAL_CACHE_FILE, fundamental_cache)
 fundamental_rows = []
 fundamental_fetch_symbols = []
+compact_metadata_deferred = []
 
 for symbol in price_filtered["Yahoo Ticker"].tolist():
     record = fundamental_cache.get(symbol)
@@ -2692,66 +2697,87 @@ for symbol in price_filtered["Yahoo Ticker"].tolist():
         fundamental_fetch_symbols.append(symbol)
 
 if fundamental_fetch_symbols:
-    with ThreadPoolExecutor(
-        max_workers=FUNDAMENTAL_WORKERS
-    ) as executor:
-        future_map = {future: args[0] for future, args in submit_detail_jobs(
-            executor, fetch_company_bundle, [(symbol,) for symbol in fundamental_fetch_symbols]).items()}
+    _compact_gate = globals().get("_YAHOO_CLIENT") if globals().get("COMPACT_MODE", False) else None
+    _previous_gate_deadline = _compact_gate.gate.deadline if _compact_gate is not None else None
+    if globals().get("COMPACT_MODE", False):
+        # Stop admitting HTTP before the hard stage cap; completed rows can
+        # proceed and unknown filter inputs remain excluded at publication.
+        COMPACT_FUNDAMENTAL_DEADLINE = time.monotonic() + 420
+        if _compact_gate is not None:
+            _compact_gate.gate.deadline = COMPACT_FUNDAMENTAL_DEADLINE
+    try:
+        with ThreadPoolExecutor(
+            max_workers=FUNDAMENTAL_WORKERS
+        ) as executor:
+            future_map = {future: args[0] for future, args in submit_detail_jobs(
+                executor, fetch_company_bundle, [(symbol,) for symbol in fundamental_fetch_symbols]).items()}
 
-        for future in tqdm(
-            as_completed(future_map),
-            total=len(future_map),
-            desc="Adding uncached fundamentals",
-        ):
-            symbol = future_map[future]
-
-            previous_record = fundamental_cache.get(symbol, {})
-
-            try:
-                data = future.result()
-            except Exception as exc:
-                data = {
-                    "Yahoo Ticker": symbol,
-                    "Fundamental Error": str(exc)[:200],
-                }
-
-            fetch_failed = (
-                "Fundamental Error" in data or
-                len(data) <= 2
-            )
-
-            if globals().get("COMPACT_MODE", False) and not fetch_failed:
-                from screener.compact import preserve_deferred_details
-                data = preserve_deferred_details(data, previous_record)
-
-            if (
-                fetch_failed and
-                isinstance(previous_record.get("data"), dict)
+            for future in tqdm(
+                as_completed(future_map),
+                total=len(future_map),
+                desc="Adding uncached fundamentals",
             ):
-                data = dict(previous_record["data"])
-                data["Fundamental Cache Status"] = "Stale cache fallback"
-                fundamental_rows.append(data)
-            else:
-                data["Fundamental Cache Status"] = "Fresh"
-                fundamental_rows.append(data)
-                fundamental_cache[symbol] = {
-                    "debt_equity_unit_version": 2,
-                    "updated_at": utc_now_iso(),
-                    "data": {
-                        key: value
-                        for key, value in data.items()
-                        if key != "Fundamental Cache Status"
-                    },
-                }
+                symbol = future_map[future]
 
-            if globals().get("COMPACT_MODE", False) and len(fundamental_rows) % 10 == 0:
-                save_pickle_file(FUNDAMENTAL_CACHE_FILE, fundamental_cache)
-                print(f"Saved fundamentals checkpoint: {len(fundamental_rows)} completed rows", flush=True)
+                previous_record = fundamental_cache.get(symbol, {})
 
+                try:
+                    data = future.result()
+                except Exception as exc:
+                    data = {
+                        "Yahoo Ticker": symbol,
+                        "Fundamental Error": str(exc)[:200],
+                    }
+
+                fetch_failed = (
+                    "Fundamental Error" in data or
+                    len(data) <= 2
+                )
+                if globals().get("COMPACT_MODE", False) and (data.get("Compact Metadata Deferred") or
+                    (fetch_failed and time.monotonic() >= COMPACT_FUNDAMENTAL_DEADLINE)):
+                    data["Compact Metadata Deferred"] = True
+                    compact_metadata_deferred.append(symbol)
+
+                if globals().get("COMPACT_MODE", False) and not fetch_failed:
+                    from screener.compact import preserve_deferred_details
+                    data = preserve_deferred_details(data, previous_record)
+
+                if (
+                    fetch_failed and
+                    isinstance(previous_record.get("data"), dict)
+                ):
+                    data = dict(previous_record["data"])
+                    data["Fundamental Cache Status"] = "Stale cache fallback"
+                    fundamental_rows.append(data)
+                else:
+                    data["Fundamental Cache Status"] = "Deferred" if data.get("Compact Metadata Deferred") else "Fresh"
+                    fundamental_rows.append(data)
+                    if not data.get("Compact Metadata Deferred"):
+                        fundamental_cache[symbol] = {
+                            "debt_equity_unit_version": 2,
+                            "updated_at": utc_now_iso(),
+                            "data": {
+                                key: value
+                                for key, value in data.items()
+                                if key != "Fundamental Cache Status"
+                            },
+                        }
+
+                if globals().get("COMPACT_MODE", False) and len(fundamental_rows) % 10 == 0:
+                    save_pickle_file(FUNDAMENTAL_CACHE_FILE, fundamental_cache)
+                    print(f"Saved fundamentals checkpoint: {len(fundamental_rows)} completed rows", flush=True)
+
+    finally:
+        if _compact_gate is not None:
+            _compact_gate.gate.deadline = _previous_gate_deadline
     save_pickle_file(
         FUNDAMENTAL_CACHE_FILE,
         fundamental_cache,
     )
+    if globals().get("COMPACT_MODE", False):
+        from screener.compact import atomic_json
+        atomic_json(CACHE_DIR / "compact_metadata_catchup.json", {"deferred_symbols": compact_metadata_deferred,
+            "status": "PARTIAL" if compact_metadata_deferred else "COMPLETE", "collected_utc": utc_now_iso()})
 
 print(
     f"Fundamentals: "
@@ -2770,6 +2796,9 @@ result_df = price_filtered.merge(
 # ============================================================
 # SAME-SESSION NEWS CACHE WITH SEARCH FALLBACK
 # ============================================================
+
+if globals().get("COMPACT_MODE", False):
+    _compact_mark_stage("bulk_filters_and_cached_fallbacks", 240, CACHE_DIR / "compact_stage.json")
 
 _news_current_price_symbols = set(result_df.loc[
     result_df["Current Price Filter Match"].fillna(False).astype(bool), "Yahoo Ticker"])
@@ -2801,6 +2830,14 @@ for symbol in result_df["Yahoo Ticker"].tolist():
         news_fetch_requests.append(
             (symbol, company_lookup.get(symbol))
         )
+
+if globals().get("COMPACT_MODE", False):
+    # Fresh verified news uses the later accepted bulk/issuer pipeline.
+    # Retain same-session cached headlines; don't spend another ticker loop.
+    news_rows.extend({"Yahoo Ticker": symbol, "News Status": "NEWS_DEFERRED_TO_VERIFIED_STAGE",
+                      "News Count 24H": np.nan, "News Count Lookback": np.nan}
+                     for symbol, _ in news_fetch_requests)
+    news_fetch_requests = []
 
 if news_fetch_requests:
     # Archive rows stay recorded, but daily candidates use the source first.
@@ -3373,6 +3410,11 @@ if USE_SEC_FALLBACK and SEC_TICKER_MAP:
                 (symbol, need_facts)
             )
 
+    if globals().get("COMPACT_MODE", False):
+        # Reuse valid SEC fallback records; new per-stock fundamentals are a
+        # separate cold catch-up. Unknown country/cap cannot pass final filters.
+        print(f"Compact SEC fallback: {len(sec_fetch_requests)} uncached rows deferred", flush=True)
+        sec_fetch_requests = []
     if sec_fetch_requests:
         print(
             f"Refreshing SEC fallback for "
@@ -3893,6 +3935,9 @@ for symbol in result_df.loc[
     else:
         sector_fetch_symbols.append(symbol)
 
+if globals().get("COMPACT_MODE", False):
+    print(f"Compact sector fallback: {len(sector_fetch_symbols)} uncached rows deferred", flush=True)
+    sector_fetch_symbols = []
 if sector_fetch_symbols:
     with ThreadPoolExecutor(max_workers=FUNDAMENTAL_WORKERS) as executor:
         future_map = {future: args[0] for future, args in submit_detail_jobs(
@@ -4560,6 +4605,9 @@ for symbol in result_df["Yahoo Ticker"].drop_duplicates().tolist():
     if needs_slow_data or needs_earnings or needs_news:
         fetch_symbols.append(symbol)
 
+if globals().get("COMPACT_MODE", False):
+    print(f"Compact individual fallback: {len(fetch_symbols)} rows deferred to accepted bulk enrichment", flush=True)
+    fetch_symbols = []
 if fetch_symbols:
     with ThreadPoolExecutor(
         max_workers=FMP_WORKERS if FMP_API_KEY else FUNDAMENTAL_WORKERS
@@ -6989,6 +7037,8 @@ if globals().get("COMPACT_MODE", False):
         "session": TARGET_DATE_STR, "discovered": len(symbols),
         "technical_rows": len(technical_df), "detail_rows": len(price_filtered),
         "failed_price_symbols": failed_daily_symbols,
+        "metadata_deferred_symbols": compact_metadata_deferred,
+        "compact_fallback_policy": "Valid cached fallbacks reused; uncached per-stock SEC/sector/selected duplicate requests deferred; final bulk adapters retained",
         "price_session": TARGET_DATE_STR, "news_insider_cutoff_utc": SOURCE_SNAPSHOT_CUTOFF_ISO,
         "collected_utc": utc_now_iso(), "yahoo_request_report": _YAHOO_CLIENT.gate.report() if _YAHOO_CLIENT else None})
 

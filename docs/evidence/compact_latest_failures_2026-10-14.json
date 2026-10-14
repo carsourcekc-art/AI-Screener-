@@ -1,0 +1,35 @@
+{
+  "observed_utc": "2026-10-14T09:09:44.212972+00:00",
+  "metadata_attempt": {
+    "run_id": "38535466699",
+    "session": "2026-10-13",
+    "code_commit": "185b74ebd56ce20207a3856287813f039b94230e",
+    "tests": 693,
+    "subtests": 48,
+    "frozen_prompts": 8,
+    "provider_discovery_rows": 3455,
+    "fundamental_checkpoint_completed_rows": 350,
+    "result": "FAILED_NO_CSV_FUNDAMENTAL_STAGE_BUDGET",
+    "saved_cache_key": "compact-data-Linux-38535466699-1",
+    "limits": "Completed-row checkpoint includes errors; it is not a count of fully verified stocks."
+  },
+  "discovery_attempt": {
+    "run_id": "38536994723",
+    "session": "2026-10-13",
+    "code_commit": "cf4f95d75ae03835699417d71157b8c36dc46e8f",
+    "tests": 694,
+    "subtests": 48,
+    "frozen_prompts": 8,
+    "result": "FAILED_NO_CSV_DISCOVERY_CHANGED",
+    "failure": "Provider reported 3456 on initial pages, then changed total at offset 500; old/new actual totals available in artifact. No 429 diagnosis is supported.",
+    "runtime_seconds": 4.925,
+    "artifact_id": 11880992131,
+    "cache_key": "compact-data-Linux-38536994723-1",
+    "corrective_changes": [
+      "Discard all partial pages and restart discovery once only on changed total; repeat instability still fails.",
+      "420-second metadata request admission deadline before unchanged 480-second hard cap; deferred rows are not cached as fresh; exact unknown-input exclusions remain."
+    ]
+  },
+  "local_test": "17 tests:16 pass/1 calendar dependency skip",
+  "publication_exists": false
+}

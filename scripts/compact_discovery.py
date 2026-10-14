@@ -9,7 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from screener.compact import atomic_json, paged_quotes
+from screener.compact import atomic_json, consistent_quotes
 from screener.profiles import load_settings
 from screener.yahoo_requests import PacedYahooClient
 
@@ -30,7 +30,7 @@ def main():
         Q("gte", ["intradaymarketcap", 50_000_000]),
         Q("lte", ["intradaymarketcap", 20_000_000_000]),
         Q("gt", ["intradayprice", 1]), Q("gt", ["avgdailyvol3m", 50_000])])
-    quotes = paged_quotes(client.screen, query, args.output)
+    quotes = consistent_quotes(client.screen, query, args.output)
     atomic_json(args.output, {"status": "COMPLETE", "session": args.session,
         "collected_utc": datetime.now(timezone.utc).isoformat(),
         "source": "Yahoo EquityQuery; Nasdaq+NYSE; widened numeric prefilter",

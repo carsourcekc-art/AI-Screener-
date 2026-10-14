@@ -1,24 +1,8 @@
-# Current source checkpoint — progressive metadata bootstrap
+# Current compact screener checkpoint — October 14, 2026
 
-Corrected38533377234 provedprogress/cachesaving:692tests+48subtests/8frozen passed;3524quotes/3504prices;fundamentalcheckpoints140through190saved, then480-secondstagecap. It didnotstall orproduceCSV. Mainnowdeferscompact individualEPS/actions calls toexistingacceptedbulkfinalenrichment while retaininginfo/calendar/corefields andlegacybehavior;15localtests14pass1calendarskip. Running38533568527 predates thisoptimization; inspectnewest actualcode/runbeforeclaims. Evidence:compact_progress_fixed_2026-10-14.json. CompactcronpendingvalidCSV; broadcronpaused. Do notrestartacceptedfieldaudits orlosesaved190metadata/pricecache.
+Authoritative status: [SCREENER_STATE.json](SCREENER_STATE.json); goal: [SCREENER_GOAL.md](SCREENER_GOAL.md). Preserve reference bytes, accepted calculations, frozen prompts and historical snapshots. Latest completed run 38536994723 passed 694 tests, 48 subtests and eight frozen prompts, then failed on changing Yahoo discovery totals. No new daily CSV exists. Earlier run 38535466699 saved a 350-row metadata checkpoint (includes errors), then hit the 480-second hard cap. Caches remain saved in Actions.
 
-# Current verified live checkpoint — October14,2026
-
-Corrected compactrun38533377234 haspassedGitHubregression/frozenchecks andiscurrentlycollecting. Do not claim completeCSV yet. Main520e2c6782a5091ba29e75dcf497abe323b20500 alsoincludes initialhealthpushrace retry. Firstliveevidence:3524sourcequotes/3504price rows/554detailcandidates saved, thenfundamentalwait-allreporting defect; thatdefect and10-rowcachecheckpointing are fixed. Broadcombinedcronpaused; compactdailycronnotyetenabled. Allsourcekeys, accepteddefinitions, referencebytes and8frozenprompts preserved. ReadSCREENER_STATE.json andexactrun/latest_attempt before launchinganythingnew.
-
-# Latest schedule/state correction — October14,2026
-
-Broadcombineddailycronis nowpaused forcompactCSVphase; manual/pushworkflows andallhistory preserved. Compactdailycronnotyetenabled. Primary-onlyfundfuture delivery/cachecheckpointfix is saved6b9bb63752bc5f283231637f97a59ffae8b1d9a2. Oldevent38531583025 rerunfailedat sharedhealthrebase; newworkflowrefreshesmain beforewritesand recordsactualcheckout. ReadSCREENER_STATE.json andSCREENER_SCHEDULE_CHANGES.md; noCSV acceptedyet.
-
-# Actual compact source result and progress repair — October14,2026
-
-First live38529942709 passed689tests+40subtests/8frozen prompts; fetchedall3524sourcequotes, calculated3504datedprice rows and554detailcandidates, savedpricecache. It failedbeforeCSV afterfundamentals180s withoutreportedprogress. Cause: primaryworker group blockedfuture-mapreturn, preventingcompleted-row saves/progress. General primary-only delivery and10-row fundamentalcachecheckpoint repairs are nowthe nexttestedchange; noCSV/schedule successclaimed. Evidence: docs/evidence/compact_first_live_2026-10-14.json. Read docs/SCREENER_STATE.json for exactlatest run/nextaction.
-
-# Compact Finviz build checkpoint — October 14, 2026
-
-Authoritative goal/state: docs/SCREENER_GOAL.md and docs/SCREENER_STATE.json. Supplied reference preserved unchanged:334unique stocks/72columns; export sessionunverified. T1target and T2field/sourceinventory completed. Compact mode, independent runner/workflow, known-float/USA final guards, exactunits/schema, isolated resumablecache and atomic immutablepublication are implemented on main. No archive/scoring prerequisite or static membership cap. Existing accepted fields/frozenstrategies/snapshots preserved.
-
-Full GitHub regression/frozen check passed21eb21f3214ae42737af2d4315e7a5fb9fd463e8. First live38529942709 is stillcollecting; newerreview fixes need its queuedlatest-code check. No newCSV or scheduletransition claimed yet. Current13localcontracts:12pass/1calendar-dependency skip. Read SCREENER_REVIEW.md, T4_REQUIRED_FIELDS.md, COMPACT_OPERATION.md and the field/source statusCSV files for limits. Lifetime high/low, exactinsider/institutional ownership-change inputs remain missing; news/insider/ownership remain partial. Next:inspect exactsavedlive run/result, validate actualCSV, then enableonecompactafterclose schedule and removethelegacy schedule. Three distinctsessions pending untiltheyoccur.
+Latest repairs discard and restart inconsistent discovery once, and stop admitting metadata HTTP at 420 seconds so deferred candidates can be saved and unknown required inputs excluded. Focused local checks: 16 passed, one calendar dependency skip. A new GitHub integration/live run is pending; inspect its actual code/run before reporting success. Compact daily cron remains disabled; four legacy cron entries remain paused. Read the exact next command in state. Older status sections below are historical.
 
 # Current priority and applied news checkpoint — October 14 UTC / October 13 Chicago
 

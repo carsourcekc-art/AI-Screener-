@@ -17,3 +17,6 @@ Local10contracttests pass, syntax/YAML checks pass. Independent reviewer identif
 Scheduling changes: NONE yet. Compact workflow initial push/manual only. Old broad scheduled workflow is preserved until compact live validation passes; then remove its schedule and enable one compact after-close run using actual market-calendar/ET gate. No running job was interrupted.
 
 Evidence to read: outputs/compact/latest_attempt.json, checks/<runid>.log, attempts/<runid>.json, session health/comparison/extended/exclusions, and artifact compact-evidence-<runid>.
+
+
+October 14 runtime correction: live pagination restarts once only after a total change, discarding all pages. Metadata HTTP admission stops after 420 seconds; existing 480-second hard cap stays. Deferred rows are recorded and never saved as newly fresh metadata. The gate is restored in finally. A separate 240-second bulk-filter/cached-fallback stage follows. Existing valid cached news/SEC/sector/selected fields are retained; duplicate uncached per-stock fallback loops are deferred. The accepted fresh verified-news and bulk float/final field adapters remain active. Required unknown inputs cannot pass publication. This explicitly trades current partial coverage for a bounded useful output; it does not establish complete recall.
