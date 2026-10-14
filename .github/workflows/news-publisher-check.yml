@@ -1,0 +1,29 @@
+name: Bounded News Publisher Check
+on:
+  push:
+    branches: [news-provider-recovery-2026-10-14]
+    paths:
+      - scripts/verify_news_publishers.py
+      - .github/workflows/news-publisher-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'requests>=2.31'
+      - name: Check original company identity and publication dates
+        run: timeout --signal=TERM --kill-after=5s 160s python -u scripts/verify_news_publishers.py
+      - name: Preserve completed and partial publisher checks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-publisher-check-${{ github.run_id }}
+          path: outputs/news-publisher-check/
+          retention-days: 90

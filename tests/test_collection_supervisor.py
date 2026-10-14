@@ -94,8 +94,10 @@ def test_progress_file_mtime_counts_without_stdout(tmp_path):
     progress = tmp_path / 'progress.json'
     code = ('import time\nfrom pathlib import Path\n'
             f'p=Path({str(progress)!r})\n'
-            'for i in range(5):\n p.write_text(str(i))\n time.sleep(.06)\n')
-    result = run_supervised(command(code), deadline_seconds=2, stall_seconds=.2,
+            'for i in range(5):\n p.write_text(str(i))\n time.sleep(.3)\n')
+    # Total child runtime exceeds the stall limit, so actual file progress is
+    # required. Allow enough startup time for a busy hosted runner.
+    result = run_supervised(command(code), deadline_seconds=5, stall_seconds=1,
                             heartbeat_seconds=.03, progress_file=progress)
     assert result.returncode == 0 and progress.read_text() == '4'
 
@@ -133,3 +135,4 @@ def test_configured_operation_progress_prevents_stall():
     code = 'import time\nfor i in range(5):\n print("Collection progress:",i,flush=True)\n time.sleep(.06)'
     assert run_supervised(command(code), deadline_seconds=2, stall_seconds=.2,
                           heartbeat_seconds=.03, progress_prefixes=('Collection progress:',)).returncode == 0
+
