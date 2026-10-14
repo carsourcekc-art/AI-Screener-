@@ -31,7 +31,7 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           PYTHONUNBUFFERED: '1'
-        run: timeout --signal=TERM --kill-after=5s 210s python -u scripts/verify_news_providers.py --providers newsdata --cutoff '2026-10-14T03:25:17.213287+00:00'
+        run: timeout --signal=TERM --kill-after=5s 210s python -u scripts/verify_news_providers.py --providers gnews
       - name: Preserve partial and completed evidence
         if: always()
         uses: actions/upload-artifact@v4
