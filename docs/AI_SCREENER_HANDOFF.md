@@ -2,7 +2,7 @@
 
 Authoritative status: [SCREENER_STATE.json](SCREENER_STATE.json); goal: [SCREENER_GOAL.md](SCREENER_GOAL.md). Preserve reference bytes, accepted calculations, frozen prompts and historical snapshots. Latest completed run 38536994723 passed 694 tests, 48 subtests and eight frozen prompts, then failed on changing Yahoo discovery totals. No new daily CSV exists. Earlier run 38535466699 saved a 350-row metadata checkpoint (includes errors), then hit the 480-second hard cap. Caches remain saved in Actions.
 
-Latest repairs discard and restart inconsistent discovery once, and stop admitting metadata HTTP at 420 seconds so deferred candidates can be saved and unknown required inputs excluded. Focused local checks: 16 passed, one calendar dependency skip. A new GitHub integration/live run is pending; inspect its actual code/run before reporting success. Compact daily cron remains disabled; four legacy cron entries remain paused. Read the exact next command in state. Older status sections below are historical.
+Latest repairs discard and restart inconsistent discovery once, and stop admitting metadata HTTP at 420 seconds so deferred candidates can be saved and unknown required inputs excluded. Focused local checks: 16 passed, one calendar dependency skip. Run 38540615867 has started from main repair commit eedc1df8eb58080294e4381a35c686dd4709c978. Inspect its actual code, tests and output before reporting success. Compact daily cron remains disabled; four legacy cron entries remain paused. Read the exact next command in state. Older status sections below are historical.
 
 # Current priority and applied news checkpoint — October 14 UTC / October 13 Chicago
 

@@ -15,7 +15,12 @@
     "T6_T7_guards": "0a8fcc0acb8451aebd37b25e574d7eb0a4388cfa"
   },
   "latest_output": null,
-  "running_job": null,
+  "running_job": {
+    "id": "38540615867",
+    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38540615867",
+    "status": "SETUP_RUNNING_OBSERVED",
+    "observed_utc": "2026-10-14T09:13:34.182659+00:00"
+  },
   "last_real_progress_utc": "2026-10-14T09:09:44.212972+00:00",
   "blocked": [
     "Reference export session/timestamp remains unverified",
@@ -23,15 +28,16 @@
     "Actual new compact CSV and current field coverage pending",
     "Three distinct-session reliability remains pending"
   ],
-  "next_command": "RESUME: read outputs/compact/latest_attempt.json for the new run triggered by the consistent-discovery/metadata-budget commit. Inspect its exact tests, stage checkpoints and CSV before claiming success. Do not rerun old events. If failed, inspect the specific saved stage and deferred list; preserve compact cache. Compact schedule remains disabled until a valid CSV exists.",
-  "status": "REPAIRS_READY_FOR_GITHUB_INTEGRATION_CHECK",
-  "implementation_commit": "520e2c6782a5091ba29e75dcf497abe323b20500",
+  "next_command": "RESUME: inspect run 38540615867 first, then outputs/compact/latest_attempt.json. Verify actual test counts, stage checkpoints and any published CSV/schema/filters/coverage. If it failed, inspect its specific failure and saved cache before changing code; no unchanged whole-job retry. Enable the compact schedule only after a valid actual CSV. Keep reference alignment and three-session reliability pending.",
+  "status": "LIVE_VALIDATION_RUNNING",
+  "implementation_commit": "eedc1df8eb58080294e4381a35c686dd4709c978",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
     "local_tests": "17 tests: 16 passed, calendar dependency skipped.",
     "latest_full_gitHub_check": "Run 38536994723: 694 tests, 48 subtests, 8 frozen prompts passed; new repair integration check pending.",
     "independent_progress_fix": "No must-fix issue found in primary-onlydelivery/10-rowcachecheckpoints;14localtests13pass1calendar skip",
-    "deferred_details_preservation": "Original per-field retrieval dates retained; <=7daycachedvalues reused, expired/undated priorvalues stored separately. Core refresh cannot resetestimateage; actualmethod anddate-retentiontests pass."
+    "deferred_details_preservation": "Original per-field retrieval dates retained; <=7daycachedvalues reused, expired/undated priorvalues stored separately. Core refresh cannot resetestimateage; actualmethod anddate-retentiontests pass.",
+    "latest_independent": "Scoped final review: stage boundary and finally restoration fixed; no remaining must-fix found. New live progression/publication still unverified."
   },
   "attempted_tasks": [
     "T3 compact implementation/live launch",
