@@ -1,3 +1,7 @@
+# Actual compact source result and progress repair — October14,2026
+
+First live38529942709 passed689tests+40subtests/8frozen prompts; fetchedall3524sourcequotes, calculated3504datedprice rows and554detailcandidates, savedpricecache. It failedbeforeCSV afterfundamentals180s withoutreportedprogress. Cause: primaryworker group blockedfuture-mapreturn, preventingcompleted-row saves/progress. General primary-only delivery and10-row fundamentalcachecheckpoint repairs are nowthe nexttestedchange; noCSV/schedule successclaimed. Evidence: docs/evidence/compact_first_live_2026-10-14.json. Read docs/SCREENER_STATE.json for exactlatest run/nextaction.
+
 # Compact Finviz build checkpoint — October 14, 2026
 
 Authoritative goal/state: docs/SCREENER_GOAL.md and docs/SCREENER_STATE.json. Supplied reference preserved unchanged:334unique stocks/72columns; export sessionunverified. T1target and T2field/sourceinventory completed. Compact mode, independent runner/workflow, known-float/USA final guards, exactunits/schema, isolated resumablecache and atomic immutablepublication are implemented on main. No archive/scoring prerequisite or static membership cap. Existing accepted fields/frozenstrategies/snapshots preserved.

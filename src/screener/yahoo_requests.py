@@ -215,6 +215,10 @@ class PacedYahooClient:
         for index, group in enumerate(groups):
             phase = {executor.submit(scoped, args): args for args in group}
             futures.update(phase)
-            if index == 0:
+            # Preserve the primary-before-research barrier when there is an
+            # optional phase. With primary-only work, return futures promptly
+            # so callers can collect results and report progress as they land.
+            if index == 0 and groups[1]:
                 wait(phase)
         return futures
+

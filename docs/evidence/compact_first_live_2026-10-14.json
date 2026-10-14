@@ -1,0 +1,37 @@
+{
+  "run_id": "38529942709",
+  "code_commit": "21eb21f3214ae42737af2d4315e7a5fb9fd463e8",
+  "regression": {
+    "passed": 689,
+    "subtests": 40,
+    "frozen_files": 8
+  },
+  "session": "2026-10-13",
+  "discovery": {
+    "reported": 3524,
+    "completed": 3524,
+    "duration_seconds_approx": 17
+  },
+  "prices": {
+    "technical_rows": 3504,
+    "candidate_rows": 554,
+    "cold_histories_requested": 234,
+    "daily_cache_symbols_loaded": 4887,
+    "failed_price_symbols": 20,
+    "cache_saved": true,
+    "cache_key": "compact-data-Linux-38529942709-1"
+  },
+  "outcome": "FAILED_NO_CSV",
+  "runtime_seconds": 771.311,
+  "failure_stage": "fundamentals",
+  "failure": "180s no real-progress watchdog",
+  "root_cause": "submit_details waitedallprimaryfutures beforecaller gotfuturemap; completedfundamentalrows unavailable tosave/report",
+  "corrective_changes": [
+    "returnprimary-onlyfuturemap immediately",
+    "savecompletedfundcache every10rows",
+    "retrycachedfundamentalerrors; preserveexisting priority ordering whenresearchpresent"
+  ],
+  "artifact_id": 11877653027,
+  "limits": "Prices/complete provider query are realprogress, not finalmembership completeness or fullCSV accuracy proof",
+  "next": "latest fixedcode GitHubregression/live test"
+}

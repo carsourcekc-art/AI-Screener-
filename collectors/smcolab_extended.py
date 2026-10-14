@@ -2675,7 +2675,8 @@ for symbol in price_filtered["Yahoo Ticker"].tolist():
             record,
             CACHE_FUNDAMENTALS_DAYS,
         ) and
-        isinstance(record.get("data"), dict)
+        isinstance(record.get("data"), dict) and
+        (not globals().get("COMPACT_MODE", False) or "Fundamental Error" not in record["data"])
     ):
         cached_data = dict(record["data"])
         cached_data["Fundamental Cache Status"] = "Cached"
@@ -2731,6 +2732,10 @@ if fundamental_fetch_symbols:
                         if key != "Fundamental Cache Status"
                     },
                 }
+
+            if globals().get("COMPACT_MODE", False) and len(fundamental_rows) % 10 == 0:
+                save_pickle_file(FUNDAMENTAL_CACHE_FILE, fundamental_cache)
+                print(f"Saved fundamentals checkpoint: {len(fundamental_rows)} completed rows", flush=True)
 
     save_pickle_file(
         FUNDAMENTAL_CACHE_FILE,

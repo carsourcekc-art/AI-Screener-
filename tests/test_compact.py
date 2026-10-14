@@ -140,6 +140,57 @@ class CompactContracts(unittest.TestCase):
             exec(compile(ast.Module(body=tree.body[start:start+2], type_ignores=[]), "actual resume check", "exec"), ns)
             self.assertTrue(ns["cache_usable"])
 
+    def test_primary_detail_submission_returns_before_jobs_finish(self):
+        from concurrent.futures import ThreadPoolExecutor, wait
+        from contextlib import nullcontext
+        import threading
+
+        source = Path(__file__).parents[1]/"src/screener/yahoo_requests.py"
+        tree = ast.parse(source.read_text())
+        client_class = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "PacedYahooClient")
+        method = next(n for n in client_class.body if isinstance(n, ast.FunctionDef) and n.name == "submit_details")
+        ns = {"wait": wait}
+        exec(compile(ast.Module(body=[method], type_ignores=[]), "actual submit_details method", "exec"), ns)
+
+        class Gate:
+            def scope(self, optional=False):
+                return nullcontext()
+
+        class Client:
+            gate = Gate()
+
+            @staticmethod
+            def optional(_symbol):
+                return False
+
+        started, release, returned = threading.Event(), threading.Event(), threading.Event()
+        result = {}
+
+        def job(_symbol):
+            started.set()
+            release.wait()
+            return "done"
+
+        def submit():
+            result["futures"] = ns["submit_details"](Client(), pool, job, [("PRIMARY",)])
+            returned.set()
+
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            caller = threading.Thread(target=submit)
+            caller.start()
+            try:
+                self.assertTrue(started.wait(5), "primary job did not start")
+                self.assertTrue(returned.wait(5), "submit_details waited for primary work to finish")
+                futures = result["futures"]
+                self.assertEqual(len(futures), 1)
+                self.assertFalse(release.is_set())
+                self.assertFalse(next(iter(futures)).done())
+            finally:
+                release.set()
+                caller.join(5)
+            self.assertFalse(caller.is_alive(), "submit_details caller did not exit")
+            self.assertEqual(next(iter(result["futures"])).result(), "done")
+
     @unittest.skipUnless(importlib.util.find_spec("pandas_market_calendars"), "Calendar installed in GitHub dependency gate")
     def test_actual_schedule_holidays_dst_and_single_daily_window(self):
         import importlib.util
