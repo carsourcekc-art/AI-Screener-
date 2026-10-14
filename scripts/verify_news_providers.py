@@ -68,7 +68,9 @@ def plans(provider, rows, start, end, key):
         if provider == 'marketaux':
             params = dict(api_token=key, symbols=symbols, language='en', filter_entities='true', limit=3, published_after=start.strftime('%Y-%m-%dT%H:%M:%S'), published_before=end.strftime('%Y-%m-%dT%H:%M:%S'))
         elif provider == 'newsdata':
-            params = dict(apikey=key, symbol=symbols, language='en', removeduplicate=1)
+            # Real endpoint rejected the documented symbol parameter (422).
+            # Query complete company phrases instead of repeating that request.
+            params = dict(apikey=key, q=' OR '.join('"' + normalize(r['Company']) + '"' for r in group), language='en', removeduplicate=1)
         else:
             terms = ['"' + normalize(r['Company']) + '"' for r in group]
             query = ' OR '.join(terms)

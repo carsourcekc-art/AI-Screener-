@@ -44,9 +44,10 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(run.call_args.kwargs['timeout'], 8)
         self.assertNotIn('SECRET', str(result))
 
-    def test_exact_symbols_and_country_filter_absent(self):
+    def test_company_query_after_observed_symbol_rejection(self):
         groups = list(p.plans('newsdata', self.rows, self.start, self.end, 'SECRET'))
-        self.assertEqual(groups[0][1]['symbol'], 'GRC,JOE')
+        self.assertEqual(groups[0][1]['q'], '"gorman rupp" OR "st joe"')
+        self.assertNotIn('symbol', groups[0][1])
         self.assertNotIn('country', groups[0][1])
         self.assertEqual(groups[0][1]['removeduplicate'], 1)
 
