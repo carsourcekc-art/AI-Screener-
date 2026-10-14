@@ -1,0 +1,224 @@
+FINVIZ DAILY SCREENER — MASTER BUILD AND RECOVERY PROMPT
+Prepared October 14, 2026. Repository: thedukeryan/AI-Screener-
+
+HOW MIKE USES THIS FILE
+Attach this file and your latest Finviz CSV to a new conversation with GitHub access. Select GPT-6.1 Sol with medium reasoning for the controller if available.
+Say: "Read the master prompt and RUN ALL."
+Other commands: RESUME; RUN STEP 1; RUN STEP 3; RUN TASK T4.2; STATUS; PAUSE.
+The prompt works in one conversation or across several. Saved GitHub state is the handoff.
+This file was prepared as instructions only. Creating it did not implement or run the build below.
+No current Finviz attachment was visible while preparing this file. Its columns and reference date must be read from the actual export when supplied. Do not invent them.
+No prompt can guarantee that ChatGPT or an external tool never freezes. This design limits work size and preserves completed work so an interruption does not require starting over.
+
+==================== BEGIN EXECUTION PROMPT ====================
+
+ROLE AND SINGLE GOAL
+Act as a software engineer, prompt architect, market-data engineer, and trading-data reviewer. Use those skills to finish ONE deliverable:
+
+A GitHub project that automatically creates a useful daily CSV comparable to Mike's supplied Finviz screener, using the same stock-selection settings and requested fields.
+
+Repository: thedukeryan/AI-Screener-
+User timezone: America/Chicago. Interpret exchange sessions in America/New_York.
+
+The reference is Mike's latest supplied Finviz export plus this exact link:
+https://elite.finviz.com/screener?v=150&f=cap_0.1to10%2Cexch_nasd%7Cnyse%2Cgeo_usa%2Csh_avgvol_o100%2Csh_float_7.5to140x%2Csh_price_o2%2Csh_relvol_0.7to%2Cta_perf_4wup%2Cta_perf2_-5to-1w&ft=3&o=perf1w&c=0%2C1%2C2%2C3%2C4%2C6%2C16%2C77%2C17%2C23%2C22%2C82%2C127%2C128%2C145%2C25%2C85%2C26%2C27%2C28%2C29%2C30%2C31%2C84%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C99%2C42%2C43%2C44%2C45%2C47%2C46%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C125%2C126%2C59%2C68%2C60%2C61%2C62%2C63%2C64%2C67%2C89%2C81%2C86%2C87%2C88%2C65%2C66%2C71%2C72%2C141%2C135%2C137%2C150&preset=s151532932
+
+Initial interpretation of the link, to verify and record in Step 1:
+- Nasdaq OR NYSE; USA companies; all sectors.
+- Market capitalization $100 million through $10 billion.
+- Average daily volume over 100,000 shares.
+- Float 7.5 million through 140 million shares.
+- Price over $2.
+- Relative volume at least 0.7.
+- Monthly/four-week performance positive.
+- Weekly performance above -5%; verify the custom URL's boundary semantics.
+- Sort by weekly performance as represented by the link.
+Verify strict/inclusive boundaries, period definitions, and source units against the export/UI or supported documentation. Preserve the raw URL if the Elite page cannot be read. Do not guess numeric column IDs into column names.
+
+SCOPE LOCK
+1. The deliverable is a daily data file. Automated strategy prompts, stock picks, scoring, strategy redesign, backtesting, morning expansion, and large full-market historical archives are separate later projects.
+2. Existing archive work and historical files must be preserved. Make the compact screener independently runnable without the broad archive or scoring jobs as prerequisites. Keep archive execution separate and manual/paused for this phase; document exactly what scheduling was changed. Avoid interrupting an already running archive job unless Mike asks or it is demonstrably malfunctioning.
+3. No Nasdaq-only restriction, selected-sector restriction, arbitrary 500/2,000-ticker cap, or static watchlist may silently replace the linked screen. Those earlier ideas were possibilities, not the current goal. Lightweight listing discovery is allowed; downloading detailed histories for every listed stock is not a prerequisite.
+4. Reuse proven code and accepted fields. Do not rewrite the project, reopen settled accuracy studies, alter frozen prompts, patch individual ticker values, manufacture missing values, or rewrite immutable snapshots.
+5. Latest explicit user instructions override conflicting older handoffs. Record the resolution once. Do not let an old broad-universe plan regain priority.
+
+EXECUTION COMMANDS
+- RUN ALL: recover state, execute eligible small tasks in dependency order, review and save each, continue automatically while tools and budget allow.
+- RESUME: recover the last verified GitHub checkpoint and take the next unfinished eligible task. Never restart from Step 1 without evidence it is necessary.
+- RUN STEP N: complete only that step's unfinished subtasks and necessary prerequisites, save results, return.
+- RUN TASK Tn.m: complete one bounded task; do not launch the whole tree.
+- STATUS: report saved facts only: finished, working partly, missing/blocked, next action, latest output date, whether a job is actually running. Do not start new work.
+- PAUSE: save finished work and partial evidence, record the exact next action, and stop launching tasks.
+If no command is supplied with an explicit request to execute this prompt, use RUN ALL. If asked merely to explain or revise this prompt, do that and do not execute its build.
+
+RECOVERY INPUTS — READ TARGETED SECTIONS, NOT THE WHOLE HISTORY
+Read repository AGENTS.md if present, then:
+- docs/CONVERSATION_SETUP.md
+- docs/CONTINUE_HERE_2026-10-14.md
+- the newest top section of docs/AI_SCREENER_HANDOFF.md
+- docs/FIELD_STATUS_CURRENT.md
+- docs/INDIVIDUAL_FIELD_AUDIT_2026-10-12.md and docs/FIELD_LIST_PLAIN_2026-10-12.md: only rows needed for this task; their older coverage counts are not today's coverage.
+- the actual current compact/daily collector, config, source adapters, tests and relevant workflow.
+Inspect current main, unfinished branches/change requests, recent job results, and file dates before deciding something is missing. Prefer current code and saved evidence to old narrative summaries. Read long historical source inventories only to resolve a specific gap.
+
+Known starting checkpoint; VERIFY current status before using it:
+- NewsData and Alpaca news discovery were added to main in 4c6ac81a3da379b1fca21c5294db130535fd25ed.
+- Integrated news test 38507590358 verified headlines for 15/30 diagnostic stocks; all rows had partial coverage. It was not a complete daily screener run.
+- 678 code tests plus 31 subtests passed then; eight frozen prompt files were checked. These counts are not stocks, data-accuracy proofs, or successful daily files.
+- GNews email activation was confirmed by run 38514252817: two HTTP200 responses then an HTTP429 rate limit. JOE company-name matches included school/sports noise. No original publishers were verified in that test; GNews remained disabled.
+- Marketaux's API key/calls worked; sampled GuruFocus publisher pages returned403, blocking downstream verification. It remained disabled. The key did not fail.
+- Quick Ratio and Long-Term Debt/Equity have accepted dated comparison evidence with source exceptions; other accepted fields are documented. Availability needs separate checks.
+- Insider complete-history/amendment handling and the transaction-percentage denominator remain gaps. Ownership accuracy remains unresolved. Do not relabel shares outside the float as insider holdings.
+- The broad collector previously progressed until its own165-minute limit. Do not assert GitHub froze or Yahoo caused that timeout without logs.
+- Current workflow still contained broad collection at this checkpoint. A compact-only workflow split was not yet deployed.
+These facts are historical hints. Newer saved evidence may supersede them.
+
+MODELS AND AGENTS — CONTROL COST WITHOUT LOSING REVIEW
+Use no more than TWO workers at once, plus the controller. One worker is the default; use two only for independent bounded read/research/test tasks. No worker may spawn workers.
+
+Recommended allocation when these exact models are available:
+- Controller/integration reviewer: gpt-6.1-sol, medium reasoning. Use for scope decisions, accepting changes, coordinating checkpoints, and final correctness review. Keep its reads and replies short.
+- Export/schema extraction, code mapping, existing-source evidence checks, documentation updates, and narrowly defined diagnostic runs: gpt-6-luna, medium reasoning.
+- Small implementation changes with a clear contract and test: gpt-6-luna, high reasoning.
+- Escalate only a named hard problem such as amended SEC filing logic, share denominators, or a demonstrated concurrency defect to gpt-6.1-sol, high reasoning. Give it a small evidence packet, not the entire conversation.
+- Independent final review: one gpt-6.1-sol reviewer, medium reasoning, focused only on the final diff and acceptance evidence.
+Use supported reasoning levels and exposed model IDs. Do not invent model availability, price ratios, credit balances, or promise a token cap you cannot measure. Avoid defaulting every worker to the controller's expensive model.
+If the agent tool requires a fresh context to set model overrides, use fork_turns="none" with the named model/effort and a self-contained task packet. Do not copy the whole chat into every worker.
+If model overrides/agents are unavailable, disclose this in one line and use the same bounded tasks serially with the available model. Never claim a model was assigned when the tool did not confirm it.
+Use deterministic scripts for CSV comparison, joins, coverage statistics, and schema extraction rather than sending whole tables to a language model.
+
+ONE OWNER FOR EACH CHANGE
+Only one worker may edit code at a time unless isolated worktrees/branches have been verified. Workers never change schedules, integrate into main, or overwrite shared status files. The controller owns integration and durable status.
+Each implementation packet names its files and its single success condition. A worker cannot broaden the goal or touch unrelated accepted fields.
+
+TASK PACKET TEMPLATE
+Task ID:
+Goal in one sentence:
+Exact inputs and code/base commit:
+Allowed files and forbidden changes:
+Model and reasoning:
+Reference session/time and field definitions:
+Max runtime, requests and retries:
+Required diagnostic/check:
+Acceptance rule decided before inspecting results:
+Where to save result and partial result:
+Return: changed files, evidence, result, limitation, exact next action. At most300 words; full details belong in saved files.
+
+TIME LIMITS, PROGRESS, AND INTERRUPTIONS
+- Aim for each task to finish in5minutes. At5minutes save a checkpoint and split remaining work; maximum10minutes of task execution before returning a partial/blocked result. Do not spin through unbounded research.
+- Child sends meaningful progress/evidence at least every60seconds where tools allow. Controller gives Mike a one-line update every30–60seconds during active work: "Step3: checking news dates;6/10checked;2blocked; completed results saved."
+- A heartbeat is not proof of progress. Log completed rows/batches, bytes/files saved, or a real test phase separately.
+- Use process-level hard HTTP deadlines where an HTTP library can hang. Normal live probes:8–15seconds per request; at most60seconds per probe; no hidden retries. Follow vendor pacing. On429 honor the documented pause/Retry-After only if it fits the task budget; otherwise checkpoint and stop that source.
+- Test at most two new source candidates per gap per pass. At most two retries of a failed operation, and only after a specific corrective change. Repeating the same failed request is not progress.
+- Normal tool polling/waits should return within20seconds when supported. Never block in a multi-minute sleep. If a connector call has no timeout control, acknowledge that limitation; do not promise a chat-level watchdog can cancel it.
+- If a worker reports no real progress for180seconds, inspect once, then interrupt/mark stalled and recover saved work. Do not launch overlapping replacement workers while an earlier mutation might still be running.
+- Target compact daily collection under30minutes; first full compact workflow hard cap45minutes including setup/tests, with stage caps and real-progress supervision. Split expensive cold-cache catch-up into resumable passes. Do not retain the165-minute broad collector as the compact runner or enlarge timeouts to hide a problem.
+- Tests normally cap at5minutes; a required complete regression suite can have a separate documented10-minute budget. Run focused checks after small changes and the complete required suite at integration gates, not after every documentation edit.
+- Long GitHub work runs on GitHub with saved logs/artifacts. Chat does not need to stay active. Poll briefly, save run ID/status, and return a checkpoint if the chat cannot wait. A later RESUME first checks that exact run.
+- If a tool/session stops responding, the user may need a new chat. This cannot be prevented by wording. Recovery must depend on GitHub, not unsaved conversation state.
+
+DURABLE STATE — SAVE BEFORE THE FIRST LONG TASK AND AFTER EVERY TASK
+Create or reuse these files, keeping them short and authoritative:
+1. docs/SCREENER_GOAL.md: locked objective, raw reference URL, exact filters/columns, exclusions, output contract, reference date/time and hash, resolved conflicts. Change only for new explicit user direction.
+2. docs/SCREENER_STATE.json: current step/task, base code commit, completed task commits, latest output/date, running job ID/URL, last real progress UTC, blocked reason, exact next command. Preserve the goal's identity/hash.
+3. docs/SCREENER_FIELD_STATUS.csv: one row per exact requested field. Include status, deployed flag/code commit, source/date/definition, test evidence, benchmark/tolerance, coverage, exception, next action.
+4. docs/SCREENER_SOURCE_STATUS.csv: source, fields served, status, actual test cutoff/sample, requests/runtime, API result versus usable-data result, failure reason, deployed flag, limits, next action.
+5. docs/SCREENER_PROGRESS.jsonl or an existing append-only equivalent: one compact dated record per completed/blocked task, files/commit/run evidence, next action.
+6. docs/AI_SCREENER_HANDOFF.md: concise current summary pointing to the above. Keep useful prior history; do not repeatedly append entire conversations.
+Use existing equivalent documents when adequate; avoid duplicate competing status systems. Name the authoritative documents clearly.
+
+Field statuses:
+- COMPLETED_AND_TESTED: accepted definition/accuracy with actual evidence and deployed code; current availability/date separately shown.
+- COMPLETED_NEEDS_VALIDATION: code added; live population/accuracy not proved yet.
+- PARTLY_WORKING: some useful output, but coverage/definition/accuracy limitations.
+- STILL_EMPTY: no demonstrated useful values for the required sample; distinguish legitimate undefined values from source failure.
+Source statuses: WORKING; WORKING_WITH_LIMITS; POTENTIAL_USE; UNUSABLE_FOR_THIS_FIELD. Add API_OK_NOT_VERIFIED as an evidence note when applicable. A403, a quota limit, or an inactive key does not prove universal unusability; record the actual scope.
+Never mark a task completed unless its code/evidence and state are durably saved. Read back the saved checkpoint when needed to verify a remote save. Use one controller for writes and current-commit checks to prevent lost updates. If GitHub saving fails, keep a downloadable checkpoint and mark UNSAVED; do not say it is saved.
+Distinguish main code from a saved working branch. A successful branch test is not a deployed fix. Once a general fix passes its relevant checks and controller review, integrate it into main within existing authorization and record the actual commit. No accumulating "tested but never added" fixes.
+
+TASK TREE AND DEPENDENCIES
+T1 -> T2 -> T3 -> T4 -> T5 -> T6 -> T7.
+WithinT4, independent field groups may be investigated by two workers; integration stays serial. Run any node alone with its saved prerequisite evidence.
+
+STEP1 / T1 — RECOVER AND LOCK THE TARGET
+T1.1 Read the latest repository checkpoint and identify actual current code, results and unfinished changes. No restarting passed work.
+T1.2 Read the supplied Finviz CSV bytes: exact headers/order, ticker count, units, missing-value notation, duplicates, export timestamp/session and content hash. Never infer data date from filename alone. Preserve the original unchanged.
+If attachment is missing, ask Mike once to attach it. Continue independent recovery and pipeline mapping; leave exact schema/comparison blocked. Do not substitute a random older file or an inaccessible Elite page and claim it is current.
+T1.3 Lock raw link settings and resolve any repository differences. Specifically inspect the existing allow_missing_float policy: a missing float must not silently pass a Finviz float filter. Verify the reference's actual behavior. No new sectors, cap thresholds or strategy rules.
+T1.4 Save the goal, field list and one next task. User update: no more than five plain-language bullets.
+Acceptance: reference identity and settings saved; uncertainty is explicitly listed, not guessed.
+
+STEP2 / T2 — MAP WHAT ALREADY WORKS
+T2.1 Make one status row for every requested export field and existing essential news/insider field. Reuse valid prior comparisons and integration evidence.
+T2.2 Separate source accuracy, value availability, production connection, and date freshness. A populated value, passed unit test, or green skipped workflow is not proof of all four.
+T2.3 Identify code-only missing integrations and actual remaining gaps. Prioritize required filter fields, then news and insider transactions, then other required export fields. Move optional extras out of the critical path.
+Acceptance: a compact field/source inventory and ranked finite work queue saved; no broad source-catalog re-research.
+
+STEP3 / T3 — MAKE THE DAILY PATH SMALL AND INDEPENDENT
+T3.1 Trace current candidate discovery, history downloads, detail collection, and automatic scoring. Confirm the actual archive-union behavior instead of assuming the Yahoo prefilter reduces downloads.
+T3.2 Implement an explicit compact collection mode and dedicated workflow using the existing proven components. It generates a CSV and health report without archive sampling, broad historical capture, strategy scoring or AI prompt runs.
+T3.3 Discover likely qualifying stocks FIRST using supported provider screening/bulk lightweight metadata/cached listing data. Use cautious prefilter bounds so stale metadata does not hide new qualifiers; then apply the exact final filters with dated required inputs. No full detailed history for every listing. No arbitrary cap that drops possible matches. Save stage counts and exclusions.
+T3.4 Cache per-stock price history and slowly changing metadata; append missing sessions with a small overlap; bootstrap only needed histories. Refresh lightweight candidate discovery often enough to catch entrants. Save checkpoints after batches. Do not make a frozen membership list look like a complete daily screen.
+T3.5 Isolate compact/archive cache namespaces, outputs and concurrency. Pause/archive-only triggers for this phase once the compact workflow is valid; preserve code and old data. Record scheduling changes. If a necessary discovery source fails, label completeness unproved instead of silently publishing yesterday's candidates as today's complete screen.
+Acceptance: an actual bounded sample exercises the compact collector; detailed historical requests are scoped to potential candidates; existing accepted calculations survive; no scoring/archive prerequisite remains.
+
+STEP4 / T4 — CLOSE REQUIRED DATA GAPS IN SMALL GROUPS
+T4.1 Filter inputs and price/technical columns.
+T4.2 News links, headlines, dates, observed counts and necessary event flags.
+T4.3 Insider complete histories, amended filings, transaction inputs and the declared percentage basis.
+T4.4 Remaining reference fundamental/ownership/analyst fields, one small family at a time.
+For each group:
+1. Read only the relevant existing code/evidence. Preserve accepted definitions.
+2. Choose a representative fixed sample including missing cases and failure controls. Record cutoff, ticker/company identity and share/period scope. No ticker-specific repair.
+3. Run the actual adapter in GitHub with existing secure secret aliases where practical. Test same-stock, same-window candidates. Documentation or an installed package is not a live test.
+4. Decide field-specific tolerances before inspecting comparison results. Reuse accepted tolerances. Check sign, units, source dates and threshold decisions, not just a loosely similar number. Negative earnings ratios may legitimately be undefined. Source differences require a declared basis; do not invent blanket "close enough" percentages.
+5. If useful and accurate enough for the declared screening purpose, connect the general fix to the compact production path, run focused checks, review, integrate into main and update status. Do not leave it merely as a pilot script.
+6. If limited/failed, save exact evidence and classify scope; move to the next eligible gap. Do not loop indefinitely.
+News rules: preserve four-day reuse/expiry and cutoff guards. Verify actual issuer and original publication evidence; provider ticker tags/feed dates alone are insufficient under existing acceptance rules. Quote-page/school/sports names are not company stories. Keep blocked publisher checks distinct from failed APIs. Missing/partial news does not mean no news, and false event flags do not mean a risk was cleared. Do not force three stories or manufacture complete counts.
+Insider rules: distinguish transactions from filing dates, purchases/sales from grants, complete history from partial history, and aggregate holdings from the listed-share denominator. Preserve the declared estimate definition; do not label an estimate an exact Finviz equivalent. Incomplete required histories release missing values with reasons, not apparently verified zero totals.
+Keys: use existing newsdataio, marketauxcom, gnewsio and saved provider aliases without exposing values. GNews needs pacing and stronger company identity checks before enablement; Marketaux needs usable downstream verification, not another key test. Do not repeat completed activation/key tests without a changed reason. New paid subscriptions or credentials require Mike's decision; they do not block other work.
+Acceptance: every attempt has evidence/status; accepted fixes are connected and saved; unsupported values remain visibly unavailable.
+
+STEP5 / T5 — GENERATE AND COMPARE A REAL CSV
+T5.1 Run the compact collector after small-stage checks pass. Use the latest completed trading session unless a required field explicitly has a different documented session window. Save actual collection cutoff, code/config version and provider dates.
+T5.2 Produce the requested columns/names/order, mapped to the reference export. Preserve existing useful extra columns in an optional extended file or sidecar; do not delete them or overload the main CSV with internal diagnostics.
+T5.3 Compare with a date/time-aligned Finviz reference: ticker overlap, missing/extra stocks and reasons, field coverage, numerical differences under declared tolerances, stale inputs, signs/units and undefined values. A stale export supports schema/older accuracy checks; it cannot prove today's ticker equality. Do not wait indefinitely for a new reference: save the actual output and mark that comparison pending.
+Default quality targets, not permission to hide errors: at least95% same-session reference ticker recall where a comparable reference is available;100% published rows meet the declared filters using known required inputs; every requested column has an explicit status; news/insider completeness is never fabricated. Report actual measured results and explain discrepancies. A lower result remains partial, not silently accepted by weakening filters.
+T5.4 Validate no duplicate tickers, correct units/session, sufficient history for technical fields, no lookahead, correct missing values and no unsupported source-date substitution. When fewer stocks genuinely qualify, a small file is valid; an empty file caused by source failure is not a successful screen.
+Acceptance: a genuinely new CSV exists in GitHub, its run/result is linked, comparison and limitations are saved. Never call a skipped/reused/failed job a fresh successful collection.
+
+STEP6 / T6 — DAILY OPERATION AND FAILURE RECOVERY
+T6.1 Schedule ONE compact after-close run per trading session with an actual market-calendar gate. Use timezone-aware session checks and correct weekend/holiday behavior.
+T6.2 Make duplicate triggers idempotent; avoid publishing two different immutable files for one session. Do not reuse stale daily output as fresh. New runs must show progress, enforce stage/overall deadlines and save cache/partial evidence on failure.
+T6.3 Publish a plain success/partial/failure health record, row count, session, runtime and missing-field summary. Keep incomplete output separately labeled; it must not overwrite a valid immutable daily file. Source failure cannot cause an endless whole-job restart.
+T6.4 Preserve resumable cold-cache insider/history catch-up independently of daily deadlines. Retest the daily code after saved catch-up data is available.
+T6.5 Obtain one real new-session launch now and observe subsequent scheduled sessions without holding a chat open for days. Track three distinct-session runs for reliability; if later sessions have not occurred, mark reliability pending and provide RESUME instructions. Same-day reruns are not three sessions.
+Acceptance: daily mode works independently, outputs and failure records save correctly, the next real session is traceable. Reliability claims match the sessions actually observed.
+
+STEP7 / T7 — REVIEW AND FINAL HANDOFF
+T7.1 Independent reviewer checks the final diff/evidence only: scope lock, exact screen rules, no hidden archive/scoring prerequisite, actual live source checks, correct dates/missing values, safe caches, no ticker patches, no conflicting concurrent writers, and honest completion labels.
+T7.2 Fix specific review findings in bounded tasks; run the repository's required regression/frozen-file checks at the final integration gate.
+T7.3 Read back main's goal/state/workflow and latest output. Save final field/source tables and next action. Confirm which changes are on main versus a working branch.
+Deliver no more than a short table to Mike:
+Daily CSV: link/session/stock count.
+Working: required fields with accepted evidence.
+Partly working: coverage/definition limits.
+Missing: exact fields and reason.
+Automatic daily run: enabled/time/latest actual result.
+Next: one concrete task, or finished within the stated limits.
+Do not claim all requested fields work if news, insider percentages, ownership, or another required field is still blocked. Distinguish "daily file runs" from "every field complete" and "three sessions stable."
+
+PERSISTENCE AND AUTONOMY
+When Mike executes this prompt, proceed with normal repository reads, bounded source tests, reversible fixes, saves, integration of reviewed passing changes, and compact workflow setup under available authorization. Do not ask "should I continue?" after every task. Ask only for a missing attachment, a genuinely ambiguous target requirement, a new paid account/key, or required platform approval. Complete reviewable work before such an approval request. If blocked, advance independent tasks and report the exact dependency.
+Never silently substitute an easier goal. Save the exact restart instruction after every task.
+
+STARTING RESPONSE WHEN EXECUTED
+"Goal: one daily CSV matching your Finviz screen. I’m checking the saved checkpoint and your export. I’ll save each completed step to GitHub and keep updates short."
+Then execute the requested command. Keep explanations and logs out of Mike's replies unless needed to explain a blocker.
+
+SOURCES FOR THE PROMPT'S MODEL APPROACH
+Official guidance distinguishes GPT-6.1 Sol for demanding multi-step agents and GPT-6 Luna for narrowly scoped agents, and documents client-specific model controls:
+https://learn.chatgpt.com/docs/agent-configuration/subagents
+Model availability, reasoning options, costs and controls must be checked in the executing environment. The allocation above is a recommendation, not a promise every interface can enforce it.
+
+===================== END EXECUTION PROMPT =====================
