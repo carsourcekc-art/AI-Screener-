@@ -1,5 +1,11 @@
 # Continue here — October 13 Chicago / October 14 UTC
 
+## Mike's current priority — October 14
+
+Finish the compact daily Finviz-style screener first. The broad daily price/archive collection is now on hold as a development priority; it may remain a separate backtest job later. The current GitHub scheduled workflow still contains the broad collection, so this is a stated priority, not yet a deployed workflow split or pause. Next implementation work should define the compact screener's stable ticker list and run only its required prices, strategy fields, news, and insider inputs. Do not let archive/backtest work delay that deliverable or change frozen strategies without instruction.
+
+GNews was retested after email verification: its key is active and calls1–2 returned HTTP200, then call3 hit HTTP429. The three returned same-window links matched JOE by company name, but included unrelated St. Joe's school/sports material. Original publishers were not checked. Keep GNews disabled pending a better rate/query plan and publisher verification. Evidence: docs/evidence/gnews_activation_retest_2026-10-14.json.
+
 ## Applied and tested
 
 NewsData company-query discovery and Alpaca batched news are now connected to the daily evening rolling news stage on main. Applied merge:4c6ac81a3da379b1fca21c5294db130535fd25ed, change request12. Main files were read back after merge. Existing Yahoo fallback, four-day expiry, original publisher URL/date verification, accepted fields, immutable snapshots and all eight frozen prompt files remain.
@@ -14,8 +20,8 @@ NewsData used7successful company-query requests; Alpaca1successful request. News
 - NewsData and Alpaca are enabled. Each actual HTTP hop uses the existing8-second hard process wall limit, shared request budget, per-host failure stop and pacing. Each provider batch saves partial discovery/report files and emits actual progress. Daily caps are20NewsData calls and8Alpaca calls; the existing overall news-stage ceiling remains480seconds/1200requests. These are limits, not a promise of whole-universe coverage.
 - Source discoveries enter the existing observed-link ledger. Only independently verified original publisher dates/identity can populate headlines. Provider tags alone do not establish identity; feed/API dates do not replace publisher date checks. Existing headlines still permit fresh discovery and expire after4days.
 - Standard page-request headers were live tested; per-host circuit isolation allowed Benzinga verification after GuruFocus blocked access.
-- GNews is not enabled:the actual API says account email verification is required. Mike needs to activate the existing account at https://gnews.io/dashboard. No new key is required by the current evidence.
-- Marketaux is not enabled:the key and six live API calls worked, but its sampled GuruFocus original pages blocked verification with403responses. Preserve it as a tested potential backup, not a failed-key claim.
+- GNews is not enabled in production. After email verification the API returned two HTTP200 responses and then rate-limited the third with HTTP429; the only company-name match was noisy and publisher verification was not tested. See the isolated evidence above.
+- Marketaux is not enabled:the key and six live API calls worked, but its sampled GuruFocus original pages blocked verification with403responses. This means the API found candidate stories but the downstream publisher-page check could not confirm them; it is not evidence the API key failed.
 
 ## Daily failure repairs and remaining problem
 
@@ -23,7 +29,7 @@ Run38490104512 made steady price-batch progress but exhausted the165-minute coll
 
 Run38491676240 never collected:the progress-file test had a0.2-second synthetic stall limit and failed on the hosted runner. It now permits1second startup/progress tolerance while running1.5seconds, so file updates are still needed to avoid stalling. Full GitHub tests passed after this fix. Production180-second stall protection was not relaxed.
 
-**Next task:repair daily price collection throughput.** Inspect actual Yahoo request counts, history batch size, cache coverage and request spacing. Keep broad required prices/volume, source-date guards and accepted fields. Do not merely extend the165-minute limit or claim a green skipped run produced a new snapshot. A genuinely new full evening file and three distinct-session reliability checks remain pending. Insider LYTS amendment/percentage work remains pending and was not changed here.
+The broad price-collection throughput investigation is deferred behind the compact daily screener. Keep its history and evidence; do not increase the deadline simply to force completion. A genuinely new full evening file and three distinct-session reliability checks remain pending. Insider LYTS amendment/percentage work remains pending and was not changed here.
 
 New main workflows started after applying the code. Their displayed running state alone is not evidence of progress or a completed snapshot. This chat does not need to remain active for GitHub jobs to finish.
 
@@ -35,5 +41,6 @@ New main workflows started after applying the code. Their displayed running stat
 - docs/evidence/newsdata_full_discovery_2026-10-14.json:corrected30-stock NewsData discovery.
 - docs/evidence/news_provider_combined_discovery_2026-10-14.json:combined same-window discovery.
 - docs/evidence/news_publisher_header_retest_2026-10-14.json and newsdata_publisher_sample_2026-10-14.json:bounded original-page tests and limitations.
+- docs/evidence/gnews_activation_retest_2026-10-14.json:GNews activation/rate-limit retest.
 - docs/RECOVERY_CHECKPOINT_2026-10-13.md:recovered chat stopping point.
 - Older source inventory, accepted-field locks and insider evidence remain in docs/CONTINUATION_BACKUP_2026-10-13.txt and prior reports. Do not restart completed inventory.
