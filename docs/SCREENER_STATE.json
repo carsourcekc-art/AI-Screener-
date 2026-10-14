@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "T5: fresh collection after graceful news-stage budget fix",
+  "current_task": "T5: validate fresh compact collection using bounded news HTTP deadlines",
   "completed_tasks": [
     "T1",
     "T2"
@@ -15,14 +15,16 @@
     "T6_T7_guards": "0a8fcc0acb8451aebd37b25e574d7eb0a4388cfa",
     "T5_news_budget_fix": "ea653e8a5243cb50921b219d0f0e6ccd4ed6a0ee",
     "T5_news_budget_test": "da55715948074f3cc122351276ad981eac843f56",
-    "T5_workflow_trigger": "bbb225b3d3480c99823c016d9f79bec447e67716"
+    "T5_workflow_trigger": "bbb225b3d3480c99823c016d9f79bec447e67716",
+    "T5_news_http_deadline_fix": "9e691cf5172e281dc2754ca7f8773b6eeaf35422",
+    "T5_news_http_deadline_test": "8cf18a629b3b9a8149d7367ade8586d3f85ce99d"
   },
   "latest_output": null,
   "running_job": {
     "id": "38547268268",
     "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38547268268",
-    "status": "COLLECTION_IN_PROGRESS",
-    "observed_utc": "2026-10-14T10:09:25Z"
+    "status": "IN_PROGRESS_OLD_CODE_NEWS_BUDGET_FIX",
+    "observed_utc": "2026-10-14T10:14:00Z"
   },
   "last_real_progress_utc": "2026-10-14T10:09:25Z",
   "blocked": [
@@ -31,8 +33,8 @@
     "Three distinct-session reliability remains pending",
     "Actual new compact CSV and fresh-run coverage pending"
   ],
-  "next_command": "RESUME: inspect run 38547268268 and outputs/compact/latest_attempt.json. Validate whether it finished the news pass, reached later stages, and published a CSV with health/schema/filter/coverage evidence. If failed, diagnose the named stage and use saved cache/cursor; do not repeat unchanged code. Only enable compact schedule after a valid actual CSV.",
-  "status": "COLLECTION_RUNNING",
+  "next_command": "Resume: inspect 38547268268; do not cancel. Then inspect queued corrected run 38548113200 and validate actual CSV, health/schema/filter/coverage. Schedule compact only after valid actual CSV.",
+  "status": "OLD_COLLECTION_IN_PROGRESS_CORRECTED_RUN_QUEUED",
   "implementation_commit": "eedc1df8eb58080294e4381a35c686dd4709c978",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -40,7 +42,7 @@
     "latest_full_gitHub_check": "Run 38540615867 required regression and frozen-file workflow step completed successfully; exact counts await saved completed log. Collector in progress.",
     "independent_progress_fix": "No must-fix issue found in primary-onlydelivery/10-rowcachecheckpoints;14localtests13pass1calendar skip",
     "deferred_details_preservation": "Original per-field retrieval dates retained; <=7daycachedvalues reused, expired/undated priorvalues stored separately. Core refresh cannot resetestimateage; actualmethod anddate-retentiontests pass.",
-    "latest_independent": "Scoped final review: stage boundary and finally restoration fixed; no remaining must-fix found. New live progression/publication still unverified.",
+    "latest_independent": "Reviewer caught and test clock corrected; HTTP layers now receive only remaining soft budget (deterministic expected client 417s, source 414s). Corrected test and compact run queued; reviewer verifying current main.",
     "latest_full_github_check": "Run 38547268268: required regression/frozen checks including graceful partial-news test passed; fresh compact collection started."
   },
   "attempted_tasks": [
@@ -94,5 +96,10 @@
     "result": "FAILED_NO_CSV_FUNDAMENTAL_STAGE_BUDGET",
     "saved_cache_key": "compact-data-Linux-38535466699-1",
     "limits": "Completed-row checkpoint includes errors; it is not a count of fully verified stocks."
+  },
+  "queued_job": {
+    "id": "38548113200",
+    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38548113200",
+    "status": "QUEUED_CORRECTED_HTTP_DEADLINES_AND_TEST"
   }
 }
