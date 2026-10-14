@@ -82,7 +82,7 @@ def test_production_http_layers_receive_only_remaining_soft_budget(tmp_path, mon
         def items_for(self, *_args):
             return FakeObserved()
 
-    ticks = iter([10.0, 13.0, 13.0])
+    ticks = iter([10.0, 13.0, 16.0, 17.0])
     monkeypatch.setattr(keyless_fields.time, "monotonic", lambda: next(ticks))
     monkeypatch.setattr(keyless_fields, "BoundedHttpClient", ConstructedClient)
     monkeypatch.setattr(keyless_fields, "RollingNewsSources", ConstructedSource)
