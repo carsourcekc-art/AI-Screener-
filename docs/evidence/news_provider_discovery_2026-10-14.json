@@ -1,0 +1,536 @@
+{
+  "scope": "isolated discovery test; no production snapshot or independently verified publisher coverage",
+  "window_start_utc": "2026-10-10T03:25:17.213287+00:00",
+  "window_end_utc": "2026-10-14T03:25:17.213287+00:00",
+  "tickers": [
+    "GRC",
+    "NGVT",
+    "JOE",
+    "VIR",
+    "STGW",
+    "UNFI",
+    "SHOO",
+    "LYTS",
+    "SBH",
+    "INSP",
+    "SYNA",
+    "EGBN",
+    "BATRK",
+    "ITGR",
+    "EIG",
+    "FLGT",
+    "AMSC",
+    "CRVL",
+    "COYA",
+    "MTN",
+    "CRNC",
+    "AMPH",
+    "HIPO",
+    "SBC",
+    "SIBN",
+    "BFAM",
+    "DOCS",
+    "SVC",
+    "SEZL",
+    "PCRX"
+  ],
+  "limits": {
+    "per_request_seconds": 8,
+    "total_seconds": 200,
+    "requests_per_provider": 6,
+    "alpaca_requests": 1,
+    "retries": 0
+  },
+  "limitations": [
+    "Provider dates and ticker tags are not independent publisher verification.",
+    "First-page capped retrieval does not prove complete coverage or a checked-zero company.",
+    "NewsData latest market endpoint may expose less than the full four-day window; free delays may apply.",
+    "Alpaca result here is a single-page discovery baseline."
+  ],
+  "providers": {
+    "marketaux": {
+      "credential_available": true,
+      "status": "discovery_completed",
+      "calls": [
+        {
+          "http": 200,
+          "seconds": 0.468,
+          "requested_tickers": [
+            "GRC",
+            "NGVT",
+            "JOE",
+            "VIR",
+            "STGW"
+          ],
+          "returned": 2,
+          "has_more": false
+        },
+        {
+          "http": 200,
+          "seconds": 0.406,
+          "requested_tickers": [
+            "UNFI",
+            "SHOO",
+            "LYTS",
+            "SBH",
+            "INSP"
+          ],
+          "returned": 1,
+          "has_more": false
+        },
+        {
+          "http": 200,
+          "seconds": 1.016,
+          "requested_tickers": [
+            "SYNA",
+            "EGBN",
+            "BATRK",
+            "ITGR",
+            "EIG"
+          ],
+          "returned": 0,
+          "has_more": false
+        },
+        {
+          "http": 200,
+          "seconds": 0.904,
+          "requested_tickers": [
+            "FLGT",
+            "AMSC",
+            "CRVL",
+            "COYA",
+            "MTN"
+          ],
+          "returned": 3,
+          "has_more": false
+        },
+        {
+          "http": 200,
+          "seconds": 0.446,
+          "requested_tickers": [
+            "CRNC",
+            "AMPH",
+            "HIPO",
+            "SBC",
+            "SIBN"
+          ],
+          "returned": 2,
+          "has_more": false
+        },
+        {
+          "http": 200,
+          "seconds": 0.419,
+          "requested_tickers": [
+            "BFAM",
+            "DOCS",
+            "SVC",
+            "SEZL",
+            "PCRX"
+          ],
+          "returned": 3,
+          "has_more": false
+        }
+      ],
+      "articles": [
+        {
+          "title": "St. Joe Company (JOE) Hospitality and Commercial Properties Fully Operational Amid Recovery Efforts",
+          "url": "https://www.gurufocus.com/news/9120019/st-joe-company-joe-hospitality-and-commercial-properties-fully-operational-amid-recovery-efforts",
+          "provider_publication_time": "2026-10-12T22:57:21.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "JOE"
+          ],
+          "identity_screened_tickers": [
+            "JOE"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "The St. Joe Company (JOE) Reports Post-Hurricane Isaias Recovery Progress in Northwest Florida",
+          "url": "https://www.gurufocus.com/news/9119941/the-st-joe-company-joe-reports-posthurricane-isaias-recovery-progress-in-northwest-florida",
+          "provider_publication_time": "2026-10-12T22:25:23.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "JOE"
+          ],
+          "identity_screened_tickers": [
+            "JOE"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Inspire Medical Systems Inc (INSP) Shares Surge 3.8% -- What GF Score of 64 Tells Investors",
+          "url": "https://www.gurufocus.com/news/9120150/inspire-medical-systems-inc-insp-shares-surge-38-what-gf-score-of-64-tells-investors",
+          "provider_publication_time": "2026-10-13T00:29:11.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "INSP"
+          ],
+          "identity_screened_tickers": [
+            "INSP"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Vail Resorts Inc (MTN) Stock Up 3.8% and Still Undervalued -- GF Score: 75/100",
+          "url": "https://www.gurufocus.com/news/9121914/vail-resorts-inc-mtn-stock-up-38-and-still-undervalued-gf-score-75100",
+          "provider_publication_time": "2026-10-13T23:16:47.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "MTN"
+          ],
+          "identity_screened_tickers": [
+            "MTN"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "MTN Initiated Coverage by Ladenburg Thalmann -- Rating Set to Buy",
+          "url": "https://www.gurufocus.com/news/9121723/mtn-initiated-coverage-by-ladenburg-thalmann-rating-set-to-buy",
+          "provider_publication_time": "2026-10-13T22:00:35.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "MTN"
+          ],
+          "identity_screened_tickers": [
+            "MTN"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "MTN Maintained by Stifel -- Price Target Raised to $172",
+          "url": "https://www.gurufocus.com/news/9119034/mtn-maintained-by-stifel-price-target-raised-to-172",
+          "provider_publication_time": "2026-10-12T13:00:46.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "MTN"
+          ],
+          "identity_screened_tickers": [
+            "MTN"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Hippo Holdings (HIPO) CEO Richard Mccathron Sells 5,000 Shares",
+          "url": "https://www.gurufocus.com/news/9121897/hippo-holdings-hipo-ceo-richard-mccathron-sells-5000-shares",
+          "provider_publication_time": "2026-10-13T23:04:01.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "HIPO"
+          ],
+          "identity_screened_tickers": [
+            "HIPO"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Is SI-BONE Inc (SIBN) Overvalued After 3.8% Rally? GF Value Says Overvalued",
+          "url": "https://www.gurufocus.com/news/9120211/is-sibone-inc-sibn-overvalued-after-38-rally-gf-value-says-overvalued",
+          "provider_publication_time": "2026-10-13T01:03:31.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "SIBN"
+          ],
+          "identity_screened_tickers": [
+            "SIBN"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "BFAM Maintained by Morgan Stanley -- Price Target Lowered to $64.00",
+          "url": "https://www.gurufocus.com/news/9121323/bfam-maintained-by-morgan-stanley-price-target-lowered-to-6400",
+          "provider_publication_time": "2026-10-13T17:39:27.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "BFAM"
+          ],
+          "identity_screened_tickers": [
+            "BFAM"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Service Properties Trust (SVC) Faces $2 Billion Hospitality Asset Bid Amid Share Price Drop",
+          "url": "https://www.gurufocus.com/news/9119537/service-properties-trust-svc-faces-2-billion-hospitality-asset-bid-amid-share-price-drop",
+          "provider_publication_time": "2026-10-12T17:50:23.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "SVC"
+          ],
+          "identity_screened_tickers": [
+            "SVC"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "AM Best Revises Outlooks to Negative for Apex Insurance Risk Retention Group Inc.",
+          "url": "https://news.ambest.com/newscontent.aspx?AltSrc=23&RefNum=277981",
+          "provider_publication_time": "2026-10-12T11:34:13.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "BFAM"
+          ],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        }
+      ],
+      "covered_tickers": [
+        "BFAM",
+        "HIPO",
+        "INSP",
+        "JOE",
+        "MTN",
+        "SIBN",
+        "SVC"
+      ],
+      "eligible_unique_urls": 10
+    },
+    "newsdata": {
+      "credential_available": true,
+      "status": "http_error",
+      "calls": [
+        {
+          "http": 422,
+          "error": "http_error",
+          "error_code": null,
+          "seconds": 0.387,
+          "requested_tickers": [
+            "GRC",
+            "NGVT",
+            "JOE",
+            "VIR",
+            "STGW"
+          ],
+          "returned": 0,
+          "has_more": false
+        }
+      ],
+      "articles": [],
+      "covered_tickers": [],
+      "eligible_unique_urls": 0
+    },
+    "gnews": {
+      "credential_available": true,
+      "status": "http_error",
+      "calls": [
+        {
+          "http": 403,
+          "error": "http_error",
+          "error_code": null,
+          "seconds": 0.314,
+          "requested_tickers": [
+            "GRC",
+            "NGVT",
+            "JOE",
+            "VIR",
+            "STGW"
+          ],
+          "returned": 0,
+          "has_more": false
+        }
+      ],
+      "articles": [],
+      "covered_tickers": [],
+      "eligible_unique_urls": 0
+    },
+    "alpaca": {
+      "credential_available": true,
+      "status": "discovery_completed",
+      "calls": [
+        {
+          "http": 200,
+          "seconds": 0.302,
+          "requested_tickers": [
+            "GRC",
+            "NGVT",
+            "JOE",
+            "VIR",
+            "STGW",
+            "UNFI",
+            "SHOO",
+            "LYTS",
+            "SBH",
+            "INSP",
+            "SYNA",
+            "EGBN",
+            "BATRK",
+            "ITGR",
+            "EIG",
+            "FLGT",
+            "AMSC",
+            "CRVL",
+            "COYA",
+            "MTN",
+            "CRNC",
+            "AMPH",
+            "HIPO",
+            "SBC",
+            "SIBN",
+            "BFAM",
+            "DOCS",
+            "SVC",
+            "SEZL",
+            "PCRX"
+          ],
+          "returned": 9,
+          "has_more": false
+        }
+      ],
+      "articles": [
+        {
+          "title": "Cirrus Logic Confirms Past Acquisition Proposals For Synaptics, Says It Is No Longer Pursuing A Deal",
+          "url": "https://www.benzinga.com/news/26/10/62341825/cirrus-logic-confirms-past-acquisition-proposals-synaptics-says-it-no-longer-pursuing-deal",
+          "provider_publication_time": "2026-10-13T21:03:16Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "SYNA"
+          ],
+          "identity_screened_tickers": [
+            "SYNA"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Morgan Stanley Maintains Underweight on Bright Horizons Family, Lowers Price Target to $64",
+          "url": "https://www.benzinga.com/news/26/10/62331318/morgan-stanley-maintains-underweight-bright-horizons-family-lowers-price-target-64",
+          "provider_publication_time": "2026-10-13T16:01:04Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "BFAM"
+          ],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Doximity Reports Q1 2027 Results: Full Earnings Call Transcript",
+          "url": "https://www.benzinga.com/news/26/10/62315483/doximity-reports-q1-2027-results-full-earnings-call-transcript",
+          "provider_publication_time": "2026-10-13T08:49:19Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "DOCS"
+          ],
+          "identity_screened_tickers": [
+            "DOCS"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Doximity Extends 13-Year Partnership With US News & World Report To Power Doctor Finder, Patient Connect And Best Hospitals Rankings Data",
+          "url": "https://www.benzinga.com/quote/DOCS",
+          "provider_publication_time": "2026-10-13T06:04:01Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "DOCS"
+          ],
+          "identity_screened_tickers": [
+            "DOCS"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Dow Gains Over 200 Points; Chipotle Shares Move Lower",
+          "url": "https://www.benzinga.com/markets/market-summary/26/10/62304414/dow-gains-over-200-points-chipotle-shares-move-lower",
+          "provider_publication_time": "2026-10-12T16:05:07Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "SVC"
+          ],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Full Transcript: Cerence Q3 2026 Earnings Call",
+          "url": "https://www.benzinga.com/news/26/10/62298013/full-transcript-cerence-q3-2026-earnings-call",
+          "provider_publication_time": "2026-10-12T13:22:52Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "CRNC"
+          ],
+          "identity_screened_tickers": [
+            "CRNC"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Amazon To $310? Here Are 10 Top Analyst Forecasts For Monday",
+          "url": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/10/62296341/amazon-to-310-here-are-10-top-analyst-forecasts-for-monday",
+          "provider_publication_time": "2026-10-12T12:19:24Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "MTN"
+          ],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Stifel Maintains Buy on Vail Resorts, Raises Price Target to $172",
+          "url": "https://www.benzinga.com/news/26/10/62294798/stifel-maintains-buy-vail-resorts-raises-price-target-172",
+          "provider_publication_time": "2026-10-12T11:22:16Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "MTN"
+          ],
+          "identity_screened_tickers": [
+            "MTN"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Reported Friday, Service Properties Trust Confirms Unsolicited $2.0B Cash Proposal From TKO To Acquire Its Hospitality Portfolio, Says Board Will Review",
+          "url": "https://www.benzinga.com/quote/SVC",
+          "provider_publication_time": "2026-10-12T08:25:52Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "SVC"
+          ],
+          "identity_screened_tickers": [
+            "SVC"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        }
+      ],
+      "covered_tickers": [
+        "CRNC",
+        "DOCS",
+        "MTN",
+        "SVC",
+        "SYNA"
+      ],
+      "eligible_unique_urls": 6
+    }
+  },
+  "seconds": 8.188,
+  "combined_covered_tickers": [
+    "BFAM",
+    "CRNC",
+    "DOCS",
+    "HIPO",
+    "INSP",
+    "JOE",
+    "MTN",
+    "SIBN",
+    "SVC",
+    "SYNA"
+  ],
+  "completed": true
+}
