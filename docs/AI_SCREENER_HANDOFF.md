@@ -1,3 +1,7 @@
+# Current verified live checkpoint — October14,2026
+
+Corrected compactrun38533377234 haspassedGitHubregression/frozenchecks andiscurrentlycollecting. Do not claim completeCSV yet. Main520e2c6782a5091ba29e75dcf497abe323b20500 alsoincludes initialhealthpushrace retry. Firstliveevidence:3524sourcequotes/3504price rows/554detailcandidates saved, thenfundamentalwait-allreporting defect; thatdefect and10-rowcachecheckpointing are fixed. Broadcombinedcronpaused; compactdailycronnotyetenabled. Allsourcekeys, accepteddefinitions, referencebytes and8frozenprompts preserved. ReadSCREENER_STATE.json andexactrun/latest_attempt before launchinganythingnew.
+
 # Latest schedule/state correction — October14,2026
 
 Broadcombineddailycronis nowpaused forcompactCSVphase; manual/pushworkflows andallhistory preserved. Compactdailycronnotyetenabled. Primary-onlyfundfuture delivery/cachecheckpointfix is saved6b9bb63752bc5f283231637f97a59ffae8b1d9a2. Oldevent38531583025 rerunfailedat sharedhealthrebase; newworkflowrefreshesmain beforewritesand recordsactualcheckout. ReadSCREENER_STATE.json andSCREENER_SCHEDULE_CHANGES.md; noCSV acceptedyet.

@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "T5 latest-source live verification pending",
+  "current_task": "T5 corrected live collection running",
   "completed_tasks": [
     "T1",
     "T2"
@@ -15,17 +15,26 @@
     "T6_T7_guards": "0a8fcc0acb8451aebd37b25e574d7eb0a4388cfa"
   },
   "latest_output": null,
-  "running_job": null,
-  "last_real_progress_utc": "2026-10-14T08:13:05.591955+00:00",
+  "running_job": {
+    "id": "38533377234",
+    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38533377234",
+    "job_id": 115750304097,
+    "status": "COLLECTION_RUNNING",
+    "event_commit": "243a09c467522a62251b4d6d47e20f726629cd2e",
+    "regression_and_frozen_checks": "PASSED",
+    "last_observed_utc": "2026-10-14T08:22:44.973118+00:00",
+    "limit": "45min workflow/29min collector/stage hardcaps; cache/evidence/health alwayssaved"
+  },
+  "last_real_progress_utc": "2026-10-14T08:22:44.973118+00:00",
   "blocked": [
     "Aligned Finviz export session unverified",
     "Lifetime all-time ranges and exact ownership transaction change incompatible with existing estimates",
     "Fresh compact source coverage/runtime and full regression pending",
     "Three distinct sessions have not been observed"
   ],
-  "next_command": "RESUME: inspectnewestfresh CompactDailyScreener run/latest_attempt. Sourceprogressfix6b andlaunchrace retryare onmain. Prior38533156290 failedbeforecollectionduepushrace; old38531583025 rerunfailedbeforecollectionduerebaseconflict. Requireactualfresh-code regression/liveCSV. Allsourcepricecache/evidence retained; broadcronpaused; compactcronpendingvalidCSV.",
-  "status": "CORRECTED_LAUNCH_RACE_RETEST_PENDING",
-  "implementation_commit": "6b9bb63752bc5f283231637f97a59ffae8b1d9a2",
+  "next_command": "RESUME: inspectactual38533377234 result andnewestlatest_attempt first. Currentprimary-onlysourcefix passedGitHubchecks andiscollecting; newerstartupretry520mayhaveanotherqueuedrun. Useactualcollectionproof, field/sourcecoverage and72columnschema. Preservecachedprices/fundamentals andimmutableoutputs. Ifvalidlatest-code CSV, enableone compactafterclose schedule. Broadcronalreadypaused. Three-session reliability andalignedreferencecomparison remainpending.",
+  "status": "LIVE_COLLECTION_RUNNING_NO_ACCEPTED_CSV",
+  "implementation_commit": "520e2c6782a5091ba29e75dcf497abe323b20500",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
     "local_tests": "14tests:13pass/1calendar-dependency skip",
