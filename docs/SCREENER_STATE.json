@@ -9,7 +9,10 @@
   ],
   "completed_task_commits": {
     "T1": "6f88f71ceda02b5fbeb864303e2dfe91e75399cb",
-    "T2": "ec8c97f3b1b4c09205ce2525a1905e8298e40ea7"
+    "T2": "ec8c97f3b1b4c09205ce2525a1905e8298e40ea7",
+    "T3_implementation": "65178fb1921f95d29253d86d2a6ae78fbcdb44bb",
+    "T4_integration": "d6ff44f46bc3ed7ef29d7602d8f8ea9c2d67e490",
+    "T6_T7_guards": "0a8fcc0acb8451aebd37b25e574d7eb0a4388cfa"
   },
   "latest_output": null,
   "running_job": {
@@ -17,16 +20,29 @@
     "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38529942709",
     "status": "COLLECTION_RUNNING",
     "code_commit": "21eb21f3214ae42737af2d4315e7a5fb9fd463e8",
-    "regression": "passed full required suite and frozen check; exact counts await saved log"
+    "regression": "passed full required suite and frozen check; exact counts await saved log",
+    "last_observed_utc": "2026-10-14T07:55:39.990512+00:00"
   },
-  "last_real_progress_utc": "2026-10-14T07:50:17.489469+00:00",
+  "last_real_progress_utc": "2026-10-14T07:55:39.990512+00:00",
   "blocked": [
     "Aligned Finviz export session unverified",
     "Lifetime all-time ranges and exact ownership transaction change incompatible with existing estimates",
     "Fresh compact source coverage/runtime and full regression pending",
     "Three distinct sessions have not been observed"
   ],
-  "next_command": "RESUME: inspect38529942709 result and latest_attempt.json. NewerT4/T6 reviewfixes require queued latest-code validation. Enablecompactcron and removelegacy schedule only aftervalidlive compact output. Three-session reliability remains pending.",
+  "next_command": "RESUME: inspect38529942709 and newest outputs/compact/latest_attempt.json. Follow queued latest-code run first; inspect exact live failure/CSV before any new patch. If validlatest-code CSV: verifyknown filters/schema/coverage, then enablecompact afterclose cron and removelegacy schedule. Keep immutableoutputs/cache/frozenprompts. Three distinctsessions remain pending.",
   "status": "LIVE_VERIFICATION_PENDING",
-  "implementation_commit": "65178fb1921f95d29253d86d2a6ae78fbcdb44bb"
+  "implementation_commit": "0a8fcc0acb8451aebd37b25e574d7eb0a4388cfa",
+  "review": {
+    "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
+    "local_tests": "13tests:12pass/1calendar-dependency skip",
+    "latest_full_gitHub_check": "21eb21f3214ae42737af2d4315e7a5fb9fd463e8 fullregression/frozen checks pass; newercode checks pending"
+  },
+  "attempted_tasks": [
+    "T3 compact implementation/live launch",
+    "T4required field integrations/explicitgaps",
+    "T5actual output/comparison launch",
+    "T6recovery guards and calendar fixture",
+    "T7independent review"
+  ]
 }

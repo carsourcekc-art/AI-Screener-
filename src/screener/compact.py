@@ -173,9 +173,30 @@ def coverage(frame):
 def comparison(frame, reference_path, reference):
     old = pd.read_csv(reference_path, keep_default_na=False)
     a, b = set(old["Ticker"]), set(frame["Ticker"])
+    numeric = {}
+    common = sorted(a & b)
+    left, right = old.set_index("Ticker"), frame.set_index("Ticker")
+    for field in reference["columns"]:
+        if field in {"Ticker", "No."}:
+            continue
+        def values(source):
+            raw = source.loc[common, field].astype(str)
+            valid = raw.str.fullmatch(r"-?\d+(?:\.\d+)?%?")
+            return pd.to_numeric(raw.where(valid).str.rstrip("%"), errors="coerce")
+        x, y = values(left), values(right)
+        paired = x.notna() & y.notna()
+        if not paired.any():
+            continue
+        delta = (x[paired]-y[paired]).abs()
+        numeric[field] = {"paired_rows": int(paired.sum()),
+                          "median_absolute_difference": float(delta.median()),
+                          "max_absolute_difference": float(delta.max()),
+                          "sign_disagreements": int(((x[paired] < 0) != (y[paired] < 0)).sum()),
+                          "acceptance": "UNALIGNED_OBSERVATION_ONLY; reuse field-specific accepted tolerances after date alignment"}
     return {"reference_session": reference.get("session"), "reference_session_verified": False,
             "same_session_accuracy_verdict": "PENDING_DATE_ALIGNMENT",
             "observed_overlap": len(a & b), "reference_count": len(a),
             "output_count": len(b), "observed_recall_unaligned": len(a & b)/len(a) if a else None,
             "reference_only": sorted(a-b), "output_only": sorted(b-a),
+            "numerical_observations": numeric,
             "note": "Schema comparison is valid; unverified reference date prevents ticker/number accuracy acceptance."}

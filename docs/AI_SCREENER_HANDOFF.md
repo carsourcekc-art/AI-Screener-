@@ -1,3 +1,9 @@
+# Compact Finviz build checkpoint — October 14, 2026
+
+Authoritative goal/state: docs/SCREENER_GOAL.md and docs/SCREENER_STATE.json. Supplied reference preserved unchanged:334unique stocks/72columns; export sessionunverified. T1target and T2field/sourceinventory completed. Compact mode, independent runner/workflow, known-float/USA final guards, exactunits/schema, isolated resumablecache and atomic immutablepublication are implemented on main. No archive/scoring prerequisite or static membership cap. Existing accepted fields/frozenstrategies/snapshots preserved.
+
+Full GitHub regression/frozen check passed21eb21f3214ae42737af2d4315e7a5fb9fd463e8. First live38529942709 is stillcollecting; newerreview fixes need its queuedlatest-code check. No newCSV or scheduletransition claimed yet. Current13localcontracts:12pass/1calendar-dependency skip. Read SCREENER_REVIEW.md, T4_REQUIRED_FIELDS.md, COMPACT_OPERATION.md and the field/source statusCSV files for limits. Lifetime high/low, exactinsider/institutional ownership-change inputs remain missing; news/insider/ownership remain partial. Next:inspect exactsavedlive run/result, validate actualCSV, then enableonecompactafterclose schedule and removethelegacy schedule. Three distinctsessions pending untiltheyoccur.
+
 # Current priority and applied news checkpoint — October 14 UTC / October 13 Chicago
 
 Mike's current goal is a compact daily Finviz-style screener. Broad daily archive collection is on hold as a development priority and may become a separate backtest job later. The current scheduled workflow still contains broad collection; no workflow split or pause is deployed yet. Read docs/CONTINUE_HERE_2026-10-14.md for details.
@@ -345,4 +351,5 @@ Next additions: Maximum Drawdown (20D), (63D), (126D) using existing daily close
 
 
 Post-save verification: implementation fd219ee30328cbbcaba7c31b74adc3844c6f7cd3 is applied on main. Daily Automated Screener [37775072767](https://github.com/thedukeryan/AI-Screener-/actions/runs/37775072767) and Quick Enrichment Verification [37775072660](https://github.com/thedukeryan/AI-Screener-/actions/runs/37775072660) both succeeded. Daily logs confirm 210 tests and 22 subtests passed in 8.88 seconds, eight frozen prompts verified, and immutable Oct7 evening snapshot skipped. Eight changed/new files read back exactly. These checks establish code/integration, not next-session live population or broad numeric acceptance.
+
 
