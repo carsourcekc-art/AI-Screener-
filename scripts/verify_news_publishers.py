@@ -37,7 +37,17 @@ def main():
                 item['tickers'] = sorted(set(item['tickers'] + row['identity_screened_tickers']))
     # A blocked publisher must not suppress checks at unrelated publishers.
     client = BoundedHttpClient(request_limit=32, deadline_seconds=150, timeout_seconds=8, min_interval_seconds=.2, failure_threshold=3, max_body_bytes=2_000_000)
-    for item in list(pending.values())[:16]:
+    # Spread bounded checks across issuers rather than spend the entire budget
+    # on repeated stories for the first few companies.
+    remaining = list(pending.values())
+    selected, represented = [], set()
+    while remaining and len(selected) < 16:
+        item = max(remaining, key=lambda x: len(set(x['tickers']) - represented))
+        selected.append(item)
+        represented.update(item['tickers'])
+        remaining.remove(item)
+    report['unselected_unique_urls'] = len(remaining)
+    for item in selected:
         record = item | {'verified': False, 'reason': '', 'stories': []}
         try:
             response = client.get(item['url'], timeout=8, allow_redirects=True, headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/132.0.0.0 Safari/537.36', 'Accept': 'text/html,application/xhtml+xml'})
