@@ -1,0 +1,67 @@
+import json
+import pandas as pd
+
+import collectors.keyless_fields as keyless_fields
+
+
+class FakeClock:
+    def __init__(self):
+        self.now = 0.0
+
+    def monotonic(self):
+        self.now += 1.0
+        return self.now
+
+
+class FakeClient:
+    def __init__(self):
+        self.requests = 0
+
+    def report(self):
+        return {"requests": self.requests}
+
+
+class FakeObserved:
+    status = "checked"
+    coverage_scope = "test"
+    pending = 0
+    items = []
+    successes = ["test feed"]
+    failures = []
+
+
+class FakeSource:
+    def __init__(self, clock, client):
+        self.clock = clock
+        self.client = client
+
+    def items_for(self, *_args):
+        self.clock.now += 3.0
+        self.client.requests += 1
+        return FakeObserved()
+
+
+def test_news_stage_returns_partial_and_marks_unvisited_rows_pending(tmp_path, monkeypatch):
+    clock = FakeClock()
+    monkeypatch.setattr(keyless_fields.time, "monotonic", clock.monotonic)
+    client = FakeClient()
+    source = FakeSource(clock, client)
+    frame = pd.DataFrame({
+        "Yahoo Ticker": ["AAA", "BBB", "CCC"],
+        "Company": ["A Inc", "B Inc", "C Inc"],
+        "Current Filter Match": [True, True, True],
+    })
+
+    result, report = keyless_fields.enrich_keyless_news(
+        frame, cache_dir=tmp_path, cutoff=pd.Timestamp("2026-10-13T20:00:00Z").to_pydatetime(),
+        keyword_groups={}, max_elapsed_seconds=2, source=source, client=client,
+        progress=None,
+    )
+
+    assert report["status"] == "PARTIAL"
+    assert report["visited"] == 1
+    assert report["pending"] == 2
+    assert result.loc[0, "News Keyless Status"] == "checked"
+    assert result.loc[1:, "News Keyless Status"].tolist() == ["pending_next_pass", "pending_next_pass"]
+    assert result.loc[1:, "News Keyless Pending"].tolist() == [True, True]
+    assert json.loads((tmp_path / "news_candidate_cursor.json").read_text())["cursor"] == 1
