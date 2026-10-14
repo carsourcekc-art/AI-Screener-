@@ -138,5 +138,24 @@
     "raw_evidence": "docs/diagnostics/plugin-news-pilot-2026-10-14.json",
     "code_changed": false,
     "next": "Build a controlled supplement import after original timestamp checks; retain company/date/source verification and no-news uncertainty."
+  },
+  "latest_web_source_review": {
+    "date": "2026-10-14",
+    "sample": [
+      "GRC",
+      "NGVT",
+      "JOE",
+      "VIR",
+      "STGW",
+      "UNFI",
+      "SHOO",
+      "LYTS",
+      "SBH",
+      "INSP"
+    ],
+    "result": "Public search surfaced 3 clearly dated stories in the four-day test window, 1 date-only INSP candidate, and no result for 6. SHOO source check found Zacks/Yahoo items about 5 days old, MarketBeat Oct 7, and Simply Wall St Sep 18; none verified inside the four-day window.",
+    "scope": "Research only; no production code or CSV changed; Bigdata and paid financial-data APIs not used.",
+    "report": "docs/diagnostics/WEB_NEWS_SOURCE_REVIEW_2026-10-14.md",
+    "next": "Compare candidate sources on a larger saved-response sample, verify original publication dates, and deduplicate syndicated copies before selecting 1-3 sources."
   }
 }
