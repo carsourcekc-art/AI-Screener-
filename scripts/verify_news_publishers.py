@@ -20,7 +20,7 @@ def save(data):
     temp.replace(target)
 
 def main():
-    discovery = json.loads((ROOT / 'docs/evidence/news_provider_discovery_2026-10-14.json').read_text())
+    discovery = json.loads((ROOT / 'docs/evidence/news_provider_combined_discovery_2026-10-14.json').read_text())
     companies = json.loads((ROOT / 'diagnostics/fixtures/keyless_candidates_2026-10-12.json').read_text())['companies']
     names = {r['Ticker']: r['Company'] for r in companies}
     start = publication_time(discovery['window_start_utc'])

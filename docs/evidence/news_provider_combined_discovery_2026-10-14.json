@@ -1,0 +1,1450 @@
+{
+  "scope": "isolated discovery test; no production snapshot or independently verified publisher coverage",
+  "window_start_utc": "2026-10-10T03:25:17.213287+00:00",
+  "window_end_utc": "2026-10-14T03:25:17.213287+00:00",
+  "tickers": [
+    "GRC",
+    "NGVT",
+    "JOE",
+    "VIR",
+    "STGW",
+    "UNFI",
+    "SHOO",
+    "LYTS",
+    "SBH",
+    "INSP",
+    "SYNA",
+    "EGBN",
+    "BATRK",
+    "ITGR",
+    "EIG",
+    "FLGT",
+    "AMSC",
+    "CRVL",
+    "COYA",
+    "MTN",
+    "CRNC",
+    "AMPH",
+    "HIPO",
+    "SBC",
+    "SIBN",
+    "BFAM",
+    "DOCS",
+    "SVC",
+    "SEZL",
+    "PCRX"
+  ],
+  "limits": {
+    "per_request_seconds": 8,
+    "total_seconds_per_stage": 200,
+    "requests_per_provider": {
+      "marketaux": 6,
+      "newsdata": 12,
+      "gnews": 6,
+      "alpaca": 1
+    },
+    "retries": 0
+  },
+  "limitations": [
+    "Provider dates and ticker tags are not independent publisher verification.",
+    "First-page capped retrieval does not prove complete coverage or a checked-zero company.",
+    "NewsData latest market endpoint may expose less than the full four-day window; free delays may apply.",
+    "Alpaca result here is a single-page discovery baseline."
+  ],
+  "providers": {
+    "marketaux": {
+      "credential_available": true,
+      "status": "discovery_completed",
+      "calls": [
+        {
+          "http": 200,
+          "seconds": 0.468,
+          "requested_tickers": [
+            "GRC",
+            "NGVT",
+            "JOE",
+            "VIR",
+            "STGW"
+          ],
+          "returned": 2,
+          "has_more": false
+        },
+        {
+          "http": 200,
+          "seconds": 0.406,
+          "requested_tickers": [
+            "UNFI",
+            "SHOO",
+            "LYTS",
+            "SBH",
+            "INSP"
+          ],
+          "returned": 1,
+          "has_more": false
+        },
+        {
+          "http": 200,
+          "seconds": 1.016,
+          "requested_tickers": [
+            "SYNA",
+            "EGBN",
+            "BATRK",
+            "ITGR",
+            "EIG"
+          ],
+          "returned": 0,
+          "has_more": false
+        },
+        {
+          "http": 200,
+          "seconds": 0.904,
+          "requested_tickers": [
+            "FLGT",
+            "AMSC",
+            "CRVL",
+            "COYA",
+            "MTN"
+          ],
+          "returned": 3,
+          "has_more": false
+        },
+        {
+          "http": 200,
+          "seconds": 0.446,
+          "requested_tickers": [
+            "CRNC",
+            "AMPH",
+            "HIPO",
+            "SBC",
+            "SIBN"
+          ],
+          "returned": 2,
+          "has_more": false
+        },
+        {
+          "http": 200,
+          "seconds": 0.419,
+          "requested_tickers": [
+            "BFAM",
+            "DOCS",
+            "SVC",
+            "SEZL",
+            "PCRX"
+          ],
+          "returned": 3,
+          "has_more": false
+        }
+      ],
+      "articles": [
+        {
+          "title": "St. Joe Company (JOE) Hospitality and Commercial Properties Fully Operational Amid Recovery Efforts",
+          "url": "https://www.gurufocus.com/news/9120019/st-joe-company-joe-hospitality-and-commercial-properties-fully-operational-amid-recovery-efforts",
+          "provider_publication_time": "2026-10-12T22:57:21.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "JOE"
+          ],
+          "identity_screened_tickers": [
+            "JOE"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "The St. Joe Company (JOE) Reports Post-Hurricane Isaias Recovery Progress in Northwest Florida",
+          "url": "https://www.gurufocus.com/news/9119941/the-st-joe-company-joe-reports-posthurricane-isaias-recovery-progress-in-northwest-florida",
+          "provider_publication_time": "2026-10-12T22:25:23.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "JOE"
+          ],
+          "identity_screened_tickers": [
+            "JOE"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Inspire Medical Systems Inc (INSP) Shares Surge 3.8% -- What GF Score of 64 Tells Investors",
+          "url": "https://www.gurufocus.com/news/9120150/inspire-medical-systems-inc-insp-shares-surge-38-what-gf-score-of-64-tells-investors",
+          "provider_publication_time": "2026-10-13T00:29:11.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "INSP"
+          ],
+          "identity_screened_tickers": [
+            "INSP"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Vail Resorts Inc (MTN) Stock Up 3.8% and Still Undervalued -- GF Score: 75/100",
+          "url": "https://www.gurufocus.com/news/9121914/vail-resorts-inc-mtn-stock-up-38-and-still-undervalued-gf-score-75100",
+          "provider_publication_time": "2026-10-13T23:16:47.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "MTN"
+          ],
+          "identity_screened_tickers": [
+            "MTN"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "MTN Initiated Coverage by Ladenburg Thalmann -- Rating Set to Buy",
+          "url": "https://www.gurufocus.com/news/9121723/mtn-initiated-coverage-by-ladenburg-thalmann-rating-set-to-buy",
+          "provider_publication_time": "2026-10-13T22:00:35.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "MTN"
+          ],
+          "identity_screened_tickers": [
+            "MTN"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "MTN Maintained by Stifel -- Price Target Raised to $172",
+          "url": "https://www.gurufocus.com/news/9119034/mtn-maintained-by-stifel-price-target-raised-to-172",
+          "provider_publication_time": "2026-10-12T13:00:46.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "MTN"
+          ],
+          "identity_screened_tickers": [
+            "MTN"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Hippo Holdings (HIPO) CEO Richard Mccathron Sells 5,000 Shares",
+          "url": "https://www.gurufocus.com/news/9121897/hippo-holdings-hipo-ceo-richard-mccathron-sells-5000-shares",
+          "provider_publication_time": "2026-10-13T23:04:01.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "HIPO"
+          ],
+          "identity_screened_tickers": [
+            "HIPO"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Is SI-BONE Inc (SIBN) Overvalued After 3.8% Rally? GF Value Says Overvalued",
+          "url": "https://www.gurufocus.com/news/9120211/is-sibone-inc-sibn-overvalued-after-38-rally-gf-value-says-overvalued",
+          "provider_publication_time": "2026-10-13T01:03:31.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "SIBN"
+          ],
+          "identity_screened_tickers": [
+            "SIBN"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "BFAM Maintained by Morgan Stanley -- Price Target Lowered to $64.00",
+          "url": "https://www.gurufocus.com/news/9121323/bfam-maintained-by-morgan-stanley-price-target-lowered-to-6400",
+          "provider_publication_time": "2026-10-13T17:39:27.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "BFAM"
+          ],
+          "identity_screened_tickers": [
+            "BFAM"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Service Properties Trust (SVC) Faces $2 Billion Hospitality Asset Bid Amid Share Price Drop",
+          "url": "https://www.gurufocus.com/news/9119537/service-properties-trust-svc-faces-2-billion-hospitality-asset-bid-amid-share-price-drop",
+          "provider_publication_time": "2026-10-12T17:50:23.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "SVC"
+          ],
+          "identity_screened_tickers": [
+            "SVC"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "AM Best Revises Outlooks to Negative for Apex Insurance Risk Retention Group Inc.",
+          "url": "https://news.ambest.com/newscontent.aspx?AltSrc=23&RefNum=277981",
+          "provider_publication_time": "2026-10-12T11:34:13.000000Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "BFAM"
+          ],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        }
+      ],
+      "covered_tickers": [
+        "BFAM",
+        "HIPO",
+        "INSP",
+        "JOE",
+        "MTN",
+        "SIBN",
+        "SVC"
+      ],
+      "eligible_unique_urls": 10
+    },
+    "newsdata": {
+      "credential_available": true,
+      "status": "discovery_completed",
+      "calls": [
+        {
+          "http": 200,
+          "seconds": 0.549,
+          "requested_tickers": [
+            "GRC",
+            "NGVT",
+            "JOE",
+            "VIR",
+            "STGW"
+          ],
+          "returned": 10,
+          "has_more": true
+        },
+        {
+          "http": 200,
+          "seconds": 0.748,
+          "requested_tickers": [
+            "UNFI",
+            "SHOO",
+            "LYTS",
+            "SBH"
+          ],
+          "returned": 10,
+          "has_more": true
+        },
+        {
+          "http": 200,
+          "seconds": 3.795,
+          "requested_tickers": [
+            "INSP",
+            "SYNA",
+            "EGBN",
+            "BATRK",
+            "ITGR"
+          ],
+          "returned": 10,
+          "has_more": true
+        },
+        {
+          "http": 200,
+          "seconds": 3.544,
+          "requested_tickers": [
+            "EIG",
+            "FLGT",
+            "AMSC",
+            "CRVL",
+            "COYA"
+          ],
+          "returned": 10,
+          "has_more": true
+        },
+        {
+          "http": 200,
+          "seconds": 0.66,
+          "requested_tickers": [
+            "MTN",
+            "CRNC",
+            "AMPH",
+            "HIPO",
+            "SBC"
+          ],
+          "returned": 10,
+          "has_more": true
+        },
+        {
+          "http": 200,
+          "seconds": 3.506,
+          "requested_tickers": [
+            "SIBN",
+            "BFAM",
+            "DOCS",
+            "SVC"
+          ],
+          "returned": 10,
+          "has_more": true
+        },
+        {
+          "http": 200,
+          "seconds": 0.441,
+          "requested_tickers": [
+            "SEZL",
+            "PCRX"
+          ],
+          "returned": 10,
+          "has_more": true
+        }
+      ],
+      "articles": [
+        {
+          "title": "Stagwell: SPORT BEACH to Host Draft Day, an Invite-Only Pitch Event Headlined by Carmelo Anthony, Eli & Peyton Manning, Christian McCaffrey, Sydney McLaughlin-Levrone and More",
+          "url": "https://www.finanznachrichten.de/nachrichten-2026-10/69825896-stagwell-sport-beach-to-host-draft-day-an-invite-only-pitch-event-headlined-by-carmelo-anthony-eli-peyton-manning-christian-mccaffrey-sydney-mc-200.htm",
+          "provider_publication_time": "2026-10-13 14:02:00+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "STGW"
+          ],
+          "identity_screened_tickers": [
+            "STGW"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "ADK and Stagwell deepen global ties in three-year partnership",
+          "url": "https://www.marketing-interactive.com/adk-and-stagwell-deepen-global-ties-in-three-year-partnership",
+          "provider_publication_time": "2026-10-13 08:34:01+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "STGW"
+          ],
+          "identity_screened_tickers": [
+            "STGW"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Onconetix (NASDAQ:ONCO) versus Alnylam Pharmaceuticals (NASDAQ:ALNY) Head to Head Contrast",
+          "url": "https://www.thelincolnianonline.com/2026/10/13/onconetix-nasdaqonco-versus-alnylam-pharmaceuticals-nasdaqalny-head-to-head-contrast.html",
+          "provider_publication_time": "2026-10-13 07:45:06+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Analyzing Novavax (NASDAQ:NVAX) and Alnylam Pharmaceuticals (NASDAQ:ALNY)",
+          "url": "https://www.defenseworld.net/2026/10/13/analyzing-novavax-nasdaqnvax-and-alnylam-pharmaceuticals-nasdaqalny.html",
+          "provider_publication_time": "2026-10-13 05:29:01+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "ADK Group Enters into a Three-Year Strategic Business Partnership with Stagwell",
+          "url": "https://newshub.medianet.com.au/2026/10/adk-group-enters-into-a-three-year-strategic-business-partnership-with-stagwell/176320/",
+          "provider_publication_time": "2026-10-13 05:07:11+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "STGW"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Is there mail delivery today in Florida and is the stock market open?",
+          "url": "https://www.news-journalonline.com/story/news/state/2026/10/12/florida-columbus-day-closures-mail-banks-usps-isaias-disruptions/92214669007/",
+          "provider_publication_time": "2026-10-12 12:52:26+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Are banks, mail and schools open on Columbus Day?",
+          "url": "https://www.newschief.com/story/news/state/2026/10/12/florida-columbus-day-closures-mail-banks-usps-isaias-disruptions/92214669007/",
+          "provider_publication_time": "2026-10-12 12:52:26+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Contrasting Ingevity (NYSE:NGVT) and Braskem (NYSE:BAK)",
+          "url": "https://www.americanbankingnews.com/2026/10/12/contrasting-ingevity-nysengvt-and-braskem-nysebak.html",
+          "provider_publication_time": "2026-10-12 11:28:47+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "NGVT"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Ethan Allen Mails Letter to Shareholders Detailing its Highly Qualified Nominees and Executable Growth Plan",
+          "url": "https://www.globenewswire.com/news-release/2026/10/12/3378756/31475/en/ethan-allen-mails-letter-to-shareholders-detailing-its-highly-qualified-nominees-and-executable-growth-plan.html",
+          "provider_publication_time": "2026-10-12 10:00:00+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Ingevity Corporation (NYSE:NGVT) Stock Has Consensus Target Price of $80.00 According to Brokerages",
+          "url": "https://www.defenseworld.net/2026/10/12/ingevity-corporation-nysengvt-stock-has-consensus-target-price-of-80-00-according-to-brokerages.html",
+          "provider_publication_time": "2026-10-12 05:29:02+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "NGVT"
+          ],
+          "identity_screened_tickers": [
+            "NGVT"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Stop & Shop App Goes Dark After Cyberattack, Somerset Stores Stay Open",
+          "url": "https://hoodline.com/2026/10/stop-shop-app-goes-dark-after-cyberattack-somerset-stores-stay-open/",
+          "provider_publication_time": "2026-10-13 13:16:24+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Cyberattack on Supermarket Fridges in France Highlights Food Systems’ Vulnerability",
+          "url": "https://time.com/article/2026/10/13/france-cyber-attack-cybersecurity-refrigeration-supermarket-food-security/",
+          "provider_publication_time": "2026-10-13 08:45:00+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "PayPal (PYPL): Is Its Low Earnings Multiple a Bargain or a Value Trap?",
+          "url": "https://www.insidermonkey.com/news/paypal-pypl-is-its-low-earnings-multiple-a-bargain-or-a-value-trap-1851426/",
+          "provider_publication_time": "2026-10-12 17:02:47+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Ahold Delhaize Takes Systems Offline Following Cybersecurity Incident",
+          "url": "https://cybersecuritynews.com/ahold-delhaize-cyberattack/",
+          "provider_publication_time": "2026-10-12 15:12:54+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Form 4 United Natural Foods Inc For: 12 October",
+          "url": "https://za.investing.com/news/stock-market-news/form-4-united-natural-foods-inc-for-12-october-93CH-4499369",
+          "provider_publication_time": "2026-10-12 09:32:11+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "UNFI"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Head to Head Review: LSI Industries (NASDAQ:LYTS) and Enersys (NYSE:ENS)",
+          "url": "https://www.defenseworld.net/2026/10/12/head-to-head-review-lsi-industries-nasdaqlyts-and-enersys-nyseens.html",
+          "provider_publication_time": "2026-10-12 05:45:00+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "LYTS"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Financial Contrast: Raia Drogasil (OTCMKTS:RADLY) and United Natural Foods (NYSE:UNFI)",
+          "url": "https://www.defenseworld.net/2026/10/11/financial-contrast-raia-drogasil-otcmktsradly-and-united-natural-foods-nyseunfi.html",
+          "provider_publication_time": "2026-10-11 10:15:16+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "UNFI"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Sally Beauty (NYSE:SBH) Shares Break Above 200-Day Moving Average – Time to Sell?",
+          "url": "https://www.thelincolnianonline.com/2026/10/10/sally-beauty-nysesbh-shares-break-above-200-day-moving-average-time-to-sell.html",
+          "provider_publication_time": "2026-10-10 15:41:00+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "SBH"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Head-To-Head Analysis: Clean Energy Technologies (NASDAQ:CETY) & LSI Industries (NASDAQ:LYTS)",
+          "url": "https://www.thelincolnianonline.com/2026/10/10/head-to-head-analysis-clean-energy-technologies-nasdaqcety-lsi-industries-nasdaqlyts.html",
+          "provider_publication_time": "2026-10-10 07:29:01+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "LYTS"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Sally Beauty (NYSE:SBH) Stock Breaks Above 200 Day Moving Average – Here’s What Happened",
+          "url": "https://www.americanbankingnews.com/2026/10/09/sally-beauty-nysesbh-stock-breaks-above-200-day-moving-average-heres-what-happened.html",
+          "provider_publication_time": "2026-10-09 06:41:04+00:00",
+          "in_window": false,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "SBH"
+          ],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Will Dodgers bench Shohei Ohtani for Game 3 vs Brewers? What we know",
+          "url": "https://www.usatoday.com/story/sports/mlb/dodgers/2026/10/13/shohei-ohtani-dodgers-bench-dave-roberts-game-3-nlcs/92230403007/",
+          "provider_publication_time": "2026-10-13 15:29:11+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Goldman Sachs Group Reports Q3 2026 Results: Full Earnings Call Transcript",
+          "url": "https://www.benzinga.com/news/26/10/62328400/goldman-sachs-group-reports-q3-2026-results-full-earnings-call-transcript",
+          "provider_publication_time": "2026-10-13 14:52:58+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Earnings call transcript: Goldman Sachs tops Q3 2026 estimates as revenue rises",
+          "url": "https://ca.investing.com/news/stock-market-news/earnings-call-transcript-goldman-sachs-tops-q3-2026-estimates-as-revenue-rises-93CH-4878731",
+          "provider_publication_time": "2026-10-13 14:52:09+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Venezuela Culture, the Key Figures to Know in 2026",
+          "url": "https://www.riotimesonline.com/venezuela-culture-key-figures-2026/",
+          "provider_publication_time": "2026-10-13 13:04:14+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "CVE-2026-97229: Critical Unauthenticated Remote Code Execution in GitLab",
+          "url": "https://www.itsecuritynews.info/cve-2026-97229-critical-unauthenticated-remote-code-execution-in-gitlab/",
+          "provider_publication_time": "2026-10-13 12:04:15+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "ITGR"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "ON Semiconductor: Strong Cash Flow And AI Growth Potential",
+          "url": "https://seekingalpha.com/article/4953727-on-semiconductor-stock-strong-cash-flow-ai-growth-potential",
+          "provider_publication_time": "2026-10-13 11:46:29+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Early 2026-27 MLB Offseason Predictions on Free Agency, Trades and More",
+          "url": "https://bleacherreport.com/articles/25509495-early-2026-27-mlb-offseason-predictions-free-agency-trades-and-more",
+          "provider_publication_time": "2026-10-13 11:00:00+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "GitLab admins urged to patch critical RCE flaw (CVE-2026-97229)",
+          "url": "https://www.helpnetsecurity.com/2026/10/13/gitlab-ci-cd-regular-expression-compiler-vulnerability-cve-2026-97229/",
+          "provider_publication_time": "2026-10-13 09:19:45+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "ITGR"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "GitLab Patches CVSS 10.0 Flaw That Could Let Unauthenticated Users Run Server Code",
+          "url": "https://thehackernews.com/2026/10/gitlab-patches-cvss-100-flaw-that-could.html",
+          "provider_publication_time": "2026-10-13 08:43:37+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Integer Holdings Corporation (NYSE:ITGR) Stock Now Rated “Hold” by Wall Street Analysts",
+          "url": "https://www.tickerreport.com/banking-finance/13616591/integer-holdings-corporation-nyseitgr-stock-now-rated-hold-by-wall-street-analysts.html",
+          "provider_publication_time": "2026-10-13 07:58:59+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "ITGR"
+          ],
+          "identity_screened_tickers": [
+            "ITGR"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "DOL Scraps Plan to Eliminate 450+ FLSA Interpretive Regulations",
+          "url": "https://natlawreview.com/article/dol-scraps-plan-eliminate-450-flsa-interpretive-regulations",
+          "provider_publication_time": "2026-10-13 15:15:23+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "EIG"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Kroger to Axe 3,000 Jobs in Major Layoff as Retail Giant Moves to Cut Costs",
+          "url": "https://www.ibtimes.co.uk/kroger-cut-3000-corporate-jobs-three-years-1825257",
+          "provider_publication_time": "2026-10-13 15:11:51+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Insider Selling: Aflac (NYSE:AFL) Major Shareholder Sells 13,000 Shares of Company Stock",
+          "url": "https://www.themarketsdaily.com/2026/10/13/insider-selling-aflac-nyseafl-major-shareholder-sells-13000-shares-of-company-stock.html",
+          "provider_publication_time": "2026-10-13 15:09:12+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "What UnitedHealth Group (UNH) Said on Its Q3 Earnings Call",
+          "url": "https://www.tickerreport.com/banking-finance/13616911/what-unitedhealth-group-unh-said-on-its-q3-earnings-call.html",
+          "provider_publication_time": "2026-10-13 15:03:12+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Microsoft reacts to claims of underpaying H-1B visa holders: ‘Our wages are among the highest’",
+          "url": "https://www.moneycontrol.com/news/trends/microsoft-reacts-to-claims-of-underpaying-h-1b-visa-holders-our-wages-are-among-the-highest-14051310.html",
+          "provider_publication_time": "2026-10-13 14:58:37+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "EIG"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Over 130,000 Tech Jobs Have Been Cut in 2026. Here Are the Companies Behind Them",
+          "url": "https://www.techloy.com/2026-major-company-job-cuts/",
+          "provider_publication_time": "2026-10-13 14:58:12+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "HR org SHRM found liable in disability lawsuit",
+          "url": "https://www.businessinsider.com/shrm-found-liable-disability-accommodation-lawsuit-2026-10",
+          "provider_publication_time": "2026-10-13 14:55:48+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Wipro sees no material business impact from US suspension of PERM applications, says 80% of US staff locally hired",
+          "url": "https://www.moneycontrol.com/news/business/wipro-sees-no-material-business-impact-from-us-suspension-of-perm-applications-says-80-of-us-staff-locally-hired-14051290.html",
+          "provider_publication_time": "2026-10-13 14:34:03+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "UnitedHealth lifts profit forecast as fully insured employer membership falls",
+          "url": "https://www.insurancebusinessmag.com/us/news/benefits/unitedhealth-lifts-profit-forecast-as-fully-insured-employer-membership-falls-593314.aspx",
+          "provider_publication_time": "2026-10-13 14:26:06+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "UnitedHealth Group (NYSE:UNH) Shares Gap Up After Earnings Beat",
+          "url": "https://www.themarketsdaily.com/2026/10/13/unitedhealth-group-nyseunh-shares-gap-up-after-earnings-beat.html",
+          "provider_publication_time": "2026-10-13 14:21:04+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "SBC Medical Group (NASDAQ:SBC) Reaches New 1-Year High – What’s Next?",
+          "url": "https://www.tickerreport.com/banking-finance/13616903/sbc-medical-group-nasdaqsbc-reaches-new-1-year-high-whats-next.html",
+          "provider_publication_time": "2026-10-13 15:02:08+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "SBC"
+          ],
+          "identity_screened_tickers": [
+            "SBC"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Q2 EPS Estimates for Vail Resorts Raised by Zacks Research",
+          "url": "https://baseballnewssource.com/2026/10/13/q2-eps-estimates-for-vail-resorts-raised-by-zacks-research/11299201.html",
+          "provider_publication_time": "2026-10-13 13:02:16+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "MTN"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Comparing Amphastar Pharmaceuticals (NASDAQ:AMPH) & Enanta Pharmaceuticals (NASDAQ:ENTA)",
+          "url": "https://www.tickerreport.com/banking-finance/13616740/comparing-amphastar-pharmaceuticals-nasdaqamph-enanta-pharmaceuticals-nasdaqenta.html",
+          "provider_publication_time": "2026-10-13 12:33:52+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "AMPH"
+          ],
+          "identity_screened_tickers": [
+            "AMPH"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Vail Resorts (NYSE:MTN) Stock Picked Up by Analysts at LADENBURG THALM/SH SH",
+          "url": "https://www.americanbankingnews.com/2026/10/13/vail-resorts-nysemtn-stock-picked-up-by-analysts-at-ladenburg-thalm-sh-sh.html",
+          "provider_publication_time": "2026-10-13 12:07:15+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "MTN"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "As Global Economic Concerns Mount, TRWD Targets Growth in Traditionally Resilient Industries",
+          "url": "https://www.financialcontent.com/article/accwirecq-2026-10-13-as-global-economic-concerns-mount-trwd-targets-growth-in-traditionally-resilient-industries",
+          "provider_publication_time": "2026-10-13 12:00:00+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Zoetis Appoints Iris Knobloch to its Board of Directors",
+          "url": "https://www.financialcontent.com/article/bizwire-2026-10-13-zoetis-appoints-iris-knobloch-to-its-board-of-directors",
+          "provider_publication_time": "2026-10-13 11:30:00+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Hippo Holdings Inc. (NYSE:HIPO) Stock Has Consensus Price Target of $40.50 According to Analysts",
+          "url": "https://www.defenseworld.net/2026/10/13/hippo-holdings-inc-nysehipo-stock-has-consensus-price-target-of-40-50-according-to-analysts.html",
+          "provider_publication_time": "2026-10-13 10:29:26+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "HIPO"
+          ],
+          "identity_screened_tickers": [
+            "HIPO"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Amphastar Pharmaceuticals (NASDAQ:AMPH) Share Price Crosses Above 50 Day Moving Average – Should You Sell?",
+          "url": "https://www.americanbankingnews.com/2026/10/13/amphastar-pharmaceuticals-nasdaqamph-share-price-crosses-above-50-day-moving-average-should-you-sell.html",
+          "provider_publication_time": "2026-10-13 06:41:17+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "AMPH"
+          ],
+          "identity_screened_tickers": [
+            "AMPH"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Stifel raises Vail Resorts stock price target on turnaround confidence",
+          "url": "https://ph.investing.com/news/stock-market-news/stifel-raises-vail-resorts-stock-price-target-on-turnaround-confidence-93CH-2624409",
+          "provider_publication_time": "2026-10-12 14:12:10+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "MTN"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Full Transcript: Cerence Q3 2026 Earnings Call",
+          "url": "https://www.benzinga.com/news/26/10/62298013/full-transcript-cerence-q3-2026-earnings-call",
+          "provider_publication_time": "2026-10-12 13:22:52+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "CRNC"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Doximity Reports Q1 2027 Results: Full Earnings Call Transcript",
+          "url": "https://www.benzinga.com/news/26/10/62315483/doximity-reports-q1-2027-results-full-earnings-call-transcript",
+          "provider_publication_time": "2026-10-13 08:49:19+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "DOCS"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Bright Horizons Family Solutions (NYSE:BFAM) Shares Cross Below Two Hundred Day Moving Average – Here’s Why",
+          "url": "https://www.americanbankingnews.com/2026/10/13/bright-horizons-family-solutions-nysebfam-shares-cross-below-two-hundred-day-moving-average-heres-why.html",
+          "provider_publication_time": "2026-10-13 06:21:03+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "BFAM"
+          ],
+          "identity_screened_tickers": [
+            "BFAM"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Doximity and U.S. News & World Report Extend Partnership to Connect Patients with Hospitals and Doctors",
+          "url": "http://www.businesswire.com/news/home/20261012474227/en/Doximity-and-U.S.-News-World-Report-Extend-Partnership-to-Connect-Patients-with-Hospitals-and-Doctors/",
+          "provider_publication_time": "2026-10-13 04:01:00+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "DOCS"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Dow Gains Over 200 Points; Chipotle Shares Move Lower",
+          "url": "https://www.benzinga.com/markets/market-summary/26/10/62304414/dow-gains-over-200-points-chipotle-shares-move-lower",
+          "provider_publication_time": "2026-10-12 16:05:07+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Service Properties Trust (NASDAQ:SVC) Sees Strong Trading Volume – Here’s What Happened",
+          "url": "https://www.defenseworld.net/2026/10/12/service-properties-trust-nasdaqsvc-sees-strong-trading-volume-heres-what-happened.html",
+          "provider_publication_time": "2026-10-12 15:41:55+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "SVC"
+          ],
+          "identity_screened_tickers": [
+            "SVC"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Service Properties Trust (NASDAQ:SVC) Sees Unusually-High Trading Volume – Time to Buy?",
+          "url": "https://www.americanbankingnews.com/2026/10/12/service-properties-trust-nasdaqsvc-sees-unusually-high-trading-volume-time-to-buy.html",
+          "provider_publication_time": "2026-10-12 15:41:11+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "SVC"
+          ],
+          "identity_screened_tickers": [
+            "SVC"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "TKO lodges $2 billion bid for Service Properties Trust’s hotel portfolio",
+          "url": "https://boutiquehotelnews.com/news/tko-lodges-2-billion-bid-for-service-properties-trusts-hotel-portfolio/",
+          "provider_publication_time": "2026-10-12 14:33:31+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "SVC"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Doximity director Kira Wampler sells $57,820 in stock",
+          "url": "https://uk.investing.com/news/stock-market-news/doximity-director-kira-wampler-sells-57820-in-stock-93CH-4905354",
+          "provider_publication_time": "2026-10-12 11:18:09+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "DOCS"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Service Properties Trust (NASDAQ:SVC) Stock Has Average Price Target of $12.05 According to Analysts",
+          "url": "https://zolmax.com/investing/service-properties-trust-nasdaqsvc-stock-has-average-price-target-of-12-05-according-to-analysts/12026590.html",
+          "provider_publication_time": "2026-10-12 09:14:55+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "SVC"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Doximity, Inc. (DOCS) – What Are Brokerages Thinking About This Stock?",
+          "url": "https://www.defenseworld.net/2026/10/12/doximity-inc-docs-what-are-brokerages-thinking-about-this-stock.html",
+          "provider_publication_time": "2026-10-12 08:28:54+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "DOCS"
+          ],
+          "identity_screened_tickers": [
+            "DOCS"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Splitit Bets a White-Label Charge Card Can Make Mid-Sized Banks BNPL Contenders",
+          "url": "https://www.pymnts.com/bnpl/2026/splitit-bets-a-white-label-charge-card-can-make-mid-sized-banks-bnpl-contenders/",
+          "provider_publication_time": "2026-10-13 13:00:15+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Pacira BioSciences, Inc. (NASDAQ:PCRX) Stock Now Rated “Hold” by Sell-Side Brokerages",
+          "url": "https://www.themarketsdaily.com/2026/10/13/pacira-biosciences-inc-nasdaqpcrx-stock-now-rated-hold-by-sell-side-brokerages.html",
+          "provider_publication_time": "2026-10-13 09:45:07+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "PCRX"
+          ],
+          "identity_screened_tickers": [
+            "PCRX"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Are OPCH, PCRX, RXO, BOLD Obtaining Fair Deals for their Shareholders?",
+          "url": "https://www.prnewswire.com/news-releases/are-opch-pcrx-rxo-bold-obtaining-fair-deals-for-their-shareholders-302906210.html",
+          "provider_publication_time": "2026-10-13 00:50:00+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "PCRX"
+          ],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Pacira BioSciences Acquired by Viatris for $1.65 Billion",
+          "url": "https://globallegalchronicle.com/post-241431/",
+          "provider_publication_time": "2026-10-13 00:00:00+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "PCRX"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Viatris adds analgesics, pipeline via Pacira takeout: Deals Report",
+          "url": "https://www.biocentury.com/article/661131/viatris-adds-analgesics-pipeline-via-pacira-takeout-deals-report",
+          "provider_publication_time": "2026-10-12 20:55:25+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Viatris: Is The Pacira Deal A Game Changer? (Rating Upgrade)",
+          "url": "https://seekingalpha.com/article/4953530-viatris-is-the-pacira-deal-a-game-changer-rating-upgrade",
+          "provider_publication_time": "2026-10-12 16:11:55+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Viatris: Improved Confidence Drives M&A Action Again",
+          "url": "https://seekingalpha.com/article/4953445-viatris-improved-confidence-drives-m-and-ampa-action-again",
+          "provider_publication_time": "2026-10-12 10:29:40+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Pacira BioSciences (NASDAQ:PCRX) SVP Sells $217,920.00 in Stock",
+          "url": "https://www.americanbankingnews.com/2026/10/12/pacira-biosciences-nasdaqpcrx-svp-sells-217920-00-in-stock.html",
+          "provider_publication_time": "2026-10-12 08:08:58+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "PCRX"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Pacira BioSciences SVP Riker sells $217,920 stock",
+          "url": "https://ph.investing.com/news/stock-market-news/pacira-biosciences-svp-riker-sells-217920-stock-93CH-2623174",
+          "provider_publication_time": "2026-10-12 07:32:15+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [],
+          "identity_screened_tickers": [
+            "PCRX"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Pacira BioSciences (NASDAQ:PCRX) Cut to “Hold” at Truist Financial",
+          "url": "https://www.tickerreport.com/banking-finance/13615838/pacira-biosciences-nasdaqpcrx-cut-to-hold-at-truist-financial.html",
+          "provider_publication_time": "2026-10-12 06:12:53+00:00",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "PCRX"
+          ],
+          "identity_screened_tickers": [
+            "PCRX"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        }
+      ],
+      "covered_tickers": [
+        "AMPH",
+        "BFAM",
+        "CRNC",
+        "DOCS",
+        "EIG",
+        "HIPO",
+        "ITGR",
+        "LYTS",
+        "MTN",
+        "NGVT",
+        "PCRX",
+        "SBC",
+        "SBH",
+        "STGW",
+        "SVC",
+        "UNFI"
+      ],
+      "eligible_unique_urls": 37
+    },
+    "gnews": {
+      "credential_available": true,
+      "status": "http_error",
+      "calls": [
+        {
+          "http": 403,
+          "error": "http_error",
+          "error_code": null,
+          "error_details": {
+            "errors": [
+              "You must activate your account to unlock API access. If you have not received the email to verify your email address, you can request a new one here: https://gnews.io/dashboard"
+            ]
+          },
+          "seconds": 0.312,
+          "requested_tickers": [
+            "GRC",
+            "NGVT",
+            "JOE",
+            "VIR",
+            "STGW"
+          ],
+          "returned": 0,
+          "has_more": false
+        }
+      ],
+      "articles": [],
+      "covered_tickers": [],
+      "eligible_unique_urls": 0
+    },
+    "alpaca": {
+      "credential_available": true,
+      "status": "discovery_completed",
+      "calls": [
+        {
+          "http": 200,
+          "seconds": 0.302,
+          "requested_tickers": [
+            "GRC",
+            "NGVT",
+            "JOE",
+            "VIR",
+            "STGW",
+            "UNFI",
+            "SHOO",
+            "LYTS",
+            "SBH",
+            "INSP",
+            "SYNA",
+            "EGBN",
+            "BATRK",
+            "ITGR",
+            "EIG",
+            "FLGT",
+            "AMSC",
+            "CRVL",
+            "COYA",
+            "MTN",
+            "CRNC",
+            "AMPH",
+            "HIPO",
+            "SBC",
+            "SIBN",
+            "BFAM",
+            "DOCS",
+            "SVC",
+            "SEZL",
+            "PCRX"
+          ],
+          "returned": 9,
+          "has_more": false
+        }
+      ],
+      "articles": [
+        {
+          "title": "Cirrus Logic Confirms Past Acquisition Proposals For Synaptics, Says It Is No Longer Pursuing A Deal",
+          "url": "https://www.benzinga.com/news/26/10/62341825/cirrus-logic-confirms-past-acquisition-proposals-synaptics-says-it-no-longer-pursuing-deal",
+          "provider_publication_time": "2026-10-13T21:03:16Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "SYNA"
+          ],
+          "identity_screened_tickers": [
+            "SYNA"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Morgan Stanley Maintains Underweight on Bright Horizons Family, Lowers Price Target to $64",
+          "url": "https://www.benzinga.com/news/26/10/62331318/morgan-stanley-maintains-underweight-bright-horizons-family-lowers-price-target-64",
+          "provider_publication_time": "2026-10-13T16:01:04Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "BFAM"
+          ],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Doximity Reports Q1 2027 Results: Full Earnings Call Transcript",
+          "url": "https://www.benzinga.com/news/26/10/62315483/doximity-reports-q1-2027-results-full-earnings-call-transcript",
+          "provider_publication_time": "2026-10-13T08:49:19Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "DOCS"
+          ],
+          "identity_screened_tickers": [
+            "DOCS"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Doximity Extends 13-Year Partnership With US News & World Report To Power Doctor Finder, Patient Connect And Best Hospitals Rankings Data",
+          "url": "https://www.benzinga.com/quote/DOCS",
+          "provider_publication_time": "2026-10-13T06:04:01Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "DOCS"
+          ],
+          "identity_screened_tickers": [
+            "DOCS"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Dow Gains Over 200 Points; Chipotle Shares Move Lower",
+          "url": "https://www.benzinga.com/markets/market-summary/26/10/62304414/dow-gains-over-200-points-chipotle-shares-move-lower",
+          "provider_publication_time": "2026-10-12T16:05:07Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "SVC"
+          ],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Full Transcript: Cerence Q3 2026 Earnings Call",
+          "url": "https://www.benzinga.com/news/26/10/62298013/full-transcript-cerence-q3-2026-earnings-call",
+          "provider_publication_time": "2026-10-12T13:22:52Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "CRNC"
+          ],
+          "identity_screened_tickers": [
+            "CRNC"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Amazon To $310? Here Are 10 Top Analyst Forecasts For Monday",
+          "url": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/10/62296341/amazon-to-310-here-are-10-top-analyst-forecasts-for-monday",
+          "provider_publication_time": "2026-10-12T12:19:24Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "MTN"
+          ],
+          "identity_screened_tickers": [],
+          "eligible_discovery": false,
+          "publisher_verified": false
+        },
+        {
+          "title": "Stifel Maintains Buy on Vail Resorts, Raises Price Target to $172",
+          "url": "https://www.benzinga.com/news/26/10/62294798/stifel-maintains-buy-vail-resorts-raises-price-target-172",
+          "provider_publication_time": "2026-10-12T11:22:16Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "MTN"
+          ],
+          "identity_screened_tickers": [
+            "MTN"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        },
+        {
+          "title": "Reported Friday, Service Properties Trust Confirms Unsolicited $2.0B Cash Proposal From TKO To Acquire Its Hospitality Portfolio, Says Board Will Review",
+          "url": "https://www.benzinga.com/quote/SVC",
+          "provider_publication_time": "2026-10-12T08:25:52Z",
+          "in_window": true,
+          "source_tagged_tickers": [
+            "SVC"
+          ],
+          "identity_screened_tickers": [
+            "SVC"
+          ],
+          "eligible_discovery": true,
+          "publisher_verified": false
+        }
+      ],
+      "covered_tickers": [
+        "CRNC",
+        "DOCS",
+        "MTN",
+        "SVC",
+        "SYNA"
+      ],
+      "eligible_unique_urls": 6
+    }
+  },
+  "seconds": 8.188,
+  "combined_covered_tickers": [
+    "AMPH",
+    "BFAM",
+    "CRNC",
+    "DOCS",
+    "EIG",
+    "HIPO",
+    "INSP",
+    "ITGR",
+    "JOE",
+    "LYTS",
+    "MTN",
+    "NGVT",
+    "PCRX",
+    "SBC",
+    "SBH",
+    "SIBN",
+    "STGW",
+    "SVC",
+    "SYNA",
+    "UNFI"
+  ],
+  "completed": true
+}
