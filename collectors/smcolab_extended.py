@@ -1080,7 +1080,8 @@ def save_price_history_cache(histories, source_map):
         )
         temp_path.replace(PRICE_CACHE_FILE)
 
-        PRICE_META_FILE.write_text(
+        _price_meta_temp = _BootstrapPath(str(PRICE_META_FILE) + ".tmp")
+        _price_meta_temp.write_text(
             json.dumps(
                 {
                     "as_of": TARGET_DATE_STR,
@@ -1091,6 +1092,7 @@ def save_price_history_cache(histories, source_map):
             ),
             encoding="utf-8",
         )
+        _price_meta_temp.replace(PRICE_META_FILE)
         save_pickle_file(PRICE_SOURCE_FILE, source_map)
         print(
             f"Updated Google Drive price cache through {TARGET_DATE_STR}."
@@ -1367,6 +1369,10 @@ cache_usable = (
     <= PRICE_CACHE_MAX_STALE_DAYS
 )
 
+if COMPACT_MODE and history_by_symbol:
+    # Each symbol is validated below; partial metadata cannot invalidate saved bytes.
+    cache_usable = True
+
 if not cache_usable:
     history_by_symbol = {}
     price_source_map = {}
@@ -1380,7 +1386,9 @@ else:
         for symbol in symbols
         if (
             symbol not in cached_symbols or
-            len(history_by_symbol.get(symbol, pd.DataFrame())) < (22 if COMPACT_MODE else 220)
+            len(history_by_symbol.get(symbol, pd.DataFrame())) < (22 if COMPACT_MODE else 220) or
+            (COMPACT_MODE and not history_by_symbol.get(symbol, pd.DataFrame()).empty and
+             pd.Timestamp(history_by_symbol[symbol].index[-1]) < TARGET_DATE - pd.Timedelta(days=PRICE_CACHE_MAX_STALE_DAYS))
         )
     ]
     update_symbols = [

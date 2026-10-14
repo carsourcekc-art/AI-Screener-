@@ -57,7 +57,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .cache/compact
-          key: compact-data-${{ runner.os }}-${{ github.run_id }}
+          key: compact-data-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             compact-data-${{ runner.os }}-
       - name: Restore optional earlier cache for read-only first seed
@@ -98,7 +98,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .cache/compact
-          key: compact-data-${{ runner.os }}-${{ github.run_id }}
+          key: compact-data-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Preserve evidence, including failed cold-cache passes
         if: always()
         uses: actions/upload-artifact@v4
