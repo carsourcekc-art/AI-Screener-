@@ -1,5 +1,6 @@
 """Boundary, paging, unit and immutability contracts independent of live sources."""
 import json
+import ast
 from pathlib import Path
 import tempfile
 import unittest
@@ -91,6 +92,26 @@ class CompactContracts(unittest.TestCase):
             (p/"screener.csv").write_text("Ticker,Price\nTES")
             with self.assertRaises(ValueError):
                 validate_publication(p)
+
+    def test_legacy_extracted_price_branch_keeps_archive_capture(self):
+        source = Path(__file__).parents[1]/"collectors/smcolab_extended.py"
+        tree = ast.parse(source.read_text())
+        branch = next(n for n in tree.body if isinstance(n, ast.If) and isinstance(n.test, ast.Name)
+                      and n.test.id == "ARCHIVE_CAPTURE" and "_current_price_mask" in ast.unparse(n))
+        from screener.profiles import load_settings, evaluate_filters
+        settings = load_settings(Path(__file__).parents[1]/"config/system.json")
+        frame = pd.DataFrame([{**self.row, "Yahoo Ticker": "TEST"}])
+        captured = []
+        with tempfile.TemporaryDirectory() as d:
+            ns = {"ARCHIVE_CAPTURE": True, "CURRENT_PROFILE": settings["profiles"]["current"],
+                  "COLLECTION_SETTINGS": settings, "evaluate_filters": evaluate_filters,
+                  "technical_df": frame, "universe_df": pd.DataFrame({"Yahoo Ticker": ["TEST"], "Current Prefilter Match": [True]}),
+                  "begin_capture": lambda *a: captured.append(a[4].copy()) or {},
+                  "os": __import__("os"), "RESULTS_DIR": Path(d), "TARGET_DATE_STR": "2026-10-13",
+                  "history_by_symbol": {}, "price_source_map": {}, "universe_source": "offline"}
+            exec(compile(ast.Module(body=[branch], type_ignores=[]), "actual legacy price branch", "exec"), ns)
+            self.assertEqual(len(captured), 1)
+            self.assertEqual(ns["price_filtered"]["Ticker"].tolist(), ["TEST"])
 
 
 if __name__ == "__main__":

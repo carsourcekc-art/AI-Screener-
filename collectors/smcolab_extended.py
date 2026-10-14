@@ -158,7 +158,7 @@ try:
         MIN_MONTH_PERFORMANCE = CURRENT_PROFILE["min_month_performance_pct"]
         MIN_WEEK_PERFORMANCE = CURRENT_PROFILE["min_week_performance_pct"]
         ARCHIVE_CAPTURE = True
-        if COMPACT_MODE and CURRENT_PROFILE["allow_missing_float"]:
+        if globals().get("COMPACT_MODE", False) and CURRENT_PROFILE["allow_missing_float"]:
             raise ValueError("Compact mode requires known float")
 except ImportError:
     print("Repository profile/archive modules unavailable; using standalone defaults.")
@@ -789,7 +789,7 @@ def build_starting_universe():
 
 universe_cache = load_pickle_file(UNIVERSE_CACHE_FILE, {})
 _universe_identity = cache_identity(COLLECTION_SETTINGS, USE_YAHOO_PREFILTER) if ARCHIVE_CAPTURE else "standalone-v1"
-if (not COMPACT_MODE and cache_record_is_fresh(universe_cache, CACHE_UNIVERSE_DAYS) and
+if (not globals().get("COMPACT_MODE", False) and cache_record_is_fresh(universe_cache, CACHE_UNIVERSE_DAYS) and
         universe_cache.get("settings_identity") == _universe_identity and
         (not ARCHIVE_CAPTURE or universe_cache.get("target_date") == TARGET_DATE_STR)):
     universe_df = universe_cache["data"].copy()
@@ -809,7 +809,7 @@ else:
     )
 
 symbols = universe_df["Yahoo Ticker"].tolist()
-if COMPACT_MODE:
+if globals().get("COMPACT_MODE", False):
     from screener.compact import mark_stage as _compact_mark_stage
     _compact_mark_stage("prices", 600, CACHE_DIR / "compact_stage.json")
 
@@ -1355,12 +1355,12 @@ current_symbol_set = set(symbols)
 history_by_symbol = {
     symbol: frame
     for symbol, frame in history_by_symbol.items()
-    if COMPACT_MODE or symbol in current_symbol_set
+    if globals().get("COMPACT_MODE", False) or symbol in current_symbol_set
 }
 price_source_map = {
     symbol: source
     for symbol, source in price_source_map.items()
-    if COMPACT_MODE or symbol in current_symbol_set
+    if globals().get("COMPACT_MODE", False) or symbol in current_symbol_set
 }
 
 cache_usable = (
@@ -1369,7 +1369,7 @@ cache_usable = (
     <= PRICE_CACHE_MAX_STALE_DAYS
 )
 
-if COMPACT_MODE and history_by_symbol:
+if globals().get("COMPACT_MODE", False) and history_by_symbol:
     # Each symbol is validated below; partial metadata cannot invalidate saved bytes.
     cache_usable = True
 
@@ -1386,8 +1386,8 @@ else:
         for symbol in symbols
         if (
             symbol not in cached_symbols or
-            len(history_by_symbol.get(symbol, pd.DataFrame())) < (22 if COMPACT_MODE else 220) or
-            (COMPACT_MODE and not history_by_symbol.get(symbol, pd.DataFrame()).empty and
+            len(history_by_symbol.get(symbol, pd.DataFrame())) < (22 if globals().get("COMPACT_MODE", False) else 220) or
+            (globals().get("COMPACT_MODE", False) and not history_by_symbol.get(symbol, pd.DataFrame()).empty and
              pd.Timestamp(history_by_symbol[symbol].index[-1]) < TARGET_DATE - pd.Timedelta(days=PRICE_CACHE_MAX_STALE_DAYS))
         )
     ]
@@ -1435,7 +1435,7 @@ if full_download_symbols:
             price_source_map[symbol] = "Yahoo"
 
         full_batch_count += 1
-        if full_batch_count % (5 if COMPACT_MODE else 20) == 0:
+        if full_batch_count % (5 if globals().get("COMPACT_MODE", False) else 20) == 0:
             print(
                 f"Saving price checkpoint after {full_batch_count} "
                 "completed batches."
@@ -1453,10 +1453,10 @@ if full_download_symbols:
     save_price_history_cache(history_by_symbol, price_source_map)
 
 if update_symbols:
-    if ((all(not history_by_symbol.get(s, pd.DataFrame()).empty and pd.Timestamp(history_by_symbol[s].index[-1]).normalize() >= TARGET_DATE.normalize() for s in update_symbols)) if COMPACT_MODE else pd.Timestamp(price_cache_as_of).normalize() >= TARGET_DATE.normalize()):
+    if ((all(not history_by_symbol.get(s, pd.DataFrame()).empty and pd.Timestamp(history_by_symbol[s].index[-1]).normalize() >= TARGET_DATE.normalize() for s in update_symbols)) if globals().get("COMPACT_MODE", False) else pd.Timestamp(price_cache_as_of).normalize() >= TARGET_DATE.normalize()):
         print("Price cache already contains the selected market session.")
     else:
-        update_start = (max(TARGET_DATE - pd.Timedelta(days=400), min(pd.Timestamp(history_by_symbol[s].index[-1]) for s in update_symbols) - pd.Timedelta(days=7)) if COMPACT_MODE else max(TARGET_DATE - pd.Timedelta(days=20), pd.Timestamp(price_cache_as_of) - pd.Timedelta(days=7))).strftime("%Y-%m-%d")
+        update_start = (max(TARGET_DATE - pd.Timedelta(days=400), min(pd.Timestamp(history_by_symbol[s].index[-1]) for s in update_symbols) - pd.Timedelta(days=7)) if globals().get("COMPACT_MODE", False) else max(TARGET_DATE - pd.Timedelta(days=20), pd.Timestamp(price_cache_as_of) - pd.Timedelta(days=7))).strftime("%Y-%m-%d")
 
         check_yahoo_price_access(
             update_symbols,
@@ -1482,7 +1482,7 @@ if update_symbols:
                 updated_symbols.add(symbol)
 
             update_batch_count += 1
-            if update_batch_count % (5 if COMPACT_MODE else 20) == 0:
+            if update_batch_count % (5 if globals().get("COMPACT_MODE", False) else 20) == 0:
                 print(
                     f"Saving price checkpoint after {update_batch_count} "
                     "update batches."
@@ -1815,12 +1815,12 @@ if ARCHIVE_CAPTURE:
     print(f"Detail plan: {_detail_report['current_candidate_rows']} daily candidates, "
           f"{_detail_report['research_detail_rows']} research rows; "
           f"{_detail_report['price_only_rows']} retain basic prices only.")
-    if COMPACT_MODE:
+    if globals().get("COMPACT_MODE", False):
         _compact_mark_stage("fundamentals", 480, CACHE_DIR / "compact_stage.json")
     # Save immutable cheap inputs before the slower provider stages. Failed
     # attempts still leave a security list and bars in the Actions backup.
     _archive_root = os.environ.get("SCREENER_ARCHIVE_DIR", str(RESULTS_DIR / "archives/evening"))
-    _capture_context = {} if COMPACT_MODE else begin_capture(_archive_root, TARGET_DATE_STR, COLLECTION_SETTINGS,
+    _capture_context = {} if globals().get("COMPACT_MODE", False) else begin_capture(_archive_root, TARGET_DATE_STR, COLLECTION_SETTINGS,
                                      universe_df, technical_df, history_by_symbol, price_source_map, universe_source)
     _capture_context["detail_collection"] = _detail_report
 else:
@@ -4690,7 +4690,7 @@ if fmp_earnings_map:
 # Collect verified current news for every current candidate, including rows
 # that already have cached articles. New adverse headlines must still be checked.
 if ADD_NEWS_AND_CATALYSTS and ARCHIVE_CAPTURE:
-    if COMPACT_MODE:
+    if globals().get("COMPACT_MODE", False):
         _compact_mark_stage("verified_news", 480, CACHE_DIR / "compact_stage.json")
     try:
         from collectors.keyless_fields import enrich_keyless_news, checkpoint as _source_checkpoint
@@ -5539,7 +5539,7 @@ insider_rows = []
 fetch_jobs = []
 
 if globals().get("ARCHIVE_CAPTURE", False):
-    if COMPACT_MODE:
+    if globals().get("COMPACT_MODE", False):
         _compact_mark_stage("insiders", 240, CACHE_DIR / "compact_stage.json")
     try:
         from screener.source_runtime import BoundedHttpClient
@@ -5686,7 +5686,7 @@ print(
 # 4-hour performance, five-year high/low, and after-hours data.
 # ============================================================
 
-if COMPACT_MODE:
+if globals().get("COMPACT_MODE", False):
     _compact_mark_stage("advanced_fields", 360, CACHE_DIR / "compact_stage.json")
 
 def _find_col(df, candidates):
@@ -6947,7 +6947,7 @@ for column in (
     ):
         ordered_columns.append(column)
 
-if COMPACT_MODE:
+if globals().get("COMPACT_MODE", False):
     _compact_mark_stage("export", 120, CACHE_DIR / "compact_stage.json")
     _full = result_df.copy()
     _full.to_csv(RESULTS_DIR / "compact_extended.csv", index=False)
@@ -6957,7 +6957,7 @@ if COMPACT_MODE:
         "technical_rows": len(technical_df), "detail_rows": len(price_filtered),
         "failed_price_symbols": failed_daily_symbols, "yahoo_request_report": _YAHOO_CLIENT.gate.report() if _YAHOO_CLIENT else None})
 
-if ARCHIVE_CAPTURE and not COMPACT_MODE:
+if ARCHIVE_CAPTURE and not globals().get("COMPACT_MODE", False):
     if _YAHOO_CLIENT is not None:
         _capture_context["yahoo_request_report"] = _YAHOO_CLIENT.gate.report()
         result_df["Detail Collection Status"] = "DETAILS_ATTEMPTED"
