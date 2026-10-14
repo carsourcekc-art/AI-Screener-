@@ -4,6 +4,10 @@ Authoritative status: [SCREENER_STATE.json](SCREENER_STATE.json); goal: [SCREENE
 
 Latest repairs discard and restart inconsistent discovery once, and stop admitting metadata HTTP at 420 seconds so deferred candidates can be saved and unknown required inputs excluded. Focused local checks: 16 passed, one calendar dependency skip. Run 38540615867 has started from main repair commit eedc1df8eb58080294e4381a35c686dd4709c978. Inspect its actual code, tests and output before reporting success. Compact daily cron remains disabled; four legacy cron entries remain paused. Read the exact next command in state. Older status sections below are historical.
 
+## Latest run and fix — October 14
+
+Run [38540615867](https://github.com/thedukeryan/AI-Screener-/actions/runs/38540615867) passed required tests but produced no CSV: the 480-second verified-news stage alarm intentionally SIGKILLed the collector after 160/328 candidates, including 40 with headlines. This was a collector stage timeout, not a frozen chat. On main, `collectors/keyless_fields.py` now ends the news pass at 420 seconds, labels remaining candidates pending, saves its cursor, and returns partial so later steps can finish. Regression run [38547268268](https://github.com/thedukeryan/AI-Screener-/actions/runs/38547268268) is checking this change. No daily CSV exists yet; schedule remains disabled.
+
 # Current priority and applied news checkpoint — October 14 UTC / October 13 Chicago
 
 Mike's current goal is a compact daily Finviz-style screener. Broad daily archive collection is on hold as a development priority and may become a separate backtest job later. The current scheduled workflow still contains broad collection; no workflow split or pause is deployed yet. Read docs/CONTINUE_HERE_2026-10-14.md for details.
