@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "T5: stabilize compact discovery pagination; then validate a capped 100–200 ticker run",
+  "current_task": "Test automatic starting-list alternatives and implement useful partial-data retention for a broader daily universe near 500 tickers.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -23,15 +23,14 @@
   },
   "latest_output": null,
   "running_job": null,
-  "last_real_progress_utc": "2026-10-14T10:09:25Z",
+  "last_real_progress_utc": "2026-10-15T08:05:27.544408+00:00",
   "blocked": [
-    "Reference export session/timestamp remains unverified",
-    "Lifetime all-time ranges and exact ownership changes unavailable",
-    "Three distinct-session reliability remains pending",
-    "Actual new compact CSV and fresh-run coverage pending"
+    "Automatic source and selection for the broader roughly 500-ticker daily universe remain to be tested and chosen.",
+    "Saving useful incomplete rows and already-returned basic data is agreed policy; collector/export implementation and validation are still pending.",
+    "Repeated-session and roughly 500-ticker live-run reliability remain unproven."
   ],
-  "next_command": "Stabilize compact quote discovery when Yahoo's total changes during pagination. Then run one planned, capped 100–200 candidate validation after recording provider daily usage/reset context; do not call it a successful full screener until a valid CSV is saved.",
-  "status": "NO_VALID_COMPACT_CSV_DISCOVERY_PAGINATION_UNSTABLE",
+  "next_command": "Read docs/SCREENER_GOALS.md first. Preserve working collection/field fixes; test TradingView and other automatic sources, implement useful partial-data retention, then validate a roughly 500-ticker real-data run. Do not require exact Finviz membership or every optional field. Weekly manual starting lists are an acceptable backup.",
+  "status": "GOAL_DOCUMENTED_PARTIAL_RETENTION_AND_500_TICKER_VALIDATION_PENDING",
   "implementation_commit": "eedc1df8eb58080294e4381a35c686dd4709c978",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -40,7 +39,8 @@
     "independent_progress_fix": "No must-fix issue found in primary-onlydelivery/10-rowcachecheckpoints;14localtests13pass1calendar skip",
     "deferred_details_preservation": "Original per-field retrieval dates retained; <=7daycachedvalues reused, expired/undated priorvalues stored separately. Core refresh cannot resetestimateage; actualmethod anddate-retentiontests pass.",
     "latest_independent": "Reviewer caught and test clock corrected; HTTP layers now receive only remaining soft budget (deterministic expected client 417s, source 414s). Corrected test and compact run queued; reviewer verifying current main.",
-    "latest_full_github_check": "Run 38547268268: required regression/frozen checks including graceful partial-news test passed; fresh compact collection started."
+    "latest_full_github_check": "Required code checks passed for successful small live run 38701607876. This documentation update did not rerun tests.",
+    "historical_note": "Older review entries, failed-job records and prior-run logs are historical. They must not override latest_compact_run or the current goal document."
   },
   "attempted_tasks": [
     "T3 compact implementation/live launch",
@@ -71,8 +71,8 @@
   },
   "schedules": {
     "legacy_daily_cron": "PAUSED:fourcombinedcronentriesremoved; manual/pushmodespreserved; norunningjobcancelled",
-    "compact_cron": "NOT_ENABLED:pendingactualvalidCSV",
-    "reason": "Explicitscope lock keeps broadarchive/strategywork manualduringcompact phase"
+    "compact_cron": "NOT_ENABLED: pending broader-universe/data-retention implementation and live reliability validation",
+    "reason": "Current collection goal is documented in SCREENER_GOALS.md; this documentation update did not launch a workflow or enable scheduling."
   },
   "last_launch_failure": {
     "run_id": "38533156290",
@@ -82,23 +82,31 @@
     "fixed": "same one-fetch/rebase/nonforcepush retry appliedtoinitialhealthsave"
   },
   "last_completed_job": {
-    "run_id": "38535466699",
-    "session": "2026-10-13",
-    "code_commit": "185b74ebd56ce20207a3856287813f039b94230e",
-    "tests": 693,
-    "subtests": 48,
-    "frozen_prompts": 8,
-    "provider_discovery_rows": 3455,
-    "fundamental_checkpoint_completed_rows": 350,
-    "result": "FAILED_NO_CSV_FUNDAMENTAL_STAGE_BUDGET",
-    "saved_cache_key": "compact-data-Linux-38535466699-1",
-    "limits": "Completed-row checkpoint includes errors; it is not a count of fully verified stocks."
+    "run_id": "38701607876",
+    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38701607876",
+    "required_checks": "passed",
+    "result": "Successful small live test; test-only CSV with health PARTIAL.",
+    "runtime_seconds": 771,
+    "discovered_basic_rows": 2573,
+    "test_sample_tickers": 200,
+    "technical_rows": 199,
+    "later_lookup_rows": 31,
+    "exported_rows": 22,
+    "final_exclusions": "9 rows excluded under old final float/country checks. New goal retains useful already-collected data; retention change is not implemented yet.",
+    "yahoo_requests": 480,
+    "yahoo_rate_limit_responses": 0,
+    "news_candidates_with_headlines": 7,
+    "news_candidate_total": 31,
+    "news_export_rows_with_headlines": 6,
+    "news_source_scope": "partial/observed only",
+    "failed_price_symbols": [
+      "NXDR"
+    ],
+    "session": "2026-10-14",
+    "code_commit": "935d7edb5585d808b777a5e7e7644d781da8fa96",
+    "test_only": true
   },
-  "queued_job": {
-    "id": "38548113200",
-    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38548113200",
-    "status": "QUEUED_CORRECTED_HTTP_DEADLINES_AND_TEST"
-  },
+  "queued_job": null,
   "prior_runs": [
     {
       "id": "38547268268",
@@ -112,11 +120,26 @@
     }
   ],
   "latest_test_result": {
-    "run_id": "38622271842",
-    "tests_passed": 697,
-    "tests_failed": 0,
-    "subtests_passed": 48,
-    "result": "Required tests passed; run failed before company-field collection because quote-universe total changed from 3522 to 3523 twice at offset 250."
+    "run_id": "38701607876",
+    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38701607876",
+    "required_checks": "passed",
+    "result": "Successful small live test; test-only CSV with health PARTIAL.",
+    "runtime_seconds": 771,
+    "discovered_basic_rows": 2573,
+    "test_sample_tickers": 200,
+    "technical_rows": 199,
+    "later_lookup_rows": 31,
+    "exported_rows": 22,
+    "final_exclusions": "9 rows excluded under old final float/country checks. New goal retains useful already-collected data; retention change is not implemented yet.",
+    "yahoo_requests": 480,
+    "yahoo_rate_limit_responses": 0,
+    "news_candidates_with_headlines": 7,
+    "news_candidate_total": 31,
+    "news_export_rows_with_headlines": 6,
+    "news_source_scope": "partial/observed only",
+    "failed_price_symbols": [
+      "NXDR"
+    ]
   },
   "latest_plugin_pilot": {
     "date": "2026-10-14",
@@ -155,13 +178,14 @@
     "next": "Compare candidate sources on a larger saved-response sample, verify original publication dates, and deduplicate syndicated copies before selecting 1-3 sources."
   },
   "latest_compact_run": {
-    "run_id": "38622271842",
-    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38622271842",
-    "conclusion": "FAILED_BEFORE_NEWS_OR_FUNDAMENTAL_COLLECTION",
-    "elapsed_seconds": 79,
-    "news_provider_calls": "None reached; stopped during Yahoo quote-universe discovery",
-    "error": "Quote universe total changed from 3522 to 3523 on initial read and retry at offset 250.",
-    "next": "Stabilize discovery pagination before the next quota-preserving 100–200 candidate test."
+    "run_id": "38701607876",
+    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38701607876",
+    "conclusion": "SUCCESSFUL_SMALL_LIVE_TEST_PARTIAL_FIELDS",
+    "elapsed_seconds": 771,
+    "test_only": true,
+    "artifact_id": 11956199990,
+    "output_path": "outputs/compact/tests/2026-10-14-38701607876/screener.csv",
+    "note": "No full production universe reduction or scheduled daily 500-ticker run was proven."
   },
   "prior_full_run_durations": [
     {
@@ -183,8 +207,40 @@
       "search completed; no relevant recent news found",
       "incomplete/failed/not checked"
     ],
-    "rollout": "Fix pagination and no-progress issues; record provider quota/reset and run usage; add a supported public-search supplement plus original issuer/SEC verification; run a quota-planned 100-150 candidate test and repeat across sessions.",
+    "rollout": "Preserve working sources and partial statuses. Test new sources with measured request budgets, retain useful incomplete rows, and validate the broader approximately 500-ticker universe. Optional news gaps alone do not block saving data.",
     "limits": "Manual web search used in this review is not connected to GitHub Actions. Bigdata stays paused pending billing clarification.",
     "report": "docs/diagnostics/WEB_NEWS_SOURCE_REVIEW_2026-10-14.md"
+  },
+  "current_goal_document": "docs/SCREENER_GOALS.md",
+  "goal_updated_local": "2026-10-15T18:15:17-05:00",
+  "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
+  "updated_utc": "2026-10-15T23:15:17Z",
+  "latest_test_output": {
+    "run_id": "38701607876",
+    "rows": 22,
+    "status": "PARTIAL",
+    "test_only": true,
+    "artifact_id": 11956199990,
+    "path": "outputs/compact/tests/2026-10-14-38701607876",
+    "production_output": false
+  },
+  "output_retention_policy": {
+    "description": "Save useful already-collected ticker records and populated fields even when other fields are blank. Do not spend excessive requests chasing isolated missing values.",
+    "example": "600 useful collected tickers, 200 missing a few fields: retain useful data for all 600.",
+    "target_daily_tickers": "roughly 500, not an exact count or a reason to discard additional useful collected rows",
+    "prompt_rule": "A prompt may skip a row it cannot use; retain that row in saved data for future prompts.",
+    "implementation_status": "documented; not implemented or tested by this documentation-only update",
+    "source_time_rule": "Save collection/source dates and original news timestamps; never fill an older snapshot with later facts."
+  },
+  "scope_update": {
+    "finviz_subscription_dependency": "excluded; purpose is cancellation",
+    "old_finviz_filters": "Historical file-size constraints; not mandatory exact new universe rules",
+    "research_horizons": {
+      "short_term": "1–7 days",
+      "long_term": "3–12 months"
+    },
+    "universe_focus": "micro/small/some mid caps, including momentum, rebound and longer-term possibilities",
+    "automatic_source_tests": "TradingView and other alternatives pending",
+    "weekly_manual_list": "acceptable backup; daily fields still need updating and list date must be recorded"
   }
 }
