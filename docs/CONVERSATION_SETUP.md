@@ -1,5 +1,20 @@
 # Automated Screener Conversation Setup
 
+## Current screener goal — read first
+
+Read [SCREENER_GOALS.md](SCREENER_GOALS.md) before changing collection or filters.
+Mike updated the goal on 2026-10-15: replace Finviz, aim for roughly 500 useful
+micro/small/some mid-cap ticker records daily, retain useful incomplete data,
+and support 1–7 day and 3–12 month research. Old Finviz file-size filters and
+complete-row-only assumptions are superseded. Finviz paid access is excluded.
+Automatic sources, including TradingView, still require testing; a weekly manual
+list is an acceptable backup. These are documented requirements; implementation
+and a roughly 500-ticker live run are still pending.
+
+Read SCREENER_STATE.json and the latest SCREENER_PROGRESS.jsonl entries for
+actual results. Keep historical test failures as history, not current blockers.
+
+
 All conversations stay inside the same ChatGPT project and use this repository
 as the durable source of truth. Production strategies remain frozen until a
 challenger passes backtest, holdback, and forward-validation gates.
