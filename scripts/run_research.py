@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Capture a bounded research universe and preserve useful partial results."""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+import time
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from screener.calendar import latest_completed_session
+from screener.collection_supervisor import run_supervised
+from screener.compact import atomic_json, coverage, deterministic_candidate_sample, export_frame, immutable_csv
+from screener.research import atomic_frame, discovery_values, retain_research_rows
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--target", type=int, default=500)
+    args = parser.parse_args()
+    if not 1 <= args.target <= 1000:
+        parser.error("--target must be between 1 and 1000")
+    session = latest_completed_session().strftime("%Y-%m-%d")
+    run_id = os.environ.get("GITHUB_RUN_ID", datetime.now(timezone.utc).strftime("local-%Y%m%dT%H%M%SZ"))
+    output = ROOT / "outputs/research" / session / run_id
+    work = ROOT / ".cache/research_run" / run_id
+    cache = ROOT / ".cache/compact"
+    results = work / "results"
+    for path in (output, results, cache):
+        path.mkdir(parents=True, exist_ok=True)
+    started = time.monotonic()
+    health = {"status": "STARTED", "session": session, "run_id": run_id,
+        "run_mode": "RESEARCH_VALIDATION", "target_tickers": args.target,
+        "code_commit": os.environ.get("GITHUB_SHA"),
+        "started_utc": datetime.now(timezone.utc).isoformat(),
+        "retention_policy": "Keep useful incomplete rows and already-returned basic records",
+        "account_credits_before_run": "Unknown; earlier usage is not assumed to be zero",
+        "automatic_daily_schedule": False}
+    def save(status, **extra):
+        health.update(status=status, runtime_seconds=round(time.monotonic() - started, 3), **extra)
+        atomic_json(output / "health.json", health)
+    if (output / "screener.csv").exists():
+        raise RuntimeError("This run already has a saved dataset; refusing to overwrite it")
+    settings_path = ROOT / "config/research.json"
+    discovery_path = work / "discovery.json"
+    env = os.environ.copy()
+    env.update(SCREENER_COLLECTION_MODE="compact", SCREENER_RESEARCH_MODE="1",
+        SCREENER_SETTINGS_FILE=str(settings_path), SCREENER_CACHE_DIR=str(cache),
+        SCREENER_RESULTS_DIR=str(results), SCREENER_EVIDENCE_DIR=str(work / "evidence"),
+        SCREENER_COMPACT_DISCOVERY=str(discovery_path),
+        SCREENER_RESEARCH_CHECKPOINT=str(results / "research_checkpoint.csv"),
+        SCREENER_COMPACT_TEST_UNIVERSE_LIMIT=str(args.target),
+        SCREENER_COMPACT_MAX_CANDIDATES=str(args.target),
+        SCREENER_KEYLESS_NEWS_PRIMARY="1", SCREENER_USE_YAHOO_PREFILTER="0")
+    # Reuse the proven compact cache rather than repeating prior provider work.
+    if not (cache / "seeded.json").exists():
+        legacy = ROOT / ".cache/smcolab"
+        copied = []
+        if legacy.exists():
+            for path in legacy.iterdir():
+                if path.is_file() and path.suffix in {".pkl", ".gz", ".json"} and not (cache / path.name).exists():
+                    shutil.copy2(path, cache / path.name)
+                    copied.append(path.name)
+        atomic_json(cache / "seeded.json", {"optional_legacy_copy": copied})
+    save("DISCOVERY_RUNNING")
+    try:
+        run_supervised([sys.executable, str(ROOT / "scripts/compact_discovery.py"),
+            "--session", session, "--output", str(discovery_path), "--settings", str(settings_path)],
+            cwd=work, env=env, deadline_seconds=90, stall_seconds=60, heartbeat_seconds=20,
+            progress_prefixes=("Compact discovery:",), checkpoint_file=work / "discovery_supervisor.json")
+    except Exception as exc:
+        save("FAILED_DISCOVERY", error_type=type(exc).__name__, detail=str(exc)[:300])
+        raise
+    record = json.loads(discovery_path.read_text())
+    with gzip.open(output / "discovery.json.gz", "wt", encoding="utf-8") as handle:
+        json.dump(record, handle)
+    basic = discovery_values(record, session)
+    selected = deterministic_candidate_sample(basic, args.target)
+    # Save all useful inexpensive data before making the slower requests.
+    immutable_csv(output / "basic_all.csv", basic)
+    immutable_csv(output / "selected_basic.csv", selected)
+    atomic_json(output / "selection.json", {
+        "source_rows": len(basic), "selected_rows": len(selected), "target": args.target,
+        "method": "Stable SHA-256 ticker sample, independent of current winners/losers",
+        "settings": json.loads(settings_path.read_text()),
+        "note": "All basic source rows are preserved; the sample limits new per-ticker work, not saved data."})
+    print(f"Saved all {len(basic)} basic source rows; collecting further data for {len(selected)} stocks", flush=True)
+    save("COLLECTION_RUNNING", discovered_rows=len(basic), selected_rows=len(selected),
+         discovery_requests=record.get("request_report"))
+    collector_error = None
+    try:
+        run_supervised([sys.executable, str(ROOT / "collectors/smcolab_extended.py")],
+            cwd=work, env=env, deadline_seconds=40 * 60, stall_seconds=240, heartbeat_seconds=20,
+            progress_prefixes=("Compact stage:", "Collection progress:", "News:", "Insiders:",
+                "Insider catch-up:", "Saved", "Updated", "Checking", "Stocks proceeding",
+                "Market session", "Tested field", "Saving", "Downloading", "Research checkpoint:"),
+            progress_file=cache / "compact_stage.json", checkpoint_file=work / "collection_supervisor.json")
+    except Exception as exc:
+        collector_error = {"error_type": type(exc).__name__, "detail": str(exc)[:300]}
+        print(f"Collection stopped: {type(exc).__name__}; preserving completed work", flush=True)
+    checkpoint = results / "research_checkpoint.csv"
+    extended = results / "compact_extended.csv"
+    collected = pd.DataFrame()
+    for path in (checkpoint, extended):
+        if path.exists():
+            from screener.research import merge_useful
+            collected = merge_useful(collected, pd.read_csv(path, low_memory=False))
+    retained = retain_research_rows(selected, collected, session)
+    if retained.empty:
+        save("FAILED_NO_USEFUL_ROWS", collector_error=collector_error)
+        raise RuntimeError("No useful research records to save")
+    reference = json.loads((ROOT / "docs/reference/finviz_reference.json").read_text())
+    exported = export_frame(retained, reference)
+    immutable_csv(output / "extended.csv", retained)
+    immutable_csv(output / "screener.csv", exported)
+    for filename in ("research_checkpoint.json", "compact_collection_report.json", "compact_preselection_exclusions.json"):
+        if (results / filename).exists():
+            shutil.copy2(results / filename, output / filename)
+    report = json.loads((results / "compact_collection_report.json").read_text()) if (results / "compact_collection_report.json").exists() else {}
+    save("PARTIAL", row_count=len(retained), exported_columns=len(exported.columns),
+        saved_basic_rows=len(basic), coverage=coverage(exported),
+        collector_completed=collector_error is None and extended.exists(),
+        collector_error=collector_error, collection=report,
+        missing_columns=[col for col, count in coverage(exported).items() if count == 0],
+        limits=["Missing optional fields retained as blank; rows are not removed for completeness",
+                "Stable sample of a provider-filtered universe; not every listed stock",
+                "Source coverage, repeated-session reliability and all-field accuracy remain unproven",
+                "Long-horizon backtests require dated records and later outcomes that do not exist yet"])
+    manifest = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in output.iterdir() if p.is_file() and p.name != "manifest.json"}
+    atomic_json(output / "manifest.json", manifest)
+    for name, digest in manifest.items():
+        if hashlib.sha256((output / name).read_bytes()).hexdigest() != digest:
+            raise RuntimeError("Saved research file digest mismatch")
+    if set(pd.read_csv(output / "selected_basic.csv")["Ticker"]) - set(pd.read_csv(output / "extended.csv")["Ticker"]):
+        raise RuntimeError("A selected ticker was lost during saving")
+    print(f"Saved research CSV: {session}; {len(retained)} stocks; {len(basic)} basic records archived; collector completed={health['collector_completed']}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

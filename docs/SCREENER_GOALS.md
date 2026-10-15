@@ -7,7 +7,7 @@ Authority: Mike's instructions in this conversation, confirmed at 15:51 and expa
 
 This is the current product description. It supersedes older requirements to reproduce the exact Finviz ticker list, enforce every old Finviz filter, or discard useful rows because fields are missing. Preserve earlier test reports as historical evidence.
 
-These are agreed requirements, not a claim that the current collector already implements them. This update changes documentation only.
+These are agreed requirements. The new research capture path is implemented for validation; see [implementation decisions and evidence](SCREENER_DECISIONS_2026-10-15.md). Real GitHub results and repeated-session reliability must be verified before claiming the daily system is proven.
 
 ## Purpose
 
@@ -53,7 +53,7 @@ Preferred approach: obtain a useful starting list and basic fields in bulk, then
 - A weekly manual CSV or ticker-list download is an acceptable backup. Daily data could then be refreshed for that list; companies added between list updates would wait until the next update.
 - Manual weekly updates must be labeled with their source and list date.
 - ChatGPT-installed plugins and manual web searches are not automatically available inside GitHub Actions. Establish a working automatic connection before claiming they power the daily run.
-- No source replacement has been selected by this documentation update. TradingView automatic collection remains untested here.
+- The implemented source-options probe will measure TradingView, Nasdaq directory downloads and configured FMP access in GitHub. Yahoo remains the initial validation source; inspect the actual probe report before claiming another source works.
 
 ## Preserve records for honest backtests
 

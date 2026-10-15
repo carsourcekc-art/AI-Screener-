@@ -135,6 +135,16 @@ MIN_WEEK_PERFORMANCE = -5.00
 # Repository runs use one effective settings file. Standalone Colab copies
 # retain the original defaults when the repository modules are unavailable.
 COMPACT_MODE = os.environ.get("SCREENER_COLLECTION_MODE") == "compact"
+RESEARCH_MODE = os.environ.get("SCREENER_RESEARCH_MODE") == "1"
+
+def _research_checkpoint(frame):
+    if globals().get("RESEARCH_MODE", False):
+        from screener.research import save_checkpoint
+        client = globals().get("_YAHOO_CLIENT")
+        save_checkpoint(os.environ["SCREENER_RESEARCH_CHECKPOINT"], frame,
+                        request_report=client.gate.report() if client else None)
+        print(f"Research checkpoint: {len(frame)} useful records saved", flush=True)
+
 COLLECTION_SETTINGS = None
 ARCHIVE_CAPTURE = False
 try:
@@ -158,7 +168,7 @@ try:
         MIN_MONTH_PERFORMANCE = CURRENT_PROFILE["min_month_performance_pct"]
         MIN_WEEK_PERFORMANCE = CURRENT_PROFILE["min_week_performance_pct"]
         ARCHIVE_CAPTURE = True
-        if globals().get("COMPACT_MODE", False) and CURRENT_PROFILE["allow_missing_float"]:
+        if globals().get("COMPACT_MODE", False) and not globals().get("RESEARCH_MODE", False) and CURRENT_PROFILE["allow_missing_float"]:
             raise ValueError("Compact mode requires known float")
 except ImportError:
     print("Repository profile/archive modules unavailable; using standalone defaults.")
@@ -824,7 +834,7 @@ else:
 symbols = universe_df["Yahoo Ticker"].tolist()
 if globals().get("COMPACT_MODE", False):
     from screener.compact import mark_stage as _compact_mark_stage
-    _compact_mark_stage("prices", 600, CACHE_DIR / "compact_stage.json")
+    _compact_mark_stage("prices", 1200 if globals().get("RESEARCH_MODE", False) else 600, CACHE_DIR / "compact_stage.json")
 
 
 # ============================================================
@@ -1447,6 +1457,12 @@ if full_download_symbols:
             )
             price_source_map[symbol] = "Yahoo"
 
+        if globals().get("RESEARCH_MODE", False):
+            _rows = [technical_snapshot(history_by_symbol.get(sym, pd.DataFrame()), sym, price_source=price_source_map.get(sym, "Yahoo")) for sym in batch]
+            _rows = [row for row in _rows if row is not None]
+            if _rows:
+                _research_checkpoint(pd.DataFrame(_rows))
+
         full_batch_count += 1
         if full_batch_count % (5 if globals().get("COMPACT_MODE", False) else 20) == 0:
             print(
@@ -1493,6 +1509,12 @@ if update_symbols:
                 )
                 price_source_map[symbol] = "Yahoo Cache + Update"
                 updated_symbols.add(symbol)
+
+            if globals().get("RESEARCH_MODE", False):
+                _rows = [technical_snapshot(history_by_symbol.get(sym, pd.DataFrame()), sym, price_source=price_source_map.get(sym, "Yahoo")) for sym in batch]
+                _rows = [row for row in _rows if row is not None]
+                if _rows:
+                    _research_checkpoint(pd.DataFrame(_rows))
 
             update_batch_count += 1
             if update_batch_count % (5 if globals().get("COMPACT_MODE", False) else 20) == 0:
@@ -1744,6 +1766,9 @@ technical_df = (
 )
 
 print(f"Calculated technical data for {len(technical_df):,} stocks.")
+if globals().get("RESEARCH_MODE", False):
+    technical_df["Price History Status"] = "COLLECTED"
+    _research_checkpoint(technical_df)
 
 # Save updated histories before the slower fundamental stage.
 save_price_history_cache(history_by_symbol, price_source_map)
@@ -1816,7 +1841,7 @@ technical_df["Relative Strength vs QQQ (Month)"] = (
 if ARCHIVE_CAPTURE:
     _current_price_mask, _ = evaluate_filters(technical_df, CURRENT_PROFILE, stage="price")
     _current_prefilter = universe_df.set_index("Yahoo Ticker")["Current Prefilter Match"]
-    technical_df["Current Price Filter Match"] = _current_price_mask & technical_df["Yahoo Ticker"].map(_current_prefilter).fillna(False)
+    technical_df["Current Price Filter Match"] = (True if globals().get("RESEARCH_MODE", False) else _current_price_mask & technical_df["Yahoo Ticker"].map(_current_prefilter).fillna(False))
     from screener.collection_policy import plan_details
     technical_df, price_filtered, _detail_report = plan_details(
         technical_df, universe_df["Yahoo Ticker"],
@@ -2795,6 +2820,7 @@ if fundamental_fetch_symbols:
 
                 if globals().get("COMPACT_MODE", False) and len(fundamental_rows) % 10 == 0:
                     save_pickle_file(FUNDAMENTAL_CACHE_FILE, fundamental_cache)
+                    _research_checkpoint(pd.DataFrame(fundamental_rows))
                     print(f"Saved fundamentals checkpoint: {len(fundamental_rows)} completed rows", flush=True)
 
     finally:
@@ -2828,6 +2854,7 @@ result_df = price_filtered.merge(
 # ============================================================
 
 if globals().get("COMPACT_MODE", False):
+    _research_checkpoint(result_df)
     _compact_mark_stage("bulk_filters_and_cached_fallbacks", 240, CACHE_DIR / "compact_stage.json")
 
 _news_current_price_symbols = set(result_df.loc[
@@ -4785,6 +4812,7 @@ if fmp_earnings_map:
 # that already have cached articles. New adverse headlines must still be checked.
 if ADD_NEWS_AND_CATALYSTS and ARCHIVE_CAPTURE:
     if globals().get("COMPACT_MODE", False):
+        _research_checkpoint(result_df)
         _compact_mark_stage("verified_news", 480, CACHE_DIR / "compact_stage.json")
     try:
         from collectors.keyless_fields import enrich_keyless_news, checkpoint as _source_checkpoint
@@ -4999,7 +5027,7 @@ result_df["Float Status"] = np.where(
     "Float Verified In Range",
 )
 
-if globals().get("COMPACT_MODE", False):
+if globals().get("COMPACT_MODE", False) and not globals().get("RESEARCH_MODE", False):
     # Keep all price-qualified candidates until the later share/float recovery.
     # An early missing float must neither pass publication nor prevent recovery.
     _compact_price_mask, _compact_price_reasons = evaluate_filters(result_df, CURRENT_PROFILE, stage="price")
@@ -5646,6 +5674,7 @@ fetch_jobs = []
 
 if globals().get("ARCHIVE_CAPTURE", False):
     if globals().get("COMPACT_MODE", False):
+        _research_checkpoint(result_df)
         _compact_mark_stage("insiders", 240, CACHE_DIR / "compact_stage.json")
     try:
         from screener.source_runtime import BoundedHttpClient
@@ -5793,6 +5822,7 @@ print(
 # ============================================================
 
 if globals().get("COMPACT_MODE", False):
+    _research_checkpoint(result_df)
     _compact_mark_stage("advanced_fields", 360, CACHE_DIR / "compact_stage.json")
 
 def _find_col(df, candidates):
@@ -7059,6 +7089,7 @@ for column in (
         ordered_columns.append(column)
 
 if globals().get("COMPACT_MODE", False):
+    _research_checkpoint(result_df)
     _compact_mark_stage("export", 120, CACHE_DIR / "compact_stage.json")
     _full = result_df.copy()
     _full.to_csv(RESULTS_DIR / "compact_extended.csv", index=False)
@@ -7075,7 +7106,7 @@ if globals().get("COMPACT_MODE", False):
         "metadata_deferred_symbols": compact_metadata_deferred,
         "compact_fallback_policy": "Valid cached fallbacks reused; uncached per-stock SEC/sector/selected duplicate requests deferred; final bulk adapters retained",
         "price_session": TARGET_DATE_STR, "news_insider_cutoff_utc": SOURCE_SNAPSHOT_CUTOFF_ISO,
-        "collected_utc": utc_now_iso(), "yahoo_request_report": _YAHOO_CLIENT.gate.report() if _YAHOO_CLIENT else None})
+        "collected_utc": utc_now_iso(), "research_mode": RESEARCH_MODE, "yahoo_request_report": _YAHOO_CLIENT.gate.report() if _YAHOO_CLIENT else None})
 
 if ARCHIVE_CAPTURE and not globals().get("COMPACT_MODE", False):
     if _YAHOO_CLIENT is not None:
@@ -7226,4 +7257,5 @@ if not _automation_results:
     except Exception as exc:
         print(f"Automatic download did not open: {exc}")
         print(f"Use the permanent copy: {DRIVE_OUTPUT_CSV}")
+
 

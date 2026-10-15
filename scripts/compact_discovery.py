@@ -20,8 +20,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--session", required=True)
     p.add_argument("--output", required=True)
+    p.add_argument("--settings", default=str(ROOT / "config/compact.json"))
     args = p.parse_args()
-    settings = load_settings(ROOT / "config/compact.json")
+    settings = load_settings(args.settings)
     client = PacedYahooClient(yf, settings["request_policy"])
     profile = settings["profiles"]["current"]
     # Float, relative volume, and performance remain later data-backed gates.
@@ -41,3 +42,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

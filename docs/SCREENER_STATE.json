@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Test automatic starting-list alternatives and implement useful partial-data retention for a broader daily universe near 500 tickers.",
+  "current_task": "Verify GitHub checks and run the new 500-ticker research capture; inspect CSVs and source-option measurements.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,12 +25,11 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-15T08:05:27.544408+00:00",
   "blocked": [
-    "Automatic source and selection for the broader roughly 500-ticker daily universe remain to be tested and chosen.",
-    "Saving useful incomplete rows and already-returned basic data is agreed policy; collector/export implementation and validation are still pending.",
-    "Repeated-session and roughly 500-ticker live-run reliability remain unproven."
+    "Real GitHub regression and source-option probe pending.",
+    "500-ticker live completeness/runtime and repeated-session reliability remain unproven."
   ],
-  "next_command": "Read docs/SCREENER_GOALS.md first. Preserve working collection/field fixes; test TradingView and other automatic sources, implement useful partial-data retention, then validate a roughly 500-ticker real-data run. Do not require exact Finviz membership or every optional field. Weekly manual starting lists are an acceptable backup.",
-  "status": "GOAL_DOCUMENTED_PARTIAL_RETENTION_AND_500_TICKER_VALIDATION_PENDING",
+  "next_command": "Read docs/SCREENER_DECISIONS_2026-10-15.md, inspect the new Research Screener Validation workflow checks, then manually launch target=500. Inspect actual saved counts/coverage/runtime and source_options.json; do not assume a completed collector from a partial-recovery CSV.",
+  "status": "RESEARCH_CAPTURE_IMPLEMENTED_GITHUB_VALIDATION_PENDING",
   "implementation_commit": "eedc1df8eb58080294e4381a35c686dd4709c978",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -229,18 +228,19 @@
     "example": "600 useful collected tickers, 200 missing a few fields: retain useful data for all 600.",
     "target_daily_tickers": "roughly 500, not an exact count or a reason to discard additional useful collected rows",
     "prompt_rule": "A prompt may skip a row it cannot use; retain that row in saved data for future prompts.",
-    "implementation_status": "documented; not implemented or tested by this documentation-only update",
+    "implementation_status": "New research capture path and interrupted-run saving tests implemented locally; real GitHub run pending.",
     "source_time_rule": "Save collection/source dates and original news timestamps; never fill an older snapshot with later facts."
   },
   "scope_update": {
     "finviz_subscription_dependency": "excluded; purpose is cancellation",
     "old_finviz_filters": "Historical file-size constraints; not mandatory exact new universe rules",
     "research_horizons": {
-      "short_term": "1–7 days",
-      "long_term": "3–12 months"
+      "short_term": "1\u20137 days",
+      "long_term": "3\u201312 months"
     },
     "universe_focus": "micro/small/some mid caps, including momentum, rebound and longer-term possibilities",
     "automatic_source_tests": "TradingView and other alternatives pending",
     "weekly_manual_list": "acceptable backup; daily fields still need updating and list date must be recorded"
-  }
+  },
+  "implementation_decisions": "docs/SCREENER_DECISIONS_2026-10-15.md"
 }

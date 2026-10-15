@@ -1,0 +1,106 @@
+"""Lossless daily research capture: missing fields do not remove useful rows."""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+import os
+from pathlib import Path
+import re
+
+import pandas as pd
+
+from .compact import atomic_json, discovery_frame
+
+
+def atomic_frame(path, frame):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    frame.to_csv(temporary, index=False, na_rep="")
+    os.replace(temporary, path)
+
+
+def discovery_values(record, session):
+    """Preserve the actual bulk response, with explicit quote/session dates."""
+    frame = discovery_frame(record, session)
+    raw = pd.DataFrame(record["quotes"])
+    mapping = {
+        "Company": "longName", "Market Cap": "marketCap", "Price": "regularMarketPrice",
+        "Volume": "regularMarketVolume", "Average Volume": "averageDailyVolume3Month",
+        "Open": "regularMarketOpen", "High": "regularMarketDayHigh", "Low": "regularMarketDayLow",
+        "Prev Close": "regularMarketPreviousClose", "Change": "regularMarketChangePercent",
+        "Country": "country", "Shares Outstanding": "sharesOutstanding",
+    }
+    for column, source in mapping.items():
+        if source in raw:
+            frame[column] = raw[source].values
+    if "Company" not in frame:
+        frame["Company"] = frame["Prefilter Company"]
+    else:
+        frame["Company"] = frame["Company"].fillna(frame["Prefilter Company"])
+    stamp = pd.to_datetime(raw.get("regularMarketTime", pd.Series(index=raw.index, dtype=float)),
+                           unit="s", utc=True, errors="coerce")
+    dates = stamp.dt.tz_convert("America/New_York").dt.strftime("%Y-%m-%d").fillna("")
+    frame["Quote Session"] = dates.values
+    frame["Quote Time UTC"] = stamp.astype(str).replace("NaT", "").values
+    frame["Requested Session"] = session
+    frame["Collected At UTC"] = record["collected_utc"]
+    frame["Basic Data Source"] = record["source"]
+    frame["Data Date"] = dates.values
+    frame["Price History Status"] = "NOT_COLLECTED"
+    frame["Detail Collection Status"] = "BASIC_QUOTE_ONLY"
+    # Do not pass off a stale/undated quote as today's price. Keep its value
+    # in an explicitly named field, while the normal Price column stays blank.
+    valid = frame["Quote Session"].eq(session)
+    frame["Source Quote Price"] = frame.get("Price", pd.Series(index=frame.index, dtype=float))
+    for column in ("Price", "Volume", "Open", "High", "Low", "Prev Close", "Change"):
+        if column in frame:
+            frame.loc[~valid, column] = None
+    return frame
+
+
+def merge_useful(base, newer):
+    """Coalesce per ticker, retaining earlier populated values and extra rows."""
+    def normalize(frame):
+        frame = frame.copy()
+        if "Ticker" not in frame and "Yahoo Ticker" in frame:
+            frame["Ticker"] = frame["Yahoo Ticker"].astype(str).str.replace("-", ".", regex=False)
+        if "Ticker" not in frame:
+            return pd.DataFrame(columns=["Ticker"]).set_index("Ticker")
+        valid = frame["Ticker"].notna() & frame["Ticker"].astype(str).str.fullmatch(r"[A-Z][A-Z0-9.\-]{0,14}")
+        frame = frame.loc[valid].copy()
+        if frame["Ticker"].duplicated().any():
+            raise ValueError("Duplicate research tickers; refusing ambiguous merge")
+        return frame.set_index("Ticker").replace(r"^\s*$", float("nan"), regex=True)
+    left, right = normalize(base), normalize(newer)
+    # An old or missing price date cannot overwrite a saved fresh price.
+    if "Data Date" in right and "Data Date" in left:
+        shared = left.index.intersection(right.index)
+        stale = right.loc[shared, "Data Date"].fillna("").astype(str).lt(left.loc[shared, "Data Date"].fillna("").astype(str))
+        for col in ("Price", "Volume", "Open", "High", "Low", "Prev Close", "Change", "Data Date"):
+            if col in right:
+                right.loc[shared[stale], col] = None
+    return right.combine_first(left).sort_index().reset_index()
+
+
+def save_checkpoint(path, frame, *, request_report=None):
+    path = Path(path)
+    previous = pd.read_csv(path, low_memory=False) if path.exists() else pd.DataFrame()
+    retained = merge_useful(previous, frame)
+    atomic_frame(path, retained)
+    atomic_json(path.with_suffix(".json"), {
+        "saved_rows": len(retained), "saved_utc": datetime.now(timezone.utc).isoformat(),
+        "yahoo_request_report": request_report,
+    })
+
+
+def retain_research_rows(base, collected, session):
+    retained = merge_useful(base, collected)
+    retained["Requested Session"] = session
+    if "Price History Status" in collected:
+        status = collected.set_index("Ticker")["Price History Status"] if "Ticker" in collected else None
+        if status is not None:
+            retained["Price History Status"] = retained["Ticker"].map(status).fillna(retained.get("Price History Status", "NOT_COLLECTED"))
+    retained["Populated Field Count"] = retained.notna().sum(axis=1)
+    retained["Retention Policy"] = "USEFUL_PARTIAL_ROWS_KEPT"
+    retained["Saved At UTC"] = datetime.now(timezone.utc).isoformat()
+    return retained
