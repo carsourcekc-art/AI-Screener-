@@ -141,6 +141,13 @@ def _research_checkpoint(frame):
     if globals().get("RESEARCH_MODE", False):
         from screener.research import save_checkpoint
         client = globals().get("_YAHOO_CLIENT")
+        frame = frame.copy()
+        if "Yahoo Ticker" in frame:
+            for label, name in (("Fundamental", "fundamental_cache"), ("News", "news_cache"), ("SEC", "sec_cache")):
+                records = globals().get(name)
+                if isinstance(records, dict):
+                    frame[f"{label} Cache Updated At UTC"] = frame["Yahoo Ticker"].map(
+                        lambda symbol: records.get(symbol, {}).get("updated_at"))
         save_checkpoint(os.environ["SCREENER_RESEARCH_CHECKPOINT"], frame,
                         request_report=client.gate.report() if client else None)
         print(f"Research checkpoint: {len(frame)} useful records saved", flush=True)

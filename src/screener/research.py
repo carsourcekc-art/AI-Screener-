@@ -101,6 +101,13 @@ def retain_research_rows(base, collected, session):
         if status is not None:
             retained["Price History Status"] = retained["Ticker"].map(status).fillna(retained.get("Price History Status", "NOT_COLLECTED"))
     retained["Populated Field Count"] = retained.notna().sum(axis=1)
+    if "Performance (Week)" in retained:
+        history = retained["Performance (Week)"].notna()
+        retained.loc[history, "Price History Status"] = "COLLECTED"
+        retained.loc[history, "Detail Collection Status"] = "PRICE_HISTORY_COLLECTED"
+    if "Fundamental Cache Status" in retained:
+        attempted = retained["Fundamental Cache Status"].notna()
+        retained.loc[attempted, "Detail Collection Status"] = "COMPANY_FIELDS_ATTEMPTED"
     retained["Retention Policy"] = "USEFUL_PARTIAL_ROWS_KEPT"
     retained["Saved At UTC"] = datetime.now(timezone.utc).isoformat()
     return retained

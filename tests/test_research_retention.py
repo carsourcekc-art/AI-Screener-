@@ -86,7 +86,7 @@ def test_interrupted_real_entrypoint_publishes_all_selected_basic_and_finished_f
                             "regularMarketTime": 1792094400} for t in ["AAA", "BBB", "CCC"]]}))
         else:
             save_checkpoint(kwargs["env"]["SCREENER_RESEARCH_CHECKPOINT"], pd.DataFrame([
-                {"Yahoo Ticker": "AAA", "Price": 3, "Data Date": "2026-10-15", "Extra Field": 7},
+                {"Yahoo Ticker": "AAA", "Price": 3, "Data Date": "2026-10-15", "Extra Field": 7, "Performance (Week)": 0},
                 {"Yahoo Ticker": "BBB", "News Title": "Verified story"}]))
             raise RuntimeError("optional stage deadline")
     monkeypatch.setattr(module, "run_supervised", simulate)
@@ -95,6 +95,7 @@ def test_interrupted_real_entrypoint_publishes_all_selected_basic_and_finished_f
     saved = pd.read_csv(root / "extended.csv").set_index("Ticker")
     assert set(saved.index) == {"AAA", "BBB", "CCC"}
     assert saved.at["AAA", "Extra Field"] == 7
+    assert saved.at["AAA", "Price History Status"] == "COLLECTED"
     assert saved.at["BBB", "News Title"] == "Verified story"
     assert len(pd.read_csv(root / "screener.csv")) == 3
     health = json.loads((root / "health.json").read_text())
