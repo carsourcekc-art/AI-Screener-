@@ -9,7 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from screener.compact import atomic_json, consistent_quotes
+from screener.compact import atomic_json, build_first_pass_query, consistent_quotes
 from screener.profiles import load_settings
 from screener.yahoo_requests import PacedYahooClient
 
@@ -23,20 +23,20 @@ def main():
     args = p.parse_args()
     settings = load_settings(ROOT / "config/compact.json")
     client = PacedYahooClient(yf, settings["request_policy"])
-    # Deliberately wider than final cuts. No performance/float cuts from stale
-    # or incompatible metadata, no sector restrictions, no static ticker cap.
-    query = Q("and", [Q("eq", ["region", "us"]),
-        Q("is-in", ["exchange", "NMS", "NGM", "NCM", "NYQ"]),
-        Q("gte", ["intradaymarketcap", 50_000_000]),
-        Q("lte", ["intradaymarketcap", 20_000_000_000]),
-        Q("gt", ["intradayprice", 1]), Q("gt", ["avgdailyvol3m", 50_000])])
+    profile = settings["profiles"]["current"]
+    # Float, relative volume, and performance remain later data-backed gates.
+    query = build_first_pass_query(Q, profile)
     quotes = consistent_quotes(client.screen, query, args.output)
+    paging = json.loads(Path(args.output).read_text())
     atomic_json(args.output, {"status": "COMPLETE", "session": args.session,
         "collected_utc": datetime.now(timezone.utc).isoformat(),
-        "source": "Yahoo EquityQuery; Nasdaq+NYSE; widened numeric prefilter",
-        "reported_total": len(quotes), "quotes": quotes, "request_report": client.gate.report(),
+        "source": "Yahoo EquityQuery; current profile exchanges, market cap, price, and average volume",
+        "reported_total": paging["reported_total"], "unique_quote_count": len(quotes),
+        "initial_reported_total": paging["initial_reported_total"],
+        "one_row_drift": paging["one_row_drift"], "duplicates_skipped": paging["duplicates_skipped"],
+        "quotes": quotes, "request_report": client.gate.report(),
         "completeness": "PROVIDER_QUERY_COMPLETE_REFERENCE_RECALL_UNPROVED",
-        "limits": "Provider omitted metadata/membership cannot be proven complete without aligned comparison."})
+        "limits": "Yahoo query only supports first-pass filters; float/performance remain later gates. Provider omission cannot be ruled out."})
 
 
 if __name__ == "__main__":
