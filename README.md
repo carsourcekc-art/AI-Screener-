@@ -1,5 +1,24 @@
 # Automated Screener
 
+## Current collection goal and status — 2026-10-15
+
+Read [the current goals and saving rules](docs/SCREENER_GOALS.md) first.
+Replace Finviz; collect roughly 500 useful micro/small/some mid-cap records
+daily; retain useful incomplete rows and all valuable fields already obtained;
+support 1–7 day and 3–12 month research. Old filters used to shrink files are
+not mandatory new requirements.
+
+The latest verified run was a successful 200-ticker test with a 22-row CSV under
+the old filters. Broader-universe selection, keeping useful partial rows and a
+roughly 500-ticker real-data run remain pending. Daily schedules are paused.
+This goal update changed documentation only.
+
+The sections below describe the earlier combined strategy architecture and
+must not be read as confirmation that its schedules are currently enabled.
+See [current state](docs/SCREENER_STATE.json) and
+[progress history](docs/SCREENER_PROGRESS.jsonl) for actual evidence.
+
+
 Automated U.S. small/mid-cap aggressive-momentum system built from the frozen
 Run List 620 Alpha and Mechanical Bull rules.
 
