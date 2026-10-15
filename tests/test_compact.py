@@ -85,10 +85,10 @@ class CompactContracts(unittest.TestCase):
         self.assertEqual(report["duplicates_skipped"], 1)
 
     def test_candidate_test_sample_is_capped_and_repeatable(self):
-        frame = pd.DataFrame({"Yahoo Ticker": [f"T{i}" for i in range(500)], "Price": range(500)})
-        first = deterministic_candidate_sample(frame, 150)
-        again = deterministic_candidate_sample(frame.sample(frac=1, random_state=4), 150)
-        self.assertEqual(len(first), 150)
+        frame = pd.DataFrame({"Yahoo Ticker": [f"T{i}" for i in range(2626)], "Price": range(2626)})
+        first = deterministic_candidate_sample(frame, 1200)
+        again = deterministic_candidate_sample(frame.sample(frac=1, random_state=4), 1200)
+        self.assertEqual(len(first), 1200)
         self.assertEqual(first["Yahoo Ticker"].tolist(), again["Yahoo Ticker"].tolist())
 
     def test_bad_discovery_does_not_fall_back_to_all_listings(self):
