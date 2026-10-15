@@ -86,7 +86,7 @@ class DiscoveryChanged(RuntimeError):
 
 
 def consistent_quotes(screen, query, checkpoint):
-    """Discard inconsistent pages and restart once; never mix snapshots."""
+    """Retry material paging changes once; accept and record one-row drift."""
     for attempt in range(2):
         try:
             return paged_quotes(screen, query, checkpoint)
@@ -97,38 +97,86 @@ def consistent_quotes(screen, query, checkpoint):
 
 
 def paged_quotes(screen, query, checkpoint):
-    """No membership cap or full-market-history fallback. Exhaust reported total."""
-    quotes, total, seen = [], None, set()
-    while total is None or len(quotes) < total:
-        reply = screen(query, offset=len(quotes), size=250, sortField="ticker", sortAsc=True)
+    """Page the filtered result, tolerating one row of live-list churn."""
+    quotes, total, latest_total, seen = [], None, None, set()
+    raw_count = duplicates_skipped = 0
+    while latest_total is None or raw_count < latest_total:
+        reply = screen(query, offset=raw_count, size=250, sortField="ticker", sortAsc=True)
         if not isinstance(reply, dict) or not isinstance(reply.get("total"), int):
             raise RuntimeError("Discovery did not supply a verifiable total")
         if total is None:
             total = reply["total"]
-        if total <= 0:
+        latest_total = reply["total"]
+        if latest_total <= 0:
             raise RuntimeError("Discovery empty")
-        if reply["total"] != total:
-            raise DiscoveryChanged(f"Discovery total changed from {total} to {reply['total']} at offset {len(quotes)}")
+        if abs(latest_total - total) > 1:
+            raise DiscoveryChanged(f"Discovery total changed from {total} to {latest_total} at offset {raw_count}")
         page = reply.get("quotes") or []
-        if not page or len(quotes) + len(page) > total:
+        if not page or len(page) > 250:
             raise RuntimeError("Discovery pagination incomplete/inconsistent")
         for quote in page:
             ticker = quote.get("symbol")
-            if not ticker or ticker in seen:
-                raise RuntimeError("Discovery duplicate/missing symbol")
+            if not ticker:
+                raise RuntimeError("Discovery missing symbol")
+            if ticker in seen:
+                if latest_total == total:
+                    raise RuntimeError("Discovery duplicate symbol without a reported membership change")
+                duplicates_skipped += 1
+                if duplicates_skipped > 1:
+                    raise DiscoveryChanged("Discovery shifted by more than one ticker between pages")
+                continue
             seen.add(ticker)
-        quotes.extend(page)
-        atomic_json(checkpoint, {"status": "IN_PROGRESS", "reported_total": total,
-                                "completed_quotes": len(quotes), "quotes": quotes})
-        print(f"Compact discovery: {len(quotes)}/{total} quotes saved", flush=True)
+            quotes.append(quote)
+        raw_count += len(page)
+        atomic_json(checkpoint, {"status": "IN_PROGRESS", "reported_total": latest_total,
+                                "initial_reported_total": total, "completed_quotes": len(quotes),
+                                "raw_quotes_seen": raw_count, "duplicates_skipped": duplicates_skipped,
+                                "one_row_drift": latest_total != total or duplicates_skipped > 0,
+                                "quotes": quotes})
+        print(f"Compact discovery: {len(quotes)} unique quotes; provider reports {latest_total}", flush=True)
+    if abs(len(quotes) - latest_total) > 1:
+        raise DiscoveryChanged(f"Unique quote count {len(quotes)} does not match provider total {latest_total}")
+    atomic_json(checkpoint, {"status": "COMPLETE", "reported_total": latest_total,
+                            "initial_reported_total": total, "completed_quotes": len(quotes),
+                            "raw_quotes_seen": raw_count, "duplicates_skipped": duplicates_skipped,
+                            "one_row_drift": latest_total != total or duplicates_skipped > 0,
+                            "quotes": quotes})
     return quotes
+
+
+def deterministic_candidate_sample(frame, limit):
+    """Choose a repeatable, ticker-independent sample for a capped live test."""
+    if limit is None or len(frame) <= limit:
+        return frame.copy()
+    if limit <= 0 or "Yahoo Ticker" not in frame:
+        raise ValueError("A positive test limit and Yahoo Ticker column are required")
+    order = frame["Yahoo Ticker"].astype(str).map(
+        lambda symbol: hashlib.sha256(symbol.encode("utf-8")).hexdigest())
+    chosen = order.sort_values(kind="stable").index[:limit]
+    return frame.loc[chosen].sort_values("Yahoo Ticker", kind="stable").copy()
+
+
+def build_first_pass_query(query_type, profile):
+    """Build Yahoo's inexpensive first pass from the active profile."""
+    yahoo_exchanges = {"NASDAQ": ("NMS", "NGM", "NCM"), "NYSE": ("NYQ",)}
+    exchanges = [code for exchange in profile["exchanges"] for code in yahoo_exchanges[exchange]]
+    clauses = [query_type("eq", ["region", "us"]), query_type("is-in", ["exchange", *exchanges])]
+    if profile["min_market_cap"] is not None:
+        clauses.append(query_type("gte", ["intradaymarketcap", profile["min_market_cap"]]))
+    if profile["max_market_cap"] is not None:
+        clauses.append(query_type("lte", ["intradaymarketcap", profile["max_market_cap"]]))
+    if profile["min_price"] is not None:
+        clauses.append(query_type("gt", ["intradayprice", profile["min_price"]]))
+    if profile["min_average_volume"] is not None:
+        clauses.append(query_type("gt", ["avgdailyvol3m", profile["min_average_volume"]]))
+    return query_type("and", clauses)
 
 
 def discovery_frame(record, session):
     if record.get("status") != "COMPLETE" or record.get("session") != session:
         raise ValueError("Fresh complete discovery for target session required")
     quotes = record["quotes"]
-    if len(quotes) != record["reported_total"]:
+    if abs(len(quotes) - record["reported_total"]) > 1:
         raise ValueError("Incomplete discovery")
     frame = pd.DataFrame(quotes)
     if frame["symbol"].duplicated().any():

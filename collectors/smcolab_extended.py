@@ -1832,6 +1832,23 @@ else:
         (technical_df["Performance (Week)"] > MIN_WEEK_PERFORMANCE)
     ].copy()
 
+_test_sample_limit = os.environ.get("SCREENER_COMPACT_MAX_CANDIDATES")
+_test_sample_total = len(price_filtered)
+_test_sample_selected = None
+if ARCHIVE_CAPTURE and globals().get("COMPACT_MODE", False) and _test_sample_limit:
+    from screener.compact import deterministic_candidate_sample
+    _test_sample_limit = int(_test_sample_limit)
+    price_filtered = deterministic_candidate_sample(price_filtered, _test_sample_limit)
+    _test_sample_selected = len(price_filtered)
+    _detail_report["test_sample"] = {
+        "limit": _test_sample_limit,
+        "eligible_candidates": _test_sample_total,
+        "selected_candidates": _test_sample_selected,
+        "selection": "stable SHA-256 ticker sample",
+    }
+    _capture_context["detail_collection"] = _detail_report
+    print(f"LIVE TEST sample: {_test_sample_selected}/{_test_sample_total} candidates selected", flush=True)
+
 print(
     f"Stocks proceeding to detailed data collection: "
     f"{len(price_filtered):,}"
@@ -7036,6 +7053,10 @@ if globals().get("COMPACT_MODE", False):
     _compact_json(RESULTS_DIR / "compact_collection_report.json", {
         "session": TARGET_DATE_STR, "discovered": len(symbols),
         "technical_rows": len(technical_df), "detail_rows": len(price_filtered),
+        "test_sample_limit": _test_sample_limit,
+        "test_sample_eligible_candidates": _test_sample_total if _test_sample_limit else None,
+        "test_sample_selected_candidates": _test_sample_selected,
+        "test_only": bool(_test_sample_limit),
         "failed_price_symbols": failed_daily_symbols,
         "metadata_deferred_symbols": compact_metadata_deferred,
         "compact_fallback_policy": "Valid cached fallbacks reused; uncached per-stock SEC/sector/selected duplicate requests deferred; final bulk adapters retained",

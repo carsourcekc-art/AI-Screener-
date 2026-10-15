@@ -8,7 +8,7 @@ import unittest
 
 import pandas as pd
 
-from screener.compact import discovery_frame, export_frame, immutable_csv, paged_quotes, consistent_quotes, strict_view, validate_publication, preserve_deferred_details
+from screener.compact import build_first_pass_query, discovery_frame, deterministic_candidate_sample, export_frame, immutable_csv, paged_quotes, consistent_quotes, strict_view, validate_publication, preserve_deferred_details
 from screener.profiles import validate_profile
 
 
@@ -70,6 +70,27 @@ class CompactContracts(unittest.TestCase):
                 return {"total": 501, "quotes": [{"symbol": f"T{i}"} for i in range(offset, min(offset+250, 501))]}
             self.assertEqual(len(paged_quotes(screen, None, Path(d)/"checkpoint.json")), 501)
 
+    def test_one_row_count_change_and_single_overlap_are_recorded_and_accepted(self):
+        replies = iter([
+            {"total": 251, "quotes": [{"symbol": f"T{i}"} for i in range(250)]},
+            {"total": 252, "quotes": [{"symbol": "T249"}, {"symbol": "T250"}]},
+        ])
+        with tempfile.TemporaryDirectory() as d:
+            checkpoint = Path(d)/"checkpoint.json"
+            rows = paged_quotes(lambda *a, **kw: next(replies), None, checkpoint)
+            report = json.loads(checkpoint.read_text())
+        self.assertEqual(len(rows), 251)
+        self.assertEqual(report["status"], "COMPLETE")
+        self.assertTrue(report["one_row_drift"])
+        self.assertEqual(report["duplicates_skipped"], 1)
+
+    def test_candidate_test_sample_is_capped_and_repeatable(self):
+        frame = pd.DataFrame({"Yahoo Ticker": [f"T{i}" for i in range(500)], "Price": range(500)})
+        first = deterministic_candidate_sample(frame, 150)
+        again = deterministic_candidate_sample(frame.sample(frac=1, random_state=4), 150)
+        self.assertEqual(len(first), 150)
+        self.assertEqual(first["Yahoo Ticker"].tolist(), again["Yahoo Ticker"].tolist())
+
     def test_bad_discovery_does_not_fall_back_to_all_listings(self):
         for reply in ({}, {"total": 10, "quotes": []}, {"total": 2, "quotes": [{"symbol": "A"}, {"symbol": "A"}]}):
             with tempfile.TemporaryDirectory() as d, self.assertRaises(RuntimeError):
@@ -94,6 +115,21 @@ class CompactContracts(unittest.TestCase):
     def test_discovery_session_required(self):
         with self.assertRaises(ValueError):
             discovery_frame({"status": "COMPLETE", "session": "2026-10-12"}, "2026-10-13")
+
+    def test_discovery_query_uses_configured_first_pass_filters(self):
+        class Query:
+            def __init__(self, op, args):
+                self.op, self.args = op, args
+        profile = {"exchanges": ["NASDAQ", "NYSE"], "min_market_cap": 100_000_000,
+                   "max_market_cap": 10_000_000_000, "min_price": 2.0, "min_average_volume": 100_000}
+        query = build_first_pass_query(Query, profile)
+        clauses = [(clause.op, clause.args[0], clause.args[1:]) for clause in query.args]
+        self.assertIn(("gte", "intradaymarketcap", [100_000_000]), clauses)
+        self.assertIn(("lte", "intradaymarketcap", [10_000_000_000]), clauses)
+        self.assertIn(("gt", "intradayprice", [2.0]), clauses)
+        self.assertIn(("gt", "avgdailyvol3m", [100_000]), clauses)
+        exchange_clause = next(args[0] for op, field, args in clauses if field == "exchange")
+        self.assertIn("NMS", exchange_clause)
 
     def test_news_text_with_percent_sign_preserved(self):
         ref = json.loads((Path(__file__).parents[1]/"docs/reference/finviz_reference.json").read_text())
