@@ -1,5 +1,24 @@
 # Compact operation and recovery
 
+## Current goal and retention policy — 2026-10-15
+
+Read [SCREENER_GOALS.md](SCREENER_GOALS.md) first. Target roughly 500 useful
+micro/small/some mid-cap rows daily for 1–7 day and 3–12 month research. Save
+useful already-collected records and populated fields even when other fields
+are blank. A prompt's field requirements must not delete archived data. Do not
+spend excessive requests chasing isolated missing fields.
+
+This supersedes exact Finviz list/filter replication and complete-row-only
+requirements. Finviz subscription/API access is excluded. TradingView and other
+automatic sources still need testing; a weekly manual starting list is allowed.
+
+Implementation status: documentation updated only. Existing strict filters
+described below have not been replaced, broader partial-row retention has not
+been validated, and a roughly 500-ticker daily run is still pending. The latest
+verified result remains the successful 22-row small test under the old filters;
+daily scheduling remains paused.
+
+
 Workflow: Compact Daily Screener. Code pushes run checks only and do not call company-data providers. Manual dispatch offers checks-only, a small live test, or a full live run. Small test discovery still pages the full Yahoo-filtered result, then samples 200 before price-history work and caps detailed candidates at 150. Small-test files are kept under outputs/compact/tests and are never published as the daily CSV. Entry point: python scripts/run_compact.py. No archive/strategy/scoring calls. Fresh discovery90seconds, collector29minutes, stage hardcaps and180second real-progress supervision. No whole-job automatic retry. Live run cache and evidence are saved as artifacts. Run 38699882794 passed required checks, then was canceled during price updates: 1 of 66 batches completed in 3½ minutes on run 38699882794; the 1,200-name capped retry completed only 1 of 30 batches after 2½ minutes and was canceled. Run 38701607876 passed required checks and completed the 200-name test in 12m51s: Yahoo reported 2,573 quote rows; 200 sampled; 199 price rows; 31 daily candidates; 22 CSV rows; status PARTIAL. Yahoo reported 480 HTTP 200 requests and zero rate limits. NewsData had 5 discovery requests and Alpaca 1; 7/31 candidates had headlines (22.6%), 6/22 final rows. News source scope is partial/observed only. SEC Form 4 coverage 54.8%; Insider Transactions output remains blank. This is test-only, not a production universe reduction.
 
 Immutable CSV and complete sidecars publish as one staged directory. SHA256, shape and tickeruniqueness must pass before reuse. Repeatedsame session returnsREUSED_IMMUTABLE and never claimsnewcollection. Source failures and zeroverifiedrows areFAILED; PARTIAL reflects retainedfield/completeness limits, not fabricated data. Coldcache remainsresumable, with atomicprice metadata, per-symboldate checks and run_id/run_attempt cache keys. Actual coldcache interruption contract tested locally.
