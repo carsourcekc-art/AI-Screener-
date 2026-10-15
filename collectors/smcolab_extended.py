@@ -756,7 +756,20 @@ def build_starting_universe():
     if globals().get("COMPACT_MODE", False):
         from screener.compact import discovery_frame
         record = json.loads(_BootstrapPath(os.environ["SCREENER_COMPACT_DISCOVERY"]).read_text())
-        return discovery_frame(record, TARGET_DATE_STR), record["source"]
+        frame = discovery_frame(record, TARGET_DATE_STR)
+        test_limit = os.environ.get("SCREENER_COMPACT_TEST_UNIVERSE_LIMIT")
+        if test_limit:
+            from screener.compact import deterministic_candidate_sample
+            discovered = len(frame)
+            limit = int(test_limit)
+            frame = deterministic_candidate_sample(frame, limit)
+            globals()["_COMPACT_TEST_UNIVERSE"] = {
+                "limit": limit, "discovered": discovered, "selected": len(frame),
+                "selection": "stable SHA-256 ticker sample",
+            }
+            print(f"LIVE TEST first-pass sample: {len(frame)}/{discovered} tickers", flush=True)
+            return frame, record["source"] + "; test-only sampled first pass"
+        return frame, record["source"]
     if ARCHIVE_CAPTURE:
         # Numeric cuts must never constrain archive capture. Keep the current
         # Yahoo candidate set separately to preserve its production gating.
@@ -7057,6 +7070,7 @@ if globals().get("COMPACT_MODE", False):
         "test_sample_eligible_candidates": _test_sample_total if _test_sample_limit else None,
         "test_sample_selected_candidates": _test_sample_selected,
         "test_only": bool(_test_sample_limit),
+        "test_universe": globals().get("_COMPACT_TEST_UNIVERSE"),
         "failed_price_symbols": failed_daily_symbols,
         "metadata_deferred_symbols": compact_metadata_deferred,
         "compact_fallback_policy": "Valid cached fallbacks reused; uncached per-stock SEC/sector/selected duplicate requests deferred; final bulk adapters retained",
