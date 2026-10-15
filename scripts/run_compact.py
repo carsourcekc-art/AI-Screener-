@@ -35,9 +35,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--scheduled", action="store_true")
     parser.add_argument("--max-candidates", type=int, help="Cap a live test to 1–200 qualifying tickers")
+    parser.add_argument("--max-universe", type=int, help="Sample at most 1–2000 tickers before price history in a live test")
     args = parser.parse_args()
     if args.max_candidates is not None and not 1 <= args.max_candidates <= 200:
         parser.error("--max-candidates must be between 1 and 200")
+    if args.max_universe is not None and not 1 <= args.max_universe <= 2000:
+        parser.error("--max-universe must be between 1 and 2000")
+    if args.max_universe is not None and args.max_candidates is None:
+        parser.error("--max-universe can only be used with a capped live test")
     session = latest_completed_session().strftime("%Y-%m-%d")
     run_id = os.environ.get("GITHUB_RUN_ID", datetime.now(timezone.utc).strftime("local-%Y%m%dT%H%M%SZ"))
     test_only = args.max_candidates is not None
@@ -47,6 +52,7 @@ def main():
     health = {"status": "STARTED", "session": session,
               "run_id": run_id, "run_mode": "SMALL_LIVE_TEST" if test_only else "FULL_LIVE_RUN",
               "test_only": test_only, "test_candidate_limit": args.max_candidates,
+              "test_universe_limit": args.max_universe,
               "code_commit": os.environ.get("COLLECT_CODE_COMMIT", os.environ.get("GITHUB_SHA")),
               "started_utc": datetime.now(timezone.utc).isoformat()}
     def save(status, **values):
@@ -94,6 +100,8 @@ def main():
                SCREENER_KEYLESS_NEWS_PRIMARY="1", SCREENER_USE_YAHOO_PREFILTER="0")
     if test_only:
         env["SCREENER_COMPACT_MAX_CANDIDATES"] = str(args.max_candidates)
+    if args.max_universe is not None:
+        env["SCREENER_COMPACT_TEST_UNIVERSE_LIMIT"] = str(args.max_universe)
     save("DISCOVERY_RUNNING")
     try:
         run_supervised([sys.executable, str(ROOT / "scripts/compact_discovery.py"), "--session", session,
