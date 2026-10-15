@@ -34,21 +34,31 @@ def schedule_eligible(now=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--scheduled", action="store_true")
+    parser.add_argument("--max-candidates", type=int, help="Cap a live test to 1–200 qualifying tickers")
     args = parser.parse_args()
+    if args.max_candidates is not None and not 1 <= args.max_candidates <= 200:
+        parser.error("--max-candidates must be between 1 and 200")
     session = latest_completed_session().strftime("%Y-%m-%d")
-    attempt = ROOT / "outputs/compact/attempts" / (os.environ.get("GITHUB_RUN_ID", "local") + ".json")
+    run_id = os.environ.get("GITHUB_RUN_ID", datetime.now(timezone.utc).strftime("local-%Y%m%dT%H%M%SZ"))
+    test_only = args.max_candidates is not None
+    attempt_root = ROOT / ("outputs/compact/tests/attempts" if test_only else "outputs/compact/attempts")
+    attempt = attempt_root / (run_id + ".json")
     started = time.monotonic()
     health = {"status": "STARTED", "session": session,
-              "run_id": os.environ.get("GITHUB_RUN_ID"), "code_commit": os.environ.get("COLLECT_CODE_COMMIT", os.environ.get("GITHUB_SHA")),
+              "run_id": run_id, "run_mode": "SMALL_LIVE_TEST" if test_only else "FULL_LIVE_RUN",
+              "test_only": test_only, "test_candidate_limit": args.max_candidates,
+              "code_commit": os.environ.get("COLLECT_CODE_COMMIT", os.environ.get("GITHUB_SHA")),
               "started_utc": datetime.now(timezone.utc).isoformat()}
     def save(status, **values):
         health.update(status=status, runtime_seconds=round(time.monotonic()-started, 3), **values)
         atomic_json(attempt, health)
-        atomic_json(ROOT / "outputs/compact/latest_attempt.json", health)
+        if not test_only:
+            atomic_json(ROOT / "outputs/compact/latest_attempt.json", health)
     if args.scheduled and not schedule_eligible():
         save("OUTSIDE_WINDOW", detail="No collection: holiday/weekend/before close/outside ET window")
         return
-    destination = ROOT / "outputs/compact" / session
+    destination = (ROOT / "outputs/compact/tests" / f"{session}-{run_id}" if test_only
+                   else ROOT / "outputs/compact" / session)
     if (destination / "screener.csv").exists():
         if not (destination / "health.json").exists():
             save("FAILED", detail="Existing CSV has no publication health; recovery review required")
@@ -79,9 +89,11 @@ def main():
     env = os.environ.copy()
     env.update(SCREENER_COLLECTION_MODE="compact", SCREENER_SETTINGS_FILE=str(ROOT / "config/compact.json"),
                SCREENER_CACHE_DIR=str(cache), SCREENER_RESULTS_DIR=str(results),
-               SCREENER_EVIDENCE_DIR=str(ROOT / "outputs/compact/evidence" / session),
+               SCREENER_EVIDENCE_DIR=str(ROOT / ("outputs/compact/tests/evidence" if test_only else "outputs/compact/evidence") / f"{session}-{run_id}"),
                SCREENER_COMPACT_DISCOVERY=str(cache / "compact_discovery.json"),
                SCREENER_KEYLESS_NEWS_PRIMARY="1", SCREENER_USE_YAHOO_PREFILTER="0")
+    if test_only:
+        env["SCREENER_COMPACT_MAX_CANDIDATES"] = str(args.max_candidates)
     save("DISCOVERY_RUNNING")
     try:
         run_supervised([sys.executable, str(ROOT / "scripts/compact_discovery.py"), "--session", session,
@@ -131,7 +143,7 @@ def main():
                       news_insider_cutoff_utc=report.get("news_insider_cutoff_utc"),
                       collected_utc=report.get("collected_utc"),
                       missing_columns=[c for c, count in populated.items() if count == 0])
-        staging = work / ("publication_" + os.environ.get("GITHUB_RUN_ID", "local"))
+        staging = work / (("test_" if test_only else "publication_") + run_id)
         if staging.exists():
             shutil.rmtree(staging)
         staging.mkdir(parents=True)
