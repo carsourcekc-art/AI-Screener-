@@ -1,0 +1,30 @@
+name: Bulk Price History Pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install --prefer-binary -e '.[test]'
+      - name: Check bulk history parser and rejection rules
+        run: python -m pytest tests/test_bulk_prices.py
+      - name: Compare 500 completed histories with Yahoo source quotes
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          PYTHONUNBUFFERED: '1'
+        run: python -u scripts/probe_bulk_prices.py --target 500 --output outputs/bulk-price-pilot
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bulk-price-pilot-${{ github.run_id }}
+          path: outputs/bulk-price-pilot/
+          retention-days: 30
