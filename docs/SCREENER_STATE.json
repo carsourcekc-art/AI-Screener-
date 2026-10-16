@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Repeat the saved 500-stock research path on another completed trading session; inspect actual CSV and collector completion before enabling a daily schedule.",
+  "current_task": "Deliver exact field names and coverage from saved GitHub run 38827008172. Wait for Mike's go-ahead before reviewing prior project conversations or historical source files.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -28,8 +28,8 @@
     "Daily schedule remains paused pending a complete run with the optional-request fix and repeated-session validation.",
     "News throughput remains partial: 28 saved headlines, 153 attempted, 205 eligible names pending. Missing news is not evidence that no news exists."
   ],
-  "next_command": "Read docs/RESEARCH_RUN_REVIEW_2026-10-15.md and SCREENER_GOALS.md. Continue from checked commit 0cea77169e8d05d517391f5c9c9966626fc5e09b. Do not repeat completed source probes, the stopped Yahoo-only baseline, or this session's completed paid/keyed pulls. Repeat Research Screener Validation target=500 on another completed trading session; inspect actual CSV/health and only then consider daily scheduling.",
-  "status": "REAL_GITHUB_500_ROWS_SAVED_OPTIONAL_STAGE_FIX_CODE_CHECKED",
+  "next_command": "Wait for Mike to review docs/SCREENER_FIELD_REVIEW_CHECKPOINT_2026-10-16.md and explicitly authorize the historical project review. Do not begin that review before authorization.",
+  "status": "WAITING_FOR_USER_TO_REVIEW_EXACT_72_FIELD_COUNTS_BEFORE_HISTORY_AUDIT",
   "implementation_commit": "c4596bb2e0e671365dea24dd23759f3398028e24",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -370,5 +370,18 @@
       "Daily Digest": 0
     },
     "blocker": "One optional advanced Yahoo detail job made no progress for 240 seconds; saved CSV retained all 500 selected stocks."
+  },
+  "field_review_checkpoint": "docs/SCREENER_FIELD_REVIEW_CHECKPOINT_2026-10-16.md",
+  "field_review_counts": {
+    "source_run_id": "38827008172",
+    "session": "2026-10-15",
+    "rows": 500,
+    "columns": 72,
+    "all_72_counts_match_csv": true,
+    "artifact": "outputs/research/2026-10-15/38827008172/screener.csv"
+  },
+  "user_recalled_prior_solutions": {
+    "Performance (4 Hours)": "User recalls this was calculated from prices captured at different times and worked automatically; latest exported CSV has 0/500. Verify history after go-ahead.",
+    "All-Time High / All-Time Low": "User recalls deciding that '5hr high low' was acceptable. Preserve exact wording and clarify period/method in the authorized history review."
   }
 }
