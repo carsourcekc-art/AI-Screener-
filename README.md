@@ -8,7 +8,7 @@ daily; retain useful incomplete rows and all valuable fields already obtained;
 support 1–7 day and 3–12 month research. Old filters used to shrink files are
 not mandatory new requirements.
 
-The actual GitHub test saved 500 selected stocks and all 2,574 basic records. It retained incomplete rows: 498 current prices, 459 technical rows and 28 headlines. One optional company-data request stalled; the saved file is correctly marked partial. See [actual run review](docs/RESEARCH_RUN_REVIEW_2026-10-15.md). The optional-request repair needs checks and the same path needs another completed-session run before daily scheduling.
+The actual GitHub test saved 500 selected stocks and all 2,574 basic records. It retained incomplete rows: 498 current prices, 459 technical rows and 28 headlines. One optional company-data request stalled; the saved file is correctly marked partial. See [actual run review](docs/RESEARCH_RUN_REVIEW_2026-10-15.md). The optional-request repair passed 712 GitHub tests, 48 subtests and all eight frozen prompts. The same path needs another completed-session run before daily scheduling.
 
 The sections below describe the earlier combined strategy architecture and
 must not be read as confirmation that its schedules are currently enabled.

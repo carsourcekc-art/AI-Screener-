@@ -80,3 +80,5 @@ The old broad workflow's push trigger has been removed, so broad collection is m
 One advanced Yahoo detail job stalled for four minutes. In research mode, reuse validated cached advanced fields and defer new slow advanced requests. Do not refresh their retrieval dates or carry fields needing revalidation. Keep the strict legacy mode unchanged. The completed live run predates this repair; its check results and remaining live validation are recorded in the actual review/state.
 
 Forty-two focused local tests passed after the optional-request repair, including actual collector-stage behavior and the row-retention/bulk-price checks. A new full live run has not yet exercised that repair.
+
+Actual GitHub checks for the repair completed successfully in run 38855052679: 712 tests, 48 subtests, eight frozen prompt files. This was code validation and did not repeat the live market-data pull. All 72 saved coverage counts matched the CSV independently.
