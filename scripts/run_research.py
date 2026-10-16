@@ -26,6 +26,7 @@ from screener.research import atomic_frame, discovery_values, retain_research_ro
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--target", type=int, default=500)
+    parser.add_argument("--bulk-prices", action="store_true", help="Try checked Alpaca batch histories before Yahoo fallbacks")
     args = parser.parse_args()
     if not 1 <= args.target <= 1000:
         parser.error("--target must be between 1 and 1000")
@@ -96,6 +97,14 @@ def main():
     print(f"Saved all {len(basic)} basic source rows; collecting further data for {len(selected)} stocks", flush=True)
     save("COLLECTION_RUNNING", discovered_rows=len(basic), selected_rows=len(selected),
          discovery_requests=record.get("request_report"))
+    if args.bulk_prices:
+        from screener.bulk_prices import fetch_bulk_prices
+        seed, bulk_report = fetch_bulk_prices(selected, session, work / "bulk_prices")
+        atomic_json(output / "bulk_prices.json", bulk_report)
+        health["bulk_price_report"] = bulk_report
+        if seed is not None:
+            env["SCREENER_RESEARCH_PRICE_SEED"] = str(seed)
+        save("COLLECTION_RUNNING")
     collector_error = None
     try:
         run_supervised([sys.executable, str(ROOT / "collectors/smcolab_extended.py")],

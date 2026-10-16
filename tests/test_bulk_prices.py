@@ -1,6 +1,6 @@
 import pandas as pd
 
-from screener.bulk_prices import fetch_bulk_prices
+from screener.bulk_prices import fetch_bulk_prices, merge_seed_histories
 
 
 class Response:
@@ -65,3 +65,20 @@ def test_missing_key_uses_no_requests(tmp_path, monkeypatch):
     assert seed is None
     assert report["requests"] == 0
     assert report["status"] == "NO_CONFIGURED_KEY"
+
+
+def test_seed_only_replaces_requested_current_histories_and_keeps_other_cache(tmp_path):
+    old = pd.DataFrame({"Close": [1]}, index=pd.to_datetime(["2026-09-01"]))
+    current = pd.DataFrame({"Date": pd.bdate_range("2026-09-01", "2026-10-15"), "Close": 3, "Yahoo Ticker": "AAA"})
+    stale = current.assign(**{"Yahoo Ticker": "BBB"}).iloc[:-1]
+    unrelated = current.assign(**{"Yahoo Ticker": "CCC"})
+    path = tmp_path / "seed.csv.gz"
+    pd.concat([current, stale, unrelated]).to_csv(path, index=False, compression="gzip")
+    histories, sources = {"OLD": old}, {}
+    def merge(a, b):
+        return pd.concat([a, b]).groupby(level=0).last()
+    count = merge_seed_histories(histories, sources, path, ["AAA", "BBB"], "2026-10-15", normalizer=lambda f: f, merger=merge)
+    assert count == 1
+    assert set(histories) == {"OLD", "AAA"}
+    assert "Alpaca" in sources["AAA"]
+    assert histories["AAA"].index[-1] == pd.Timestamp("2026-10-15")

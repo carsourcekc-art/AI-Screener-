@@ -13,6 +13,23 @@ import requests
 from .compact import atomic_json
 
 
+def merge_seed_histories(histories, sources, path, symbols, session, *, normalizer, merger):
+    """Only verified, current-session seed groups can suppress Yahoo updates."""
+    seed = pd.read_csv(path, parse_dates=["Date"])
+    allowed, count = set(symbols), 0
+    for symbol, group in seed.groupby("Yahoo Ticker"):
+        if symbol not in allowed:
+            continue
+        frame = normalizer(group.drop(columns=["Yahoo Ticker"]).set_index("Date"))
+        target = pd.Timestamp(session)
+        if len(frame) < 22 or frame.index.max().normalize() != target.normalize():
+            continue
+        histories[symbol] = merger(histories.get(symbol, pd.DataFrame()), frame)
+        sources[symbol] = "Alpaca historical SIP; checked against Yahoo source quote"
+        count += 1
+    return count
+
+
 def fetch_bulk_prices(selected, session, destination, *, http=None, seconds=90):
     destination = Path(destination)
     destination.mkdir(parents=True, exist_ok=True)

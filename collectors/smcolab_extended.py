@@ -1381,6 +1381,13 @@ history_by_symbol, price_source_map, price_cache_as_of = (
     load_price_history_cache()
 )
 
+if globals().get("RESEARCH_MODE", False) and os.environ.get("SCREENER_RESEARCH_PRICE_SEED"):
+    from screener.bulk_prices import merge_seed_histories
+    _seeded = merge_seed_histories(history_by_symbol, price_source_map,
+        os.environ["SCREENER_RESEARCH_PRICE_SEED"], symbols, TARGET_DATE_STR,
+        normalizer=normalize_price_frame, merger=merge_price_frames)
+    print(f"Saved checked bulk histories into price cache: {_seeded} stocks", flush=True)
+
 current_symbol_set = set(symbols)
 history_by_symbol = {
     symbol: frame
@@ -1425,6 +1432,9 @@ else:
         symbol
         for symbol in symbols
         if symbol not in set(full_download_symbols)
+        and not (globals().get("RESEARCH_MODE", False)
+                 and not history_by_symbol.get(symbol, pd.DataFrame()).empty
+                 and pd.Timestamp(history_by_symbol[symbol].index[-1]).normalize() >= TARGET_DATE.normalize())
     ]
 
     print(

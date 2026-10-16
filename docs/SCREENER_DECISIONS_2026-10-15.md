@@ -51,3 +51,13 @@ Official references checked:
 Inspect actual CSVs, not just a green job: source/basic/selected/saved ticker counts; no loss of selected rows; populated field counts; collector completion versus early partial recovery; runtime and source/request errors. Optional missing news/ownership fields do not fail data retention. Do not call a basic-only recovered file a fully enriched 500-ticker success.
 
 Enable a daily schedule only after actual output and repeated-session reliability are checked. The validation workflow itself is not a recurring schedule.
+
+## Measured bulk-history improvement
+
+GitHub pilot [38826405882](https://github.com/thedukeryan/AI-Screener-/actions/runs/38826405882) on commit 290a859e18f0f6622a0434801ee521c95d307f92 fetched completed-session SIP history for the same type of 500-name sample. It accepted 419 names in 8.374 seconds using 17 HTTP requests, with zero HTTP errors and exact current-close matches on every accepted name. It rejected 76 for volume disagreement above 15% and five for insufficient/stale history. Detailed proof is in diagnostics/BULK_PRICE_PILOT_2026-10-15.json; raw histories are in artifact 12015471132. The Alpaca plugin call separately failed internally; this successful result came from the actual GitHub key/API, not that plugin.
+
+Adopt bulk Alpaca history first for the research validation, with Yahoo retained for missing/conflicting names. Keep pagination completion, current-session checks, original source labels and the conflict rejection rules. The source seed is applied before deciding which names still need Yahoo history. Do not quietly accept conflicting volume or downgrade to IEX. The first Yahoo-only 500-name run remains a baseline measurement, with all completed work retained. Full combined-path GitHub validation is the next required proof.
+
+Official bulk/history access references:
+- https://docs.alpaca.markets/us/reference/stockbars
+- https://docs.alpaca.markets/us/docs/market-data-faq
