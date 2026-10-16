@@ -136,6 +136,8 @@ MIN_WEEK_PERFORMANCE = -5.00
 # retain the original defaults when the repository modules are unavailable.
 COMPACT_MODE = os.environ.get("SCREENER_COLLECTION_MODE") == "compact"
 RESEARCH_MODE = os.environ.get("SCREENER_RESEARCH_MODE") == "1"
+RESEARCH_NEWS_SECONDS = int(os.environ.get("SCREENER_RESEARCH_NEWS_SECONDS", "2700")) if RESEARCH_MODE else 420
+RESEARCH_NEWS_REQUESTS = int(os.environ.get("SCREENER_RESEARCH_NEWS_REQUESTS", "3000")) if RESEARCH_MODE else 1200
 
 def _research_checkpoint(frame):
     if globals().get("RESEARCH_MODE", False):
@@ -4830,7 +4832,7 @@ if fmp_earnings_map:
 if ADD_NEWS_AND_CATALYSTS and ARCHIVE_CAPTURE:
     if globals().get("COMPACT_MODE", False):
         _research_checkpoint(result_df)
-        _compact_mark_stage("verified_news", 480, CACHE_DIR / "compact_stage.json")
+        _compact_mark_stage("verified_news", RESEARCH_NEWS_SECONDS + 60, CACHE_DIR / "compact_stage.json")
     try:
         from collectors.keyless_fields import enrich_keyless_news, checkpoint as _source_checkpoint
         _news_groups = {
@@ -4844,6 +4846,15 @@ if ADD_NEWS_AND_CATALYSTS and ARCHIVE_CAPTURE:
         result_df, _news_stage_report = enrich_keyless_news(
             result_df, cache_dir=CACHE_DIR, cutoff=SOURCE_SNAPSHOT_CUTOFF,
             keyword_groups=_news_groups,
+            stage_seconds=RESEARCH_NEWS_SECONDS + 60, max_elapsed_seconds=RESEARCH_NEWS_SECONDS,
+            request_limit=RESEARCH_NEWS_REQUESTS,
+            min_interval_seconds=float(os.getenv("SCREENER_RESEARCH_NEWS_SPACING", ".5")) if RESEARCH_MODE else .2,
+            provider_request_caps={
+                "newsdata": int(os.getenv("SCREENER_RESEARCH_NEWSDATA_CAP", "20")),
+                "alpaca": int(os.getenv("SCREENER_RESEARCH_ALPACA_NEWS_CAP", "8")),
+            } if RESEARCH_MODE else None,
+            include_all_rows=RESEARCH_MODE,
+            on_checkpoint=_research_checkpoint if RESEARCH_MODE else None,
         )
         _source_checkpoint(CACHE_DIR / "keyless_news_report.json", _news_stage_report)
     except Exception as exc:
@@ -6258,7 +6269,7 @@ missing_all_time = [
     if not isinstance(all_time_cache.get(symbol), dict)
 ]
 
-if globals().get("COMPACT_MODE", False):
+if globals().get("COMPACT_MODE", False) and not globals().get("RESEARCH_MODE", False):
     # Lifetime ranges are unsupported; five-year bootstrap is an optional legacy
     # extra, not a prerequisite for this exact-schema daily file. Keep cached data.
     missing_all_time = []
@@ -6291,12 +6302,14 @@ def _extract_symbol_frame(downloaded, symbol):
 
 
 if missing_all_time:
+    if globals().get("COMPACT_MODE", False):
+        _compact_mark_stage("five_year_ranges", 1800, CACHE_DIR / "compact_stage.json")
     print(
         f"Building five-year high/low history for "
         f"{len(missing_all_time):,} uncached tickers..."
     )
 
-    batch_size = 25
+    batch_size = 5 if globals().get("RESEARCH_MODE", False) else 25
     batches = [
         missing_all_time[start:start + batch_size]
         for start in range(0, len(missing_all_time), batch_size)
@@ -6359,6 +6372,19 @@ if missing_all_time:
 
             # Preserve completed batches if a later request fails.
             save_pickle_file(FIVE_YEAR_CACHE_FILE, all_time_cache)
+            if globals().get("RESEARCH_MODE", False):
+                _range_progress = result_df.copy()
+                for _range_column in ("All-Time High", "All-Time Low", "All-Time High Date", "All-Time Low Date"):
+                    _range_progress[_range_column] = _range_progress["Yahoo Ticker"].map(
+                        lambda ticker: all_time_cache.get(ticker, {}).get(_range_column))
+                _range_progress["All-Time High/Low Period"] = _range_progress["Yahoo Ticker"].map(
+                    lambda ticker: all_time_cache.get(ticker, {}).get("period", "rolling five years; unavailable"))
+                _range_progress["All-Time High/Low Source"] = _range_progress["Yahoo Ticker"].map(
+                    lambda ticker: all_time_cache.get(ticker, {}).get("source"))
+                _range_progress["5-Year High"] = _range_progress["All-Time High"]
+                _range_progress["5-Year Low"] = _range_progress["All-Time Low"]
+                _research_checkpoint(_range_progress)
+            print(f"Collection progress: Five-year batch saved; {len(all_time_cache) - 1} histories cached", flush=True)
 
 # Current candidates that hit provider rate limits early get one bounded late pass.
 # Existing values and the exact five-year/session definition remain unchanged.
@@ -6423,6 +6449,12 @@ result_df["From All-Time Low %"] = np.where(
     np.isfinite(_range_low) & (_range_low > 0) & np.isfinite(_range_price),
     ((_range_price / _range_low) - 1) * 100.0, np.nan)
 
+
+result_df["5-Year High"] = result_df["All-Time High"]
+result_df["5-Year Low"] = result_df["All-Time Low"]
+result_df["From 5-Year High %"] = result_df["From All-Time High %"]
+result_df["From 5-Year Low %"] = result_df["From All-Time Low %"]
+_research_checkpoint(result_df)
 
 def performance_4_hours_from_bars(
     frame,
@@ -6562,130 +6594,129 @@ result_df["Trades Source"] = (
     "Unavailable from free Yahoo OHLCV; not substituted"
 )
 
-try:
-    intraday = yf.download(
-        tickers=selected_symbols,
-        period="5d",
-        interval="5m",
-        prepost=True,
-        auto_adjust=False,
-        actions=False,
-        threads=True,
-        progress=False,
-        group_by="ticker",
-    )
-except Exception:
-    intraday = pd.DataFrame()
-
+if globals().get("COMPACT_MODE", False):
+    _compact_mark_stage("intraday_performance", 1800, CACHE_DIR / "compact_stage.json")
 target_date_obj = pd.Timestamp(TARGET_DATE_STR).date()
 market_close_clock = MARKET_CLOSE_ET.time()
-
-for idx, row in result_df.iterrows():
-    symbol = row["Yahoo Ticker"]
-    frame = _extract_symbol_frame(intraday, symbol)
-    performance_4h = performance_4_hours_from_bars(
-        frame,
-        TARGET_DATE_STR,
-        NOW_ET,
-        MARKET_OPEN_ET.strftime("%H:%M"),
-        MARKET_CLOSE_ET.strftime("%H:%M"),
-    )
-    result_df.at[idx, "Performance (4 Hours)"] = performance_4h["value"]
-    result_df.at[idx, "Performance (4 Hours) Source"] = performance_4h["source"]
-    result_df.at[idx, "Performance (4 Hours) Status"] = performance_4h["status"]
-    result_df.at[idx, "Performance (4 Hours) Endpoint Timestamp"] = (
-        performance_4h["endpoint_timestamp"]
-    )
-    result_df.at[idx, "Performance (4 Hours) Baseline Timestamp"] = (
-        performance_4h["baseline_timestamp"]
-    )
-    if frame.empty:
-        continue
-
+_intraday_batch_size = 5 if globals().get("RESEARCH_MODE", False) else 25
+for _offset in range(0, len(selected_symbols), _intraday_batch_size):
+    _batch_symbols = selected_symbols[_offset:_offset + _intraday_batch_size]
     try:
-        dt_index = pd.to_datetime(
-            frame.index,
-            errors="coerce",
+        intraday = yf.download(
+            tickers=_batch_symbols, period="5d", interval="5m", prepost=True,
+            auto_adjust=False, actions=False, threads=False, progress=False,
+            group_by="ticker", timeout=12,
         )
-        frame = frame.loc[dt_index.notna()].copy()
-        dt_index = dt_index[dt_index.notna()]
-
-        if getattr(dt_index, "tz", None) is None:
-            # yfinance multi-symbol intraday downloads normally use UTC
-            # when tz is absent.
-            dt_index = dt_index.tz_localize("UTC")
-        dt_index = dt_index.tz_convert("America/New_York")
-        frame.index = dt_index
-
-        day = frame[
-            pd.Series(
-                frame.index.date == target_date_obj,
-                index=frame.index,
-            )
-        ].copy()
-        if day.empty:
+    except Exception:
+        intraday = pd.DataFrame()
+    for idx, row in result_df.loc[result_df["Yahoo Ticker"].isin(_batch_symbols)].iterrows():
+        symbol = row["Yahoo Ticker"]
+        frame = _extract_symbol_frame(intraday, symbol)
+        performance_4h = performance_4_hours_from_bars(
+            frame,
+            TARGET_DATE_STR,
+            NOW_ET,
+            MARKET_OPEN_ET.strftime("%H:%M"),
+            MARKET_CLOSE_ET.strftime("%H:%M"),
+        )
+        result_df.at[idx, "Performance (4 Hours)"] = performance_4h["value"]
+        result_df.at[idx, "Performance (4 Hours) Source"] = performance_4h["source"]
+        result_df.at[idx, "Performance (4 Hours) Status"] = performance_4h["status"]
+        result_df.at[idx, "Performance (4 Hours) Endpoint Timestamp"] = (
+            performance_4h["endpoint_timestamp"]
+        )
+        result_df.at[idx, "Performance (4 Hours) Baseline Timestamp"] = (
+            performance_4h["baseline_timestamp"]
+        )
+        if frame.empty:
             continue
 
-        regular = day[
-            (day.index.time >= MARKET_OPEN_ET.time()) &
-            (day.index.time <= market_close_clock)
-        ].copy()
-
-        if not regular.empty:
-            close_series = pd.to_numeric(
-                regular["Close"],
+        try:
+            dt_index = pd.to_datetime(
+                frame.index,
                 errors="coerce",
-            ).dropna()
+            )
+            frame = frame.loc[dt_index.notna()].copy()
+            dt_index = dt_index[dt_index.notna()]
 
-            if not close_series.empty:
-                last_ts = close_series.index[-1]
-                last_close = float(close_series.iloc[-1])
-                after = day[
-                    day.index > MARKET_CLOSE_ET
-                ].copy()
+            if getattr(dt_index, "tz", None) is None:
+                # yfinance multi-symbol intraday downloads normally use UTC
+                # when tz is absent.
+                dt_index = dt_index.tz_localize("UTC")
+            dt_index = dt_index.tz_convert("America/New_York")
+            frame.index = dt_index
 
-                # Cap at 8 PM Eastern.
-                after = after[
-                    after.index.time <=
-                    pd.Timestamp("20:00").time()
-                ]
+            day = frame[
+                pd.Series(
+                    frame.index.date == target_date_obj,
+                    index=frame.index,
+                )
+            ].copy()
+            if day.empty:
+                continue
 
-                if not after.empty:
-                    ah_close_series = pd.to_numeric(
-                        after["Close"],
-                        errors="coerce",
-                    ).dropna()
+            regular = day[
+                (day.index.time >= MARKET_OPEN_ET.time()) &
+                (day.index.time <= market_close_clock)
+            ].copy()
 
-                    if not ah_close_series.empty:
-                        ah_close = float(
-                            ah_close_series.iloc[-1]
-                        )
-                        result_df.at[
-                            idx,
-                            "After-Hours Close",
-                        ] = ah_close
+            if not regular.empty:
+                close_series = pd.to_numeric(
+                    regular["Close"],
+                    errors="coerce",
+                ).dropna()
 
-                        if last_close != 0:
+                if not close_series.empty:
+                    last_ts = close_series.index[-1]
+                    last_close = float(close_series.iloc[-1])
+                    after = day[
+                        day.index > MARKET_CLOSE_ET
+                    ].copy()
+
+                    # Cap at 8 PM Eastern.
+                    after = after[
+                        after.index.time <=
+                        pd.Timestamp("20:00").time()
+                    ]
+
+                    if not after.empty:
+                        ah_close_series = pd.to_numeric(
+                            after["Close"],
+                            errors="coerce",
+                        ).dropna()
+
+                        if not ah_close_series.empty:
+                            ah_close = float(
+                                ah_close_series.iloc[-1]
+                            )
                             result_df.at[
                                 idx,
-                                "After-Hours Change",
-                            ] = (
-                                (ah_close / last_close) - 1
-                            ) * 100.0
+                                "After-Hours Close",
+                            ] = ah_close
 
-                    if "Volume" in after.columns:
-                        ah_volume = verified_yahoo_extended_volume(after["Volume"])
+                            if last_close != 0:
+                                result_df.at[
+                                    idx,
+                                    "After-Hours Change",
+                                ] = (
+                                    (ah_close / last_close) - 1
+                                ) * 100.0
+
+                        if "Volume" in after.columns:
+                            ah_volume = verified_yahoo_extended_volume(after["Volume"])
+                            result_df.at[
+                                idx,
+                                "After-Hours Volume",
+                            ] = float(ah_volume)
+
                         result_df.at[
                             idx,
-                            "After-Hours Volume",
-                        ] = float(ah_volume)
-
-                    result_df.at[
-                        idx,
-                        "After-Hours Source",
-                    ] = "Yahoo 5-minute pre/post bars"
-    except Exception:
-        continue
+                            "After-Hours Source",
+                        ] = "Yahoo 5-minute pre/post bars"
+        except Exception:
+            continue
+    _research_checkpoint(result_df)
+    print(f"Collection progress: Intraday {_offset + len(_batch_symbols)}/{len(selected_symbols)} saved", flush=True)
 
 
 print(

@@ -12,6 +12,15 @@ The actual GitHub test saved 500 selected stocks and all 2,574 basic records. It
 Read SCREENER_STATE.json and the latest SCREENER_PROGRESS.jsonl entries for
 actual results. Keep historical test failures as history, not current blockers.
 
+October 16 continuation: read [reliability and enrichment checkpoint](RELIABILITY_AND_ENRICHMENT_2026-10-16.md).
+Mike accepts roughly 1–2 hours for reliability. Research news now has 45 minutes,
+Gemini is connected to the 500-stock path, five-year downloads are enabled in
+research, and four-hour requests are batched. A short market report and bounded
+Luna-low web supplement are implemented, pending live coverage measurements.
+Bigdata is excluded. Complete weak-field review before the next full live run;
+do not restore scheduling yet. Use extended.csv for full data; the 72-column
+file is a compatibility subset of the same stocks.
+
 
 All conversations stay inside the same ChatGPT project and use this repository
 as the durable source of truth. Production strategies remain frozen until a

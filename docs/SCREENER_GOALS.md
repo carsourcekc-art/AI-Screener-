@@ -1,7 +1,7 @@
 # Screener goals and data-saving rules
 
-Updated: 2026-10-15, America/Chicago.
-Authority: Mike's instructions in this conversation, confirmed at 15:51 and expanded at 18:15 local time.
+Updated: 2026-10-16, UTC.
+Authority: Mike's confirmed goal and subsequent reliability/source instructions in this conversation.
 
 ## Read this first
 
@@ -53,7 +53,7 @@ Preferred approach: obtain a useful starting list and basic fields in bulk, then
 - A weekly manual CSV or ticker-list download is an acceptable backup. Daily data could then be refreshed for that list; companies added between list updates would wait until the next update.
 - Manual weekly updates must be labeled with their source and list date.
 - ChatGPT-installed plugins and manual web searches are not automatically available inside GitHub Actions. Establish a working automatic connection before claiming they power the daily run.
-- The implemented source-options probe will measure TradingView, Nasdaq directory downloads and configured FMP access in GitHub. Yahoo remains the initial validation source; inspect the actual probe report before claiming another source works.
+- Actual source trials returned 500 TradingView scanner rows quickly and working Nasdaq listing files; this proves one-time access, not repeat daily reliability. Yahoo's filtered query remains the working baseline. See docs/diagnostics/SOURCE_OPTIONS_2026-10-15.json.
 
 ## Preserve records for honest backtests
 
@@ -63,27 +63,28 @@ Do not fill old snapshots with today's news, ownership, earnings or other facts 
 
 ## What is proven and what remains
 
-Latest verified live test: [GitHub run 38701607876](https://github.com/thedukeryan/AI-Screener-/actions/runs/38701607876), session 2026-10-14.
+Latest saved 500-stock live test: [run 38827008172](https://github.com/thedukeryan/AI-Screener-/actions/runs/38827008172), session 2026-10-15. It retained all 500 selected stocks plus 2,574 basic records: 498 prices, 459 technical rows and 28 headlines. Collector completion was partial. The 480 Yahoo requests with zero rate limits belonged to the older 200-stock run 38701607876, not this 500-stock run.
 
-- Required code checks passed; the live test completed in 12m51s.
-- Yahoo returned 2,573 basic rows; the test sampled 200 before price-history work.
-- 199 had technical rows, 31 reached later lookups, and 22 reached the old final CSV.
-- Nine of the 31 were excluded by final float/country checks. This reflects the old rules and is not the new retention standard.
-- Yahoo recorded 480 requests, all HTTP 200, and zero rate-limit responses.
-- Seven of 31 had headlines; six of the 22 exported rows had headlines. Source coverage was partial.
-- Some extra fields remained blank. Populated does not by itself mean every value has been independently validated.
-- This was a small test, not a proven automatic daily 500-ticker run. The production schedule remains paused.
+## Reliability and source decisions — October 16
 
-Working collection, caching, request limits and completed field fixes should be preserved. Full partial-row retention, revised universe selection, automatic source alternatives and the approximately 500-ticker daily run still require implementation/testing.
+- Results and stability matter more than speed; roughly 1–2 hours, delays and divided work are acceptable. Keep individual request watchdogs and save completed batches.
+- Research news now has a 45-minute local allowance, 0.5-second public-request spacing, and resumable cursor/checkpoints. The collector has 110 minutes plus a separate 15-minute extras allowance. These local limits do not enlarge provider account quotas.
+- Keep measured keyed-provider caps (NewsData 20 / Alpaca news 8); save requests/errors and label remaining account credits unknown. Do not burn unknown credits merely because runtime increased.
+- Exclude Bigdata completely from new source work because its credits do not reset. Do not reopen billing investigations or consume its credits.
+- Gemini Daily Digest is now connected to the 500-stock research path, summarizing already saved dated headlines. A configured valid key and a live run are required to establish current success.
+- An optional GPT-6 Luna low-reasoning web pilot checks at most five missing-news tickers plus one market query per run. It needs a GitHub OPENAI_API_KEY with API quota; a ChatGPT connection alone does not provide that key. Cache searches, independently check original publisher dates/issuer matches, and keep other missing-field findings as candidates until validated.
+- Plugins were spot-checked for discovery. No installed plugin has been promoted to a bulk historical feed. TipRanks archive restrictions and unconfirmed The Fly storage rights rule out direct archival imports by default.
+- Add a short daily/last-five-sessions market report, sector comparisons and an exact field guide. Preserve the 72-column compatibility export and use extended.csv for the full research dataset.
+- Five-year history had been disabled by the compact-mode branch even in research mode. This is corrected; the four-hour calculation is retained and intraday requests are now batched/checkpointed. New coverage is still unmeasured.
 
 ## Next work
 
-1. Review existing tests and preserve the working version and evidence.
-2. Measure TradingView and other practical automatic starting-list sources; record results and limits.
-3. Select a broader, useful universe near the target size without reimposing old file-size filters.
-4. Implement saving useful partial rows and already-returned basic data; keep prompt-specific requirements separate from data retention.
-5. Run a bounded real-data test, then a roughly 500-ticker test. Measure saved rows, field coverage, runtime, requests, failures and prior account usage.
-6. Enable reliable daily collection after actual output has been checked. News or other optional-field gaps alone are not a reason to withhold useful saved results.
+1. Finish code checks and save implementation, definitions and source-review evidence in GitHub.
+2. Review weak fields before launching another full live run. Keep the next comparison at 500; 700 is a later scale test.
+3. Run the actual GitHub workflow when that review is complete; measure coverage, source outcomes, runtime and API usage. Keep useful partial data.
+4. Validate repeated completed sessions before restoring automatic daily scheduling. Optional missing news alone must not discard results.
+
+See [current implementation checkpoint](RELIABILITY_AND_ENRICHMENT_2026-10-16.md) for settings, limitations and the small test plan.
 
 ## Continuity
 

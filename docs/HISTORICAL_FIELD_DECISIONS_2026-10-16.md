@@ -2,6 +2,10 @@
 
 This audit preserves the earlier screener field decisions found in accessible project conversations, saved project files, and the current repository. Conversation search returns relevant prior messages, not a complete export of every past conversation; conclusions below are cross-checked against repository code, tests, saved output, and the field work queue where available.
 
+## October 16 correction and implementation update
+
+Further code inspection found that compact mode explicitly suppressed uncached five-year downloads even when research mode was enabled. The prior explanation that the October 15 stall alone explained empty high/low fields was incomplete. Research now enables those downloads, saves completed batches, and exposes explicit five-year aliases. Four-hour downloads are also batched and checkpointed; accepted formulas are unchanged. Gemini, a small verified web supplement and the market report are connected in code; none has a new 500-stock live coverage result yet. See [implementation checkpoint](RELIABILITY_AND_ENRICHMENT_2026-10-16.md).
+
 ## Decisions recovered
 
 | Item | Decision and evidence | Current test status |

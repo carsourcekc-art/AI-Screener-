@@ -116,11 +116,13 @@ def merge_verified_news_fields(existing, observed, cutoff, keyword_groups):
 
 def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
                         stage_seconds=480, max_elapsed_seconds=420,
-                        request_limit=1200, source=None, client=None, progress=print):
+                        request_limit=1200, source=None, client=None, progress=print,
+                        min_interval_seconds=.2, provider_request_caps=None,
+                        include_all_rows=False, on_checkpoint=None):
     """Visit a bounded candidate slice; save a fair cursor for the next run."""
     result = frame.copy()
     started = time.monotonic()
-    mask = result["Current Filter Match"].fillna(False).astype(bool) if "Current Filter Match" in result else result.index.to_series().map(lambda _: True)
+    mask = result["Current Filter Match"].fillna(False).astype(bool) if "Current Filter Match" in result and not include_all_rows else result.index.to_series().map(lambda _: True)
     indices = result.index[mask].tolist()
     cache_dir = Path(cache_dir)
     cursor_path = cache_dir / "news_candidate_cursor.json"
@@ -134,7 +136,7 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
     soft_budget = min(float(stage_seconds), float(max_elapsed_seconds))
     remaining_budget = max(0.0, soft_budget - (time.monotonic() - started))
     client = client or BoundedHttpClient(request_limit=request_limit, deadline_seconds=remaining_budget,
-                                        min_interval_seconds=.2, max_body_bytes=2_000_000)
+                                        min_interval_seconds=min_interval_seconds, max_body_bytes=2_000_000)
     discovery = None
     if source is None and os.environ.get('SCREENER_KEYED_NEWS', '0') == '1':
         from .news_provider_discovery import KeyedNewsDiscovery
@@ -144,7 +146,8 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
             checkpoint(cache_dir / 'keyed_news_discovery_report.json', report)
             checkpoint(cache_dir / 'keyed_news_discovery_partial.json', partial)
         provider = KeyedNewsDiscovery(candidates, cutoff, client,
-                                      progress=progress, checkpoint=save_discovery)
+                                      progress=progress, checkpoint=save_discovery,
+                                      request_caps=provider_request_caps)
         def discovery():
             discovered = provider.load()
             checkpoint(cache_dir / 'keyed_news_discovery_report.json', provider.report)
@@ -176,6 +179,8 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
             if progress:
                 progress(f"News: {checked}/{total} visited; {with_news} with headlines; "
                          f"{limited} limited/failed; {len(pending_indices)} pending next pass", flush=True)
+            if on_checkpoint:
+                on_checkpoint(result)
             break
         row = result.loc[index].to_dict()
         symbol, company = _text(row.get("Yahoo Ticker") or row.get("Ticker")), _text(row.get("Company"))
@@ -194,6 +199,8 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
                 result[column] = result[column].astype(object)
             result.at[index, column] = value
         checked += 1
+        if on_checkpoint and checked % 10 == 0:
+            on_checkpoint(result)
         with_news += bool(fields.get("News Title"))
         limited += observed.status in {"partial", "not_checked", "failed", "error"}
         # Only actual work advances the next-run start; exhausted tail visits
@@ -209,6 +216,8 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
             if progress:
                 progress(f"News: {checked}/{total} visited; {with_news} with headlines; {limited} limited/failed", flush=True)
             last_log = time.monotonic()
+    if on_checkpoint:
+        on_checkpoint(result)
     pending = total - checked
     return result, {"status": "PARTIAL" if pending else "COMPLETE",
                     "visited": checked, "total": total, "pending": pending,

@@ -114,3 +114,20 @@ def test_production_http_layers_receive_only_remaining_soft_budget(tmp_path, mon
 
     assert captured["client_deadline"] == 420.0
     assert captured["source_deadline"] == 417.0
+
+
+def test_research_checks_all_retained_rows_and_checkpoints_partial_results(tmp_path, monkeypatch):
+    clock = FakeClock()
+    monkeypatch.setattr(keyless_fields.time, "monotonic", clock.monotonic)
+    client = FakeClient()
+    frame = pd.DataFrame({"Yahoo Ticker": ["AAA", "BBB"], "Company": ["A Inc", "B Inc"],
+                          "Current Filter Match": [False, True]})
+    saved = []
+    result, report = keyless_fields.enrich_keyless_news(frame, cache_dir=tmp_path,
+        cutoff=pd.Timestamp("2026-10-13T20:00:00Z").to_pydatetime(), keyword_groups={},
+        source=FakeSource(clock, client), client=client, max_elapsed_seconds=4,
+        include_all_rows=True, on_checkpoint=lambda value: saved.append(value.copy()), progress=None)
+    assert report["total"] == 2 and report["visited"] == 1
+    assert result.loc[0, "News Keyless Status"] == "checked"
+    assert result.loc[1, "News Keyless Status"] == "pending_next_pass"
+    assert saved and saved[-1]["Yahoo Ticker"].tolist() == ["AAA", "BBB"]

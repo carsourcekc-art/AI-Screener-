@@ -125,8 +125,10 @@ def test_hanging_worker_and_descendant_are_killed(tmp_path, attempt):
     http = client(tmp_path, _worker_command=command)
     started = time.monotonic()
     with pytest.raises(SourceWallTimeout):
-        http.get('https://example.com', timeout=.3)
-    assert time.monotonic() - started < 2
+        # Guard/helper/interpreter startup must finish before testing cleanup.
+        # A 300ms deadline occasionally killed the fixture before its PID record.
+        http.get('https://example.com', timeout=1.5)
+    assert time.monotonic() - started < 3
     assert http.report()['timeouts'] == 1
     for identity in json.loads(pidfile.read_text()):
         assert_process_terminated(identity)

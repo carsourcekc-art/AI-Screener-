@@ -21,6 +21,8 @@ from screener.calendar import latest_completed_session
 from screener.collection_supervisor import run_supervised
 from screener.compact import atomic_json, coverage, deterministic_candidate_sample, export_frame, immutable_csv
 from screener.research import add_vwap_fields, atomic_frame, discovery_values, retain_research_rows
+from screener.research_runtime import runtime_settings
+from screener.market_report import field_guide, render_market_report
 
 
 def main():
@@ -52,6 +54,8 @@ def main():
     if (output / "screener.csv").exists():
         raise RuntimeError("This run already has a saved dataset; refusing to overwrite it")
     settings_path = ROOT / "config/research.json"
+    runtime = runtime_settings(json.loads(settings_path.read_text()))
+    health["local_runtime_budgets"] = runtime
     discovery_path = work / "discovery.json"
     env = os.environ.copy()
     env.update(SCREENER_COLLECTION_MODE="compact", SCREENER_RESEARCH_MODE="1",
@@ -62,6 +66,11 @@ def main():
         SCREENER_COMPACT_TEST_UNIVERSE_LIMIT=str(args.target),
         SCREENER_COMPACT_MAX_CANDIDATES=str(args.target),
         SCREENER_KEYLESS_NEWS_PRIMARY="1", SCREENER_USE_YAHOO_PREFILTER="0")
+    env["SCREENER_RESEARCH_NEWS_SECONDS"] = str(runtime["news_seconds"])
+    env["SCREENER_RESEARCH_NEWS_REQUESTS"] = str(runtime["news_request_limit"])
+    env["SCREENER_RESEARCH_NEWS_SPACING"] = str(runtime["news_min_interval_seconds"])
+    env["SCREENER_RESEARCH_NEWSDATA_CAP"] = str(runtime["newsdata_request_cap"])
+    env["SCREENER_RESEARCH_ALPACA_NEWS_CAP"] = str(runtime["alpaca_news_request_cap"])
     # Reuse the proven compact cache rather than repeating prior provider work.
     if not (cache / "seeded.json").exists():
         legacy = ROOT / ".cache/smcolab"
@@ -111,7 +120,7 @@ def main():
     collector_error = None
     try:
         run_supervised([sys.executable, str(ROOT / "collectors/smcolab_extended.py")],
-            cwd=work, env=env, deadline_seconds=40 * 60, stall_seconds=240, heartbeat_seconds=20,
+            cwd=work, env=env, deadline_seconds=runtime["collector_seconds"], stall_seconds=240, heartbeat_seconds=20,
             progress_prefixes=("Compact stage:", "Collection progress:", "News:", "Insiders:",
                 "Insider catch-up:", "Saved", "Updated", "Checking", "Stocks proceeding",
                 "Market session", "Tested field", "Saving", "Downloading", "Research checkpoint:"),
@@ -140,6 +149,33 @@ def main():
         retained, output / "source_current_bars.json.gz",
         accepted_vwap_tickers, session,
     )
+    # Optional web, market and Gemini work runs under its own watchdog. Every
+    # completed phase saves a working copy; old immutable runs are never edited.
+    extras_input, extras_output = results / "extras_input.csv", results / "enhanced.csv"
+    atomic_frame(extras_input, retained)
+    cutoff = min(pd.Timestamp(session + " 23:59:59", tz="America/New_York"), pd.Timestamp.now(tz="UTC"))
+    try:
+        run_supervised([sys.executable, str(ROOT / "scripts/enrich_research.py"),
+            "--input", str(extras_input), "--output", str(extras_output),
+            "--destination", str(output), "--cache", str(cache / "web_supplement"),
+            "--session", session, "--cutoff", cutoff.isoformat(), "--settings", str(settings_path)],
+            cwd=ROOT, env=env, deadline_seconds=runtime["extras_seconds"], stall_seconds=240,
+            heartbeat_seconds=20, progress_prefixes=("Research extras:",),
+            checkpoint_file=results / "extras_supervisor.json")
+        health["extras_completed"] = True
+    except Exception as exc:
+        health["extras_completed"] = False
+        health["extras_error"] = type(exc).__name__
+    if extras_output.exists():
+        from screener.research import merge_useful
+        retained = merge_useful(retained, pd.read_csv(extras_output, low_memory=False))
+    field_guide(retained).to_csv(output / "field_guide.csv", index=False)
+    if not (output / "market_report.md").exists():
+        (output / "market_report.md").write_text(render_market_report(retained, {}, session))
+    for report_name in ("keyless_news_report.json", "news_stage_progress.json", "keyed_news_discovery_report.json"):
+        if (cache / report_name).exists():
+            shutil.copy2(cache / report_name, output / report_name)
+    health["digest_status_counts"] = retained.get("Daily Digest AI Status", pd.Series(dtype=object)).value_counts(dropna=False).to_dict()
     reference = json.loads((ROOT / "docs/reference/finviz_reference.json").read_text())
     exported = export_frame(retained, reference)
     immutable_csv(output / "extended.csv", retained)

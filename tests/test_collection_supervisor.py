@@ -66,9 +66,12 @@ def test_hard_deadline_kills_hanging_child_and_descendant(tmp_path):
             'time.sleep(10)')
     started = time.monotonic()
     with pytest.raises(TimeoutError, match='total time'):
-        run_supervised(command(code), deadline_seconds=.15, stall_seconds=1,
+        # Allow the fixture to launch and record both processes on a busy host.
+        # The former 150ms limit could kill it before the identity file existed,
+        # testing interpreter startup rather than descendant cleanup.
+        run_supervised(command(code), deadline_seconds=1.5, stall_seconds=2,
                        heartbeat_seconds=.03)
-    assert time.monotonic() - started < 2
+    assert time.monotonic() - started < 3
     for identity in json.loads(pids.read_text()):
         assert_terminated(identity)
 

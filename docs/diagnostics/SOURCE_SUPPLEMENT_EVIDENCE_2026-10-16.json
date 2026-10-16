@@ -1,0 +1,223 @@
+{
+  "review_date": "2026-10-16",
+  "market_session": "2026-10-15",
+  "news_window": {
+    "start": "2026-10-12",
+    "end_session_cutoff": "2026-10-15 16:00 ET",
+    "sample_tickers": [
+      "SHOO",
+      "GRC",
+      "NGVT",
+      "JOE",
+      "VIR",
+      "STGW"
+    ],
+    "scope_note": "Spot check only; absent result is not evidence of no news. Tool calls may have date/window semantics that differ; use each result's publisher date."
+  },
+  "trials": [
+    {
+      "provider": "TipRanks installed plugin",
+      "tool": "get_latest_news",
+      "query": {
+        "tickers": [
+          "SHOO",
+          "GRC",
+          "NGVT",
+          "JOE",
+          "VIR",
+          "STGW"
+        ],
+        "from_date": "2026-10-12",
+        "to_date": "2026-10-15",
+        "limit": 40
+      },
+      "result": {
+        "entries": 7,
+        "symbols_with_results": [
+          "JOE",
+          "VIR",
+          "STGW"
+        ],
+        "symbols_without_results": [
+          "SHOO",
+          "GRC",
+          "NGVT"
+        ]
+      },
+      "limitations": "Multiple syndicated/cross-category duplicates; headline/date fields do not establish completeness or underlying issuer date without checking the primary release. Query includes the full Oct 15 calendar day; returned examples were before the 16:00 ET cutoff.",
+      "retention_note": "Raw restricted vendor content deliberately omitted; aggregate discovery observations only."
+    },
+    {
+      "provider": "The Fly installed plugin",
+      "tool": "search_news_articles",
+      "query": {
+        "query": "announces",
+        "symbols": [
+          "SHOO",
+          "GRC",
+          "NGVT",
+          "JOE",
+          "VIR",
+          "STGW"
+        ],
+        "limit": 50
+      },
+      "result": {
+        "accessType": "restricted",
+        "matching_sample_symbols": [
+          "STGW",
+          "VIR"
+        ]
+      },
+      "limitations": "Keyword search (`announces`) returned two sample companies; not a broad retrieval/recall test. Descriptions were truncated. The earlier call with `since=2026-10-12 00:00:00` paged backward to older results, consistent with the tool documentation, and was excluded from target-window counts.",
+      "retention_note": "Raw vendor headlines/story IDs omitted; issuer verification URLs retained in primary-source trial."
+    },
+    {
+      "provider": "Zacks Financial Data installed plugin",
+      "tool": "get_real_time_news",
+      "queries": [
+        {
+          "tickers": [
+            "SHOO",
+            "GRC",
+            "NGVT",
+            "JOE",
+            "VIR"
+          ],
+          "record_count": 1
+        },
+        {
+          "tickers": [
+            "STGW"
+          ],
+          "record_count": 1
+        }
+      ],
+      "result": {
+        "coverage": {
+          "SHOO": {
+            "status": "ok",
+            "publish_date": "10/09/2026 11:19 ET",
+            "within_target_window": false
+          },
+          "GRC": {
+            "status": "no_data"
+          },
+          "NGVT": {
+            "status": "ok",
+            "publish_date": "10/15/2026 09:34 ET",
+            "within_target_window": true
+          },
+          "JOE": {
+            "status": "no_data"
+          },
+          "VIR": {
+            "status": "no_data"
+          },
+          "STGW": {
+            "status": "no_data"
+          }
+        },
+        "NGVT_item": {
+          "title": "Is NGVT Positioned for Further Adjusted EBITDA Improvement?",
+          "category": "Analyst Blog : Quick Take",
+          "url": "https://www.zacks.com/stock/news/3008650/is-ngvt-positioned-for-further-adjusted-ebitda-improvement",
+          "assessment": "Correct ticker/date, but analyst commentary relies on prior Q2 reported figures and guidance rather than a new Oct 15 issuer event."
+        },
+        "SHOO_item": {
+          "title": "Steven Madden's Dolce Vita Builds Momentum Across Sales Channels",
+          "url": "https://www.zacks.com/stock/news/3003980/steven-madden's-dolce-vita-builds-momentum-across-sales-channels",
+          "assessment": "Correct issuer, but outside the four-day window."
+        }
+      },
+      "limitations": "The tool's coverage window is last 15 days rather than a custom four-day range; no_data is only a source-specific result."
+    },
+    {
+      "provider": "Alpha Vantage installed plugin",
+      "tool": "news_sentiment",
+      "query": {
+        "tickers": "SHOO,GRC,NGVT,JOE,VIR,STGW",
+        "time_from": "20261012T0000",
+        "time_to": "20261016T0000",
+        "sort": "LATEST",
+        "limit": 50
+      },
+      "error": {
+        "type": "rate_limit",
+        "message": "This is a premium endpoint. You may subscribe to a premium plan to instantly unlock all premium endpoints.",
+        "detail": "Alpha Vantage rate limit reached. Wait and retry, or use a premium API key for higher limits."
+      },
+      "usable_news_records": 0
+    },
+    {
+      "provider": "Issuer official pages / primary verification",
+      "result": {
+        "JOE": {
+          "found": "Oct 12 preliminary update on Northwest Florida properties post Hurricane Isaias; Oct 14 scheduled Q3 earnings announcement.",
+          "url": "https://ir.joe.com/press-releases"
+        },
+        "VIR": {
+          "found": "Oct 14 Gilead multi-program collaboration and license agreement.",
+          "url": "https://investors.vir.bio/overview/"
+        },
+        "STGW": {
+          "found": "Oct 14 three-year ServiceNow collaboration.",
+          "url": "https://www.stagwellglobal.com/stagwell-stgw-closes-the-ai-marketing-execution-gap-with-servicenow/"
+        },
+        "SHOO": {
+          "latest_official_release_found": "July 30, 2026 Q2 results; no Oct 12-15 official release surfaced.",
+          "url": "https://investor.stevemadden.com/news-releases"
+        },
+        "GRC": {
+          "latest_official_news_found": "July 24, 2026 Q2 results/dividend/CFO succession; Oct 2 SEC filing is outside the window; no Oct 12-15 release surfaced.",
+          "url": "https://www.gormanrupp.com/news"
+        },
+        "NGVT": {
+          "latest_official_release_found": "Oct 7, 2026 Q3 earnings date announcement; no Oct 12-15 release surfaced.",
+          "url": "https://ir.ingevity.com/news-releases/default.aspx"
+        }
+      },
+      "limitations": "Issuer-site checks were targeted web searches and page inspections, not comprehensive archive downloads."
+    }
+  ],
+  "missing_field_spot_checks": [
+    {
+      "field": "Earnings Date",
+      "independent_primary_url": "https://ir.ingevity.com/news-releases/news-releases-details/2026/Ingevity-announces-dates-for-third-quarter-2026-earnings-release-and-webcast/default.aspx",
+      "lesson": "Distinguish issuer-confirmed date from a provider forecast."
+    },
+    {
+      "field": "Revenue Surprise",
+      "lesson": "Requires dated consensus and a matched reported fiscal period; do not derive consensus from filings."
+    },
+    {
+      "field": "Insider Transactions",
+      "lesson": "Simplified buy/sell labels may include awards; preserve existing SEC transaction-code classification."
+    }
+  ],
+  "primary_docs": {
+    "sec_edgar_api": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "sec_rate_and_fair_access": "https://www.sec.gov/about/developer-resources",
+    "tipranks_mcp_docs": "https://mcp.tipranks.com/docs",
+    "tipranks_terms": "https://mcp.tipranks.com/terms",
+    "the_fly_mcp": "https://mcp.thefly.com/",
+    "the_fly_mcp_permissions": "https://mcp.thefly.com/privacy",
+    "the_fly_terms": "https://www.theflyonthewall.com/disclaimer/",
+    "zacks_api_bulk_delivery": "https://zacksdata.com/delivery/",
+    "alphavantage_api_docs": "https://www.alphavantage.co/documentation/",
+    "alphavantage_limits": "https://www.alphavantage.co/premium/"
+  },
+  "provider_api_and_retention_notes": {
+    "sec": "Public data.sec.gov submissions/XBRL APIs: no auth/key, real-time filing updates, 10 req/s limit, fair-access rules apply.",
+    "tipranks": "Direct API documented: free API key 10 rpm/50 monthly; ChatGPT OAuth connector Free/Basic 10 tool calls/month. Terms prohibit durable standalone database/archive and ML training/evaluation use absent separate written permission.",
+    "the_fly": "Official developer MCP/API account and keys exist; free agentic-account path described. Plan prices/quotas not fully confirmed; Terms restrict copying/scraping/aggregation/redistribution/derivative products unless authorized.",
+    "zacks": "Official APIs, bulk files and scheduled feed products documented; price/limits/licensing are quote/contact based. Installed ChatGPT plugin endpoint does not establish a GitHub credential or license.",
+    "alpha_vantage": "Official REST API, 25 requests/day standard published cap; NEWS_SENTIMENT is a premium endpoint. Plugin trial returned premium/rate-limit error."
+  },
+  "work_limits": [
+    "No Bigdata calls.",
+    "No credits purchased; plugin calls may consume account allowances, which are unknown.",
+    "Review agent edited only its review files; root implementation is recorded separately.",
+    "Restricted vendor raw content and numeric estimates omitted from persistent evidence."
+  ]
+}

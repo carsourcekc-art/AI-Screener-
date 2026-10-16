@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Deliver exact field names and coverage from saved GitHub run 38827008172. Wait for Mike's go-ahead before reviewing prior project conversations or historical source files.",
+  "current_task": "Implement Mike's October 16 reliability/news/digest/market-report requests; code checks before another live 500-stock run.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,11 +25,12 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-16T05:17:00Z",
   "blocked": [
-    "Daily schedule remains paused pending a complete run with the optional-request fix and repeated-session validation.",
-    "News throughput remains partial: 28 saved headlines, 153 attempted, 205 eligible names pending. Missing news is not evidence that no news exists."
+    "Repeated-session daily reliability remains unproven; schedule stays paused.",
+    "Optional GPT web pilot needs a configured GitHub OPENAI_API_KEY and API quota; key availability is not readable here.",
+    "New code does not establish improved live field coverage; next 500-stock output must measure it."
   ],
-  "next_command": "Wait for Mike to review docs/SCREENER_FIELD_REVIEW_CHECKPOINT_2026-10-16.md and explicitly authorize the historical project review. Do not begin that review before authorization.",
-  "status": "WAITING_FOR_USER_TO_REVIEW_EXACT_72_FIELD_COUNTS_BEFORE_HISTORY_AUDIT",
+  "next_command": "Review weak-field choices, then authorize the next 500-stock workflow comparison. Do not silently launch it or restore schedules.",
+  "status": "IMPLEMENTED_LOCAL_CHECKS_PASSED_AWAITING_GITHUB_CHECKS",
   "implementation_commit": "c4596bb2e0e671365dea24dd23759f3398028e24",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -40,7 +41,16 @@
     "latest_independent": "Reviewer caught and test clock corrected; HTTP layers now receive only remaining soft budget (deterministic expected client 417s, source 414s). Corrected test and compact run queued; reviewer verifying current main.",
     "latest_full_github_check": "Repair commit 0cea77169e8d05d517391f5c9c9966626fc5e09b passed actual GitHub checks in run 38855052679: 712 tests, 48 subtests, 8 frozen prompt files.",
     "historical_note": "Older review entries, failed-job records and prior-run logs are historical. They must not override latest_compact_run or the current goal document.",
-    "optional_advanced_request_fix": "Passed 42 focused local checks and actual GitHub run 38855052679: 712 tests, 48 subtests and all 8 frozen prompts. No fresh provider/data run was repeated for this repair."
+    "optional_advanced_request_fix": "Passed 42 focused local checks and actual GitHub run 38855052679: 712 tests, 48 subtests and all 8 frozen prompts. No fresh provider/data run was repeated for this repair.",
+    "october16_validation": {
+      "focused_tests": "44 passed (new enrichment, news budgets and both process-supervisor suites)",
+      "full_suite_before_fixture_fix": "723 passed, 48 subtests; two fixtures timed out before recording startup identities. Earlier run 724 passed with one fixture failure.",
+      "test_fixture_fix": "150/300ms startup budgets increased to 1.5s while retaining descendant kill assertions; no production timeout weakened.",
+      "frozen_prompts": "8 verified",
+      "compilation": "passed",
+      "github": "Pending actual code-only CI",
+      "live_collection": "Not started"
+    }
   },
   "attempted_tasks": [
     "T3 compact implementation/live launch",
@@ -208,13 +218,13 @@
       "incomplete/failed/not checked"
     ],
     "rollout": "Preserve working sources and partial statuses. Test new sources with measured request budgets, retain useful incomplete rows, and validate the broader approximately 500-ticker universe. Optional news gaps alone do not block saving data.",
-    "limits": "Manual web search used in this review is not connected to GitHub Actions. Bigdata stays paused pending billing clarification.",
+    "limits": "Longer local budget does not enlarge provider quotas. Small GPT API web pilot now connected in code; installed plugin sessions are not automatically callable from GitHub. Bigdata excluded.",
     "report": "docs/diagnostics/WEB_NEWS_SOURCE_REVIEW_2026-10-14.md"
   },
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-10-16T05:20:00Z",
+  "updated_utc": "2026-10-16T08:26:53.642841+00:00",
   "latest_test_output": {
     "run_id": "38701607876",
     "rows": 22,
@@ -236,8 +246,8 @@
     "finviz_subscription_dependency": "excluded; purpose is cancellation",
     "old_finviz_filters": "Historical file-size constraints; not mandatory exact new universe rules",
     "research_horizons": {
-      "short_term": "1–7 days",
-      "long_term": "3–12 months"
+      "short_term": "1\u20137 days",
+      "long_term": "3\u201312 months"
     },
     "universe_focus": "micro/small/some mid caps, including momentum, rebound and longer-term possibilities",
     "automatic_source_tests": "Real GitHub trials completed: Yahoo selected; TradingView scanner returned 500, Nasdaq directories worked, FMP key absent. See decisions/review.",
@@ -381,7 +391,40 @@
     "artifact": "outputs/research/2026-10-15/38827008172/screener.csv"
   },
   "user_recalled_prior_solutions": {
-    "Performance (4 Hours)": "User recalls this was calculated from prices captured at different times and worked automatically; latest exported CSV has 0/500. Verify history after go-ahead.",
-    "All-Time High / All-Time Low": "User recalls deciding that '5hr high low' was acceptable. Preserve exact wording and clarify period/method in the authorized history review."
+    "Performance (4 Hours)": "Recovered accepted completed-bar calculation, verified in October 7 output; retain formula and checkpoint smaller downloads.",
+    "All-Time High / All-Time Low": "Confirmed rolling five-year replacement. Research inherited a disabled-download gate; fixed on October 16 with explicit aliases."
+  },
+  "current_enrichment": {
+    "date": "2026-10-16",
+    "report": "docs/RELIABILITY_AND_ENRICHMENT_2026-10-16.md",
+    "news_seconds": 2700,
+    "collector_seconds": 6600,
+    "extras_seconds": 900,
+    "web_model": "gpt-6-luna",
+    "web_reasoning": "low",
+    "web_max_tickers": 5,
+    "provider_caps": {
+      "newsdata": 20,
+      "alpaca": 8
+    },
+    "bigdata": "EXCLUDED_NONRESETTING_CREDITS",
+    "gemini": "CONNECTED_RESEARCH_PATH_NOT_YET_LIVE_VERIFIED",
+    "market_report": "CONNECTED_DAILY_AND_FIVE_SESSION_MOVES",
+    "new_full_live_run": false
+  },
+  "latest_source_supplement_review": {
+    "date": "2026-10-16",
+    "model": "GPT-6 Luna",
+    "reasoning": "low",
+    "sample": [
+      "SHOO",
+      "GRC",
+      "NGVT",
+      "JOE",
+      "VIR",
+      "STGW"
+    ],
+    "report": "docs/diagnostics/SOURCE_SUPPLEMENT_REVIEW_2026-10-16.md",
+    "scope": "Small discovery spot check, not coverage audit; no plugin promoted to durable bulk feed."
   }
 }

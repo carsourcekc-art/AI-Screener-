@@ -9,6 +9,13 @@ on:
       - scripts/run_research.py
       - scripts/source_options_probe.py
       - src/screener/research.py
+      - src/screener/research_runtime.py
+      - src/screener/market_report.py
+      - src/screener/web_supplement.py
+      - scripts/enrich_research.py
+      - collectors/keyless_fields.py
+      - collectors/smcolab_extended.py
+      - tests/test_research_extras.py
       - tests/test_research_retention.py
   workflow_dispatch:
     inputs:
@@ -49,7 +56,7 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 65
+    timeout-minutes: 140
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -80,12 +87,13 @@ jobs:
           PYTHONUNBUFFERED: '1'
         run: python -u scripts/source_options_probe.py --output outputs/research/source_trials/${{ github.run_id }}
       - name: Collect and preserve useful research records
-        timeout-minutes: 44
+        timeout-minutes: 130
         env:
           SEC_CONTACT_EMAIL: michaelmt8665@gmail.com
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
           ALPHA_VANTAGE: ${{ secrets.ALPHAVANTAGE || secrets.ALPHA_VANTAGE }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           NEWSDATA_API_KEY: ${{ secrets.newsdataio || secrets.NEWSDATA_API_KEY }}

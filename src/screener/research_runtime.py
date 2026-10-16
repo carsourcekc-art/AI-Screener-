@@ -1,0 +1,28 @@
+"""Run budgets explicitly separate local limits from provider account quotas."""
+import math
+
+DEFAULTS = {
+    "collector_seconds": 6600, "extras_seconds": 900, "news_seconds": 2700,
+    "news_request_limit": 3000, "news_min_interval_seconds": .5,
+    "newsdata_request_cap": 20, "alpaca_news_request_cap": 8,
+    "web_max_tickers": 5, "web_model": "gpt-6-luna", "web_reasoning": "low",
+}
+
+
+def runtime_settings(raw):
+    values = dict(DEFAULTS, **raw.get("research_runtime", {}))
+    for key, ceiling in (("collector_seconds", 7200), ("extras_seconds", 1200),
+                         ("news_seconds", 3600), ("news_request_limit", 5000),
+                         ("newsdata_request_cap", 200), ("alpaca_news_request_cap", 50),
+                         ("web_max_tickers", 20)):
+        value = values[key]
+        if type(value) is not int or not 0 < value <= ceiling:
+            raise ValueError(f"Invalid local research budget: {key}")
+    interval = values["news_min_interval_seconds"]
+    if isinstance(interval, bool) or not isinstance(interval, (float, int)) or not math.isfinite(interval) or interval < .2:
+        raise ValueError("News spacing must be at least 0.2 seconds")
+    if values["news_seconds"] + 60 >= values["collector_seconds"]:
+        raise ValueError("Leave room for other collection stages")
+    if values["web_reasoning"] != "low":
+        raise ValueError("This bounded web pilot uses low reasoning")
+    return values
