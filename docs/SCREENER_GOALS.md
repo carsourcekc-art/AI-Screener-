@@ -7,7 +7,7 @@ Authority: Mike's instructions in this conversation, confirmed at 15:51 and expa
 
 This is the current product description. It supersedes older requirements to reproduce the exact Finviz ticker list, enforce every old Finviz filter, or discard useful rows because fields are missing. Preserve earlier test reports as historical evidence.
 
-These are agreed requirements. The new research capture path is implemented for validation; see [implementation decisions and evidence](SCREENER_DECISIONS_2026-10-15.md). Real GitHub results and repeated-session reliability must be verified before claiming the daily system is proven.
+These are agreed requirements. The research path has produced a real 500-stock GitHub dataset, retaining useful incomplete rows. See [actual run review](RESEARCH_RUN_REVIEW_2026-10-15.md) and [implementation decisions](SCREENER_DECISIONS_2026-10-15.md). The collector was partial after an optional request stalled. Check its repair and repeated-session reliability before claiming the daily system is proven.
 
 ## Purpose
 

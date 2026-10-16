@@ -6038,6 +6038,22 @@ for symbol in result_df["Yahoo Ticker"].drop_duplicates().tolist():
             continue
     advanced_fetch.append((symbol, None, False, False, True))
 
+if globals().get("RESEARCH_MODE", False) and advanced_fetch:
+    # A single optional Yahoo detail job stalled the live 500-stock validation.
+    # Reuse validated cached fields, but keep new slow requests off this path.
+    # Do not refresh cache timestamps or carry a value needing revalidation.
+    print(f"Deferring {len(advanced_fetch):,} optional advanced requests; keeping validated cached fields.", flush=True)
+    for symbol, cached_fields, institutional_only, ratio_only, refresh_ratios in advanced_fetch:
+        data = dict(cached_fields) if isinstance(cached_fields, dict) else {}
+        data["Yahoo Ticker"] = symbol
+        for field, attempted in (("Institutional Transactions", not ratio_only),
+                                 ("LT Debt/Equity", not institutional_only or refresh_ratios)):
+            if attempted:
+                data.update({key: np.nan for key in data if key.startswith(field)})
+                data[field + " Status"] = "DEFERRED_RESEARCH_OPTIONAL_REQUEST"
+        advanced_rows.append(data)
+    advanced_fetch = []
+
 if advanced_fetch:
     print(f"Adding advanced fundamentals for {len(advanced_fetch):,} tickers.", flush=True)
     with ThreadPoolExecutor(max_workers=FUNDAMENTAL_WORKERS) as executor:

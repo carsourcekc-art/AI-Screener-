@@ -152,7 +152,8 @@ def test_actual_request_failure_keeps_other_facts_but_never_cached_bad_estimate(
 
 
 @pytest.mark.parametrize('constructor_failure', [False, True])
-def test_actual_cache_stage_refreshes_only_legacy_institutional_and_saves_raw_inputs(constructor_failure):
+@pytest.mark.parametrize('research_mode', [False, True])
+def test_actual_cache_stage_refreshes_only_legacy_institutional_and_saves_raw_inputs(constructor_failure, research_mode):
     ticker = Mock()
     ticker.get_institutional_holders.return_value = pd.DataFrame([holder()])
     fetch, ns = load_actual_fetch(ticker)
@@ -168,13 +169,26 @@ def test_actual_cache_stage_refreshes_only_legacy_institutional_and_saves_raw_in
                 'data': {'Yahoo Ticker': 'VERIFIED', 'Revenue Surprise %': 8.},
                 'ratio_schema_version': 1, 'ratio_balance_input': None}
     saved = Mock()
-    ns.update({'result_df': pd.DataFrame({'Yahoo Ticker': ['LEGACY', 'VERIFIED']}),
+    ns.update({'RESEARCH_MODE': research_mode,
+               'result_df': pd.DataFrame({'Yahoo Ticker': ['LEGACY', 'VERIFIED']}),
                'load_pickle_file': lambda *args: {'LEGACY': legacy, 'VERIFIED': verified},
                'save_pickle_file': saved, 'ADVANCED_FINVIZ_CACHE_FILE': None,
                'cache_record_is_fresh': lambda *args: True,
                'ThreadPoolExecutor': ThreadPoolExecutor, 'as_completed': as_completed,
                'tqdm': lambda x, **kwargs: x})
     exec(source[start:end], ns)
+    if research_mode:
+        assert ns['advanced_fetch'] == []
+        ns['yf'].Ticker.assert_not_called()
+        rows = {r['Yahoo Ticker']: r for r in ns['advanced_rows']}
+        assert rows['LEGACY']['Revenue Surprise %'] == 12
+        assert rows['VERIFIED']['Revenue Surprise %'] == 8
+        assert pd.isna(rows['LEGACY'].get('Institutional Transactions % Est', np.nan))
+        assert rows['LEGACY']['Institutional Transactions Status'] == 'DEFERRED_RESEARCH_OPTIONAL_REQUEST'
+        assert 'Institutional Transactions Retrieved At' not in rows['LEGACY']
+        saved.assert_not_called()
+        assert ns['advanced_cache']['LEGACY']['updated_at'] == legacy['updated_at']
+        return
     assert len(ns['advanced_fetch']) == 1
     assert ns['advanced_fetch'][0][0] == 'LEGACY'
     assert ns['advanced_fetch'][0][2:] == (True, False, False)

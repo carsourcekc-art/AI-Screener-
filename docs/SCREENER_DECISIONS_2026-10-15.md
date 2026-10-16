@@ -43,7 +43,7 @@ Official references checked:
 - Saved under `outputs/research/<session>/<run_id>/`: all basic rows, selected basic rows, 72-column screener CSV, full extended CSV, health report, selection/settings and digest manifest.
 - Source-option probe reports: `outputs/research/source_trials/<run_id>/`.
 - Tests include retaining 600 rows with only 400 enriched, keeping zeros/false values, preserving extra fields across batches, retaining rows outside old filters, not labeling old quotes current, and publishing partial data after an interrupted collector.
-- Local focused suite: 71 tests and 17 subtests passed. The full local pass initially had 704 passing and two missing-fixture errors; the missing reference files were restored and both affected cases passed. All eight frozen prompt hashes verified. Actual GitHub regression and live results are pending.
+- Local focused suite: 71 tests and 17 subtests passed. The full local pass initially had 704 passing and two missing-fixture errors; the missing reference files were restored and both affected cases passed. All eight frozen prompt hashes verified. Actual combined-path GitHub checks passed 710 tests, 48 subtests and all eight frozen files. The live result saved 500 records but the collector was partial after an optional advanced request stalled. See [actual review](RESEARCH_RUN_REVIEW_2026-10-15.md).
 - Working pre-change version preserved on `recovery/working-before-research-2026-10-15` at commit `01904bfb3d0d72c0ff3799219565177d219b9e4e`.
 
 ## Success criteria for the real run
@@ -56,7 +56,7 @@ Enable a daily schedule only after actual output and repeated-session reliabilit
 
 GitHub pilot [38826405882](https://github.com/thedukeryan/AI-Screener-/actions/runs/38826405882) on commit 290a859e18f0f6622a0434801ee521c95d307f92 fetched completed-session SIP history for the same type of 500-name sample. It accepted 419 names in 8.374 seconds using 17 HTTP requests, with zero HTTP errors and exact current-close matches on every accepted name. It rejected 76 for volume disagreement above 15% and five for insufficient/stale history. Detailed proof is in diagnostics/BULK_PRICE_PILOT_2026-10-15.json; raw histories are in artifact 12015471132. The Alpaca plugin call separately failed internally; this successful result came from the actual GitHub key/API, not that plugin.
 
-Adopt bulk Alpaca history first for the research validation, with Yahoo retained for missing/conflicting names. Keep pagination completion, current-session checks, original source labels and the conflict rejection rules. The source seed is applied before deciding which names still need Yahoo history. Do not quietly accept conflicting volume or downgrade to IEX. The first Yahoo-only 500-name run remains a baseline measurement, with all completed work retained. Full combined-path GitHub validation is the next required proof.
+Adopt bulk Alpaca history first for the research validation, with Yahoo retained for missing/conflicting names. Keep pagination completion, current-session checks, original source labels and the conflict rejection rules. The source seed is applied before deciding which names still need Yahoo history. Do not quietly accept conflicting volume or downgrade to IEX. The first Yahoo-only 500-name run remains a baseline measurement, with all completed work retained. The actual combined-path run accepted 423 histories and saved 500 useful rows; the later optional-request stall and field coverage are recorded in the actual review.
 
 Official bulk/history access references:
 - https://docs.alpaca.markets/us/reference/stockbars
@@ -74,3 +74,9 @@ The next capture also retains compressed raw SIP responses in the run evidence a
 4. Keep exact insider/institutional transaction changes, lifetime ranges and other optional empty fields separate from the working daily capture.
 
 The old broad workflow's push trigger has been removed, so broad collection is manual only. Forty scheduling/startup tests passed after this change. Do not restore automatic thousands-ticker collection on code pushes.
+
+## Optional advanced requests after the actual run
+
+One advanced Yahoo detail job stalled for four minutes. In research mode, reuse validated cached advanced fields and defer new slow advanced requests. Do not refresh their retrieval dates or carry fields needing revalidation. Keep the strict legacy mode unchanged. The completed live run predates this repair; its check results and remaining live validation are recorded in the actual review/state.
+
+Forty-two focused local tests passed after the optional-request repair, including actual collector-stage behavior and the row-retention/bulk-price checks. A new full live run has not yet exercised that repair.

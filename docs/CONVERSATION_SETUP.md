@@ -7,9 +7,7 @@ Mike updated the goal on 2026-10-15: replace Finviz, aim for roughly 500 useful
 micro/small/some mid-cap ticker records daily, retain useful incomplete data,
 and support 1–7 day and 3–12 month research. Old Finviz file-size filters and
 complete-row-only assumptions are superseded. Finviz paid access is excluded.
-Automatic sources, including TradingView, still require testing; a weekly manual
-list is an acceptable backup. These are documented requirements; implementation
-and a roughly 500-ticker live run are still pending.
+The actual GitHub test saved 500 selected stocks and all 2,574 basic records. It retained incomplete rows: 498 current prices, 459 technical rows and 28 headlines. One optional company-data request stalled; the saved file is correctly marked partial. See [actual run review](RESEARCH_RUN_REVIEW_2026-10-15.md). The optional-request repair needs checks and the same path needs another completed-session run before daily scheduling.
 
 Read SCREENER_STATE.json and the latest SCREENER_PROGRESS.jsonl entries for
 actual results. Keep historical test failures as history, not current blockers.
