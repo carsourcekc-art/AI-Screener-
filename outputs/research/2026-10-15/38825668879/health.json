@@ -1,5 +1,5 @@
 {
-  "status": "COLLECTION_RUNNING",
+  "status": "PARTIAL_RECOVERED_AFTER_STOP",
   "session": "2026-10-15",
   "run_id": "38825668879",
   "run_mode": "RESEARCH_VALIDATION",
@@ -26,5 +26,11 @@
     },
     "spacing_seconds": 1.0,
     "cooldown_seconds": 60.0
-  }
+  },
+  "row_count": 500,
+  "price_checkpoint_rows": 276,
+  "collector_completed": false,
+  "stop_reason": "Stopped Yahoo-only comparison after bulk API pilot proved a faster combined approach; saved all returned basic data and completed price batches.",
+  "recovered_from_artifact": 12014549210,
+  "source_calls_repeated_for_recovery": 0
 }
