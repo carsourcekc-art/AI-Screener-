@@ -1,17 +1,6 @@
 name: Daily Automated Screener
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/bootstrap-friday"
-      - ".github/workflows/**"
-      - "src/**"
-      - "collectors/**"
-      - "tests/**"
-      - "scripts/**"
-      - "config/**"
-      - "pyproject.toml"
   workflow_dispatch:
     inputs:
       mode:
@@ -21,7 +10,8 @@ on:
         type: choice
         options: [auto, morning, evening, score, all]
   # Scheduled broad collection paused for the compact daily CSV phase.
-  # Existing push/manual modes, archive code and immutable data remain.
+  # Broad collection is manual only. Research/compact workflows own code checks.
+  # Existing archive code and immutable data remain.
 
 permissions:
   contents: write
