@@ -1,0 +1,100 @@
+{
+  "date_utc": "2026-10-16T08:31:42.442Z",
+  "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
+  "code_checks": {
+    "tests_passed": 725,
+    "subtests_passed": 48,
+    "frozen_prompt_files_verified": 8,
+    "research_live_collection": "skipped"
+  },
+  "workflows": [
+    {
+      "id": 38873782861,
+      "name": "Compact Daily Screener",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38873782861"
+    },
+    {
+      "id": 38873782982,
+      "name": "Quick Enrichment Verification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38873782982"
+    },
+    {
+      "id": 38873782889,
+      "name": "Research Screener Validation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38873782889"
+    },
+    {
+      "id": 38873782877,
+      "name": "Keyless News and Insider Connection Check",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38873782877"
+    }
+  ],
+  "public_source_probe": {
+    "run_id": 38873782877,
+    "cutoff": "2026-10-16T08:28:23.069642+00:00",
+    "archived_membership_session": "2026-10-09",
+    "elapsed_seconds": 75.24,
+    "news": {
+      "status": "COMPLETE",
+      "visited": 30,
+      "total": 30,
+      "pending": 0,
+      "companies_with_headlines": 1,
+      "limited_or_failed": 30,
+      "http": {
+        "requests": 100,
+        "completed": 98,
+        "http_errors": 9,
+        "timeouts": 0,
+        "worker_errors": 2,
+        "bytes": 11106412,
+        "stopped_sources": [
+          "investor.pacira.com"
+        ],
+        "remaining_requests": 200,
+        "remaining_seconds": 142.02000406099998
+      }
+    },
+    "insider_http": {
+      "requests": 101,
+      "completed": 101,
+      "http_errors": 0,
+      "timeouts": 0,
+      "worker_errors": 0,
+      "bytes": 2267878,
+      "stopped_sources": [],
+      "remaining_requests": 59,
+      "remaining_seconds": 192.007817466
+    },
+    "insider_documents_saved": 92,
+    "insider_stop_reason": "request cap",
+    "notes": [
+      "News COMPLETE means all30 visited, not all sources covered. All30 remained limited/failed; one had verified headlines.",
+      "Separate isolated diagnostic, not a new500stockdataset or the new45minute research budget or GPT webpilot.",
+      "Missing headlines do not prove no recent news; different sample/cutoff cannot establish a coverage trend."
+    ]
+  },
+  "quick_enrichment_probe": {
+    "run_id": 38873782982,
+    "requested": 60,
+    "production_collector_executed": false,
+    "comparison_warning": "CurrentTradingViewvalues versusSeptember29benchmark; not a same-time accuracy validation.",
+    "sec_probes": 3,
+    "sec_http_statuses": [
+      200,
+      200,
+      200
+    ]
+  },
+  "gpt_api_live_pilot": "not run",
+  "gemini_research_live_run": "not run",
+  "bigdata_calls": 0
+}

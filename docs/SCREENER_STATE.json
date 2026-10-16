@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Implement Mike's October 16 reliability/news/digest/market-report requests; code checks before another live 500-stock run.",
+  "current_task": "October 16 implementation saved and actual GitHub checks passed; review weak fields before the next 500-stock live comparison.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -30,8 +30,8 @@
     "New code does not establish improved live field coverage; next 500-stock output must measure it."
   ],
   "next_command": "Review weak-field choices, then authorize the next 500-stock workflow comparison. Do not silently launch it or restore schedules.",
-  "status": "IMPLEMENTED_LOCAL_CHECKS_PASSED_AWAITING_GITHUB_CHECKS",
-  "implementation_commit": "c4596bb2e0e671365dea24dd23759f3398028e24",
+  "status": "IMPLEMENTED_GITHUB_CHECKS_PASSED_AWAITING_WEAK_FIELD_REVIEW",
+  "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
     "local_tests": "17 tests: 16 passed, calendar dependency skipped.",
@@ -48,8 +48,9 @@
       "test_fixture_fix": "150/300ms startup budgets increased to 1.5s while retaining descendant kill assertions; no production timeout weakened.",
       "frozen_prompts": "8 verified",
       "compilation": "passed",
-      "github": "Pending actual code-only CI",
-      "live_collection": "Not started"
+      "github": "725 tests, 48 subtests and 8 frozen prompt files passed; all four verification workflows successful.",
+      "live_collection": "Not started",
+      "evidence": "docs/diagnostics/RELIABILITY_VALIDATION_2026-10-16.json"
     }
   },
   "attempted_tasks": [
@@ -224,7 +225,7 @@
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-10-16T08:26:53.642841+00:00",
+  "updated_utc": "2026-10-16T08:31:42.442Z",
   "latest_test_output": {
     "run_id": "38701607876",
     "rows": 22,
@@ -246,8 +247,8 @@
     "finviz_subscription_dependency": "excluded; purpose is cancellation",
     "old_finviz_filters": "Historical file-size constraints; not mandatory exact new universe rules",
     "research_horizons": {
-      "short_term": "1\u20137 days",
-      "long_term": "3\u201312 months"
+      "short_term": "1–7 days",
+      "long_term": "3–12 months"
     },
     "universe_focus": "micro/small/some mid caps, including momentum, rebound and longer-term possibilities",
     "automatic_source_tests": "Real GitHub trials completed: Yahoo selected; TradingView scanner returned 500, Nasdaq directories worked, FMP key absent. See decisions/review.",
@@ -426,5 +427,50 @@
     ],
     "report": "docs/diagnostics/SOURCE_SUPPLEMENT_REVIEW_2026-10-16.md",
     "scope": "Small discovery spot check, not coverage audit; no plugin promoted to durable bulk feed."
+  },
+  "latest_isolated_public_probe": {
+    "run_id": 38873782877,
+    "cutoff": "2026-10-16T08:28:23.069642+00:00",
+    "archived_membership_session": "2026-10-09",
+    "elapsed_seconds": 75.24,
+    "news": {
+      "status": "COMPLETE",
+      "visited": 30,
+      "total": 30,
+      "pending": 0,
+      "companies_with_headlines": 1,
+      "limited_or_failed": 30,
+      "http": {
+        "requests": 100,
+        "completed": 98,
+        "http_errors": 9,
+        "timeouts": 0,
+        "worker_errors": 2,
+        "bytes": 11106412,
+        "stopped_sources": [
+          "investor.pacira.com"
+        ],
+        "remaining_requests": 200,
+        "remaining_seconds": 142.02000406099998
+      }
+    },
+    "insider_http": {
+      "requests": 101,
+      "completed": 101,
+      "http_errors": 0,
+      "timeouts": 0,
+      "worker_errors": 0,
+      "bytes": 2267878,
+      "stopped_sources": [],
+      "remaining_requests": 59,
+      "remaining_seconds": 192.007817466
+    },
+    "insider_documents_saved": 92,
+    "insider_stop_reason": "request cap",
+    "notes": [
+      "News COMPLETE means all30 visited, not all sources covered. All30 remained limited/failed; one had verified headlines.",
+      "Separate isolated diagnostic, not a new500stockdataset or the new45minute research budget or GPT webpilot.",
+      "Missing headlines do not prove no recent news; different sample/cutoff cannot establish a coverage trend."
+    ]
   }
 }

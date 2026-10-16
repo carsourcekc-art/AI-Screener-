@@ -50,3 +50,11 @@ Daily performance already exists as `Change` versus the previous close and `Chan
 Focused checks passed for real-session benchmark dates, missing histories, source verification, quota circuit breaking, cached web progress, row preservation, Gemini continuation after other failures, and the actual five-year research gate. The frozen strategy files remain unchanged. Full test result is recorded in `SCREENER_STATE.json` and the progress log when complete.
 
 Next review priorities: verify population of already accepted four-hour/five-year/ratio/insider methods first; measure news visits and Gemini statuses; keep forward consensus fields lower priority unless a reliable dated estimate feed is available. Keep the next live comparison at 500. A 700-stock run adds 40% more work and could add usable rows, but does not itself improve per-stock completeness. Mike requested weak-field review before that run; do not silently launch it or enable scheduling.
+
+## Actual GitHub validation result
+
+Implementation commit `e0ece6345d85dfc5484c4de4f67b4db74a2add9a` passed all four triggered workflows. Research run [38873782889](https://github.com/thedukeryan/AI-Screener-/actions/runs/38873782889) passed **725 tests, 48 subtests and 8 frozen prompt files**; full live collection was skipped. Local fixture startup timing failures were corrected without changing production watchdogs.
+
+Existing push verification also ran small live probes. The isolated public-news test visited all 30 names, found verified news for 1, left 0 unvisited, and marked all 30 source outcomes limited/failed. Its 100 HTTP attempts included 9 HTTP errors and 2 worker errors; missing news is not proof of no news. This was a different sample/cutoff, not the new 45-minute research run or GPT pilot. More time alone did not bind this small test; broader discovery still needs validation. SEC requests completed and a separate 60-stock TradingView field probe returned values, but its historical benchmark timing prevents claiming same-time accuracy.
+
+See [machine-readable validation](diagnostics/RELIABILITY_VALIDATION_2026-10-16.json). GPT web and Gemini on the full research path still need their own live outcomes.
