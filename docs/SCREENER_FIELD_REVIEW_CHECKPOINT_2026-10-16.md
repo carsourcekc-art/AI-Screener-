@@ -2,12 +2,7 @@
 
 This records the exact field counts in GitHub run **38827008172**, for market session **2026-10-15**. I checked the saved 500-row CSV against its health report. It has **500 unique stocks**, and all 72 reported field counts match the CSV. Count means nonblank values in the exported field, not an accuracy audit.
 
-**This checkpoint stops before the requested review of prior project conversations and historical files.** Wait for Mike to review the field list and give the go-ahead before doing that work.
-
-User’s remembered decisions to check after authorization:
-- Four-hour performance was previously calculated from prices at different times and reportedly worked automatically. The last export contains 0 values in that field. Do not treat this export count as proof the old calculation was never implemented.
-- For all-time high/low, the user recalls agreeing that “5hr high low” was good enough. Record that wording as provided; verify the intended period and exact method during the authorized history review.
-- The latest file separately contains 52-week and 50-day high/low values.
+Historical review is complete. The recovered decisions and remaining field ideas are recorded in [Historical field decisions](HISTORICAL_FIELD_DECISIONS_2026-10-16.md). In brief: four-hour performance and rolling five-year highs/lows were implemented and verified in the October 7 output; the October 15 run stopped before those later stages. Daily performance is already covered by `Change` (versus prior close) and `Change from Open`.
 
 | Full field name | Exact CSV column title | Values found |
 |---|---|---:|
@@ -86,7 +81,7 @@ User’s remembered decisions to check after authorization:
 
 ## What this count does and does not mean
 
-A zero says that field was blank in this specific exported file. It does not establish that no prior solution exists or that no source can provide it. The historical review is waiting for your go-ahead.
+A zero says that field was blank in this specific exported file. It does not establish that no prior solution exists or that no source can provide it. The historical decisions and evidence are now recorded in the linked audit.
 
 The collector did not finish all stages. The saved run took 23 minutes 44 seconds and was marked partial after one optional company-data request stopped making progress. Do not treat blank later-stage fields as proof they were fully attempted.
 
@@ -98,4 +93,4 @@ The collector did not finish all stages. The saved run took 23 minutes 44 second
 - [Health report](../outputs/research/2026-10-15/38827008172/health.json)
 - [Run review](RESEARCH_RUN_REVIEW_2026-10-15.md)
 
-**Next:** Mike reviews this exact list. After his go-ahead, inspect every available project conversation, saved file and GitHub record for prior decisions, working methods and missing fields. Do not repeat tests or source calls until comparing them with that record.
+**Next:** On the next completed collection, verify whether the already-implemented four-hour and five-year fields populate. Do not repeat source research or redesign these fields based solely on this partial run.
