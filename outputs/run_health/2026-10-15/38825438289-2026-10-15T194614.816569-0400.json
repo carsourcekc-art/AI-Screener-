@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "mode": "auto",
+  "started_at_et": "2026-10-15T19:46:14.816569-04:00",
+  "workflow_run_id": "38825438289",
+  "workflow_event": "push",
+  "scheduled_cron": "",
+  "kind": "evening",
+  "collection_timing": "delayed_evening_actual_capture",
+  "session_date": "2026-10-15",
+  "expected_snapshot": "data/snapshots/evening/2026-10-15_evening_full.csv",
+  "status": "failed",
+  "error_type": "CalledProcessError",
+  "detail": "Command '['/opt/hostedtoolcache/Python/3.12.15/x64/bin/python', '/home/runner/work/AI-Screener-/AI-Screener-/scripts/run_evening.py', '--force']' returned non-zero exit status 1.",
+  "finished_at_et": "2026-10-15T22:31:17.932761-04:00"
+}
