@@ -150,6 +150,8 @@ def main():
     report = json.loads((results / "compact_collection_report.json").read_text()) if (results / "compact_collection_report.json").exists() else {}
     save("PARTIAL", row_count=len(retained), exported_columns=len(exported.columns),
         saved_basic_rows=len(basic), coverage=coverage(exported),
+        vwap_values=int(retained["VWAP Distance %"].notna().sum()),
+        vwap_status_counts=retained["VWAP Status"].value_counts(dropna=False).to_dict(),
         collector_completed=collector_error is None and extended.exists(),
         collector_error=collector_error, collection=report,
         missing_columns=[col for col, count in coverage(exported).items() if count == 0],
