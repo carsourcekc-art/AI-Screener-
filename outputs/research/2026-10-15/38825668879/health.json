@@ -1,0 +1,30 @@
+{
+  "status": "COLLECTION_RUNNING",
+  "session": "2026-10-15",
+  "run_id": "38825668879",
+  "run_mode": "RESEARCH_VALIDATION",
+  "target_tickers": 500,
+  "code_commit": "c4596bb2e0e671365dea24dd23759f3398028e24",
+  "started_utc": "2026-10-15T23:49:53.039493+00:00",
+  "retention_policy": "Keep useful incomplete rows and already-returned basic records",
+  "account_credits_before_run": "Unknown; earlier usage is not assumed to be zero",
+  "automatic_daily_schedule": false,
+  "runtime_seconds": 14.777,
+  "discovered_rows": 2574,
+  "selected_rows": 500,
+  "discovery_requests": {
+    "requests": 13,
+    "optional_requests": 0,
+    "rate_limit_responses": 0,
+    "optional_stops": 0,
+    "optional_request_limit": 1000,
+    "maximum_inflight_observed": 1,
+    "minimum_start_spacing_seconds": 1.0001123099999916,
+    "http_status_counts": {
+      "404": 1,
+      "200": 12
+    },
+    "spacing_seconds": 1.0,
+    "cooldown_seconds": 60.0
+  }
+}
