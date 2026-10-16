@@ -1,10 +1,7 @@
 name: Bounded News Publisher Check
 on:
-  push:
-    branches: [news-provider-recovery-2026-10-14]
-    paths:
-      - scripts/verify_news_publishers.py
-      - .github/workflows/news-publisher-check.yml
+  # Automatic triggers paused at Mike's request to conserve Actions minutes.
+  # Start a deliberate test manually while screener fixes are being reviewed.
   workflow_dispatch:
 permissions:
   contents: read

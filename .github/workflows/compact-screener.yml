@@ -1,17 +1,8 @@
 name: Compact Daily Screener
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/compact-screener.yml
-      - src/screener/compact.py
-      - collectors/keyless_fields.py
-      - collectors/smcolab_extended.py
-      - tests/test_keyless_news_budget.py
-      - scripts/compact_discovery.py
-      - scripts/run_compact.py
-      - tests/test_compact.py
+  # Automatic triggers paused at Mike's request to conserve Actions minutes.
+  # Start a deliberate test manually while screener fixes are being reviewed.
   workflow_dispatch:
     inputs:
       run_mode:

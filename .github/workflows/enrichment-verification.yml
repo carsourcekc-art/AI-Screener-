@@ -1,14 +1,7 @@
 name: Quick Enrichment Verification
 on:
-  push:
-    branches: [alpaca-data-trial, main]
-    paths:
-      - collectors/**
-      - tests/test_field_enrichment.py
-      - tests/fixtures/enrichment_samples.json
-      - scripts/verify_field_enrichment.py
-      - scripts/verify_sec_access.py
-      - .github/workflows/enrichment-verification.yml
+  # Automatic triggers paused at Mike's request to conserve Actions minutes.
+  # Start a deliberate test manually while screener fixes are being reviewed.
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,5 +1,7 @@
 # Automated Screener Conversation Setup
 
+**Current hold:** Mike paused all automatic GitHub runs to conserve remaining Actions minutes. All 12 workflows are manual-only. Read [pause and next steps](PAUSED_AND_NEXT_STEPS_2026-10-16.md) first. The intended supplement is ChatGPT web/plugins followed by verified GitHub updates; the earlier GPT API route was a misunderstanding.
+
 ## Current screener goal — read first
 
 Read [SCREENER_GOALS.md](SCREENER_GOALS.md) before changing collection or filters.

@@ -1,12 +1,9 @@
 name: Fresh Full Screener Validation
 
 on:
+  # Automatic triggers paused at Mike's request to conserve Actions minutes.
+  # Start a deliberate test manually while screener fixes are being reviewed.
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/dispatches/fresh-full-validation-2026-10-10.txt"
-
 permissions:
   contents: read
 

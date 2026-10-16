@@ -1,14 +1,7 @@
 name: Keyless News and Insider Connection Check
 on:
-  push:
-    branches: [main]
-    paths:
-      - collectors/**
-      - src/screener/source_runtime.py
-      - src/screener/collection_supervisor.py
-      - scripts/verify_keyless_connection.py
-      - tests/**
-      - .github/workflows/keyless-connection-check.yml
+  # Automatic triggers paused at Mike's request to conserve Actions minutes.
+  # Start a deliberate test manually while screener fixes are being reviewed.
   workflow_dispatch:
 permissions:
   contents: read

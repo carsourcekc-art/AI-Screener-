@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "October 16 implementation saved and actual GitHub checks passed; review weak fields before the next 500-stock live comparison.",
+  "current_task": "Hold automatic collection and code-triggered tests while screener fixes and intended ChatGPT sourcing are reviewed.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -29,8 +29,8 @@
     "Optional GPT web pilot needs a configured GitHub OPENAI_API_KEY and API quota; key availability is not readable here.",
     "New code does not establish improved live field coverage; next 500-stock output must measure it."
   ],
-  "next_command": "Review weak-field choices, then authorize the next 500-stock workflow comparison. Do not silently launch it or restore schedules.",
-  "status": "IMPLEMENTED_GITHUB_CHECKS_PASSED_AWAITING_WEAK_FIELD_REVIEW",
+  "next_command": "When Mike resumes: finish ChatGPT web/plugin sourcing and disable the mistaken GPT API path, then a bounded 20-stock supplement test and one deliberate 500-stock comparison. Keep automatic triggers paused during development.",
+  "status": "AUTOMATIC_RUNS_PAUSED_TO_CONSERVE_GITHUB_MINUTES",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -225,7 +225,7 @@
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-10-16T08:31:42.442Z",
+  "updated_utc": "2026-10-16T21:06:01.906Z",
   "latest_test_output": {
     "run_id": "38701607876",
     "rows": 22,
@@ -472,5 +472,30 @@
       "Separate isolated diagnostic, not a new500stockdataset or the new45minute research budget or GPT webpilot.",
       "Missing headlines do not prove no recent news; different sample/cutoff cannot establish a coverage trend."
     ]
+  },
+  "automation_pause": {
+    "requested_local": "2026-10-16 America/Chicago",
+    "checked_utc": "2026-10-16T21:06:01.906Z",
+    "workflows_manual_only": 12,
+    "code_trigger_workflows_changed": 9,
+    "active_runs": 0,
+    "queued_runs": 0,
+    "report": "docs/PAUSED_AND_NEXT_STEPS_2026-10-16.md",
+    "new_run_launched": false
+  },
+  "github_budget": {
+    "source": "User report",
+    "included_minutes_approx": 2000,
+    "used_percent_approx": 90,
+    "remaining_minutes_approx": 200,
+    "billing_balance_verified": false,
+    "policy": "Conserve remaining minutes; local checks first, deliberate manual GitHub tests; avoid overlapping full-suite workflows."
+  },
+  "intended_chatgpt_supplement": {
+    "mode": "This ChatGPT conversation uses tested websites and connected plugins, verifies missing data and updates GitHub.",
+    "model_policy": "Cheaper Luna/lower reasoning when equally effective; stronger models or reasoning when justified.",
+    "api_path_status": "Previously added in error; disable when source work resumes.",
+    "bigdata": "EXCLUDED",
+    "implementation_status": "Planned, paused"
   }
 }

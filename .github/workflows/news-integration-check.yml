@@ -1,16 +1,7 @@
 name: Bounded News Integration Check
 on:
-  push:
-    branches: [news-provider-recovery-2026-10-14]
-    paths:
-      - collectors/news_provider_discovery.py
-      - collectors/keyless_fields.py
-      - collectors/news_ledger.py
-      - tests/test_news_provider_discovery.py
-      - tests/test_collection_supervisor.py
-      - scripts/verify_news_integration.py
-      - .github/workflows/daily-screener.yml
-      - .github/workflows/news-integration-check.yml
+  # Automatic triggers paused at Mike's request to conserve Actions minutes.
+  # Start a deliberate test manually while screener fixes are being reviewed.
   workflow_dispatch:
 permissions:
   contents: read

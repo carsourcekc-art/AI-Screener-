@@ -1,15 +1,7 @@
 name: Yahoo Collection Policy Check
 on:
-  push:
-    branches: [main]
-    paths:
-      - src/screener/yahoo_requests.py
-      - src/screener/collection_policy.py
-      - src/screener/morning.py
-      - tests/test_collection_request_policy.py
-      - scripts/verify_yahoo_pacing.py
-      - config/system.json
-      - .github/workflows/yahoo-collection-policy-check.yml
+  # Automatic triggers paused at Mike's request to conserve Actions minutes.
+  # Start a deliberate test manually while screener fixes are being reviewed.
   workflow_dispatch:
 permissions:
   contents: read

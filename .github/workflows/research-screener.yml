@@ -1,22 +1,8 @@
 name: Research Screener Validation
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/research-screener.yml
-      - config/research.json
-      - scripts/run_research.py
-      - scripts/source_options_probe.py
-      - src/screener/research.py
-      - src/screener/research_runtime.py
-      - src/screener/market_report.py
-      - src/screener/web_supplement.py
-      - scripts/enrich_research.py
-      - collectors/keyless_fields.py
-      - collectors/smcolab_extended.py
-      - tests/test_research_extras.py
-      - tests/test_research_retention.py
+  # Automatic triggers paused at Mike's request to conserve Actions minutes.
+  # Start a deliberate test manually while screener fixes are being reviewed.
   workflow_dispatch:
     inputs:
       target:
