@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import gzip
+import json
 import os
 from pathlib import Path
 import re
@@ -111,3 +113,69 @@ def retain_research_rows(base, collected, session):
     retained["Retention Policy"] = "USEFUL_PARTIAL_ROWS_KEPT"
     retained["Saved At UTC"] = datetime.now(timezone.utc).isoformat()
     return retained
+
+def add_vwap_fields(frame, current_bars_path, accepted_tickers, session):
+    """Add same-session VWAP and close-to-VWAP distance from retained SIP bars.
+
+    Only use bars that passed the existing close/volume comparison. This reads
+    saved evidence and makes no provider requests.
+    """
+    out = frame.copy()
+    for column in ("VWAP", "VWAP Distance %"):
+        if column not in out:
+            out[column] = float("nan")
+    if "VWAP Source" not in out:
+        out["VWAP Source"] = ""
+    if "VWAP Session" not in out:
+        out["VWAP Session"] = ""
+    if "VWAP Status" not in out:
+        out["VWAP Status"] = "SOURCE_BARS_UNAVAILABLE"
+
+    path = Path(current_bars_path)
+    if not path.exists() or "Ticker" not in out:
+        return out
+    try:
+        with gzip.open(path, "rt", encoding="utf-8") as handle:
+            payload = json.load(handle)
+    except (OSError, ValueError, TypeError):
+        out["VWAP Status"] = "SOURCE_BARS_UNREADABLE"
+        return out
+
+    accepted = {str(value).strip().upper() for value in accepted_tickers}
+    bars = payload.get("bars", {}) if isinstance(payload, dict) else {}
+    if not isinstance(bars, dict):
+        out["VWAP Status"] = "SOURCE_BARS_INVALID"
+        return out
+    source_session = str(payload.get("session", ""))
+    if source_session != str(session):
+        out["VWAP Status"] = "SOURCE_SESSION_MISMATCH"
+        return out
+
+    for index, row in out.iterrows():
+        ticker = str(row.get("Ticker", "")).strip().upper()
+        source_ticker = str(row.get("Yahoo Ticker", "")).strip().upper() or ticker
+        if source_ticker not in accepted:
+            out.at[index, "VWAP Status"] = "BULK_SOURCE_NOT_ACCEPTED"
+            continue
+        record = bars.get(source_ticker, {})
+        bar = record.get("bar", {}) if isinstance(record, dict) else {}
+        try:
+            stamp = pd.Timestamp(bar.get("t"))
+            stamp = stamp.tz_localize("UTC") if stamp.tzinfo is None else stamp
+            bar_session = stamp.tz_convert("America/New_York").date().isoformat()
+            close = float(bar.get("c"))
+            vwap = float(bar.get("vw"))
+        except (TypeError, ValueError, KeyError, AttributeError):
+            out.at[index, "VWAP Status"] = "VWAP_UNAVAILABLE"
+            continue
+        if bar_session != str(session) or close <= 0 or vwap <= 0:
+            out.at[index, "VWAP Status"] = "INVALID_OR_WRONG_SESSION_BAR"
+            continue
+        if pd.isna(out.at[index, "VWAP"]):
+            out.at[index, "VWAP"] = vwap
+        if pd.isna(out.at[index, "VWAP Distance %"]):
+            out.at[index, "VWAP Distance %"] = (close / vwap - 1) * 100
+        out.at[index, "VWAP Source"] = "Alpaca historical SIP daily bar"
+        out.at[index, "VWAP Session"] = str(session)
+        out.at[index, "VWAP Status"] = "OK"
+    return out
