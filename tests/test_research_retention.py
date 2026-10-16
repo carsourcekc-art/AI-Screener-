@@ -1,4 +1,5 @@
 import importlib.util
+import gzip
 import json
 import os
 from pathlib import Path
@@ -7,7 +8,7 @@ import shutil
 import pandas as pd
 import pytest
 
-from screener.research import discovery_values, merge_useful, retain_research_rows, save_checkpoint
+from screener.research import add_vwap_fields, discovery_values, merge_useful, retain_research_rows, save_checkpoint
 
 
 def test_six_hundred_rows_survive_two_hundred_missing_details():
@@ -103,3 +104,48 @@ def test_interrupted_real_entrypoint_publishes_all_selected_basic_and_finished_f
     assert health["collector_completed"] is False
     assert health["collector_error"]["error_type"] == "RuntimeError"
     assert "manifest.json" in {p.name for p in root.iterdir()}
+
+
+def test_vwap_fields_use_only_accepted_same_session_source_bars(tmp_path):
+    path = tmp_path / "source_current_bars.json.gz"
+    payload = {
+        "session": "2026-10-15",
+        "bars": {
+            "AAA": {"bar": {"t": "2026-10-15T20:00:00Z", "c": 12, "vw": 10}},
+            "BBB": {"bar": {"t": "2026-10-15T20:00:00Z", "c": 8, "vw": 10}},
+            "CCC": {"bar": {"t": "2026-10-15T20:00:00Z", "c": 8, "vw": 10}},
+        },
+    }
+    with gzip.open(path, "wt", encoding="utf-8") as handle:
+        json.dump(payload, handle)
+    frame = pd.DataFrame({"Ticker": ["AAA", "BBB", "CCC"], "VWAP Distance %": [None, None, 99]})
+
+    result = add_vwap_fields(frame, path, ["AAA", "BBB"], "2026-10-15").set_index("Ticker")
+
+    assert result.at["AAA", "VWAP"] == 10
+    assert result.at["AAA", "VWAP Distance %"] == pytest.approx(20)
+    assert result.at["AAA", "VWAP Status"] == "OK"
+    assert result.at["BBB", "VWAP Distance %"] == pytest.approx(-20)
+    assert result.at["CCC", "VWAP Status"] == "BULK_SOURCE_NOT_ACCEPTED"
+    assert result.at["CCC", "VWAP Distance %"] == 99
+
+
+def test_vwap_fields_reject_wrong_session_and_unavailable_vwap(tmp_path):
+    path = tmp_path / "source_current_bars.json.gz"
+    payload = {
+        "session": "2026-10-15",
+        "bars": {
+            "AAA": {"bar": {"t": "2026-10-14T20:00:00Z", "c": 12, "vw": 10}},
+            "BBB": {"bar": {"t": "2026-10-15T20:00:00Z", "c": 12, "vw": 0}},
+        },
+    }
+    with gzip.open(path, "wt", encoding="utf-8") as handle:
+        json.dump(payload, handle)
+    frame = pd.DataFrame({"Ticker": ["AAA", "BBB"]})
+
+    result = add_vwap_fields(frame, path, ["AAA", "BBB"], "2026-10-15").set_index("Ticker")
+
+    assert pd.isna(result.at["AAA", "VWAP"])
+    assert result.at["AAA", "VWAP Status"] == "INVALID_OR_WRONG_SESSION_BAR"
+    assert pd.isna(result.at["BBB", "VWAP Distance %"])
+    assert result.at["BBB", "VWAP Status"] == "INVALID_OR_WRONG_SESSION_BAR"
