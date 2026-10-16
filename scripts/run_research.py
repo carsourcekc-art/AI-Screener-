@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from screener.calendar import latest_completed_session
 from screener.collection_supervisor import run_supervised
 from screener.compact import atomic_json, coverage, deterministic_candidate_sample, export_frame, immutable_csv
-from screener.research import atomic_frame, discovery_values, retain_research_rows
+from screener.research import add_vwap_fields, atomic_frame, discovery_values, retain_research_rows
 
 
 def main():
@@ -130,6 +130,16 @@ def main():
     if retained.empty:
         save("FAILED_NO_USEFUL_ROWS", collector_error=collector_error)
         raise RuntimeError("No useful research records to save")
+    bulk_report_path = output / "bulk_prices.json"
+    bulk_report = json.loads(bulk_report_path.read_text()) if bulk_report_path.exists() else {}
+    accepted_vwap_tickers = [
+        item.get("ticker", "") for item in bulk_report.get("accepted", [])
+        if isinstance(item, dict)
+    ]
+    retained = add_vwap_fields(
+        retained, output / "source_current_bars.json.gz",
+        accepted_vwap_tickers, session,
+    )
     reference = json.loads((ROOT / "docs/reference/finviz_reference.json").read_text())
     exported = export_frame(retained, reference)
     immutable_csv(output / "extended.csv", retained)
