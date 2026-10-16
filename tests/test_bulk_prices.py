@@ -1,3 +1,5 @@
+import gzip
+import json
 import pandas as pd
 
 from screener.bulk_prices import fetch_bulk_prices, merge_seed_histories
@@ -38,6 +40,10 @@ def test_pages_must_complete_and_conflicting_prices_fall_back(tmp_path, monkeypa
     assert report["accepted_symbols"] == 1
     assert report["rejected"]["BBB"] == "CLOSE_CONFLICT"
     assert set(pd.read_csv(seed)["Yahoo Ticker"]) == {"AAA"}
+    with gzip.open(tmp_path / "source_current_bars.json.gz", "rt") as handle:
+        saved = json.load(handle)
+    assert set(saved["bars"]) == {"AAA", "BBB"}
+    assert saved["rejections_for_normal_calculations"]["BBB"] == "CLOSE_CONFLICT"
 
 
 def test_partial_batch_and_access_failure_never_supply_seed(tmp_path, monkeypatch):

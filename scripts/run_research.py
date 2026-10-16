@@ -101,6 +101,9 @@ def main():
         from screener.bulk_prices import fetch_bulk_prices
         seed, bulk_report = fetch_bulk_prices(selected, session, work / "bulk_prices")
         atomic_json(output / "bulk_prices.json", bulk_report)
+        current_bars = work / "bulk_prices/source_current_bars.json.gz"
+        if current_bars.exists():
+            shutil.copy2(current_bars, output / current_bars.name)
         health["bulk_price_report"] = bulk_report
         if seed is not None:
             env["SCREENER_RESEARCH_PRICE_SEED"] = str(seed)

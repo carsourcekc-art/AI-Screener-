@@ -61,3 +61,16 @@ Adopt bulk Alpaca history first for the research validation, with Yahoo retained
 Official bulk/history access references:
 - https://docs.alpaca.markets/us/reference/stockbars
 - https://docs.alpaca.markets/us/docs/market-data-faq
+
+## Retain returned source fields even when a comparison fails
+
+The next capture also retains compressed raw SIP responses in the run evidence and saves current-session source bars (including provider VWAP and trade counts) with the daily dataset. Rejected histories remain excluded from normal calculations, while their original returned fields are available separately for future research. This storage-only extension makes no additional requests and does not lower the source checks. Ten bulk/retention tests passed locally, including preserving a rejected symbol's source bar.
+
+## Finite follow-up queue
+
+1. Repeat the same working roughly 500-ticker workflow on the next completed trading session before enabling its daily schedule.
+2. Improve news throughput using the already-returned API candidates and saved progress; do not require headlines for every stock.
+3. Investigate SIP/Yahoo volume disagreements with retained source evidence. Do not silently lower comparison checks or delete useful rows because one field differs.
+4. Keep exact insider/institutional transaction changes, lifetime ranges and other optional empty fields separate from the working daily capture.
+
+The old broad workflow's push trigger has been removed, so broad collection is manual only. Forty scheduling/startup tests passed after this change. Do not restore automatic thousands-ticker collection on code pushes.

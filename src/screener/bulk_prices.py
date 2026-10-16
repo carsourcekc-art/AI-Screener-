@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import gzip
 import json
 import os
 from pathlib import Path
@@ -57,6 +58,7 @@ def fetch_bulk_prices(selected, session, destination, *, http=None, seconds=90):
         atomic_json(destination / "bulk_prices.json", report)
         return None, report
     accepted_frames = []
+    current_bars = {}
     source = selected.set_index("Yahoo Ticker")
     symbols = list(source.index)
     for offset in range(0, len(symbols), 60):
@@ -80,6 +82,10 @@ def fetch_bulk_prices(selected, session, destination, *, http=None, seconds=90):
                     report["errors"].append("HTTP_" + str(response.status_code))
                     break
                 payload = response.json()
+                # Retain returned fields even when a later comparison rejects
+                # the history for normal calculations. No credentials are saved.
+                with gzip.open(destination / f"alpaca_history_{offset}_{page}.json.gz", "wt", encoding="utf-8") as handle:
+                    json.dump(payload, handle)
                 if not isinstance(payload.get("bars"), dict):
                     report["errors"].append("INVALID_RESPONSE")
                     break
@@ -112,6 +118,12 @@ def fetch_bulk_prices(selected, session, destination, *, http=None, seconds=90):
                 if frame["Date"].duplicated().any():
                     raise ValueError("DUPLICATE_DAILY_BARS")
                 frame = frame[frame["Date"] <= target].sort_values("Date")
+                if len(frame) and frame["Date"].iloc[-1] == target:
+                    # Includes source-specific VWAP/trade-count fields that
+                    # today's prompts do not use. Keep the provider bar intact.
+                    matching = [b for b in raw if pd.Timestamp(b["t"]).tz_convert("America/New_York").date().isoformat() == session]
+                    if matching:
+                        current_bars[yahoo_symbol] = {"bar": matching[-1], "source_symbol": api_symbol}
                 if len(frame) < 22 or frame["Date"].iloc[-1] != target:
                     raise ValueError("INSUFFICIENT_OR_STALE_HISTORY")
                 numeric = frame[["Open", "High", "Low", "Close", "Volume"]].apply(pd.to_numeric, errors="coerce")
@@ -139,6 +151,10 @@ def fetch_bulk_prices(selected, session, destination, *, http=None, seconds=90):
         report["rejected"][symbol] = "NOT_QUERIED_AFTER_BUDGET_OR_SOURCE_STOP"
     if accepted_frames:
         pd.concat(accepted_frames, ignore_index=True).to_csv(seed, index=False, compression="gzip")
+    with gzip.open(destination / "source_current_bars.json.gz", "wt", encoding="utf-8") as handle:
+        json.dump({"source": "Alpaca historical SIP", "session": session,
+            "collected_utc": report["collected_utc"], "bars": current_bars,
+            "rejections_for_normal_calculations": report["rejected"]}, handle)
     report.update(status="COMPLETE" if len(accepted) == len(symbols) else "PARTIAL",
                   accepted_symbols=len(accepted), runtime_seconds=round(time.monotonic() - start, 3))
     atomic_json(destination / "bulk_prices.json", report)
