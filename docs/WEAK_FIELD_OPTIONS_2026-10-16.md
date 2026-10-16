@@ -36,4 +36,4 @@ This is the decision checkpoint before another live screener run. No live screen
 - Latest 500-stock run and exact field counts: `docs/RESEARCH_RUN_REVIEW_2026-10-15.md`.
 - Field-by-field October 15 checkpoint: `docs/SCREENER_FIELD_REVIEW_CHECKPOINT_2026-10-16.md`.
 - Starting-list results: `docs/diagnostics/SOURCE_OPTIONS_2026-10-15.json`.
-- Code change for VWAP: commits `ecf0624`, `2163a6f`, `233fbad`, `9d51199`, and `b5a372f`.
+- Code change for VWAP: commits `ecf0624`, `2163a6f`, `233fbad`, `9d51199`,  `b5a372f` and `73f72ba`.
