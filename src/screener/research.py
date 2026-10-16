@@ -168,7 +168,13 @@ def add_vwap_fields(frame, current_bars_path, accepted_tickers, session):
         except (TypeError, ValueError, KeyError, AttributeError):
             out.at[index, "VWAP Status"] = "VWAP_UNAVAILABLE"
             continue
-        if bar_session != str(session) or close <= 0 or vwap <= 0:
+        if (
+            bar_session != str(session)
+            or not pd.notna(close)
+            or not pd.notna(vwap)
+            or close <= 0
+            or vwap <= 0
+        ):
             out.at[index, "VWAP Status"] = "INVALID_OR_WRONG_SESSION_BAR"
             continue
         if pd.isna(out.at[index, "VWAP"]):
