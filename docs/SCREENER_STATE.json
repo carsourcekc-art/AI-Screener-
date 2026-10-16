@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Inspect actual GitHub research validation run 38825668879, then review saved CSVs and source-option reports.",
+  "current_task": "Inspect combined-source GitHub run 38827008172; do not relaunch the stopped Yahoo comparison.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -23,19 +23,20 @@
   },
   "latest_output": null,
   "running_job": {
-    "run_id": "38825668879",
-    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38825668879",
-    "code_commit": "c4596bb2e0e671365dea24dd23759f3398028e24",
-    "requested_target": 500,
-    "status": "queued; checks precede live sources"
+    "run_id": "38827008172",
+    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38827008172",
+    "code_commit": "e00c57cd5d93bdadf818b14e939933916bfbe269",
+    "implementation_commit": "9612946e478dc19587f55b9819bfea95076c0f61",
+    "target": 500,
+    "status": "in_progress; full checks passed, live source collection started"
   },
   "last_real_progress_utc": "2026-10-15T08:05:27.544408+00:00",
   "blocked": [
     "Real GitHub regression and source-option probe pending.",
     "500-ticker live completeness/runtime and repeated-session reliability remain unproven."
   ],
-  "next_command": "Inspect run 38825668879 first. Actual data will be saved under outputs/research/<session>/38825668879 and source trials under outputs/research/source_trials/38825668879; report observed rows/coverage/runtime and collector_completed, not only workflow status.",
-  "status": "GITHUB_500_TICKER_VALIDATION_QUEUED",
+  "next_command": "Inspect run 38827008172 first. Prior baseline 38825668879 was intentionally stopped after proving slow prices; its 500 partial records, all 2574 basic rows and 276 completed price calculations are preserved in outputs/research/2026-10-15/38825668879/. Bulk pilot 38826405882 accepted 419/500 in 8.374s/17 requests; rejection rules retained. Check actual combined output, source usage and collector completion before claiming success.",
+  "status": "COMBINED_SOURCE_500_TICKER_LIVE_VALIDATION_RUNNING",
   "implementation_commit": "c4596bb2e0e671365dea24dd23759f3398028e24",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -248,5 +249,36 @@
     "automatic_source_tests": "TradingView and other alternatives pending",
     "weekly_manual_list": "acceptable backup; daily fields still need updating and list date must be recorded"
   },
-  "implementation_decisions": "docs/SCREENER_DECISIONS_2026-10-15.md"
+  "implementation_decisions": "docs/SCREENER_DECISIONS_2026-10-15.md",
+  "latest_bulk_price_pilot": {
+    "run_id": "38826405882",
+    "accepted": 419,
+    "target": 500,
+    "seconds": 8.374,
+    "requests": 17,
+    "close_difference_max_pct": 0,
+    "rejections": {
+      "volume_conflict": 76,
+      "insufficient_or_stale": 5
+    },
+    "report": "docs/diagnostics/BULK_PRICE_PILOT_2026-10-15.json",
+    "artifact_id": 12015471132
+  },
+  "yahoo_only_baseline": {
+    "run_id": "38825668879",
+    "status": "STOPPED_FOR_FASTER_VALIDATED_COMBINATION; useful partial records recovered",
+    "saved_rows": 500,
+    "basic_rows": 2574,
+    "price_checkpoint_rows": 276,
+    "artifact_id": 12014549210,
+    "recovery_commit": "eeac1fb2420c0824ce779a336a955b99d22dbc5b",
+    "source_calls_for_recovery": 0
+  },
+  "current_source_results": {
+    "tradingview": "500 rows in 0.224s, one HTTP 200 request; public scanner availability only",
+    "nasdaq_directory": "5632 rows in 0.279s",
+    "other_listings": "7660 rows in 0.290s",
+    "fmp": "No configured key; zero requests",
+    "report": "docs/diagnostics/SOURCE_OPTIONS_2026-10-15.json"
+  }
 }
