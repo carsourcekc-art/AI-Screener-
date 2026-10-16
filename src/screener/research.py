@@ -184,4 +184,8 @@ def add_vwap_fields(frame, current_bars_path, accepted_tickers, session):
         out.at[index, "VWAP Source"] = "Alpaca historical SIP daily bar"
         out.at[index, "VWAP Session"] = str(session)
         out.at[index, "VWAP Status"] = "OK"
+    if "Populated Field Count" in out:
+        out["Populated Field Count"] = out.drop(
+            columns=["Populated Field Count"]
+        ).notna().sum(axis=1)
     return out
