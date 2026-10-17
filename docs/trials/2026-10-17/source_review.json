@@ -1,0 +1,242 @@
+{
+  "title": "Bounded complementary source review for ChatGPT screener research",
+  "utc_start": "2026-10-17T07:34:32.978Z",
+  "utc_end": "2026-10-17T07:36:34.806Z",
+  "repository": "thedukeryan/AI-Screener-",
+  "base_commit": "5b24c6412b824b437bd95c11eac4ed1412ac547f",
+  "scope": "Source selection only; no workflow launches, repo writes, API integration, paid signup, Bigdata, or TipRanks content calls.",
+  "historical_window": {
+    "start": "2026-10-12T00:00:00-04:00",
+    "end": "2026-10-15T23:59:59-04:00",
+    "retrieval_date": "2026-10-17",
+    "policy": "Do not put later-published facts into historical outputs. For confirmed earnings as of the historical cutoff, confirmation must be published by cutoff; undated current calendar alone cannot prove historical knowledge."
+  },
+  "sources": [
+    {
+      "id": "issuer_ir",
+      "route": "Issuer IR, event calendars, and press releases",
+      "tier": "first_pass",
+      "domains": [
+        "verified issuer-owned IR/newsroom host",
+        "issuer-designated hosted IR subdomain"
+      ],
+      "news": "Best evidence of issuer announcements; cannot cover all independent reporting.",
+      "earnings": "Confirm explicitly announced fiscal period/date. An IR calendar entry is sufficient for date, not unstated release time.",
+      "identity": "Company legal name plus ticker/exchange, or verified company-to-IR link; avoid ticker-only name matching.",
+      "date": "Original dateline/publication timestamp; evergreen calendar observation date cannot establish announcement date.",
+      "archive": "Medium-to-high for a self-authored minimal factual record plus original URL; site-specific restrictions still apply; no blanket license for copied releases.",
+      "access": "Public pages vary by host and may block tools; no subscription assumed.",
+      "evidence": [
+        "https://www.gormanrupp.com/en/investor_information"
+      ],
+      "new_observation": "Direct issuer page lists October 23, 2026, Third Quarter 2026 Earnings Release. No time or announcement timestamp observed."
+    },
+    {
+      "id": "sec",
+      "route": "SEC EDGAR",
+      "tier": "first_pass",
+      "domains": [
+        "sec.gov",
+        "www.sec.gov",
+        "data.sec.gov"
+      ],
+      "news": "Material filing-backed events; 8-K/6-K with exhibits are complementary to IR. Filing date and event date are distinct.",
+      "earnings": "Can confirm announced release date if actually stated in a filing/exhibit; do not project from filing cadence.",
+      "identity": "CIK plus conformed legal name/ticker mapping; fund identity must remain distinct.",
+      "date": "Accession acceptance timestamp, filing date, and exhibit dateline separately.",
+      "archive": "High: SEC official FAQ explicitly states government-created content and EDGAR public filing content are free to access and reuse; avoid implying other linked content is licensed.",
+      "access": "Published maximum 10 requests/second across automated access. Respect identification/fair access; current task uses ChatGPT web tools, not a new integration.",
+      "evidence": [
+        "https://www.sec.gov/files/about/webmaster-faq.htm",
+        "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data"
+      ]
+    },
+    {
+      "id": "broad_web",
+      "route": "Google/Bing-style broad web discovery through this conversation's search tool",
+      "tier": "first_pass_discovery",
+      "domains": [
+        "search-engine result links"
+      ],
+      "news": "Best connective route from full company name + ticker to original publisher; use date/issuer/domain-focused queries.",
+      "earnings": "Locate original company calendar or date announcement.",
+      "identity": "Match legal name and security; acronyms alone invite collisions.",
+      "date": "Search crawl/relative date is not original publication evidence; open original source.",
+      "archive": "Store selected original-source URLs and independently verified facts. Do not archive snippets or use search as a workaround for publisher restrictions.",
+      "access": "Search engines backing this tool were not identified as Google/Bing; do not claim direct Google/Bing API access or quotas.",
+      "evidence": [],
+      "new_observation": "One initial search batch was irrelevant; targeted subsequent searches found primary and secondary GRC routes. No coverage rate can be inferred."
+    },
+    {
+      "id": "yahoo",
+      "route": "Yahoo Finance syndicated news",
+      "tier": "second_pass_discovery_only",
+      "domains": [
+        "finance.yahoo.com"
+      ],
+      "news": "Useful syndication locator; provider/dateline/source link identifies whether release, commentary, or replay. A Yahoo copy is not independent corroboration of the same wire release.",
+      "earnings": "Follow original company/wire announcement; quote calendar alone does not establish confirmation.",
+      "identity": "Require named company plus ticker in source body/dateline; do not rely on sidebar ticker tags.",
+      "date": "Retain original release dateline, source provider and first publication; distinguish Yahoo update time.",
+      "archive": "Low/unestablished for website extraction and durable derived dataset. Official indexed Yahoo terms restrict automated collection without prior permission; primary open errored. Save original verified facts under primary URLs instead.",
+      "access": "No documented licensed endpoint or published ChatGPT-specific quota verified; do not create a scraper.",
+      "evidence": [
+        "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html?ncid=mbr_idnedulnk00000001",
+        "https://finance.yahoo.com/markets/stocks/articles/gorman-rupp-company-declares-cash-103000209.html"
+      ],
+      "new_observation": "Indexed Yahoo release identifies BUSINESS WIRE, July 24, 2026, NYSE:GRC and an original businesswire.com source link. July item is outside trial window."
+    },
+    {
+      "id": "zacks",
+      "route": "Zacks website and installed Zacks news plugin",
+      "tier": "exclude_website_automation_plugin_candidate_only",
+      "domains": [
+        "zacks.com"
+      ],
+      "news": "Plugin metadata offers recent news for one or more tickers; prior review found sparse news and analyst commentary, not general event coverage.",
+      "earnings": "No new proof that the installed news route supplies confirmed future earnings dates.",
+      "identity": "Explicit ticker-filtered plugin calls help, but source content must still match company and event.",
+      "date": "Published article date must be distinguished from the quarter/event discussed; commentary can revisit old results.",
+      "archive": "Website terms expressly prohibit automated extraction and restrict reproduction. Connector availability is not durable archive/model-evaluation permission; raw plugin outputs remain unapproved.",
+      "access": "New website terms open hit bot interstitial. No financial plugin call made; no published connector rate/credit limit established.",
+      "evidence": [
+        "https://www.zacks.com/terms_of_service",
+        "https://github.com/thedukeryan/AI-Screener-/blob/5b24c6412b824b437bd95c11eac4ed1412ac547f/docs/diagnostics/SOURCE_SUPPLEMENT_REVIEW_2026-10-16.md"
+      ]
+    },
+    {
+      "id": "marketbeat",
+      "route": "MarketBeat profile/news/earnings pages",
+      "tier": "second_pass_discovery_only",
+      "domains": [
+        "marketbeat.com",
+        "www.marketbeat.com"
+      ],
+      "news": "Can expose otherwise missed event URLs, but pages mix articles, syndicated links and advertisements; linked TipRanks content stays excluded.",
+      "earnings": "Candidate calendar only unless independently issuer-confirmed. Estimated/scheduled wording can differ by page/render.",
+      "identity": "Profile legal name, NYSE/Nasdaq ticker and business description help disambiguate.",
+      "date": "Verify original publisher; a listing date or page crawl is not event publication time.",
+      "archive": "Unestablished for trial corpus from MarketBeat content. Official terms reserve rights, restrict copying/derivatives and commercial reproduction, and prohibit bulk redistribution; private GitHub does not settle permission.",
+      "access": "Public profile/earnings pages accessible in this check. Official FAQ says free calendars/profile access; All Access earnings screener is paid. No ChatGPT plugin or quota verified.",
+      "evidence": [
+        "https://www.marketbeat.com/terms/",
+        "https://www.marketbeat.com/earnings/reports/2026-10-23-the-gorman-rupp-company-stock/",
+        "https://www.marketbeat.com/faq/",
+        "https://www.marketbeat.com/all-access/earnings-screener/"
+      ],
+      "new_observation": "Same GRC date appears as estimated in search snippets and scheduled in opened page. Opened page also mixes issuer-related headlines and unrelated promotional ad."
+    },
+    {
+      "id": "simplywallst",
+      "route": "Simply Wall St stock timelines and news",
+      "tier": "second_pass_discovery_only",
+      "domains": [
+        "simplywall.st"
+      ],
+      "news": "Timeline can reveal CFO/dividend/result candidates; analysis articles often combine past events, valuation and community views rather than a new event.",
+      "earnings": "Use date announcement as a lead; source back to issuer before confirming.",
+      "identity": "Exchange/ticker encoded in canonical company URL helps, but original named issuer still required.",
+      "date": "Article publication date, timeline date and underlying event/effective date differ; do not count reanalysis as a newly announced event.",
+      "archive": "Low/unestablished for dataset retention. Official S&P conditions retain proprietary rights and prohibit furnishing data for reuse/retransmission without prior written approval. No permission inferred from public visibility.",
+      "access": "Search-indexed material available. Official terms returned extensive promotions plus S&P conditions; no published connector quota verified.",
+      "evidence": [
+        "https://simplywall.st/terms-and-conditions",
+        "https://simplywall.st/stocks/us/capital-goods/nyse-grc/gorman-rupp/news/earnings-beat-buybacks-and-cfo-shift-might-change-the-case-f/amp",
+        "https://simplywall.st/stock/NYSE/GRC?bpId=4757371&link_type=cta_other_fv_estimates"
+      ]
+    }
+  ],
+  "allowed_trial_domains": {
+    "fact_evidence": [
+      "sec.gov",
+      "www.sec.gov",
+      "data.sec.gov",
+      "issuer-owned or issuer-designated IR hosts individually verified against the company"
+    ],
+    "discovery_candidates": [
+      "finance.yahoo.com",
+      "www.marketbeat.com",
+      "marketbeat.com",
+      "simplywall.st"
+    ],
+    "website_automation_excluded": [
+      "zacks.com",
+      "finance.yahoo.com"
+    ],
+    "excluded_entirely": [
+      "Bigdata routes",
+      "TipRanks content routes"
+    ],
+    "notes": "Discovery candidates are URL leads, not a blanket permission to scrape, archive content, or use provider data for evaluation. Follow originals. Newswire domains are optional lead-only unless issuer-attributed release/terms are verified; not newly reviewed here."
+  },
+  "first_pass_policy": [
+    "All models receive identical 20 rows, fixed historical window, source rules and retrieval budget. Match company/security before searching.",
+    "Search verified issuer IR/newsroom/event pages plus SEC filing/exhibit routes; use web search to locate originals.",
+    "Retain only self-authored minimal facts and provenance from primary evidence. Preserve unknown vs checked_empty vs partial vs source_error.",
+    "Confirm earnings only from explicit issuer/filing announcement with fiscal period and date. Keep date/session/timezone/confirmation date separately; do not infer time.",
+    "NAN and NZF remain in sample; label quarterly corporate earnings not_applicable_closed_end_fund; fund distributions/news may still qualify.",
+    "Original publisher date-only evidence is valid with publication_precision=date; never fabricate clock/timezone. Score exact-time and date-only candidates separately.",
+    "Per-arm matched20 budget proposed by root: 20 news queries + 20 page opens; 6 Earnings Date queries + 6 page opens; 52 total actions maximum and 12 minutes. This source-selection review used a separate bounded budget."
+  ],
+  "second_pass_policy": [
+    "Search unresolved rows for additional publisher/original-release URLs using Yahoo/MarketBeat/Simply Wall St as bounded discovery leads; de-duplicate identical wire/issuer events.",
+    "Open and verify original issuer/SEC evidence before retaining factual events. Do not retain restricted secondary raw outputs, titles or story IDs as evaluation corpus.",
+    "Independent secondary-only reporting can be useful, but mark unresolved/unverified unless a permitted original publisher source verifies identity, original date and event; do not force a fill.",
+    "Zacks plugin and The Fly remain optional ephemeral candidate sources under prior review conclusions; no new archival permission or current quota established. No TipRanks content calls.",
+    "Stop when evidence is verified, sources are inaccessible, or row budget is exhausted; report unresolved with reason."
+  ],
+  "record_schema": [
+    "ticker",
+    "company_name",
+    "security_type",
+    "event_type",
+    "fact_summary_self_authored",
+    "event_date",
+    "original_publication_date_or_timestamp",
+    "source_url",
+    "source_type",
+    "checked_at_utc",
+    "historical_cutoff_eligible",
+    "earnings_date",
+    "earnings_period",
+    "earnings_confirmation_state",
+    "earnings_confirmation_published_at",
+    "earnings_session",
+    "earnings_timezone",
+    "status",
+    "notes",
+    "publication_precision"
+  ],
+  "confirmed_current_observation": {
+    "ticker": "GRC",
+    "company": "The Gorman-Rupp Company",
+    "source_url": "https://www.gormanrupp.com/en/investor_information",
+    "earnings_period": "Q3 2026",
+    "earnings_date": "2026-10-23",
+    "confirmation_state": "confirmed_current_issuer_listing",
+    "announcement_published_at": null,
+    "session": null,
+    "time": null,
+    "historical_cutoff_eligible": "unknown: undated issuer calendar; do not use as newly verified historical fill"
+  },
+  "calls_counted": {
+    "search_queries": 12,
+    "search_tool_calls": 4,
+    "page_opens_including_click": 8,
+    "find_operations": 2,
+    "financial_plugin_content_calls": 0,
+    "github_read_calls": 2,
+    "github_read_results": "First failed due malformed supplied ref; second read prior review successfully.",
+    "other_network_calls": 0
+  },
+  "limitations": [
+    "No matched20 content pilot performed in this source-selection budget.",
+    "No universal coverage ranking or source recall estimate from GRC illustration.",
+    "Issuer terms not exhaustively reviewed; factual abstraction is not a blanket archival license.",
+    "Yahoo policy verified from official indexed text; full terms open errored. Zacks official indexed terms observed; full open blocked.",
+    "No provider connector allowance, unpublished quota, account credit balance or durable license inferred.",
+    "Future issuer calendars may change and undated pages cannot establish as-of cutoff availability.",
+    "Search engine identities not established; no claim of direct Google/Bing connector use.",
+    "No price/model/API cost research performed."
+  ]
+}

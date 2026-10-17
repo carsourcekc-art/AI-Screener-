@@ -1,0 +1,28 @@
+{
+  "trial_id": "chatgpt_supplement_2026-10-17",
+  "baseline_ref": "5b24c6412b824b437bd95c11eac4ed1412ac547f",
+  "sample_path": "/workspace/scratch/screener_20261017/sample.json",
+  "news_start": "2026-10-12T00:00:00-04:00",
+  "cutoff": "2026-10-15T23:59:59-04:00",
+  "sources": {
+    "first_pass": "Broad web discovery; retain publisher-verified issuer IR/newsroom, SEC or original issuer-attributed newswire release. Yahoo Finance, MarketBeat and Simply Wall St are discovery leads only.",
+    "excluded": [
+      "bigdata.com",
+      "tipranks.com",
+      "thefly.com",
+      "theflyonthewall.com",
+      "Zacks website automation"
+    ],
+    "earnings": "Issuer-confirmed upcoming date with announcement published by cutoff; undated current calendar is current-only candidate, not historical fill."
+  },
+  "budget_per_arm": {
+    "news_queries": 20,
+    "news_page_opens": 20,
+    "earnings_queries": 6,
+    "earnings_page_opens": 6,
+    "plugin_calls": 0,
+    "max_elapsed_minutes": 12
+  },
+  "scoring": "Independent publisher/date/issuer audit by root; exact timestamp and original date-only evidence separate; count verified tickers, useful fields, wrong matches/dates, pending/access problems. No-news cannot be proved universally.",
+  "comparison": "Same sample/instructions/query allowance, three isolated arms. No cross-reading other arm outputs. Retain original500file; save enrichedcopy and evidence ledger. No API calls, no paid subscriptions, no GitHub Actions launched for20trial."
+}

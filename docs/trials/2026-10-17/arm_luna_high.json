@@ -1,0 +1,436 @@
+{
+  "arm": "luna_high",
+  "model": "gpt-6-luna",
+  "reasoning": "high",
+  "started_utc": null,
+  "finished_utc": null,
+  "elapsed_seconds": null,
+  "tool_counts": {
+    "search_queries": 26,
+    "page_opens": 13,
+    "plugin_calls": 0,
+    "tool_invocations": 14
+  },
+  "actual_token_usage": null,
+  "actual_credits": null,
+  "rows": [
+    {
+      "ticker": "AAL",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": null
+    },
+    {
+      "ticker": "ALTI",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": null
+    },
+    {
+      "ticker": "BIO",
+      "news_status": "found_candidate",
+      "articles": [
+        {
+          "title": "Bio-Rad to Report Third-Quarter 2026 Financial Results on Wednesday, November 4, 2026",
+          "url": "https://investors.bio-rad.com/press-releases/",
+          "publisher": "Bio-Rad Investor Relations",
+          "published_at": null,
+          "published_date": "2026-10-14",
+          "publication_precision": "date",
+          "publication_evidence": "IR index lists Oct. 14 release; issuer identity is Bio-Rad Laboratories.",
+          "issuer_evidence": "Investor Relations page identifies NYSE: BIO.",
+          "page_opened": true
+        }
+      ],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://investors.bio-rad.com/press-releases/"
+      ],
+      "notes": "Issuer publisher page was opened, but page text extraction was sparse; title/date came from matching issuer IR search result."
+    },
+    {
+      "ticker": "CGEN",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": null
+    },
+    {
+      "ticker": "DIBS",
+      "news_status": "found_candidate",
+      "articles": [
+        {
+          "title": "1stDibs to Announce Third Quarter 2026 Financial Results on Thursday, November 5, 2026",
+          "url": "https://www.businesswire.com/news/home/20261013055507/en/1stDibs-to-Announce-Third-Quarter-2026-Financial-Results-on-Thursday-November-5-2026",
+          "publisher": "Business Wire",
+          "published_at": null,
+          "published_date": "2026-10-13",
+          "publication_precision": "date",
+          "publication_evidence": "Business Wire release URL encodes October 13, 2026; page identifies issuer.",
+          "issuer_evidence": "Business Wire names 1stdibs.com, Inc. (Nasdaq: DIBS).",
+          "page_opened": true
+        }
+      ],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://www.businesswire.com/news/home/20261013055507/en/1stDibs-to-Announce-Third-Quarter-2026-Financial-Results-on-Thursday-November-5-2026"
+      ],
+      "notes": "Opened original Business Wire page confirmed issuer/title; publication date is encoded in the wire URL."
+    },
+    {
+      "ticker": "EOSE",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": true,
+        "status": "checked_no_result",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": "Issuer events/news pages surfaced prior Q2 call only; no announced next date found."
+      },
+      "checked_urls": [],
+      "notes": null
+    },
+    {
+      "ticker": "FORR",
+      "news_status": "found_candidate",
+      "articles": [
+        {
+          "title": "Forrester Research To Broadcast Its 2026 Third-Quarter Earnings Conference Call",
+          "url": "https://www.businesswire.com/news/home/20261015384203/en/Forrester-Research-To-Broadcast-Its-2026-Third-Quarter-Earnings-Conference-Call",
+          "publisher": "Business Wire",
+          "published_at": null,
+          "published_date": "2026-10-15",
+          "publication_precision": "date",
+          "publication_evidence": "Business Wire release URL encodes October 15; page names Forrester (Nasdaq: FORR).",
+          "issuer_evidence": "Forrester Research (Nasdaq: FORR) in release body.",
+          "page_opened": true
+        }
+      ],
+      "earnings": {
+        "requested": true,
+        "status": "confirmed",
+        "confirmed_date": "2026-10-29",
+        "announcement_date": "2026-10-15",
+        "url": "https://www.businesswire.com/news/home/20261015384203/en/Forrester-Research-To-Broadcast-Its-2026-Third-Quarter-Earnings-Conference-Call",
+        "evidence": "Business Wire says Q3 call is Oct. 29, 2026; release is dated Oct. 15."
+      },
+      "checked_urls": [
+        "https://www.businesswire.com/news/home/20261015384203/en/Forrester-Research-To-Broadcast-Its-2026-Third-Quarter-Earnings-Conference-Call"
+      ],
+      "notes": "Opened original Business Wire page; publication date is encoded in its dated release URL."
+    },
+    {
+      "ticker": "GRDN",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": null
+    },
+    {
+      "ticker": "HY",
+      "news_status": "found_candidate",
+      "articles": [
+        {
+          "title": "HYSTER-YALE, INC. ANNOUNCES APPOINTMENT OF CHIEF FINANCIAL OFFICER",
+          "url": "https://www.prnewswire.com/news-releases/hyster-yale-inc-announces-appointment-of-chief-financial-officer-302910605.html",
+          "publisher": "PR Newswire (source: Hyster-Yale, Inc.)",
+          "published_at": "2026-10-15T16:34:00-04:00",
+          "published_date": "2026-10-15",
+          "publication_precision": "timestamp",
+          "publication_evidence": "PR Newswire shows Oct. 15, 2026, 16:34 ET; source Hyster-Yale.",
+          "issuer_evidence": "Release states Hyster-Yale, Inc. (NYSE: HY).",
+          "page_opened": true
+        }
+      ],
+      "earnings": {
+        "requested": true,
+        "status": "checked_no_result",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": "Only unconfirmed third-party estimate found; no issuer-confirmed future release date."
+      },
+      "checked_urls": [
+        "https://www.prnewswire.com/news-releases/hyster-yale-inc-announces-appointment-of-chief-financial-officer-302910605.html"
+      ],
+      "notes": null
+    },
+    {
+      "ticker": "LCII",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": true,
+        "status": "checked_no_result",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": "Search surfaced an estimated date, not an issuer-confirmed announcement."
+      },
+      "checked_urls": [],
+      "notes": null
+    },
+    {
+      "ticker": "MCRI",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": true,
+        "status": "confirmed",
+        "confirmed_date": "2026-10-27",
+        "announcement_date": "2026-10-07",
+        "url": "https://www.globenewswire.com/news-release/2026/10/07/3376909/0/en/monarch-casino-resort-to-report-2026-third-quarter-results-after-market-close-on-october-27.html",
+        "evidence": "GlobeNewswire issuer release states Q3 results after close Oct. 27; published Oct. 7."
+      },
+      "checked_urls": [
+        "https://www.globenewswire.com/news-release/2026/10/07/3376909/0/en/monarch-casino-resort-to-report-2026-third-quarter-results-after-market-close-on-october-27.html"
+      ],
+      "notes": null
+    },
+    {
+      "ticker": "NAN",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": true,
+        "status": "N/A",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": "https://www.nuveen.com/en-us/closed-end-funds/nan-nuveen-new-york-quality-municipal-income-fund",
+        "evidence": "Nuveen identifies NAN as a municipal income closed-end fund; corporate earnings N/A."
+      },
+      "checked_urls": [
+        "https://www.nuveen.com/en-us/closed-end-funds/nan-nuveen-new-york-quality-municipal-income-fund"
+      ],
+      "notes": "Nuveen official fund page timed out on open; search result identifies the fund; no earnings date candidate retained."
+    },
+    {
+      "ticker": "NZF",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": null
+    },
+    {
+      "ticker": "PEB",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": null
+    },
+    {
+      "ticker": "RCKT",
+      "news_status": "found_candidate",
+      "articles": [
+        {
+          "title": "Rocket Pharmaceuticals to Participate in Chardan’s 10th Annual Healthcare Conference",
+          "url": "https://rocketpharmaceuticals.gcs-web.com/news-releases/",
+          "publisher": "Rocket Pharmaceuticals Investor Relations",
+          "published_at": null,
+          "published_date": "2026-10-15",
+          "publication_precision": "date",
+          "publication_evidence": "Issuer IR releases page lists Oct. 15, 2026 and release title.",
+          "issuer_evidence": "Investor Relations page is branded Rocket Pharmaceuticals, Inc.",
+          "page_opened": true
+        }
+      ],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://rocketpharmaceuticals.gcs-web.com/news-releases/"
+      ],
+      "notes": "Opened issuer IR news-release index; exact release detail was not separately opened."
+    },
+    {
+      "ticker": "SFBS",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": null
+    },
+    {
+      "ticker": "SVC",
+      "news_status": "found_candidate",
+      "articles": [
+        {
+          "title": "Service Properties Trust Third Quarter 2026 Conference Call Scheduled for Thursday, November 5th",
+          "url": "https://www.businesswire.com/news/home/20261013409956/en/Service-Properties-Trust-Third-Quarter-2026-Conference-Call-Scheduled-for-Thursday-November-5th",
+          "publisher": "Business Wire",
+          "published_at": null,
+          "published_date": "2026-10-13",
+          "publication_precision": "date",
+          "publication_evidence": "Business Wire title and article identify Service Properties Trust (Nasdaq: SVC).",
+          "issuer_evidence": "Business Wire names Service Properties Trust (Nasdaq: SVC).",
+          "page_opened": true
+        }
+      ],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://www.businesswire.com/news/home/20261013409956/en/Service-Properties-Trust-Third-Quarter-2026-Conference-Call-Scheduled-for-Thursday-November-5th"
+      ],
+      "notes": null
+    },
+    {
+      "ticker": "TTD",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": null
+    },
+    {
+      "ticker": "VITL",
+      "news_status": "found_candidate",
+      "articles": [
+        {
+          "title": "Vital Farms Launches the “Behind Every Carton” Campaign to Show Consumers the Real Farms and Farmers Who Produce the Good Eggs Every Day",
+          "url": "https://investors.vitalfarms.com/news/news-details/2026/Vital-Farms-Launches-the-Behind-Every-Carton-Campaign-to-Show-Consumers-the-Real-Farms-and-Farmers-Who-Produce-the-Good-Eggs-Every-Day/default.aspx",
+          "publisher": "Vital Farms Investor Relations / Business Wire",
+          "published_at": null,
+          "published_date": "2026-10-14",
+          "publication_precision": "date",
+          "publication_evidence": "Release page says October 14, 2026 and Vital Farms (Nasdaq: VITL).",
+          "issuer_evidence": "Vital Farms (Nasdaq: VITL) in release body.",
+          "page_opened": true
+        }
+      ],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://investors.vitalfarms.com/news/news-details/2026/Vital-Farms-Launches-the-Behind-Every-Carton-Campaign-to-Show-Consumers-the-Real-Farms-and-Farmers-Who-Produce-the-Good-Eggs-Every-Day/default.aspx"
+      ],
+      "notes": null
+    },
+    {
+      "ticker": "ZYME",
+      "news_status": "found_candidate",
+      "articles": [
+        {
+          "title": "Zymeworks Announces Participation in Upcoming Investor Conferences and Date of Third Quarter 2026 Financial Results",
+          "url": "https://zymeworks.gcs-web.com/news-releases/news-release-details/zymeworks-announces-participation-upcoming-investor-32",
+          "publisher": "Zymeworks Investor Relations / GlobeNewswire",
+          "published_at": null,
+          "published_date": "2026-10-15",
+          "publication_precision": "date",
+          "publication_evidence": "Issuer release identifies Zymeworks (Nasdaq: ZYME) and Oct. 15, 2026.",
+          "issuer_evidence": "Release states Zymeworks Inc. (Nasdaq: ZYME).",
+          "page_opened": true
+        }
+      ],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://zymeworks.gcs-web.com/news-releases/news-release-details/zymeworks-announces-participation-upcoming-investor-32"
+      ],
+      "notes": "Issuer publisher page was opened, but page text extraction was sparse; title/date came from matching issuer IR search result."
+    }
+  ],
+  "notes": "Fixed historical window only: 2026-10-12 through 2026-10-15 ET. No later facts used to fill it. Candidate news rows have one retained item each; no promotional stock lists retained. Search/open allowance used: 20 news queries, 6 earnings queries, 13 page opens/navigation opens. Zymeworks and Bio-Rad IR extraction was sparse; see row notes.",
+  "timing_status": "not_measured"
+}

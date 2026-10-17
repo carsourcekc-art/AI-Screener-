@@ -1,0 +1,503 @@
+{
+  "arm": "sol_high",
+  "model": "gpt-6.1-sol",
+  "reasoning": "high",
+  "started_utc": "2026-10-17T07:37:53Z",
+  "finished_utc": "2026-10-17T07:40:42Z",
+  "elapsed_seconds": 169.792,
+  "tool_counts": {
+    "search_queries": 26,
+    "page_opens": 16,
+    "plugin_calls": 0,
+    "tool_invocations": 14
+  },
+  "actual_token_usage": null,
+  "actual_credits": null,
+  "rows": [
+    {
+      "ticker": "AAL",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": "Exact company and ticker query for October 12\u201315, 2026 returned no relevant original issuer publication; no universal absence claim."
+    },
+    {
+      "ticker": "ALTI",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": "Exact company and ticker query for October 12\u201315, 2026 returned no relevant original issuer publication; no universal absence claim."
+    },
+    {
+      "ticker": "BIO",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": "Exact company and ticker query for October 12\u201315, 2026 returned no relevant original issuer publication; no universal absence claim."
+    },
+    {
+      "ticker": "CGEN",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://cgen.com/investors-and-media/overview/default.aspx"
+      ],
+      "notes": "Query returned issuer overview lead dated October 6 outside window; opened overview did not render dated news entries, so no article retained."
+    },
+    {
+      "ticker": "DIBS",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": "No relevant original issuer publication returned by exact company and ticker query."
+    },
+    {
+      "ticker": "EOSE",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": true,
+        "status": "checked_no_result",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": "Issuer news archive and exact-company earnings query yielded no future issuer-confirmed date by cutoff."
+      },
+      "checked_urls": [
+        "https://investors.eose.com/",
+        "https://investors.eose.com/news-releases"
+      ],
+      "notes": "Original issuer IR page opened; visible news releases before window. Yahoo discovery result contained only third-party analysis; no qualifying release found."
+    },
+    {
+      "ticker": "FORR",
+      "news_status": "found_candidate",
+      "articles": [
+        {
+          "title": "Forrester Research To Broadcast Its 2026 Third-Quarter Earnings Conference Call",
+          "url": "https://investor.forrester.com/news-releases/news-release-details/forrester-research-broadcast-its-2026-third-quarter-earnings",
+          "publisher": "Forrester Research, Inc. investor relations",
+          "published_at": null,
+          "published_date": "2026-10-15",
+          "publication_precision": "date",
+          "publication_evidence": "October 15, 2026",
+          "issuer_evidence": "Source: Forrester Research, Inc.; Nasdaq: FORR",
+          "page_opened": true
+        }
+      ],
+      "earnings": {
+        "requested": true,
+        "status": "confirmed",
+        "confirmed_date": "2026-10-29",
+        "announcement_date": "2026-10-15",
+        "url": "https://investor.forrester.com/news-releases/news-release-details/forrester-research-broadcast-its-2026-third-quarter-earnings",
+        "evidence": "Issuer release: third-quarter earnings conference call October 29, 2026."
+      },
+      "checked_urls": [
+        "https://investor.forrester.com/",
+        "https://investor.forrester.com/news-releases/news-release-details/forrester-research-broadcast-its-2026-third-quarter-earnings",
+        "https://www.forrester.com/press-newsroom/forrester-research-to-broadcast-its-2026-third-quarter-earnings-conference-call/"
+      ],
+      "notes": "Original date-only evidence; no publication clock fabricated. Earnings evidence is conference-call date."
+    },
+    {
+      "ticker": "GRDN",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": "Search returned third-party analysis and older releases; no qualifying issuer publication."
+    },
+    {
+      "ticker": "HY",
+      "news_status": "access_failed",
+      "articles": [],
+      "earnings": {
+        "requested": true,
+        "status": "checked_no_result",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": "Exact-company earnings query and issuer archive yielded no future issuer-confirmed date by cutoff."
+      },
+      "checked_urls": [
+        "https://www.prnewswire.com/news/hyster__yale,-inc./",
+        "https://ir.hyster-yale.com/news-releases/"
+      ],
+      "notes": "Earnings search discovered PR Newswire issuer listing: CFO appointment dated Oct 15, 2026 16:34 ET. Listing opened, but two attempts to open original release failed with invalid arguments. Release not retained; issuer archive only displayed older releases."
+    },
+    {
+      "ticker": "LCII",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": true,
+        "status": "checked_no_result",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": "MarketBeat lead explicitly estimated date; issuer calendar rendered no upcoming event/date. No historical fill."
+      },
+      "checked_urls": [
+        "https://investors.lci1.com/overview/default.aspx",
+        "https://investors.lci1.com/events-and-presentations/events-calendar/default.aspx"
+      ],
+      "notes": "Issuer overview found; search leads described older releases, outside fixed news window."
+    },
+    {
+      "ticker": "MCRI",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": true,
+        "status": "checked_no_result",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": "Search returned MarketBeat estimate and older SEC filing; no issuer-confirmed future announcement."
+      },
+      "checked_urls": [],
+      "notes": "No relevant original issuer publication returned."
+    },
+    {
+      "ticker": "NAN",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": true,
+        "status": "N/A",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": "https://www.sec.gov/Archives/edgar/data/1074769/000199937126019614/nnyqmi-n2a_090226.htm",
+        "evidence": "SEC prospectus: diversified closed-end management investment company; NYSE ticker NAN. Corporate earnings date not applicable."
+      },
+      "checked_urls": [
+        "https://www.sec.gov/Archives/edgar/data/1074769/000199937126019614/nnyqmi-n2a_090226.htm"
+      ],
+      "notes": "Opened SEC prospectus identifies NAN as closed-end fund and includes September 4, 2026 prospectus/SAI date; classification predates cutoff. No news within window retained."
+    },
+    {
+      "ticker": "NZF",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": "Search found issuer fund profile and older filings, no qualifying news release."
+    },
+    {
+      "ticker": "PEB",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": "No relevant original issuer publication returned."
+    },
+    {
+      "ticker": "RCKT",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": "No relevant original issuer publication returned."
+    },
+    {
+      "ticker": "SFBS",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": "No relevant original issuer publication returned by exact company and ticker query."
+    },
+    {
+      "ticker": "SVC",
+      "news_status": "found_candidate",
+      "articles": [
+        {
+          "title": "Service Properties Trust Third Quarter 2026 Conference Call Scheduled for Thursday, November 5th",
+          "url": "https://www.svcreit.com/news/2026/10-13-2026-211545626",
+          "publisher": "Service Properties Trust",
+          "published_at": null,
+          "published_date": "2026-10-13",
+          "publication_precision": "date",
+          "publication_evidence": "Oct 13, 2026",
+          "issuer_evidence": "Source: Service Properties Trust; Nasdaq: SVC",
+          "page_opened": true
+        }
+      ],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://www.svcreit.com/",
+        "https://www.svcreit.com/news/2026/10-13-2026-211545626"
+      ],
+      "notes": "Original date-only evidence; no clock fabricated."
+    },
+    {
+      "ticker": "TTD",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": "Exact company and ticker query returned no qualifying original issuer news."
+    },
+    {
+      "ticker": "VITL",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": "Exact company and ticker query returned no qualifying original issuer news."
+    },
+    {
+      "ticker": "ZYME",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": "Exact company and ticker query returned no qualifying original issuer news."
+    }
+  ],
+  "query_ledger": [
+    {
+      "ticker": "AAL",
+      "purpose": "news",
+      "q": "\"American Airlines Group\" \"AAL\" news \"October\" \"2026\" after:2026-10-11 before:2026-10-16"
+    },
+    {
+      "ticker": "ALTI",
+      "purpose": "news",
+      "q": "\"AlTi Global\" \"ALTI\" news \"October\" \"2026\" after:2026-10-11 before:2026-10-16"
+    },
+    {
+      "ticker": "BIO",
+      "purpose": "news",
+      "q": "\"Bio-Rad Laboratories\" \"BIO\" news \"October\" \"2026\" after:2026-10-11 before:2026-10-16"
+    },
+    {
+      "ticker": "CGEN",
+      "purpose": "news",
+      "q": "\"Compugen\" \"CGEN\" \"October\" \"2026\" news"
+    },
+    {
+      "ticker": "DIBS",
+      "purpose": "news",
+      "q": "\"1stdibs.com\" \"DIBS\" \"October\" \"2026\" news"
+    },
+    {
+      "ticker": "EOSE",
+      "purpose": "news",
+      "q": "\"Eos Energy Enterprises\" \"EOSE\" \"October\" \"2026\" news"
+    },
+    {
+      "ticker": "FORR",
+      "purpose": "news",
+      "q": "\"Forrester Research\" \"FORR\" \"October 2026\" news"
+    },
+    {
+      "ticker": "GRDN",
+      "purpose": "news",
+      "q": "\"Guardian Pharmacy Services\" \"GRDN\" \"October 2026\" news"
+    },
+    {
+      "ticker": "HY",
+      "purpose": "news",
+      "q": "\"Hyster-Yale\" \"HY\" \"October 2026\" news"
+    },
+    {
+      "ticker": "LCII",
+      "purpose": "news",
+      "q": "\"LCI Industries\" \"LCII\" \"October 2026\" news"
+    },
+    {
+      "ticker": "MCRI",
+      "purpose": "news",
+      "q": "\"Monarch Casino\" \"MCRI\" \"October 2026\" news"
+    },
+    {
+      "ticker": "NAN",
+      "purpose": "news",
+      "q": "\"Nuveen New York Quality Municipal Income Fund\" \"NAN\" \"October 2026\" news"
+    },
+    {
+      "ticker": "NZF",
+      "purpose": "news",
+      "q": "\"Nuveen Municipal Credit Income Fund\" \"NZF\" \"October 2026\" news"
+    },
+    {
+      "ticker": "PEB",
+      "purpose": "news",
+      "q": "\"Pebblebrook Hotel Trust\" \"PEB\" \"October 2026\" news"
+    },
+    {
+      "ticker": "RCKT",
+      "purpose": "news",
+      "q": "\"Rocket Pharmaceuticals\" \"RCKT\" \"October 2026\" news"
+    },
+    {
+      "ticker": "SFBS",
+      "purpose": "news",
+      "q": "\"ServisFirst Bancshares\" \"SFBS\" \"October 2026\" news"
+    },
+    {
+      "ticker": "SVC",
+      "purpose": "news",
+      "q": "\"Service Properties Trust\" \"SVC\" \"October 2026\" news"
+    },
+    {
+      "ticker": "TTD",
+      "purpose": "news",
+      "q": "\"Trade Desk\" \"TTD\" \"October 2026\" news"
+    },
+    {
+      "ticker": "VITL",
+      "purpose": "news",
+      "q": "\"Vital Farms\" \"VITL\" \"October 2026\" news"
+    },
+    {
+      "ticker": "ZYME",
+      "purpose": "news",
+      "q": "\"Zymeworks\" \"ZYME\" \"October 2026\" news"
+    },
+    {
+      "ticker": "EOSE",
+      "purpose": "earnings",
+      "q": "\"Eos Energy Enterprises\" \"EOSE\" \"third quarter 2026\" earnings announce"
+    },
+    {
+      "ticker": "FORR",
+      "purpose": "earnings",
+      "q": "\"Forrester Research\" \"FORR\" \"2026\" \"October 29\" earnings"
+    },
+    {
+      "ticker": "HY",
+      "purpose": "earnings",
+      "q": "\"Hyster-Yale\" \"HY\" \"third quarter 2026\" earnings announce"
+    },
+    {
+      "ticker": "LCII",
+      "purpose": "earnings",
+      "q": "\"LCI Industries\" \"LCII\" third quarter 2026 earnings release date announce"
+    },
+    {
+      "ticker": "MCRI",
+      "purpose": "earnings",
+      "q": "\"Monarch Casino\" \"MCRI\" third quarter 2026 earnings release date announce"
+    },
+    {
+      "ticker": "NAN",
+      "purpose": "earnings",
+      "q": "\"Nuveen New York Quality Municipal Income Fund\" \"NAN\" closed end fund earnings 2026"
+    }
+  ],
+  "tool_count_notes": "Research counts: 14 web calls; 20 news queries plus 6 earnings queries; page_opens includes clicks, repeated line-range open, and two failed click attempts. Opens allocated 10 news and 6 earnings. Two additional in-page find actions; total research actions 44. Local file I/O and orchestration are excluded from research invocation count.",
+  "news_window": {
+    "start": "2026-10-12T00:00:00-04:00",
+    "end": "2026-10-15T23:59:59-04:00"
+  },
+  "notes": "One first-pass query per ticker per requested purpose; no extra searches. Broad results often lacked exact issuer matches. checked_no_result only describes this bounded check. Search snippets, crawl dates, current price timestamps and out-of-window release dates were not retained as article evidence.",
+  "timing_status": "measured_wall_clock",
+  "timing_method": "started_utc from shell date -u; finished_utc from Python datetime.now(timezone.utc); elapsed_seconds computed by subtracting the parsed start timestamp from the finish clock value.",
+  "tool_count_method": "manually maintained from executed web tool calls and request action arrays; not provider-usage telemetry; failed click attempts included in page_opens."
+}
