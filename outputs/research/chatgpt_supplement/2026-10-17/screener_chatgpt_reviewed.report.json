@@ -1,0 +1,107 @@
+{
+  "rows_before": 500,
+  "news_added": 9,
+  "earnings_dates_added": 4,
+  "rejected": [],
+  "kept_existing": [],
+  "applied": [
+    {
+      "ticker": "AAL",
+      "field": "News Title",
+      "source": "https://www.reuters.com/business/american-airlines-names-new-network-planning-chief-fresh-management-shake-up-2026-10-15/",
+      "precision": "timestamp",
+      "evidence_id": "AAL-news-root-review"
+    },
+    {
+      "ticker": "BIO",
+      "field": "News Title",
+      "source": "https://s29.q4cdn.com/260940227/files/doc_news/Bio-Rad-to-Report-Third-Quarter-2026-Financial-Results-on-Wednesday-November-4-2026-2026.pdf",
+      "precision": "date",
+      "evidence_id": "BIO-news-root-review"
+    },
+    {
+      "ticker": "FORR",
+      "field": "News Title",
+      "source": "https://www.forrester.com/press-newsroom/forrester-research-to-broadcast-its-2026-third-quarter-earnings-conference-call/",
+      "precision": "date",
+      "evidence_id": "FORR-news-root-review"
+    },
+    {
+      "ticker": "HY",
+      "field": "News Title",
+      "source": "https://www.prnewswire.com/news-releases/hyster-yale-inc-announces-appointment-of-chief-financial-officer-302910605.html",
+      "precision": "timestamp",
+      "evidence_id": "HY-news-root-review"
+    },
+    {
+      "ticker": "RCKT",
+      "field": "News Title",
+      "source": "https://ir.rocketpharma.com/node/13716/pdf",
+      "precision": "date",
+      "evidence_id": "RCKT-news-root-review"
+    },
+    {
+      "ticker": "SFBS",
+      "field": "News Title",
+      "source": "https://www.servisfirstbancshares.com/news-events/press-releases/detail/268/servisfirst-bancshares-inc-announces-inaugural-stock",
+      "precision": "date",
+      "evidence_id": "SFBS-news-root-review"
+    },
+    {
+      "ticker": "SVC",
+      "field": "News Title",
+      "source": "https://www.svcreit.com/news/2026/10-13-2026-211545626",
+      "precision": "date",
+      "evidence_id": "SVC-news-root-review"
+    },
+    {
+      "ticker": "TTD",
+      "field": "News Title",
+      "source": "https://www.thetradedesk.com/press-room/the-trade-desk-expands-its-ctv-offering-in-italy-with-pause-ads-on-hbo-max-and-discovery",
+      "precision": "date",
+      "evidence_id": "TTD-news-root-review"
+    },
+    {
+      "ticker": "ZYME",
+      "field": "News Title",
+      "source": "https://ir.zymeworks.com/news-releases/news-release-details/zymeworks-announces-participation-upcoming-investor-32",
+      "precision": "date",
+      "evidence_id": "ZYME-news-root-review"
+    },
+    {
+      "ticker": "FORR",
+      "field": "Earnings Date",
+      "source": "https://www.forrester.com/press-newsroom/forrester-research-to-broadcast-its-2026-third-quarter-earnings-conference-call/",
+      "precision": "date",
+      "evidence_id": "FORR-earnings-root-review"
+    },
+    {
+      "ticker": "SVC",
+      "field": "Earnings Date",
+      "source": "https://www.svcreit.com/news/2026/10-13-2026-211545626",
+      "precision": "date",
+      "evidence_id": "SVC-earnings-root-review"
+    },
+    {
+      "ticker": "ZYME",
+      "field": "Earnings Date",
+      "source": "https://ir.zymeworks.com/news-releases/news-release-details/zymeworks-announces-participation-upcoming-investor-32",
+      "precision": "date",
+      "evidence_id": "ZYME-earnings-root-review"
+    },
+    {
+      "ticker": "MCRI",
+      "field": "Earnings Date",
+      "source": "https://www.globenewswire.com/news-release/2026/10/07/3376909/0/en/monarch-casino-resort-to-report-2026-third-quarter-results-after-market-close-on-october-27.html",
+      "precision": "timestamp",
+      "evidence_id": "MCRI-earnings-root-review"
+    }
+  ],
+  "scope": "Reviewed source supplement; no claim of complete news coverage",
+  "rows_after": 500,
+  "baseline_sha256": "b7d87afcda315a07acd41b4174550584ae5ea87c25089af5687c1bd2767ce8f9",
+  "input_columns": 72,
+  "output_columns": 72,
+  "compatibility": true,
+  "output_sha256": "6943ca70b5e67d68e05bd0a508b9024c7211e26e80c223fc7679da94977734ed"
+}

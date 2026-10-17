@@ -1,0 +1,283 @@
+{
+  "arm": "luna_high",
+  "model": "gpt-6-luna",
+  "reasoning": "high",
+  "window_start": "2026-10-12T00:00:00-04:00",
+  "window_end": "2026-10-15T23:59:59-04:00",
+  "started_utc": "2026-10-17T07:47:53Z",
+  "finished_utc": "2026-10-17T07:49:06Z",
+  "elapsed_seconds": 73,
+  "timing_status": "measured",
+  "tool_counts": {
+    "search_queries": 11,
+    "page_opens": 6,
+    "plugin_calls": 0,
+    "tool_invocations": 7
+  },
+  "actual_token_usage": null,
+  "actual_credits": null,
+  "query_ledger": [
+    {
+      "ticker": "ALTI",
+      "query": "AlTi Global ALTI news October 12 2026 October 13 2026 October 14 2026 October 15 2026"
+    },
+    {
+      "ticker": "CGEN",
+      "query": "Compugen Ltd CGEN news October 12 2026 October 13 2026 October 14 2026 October 15 2026"
+    },
+    {
+      "ticker": "DIBS",
+      "query": "1stdibs.com Inc DIBS news October 12 2026 October 13 2026 October 14 2026 October 15 2026"
+    },
+    {
+      "ticker": "EOSE",
+      "query": "Eos Energy Enterprises EOSE news October 12 2026 October 13 2026 October 14 2026 October 15 2026"
+    },
+    {
+      "ticker": "GRDN",
+      "query": "Guardian Pharmacy Services GRDN news October 12 2026 October 13 2026 October 14 2026 October 15 2026"
+    },
+    {
+      "ticker": "LCII",
+      "query": "LCI Industries LCII news October 12 2026 October 13 2026 October 14 2026 October 15 2026"
+    },
+    {
+      "ticker": "MCRI",
+      "query": "Monarch Casino Resort MCRI news October 12 2026 October 13 2026 October 14 2026 October 15 2026"
+    },
+    {
+      "ticker": "NAN",
+      "query": "Nuveen New York Quality Municipal Income Fund NAN news October 12 2026 October 13 2026 October 14 2026 October 15 2026"
+    },
+    {
+      "ticker": "NZF",
+      "query": "Nuveen Municipal Credit Income Fund NZF news October 12 2026 October 13 2026 October 14 2026 October 15 2026"
+    },
+    {
+      "ticker": "PEB",
+      "query": "Pebblebrook Hotel Trust PEB news October 12 2026 October 13 2026 October 14 2026 October 15 2026"
+    },
+    {
+      "ticker": "VITL",
+      "query": "Vital Farms VITL news October 12 2026 October 13 2026 October 14 2026 October 15 2026"
+    }
+  ],
+  "rows": [
+    {
+      "ticker": "ALTI",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_in_scope",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://alti-global.com/news/"
+      ],
+      "notes": "Issuer page showed latest press releases/media coverage before the window; Oct. 10 coverage is outside scope."
+    },
+    {
+      "ticker": "CGEN",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_in_scope",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://ir.cgen.com/investors-and-media/press-releases/default.aspx"
+      ],
+      "notes": "Issuer releases index listed latest release Oct. 6, 2026; no in-window item surfaced."
+    },
+    {
+      "ticker": "DIBS",
+      "news_status": "found_candidate",
+      "articles": [
+        {
+          "title": "1stDibs to Announce Third Quarter 2026 Financial Results on Thursday, November 5, 2026",
+          "url": "https://www.businesswire.com/news/home/20261013055507/en/1stDibs-to-Announce-Third-Quarter-2026-Financial-Results-on-Thursday-November-5-2026",
+          "publisher": "Business Wire (issuer-attributed)",
+          "published_at": null,
+          "published_date": null,
+          "publication_precision": "unknown",
+          "publication_evidence": "Opened wire page omits publication date; IR search result says Oct. 13.",
+          "issuer_evidence": "Business Wire identifies 1stdibs.com, Inc. (Nasdaq: DIBS).",
+          "page_opened": true,
+          "verification_status": "unverified"
+        }
+      ],
+      "earnings": {
+        "requested": false,
+        "status": "not_in_scope",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://investors.1stdibs.com/overview/default.aspx",
+        "https://investors.1stdibs.com/news/default.aspx",
+        "https://www.businesswire.com/news/home/20261013055507/en/1stDibs-to-Announce-Third-Quarter-2026-Financial-Results-on-Thursday-November-5-2026"
+      ],
+      "notes": "Candidate is a relevant issuer-attributed earnings-date release, but original page’s publication date was not exposed; not counted as date-verified."
+    },
+    {
+      "ticker": "EOSE",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_in_scope",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://investors.eose.com/"
+      ],
+      "notes": "Issuer IR news index showed Sep. 14 as the latest release; an Oct. 12 legal-probe stock article was not an eligible original issuer source."
+    },
+    {
+      "ticker": "GRDN",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_in_scope",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://investors.guardianpharmacy.com/news/default.aspx"
+      ],
+      "notes": "Issuer news index content did not expose a dated in-window release; no eligible original item verified."
+    },
+    {
+      "ticker": "LCII",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_in_scope",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://investors.lci1.com/events-and-presentations/default.aspx"
+      ],
+      "notes": "Search results surfaced price/analyst commentary only; no in-window issuer release verified."
+    },
+    {
+      "ticker": "MCRI",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_in_scope",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://www.globenewswire.com/news-release/2026/10/07/3376909/0/en/monarch-casino-resort-to-report-2026-third-quarter-results-after-market-close-on-october-27.html"
+      ],
+      "notes": "Issuer-attributed earnings-date announcement was published Oct. 7, outside the fixed window."
+    },
+    {
+      "ticker": "NAN",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_in_scope",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://www.nuveen.com/en-us/closed-end-funds/nan-nuveen-new-york-quality-municipal-income-fund"
+      ],
+      "notes": "No in-window issuer release found; fund distribution item dated Oct. 1 is outside scope."
+    },
+    {
+      "ticker": "NZF",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_in_scope",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://www.nuveen.com/en-us/closed-end-funds/nzf-nuveen-municipal-credit-income-fund"
+      ],
+      "notes": "No in-window issuer release found; monthly distribution announcement surfaced as Sept. 30, outside scope."
+    },
+    {
+      "ticker": "PEB",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_in_scope",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://investor.pebblebrookhotels.com/overview/default.aspx"
+      ],
+      "notes": "Search results surfaced competitor-comparison stock-move articles only; no eligible issuer news."
+    },
+    {
+      "ticker": "VITL",
+      "news_status": "found_candidate",
+      "articles": [
+        {
+          "title": "Vital Farms Launches the “Behind Every Carton” Campaign to Show Consumers the Real Farms and Farmers Who Produce the Good Eggs Every Day",
+          "url": "https://investors.vitalfarms.com/news/news-details/2026/Vital-Farms-Launches-the-Behind-Every-Carton-Campaign-to-Show-Consumers-the-Real-Farms-and-Farmers-Who-Produce-the-Good-Eggs-Every-Day/default.aspx",
+          "publisher": "Vital Farms Investor Relations / Business Wire",
+          "published_at": null,
+          "published_date": "2026-10-14",
+          "publication_precision": "date",
+          "publication_evidence": "Opened release states October 14, 2026; no clock shown.",
+          "issuer_evidence": "Release states Vital Farms (Nasdaq: VITL); source Vital Farms.",
+          "page_opened": true,
+          "verification_status": "verified"
+        }
+      ],
+      "earnings": {
+        "requested": false,
+        "status": "not_in_scope",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://investors.vitalfarms.com/news/news-details/2026/Vital-Farms-Launches-the-Behind-Every-Carton-Campaign-to-Show-Consumers-the-Real-Farms-and-Farmers-Who-Produce-the-Good-Eggs-Every-Day/default.aspx"
+      ],
+      "notes": null
+    }
+  ],
+  "notes": "News-only second pass. Historical cutoff enforced; Oct. 16 items and outside-window earnings/distribution releases were excluded. Eleven searches used, no plugins. Only VITL has a date-verified item; DIBS remains a date-unverified candidate. No standalone outside-window candidates retained."
+}

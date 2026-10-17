@@ -1,0 +1,189 @@
+"""Apply human/ChatGPT-reviewed evidence to a new CSV without rewriting history.
+
+No model, network or paid API is invoked here. A reviewer must first open the
+original publisher page and verify issuer, publication date and each fact.
+"""
+from __future__ import annotations
+
+import csv
+from datetime import date, datetime, time, timedelta, timezone
+import hashlib
+import ipaddress
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
+
+ET = ZoneInfo("America/New_York")
+BLOCKED = {"bigdata.com", "tipranks.com", "thefly.com", "theflyonthewall.com"}
+SOURCE_KINDS = {"issuer", "sec", "issuer_wire", "original_reporting"}
+
+
+def timestamp(value):
+    stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    if stamp.tzinfo is None:
+        raise ValueError("A timestamp must include its timezone")
+    return stamp
+
+
+def public_source(value):
+    parsed = urlsplit(str(value))
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" or not host or parsed.username or parsed.password:
+        raise ValueError("Evidence needs a public HTTPS source URL")
+    if host == "localhost" or "." not in host or any(host == x or host.endswith("." + x) for x in BLOCKED):
+        raise ValueError("Excluded evidence host")
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError:
+        return value
+    if not address.is_global:
+        raise ValueError("Private source addresses are excluded")
+    return value
+
+
+def reviewed_item(item, cutoff, window_start):
+    if item.get("reviewed") is not True or not item.get("reviewed_by"):
+        raise ValueError("Candidate is missing independent review")
+    if item.get("source_kind") not in SOURCE_KINDS:
+        raise ValueError("Source type is not approved")
+    public_source(item.get("url", ""))
+    if not str(item.get("issuer_evidence", "")).strip():
+        raise ValueError("Issuer identity evidence is required")
+    if not str(item.get("publication_evidence", "")).strip():
+        raise ValueError("Original publication evidence is required")
+    timestamp(item.get("checked_at_utc"))
+    precision = item.get("publication_precision")
+    if precision == "timestamp":
+        low = high = timestamp(item.get("published_at"))
+    elif precision == "date":
+        day = date.fromisoformat(item.get("published_date", ""))
+        low = datetime.combine(day, time.min, ET)
+        high = datetime.combine(day + timedelta(days=1), time.min, ET) - timedelta(seconds=1)
+    else:
+        raise ValueError("Publication precision must be date or timestamp")
+    if high > cutoff:
+        raise ValueError("Publication may be after the historical cutoff")
+    if item.get("kind") == "news":
+        if low < window_start:
+            raise ValueError("Publication may precede the news window")
+        if not str(item.get("summary", "")).strip():
+            raise ValueError("News needs a short factual summary")
+    elif item.get("kind") == "earnings_date":
+        earnings = date.fromisoformat(item.get("value", ""))
+        if item.get("confirmation") != "issuer_confirmed" or earnings < cutoff.astimezone(ET).date():
+            raise ValueError("Earnings date must be upcoming and issuer-confirmed")
+        if item.get("event_basis") not in {"results_release", "earnings_call"}:
+            raise ValueError("Distinguish results release from earnings call")
+    else:
+        raise ValueError("Only news and confirmed earnings dates are supported")
+    return low, high
+
+
+def apply_reviewed(frame, evidence):
+    """Return preserved rows plus missing-only additions and an auditable report."""
+    rows = [dict(row) for row in frame]
+    by_ticker = {row["Ticker"]: row for row in rows}
+    if len(by_ticker) != len(rows) or not all(by_ticker):
+        raise ValueError("Baseline tickers must be unique and nonblank")
+    cutoff, start = timestamp(evidence["cutoff"]), timestamp(evidence["news_window_start"])
+    if start > cutoff:
+        raise ValueError("Invalid news window")
+    report = {"rows_before": len(rows), "news_added": 0, "earnings_dates_added": 0,
+              "rejected": [], "kept_existing": [], "applied": [],
+              "scope": "Reviewed source supplement; no claim of complete news coverage"}
+    for item in evidence.get("items", []):
+        symbol = str(item.get("ticker", ""))
+        if symbol not in by_ticker:
+            report["rejected"].append({"ticker": symbol, "reason": "Ticker absent from baseline"})
+            continue
+        try:
+            low, _ = reviewed_item(item, cutoff, start)
+        except (TypeError, ValueError) as exc:
+            report["rejected"].append({"ticker": symbol, "reason": str(exc)})
+            continue
+        row = by_ticker[symbol]
+        is_news = item["kind"] == "news"
+        field = "News Title" if is_news else "Earnings Date"
+        if str(row.get(field) or "").strip():
+            report["kept_existing"].append({"ticker": symbol, "field": field})
+            continue
+        exact = item["publication_precision"] == "timestamp"
+        published = item.get("published_at") if exact else item["published_date"]
+        if is_news:
+            row.update({"News Title": item["summary"], "News URL": item["url"],
+                "News Published At": item["published_at"] if exact else "",
+                "News Published Date": low.astimezone(ET).date().isoformat(),
+                "News Publication Precision": item["publication_precision"],
+                "News Time": low.astimezone(ET).strftime("%Y-%m-%d %I:%M %p ET") if exact else f"{published} (time unavailable)",
+                "News Status": "VERIFIED_CHATGPT_SUPPLEMENT_PARTIAL", "News Coverage Scope": "reviewed_original_publisher_only",
+                "News Source Method": "ChatGPT web research; original publisher independently reviewed",
+                "News Publication Cutoff UTC": cutoff.astimezone(timezone.utc).isoformat(),
+                "News Enriched At UTC": item["checked_at_utc"], "News Keyless Pending": "True",
+                "Daily Digest AI Status": "PENDING_GEMINI_AFTER_CHATGPT_SUPPLEMENT",
+                "News Count Basis": "At least one reviewed article; total news coverage remains unknown"})
+            if exact:
+                row["News Age (Hours)"] = round((cutoff-low).total_seconds()/3600, 2)
+            else:
+                row["News Age (Hours)"] = ""
+            try:
+                row["News Count Lookback"] = max(1, int(float(row.get("News Count Lookback") or 0)))
+            except (ValueError, TypeError):
+                row["News Count Lookback"] = 1
+            if low >= cutoff - timedelta(hours=24):
+                try:
+                    row["News Count 24H"] = max(1, int(float(row.get("News Count 24H") or 0)))
+                except (ValueError, TypeError):
+                    row["News Count 24H"] = 1
+            report["news_added"] += 1
+        else:
+            row.update({"Earnings Date": item["value"], "Earnings Date Source": item["url"],
+                        "Earnings Date Confirmation": "issuer_confirmed", "Earnings Date Event Basis": item["event_basis"],
+                        "Earnings Date Announcement Published": published,
+                        "Earnings Date Verified At UTC": item["checked_at_utc"]})
+            report["earnings_dates_added"] += 1
+        row["ChatGPT Supplement Cutoff"] = evidence["cutoff"]
+        evidence_id = item.get("evidence_id", item["url"])
+        saved_ids = str(row.get("ChatGPT Supplement Evidence ID") or "").split(" | ")
+        row["ChatGPT Supplement Evidence ID"] = " | ".join(dict.fromkeys(x for x in [*saved_ids, evidence_id] if x))
+        report["applied"].append({"ticker": symbol, "field": field, "source": item["url"],
+                                  "precision": item["publication_precision"], "evidence_id": evidence_id})
+    changed_tickers = {item["ticker"] for item in report["applied"]}
+    for symbol in changed_tickers:
+        row = by_ticker[symbol]
+        if "Populated Field Count" in row:
+            row["Populated Field Count"] = sum(bool(str(value or "").strip()) or value == 0
+                for name, value in row.items() if name != "Populated Field Count")
+    report["rows_after"] = len(rows)
+    return rows, report
+
+
+def apply_file(input_path, evidence_path, output_path, *, compatibility=False):
+    source, evidence_file, destination = map(Path, (input_path, evidence_path, output_path))
+    if destination.resolve() == source.resolve() or destination.exists():
+        raise ValueError("Choose a new output file; historical files cannot be overwritten")
+    raw = source.read_bytes()
+    evidence = json.loads(evidence_file.read_text())
+    digest = hashlib.sha256(raw).hexdigest()
+    hash_key = "compatibility_baseline_sha256" if compatibility else "baseline_sha256"
+    if digest != evidence.get(hash_key):
+        raise ValueError("Baseline hash does not match reviewed evidence")
+    with source.open(newline="") as handle:
+        reader = csv.DictReader(handle)
+        columns, frame = list(reader.fieldnames or []), list(reader)
+    rows, report = apply_reviewed(frame, evidence)
+    if not compatibility:
+        for row in rows:
+            for name in row:
+                if name not in columns:
+                    columns.append(name)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open("x", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore" if compatibility else "raise")
+        writer.writeheader()
+        writer.writerows(rows)
+    report.update(baseline_sha256=digest, input_columns=len(frame[0]) if frame else 0,
+                  output_columns=len(columns), compatibility=compatibility,
+                  output_sha256=hashlib.sha256(destination.read_bytes()).hexdigest())
+    destination.with_suffix(".report.json").write_text(json.dumps(report, indent=2)+"\n")
+    return report

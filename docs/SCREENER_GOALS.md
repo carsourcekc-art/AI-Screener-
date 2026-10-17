@@ -72,7 +72,7 @@ Latest saved 500-stock live test: [run 38827008172](https://github.com/thedukery
 - Keep measured keyed-provider caps (NewsData 20 / Alpaca news 8); save requests/errors and label remaining account credits unknown. Do not burn unknown credits merely because runtime increased.
 - Exclude Bigdata completely from new source work because its credits do not reset. Do not reopen billing investigations or consume its credits.
 - Gemini Daily Digest is now connected to the 500-stock research path, summarizing already saved dated headlines. A configured valid key and a live run are required to establish current success.
-- An optional GPT-6 Luna low-reasoning web pilot checks at most five missing-news tickers plus one market query per run. It needs a GitHub OPENAI_API_KEY with API quota; a ChatGPT connection alone does not provide that key. Cache searches, independently check original publisher dates/issuer matches, and keep other missing-field findings as candidates until validated.
+- ChatGPT in this conversation researches the saved missing-fields list and writes reviewed supplements back into GitHub. Automatic GPT API searches are disabled by default and the research workflow no longer passes OPENAI_API_KEY. The matched20 test supports Luna low as the initial discovery option with selective verification/escalation; other numerical fields remain candidates until their definitions/dates are validated. See CHATGPT_SUPPLEMENT_TEST_2026-10-17.md.
 - Plugins were spot-checked for discovery. No installed plugin has been promoted to a bulk historical feed. TipRanks archive restrictions and unconfirmed The Fly storage rights rule out direct archival imports by default.
 - Add a short daily/last-five-sessions market report, sector comparisons and an exact field guide. Preserve the 72-column compatibility export and use extended.csv for the full research dataset.
 - Five-year history had been disabled by the compact-mode branch even in research mode. This is corrected; the four-hour calculation is retained and intraday requests are now batched/checkpointed. New coverage is still unmeasured.
@@ -95,3 +95,7 @@ Future conversations must read this file before proposing changes. Also read:
 - [Operation and recovery](COMPACT_OPERATION.md)
 
 Record confirmed changes, rationale, suggestions, tests, run links, request usage and remaining issues in the repository. Distinguish agreed, implemented, tested and still-pending work. Do not report an idea or documentation change as a completed code change.
+
+## October 17 verified supplement
+
+The 20-stock comparison and second-pass trials are complete. A new copy of the historical500file retains all rows, adds9 verified news records and4 confirmed earnings-event dates. Original file unchanged; news28→37 and earnings231→235 are supplement counts, not a new live run. Date-only evidence is labeled without invented clocks. New Gemini summaries remain pending. All12 workflows stay manual-only; next is one deliberate500stock live validation. Read [trial and next step](CHATGPT_SUPPLEMENT_TEST_2026-10-17.md).

@@ -1,3 +1,7 @@
+# Latest continuation — October 17, 2026
+
+Read [ChatGPT trial](CHATGPT_SUPPLEMENT_TEST_2026-10-17.md) and SCREENER_STATE.json first. A reviewed copy adds9 news and4 earnings-event dates to the October15 baseline; it is not a new live screener run. Accepted ratio, insider, four-hour and five-year methods below remain in force. All automatic runs stay paused.
+
 # Current field status — October 9, 2026
 
 This short file is the recovery starting point. It supersedes older unresolved lists. Preserve all previously accepted fields, every working column, frozen prompts and strategy filters. Correct the shared process; never patch ticker values.

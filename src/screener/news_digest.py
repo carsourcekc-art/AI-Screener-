@@ -1,7 +1,8 @@
 """Evidence-only Gemini digests over dated headlines already collected by the screener."""
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, time as clock_time, timedelta, timezone
+from zoneinfo import ZoneInfo
 import json
 import os
 import re
@@ -77,14 +78,30 @@ def _headline_records(row: pd.Series, symbol: str, now: datetime) -> list[dict[s
             not title
             or parsed_url.scheme not in {"https", "http"}
             or not parsed_url.netloc
-            or published is None
-            or published < now - LOOKBACK
-            or published > now + timedelta(minutes=5)
         ):
+            continue
+        dated = {}
+        if published is not None:
+            if published < now - LOOKBACK or published > now + timedelta(minutes=5):
+                continue
+            dated["published_at_utc"] = published.isoformat()
+        elif slot == 1 and row.get("News Publication Precision") == "date":
+            # A date is not a clock time. Include it only when the whole local
+            # publication day fits inside the evidence window.
+            try:
+                day = date.fromisoformat(str(row.get("News Published Date", "")))
+            except (TypeError, ValueError):
+                continue
+            start = datetime.combine(day, clock_time.min, ZoneInfo("America/New_York"))
+            end = datetime.combine(day + timedelta(days=1), clock_time.min, ZoneInfo("America/New_York")) - timedelta(seconds=1)
+            if start < now - LOOKBACK or end > now:
+                continue
+            dated.update(published_date=day.isoformat(), publication_precision="date")
+        else:
             continue
         records.append({
             "evidence_id": f"{symbol}-{slot}",
-            "published_at_utc": published.isoformat(),
+            **dated,
             "title": title[:500],
             "url": url,
             "source_method": source[:120],
@@ -151,7 +168,7 @@ def _gemini_digests(
     grouped = [(symbol, articles) for symbol, articles in records.items() if articles]
     if not grouped:
         return {}, {}, "NO_QUALIFYING_NEWS"
-    grouped.sort(key=lambda pair: pair[1][0]["published_at_utc"], reverse=True)
+    grouped.sort(key=lambda pair: pair[1][0].get("published_at_utc") or pair[1][0].get("published_date", ""), reverse=True)
     if priority_tickers is not None:
         # Stable partition: preserve recency within each group, but do not let
         # a larger research universe consume the current strategy's call budget.

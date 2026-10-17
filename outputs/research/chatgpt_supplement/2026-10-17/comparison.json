@@ -1,0 +1,148 @@
+{
+  "trial_id": "chatgpt_supplement_2026-10-17",
+  "baseline_run": "38827008172",
+  "final_scope": "All model leads independently verified. Root audit costs/extra retrievals are not attributed to model-arm budgets. Usable primary scores include review recovery; they do not imply complete evidence in original agent responses.",
+  "models": [
+    {
+      "arm": "luna_low",
+      "model": "gpt-6-luna",
+      "reasoning": "low",
+      "tickers": 20,
+      "raw_news_candidates": 9,
+      "usable_primary_news_after_root_review": 8,
+      "verified_independent_reporting_outside_primary_scope": 1,
+      "useful_total_after_root_review": 9,
+      "verified_marketing_separate": 0,
+      "unverified_date_candidates": 0,
+      "confirmed_requested_earnings_events": 1,
+      "requested_earnings": 6,
+      "not_applicable": 1,
+      "first_pass_tool_counts": {
+        "search_queries": 26,
+        "page_opens": 24,
+        "plugin_calls": 0,
+        "tool_invocations": 18
+      },
+      "first_pass_elapsed_seconds": null,
+      "second_pass_tickers": 11,
+      "second_pass_elapsed_seconds": 68,
+      "second_pass_tool_counts": {
+        "search_queries": 11,
+        "page_opens": 11,
+        "plugin_calls": 0,
+        "tool_invocations": 11
+      },
+      "second_pass_added_substantive_news": 0,
+      "second_pass_marketing_candidates": 1,
+      "actual_credits": null,
+      "actual_token_usage": null
+    },
+    {
+      "arm": "luna_high",
+      "model": "gpt-6-luna",
+      "reasoning": "high",
+      "tickers": 20,
+      "raw_news_candidates": 8,
+      "usable_primary_news_after_root_review": 6,
+      "verified_independent_reporting_outside_primary_scope": 0,
+      "useful_total_after_root_review": 6,
+      "verified_marketing_separate": 1,
+      "unverified_date_candidates": 1,
+      "confirmed_requested_earnings_events": 2,
+      "requested_earnings": 6,
+      "not_applicable": 1,
+      "first_pass_tool_counts": {
+        "search_queries": 26,
+        "page_opens": 13,
+        "plugin_calls": 0,
+        "tool_invocations": 14
+      },
+      "first_pass_elapsed_seconds": null,
+      "second_pass_tickers": 11,
+      "second_pass_elapsed_seconds": 73,
+      "second_pass_tool_counts": {
+        "search_queries": 11,
+        "page_opens": 6,
+        "plugin_calls": 0,
+        "tool_invocations": 7
+      },
+      "second_pass_added_substantive_news": 0,
+      "second_pass_marketing_candidates": 1,
+      "actual_credits": null,
+      "actual_token_usage": null
+    },
+    {
+      "arm": "sol_high",
+      "model": "gpt-6.1-sol",
+      "reasoning": "high",
+      "tickers": 20,
+      "raw_news_candidates": 2,
+      "usable_primary_news_after_root_review": 2,
+      "verified_independent_reporting_outside_primary_scope": 0,
+      "useful_total_after_root_review": 2,
+      "verified_marketing_separate": 0,
+      "unverified_date_candidates": 0,
+      "confirmed_requested_earnings_events": 1,
+      "requested_earnings": 6,
+      "not_applicable": 1,
+      "first_pass_tool_counts": {
+        "search_queries": 26,
+        "page_opens": 16,
+        "plugin_calls": 0,
+        "tool_invocations": 14
+      },
+      "first_pass_elapsed_seconds": 169.792,
+      "second_pass_tickers": 11,
+      "second_pass_elapsed_seconds": 92.850496,
+      "second_pass_tool_counts": {
+        "search_queries": 11,
+        "page_opens": 11,
+        "plugin_calls": 0,
+        "tool_invocations": 8
+      },
+      "second_pass_added_substantive_news": 0,
+      "second_pass_marketing_candidates": 0,
+      "actual_credits": null,
+      "actual_token_usage": null
+    }
+  ],
+  "retained_news_tickers": [
+    "AAL",
+    "BIO",
+    "FORR",
+    "HY",
+    "RCKT",
+    "SFBS",
+    "SVC",
+    "TTD",
+    "ZYME"
+  ],
+  "final_news_populated_before": 28,
+  "final_news_populated_after": 37,
+  "all500rows_retained": true,
+  "earnings_events_added": [
+    "FORR",
+    "MCRI",
+    "SVC",
+    "ZYME"
+  ],
+  "earnings_before": 231,
+  "earnings_after": 235,
+  "reviewer_corrections": [
+    "BIO original date Oct14 replaces Oct15 repost.",
+    "DIBS date unsupported on opened original; withheld.",
+    "VITL marketing item verified; ledger only.",
+    "SVC results Nov4; call Nov5.",
+    "FORR Oct29 is confirmed earnings-call date, not separately confirmed results-release date."
+  ],
+  "plugin_content_calls": 0,
+  "github_actions_runs_launched": 0,
+  "paid_financial_api_calls": 0,
+  "limitations": [
+    "20 historical misses are a small sample; cannot extrapolate to500.",
+    "Only news and earnings-event dates tested.",
+    "Two Luna first-pass timings were not measured; no first-pass speed ranking.",
+    "Source-review and independent audit add effort; exact total credits/tokens unavailable.",
+    "Historical publication evidence was retrieved later; original snapshot stays immutable and collection time remains explicit."
+  ]
+}

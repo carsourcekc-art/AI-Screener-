@@ -137,8 +137,21 @@ def test_missing_openai_key_makes_no_paid_requests(tmp_path):
         raise AssertionError("No API request allowed")
     out, report = web.supplement(pd.DataFrame({"Ticker": ["AAA"]}), CUTOFF,
         tmp_path / "out", tmp_path / "cache", api_key="", discoverer=forbidden)
-    assert report["status"] == "NO_OPENAI_KEY" and report["requests"] == 0
+    assert report["status"] == "CHATGPT_HANDOFF_REQUIRED" and report["requests"] == 0
     assert len(out) == 1
+
+
+def test_environment_key_cannot_enable_gpt_api_and_missing_fields_are_saved(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "present-but-never-used")
+    def forbidden(*_args, **_kwargs):
+        raise AssertionError("Production must not use GPT API")
+    frame = pd.DataFrame({"Ticker": ["AAA"], "Company": ["Alpha"], "News Title": [None]})
+    out, report = web.supplement(frame, CUTOFF, tmp_path / "out", tmp_path / "cache", discoverer=forbidden)
+    handoff = json.loads((tmp_path / "out/chatgpt_missing_fields.json").read_text())
+    assert report["requests"] == 0 and report["status"] == "CHATGPT_HANDOFF_REQUIRED"
+    assert handoff["automatic_gpt_api_enabled"] is False
+    assert handoff["rows"][0]["ticker"] == "AAA" and "News Title" in handoff["rows"][0]["missing_fields"]
+    assert out["Ticker"].tolist() == ["AAA"]
 
 
 def test_gemini_still_runs_if_market_and_web_fail_and_checkpoints_rows(tmp_path):

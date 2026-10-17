@@ -1,0 +1,44 @@
+{
+  "arm": "luna_low_second_pass",
+  "model": "gpt-6-luna",
+  "reasoning": "low",
+  "started_utc": "2026-10-17T07:47:49Z",
+  "finished_utc": "2026-10-17T07:48:57Z",
+  "elapsed_seconds": 68,
+  "timing_status": "measured",
+  "tool_counts": {
+    "search_queries": 11,
+    "page_opens": 11,
+    "plugin_calls": 0,
+    "tool_invocations": 11
+  },
+  "actual_token_usage": null,
+  "actual_credits": null,
+  "news_window": "2026-10-12 00:00:00 ET through 2026-10-15 23:59:59 ET",
+  "queries_ledger": [
+    {"ticker":"ALTI","query":"AlTi Global ALTI news October 12 2026 October 15 2026"},
+    {"ticker":"CGEN","query":"Compugen CGEN news October 12 2026 October 15 2026"},
+    {"ticker":"DIBS","query":"1stDibs DIBS news October 12 2026 October 15 2026"},
+    {"ticker":"EOSE","query":"Eos Energy Enterprises EOSE news October 12 2026 October 15 2026"},
+    {"ticker":"GRDN","query":"Guardian Pharmacy Services GRDN news October 12 2026 October 15 2026"},
+    {"ticker":"LCII","query":"LCI Industries LCII news October 12 2026 October 15 2026"},
+    {"ticker":"MCRI","query":"Monarch Casino MCRI news October 12 2026 October 15 2026"},
+    {"ticker":"NAN","query":"Nuveen New York Quality Municipal Income Fund NAN news October 12 2026 October 15 2026"},
+    {"ticker":"NZF","query":"Nuveen Municipal Credit Income Fund NZF news October 12 2026 October 15 2026"},
+    {"ticker":"PEB","query":"Pebblebrook Hotel Trust PEB news October 12 2026 October 15 2026"},
+    {"ticker":"VITL","query":"Vital Farms VITL news October 12 2026 October 15 2026"}
+  ],
+  "rows": [
+    {"ticker":"ALTI","news_status":"checked_no_result","articles":[],"earnings":{"requested":false,"status":"not_checked","confirmed_date":null,"announcement_date":null,"url":null,"evidence":null},"checked_urls":["https://ir.alti-global.com/"],"notes":"Opened issuer IR homepage; visible recent releases were outside the historical window."},
+    {"ticker":"CGEN","news_status":"checked_no_result","articles":[],"earnings":{"requested":false,"status":"not_checked","confirmed_date":null,"announcement_date":null,"url":null,"evidence":null},"checked_urls":["https://cgen.com/investors-and-media/press-releases/default.aspx"],"notes":"Opened official press-release archive; search results surfaced releases before the window and no in-window item."},
+    {"ticker":"DIBS","news_status":"checked_no_result","articles":[],"earnings":{"requested":false,"status":"not_checked","confirmed_date":null,"announcement_date":null,"url":null,"evidence":null},"checked_urls":["https://www.businesswire.com/news/home/20261006530271/en/1stDibs-to-Participate-in-Upcoming-Investor-Conference","https://www.businesswire.com/news/home/20261013055507/en/1stDibs-to-Announce-Third-Quarter-2026-Financial-Results-on-Thursday-November-5-2026"],"notes":"Opened issuer-attributed Business Wire conference and earnings-announcement pages. The earnings notice was discovered through a Yahoo syndication lead; the opened original page did not expose its original publication date, so it is not retained as a verified in-window article."},
+    {"ticker":"EOSE","news_status":"checked_no_result","articles":[],"earnings":{"requested":false,"status":"not_checked","confirmed_date":null,"announcement_date":null,"url":null,"evidence":null},"checked_urls":["https://investors.eose.com/"],"notes":"Issuer IR news and events displayed no release within the window."},
+    {"ticker":"GRDN","news_status":"checked_no_result","articles":[],"earnings":{"requested":false,"status":"not_checked","confirmed_date":null,"announcement_date":null,"url":null,"evidence":null},"checked_urls":["https://guardianpharmacy.com/"],"notes":"Opened issuer website; visible company news was outside the window."},
+    {"ticker":"LCII","news_status":"checked_no_result","articles":[],"earnings":{"requested":false,"status":"not_checked","confirmed_date":null,"announcement_date":null,"url":null,"evidence":null},"checked_urls":["https://investors.lci1.com/news/news-details/2026/LCI-Industries-Reports-Second-Quarter-Financial-Results/default.aspx"],"notes":"Opened issuer's latest surfaced financial release dated before the window; no qualifying in-window company news found."},
+    {"ticker":"MCRI","news_status":"checked_no_result","articles":[],"earnings":{"requested":false,"status":"not_checked","confirmed_date":null,"announcement_date":null,"url":null,"evidence":null},"checked_urls":["https://monarchcasino.com/press-releases"],"notes":"Search surfaced issuer-attributed items dated before the window; no in-window item found."},
+    {"ticker":"NAN","news_status":"checked_no_result","articles":[],"earnings":{"requested":false,"status":"not_checked","confirmed_date":null,"announcement_date":null,"url":null,"evidence":null},"checked_urls":["https://www.nuveen.com/en-us/closed-end-funds/nan-nuveen-new-york-quality-municipal-income-fund"],"notes":"Search found no exact-fund in-window news. Direct issuer page open timed out; broad municipal-market reporting was excluded."},
+    {"ticker":"NZF","news_status":"checked_no_result","articles":[],"earnings":{"requested":false,"status":"not_checked","confirmed_date":null,"announcement_date":null,"url":null,"evidence":null},"checked_urls":["https://www.nuveen.com/en-us/closed-end-funds/nzf-nuveen-municipal-credit-income-fund"],"notes":"Search found no exact-fund in-window news. Direct issuer page open timed out."},
+    {"ticker":"PEB","news_status":"checked_no_result","articles":[],"earnings":{"requested":false,"status":"not_checked","confirmed_date":null,"announcement_date":null,"url":null,"evidence":null},"notes":"Search surfaced peer-list mentions and issuer releases dated before the window; peer-list material excluded. Issuer archive URL was inaccessible to the page opener."},
+    {"ticker":"VITL","news_status":"found_candidate","articles":[{"title":"Vital Farms Launches the “Behind Every Carton” Campaign to Show Consumers the Real Farms and Farmers Who Produce the Good Eggs Every Day","url":"https://investors.vitalfarms.com/news/news-details/2026/Vital-Farms-Launches-the-Behind-Every-Carton-Campaign-to-Show-Consumers-the-Real-Farms-and-Farmers-Who-Produce-the-Good-Eggs-Every-Day/default.aspx","publisher":"Vital Farms (issuer newsroom; Business Wire attributed in page)","published_at":null,"published_date":"2026-10-14","publication_precision":"date","publication_evidence":"October 14, 2026","issuer_evidence":"Vital Farms (Nasdaq: VITL) announced today","page_opened":true}],"earnings":{"requested":false,"status":"not_checked","confirmed_date":null,"announcement_date":null,"url":null,"evidence":null},"checked_urls":["https://investors.vitalfarms.com/news/news-details/2026/Vital-Farms-Launches-the-Behind-Every-Carton-Campaign-to-Show-Consumers-the-Real-Farms-and-Farmers-Who-Produce-the-Good-Eggs-Every-Day/default.aspx"],"notes":"Opened original issuer newsroom page; date and VITL identity are shown in the page."}
+  ]
+}

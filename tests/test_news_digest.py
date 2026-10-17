@@ -6,6 +6,31 @@ import pandas as pd
 from screener.news_digest import enrich_news_frame
 
 
+def test_date_only_source_can_feed_digest_without_inventing_a_timestamp():
+    from screener.news_digest import _headline_records
+    row = pd.Series({"News Title": "Alpha announces results date", "News URL": "https://alpha.example/news",
+                     "News Published Date": "2026-10-14", "News Publication Precision": "date"})
+    cutoff = datetime.fromisoformat("2026-10-15T23:59:59-04:00")
+    records = _headline_records(row, "AAA", cutoff)
+    assert records[0]["published_date"] == "2026-10-14"
+    assert records[0]["publication_precision"] == "date" and "published_at_utc" not in records[0]
+    row["News Published Date"] = "2026-10-15"
+    assert _headline_records(row, "AAA", cutoff)
+    assert not _headline_records(row, "AAA", datetime.fromisoformat("2026-10-15T15:00:00-04:00"))
+    row["News Published Date"] = "2026-10-10"
+    assert not _headline_records(row, "AAA", cutoff)
+    row["News Published Date"] = ""
+    assert not _headline_records(row, "AAA", cutoff)
+
+
+def test_date_only_records_can_be_batched_with_timestamped_records(monkeypatch):
+    from screener import news_digest
+    monkeypatch.setattr(news_digest, "_gemini_digest_batch", lambda group, key: ({s: "Summary" for s, _ in group}, "OK"))
+    digests, statuses, _ = news_digest._gemini_digests({"AAA": [{"published_date": "2026-10-14"}],
+        "BBB": [{"published_at_utc": "2026-10-15T12:00:00+00:00"}]}, "fake")
+    assert set(digests) == {"AAA", "BBB"} and set(statuses.values()) == {"OK"}
+
+
 def test_transient_server_failure_retries_once_within_four_call_budget(monkeypatch):
     from types import SimpleNamespace
     import requests

@@ -1,0 +1,351 @@
+{
+  "arm": "sol_high",
+  "pass": 2,
+  "model": "gpt-6.1-sol",
+  "reasoning": "high",
+  "started_utc": "2026-10-17T07:48:04.266112Z",
+  "finished_utc": "2026-10-17T07:49:37.116608Z",
+  "elapsed_seconds": 92.850496,
+  "timing_status": "measured_wall_clock",
+  "timing_method": "Start clock captured by first action using date -u with nanoseconds; final file-write action captures UTC datetime and computes elapsed subtraction.",
+  "tool_counts": {
+    "search_queries": 11,
+    "page_opens": 11,
+    "plugin_calls": 0,
+    "tool_invocations": 8
+  },
+  "tool_count_method": "Manually maintained from executed research web request arrays and calls; page_opens includes failed opens and click. Local I/O/orchestration excluded.",
+  "actual_token_usage": null,
+  "actual_credits": null,
+  "rows": [
+    {
+      "ticker": "ALTI",
+      "news_status": "unverified",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://finance.yahoo.com/markets/stocks/articles/alti-global-takes-20m-loss-122616852.html"
+      ],
+      "notes": "Yahoo discovery article could not be fetched (429); original publisher and original publication date not established. Older quarterly-results leads do not fill the fixed window.",
+      "unverified_candidates": [],
+      "outside_primary_scope_candidates": [
+        {
+          "title": "AlTi Global Takes $20M Loss on External Manager",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/alti-global-takes-20m-loss-122616852.html",
+          "publisher": null,
+          "published_at": null,
+          "published_date": null,
+          "publication_precision": "unknown",
+          "publication_evidence": null,
+          "issuer_evidence": "Search lead names AlTi Global.",
+          "page_opened": false,
+          "verification_status": "unverified",
+          "source_scope": "discovery_only; possible independent reporting, not a retained issuer release"
+        }
+      ]
+    },
+    {
+      "ticker": "CGEN",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": "Alternative discovery query returned no relevant issuer publication lead; no universal absence claim.",
+      "unverified_candidates": [],
+      "outside_primary_scope_candidates": []
+    },
+    {
+      "ticker": "DIBS",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": "Alternative discovery query returned no relevant issuer publication lead; no universal absence claim.",
+      "unverified_candidates": [],
+      "outside_primary_scope_candidates": []
+    },
+    {
+      "ticker": "EOSE",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [],
+      "notes": "Alternative discovery query returned no relevant issuer publication lead; no universal absence claim.",
+      "unverified_candidates": [],
+      "outside_primary_scope_candidates": []
+    },
+    {
+      "ticker": "GRDN",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://finance.yahoo.com/quote/GRDN/news/"
+      ],
+      "notes": "Search results showed older quarterly results and analysis. Yahoo news listing open failed internally; no fixed-window original issuer candidate established.",
+      "unverified_candidates": [],
+      "outside_primary_scope_candidates": []
+    },
+    {
+      "ticker": "LCII",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://finance.yahoo.com/quote/LCII/latest-news/"
+      ],
+      "notes": "Discovery showed older merger/dividend/quarterly-result leads. Yahoo latest-news open failed internally; no fixed-window original issuer candidate established.",
+      "unverified_candidates": [],
+      "outside_primary_scope_candidates": []
+    },
+    {
+      "ticker": "MCRI",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://finance.yahoo.com/quote/MCRI/press-releases/"
+      ],
+      "notes": "MarketBeat search excerpt linked July issuer newswire releases, outside window; Yahoo press-release listing failed internally. No fixed-window primary candidate established.",
+      "unverified_candidates": [],
+      "outside_primary_scope_candidates": []
+    },
+    {
+      "ticker": "NAN",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://www.marketbeat.com/stocks/NYSE/NAN/news/",
+        "https://www.marketbeat.com/stocks/NYSE/NAN/"
+      ],
+      "notes": "Opened MarketBeat discovery page showed September or older headline dates. Advertisement and older fund/dividend leads excluded.",
+      "unverified_candidates": [],
+      "outside_primary_scope_candidates": []
+    },
+    {
+      "ticker": "NZF",
+      "news_status": "checked_no_result",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://www.marketbeat.com/stocks/NYSE/NZF/news/"
+      ],
+      "notes": "Opened MarketBeat discovery page showed older fund/dividend leads; no qualifying fixed-window original release established.",
+      "unverified_candidates": [],
+      "outside_primary_scope_candidates": []
+    },
+    {
+      "ticker": "PEB",
+      "news_status": "unverified",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://finance.yahoo.com/quote/PEB-PF/press-releases/"
+      ],
+      "notes": "Yahoo preferred-share listing included a company dividend-release title labelled only '3d ago'; open failed with 429. No original publication date verified. MarketWatch automated competitor-price mentions were not issuer releases.",
+      "unverified_candidates": [
+        {
+          "title": "Pebblebrook Hotel Trust Declares Dividends for Third Quarter 2026",
+          "url": "https://finance.yahoo.com/quote/PEB-PF/press-releases/",
+          "publisher": "Yahoo Finance discovery listing; Business Wire attribution in snippet",
+          "published_at": null,
+          "published_date": null,
+          "publication_precision": "unknown",
+          "publication_evidence": null,
+          "issuer_evidence": "Search lead names Pebblebrook Hotel Trust.",
+          "page_opened": false,
+          "verification_status": "unverified",
+          "source_scope": "discovery_only; original issuer publication not opened"
+        }
+      ],
+      "outside_primary_scope_candidates": []
+    },
+    {
+      "ticker": "VITL",
+      "news_status": "unverified",
+      "articles": [],
+      "earnings": {
+        "requested": false,
+        "status": "not_requested",
+        "confirmed_date": null,
+        "announcement_date": null,
+        "url": null,
+        "evidence": null
+      },
+      "checked_urls": [
+        "https://www.tmcnet.com/usubmit/2026/10/14/10463168.htm",
+        "https://finance.yahoo.com/quote/VITL/press-releases/",
+        "https://investors.vitalfarms.com/",
+        "https://investors.vitalfarms.com/overview/default.aspx",
+        "https://investors.vitalfarms.com/news/default.aspx"
+      ],
+      "notes": "MarketBeat discovery snippet dated campaign lead October 14, but original publisher/date not verified. TMCNet inaccessible, Yahoo 429, and opened issuer overview/news pages rendered no release entries. No publication clock fabricated.",
+      "unverified_candidates": [
+        {
+          "title": "Vital Farms Launches the \"Behind Every Carton\" Campaign to Show Consumers the Real Farms and Farmers Who Produce the Good Eggs Every Day",
+          "url": "https://www.tmcnet.com/usubmit/2026/10/14/10463168.htm",
+          "publisher": null,
+          "published_at": null,
+          "published_date": null,
+          "publication_precision": "unknown",
+          "publication_evidence": null,
+          "issuer_evidence": "MarketBeat discovery snippet names Vital Farms.",
+          "page_opened": false,
+          "verification_status": "unverified",
+          "source_scope": "discovery_only; original issuer/wire not opened",
+          "discovery_evidence": "MarketBeat search excerpt: October 14 at 4:42 PM; not original-date evidence."
+        }
+      ],
+      "outside_primary_scope_candidates": []
+    }
+  ],
+  "query_ledger": [
+    {
+      "ticker": "ALTI",
+      "purpose": "second_pass_news",
+      "q": "\"AlTi Global\" ALTI news October 2026",
+      "domains": [
+        "finance.yahoo.com",
+        "marketbeat.com",
+        "simplywall.st"
+      ]
+    },
+    {
+      "ticker": "CGEN",
+      "purpose": "second_pass_news",
+      "q": "\"Compugen\" CGEN news October 2026",
+      "domains": [
+        "finance.yahoo.com",
+        "marketbeat.com",
+        "simplywall.st"
+      ]
+    },
+    {
+      "ticker": "DIBS",
+      "purpose": "second_pass_news",
+      "q": "\"1stdibs\" DIBS news October 2026",
+      "domains": [
+        "finance.yahoo.com",
+        "marketbeat.com",
+        "simplywall.st"
+      ]
+    },
+    {
+      "ticker": "EOSE",
+      "purpose": "second_pass_news",
+      "q": "\"Eos Energy Enterprises\" EOSE October 2026 news site:finance.yahoo.com"
+    },
+    {
+      "ticker": "GRDN",
+      "purpose": "second_pass_news",
+      "q": "\"Guardian Pharmacy Services\" GRDN Yahoo Finance news"
+    },
+    {
+      "ticker": "LCII",
+      "purpose": "second_pass_news",
+      "q": "\"LCI Industries\" LCII Yahoo Finance news"
+    },
+    {
+      "ticker": "MCRI",
+      "purpose": "second_pass_news",
+      "q": "\"Monarch Casino & Resort\" MCRI Yahoo Finance news"
+    },
+    {
+      "ticker": "NAN",
+      "purpose": "second_pass_news",
+      "q": "\"Nuveen New York Quality Municipal Income Fund\" NAN Yahoo MarketBeat news"
+    },
+    {
+      "ticker": "NZF",
+      "purpose": "second_pass_news",
+      "q": "\"Nuveen Municipal Credit Income Fund\" NZF Yahoo MarketBeat news"
+    },
+    {
+      "ticker": "PEB",
+      "purpose": "second_pass_news",
+      "q": "\"Pebblebrook Hotel Trust\" PEB Yahoo Finance news"
+    },
+    {
+      "ticker": "VITL",
+      "purpose": "second_pass_news",
+      "q": "\"Vital Farms\" VITL Yahoo Finance news"
+    }
+  ],
+  "news_window": {
+    "start": "2026-10-12T00:00:00-04:00",
+    "end": "2026-10-15T23:59:59-04:00"
+  },
+  "scope": "Issuer IR/newsroom, SEC, original issuer-attributed newswire releases only. Independent reporting separately labelled outside primary scope. Yahoo/MarketBeat/SimplyWallSt are discovery only.",
+  "notes": "All 11 requested tickers received one alternative discovery query. No other arm file read. No research plugins. Candidate metadata without opened original/date evidence is labelled unverified and excluded from articles. Zero retained primary articles."
+}

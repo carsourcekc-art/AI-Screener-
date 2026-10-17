@@ -1,0 +1,16 @@
+{
+  "checked_at_utc": "2026-10-17T17:00:10.881255+00:00",
+  "tests": "40 passed, 1 unchanged five-year gate test deselected in partial local checkout",
+  "test_command": "PYTHONPATH=src:. python -m pytest tests/test_chatgpt_supplement.py tests/test_news_digest.py tests/test_research_extras.py -q -k 'not five_year_bootstrap'",
+  "rows": 500,
+  "original_columns": 292,
+  "full_updated_columns": 303,
+  "short_export_columns": 72,
+  "unchanged_ticker_order": true,
+  "unrelated_values_preserved": true,
+  "original_sha256": "7b535f58de912b8b8232027ffa87c561b6abbc94210180a7becd6bd2d040ebe6",
+  "exceptions": "Derived Populated Field Count refreshed only on supplemented rows.",
+  "gemini_live_test": "not run; new news marked pending until Gemini executes",
+  "short_export_original_units_and_formatting_preserved": true,
+  "short_export_changed_cells": 22
+}

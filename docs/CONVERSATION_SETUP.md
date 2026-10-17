@@ -17,8 +17,9 @@ actual results. Keep historical test failures as history, not current blockers.
 October 16 continuation: read [reliability and enrichment checkpoint](RELIABILITY_AND_ENRICHMENT_2026-10-16.md).
 Mike accepts roughly 1–2 hours for reliability. Research news now has 45 minutes,
 Gemini is connected to the 500-stock path, five-year downloads are enabled in
-research, and four-hour requests are batched. A short market report and bounded
-Luna-low web supplement are implemented, pending live coverage measurements.
+research, and four-hour requests are batched. A short market report is implemented, pending live coverage measurements.
+The October17 matched20 ChatGPT test is saved in CHATGPT_SUPPLEMENT_TEST_2026-10-17.md.
+ChatGPT handoff/import is implemented and the mistaken automatic GPT API is disabled.
 Bigdata is excluded. Complete weak-field review before the next full live run;
 do not restore scheduling yet. Use extended.csv for full data; the 72-column
 file is a compatibility subset of the same stocks.

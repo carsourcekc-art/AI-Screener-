@@ -1,4 +1,4 @@
-"""Small GPT web-search pilot; models discover candidates, publisher checks gate news."""
+"""Verified ChatGPT candidate imports; environment keys never enable API searches."""
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
@@ -132,7 +132,7 @@ def supplement(frame, cutoff, destination, cache_dir, *, max_tickers=5, model="g
     cache_dir.mkdir(parents=True, exist_ok=True)
     report = {"model": model, "reasoning": "low", "requests": 0, "web_search_calls": 0,
               "verified_articles": 0, "field_candidates_applied": 0, "rows": [], "market_headlines": [],
-              "status": "NO_OPENAI_KEY", "scope": "Small discovery supplement; numeric candidates remain research only"}
+              "status": "CHATGPT_HANDOFF_REQUIRED", "scope": "ChatGPT web/plugin findings require publisher verification; numeric candidates remain research only"}
     client = client or BoundedHttpClient(request_limit=40, deadline_seconds=390,
                                          min_interval_seconds=.5, max_body_bytes=2_000_000)
     manual = []
@@ -142,7 +142,24 @@ def supplement(frame, cutoff, destination, cache_dir, *, max_tickers=5, model="g
             manual = supplied.get("articles", [])[:30]
         else:
             report["manual_import_status"] = "SESSION_MISMATCH"
-    key = api_key if api_key is not None else os.getenv("OPENAI_API_KEY", "")
+    # Mike's supplement runs in ChatGPT using connected search/plugins. A key in
+    # the GitHub environment must never silently enable the mistaken API route.
+    # Explicit injection remains available for isolated legacy/offline tests.
+    key = api_key or ""
+    handoff_rows = []
+    for _, row in out.iterrows():
+        fields = [name for name in MISSING_FIELDS if _blank(row.get(name))]
+        if _blank(row.get("News Title")):
+            fields.insert(0, "News Title")
+        if fields:
+            handoff_rows.append({"ticker": str(row.get("Ticker", "")),
+                                 "company": str(row.get("Company", "")), "missing_fields": fields})
+    checkpoint(destination / "chatgpt_missing_fields.json", {
+        "target_session": cutoff.astimezone(ZoneInfo("America/New_York")).date().isoformat(),
+        "cutoff": cutoff.isoformat(), "rows": handoff_rows,
+        "workflow": "ChatGPT reviews web/plugin sources, verifies findings and saves a dated supplement in GitHub",
+        "automatic_gpt_api_enabled": False,
+    })
     discoverer = discoverer or discover
     verified_path = cache_dir / "verified_news.json"
     try:
@@ -189,7 +206,7 @@ def supplement(frame, cutoff, destination, cache_dir, *, max_tickers=5, model="g
             jobs.append((index, row.to_dict(), False))
     for index, row, market in jobs:
         symbol = str(row.get("Ticker", ""))
-        record = {"ticker": symbol, "status": "NO_OPENAI_KEY", "verified": 0, "rejections": []}
+        record = {"ticker": symbol, "status": "CHATGPT_HANDOFF_REQUIRED", "verified": 0, "rejections": []}
         articles = [item for item in manual if item.get("ticker") == symbol]
         if key:
             identity = hashlib.sha256((cutoff.isoformat() + symbol + model).encode()).hexdigest()
@@ -242,7 +259,7 @@ def supplement(frame, cutoff, destination, cache_dir, *, max_tickers=5, model="g
                     out[column] = out[column].astype(object)
                 out.at[index, column] = value
         report["rows"].append(record)
-        report["status"] = "ATTEMPTED" if report["requests"] else "VERIFIED_IMPORT" if manual else "NO_OPENAI_KEY"
+        report["status"] = "ATTEMPTED" if report["requests"] else "VERIFIED_IMPORT" if manual else "CHATGPT_HANDOFF_REQUIRED"
         checkpoint(destination / "web_supplement_report.json", report)
         if on_checkpoint:
             on_checkpoint(out)

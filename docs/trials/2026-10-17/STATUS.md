@@ -1,3 +1,3 @@
-# Saved checkpoint
+# Completed checkpoint
 
-Three independent 20-symbol model trials and source review completed. Raw candidates are NOT yet approved facts. Independent date/issuer verification and importer tests are in progress. Luna first-pass runtime was not measured; no actual model credits/token telemetry is available. All workflows remain manual-only. No fresh 500-stock run has been launched. Production must use ChatGPT handoff/import rather than automatic GPT API searches.
+Three matched20 model trials, matched11 second passes, source review and independent verification completed. Production GPT API search disabled by default. Reviewed9news+4earnings-event dates saved to a separate500row copy. All original tickers and unrelated values retained; compatibility export preserves units and formatting. 40 focused local tests passed. All12 workflows remain manual-only; no fresh500 live run launched. Read docs/CHATGPT_SUPPLEMENT_TEST_2026-10-17.md and docs/SCREENER_STATE.json before continuing. Actual model credit/token usage unavailable; Luna first-pass runtime not measured.

@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Hold automatic collection and code-triggered tests while screener fixes and intended ChatGPT sourcing are reviewed.",
+  "current_task": "Matched ChatGPT source/model trial completed and reviewed supplement saved. Next: one deliberate manual 500-stock live validation; keep automatic runs paused.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -23,14 +23,13 @@
   },
   "latest_output": "outputs/research/2026-10-15/38827008172/screener.csv",
   "running_job": null,
-  "last_real_progress_utc": "2026-10-16T05:17:00Z",
+  "last_real_progress_utc": "2026-10-17T07:53:57.003Z",
   "blocked": [
     "Repeated-session daily reliability remains unproven; schedule stays paused.",
-    "Optional GPT web pilot needs a configured GitHub OPENAI_API_KEY and API quota; key availability is not readable here.",
     "New code does not establish improved live field coverage; next 500-stock output must measure it."
   ],
-  "next_command": "When Mike resumes: finish ChatGPT web/plugin sourcing and disable the mistaken GPT API path, then a bounded 20-stock supplement test and one deliberate 500-stock comparison. Keep automatic triggers paused during development.",
-  "status": "AUTOMATIC_RUNS_PAUSED_TO_CONSERVE_GITHUB_MINUTES",
+  "next_command": "Read docs/CHATGPT_SUPPLEMENT_TEST_2026-10-17.md. Start exactly one manual research-screener.yml run with target500; inspect new output and exact-field counts. No workflow dispatch action is exposed by this connector. Keep all automatic triggers paused.",
+  "status": "CHATGPT_20_STOCK_TRIAL_COMPLETE_MANUAL_500_READY",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -51,6 +50,12 @@
       "github": "725 tests, 48 subtests and 8 frozen prompt files passed; all four verification workflows successful.",
       "live_collection": "Not started",
       "evidence": "docs/diagnostics/RELIABILITY_VALIDATION_2026-10-16.json"
+    },
+    "october17_validation": {
+      "focused_tests": "40 passed; 1 unchanged five-year gate test deselected in partial checkout",
+      "data_invariants": "500 rows/order and unrelated original values retained",
+      "gemini_live": "Pending; no Gemini API call made",
+      "full_github_suite": "Not rerun to conserve minutes"
     }
   },
   "attempted_tasks": [
@@ -219,13 +224,13 @@
       "incomplete/failed/not checked"
     ],
     "rollout": "Preserve working sources and partial statuses. Test new sources with measured request budgets, retain useful incomplete rows, and validate the broader approximately 500-ticker universe. Optional news gaps alone do not block saving data.",
-    "limits": "Longer local budget does not enlarge provider quotas. Small GPT API web pilot now connected in code; installed plugin sessions are not automatically callable from GitHub. Bigdata excluded.",
+    "limits": "Longer local budget does not enlarge provider quotas. ChatGPT web research runs in this conversation, not automatic GPT API. Source completeness unknown. Bigdata excluded.",
     "report": "docs/diagnostics/WEB_NEWS_SOURCE_REVIEW_2026-10-14.md"
   },
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-10-16T21:06:01.906Z",
+  "updated_utc": "2026-10-17T07:53:57.003Z",
   "latest_test_output": {
     "run_id": "38701607876",
     "rows": 22,
@@ -411,7 +416,9 @@
     "bigdata": "EXCLUDED_NONRESETTING_CREDITS",
     "gemini": "CONNECTED_RESEARCH_PATH_NOT_YET_LIVE_VERIFIED",
     "market_report": "CONNECTED_DAILY_AND_FIVE_SESSION_MOVES",
-    "new_full_live_run": false
+    "new_full_live_run": false,
+    "web_mode": "CHATGPT_HANDOFF_AND_REVIEWED_IMPORT",
+    "automatic_gpt_api_enabled": false
   },
   "latest_source_supplement_review": {
     "date": "2026-10-16",
@@ -494,8 +501,37 @@
   "intended_chatgpt_supplement": {
     "mode": "This ChatGPT conversation uses tested websites and connected plugins, verifies missing data and updates GitHub.",
     "model_policy": "Cheaper Luna/lower reasoning when equally effective; stronger models or reasoning when justified.",
-    "api_path_status": "Previously added in error; disable when source work resumes.",
+    "api_path_status": "DISABLED_BY_DEFAULT: environment OPENAI_API_KEY ignored and removed from research workflow; no production caller injects a key.",
     "bigdata": "EXCLUDED",
-    "implementation_status": "Planned, paused"
+    "implementation_status": "IMPLEMENTED_AND_20_SYMBOL_TESTED: handoff JSON, reviewed evidence importer and immutable updated500copy saved.",
+    "report": "docs/CHATGPT_SUPPLEMENT_TEST_2026-10-17.md"
+  },
+  "latest_chatgpt_trial": {
+    "date": "2026-10-17",
+    "baseline_run": "38827008172",
+    "tickers": 20,
+    "results_after_review": {
+      "luna_low": 9,
+      "luna_high": 6,
+      "sol_high": 2
+    },
+    "strict_primary_release_counts": {
+      "luna_low": 8,
+      "luna_high": 6,
+      "sol_high": 2
+    },
+    "second_pass_tickers": 11,
+    "second_pass_substantive_additions": 0,
+    "second_pass_marketing_only": true,
+    "news_added": 9,
+    "earnings_event_dates_added": 4,
+    "news_total_in_copy": 37,
+    "rows_preserved": 500,
+    "report": "docs/CHATGPT_SUPPLEMENT_TEST_2026-10-17.md",
+    "output": "outputs/research/chatgpt_supplement/2026-10-17/extended_chatgpt_reviewed.csv",
+    "exact_model_cost": null,
+    "financial_plugin_content_calls": 0,
+    "github_actions_launched": 0,
+    "new_full_live_run": false
   }
 }
