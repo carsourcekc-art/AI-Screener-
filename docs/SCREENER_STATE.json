@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Matched ChatGPT source/model trial completed and reviewed supplement saved. Next: one deliberate manual 500-stock live validation; keep automatic runs paused.",
+  "current_task": "Run 14 complete and reviewed. Five-year high/low export fix and bounded news-cap increases committed; next is one deliberate manual validation of these changes, with automatic schedules still paused.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -21,15 +21,16 @@
     "T5_news_budget_test_clock_fix": "e3823fd9703d0168132cfe4fd1e49c3c5fcb86b3",
     "T5_deadline_test_expectations": "2bdc6b6bba70cb8982916e72077f7dd6c0f3bdff"
   },
-  "latest_output": "outputs/research/2026-10-15/38827008172/screener.csv",
+  "latest_output": "outputs/research/2026-10-16/39106662123/screener.csv",
   "running_job": null,
   "last_real_progress_utc": "2026-10-17T07:53:57.003Z",
   "blocked": [
-    "Repeated-session daily reliability remains unproven; schedule stays paused.",
-    "New code does not establish improved live field coverage; next 500-stock output must measure it."
+    "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
+    "Two weekday full runs at the measured 58m54s runtime would use about 2,600 Actions minutes per month before overhead; morning/evening caching and refresh separation need testing before schedules are enabled.",
+    "Insider Transactions and Institutional Transactions were blank in the short export; no new tested fix was implemented for them."
   ],
-  "next_command": "Read docs/CHATGPT_SUPPLEMENT_TEST_2026-10-17.md. Start exactly one manual research-screener.yml run with target500; inspect new output and exact-field counts. No workflow dispatch action is exposed by this connector. Keep all automatic triggers paused.",
-  "status": "CHATGPT_20_STOCK_TRIAL_COMPLETE_MANUAL_500_READY",
+  "next_command": "Run one manual 500-ticker validation after the export/news-cap changes. Confirm 5-Year High and 5-Year Low populate, no lifetime high/low fields appear in published outputs, and compare news coverage to Run 14. Keep morning/evening schedules disabled until reuse/caching reduces runtime and the manual validation passes.",
+  "status": "RUN14_REVIEWED_POSTRUN_FIXES_READY_FOR_MANUAL_VALIDATION",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
