@@ -169,6 +169,12 @@ def main():
     if extras_output.exists():
         from screener.research import merge_useful
         retained = merge_useful(retained, pd.read_csv(extras_output, low_memory=False))
+    lifetime_fields = [
+        "All-Time High", "All-Time Low", "All-Time High Date", "All-Time Low Date",
+        "All-Time High/Low Period", "All-Time High/Low Source",
+        "From All-Time High %", "From All-Time Low %",
+    ]
+    retained = retained.drop(columns=lifetime_fields, errors="ignore")
     field_guide(retained).to_csv(output / "field_guide.csv", index=False)
     if not (output / "market_report.md").exists():
         (output / "market_report.md").write_text(render_market_report(retained, {}, session))
@@ -176,7 +182,7 @@ def main():
         if (cache / report_name).exists():
             shutil.copy2(cache / report_name, output / report_name)
     health["digest_status_counts"] = retained.get("Daily Digest AI Status", pd.Series(dtype=object)).value_counts(dropna=False).to_dict()
-    reference = json.loads((ROOT / "docs/reference/finviz_reference.json").read_text())
+    reference = json.loads((ROOT / "docs/reference/research_export_schema.json").read_text())
     exported = export_frame(retained, reference)
     immutable_csv(output / "extended.csv", retained)
     immutable_csv(output / "screener.csv", exported)
