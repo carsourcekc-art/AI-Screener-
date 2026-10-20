@@ -145,6 +145,8 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
             raise ValueError("Unknown or duplicate research work item")
         if entry.get("checked_at_utc") is not None:
             timestamp(entry["checked_at_utc"])
+        elif entry.get("observation_time_status") == "unknown_historical" and entry.get("saved_at_utc"):
+            timestamp(entry["saved_at_utc"])  # Save time is not a claimed observation time.
         elif entry["outcome"] in TERMINAL and not entry.get("audit_requires_retry"):
             raise ValueError("Terminal research attempt needs a real observation time")
         if entry["outcome"] in TERMINAL and not (entry.get("sources_checked") or entry.get("queries") or entry.get("reason")):
@@ -214,6 +216,8 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
         write_json(stage / "research_log.json", log)
         pending = pending_work()
         research_complete = not pending and plugins_tested and (continue_on_rejected or not full["rejected"])
+        historical_unknown = sum(entry.get("observation_time_status") == "unknown_historical"
+                                 for entry in attempts.values())
         result = {"version": 1, "run_id": contract["run_id"], "complete": False,
                   "status": "READY_TO_SAVE" if research_complete else "PARTIAL_CHATGPT_RESEARCH",
                   "research_complete": research_complete, "baseline_hashes": contract["baseline_hashes"],
@@ -221,7 +225,9 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
                   "earnings_dates_added": full["earnings_dates_added"], "fields_added": full["fields_added"],
                   "pending_fields": pending, "plugin_stage_tested": plugins_tested,
                   "plugin_checks": plugins, "rejected_evidence": full["rejected"],
-                  "warnings": ([str(len(full["rejected"])) + " evidence item(s) rejected and flagged; valid rows retained"] if full["rejected"] else []),
+                  "warnings": (([str(len(full["rejected"])) + " evidence item(s) rejected and flagged; valid rows retained"] if full["rejected"] else [])
+                               + ([str(historical_unknown) + " historical attempts have unknown observation times; saved times are not check times and per-call receipts were unavailable"] if historical_unknown else [])),
+                  "historical_observation_times_unknown": historical_unknown,
                   "digest_followup": digest_result,
                   "remaining_priority_gaps": sum(blank(row.get(field)) for row in read_csv(stage / "extended_chatgpt_reviewed.csv")[1] for field in FIELDS),
                   "remaining_gaps": sum(blank(row.get(field)) for row in read_csv(stage / "extended_chatgpt_reviewed.csv")[1] for field in read_csv(root / "extended.csv")[0]),
