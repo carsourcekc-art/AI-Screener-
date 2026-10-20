@@ -43,6 +43,30 @@
       },
       "consensus_url": "https://www.el-fondo.com/en/news/aeromexico-reports-third-quarter-results-on-monday",
       "consensus_as_of": "2026-10-17"
+    },
+    {
+      "ticker": "AMC",
+      "kind": "field_value",
+      "field": "LT Debt/Equity",
+      "unit": "ratio",
+      "url": "https://www.sec.gov/Archives/edgar/data/1411579/000141157926000059/amc-20260630x10q.htm",
+      "source_kind": "sec",
+      "issuer_evidence": "SEC Form 10-Q identifies AMC Entertainment Holdings, Inc.",
+      "publication_evidence": "SEC Form 10-Q for quarter ended June 30, 2026; filed July 23, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-07-23",
+      "reviewed": true,
+      "reviewed_by": "GPT-6 Luna; SEC filing opened and balance-sheet lines checked",
+      "checked_at_utc": "2026-10-20T19:00:00Z",
+      "as_of": "2026-06-30",
+      "period_end": "2026-06-30",
+      "currency": "USD millions",
+      "basis": "Long-term corporate borrowings divided by total stockholders' equity; negative equity is retained as reported.",
+      "definition_reference": "docs/FULL_RUN_PROCEDURE.md: LT Debt/Equity",
+      "inputs": {
+        "long_term_debt": 3702.7,
+        "stockholders_equity": -1452.7
+      }
     }
   ]
 }
