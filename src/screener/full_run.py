@@ -143,11 +143,19 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
         pair = (entry["ticker"], entry["field"])
         if pair not in required or pair in attempts:
             raise ValueError("Unknown or duplicate research work item")
-        timestamp(entry["checked_at_utc"])
+        if entry.get("checked_at_utc") is not None:
+            timestamp(entry["checked_at_utc"])
+        elif entry["outcome"] in TERMINAL and not entry.get("audit_requires_retry"):
+            raise ValueError("Terminal research attempt needs a real observation time")
         if entry["outcome"] in TERMINAL and not (entry.get("sources_checked") or entry.get("queries") or entry.get("reason")):
             raise ValueError("Research attempt needs an audit trail")
         attempts[pair] = entry
-    pending = sorted(pair for pair in required if pair not in attempts or attempts[pair]["outcome"] not in TERMINAL)
+    def pending_work():
+        return sorted(pair for pair in required if pair not in attempts
+                      or attempts[pair]["outcome"] not in TERMINAL
+                      or attempts[pair].get("audit_requires_retry") is True
+                      or attempts[pair].get("retry_required") is True)
+    pending = pending_work()
     plugins = log.get("plugin_checks", [])
     for check in plugins:
         if type(check.get("calls")) is not int or check["calls"] < 0 or not check.get("name") or not check.get("status"):
@@ -185,6 +193,8 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
                     raise ValueError("Verified research item did not pass reviewed import")
                 entry["previous_outcome"] = "verified"
                 entry["outcome"] = "source_error"
+                if not entry.get("retry_after_repair_completed"):
+                    entry["retry_required"] = True
                 entry["reason"] = (entry.get("reason", "") +
                     "; evidence was rejected by importer and flagged; remaining run continued").strip("; ")
         digest_tickers = digest_result.get("updated_tickers", [])
@@ -202,6 +212,7 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
                     writer.writerow([original, name, a.get(name, 0), b[name], len(after)])
         write_json(stage / "approved_evidence.json", evidence)
         write_json(stage / "research_log.json", log)
+        pending = pending_work()
         research_complete = not pending and plugins_tested and (continue_on_rejected or not full["rejected"])
         result = {"version": 1, "run_id": contract["run_id"], "complete": False,
                   "status": "READY_TO_SAVE" if research_complete else "PARTIAL_CHATGPT_RESEARCH",
@@ -215,6 +226,11 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
                   "remaining_priority_gaps": sum(blank(row.get(field)) for row in read_csv(stage / "extended_chatgpt_reviewed.csv")[1] for field in FIELDS),
                   "remaining_gaps": sum(blank(row.get(field)) for row in read_csv(stage / "extended_chatgpt_reviewed.csv")[1] for field in read_csv(root / "extended.csv")[0]),
                   "publication": "Commit all these files, fetch them at that commit, verify the manifest, then save the completion receipt."}
+        write_json(stage / "retry_queue.json", {
+            "run_id": contract["run_id"], "cutoff": contract["cutoff"],
+            "baseline_hashes": contract["baseline_hashes"],
+            "pending_fields": pending,
+            "policy": "Retry after a relevant repair once; keep useful outputs and report exhausted source failures as gaps."})
         write_json(stage / "full_run_status.json", result)
         write_json(stage / "manifest.json", {p.name: digest(p) for p in stage.iterdir() if p.is_file()})
         stage.rename(destination)
