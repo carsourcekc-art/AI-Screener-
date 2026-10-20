@@ -1,7 +1,9 @@
 """Bounded vendor discovery; every story still requires publisher verification."""
 from datetime import timedelta
+import math
 import os
 import re
+import time
 from urllib.parse import urlparse
 
 from .news_sources import _alias, _public_url, direct_issuer_title, publication_time
@@ -28,18 +30,26 @@ def company_query(rows):
 
 class KeyedNewsDiscovery:
     def __init__(self, rows, cutoff, client, *, env=None, request_caps=None,
-                 progress=None, checkpoint=None):
+                 progress=None, checkpoint=None, newsdata_interval_seconds=30.1,
+                 monotonic=None, sleep=None):
         self.rows, self.cutoff, self.client = rows, cutoff, client
         self.env = os.environ if env is None else env
         self.caps = request_caps or {'newsdata': 20, 'alpaca': 8}
+        interval = float(newsdata_interval_seconds)
+        if isinstance(newsdata_interval_seconds, bool) or not math.isfinite(interval) or interval < 30.1:
+            raise ValueError('NewsData spacing must be at least 30.1 seconds')
+        self.newsdata_interval_seconds = interval
+        self._monotonic = monotonic or time.monotonic
+        self._sleep = sleep or time.sleep
+        self._last_newsdata_request_at = None
         self.progress, self.checkpoint = progress, checkpoint
         self.report = {'scope': 'provider discovery only; original publisher verification required', 'providers': {}}
 
     def load(self):
         output = {'items': [], 'successes': [], 'failures': [], 'pending': 0}
         low = self.cutoff - timedelta(days=4)
-        for provider in ('newsdata', 'alpaca'):
-            record = self.report['providers'][provider] = {'status': 'credentials_missing', 'requests': 0, 'raw_records': 0, 'eligible_records': 0, 'http_statuses': []}
+        for provider in ('alpaca', 'newsdata'):
+            record = self.report['providers'][provider] = {'status': 'credentials_missing', 'requests': 0, 'raw_records': 0, 'eligible_records': 0, 'http_statuses': [], 'rate_limit_wait_seconds': 0.0}
             if provider == 'newsdata':
                 key = self.env.get('NEWSDATA_API_KEY') or self.env.get('newsdataio')
             else:
@@ -73,6 +83,21 @@ class KeyedNewsDiscovery:
                     params = {'symbols': ','.join(group), 'start': low.isoformat(), 'end': self.cutoff.isoformat(), 'limit': 50, 'include_content': 'false'}
                     headers = {'APCA-API-KEY-ID': key, 'APCA-API-SECRET-KEY': secret}
                     result_key = 'news'
+                if provider == 'newsdata':
+                    now = self._monotonic()
+                    wait = 0.0 if self._last_newsdata_request_at is None else max(
+                        0.0, self._last_newsdata_request_at + self.newsdata_interval_seconds - now
+                    )
+                    deadline = getattr(self.client, 'deadline', None)
+                    reserve = min(8.0, float(getattr(self.client, 'timeout', 8.0)))
+                    if deadline is not None and now + wait + reserve >= deadline:
+                        record['status'] = 'time_budget'
+                        output['pending'] += len(jobs) - index
+                        break
+                    if wait:
+                        self._sleep(wait)
+                        record['rate_limit_wait_seconds'] += wait
+                    self._last_newsdata_request_at = self._monotonic()
                 record['requests'] += 1
                 try:
                     response = self.client.get(url, params=params, headers=headers, timeout=8, allow_redirects=False)
