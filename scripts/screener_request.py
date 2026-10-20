@@ -20,12 +20,12 @@ def run(*args, **kwargs):
 
 
 def validate_request(path, data):
-    if not re.fullmatch(re.escape(PREFIX) + r"[A-Za-z0-9][A-Za-z0-9._-]{0,100}\.json", path):
+    if not re.fullmatch(re.escape(PREFIX) + r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}\.json", path):
         raise ValueError("Invalid request path")
     if data.get("enabled") is not True:
         raise ValueError("Request must explicitly set enabled=true")
     request_id = data.get("request_id", "")
-    if not isinstance(request_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,100}", request_id):
+    if not isinstance(request_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}", request_id):
         raise ValueError("Invalid request ID")
     if Path(path).stem != request_id:
         raise ValueError("Request ID must match its filename")
@@ -56,7 +56,7 @@ def validate_request(path, data):
 
 
 def digest(request):
-    return hashlib.sha256(json.dumps(request, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    return hashlib.sha256(json.dumps({k: v for k, v in request.items() if not k.startswith("_")}, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 def output(**values):
@@ -100,7 +100,19 @@ def prepare():
         prior = json.loads(previous.stdout)
         if prior.get("request_sha256") != digest(request):
             raise ValueError("A request ID cannot be reused with different settings")
-        skip = prior.get("status") in {"VERIFIED", "SELF_TEST_PASSED"}
+        skip = prior.get("status") in {"VERIFIED", "VERIFIED_PARTIAL", "SELF_TEST_PASSED"}
+        if prior.get("status") == "IMPORTED":
+            # The saved output already exists. Retry remote verification only.
+            request["_resume_commit"] = run("git", "log", "-1", "--format=%H",
+                                             "origin/main", "--", result_path,
+                                             capture_output=True).stdout.strip()
+        elif prior.get("status") == "FAILED":
+            checkpoint = request["source_directory"] + "/chatgpt/gemini_checkpoint.json"
+            saved = subprocess.run(["git", "show", "origin/main:" + checkpoint],
+                                   text=True, capture_output=True)
+            if saved.returncode == 0:
+                Path(checkpoint).parent.mkdir(parents=True, exist_ok=True)
+                Path(checkpoint).write_text(saved.stdout)
     PREPARED.write_text(json.dumps(request, indent=2) + "\n")
     output(action=request["action"], request_id=request["request_id"], run_id=request["run_id"],
            source_directory=request["source_directory"], output_directory=request.get("output_directory", ""),
@@ -113,6 +125,9 @@ def execute():
     if request["action"] == "self_test":
         write_result(request, "SELF_TEST_PASSED", source_collections=0, gemini_calls=0)
         print("Synthetic checks passed; no source collection or Gemini calls.")
+        return
+    if request.get("_resume_commit"):
+        print("Import already saved; retry committed-output verification only.")
         return
     for key in ("evidence_path", "research_log_path"):
         if not Path(request[key]).is_file():
@@ -132,6 +147,9 @@ def execute():
 
 def publish(receipt=False):
     request = json.loads(PREPARED.read_text())
+    if request.get("_resume_commit") and not receipt:
+        output(commit=request["_resume_commit"])
+        return
     paths = [RESULTS + request["request_id"] + ".json"]
     if receipt:
         paths += ["outputs/research/full_runs/" + request["run_id"] + ".json", "docs/SCREENER_STATE.json"]
@@ -161,7 +179,13 @@ def finalize():
     receipt = Path("outputs/research/full_runs/" + request["run_id"] + ".json")
     if not receipt.is_file():
         raise ValueError("No verified completion receipt")
-    write_result(request, "VERIFIED", receipt_path=str(receipt),
+    value = json.loads(receipt.read_text())
+    if (str(value.get("run_id")) != request["run_id"] or
+            value.get("request_id") != request["request_id"] or
+            value.get("output_directory") != request["output_directory"]):
+        raise ValueError("Completion receipt does not match this request")
+    status = "VERIFIED" if value.get("complete") is True else "VERIFIED_PARTIAL"
+    write_result(request, status, receipt_path=str(receipt),
                  output_directory=request["output_directory"], source_collections=0)
 
 
