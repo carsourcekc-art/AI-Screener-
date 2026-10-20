@@ -1,0 +1,89 @@
+{
+  "recorded_at_utc": "2026-10-20T19:47:00.861Z",
+  "run_id": "39392576802",
+  "purpose": "Parallel Luna low research with durable independent recovery; finish current run without source recollection",
+  "roles": {
+    "coordinator": 1,
+    "research_workers": 5,
+    "repair_engineer": 1,
+    "research_model": "gpt-6-luna",
+    "research_reasoning": "low",
+    "slots_required_for_full_parallelism": 7
+  },
+  "changes_saved": [
+    "five deterministic isolated research assignments and merge validation",
+    "request-file completion and source-start routes",
+    "automatic pinned GitHub file verification and receipt/state saving",
+    "Gemini syntax repair, five-row original/new retries, per-batch isolation and success cache",
+    "date-only financial evidence support with conservative comparisons",
+    "honest audit/retry gates and partial CSV preservation",
+    "source hold and duplicate protection",
+    "updated AGENTS, run prompt, procedures and recovery handoff"
+  ],
+  "research_audit": {
+    "source_rows_saved": 500,
+    "queued_tickers": 430,
+    "queued_fields": 813,
+    "recorded_terminal_fields": 813,
+    "independently_repaired_news_entries": 18,
+    "approved_candidates": 29,
+    "approved_news": 10,
+    "approved_earnings": 13,
+    "approved_financial": 6,
+    "approved_candidates_for_queued_fields": 26,
+    "deferred_original_candidates": 5,
+    "historical_times_unknown": 716,
+    "independent_whole_queue_search_certification": false,
+    "exact_credit_measurement_available": false,
+    "model_note": "Prior model claim unverified. Explicit Luna low worker performed fresh candidate rechecks and18 targeted repairs; Sol agents handled engineering/audit."
+  },
+  "checks": {
+    "json_structural_checks": {
+      "queue_tickers_430": true,
+      "queued_fields_813": true,
+      "exact_unique_attempt_coverage": true,
+      "verified_attempts_have_candidates": true,
+      "unique_candidate_keys": true,
+      "baseline_hashes_unchanged": true,
+      "cutoff_unchanged": true,
+      "only_supported_kinds": true,
+      "candidate_reviews_have_real_new_times": true,
+      "no_impossible_terminal_check_time_claim": true,
+      "no_blocked_candidate_approved": true,
+      "news_within_exact_window": true
+    },
+    "readback_verified": [
+      "audited evidence at460acb04",
+      "audited research log atf3848e73",
+      "agent code/docs exact readback reports"
+    ],
+    "python_test_execution": "NOT_RUN",
+    "latest_synthetic_github_run": "39484731640",
+    "latest_synthetic_result": "FAILED_BEFORE_FIRST_STEP",
+    "job_logs_available": false,
+    "error_annotations": 2,
+    "error_annotations_readable": false,
+    "failure_cause": "UNKNOWN; no assertion about billing, quota, storage or permissions",
+    "trigger_test": "CONNECTOR_COMMIT_CREATED_ACTUAL_ACTIONS_RUN"
+  },
+  "live_actions": {
+    "new_source_collections": 0,
+    "new_gemini_calls": 0,
+    "real_combined_import": 0,
+    "final_csvs_not_yet_generated": true
+  },
+  "schedules": {
+    "github_daily": "paused",
+    "chatgpt_morning": "paused_and_update_confirmed",
+    "chatgpt_evening": "paused_and_update_confirmed",
+    "one_time_recovery_task_id": "6ad7c4c419cc8191919c4004bfca66fe",
+    "one_time_recovery_schedule": "BEGIN:VEVENT\nDTSTART:20261020T204508Z\nEND:VEVENT"
+  },
+  "remaining": [
+    "Resolve or regain actual code execution, then run focused tests (a saved suite is not a pass)",
+    "Run completion-only import with optional Gemini; preserve valid outputs on failures",
+    "Fetch pinned committed output files, verify manifest/rows/coverage and save final receipt",
+    "Only later, after repeat proof and explicit user enablement, restore daily schedules"
+  ],
+  "readiness": "IMPLEMENTED_AND_SAVED_NOT_END_TO_END_PROVEN"
+}
