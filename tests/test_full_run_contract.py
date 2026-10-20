@@ -255,6 +255,46 @@ class DigestFollowupTests(unittest.TestCase):
             self.assertEqual(data[0]["Daily Digest AI Status"], "GEMINI_ERROR_429")
             self.assertEqual(data[1]["Daily Digest"], "Existing digest")
 
+    def test_saved_gemini_errors_are_selected_for_retry(self):
+        script = Path(__file__).resolve().parents[1] / "scripts/finish_full_screener_run.py"
+        spec = importlib.util.spec_from_file_location("finish_full_screener_run_retry", script)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        fake = types.ModuleType("screener.news_digest")
+        def add_digest(frame, **kwargs):
+            frame = frame.copy()
+            frame["Daily Digest"] = "Saved headline summary [AAA-1]."
+            frame["Daily Digest AI Status"] = "OK"
+            frame["News Evidence JSON"] = '[{"evidence_id":"AAA-1"}]'
+            return frame
+        fake.enrich_news_frame = add_digest
+        rows = [{"Ticker": "AAA", "Price": "7.000000", "News Title": "Older saved headline",
+                 "News URL": "https://example.test/a", "News Published At": "2026-10-18T15:00:00Z",
+                 "Daily Digest": "", "Daily Digest AI Status": "GEMINI_ERROR_503"}]
+        with tempfile.TemporaryDirectory() as td, patch.dict(sys.modules, {"screener.news_digest": fake}), patch.dict(os.environ, {"GEMINI_API_KEY": "offline-fixture"}):
+            stage = Path(td)
+            for name in ("extended_chatgpt_reviewed.csv", "screener_chatgpt_reviewed.csv"):
+                write_csv(stage / name, rows)
+            result = module.gemini_followup(stage, CUTOFF, set())
+            saved = read_csv(stage / "extended_chatgpt_reviewed.csv")[1][0]
+            self.assertEqual(result["retried_existing"], 1)
+            self.assertEqual(result["new_digests"], 1)
+            self.assertEqual(saved["Daily Digest AI Status"], "OK")
+            self.assertEqual(saved["Price"], "7.000000")
+
+    def test_rejected_evidence_is_flagged_without_stopping_valid_imports(self):
+        self.evidence["items"] = [story()]
+        self.evidence["items"][0]["published_at"] = "2026-10-16T12:00:00-04:00"
+        result = self.finish(continue_on_rejected=True)
+        self.assertTrue(result["research_complete"])
+        self.assertEqual(result["status"], "READY_TO_SAVE")
+        self.assertEqual(len(result["rejected_evidence"]), 1)
+        self.assertTrue(result["warnings"])
+        saved_log = json.loads((self.output / "research_log.json").read_text())
+        attempt = next(a for a in saved_log["attempts"] if a["field"] == "News Title")
+        self.assertEqual(attempt["previous_outcome"], "verified")
+        self.assertEqual(attempt["outcome"], "source_error")
+
 
 if __name__ == "__main__":
     unittest.main()
