@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Start one explicitly authorized source run through a dedicated request."""
 import argparse
+import base64
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -45,6 +46,17 @@ def digest(request):
 
 
 def ensure_no_unfinished_run(state):
+    # Holds can be stored by the coordinator anywhere in the shared state.
+    # Check recursively before considering whether an older run is complete.
+    pending = [state]
+    while pending:
+        value = pending.pop()
+        if isinstance(value, dict):
+            if value.get("user_hold"):
+                raise ValueError("Saved user hold prevents new collection")
+            pending.extend(value.values())
+        elif isinstance(value, list):
+            pending.extend(value)
     for active in (state.get("active_run"), state.get("full_run_process", {}).get("active_run")):
         if isinstance(active, dict):
             if active.get("user_hold"):
@@ -69,6 +81,17 @@ def api(method, endpoint, payload=None):
         raise RuntimeError("GitHub source-launch API HTTP " + str(exc.code)) from None
     except urllib.error.URLError:
         raise RuntimeError("GitHub source-launch API unavailable; delivery may be unknown") from None
+
+
+def read_current_state():
+    # Re-read main immediately before dispatch; prepare's snapshot can be stale.
+    value = api("GET", "contents/docs/SCREENER_STATE.json?ref=main")
+    if value.get("encoding") != "base64" or not isinstance(value.get("content"), str):
+        raise ValueError("Could not read the latest shared state")
+    state = json.loads(base64.b64decode(value["content"]).decode("utf-8"))
+    if not isinstance(state, dict):
+        raise ValueError("Latest shared state is invalid")
+    return state
 
 
 def find_run(request):
@@ -138,6 +161,7 @@ def dispatch():
     try:
         existing = find_run(request)
         if not existing and request["_new"]:
+            ensure_no_unfinished_run(read_current_state())
             # One POST only. Ambiguous delivery is never retried blindly.
             api("POST", "actions/workflows/" + WORKFLOW + "/dispatches",
                 {"ref": "main", "inputs": {"target": "500", "request_id": request["request_id"]}})
