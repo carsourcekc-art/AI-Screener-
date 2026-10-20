@@ -95,6 +95,54 @@
       "reviewed": true,
       "reviewed_by": "GPT-6 Luna; original issuer release opened and date/time checked",
       "checked_at_utc": "2026-10-20T19:10:00Z"
+    },
+    {
+      "ticker": "BELFB",
+      "kind": "field_value",
+      "field": "LT Debt/Equity",
+      "unit": "ratio",
+      "url": "https://www.sec.gov/Archives/edgar/data/729580/000143774926025619/belfa20260630_10q.htm",
+      "source_kind": "sec",
+      "issuer_evidence": "SEC Form 10-Q identifies Bel Fuse Inc. and Bel Fuse ticker classes BELFA/BELFB.",
+      "publication_evidence": "SEC filing date Aug 4, 2026; quarter ended June 30, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-08-04",
+      "reviewed": true,
+      "reviewed_by": "GPT-6 Luna; SEC filing opened and balance-sheet entries checked",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "as_of": "2026-06-30",
+      "period_end": "2026-06-30",
+      "currency": "USD thousands",
+      "basis": "Long-term debt divided by total shareholders' equity from the same quarter-end balance sheet.",
+      "definition_reference": "docs/FULL_RUN_PROCEDURE.md: LT Debt/Equity",
+      "inputs": {
+        "long_term_debt": 0,
+        "stockholders_equity": 909371
+      }
+    },
+    {
+      "ticker": "BRBR",
+      "kind": "field_value",
+      "field": "LT Debt/Equity",
+      "unit": "ratio",
+      "url": "https://www.sec.gov/Archives/edgar/data/1772016/000177201626000022/brbr-20260630.htm",
+      "source_kind": "sec",
+      "issuer_evidence": "SEC Form 10-Q identifies BellRing Brands, Inc.",
+      "publication_evidence": "SEC filing accepted Aug 4, 2026; quarter ended June 30, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-08-04",
+      "reviewed": true,
+      "reviewed_by": "GPT-6 Luna; SEC filing opened and balance-sheet entries checked",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "as_of": "2026-06-30",
+      "period_end": "2026-06-30",
+      "currency": "USD millions",
+      "basis": "Long-term debt divided by total stockholders' equity; the reported negative equity is retained.",
+      "definition_reference": "docs/FULL_RUN_PROCEDURE.md: LT Debt/Equity",
+      "inputs": {
+        "long_term_debt": 1135.3,
+        "stockholders_equity": -467.2
+      }
     }
   ]
 }
