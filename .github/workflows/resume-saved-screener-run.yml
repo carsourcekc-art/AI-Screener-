@@ -49,6 +49,7 @@ jobs:
           python -m py_compile scripts/screener_request.py scripts/finish_full_screener_run.py scripts/verify_committed_screener_run.py
           python -m unittest discover -s tests -p test_screener_request.py
           python -m unittest discover -s tests -p test_full_run_contract.py
+          python -m unittest discover -s tests -p test_evidence_dates.py
           python -m unittest discover -s tests -p test_gemini_resume.py
           python -m unittest discover -s tests -p test_parallel_research.py
           python -m unittest discover -s tests -p test_verify_committed_screener_run.py
