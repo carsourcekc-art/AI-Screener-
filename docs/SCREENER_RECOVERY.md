@@ -2,9 +2,9 @@
 Updated 2026-10-20T17:19:08.027Z. Read this with AGENTS.md, FULL_RUN_PROCEDURE.md and SCREENER_STATE.json.
 
 ## Current authorization
-Mike authorized repairs and synthetic tests only. Do not launch source collection,
-Gemini, imports on real data or bulk research until he switches to Luna low and
-asks to run. Run 39392576802 remains preserved for later resumption.
+Mike authorized resuming saved run 39392576802 on Luna low. The source data is
+already saved; do not recollect stocks. Continue the queued research and save
+checkpoints every 20 completed tickers. Keep daily schedules paused.
 
 ## Confirmed access
 - GitHub is connected as thedukeryan. Repository reads succeeded on October 20.
@@ -94,3 +94,17 @@ RELIABLE CONTINUATION RULES (2026-10-20)
   Synthetic offline tests in a test-only GitHub job are allowed.
 - Report code saved, tests passed, execution unavailable, and real-run completion
   separately. Never declare readiness while required checks remain unexecuted.
+
+
+## Latest resumed checkpoint — 2026-10-20
+- First 20 queued ticker rows were reconciled: 27/27 queued field attempts have
+  terminal outcomes. One valid in-window Aeroméxico item remains; six old
+  candidates were excluded and logged.
+- Evidence and research log were read back from GitHub after saving.
+- Actual Zacks plugin calls: 7. The Fly was called twice and returned restricted
+  access. Do not count restricted output as accepted research.
+- Second batch (ALRS through AVNT) has been started but is not complete.
+- Gemini and import/final verification have not run. The recovery workflow test
+  still fails before its first step, so do not report it as passing.
+- Current research log: outputs/research/2026-10-19/39392576802/chatgpt/research_log.json
+  at commit 6834ebf00cf1ba7e5d8495f234852e3e73c92453.
