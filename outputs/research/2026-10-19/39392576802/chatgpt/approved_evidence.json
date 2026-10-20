@@ -17,6 +17,32 @@
       "reviewed": true,
       "reviewed_by": "GPT-6 Luna Low; original issuer-wire release opened and checked",
       "checked_at_utc": "2026-10-20T16:20:00Z"
+    },
+    {
+      "ticker": "AERO",
+      "kind": "field_value",
+      "field": "Revenue Surprise %",
+      "url": "https://www.globenewswire.com/de/news-release/2026/10/19/3383928/0/en/aerom%C3%A9xico-reports-unaudited-third-quarter-2026-results.html",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "Grupo Aeroméxico issuer release reports Q3 2026 total revenue of USD 1.619 billion.",
+      "publication_evidence": "Issuer release published Oct 19, 2026 at 17:06 ET.",
+      "publication_precision": "timestamp",
+      "published_at": "2026-10-19T17:06:00-04:00",
+      "reviewed": true,
+      "reviewed_by": "GPT-6 Luna low; issuer release and pre-release estimate article checked",
+      "checked_at_utc": "2026-10-20T18:34:00Z",
+      "unit": "percentage_points",
+      "as_of": "2026-09-30",
+      "period_end": "2026-09-30",
+      "currency": "USD",
+      "basis": "Quarterly revenue versus pre-release analyst consensus; same quarter and currency.",
+      "definition_reference": "docs/LOCKED_FIELDS_2026-10-04.md",
+      "inputs": {
+        "actual_revenue": 1619,
+        "consensus_revenue": 1660
+      },
+      "consensus_url": "https://www.el-fondo.com/en/news/aeromexico-reports-third-quarter-results-on-monday",
+      "consensus_as_of": "2026-10-17T00:00:00Z"
     }
   ]
 }
