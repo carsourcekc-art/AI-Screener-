@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Required combined source/API + ChatGPT web/plugin + reviewed import + Gemini follow-up + GitHub read-back process implemented and offline-tested. Awaiting user confirmation to start one full 500-ticker run; no workflows started.",
+  "current_task": "Full 500-ticker source/API run #15 is active. After source outputs are saved, complete ChatGPT web/plugin research, reviewed import, Gemini digest, GitHub save/read-back and completion receipt.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -30,7 +30,7 @@
     "Insider Transactions and Institutional Transactions were blank in the short export; no new tested fix was implemented for them."
   ],
   "next_command": "Use docs/RUN_FULL_SCREENER.txt to start/resume one 500-ticker run. Complete mandatory ChatGPT web/plugin research, commit evidence/log, run the completion-only workflow, then verify final GitHub files and save the completion receipt. Do not stop at source-only results.",
-  "status": "FULL_RUN_PROCESS_IMPLEMENTED_OFFLINE_TESTED_AWAITING_USER_START",
+  "status": "FULL_RUN_ACTIVE_SOURCE_STAGE",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -231,7 +231,7 @@
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-10-20T08:04:36.945Z",
+  "updated_utc": "2026-10-20T08:17:22.203Z",
   "latest_test_output": {
     "run_id": "38701607876",
     "rows": 22,
@@ -566,7 +566,15 @@
     "procedure": "docs/FULL_RUN_PROCEDURE.md",
     "source_workflow": ".github/workflows/research-screener.yml",
     "completion_workflow": ".github/workflows/complete-research-run.yml",
-    "active_run": null,
+    "active_run": {
+      "run_id": "39392270873",
+      "workflow": "Research Screener Validation #15",
+      "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/39392270873",
+      "target": 500,
+      "phase": "checks_queued",
+      "started_local": "2026-10-20T03:16 America/Chicago",
+      "daily_schedule": "off"
+    },
     "latest_combined_output": null,
     "stages": [
       "GitHub sources and APIs",
@@ -586,7 +594,7 @@
       "LT Debt/Equity"
     ],
     "completion_receipt": "outputs/research/full_runs/RUN_ID.json",
-    "live_validation": "PENDING; no combined live run launched by setup",
+    "live_validation": "ACTIVE; source stage queued as run 39392270873; ChatGPT/plugin stage required after source files are saved.",
     "validation": "19 offline unit tests, Python compilation and manual-only workflow YAML passed",
     "evidence": "docs/diagnostics/FULL_RUN_SETUP_2026-10-20.json",
     "source_step_timeout_minutes": 145,
