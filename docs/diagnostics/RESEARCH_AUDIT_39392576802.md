@@ -51,3 +51,9 @@ Confirmed correction sources:
 6. In future runs, agents save separate batch files. One coordinator merges validated findings; an unavailable provider does not halt other workers.
 
 No exact credit cost, elapsed runtime or acceleration factor can be confirmed from the saved files. Five research workers may reduce elapsed time, but provider limits, coordination and merge work prevent promising a fivefold gain. This audit did not measure that.
+
+## Financial publication follow-up
+
+Recorded 2026-10-20T19:39:39.443Z, GPT-6.1 Sol audit. Existing debt/equity source dates cleared: AMC SEC filing July23; BelFuse SEC filing Aug4; BellRing SEC filing Aug4; Colliers issuer release July30; Calumet SEC filing Aug7. Each SEC index links the exact previously checked document and June30 reporting period. The companion map records original index URLs and displayed acceptance text without inventing a timezone.
+
+AERO's existing October17 ElFondo preview explicitly calls USD1.66bn Q3 revenue a consensus estimate; issuer actual revenue is USD1.619bn. This supports the saved method's pre-release secondary-consensus comparison. ElFondo labels the article automated market news and discloses no underlying revenue estimate vendor, contributor list or frozen raw forecasts. A Finnhub source label follows the EPS table and must not be asserted as the revenue consensus provider. Preserve that limitation; no direct estimates-API validation occurred.
