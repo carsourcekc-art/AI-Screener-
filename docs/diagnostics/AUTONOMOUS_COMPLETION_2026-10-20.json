@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-20",
+  "role": "GitHub completion engineer",
+  "repository": "thedukeryan/AI-Screener-",
+  "github_connection": "Read/write verified; not disconnected",
+  "launch_method": "A narrowly scoped enabled request-file commit triggers Resume Saved Screener Run; does not collect stocks",
+  "synthetic_run_id": "39484731640",
+  "synthetic_request_commit": "006ae9ff0bf796953a3ca87ad9217ea98e30a29f",
+  "synthetic_checks": [
+    {
+      "id": 118842073267,
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-10-20T19:35:18Z",
+      "completed_at": "2026-10-20T19:35:21Z",
+      "output": {
+        "title": null,
+        "summary": null,
+        "text": null,
+        "annotations_count": 2,
+        "annotations_url": "https://api.github.com/repos/thedukeryan/AI-Screener-/check-runs/118842073267/annotations"
+      }
+    }
+  ],
+  "execution_result": "Failed before any job step; no runner name and job log blob not found. New script/tests were not executed.",
+  "cause": "UNCONFIRMED: connector refuses check-run annotation endpoint; check output title/summary/text are null. Do not infer storage/billing/Gemini failure.",
+  "prior_runs": [
+    "39472341171",
+    "39474724464"
+  ],
+  "new_source_collections": 0,
+  "new_gemini_calls": 0,
+  "schedules_enabled": false,
+  "code_saved": [
+    "scripts/screener_request.py",
+    "tests/test_screener_request.py",
+    ".github/workflows/resume-saved-screener-run.yml"
+  ],
+  "repairs": [
+    "Explicit enabled=true and immutable request ID matched to filename",
+    "Exactly one changed request per launch; request commit pinned",
+    "Completion-only path validation excludes stock collection",
+    "Duplicate verified request skip; partial outputs marked VERIFIED_PARTIAL",
+    "Successful Gemini checkpoint preserved even when import fails",
+    "Saved IMPORTED request retries remote verification without repeating Gemini",
+    "Output commit pushed then fetched and hash-verified before receipt/state publication",
+    "Refresh shared state before final receipt; bounded three push attempts"
+  ],
+  "tests_added": 10,
+  "tests_executed": 0,
+  "readback_verified": false,
+  "latest_workflow_commit": "a4b7d039c70508fb6c1fb30855a86cd6f96c1e7b"
+}
