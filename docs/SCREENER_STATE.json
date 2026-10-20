@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Full 500-ticker source/API run #16 is active after preflight fixture repair. After source outputs are saved, complete ChatGPT web/plugin research, reviewed import, Gemini digest, GitHub save/read-back and completion receipt.",
+  "current_task": "Source run 39392576802 has saved 500 rows. Live research/retries/launches remain on hold until Mike confirms after switching to Luna low. Access and recovery findings are saved; do not repeat collection.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -29,8 +29,8 @@
     "Two weekday full runs at the measured 58m54s runtime would use about 2,600 Actions minutes per month before overhead; morning/evening caching and refresh separation need testing before schedules are enabled.",
     "Insider Transactions and Institutional Transactions were blank in the short export; no new tested fix was implemented for them."
   ],
-  "next_command": "Use docs/RUN_FULL_SCREENER.txt to start/resume one 500-ticker run. Complete mandatory ChatGPT web/plugin research, commit evidence/log, run the completion-only workflow, then verify final GitHub files and save the completion receipt. Do not stop at source-only results.",
-  "status": "FULL_RUN_ACTIVE_SOURCE_STAGE",
+  "next_command": "Read docs/SCREENER_RECOVERY.md. Respect the current hold. After Mike confirms, finish run 39392576802: test a job-launch route, repair completion-only Gemini retries, correct the existing 20-ticker checkpoint, finish the 430-ticker queue with saves every 20, import/summarize/save/read back and deliver CSVs. Keep schedules paused.",
+  "status": "AWAITING_USER_CONFIRMATION_TO_FINISH_SAVED_RUN",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -231,7 +231,7 @@
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-10-20T08:19:45.971Z",
+  "updated_utc": "2026-10-20T17:19:08.027Z",
   "latest_test_output": {
     "run_id": "38701607876",
     "rows": 22,
@@ -571,7 +571,7 @@
       "workflow": "Research Screener Validation #16",
       "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/39392576802",
       "target": 500,
-      "phase": "chatgpt_research_in_progress",
+      "phase": "awaiting_user_confirmation",
       "started_local": "2026-10-20T03:19 America/Chicago",
       "daily_schedule": "off",
       "prior_preflight_run": "39392270873",
@@ -586,8 +586,14 @@
         "evidence_path": "outputs/research/2026-10-19/39392576802/chatgpt/approved_evidence.json",
         "research_log_path": "outputs/research/2026-10-19/39392576802/chatgpt/research_log.json",
         "research_commit": "734e74b01c36020ffbfaf1301fecf6c1b3d151ca",
-        "gemini_retry_status": "blocked: no direct Gemini tool; completion workflow only new news",
-        "daily_schedule": "off"
+        "gemini_retry_status": "Implementation required: completion-only script must include existing eligible missing digests, not only new news. Existing Gemini secret runs inside GitHub; direct Gemini tool is unnecessary.",
+        "daily_schedule": "off",
+        "checkpoint_validation": "20-ticker checkpoint exists but evidence/log need correction; not 20 fully validated completions. Reconcile queue/log before advancing."
+      },
+      "source_collection_status": "SAVED_500_ROWS",
+      "user_hold": {
+        "scope": "No live collection, Gemini calls, bulk research, workflow launches or schedule changes until confirmation. Access investigation and recovery-document saves authorized.",
+        "recorded_utc": "2026-10-20T17:19:08.027Z"
       }
     },
     "latest_combined_output": null,
@@ -609,11 +615,34 @@
       "LT Debt/Equity"
     ],
     "completion_receipt": "outputs/research/full_runs/RUN_ID.json",
-    "live_validation": "ACTIVE; 500-ticker source stage #16 queued after fixing a missing schema fixture in checks; #15 failed before any live collection.",
+    "live_validation": "Source run 39392576802 saved; combined run not complete. Finishing held pending confirmation; see SCREENER_RECOVERY.md.",
     "validation": "19 offline unit tests, Python compilation and manual-only workflow YAML passed",
     "evidence": "docs/diagnostics/FULL_RUN_SETUP_2026-10-20.json",
     "source_step_timeout_minutes": 145,
     "source_job_timeout_minutes": 160,
-    "manual_only_workflows": 13
+    "manual_only_workflows": 13,
+    "recovery_document": "docs/SCREENER_RECOVERY.md",
+    "access_assessment": {
+      "checked_utc": "2026-10-20T17:19:08.027Z",
+      "github_connection": "CONNECTED_as_thedukeryan",
+      "app_permission": "Allow all actions",
+      "file_read": "verified",
+      "file_write": "verified recovery document and prompt updates",
+      "local_code_service": "unavailable in this conversation",
+      "browser_control": "not exposed in this conversation",
+      "workflow_dispatch_action": "not exposed in this conversation",
+      "preferred_fallback": "Proposed request-file push trigger for completion-only workflow; not implemented or tested",
+      "new_source_runs": 0,
+      "new_gemini_calls": 0,
+      "schedule_changes": 0
+    },
+    "recovery_checkpoint": {
+      "recorded_utc": "2026-10-20T17:19:08.027Z",
+      "document_commit": "2cc7390883f42e3e6ea2912494d99279a0882a54",
+      "source_run_id": "39392576802",
+      "new_research_tickers_this_assessment": 0,
+      "next_action": "Wait for user confirmation; do not treat this documentation update as approval to run.",
+      "save_policy": "Commit evidence/log after at most 20 tickers and before a planned handoff; verify saved bytes before advancing state. On resume reconcile committed outcomes with queue."
+    }
   }
 }
