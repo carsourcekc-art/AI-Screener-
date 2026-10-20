@@ -23,7 +23,7 @@
   },
   "latest_output": "outputs/research/2026-10-16/39106662123/screener.csv",
   "running_job": null,
-  "last_real_progress_utc": "2026-10-20T19:00:00Z",
+  "last_real_progress_utc": "2026-10-20T19:15:00Z",
   "blocked": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
     "Two weekday full runs at the measured 58m54s runtime would use about 2,600 Actions minutes per month before overhead; morning/evening caching and refresh separation need testing before schedules are enabled.",
@@ -585,10 +585,10 @@
         "batch_size": 20,
         "evidence_path": "outputs/research/2026-10-19/39392576802/chatgpt/approved_evidence.json",
         "research_log_path": "outputs/research/2026-10-19/39392576802/chatgpt/research_log.json",
-        "research_commit": "f873451b3662d7a4155d0ddd4f3d197fa43e5e86",
+        "research_commit": "e13f1ae4915e5040a1fc80cf3567166fe195054b",
         "gemini_retry_status": "Code change saved but runtime test job failed before first step; no Gemini call yet.",
         "daily_schedule": "off",
-        "checkpoint_validation": "40 tickers fully completed (55/55 fields terminal); first two 20-row batches complete. Next batch begins at AWF.",
+        "checkpoint_validation": "40 ticker rows complete (55/55 fields terminal). Batch 3 has 6/44 items terminal; row 41 remains active.",
         "plugin_calls_logged": {
           "zacks": 8,
           "the_fly": 2
@@ -651,17 +651,17 @@
       "schedule_changes": 0
     },
     "recovery_checkpoint": {
-      "recorded_utc": "2026-10-20T18:32:32.224Z",
+      "recorded_utc": "2026-10-20T19:15:00Z",
       "source_run_id": "39392576802",
-      "completed_queue_tickers": 20,
+      "completed_queue_tickers": 40,
       "total_queue_tickers": 430,
-      "next_ticker": "ALRS",
-      "batch2_status": "partial; do not advance count",
-      "research_commit": "6834ebf00cf1ba7e5d8495f234852e3e73c92453",
+      "next_ticker": "AWF",
+      "batch3_status": "partial: 6 of 44 queued items terminal",
+      "research_commit": "e13f1ae4915e5040a1fc80cf3567166fe195054b",
       "new_source_runs": 0,
       "new_gemini_calls": 0,
       "daily_schedules": "off",
-      "next_action": "Finish 20-row batch ALRS–AVNT, checkpoint; continue batches until all queue items terminal; then import, retry Gemini and verify final saved CSVs."
+      "next_action": "Resume batch 3 at AWF. Finish rows 41-60, then checkpoint and continue in groups of 20."
     }
   }
 }
