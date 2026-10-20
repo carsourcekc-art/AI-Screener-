@@ -50,6 +50,7 @@ class SourceLaunchTests(unittest.TestCase):
         value = dict(self.request(), _new=True)
         with mock.patch.object(module, "PREPARED", SimpleNamespace(read_text=lambda: json.dumps(value))), \
              mock.patch.object(module, "find_run", return_value=None), \
+             mock.patch.object(module, "read_current_state", return_value={}), \
              mock.patch.object(module, "api", side_effect=RuntimeError("Unknown delivery")) as api, \
              mock.patch.object(module, "write_result"):
             with self.assertRaises(RuntimeError):
@@ -76,6 +77,28 @@ class SourceLaunchTests(unittest.TestCase):
              mock.patch.object(module, "write_result"):
             with self.assertRaises(RuntimeError):
                 module.dispatch()
+            api.assert_not_called()
+
+    def test_top_level_and_nested_holds_block_source_collection(self):
+        for state in ({"user_hold": "Stop"},
+                      {"full_run_process": {"user_hold": True}},
+                      {"full_run_process": {"approval": {"user_hold": "Wait"}}},
+                      {"tasks": [{"current": {"user_hold": True}}]}):
+            with self.subTest(state=state), self.assertRaises(ValueError):
+                module.ensure_no_unfinished_run(state)
+        module.ensure_no_unfinished_run({"user_hold": None, "nested": [{"user_hold": False}]})
+
+    def test_hold_added_after_prepare_prevents_post(self):
+        value = dict(self.request(), _new=True)
+        with mock.patch.object(module, "PREPARED", SimpleNamespace(read_text=lambda: json.dumps(value))), \
+             mock.patch.object(module, "find_run", return_value=None), \
+             mock.patch.object(module, "read_current_state",
+                               return_value={"full_run_process": {"user_hold": "New hold"}}) as state, \
+             mock.patch.object(module, "api") as api, \
+             mock.patch.object(module, "write_result"):
+            with self.assertRaises(ValueError):
+                module.dispatch()
+            state.assert_called_once()
             api.assert_not_called()
 
 
