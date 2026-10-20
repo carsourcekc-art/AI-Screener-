@@ -357,9 +357,9 @@
     {
       "name": "Zacks Financial Data — get_real_time_news",
       "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
-      "calls": 3,
+      "calls": 7,
       "status": "success",
-      "reason": "Third actual call requested ABM, ACI, AERO, AGCO and ABVX. ABM/ACI/AGCO/AERO had returned content but dated after snapshot cutoff; ABVX no_data. No content imported because returned items failed the snapshot cutoff."
+      "reason": "Seven actual calls in this run. Calls for the first five queue symbols returned results outside cutoff or no data. Four subsequent calls covered queue tickers 21–40; returned post-cutoff items were not imported. Date-eligible content must be traced to original sources."
     },
     {
       "name": "The Fly Market Intelligence — search_news_articles",
@@ -443,6 +443,17 @@
       "date": "2026-10-15 04:32 ET",
       "status": "excluded_before_window",
       "reason": "Before Oct 15 23:59 ET cutoff."
+    }
+  ],
+  "batch_notes": [
+    {
+      "batch": 2,
+      "queue_rows": "ALRS–AVNT (20 ticker rows)",
+      "web_search": "Broad targeted news search executed; surfaced dated pre-window items for ASAN/ARRY/ARCB/ANGO/ARE and an Oct 15 AUNA lead; original dates must be verified before any acceptance.",
+      "zacks_calls": 4,
+      "the_fly_calls": 1,
+      "plugin_result": "The Fly returned restricted access; no restricted text imported.",
+      "state": "Research still in progress; do not count these 20 as complete."
     }
   ]
 }
