@@ -571,30 +571,27 @@
       "workflow": "Research Screener Validation #16",
       "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/39392576802",
       "target": 500,
-      "phase": "setup_repairs_saved_tests_blocked",
+      "phase": "chatgpt_research_in_progress",
       "started_local": "2026-10-20T03:19 America/Chicago",
       "daily_schedule": "off",
       "prior_preflight_run": "39392270873",
       "preflight_fix_commit": "f5f36467106496224ebc8523a75596ffaeef8051",
       "source_directory": "outputs/research/2026-10-19/39392576802",
       "chatgpt": {
-        "model": "GPT-6 Luna Work Mode, low reasoning effort",
+        "model": "GPT-6 Luna (current conversation model; low-cost bulk run)",
         "completed_ticker_count": 20,
         "total_queued_tickers": 430,
         "next_batch_start": 21,
         "batch_size": 20,
         "evidence_path": "outputs/research/2026-10-19/39392576802/chatgpt/approved_evidence.json",
         "research_log_path": "outputs/research/2026-10-19/39392576802/chatgpt/research_log.json",
-        "research_commit": "734e74b01c36020ffbfaf1301fecf6c1b3d151ca",
-        "gemini_retry_status": "Saved: all existing unsummarized headlines selected; small batches; missing key/explicit skip/adapter exceptions continue saving. Runtime tests blocked before first step.",
+        "research_commit": "d211ff130848f80e3ce89d8cba5ae2b140fce28d",
+        "gemini_retry_status": "Code change saved but runtime test job failed before first step; no Gemini call yet.",
         "daily_schedule": "off",
-        "checkpoint_validation": "20-ticker checkpoint exists but evidence/log need correction; not 20 fully validated completions. Reconcile queue/log before advancing."
+        "checkpoint_validation": "First 20 queue rows fully reconciled (27/27 field attempts); evidence/log read back. Second batch opened; incomplete."
       },
       "source_collection_status": "SAVED_500_ROWS",
-      "user_hold": {
-        "scope": "Setup repairs and synthetic tests only. No source collection, real research/imports or Gemini calls until Mike switches to Luna low and authorizes execution.",
-        "recorded_utc": "2026-10-20T18:26:47.995Z"
-      }
+      "user_hold": null
     },
     "latest_combined_output": null,
     "stages": [
@@ -615,7 +612,7 @@
       "LT Debt/Equity"
     ],
     "completion_receipt": "outputs/research/full_runs/RUN_ID.json",
-    "live_validation": "Not ready: setup code saved and read back; test-only job 39474724464 failed before first step. No real run launched.",
+    "live_validation": "Active: source collection already saved (500 rows). ChatGPT research resumed by user; first 20 queue tickers fully reconciled. No source recollection.",
     "validation": "Historical checks predate current repairs. Current repairs read back exactly but NOT executed.",
     "evidence": "docs/diagnostics/FULL_RUN_SETUP_2026-10-20.json",
     "source_step_timeout_minutes": 145,
@@ -637,21 +634,18 @@
       "schedule_changes": 0
     },
     "recovery_checkpoint": {
-      "recorded_utc": "2026-10-20T18:26:47.995Z",
+      "recorded_utc": "2026-10-20T18:31:58.440Z",
       "source_run_id": "39392576802",
-      "next_action": "Resolve test execution, run focused synthetic checks, then hand off for manual switch to Luna low. Do not run actual queue during setup.",
-      "save_policy": "Save evidence/log every 20 tickers; read back before advancing.",
-      "repair_commits": [
-        "cefcbe197e7bc646026455f977221370e564e4ad",
-        "b2e04dd86c6f86fd9d0d1e0544ebbda494aab4a6",
-        "b6b257d53304133fe8cc420a3a290f2d3b1ae00b"
-      ],
-      "test_run": "39474724464",
-      "test_result": "FAILED_BEFORE_FIRST_STEP",
-      "failure_reason": "Unknown; no job log exists and check annotations endpoint unavailable in connector.",
+      "completed_queue_tickers": 20,
+      "total_queue_tickers": 430,
+      "next_ticker": "ALRS",
+      "next_batch_number": 2,
+      "batch_status": "in_progress",
+      "research_commit": "d211ff130848f80e3ce89d8cba5ae2b140fce28d",
       "new_source_runs": 0,
       "new_gemini_calls": 0,
-      "new_research_tickers": 0
+      "daily_schedules": "off",
+      "next_action": "Continue remaining queued research in batches of 20; checkpoint evidence/log and update state after each batch. Run importer/Gemini/verification after research, with Gemini failure nonblocking."
     }
   }
 }
