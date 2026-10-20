@@ -23,14 +23,14 @@
   },
   "latest_output": "outputs/research/2026-10-16/39106662123/screener.csv",
   "running_job": null,
-  "last_real_progress_utc": "2026-10-21T01:05:00Z",
+  "last_real_progress_utc": "2026-10-21T01:30:00Z",
   "blocked": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
     "Two weekday full runs at the measured 58m54s runtime would use about 2,600 Actions minutes per month before overhead; morning/evening caching and refresh separation need testing before schedules are enabled.",
     "Insider Transactions and Institutional Transactions were blank in the short export; no new tested fix was implemented for them."
   ],
-  "next_command": "Continue saved queue from row 421, checkpoint every 20 rows. After all 430 ticker rows have terminal outcomes, run completion-only workflow, retry Gemini for new news, verify saved outputs and write completion receipt. Keep daily schedules off.",
-  "status": "CHATGPT_RESEARCH_IN_PROGRESS",
+  "next_command": "Run completion-only workflow using the saved approved evidence and research log. Retry Gemini for newly verified news, complete imports/summaries, save final combined files, fetch them back, verify the manifest, and write the completion receipt. Keep daily schedules off.",
+  "status": "CHATGPT_RESEARCH_COMPLETE",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -666,13 +666,13 @@
   },
   "active_run": {
     "run_id": "39392576802",
-    "phase": "chatgpt research",
-    "completed_tickers": 420,
+    "phase": "chatgpt research complete; import/Gemini/final verification pending",
+    "completed_tickers": 430,
     "total_tickers": 430,
-    "research_log_commit": "693cee050c5b2224a77da94037eab9c7a4ee0a55",
-    "approved_evidence_commit": "14525b7390980513b11ac54b8d528933514f55fe",
-    "completed_batches": 21,
-    "next_batch_start": 421,
+    "research_log_commit": "c081b77387119d0dcedc9bad5823532493505035",
+    "approved_evidence_commit": "897a169ed5944d67d215cc165a285d4774b6e18e",
+    "completed_batches": 22,
+    "next_batch_start": null,
     "source_runs_started": 0,
     "gemini_calls": 0
   }
