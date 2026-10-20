@@ -175,3 +175,26 @@ The local offline completion/import tests are recorded in
 docs/diagnostics/FULL_RUN_SETUP_2026-10-20.json. No source/API, plugin content,
 Gemini or GitHub Actions run is authorized by preparing these changes.
 The first live test of the whole combined procedure remains pending.
+
+
+RELIABLE CONTINUATION RULES (2026-10-20)
+- Bulk research must use Luna low. If the conversation is on another model,
+  finish setup only and ask Mike to switch manually before starting bulk work.
+- Gemini is optional for delivering researched CSVs. Retry saved missing
+  summaries in small batches. Missing key, server failure or unexpected adapter
+  error must leave an honest status and continue imports, saving and web/plugin work.
+  SCREENER_SKIP_GEMINI=true explicitly disables summary calls when necessary.
+- Reject/flag individual old, ambiguous or unsupported findings; continue with
+  accepted findings and preserve all useful ticker rows. Keep exact snapshot dates.
+- A GitHub job that fails before its first step is a separate execution problem,
+  not evidence of a Gemini error. Inspect its actual error message; do not guess
+  billing, storage, or connection failure from an empty runner field.
+- If GitHub execution is unavailable during an authorized run, continue independent
+  conversation web/plugin research and save checkpoints through the working file
+  connection. Never halt all research just because summaries cannot start.
+- Save after at most 20 tickers and before any planned handoff; resume from saved
+  queue/log and verify counts rather than trusting the previous chat.
+- During setup-only authorization, do not research the real queue or call Gemini.
+  Synthetic offline tests in a test-only GitHub job are allowed.
+- Report code saved, tests passed, execution unavailable, and real-run completion
+  separately. Never declare readiness while required checks remain unexecuted.
