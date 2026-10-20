@@ -61,7 +61,8 @@ class PublishedOutputVerificationTests(unittest.TestCase):
         result = self.verify()
         self.assertTrue(result["complete"])
         self.assertEqual(result["status"], "COMPLETE_WITH_GAPS")
-        self.assertEqual(result["queued_fields_verified"], 1)
+        self.assertEqual(result["queued_fields_total"], 1)
+        self.assertEqual(result["queued_fields_terminal"], 1)
         self.assertEqual(result["saved_commit"], self.commit)
 
     def test_remote_csv_corruption_is_rejected(self):
