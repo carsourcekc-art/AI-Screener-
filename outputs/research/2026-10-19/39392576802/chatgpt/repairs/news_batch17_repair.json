@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "run_id": "39392576802",
+  "repair_batch": "news_batch17",
+  "cutoff": "2026-10-19T23:59:59-04:00",
+  "news_window_start": "2026-10-15T23:59:59-04:00",
+  "checked_at_utc": "2026-10-20T19:36:31Z",
+  "checked_at_basis": "Web time tool turn192time0, UTC+00:00",
+  "scope_note": "Targeted discovery for 18 tickers only; did not use restricted TheFly, TipRanks, or Bigdata sources. Search results were opened on official issuer sites where a timely lead appeared. This does not claim exhaustive news coverage. Queue file path was not accessible by guessed chatgpt/queue.json; company identities are taken from search listings and official sources where available, so reconcile them against the queue before merging.",
+  "queries": [
+    {
+      "engine": "system2",
+      "query": "RTAC ticker Oct 15 2026 news RTAC"
+    },
+    {
+      "engine": "system2",
+      "query": "RTSN ticker Oct 15 2026 news RTSN"
+    },
+    {
+      "engine": "system2",
+      "query": "RUM ticker October 15 2026 news"
+    },
+    {
+      "engine": "system2",
+      "query": "RVII ticker October 15 2026 news"
+    },
+    {
+      "engine": "system2",
+      "query": "RVII \"October\" \"2026\" Robinhood Ventures Fund II news release Oct 15"
+    },
+    {
+      "engine": "system2",
+      "query": "RWAY news October 15 16 17 18 19 2026 Runway Growth"
+    },
+    {
+      "engine": "system2",
+      "query": "RWT news October 15 16 17 18 19 2026 Redwood Trust"
+    },
+    {
+      "engine": "system2",
+      "query": "RZAI news Oct 15-19 2026 ticker RZAI"
+    },
+    {
+      "engine": "system2",
+      "query": "RZLT news October 15 16 17 18 19 2026 Rezolute"
+    },
+    {
+      "engine": "system2",
+      "query": "SAFE news October 15 16 17 18 19 2026 Safehold"
+    },
+    {
+      "engine": "system2",
+      "query": "SAIA news October 15 16 17 18 19 2026 Saia"
+    },
+    {
+      "engine": "system2",
+      "query": "SANA news October 15 16 17 18 19 2026 Sana Biotechnology"
+    },
+    {
+      "engine": "system2",
+      "query": "SANM news October 15 16 17 18 19 2026 Sanmina"
+    },
+    {
+      "engine": "system2",
+      "query": "SCM news October 15 16 17 18 19 2026 Stellus Capital"
+    },
+    {
+      "engine": "system2",
+      "query": "SDRL news October 15 16 17 18 19 2026 Seadrill"
+    },
+    {
+      "engine": "system2",
+      "query": "SHAK news October 15 16 17 18 19 2026 Shake Shack"
+    },
+    {
+      "engine": "system2",
+      "query": "SHLS news October 15 16 17 18 19 2026 Shoals Technologies"
+    },
+    {
+      "engine": "system2",
+      "query": "SI news October 15 16 17 18 19 2026 Should be Solaria Infrastructure?"
+    },
+    {
+      "engine": "system2",
+      "query": "SIMO news October 15 16 17 18 19 2026 Silicon Motion"
+    },
+    {
+      "engine": "system1",
+      "query": "site:ir.sanmina.com/news/news-details/2026 Sanmina October 19 2026 third quarter fiscal 2026 results"
+    },
+    {
+      "engine": "system1",
+      "query": "site:ir.siliconmotion.com October 16 2026 annual dividend increase press release SIMO"
+    },
+    {
+      "engine": "system1",
+      "query": "site:stelluscapital.gcs-web.com October 14 2026 quarterly dividend SCM"
+    },
+    {
+      "engine": "system1",
+      "query": "site:ir.rozeai.com news October 15 2026 Roze AI RZAI"
+    }
+  ],
+  "attempts": [
+    {
+      "ticker": "RTAC",
+      "status": "checked_no_relevant_result",
+      "company_identity": "Renatus Tactical Acquisition Corp I (search listings identify ticker, public source link not issuer verified)",
+      "queries": [
+        "RTAC ticker Oct 15 2026 news RTAC"
+      ],
+      "evidence": [],
+      "note": "Search results primarily showed historical-price pages; no timely company news lead found. This is a bounded search result, not proof no news existed."
+    },
+    {
+      "ticker": "RTSN",
+      "status": "checked_no_relevant_result",
+      "company_identity": "Retension Pharmaceuticals, Inc.",
+      "queries": [
+        "RTSN ticker Oct 15 2026 news RTSN"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.marketbeat.com/stocks/NASDAQ/RTSN/",
+          "note": "MarketBeat page records only items dated Oct 14 and Oct 13 in shown headlines (lines 321-328); not primary and outside news window."
+        }
+      ],
+      "note": "No in-window release lead surfaced."
+    },
+    {
+      "ticker": "RUM",
+      "status": "checked_no_relevant_result",
+      "company_identity": "Ticker-company mapping needs queue reconciliation; search returned RUM Group / Rumble naming collision.",
+      "queries": [
+        "RUM ticker October 15 2026 news"
+      ],
+      "evidence": [],
+      "note": "Results were mostly historical/news archive pages; no eligible primary item found. Ticker identity unresolved."
+    },
+    {
+      "ticker": "RVII",
+      "status": "checked_no_relevant_result",
+      "company_identity": "Robinhood Ventures Fund II (official SEC result says NYSE: RVII)",
+      "queries": [
+        "RVII ticker October 15 2026 news"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2131040/000213104026000008/rvii-20260630.htm",
+          "note": "Search result confirms Robinhood Ventures Fund II / NYSE RVII but this is quarterly filing, not in-window news."
+        }
+      ],
+      "note": "No dated timely news release surfaced in targeted search; this does not establish that no news exists."
+    },
+    {
+      "ticker": "RWAY",
+      "status": "checked_no_relevant_result",
+      "company_identity": "Runway Growth Finance Corp. (Nasdaq: RWAY)",
+      "queries": [
+        "RWAY news October 15 16 17 18 19 2026 Runway Growth"
+      ],
+      "evidence": [
+        {
+          "url": "https://investors.runwaygrowth.com/news-events/news-releases",
+          "date": "2026-10-13",
+          "title": "Runway Growth Finance Corp. Provides Third Quarter 2026 Portfolio Update",
+          "note": "Official IR archive opened; most recent release was Oct 13, before window start (lines 9-18)."
+        }
+      ],
+      "note": "Only recent official release lead was Oct 13, outside the four-day window."
+    },
+    {
+      "ticker": "RWT",
+      "status": "checked_no_relevant_result",
+      "company_identity": "Redwood Trust, Inc. (NYSE: RWT)",
+      "queries": [
+        "RWT news October 15 16 17 18 19 2026 Redwood Trust"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.redwoodtrust.com/investor-relations/news-events",
+          "date": "2026-10-13T17:12:00-04:00",
+          "title": "Redwood Trust Announces Date of Third Quarter 2026 Financial Results Webcast and Conference Call",
+          "note": "Official IR page lists latest news Oct 13, 2026, before window start (lines 95-103)."
+        }
+      ]
+    },
+    {
+      "ticker": "RZAI",
+      "status": "checked_no_relevant_result",
+      "company_identity": "Roze AI (search listings identify ticker; issuer site not located)",
+      "queries": [
+        "RZAI news Oct 15-19 2026 ticker RZAI",
+        "site:ir.rozeai.com news October 15 2026 Roze AI RZAI"
+      ],
+      "evidence": [],
+      "note": "Search returned historical trading pages; no timely issuer news lead. Company identity is provisional."
+    },
+    {
+      "ticker": "RZLT",
+      "status": "checked_no_relevant_result",
+      "company_identity": "Rezolute, Inc. (Nasdaq: RZLT)",
+      "queries": [
+        "RZLT news October 15 16 17 18 19 2026 Rezolute"
+      ],
+      "evidence": [
+        {
+          "url": "https://ir.rezolutebio.com/news",
+          "note": "Official press-release archive opened; latest item Oct 14, 2026 4:05pm EDT, then Oct 5 (lines 63-68); outside window. Oct 14 release was enrollment update."
+        }
+      ],
+      "note": "No in-window official news identified."
+    },
+    {
+      "ticker": "SAFE",
+      "status": "checked_no_relevant_result",
+      "company_identity": "Safehold Inc. (NYSE: SAFE)",
+      "queries": [
+        "SAFE news October 15 16 17 18 19 2026 Safehold"
+      ],
+      "evidence": [
+        {
+          "url": "https://ir.safeholdinc.com/news-releases/news-release-details/safehold-declares-third-quarter-2026-common-stock-dividend",
+          "date": "2026-09-15",
+          "title": "Safehold Declares Third Quarter 2026 Common Stock Dividend",
+          "note": "Official release says dividend payable Oct 15; release itself was Sept 15 (lines 2-8), before window. Dividend payment date is not publication date."
+        }
+      ]
+    },
+    {
+      "ticker": "SAIA",
+      "status": "checked_no_relevant_result",
+      "company_identity": "Saia, Inc. (Nasdaq: SAIA)",
+      "queries": [
+        "SAIA news October 15 16 17 18 19 2026 Saia"
+      ],
+      "evidence": [
+        {
+          "url": "https://saia.gcs-web.com/news-releases/news-release-details/saia-announce-third-quarter-2026-results-october-29-2026",
+          "date": "2026-09-29",
+          "title": "Saia to Announce Third Quarter 2026 Results on October 29, 2026",
+          "note": "Official issuer page dated Sep 29, outside window (lines 6-11). Search also surfaced Oct 13 terminal news but not a press release lead."
+        }
+      ]
+    },
+    {
+      "ticker": "SANA",
+      "status": "checked_no_relevant_result",
+      "company_identity": "Sana Biotechnology, Inc. (Nasdaq: SANA)",
+      "queries": [
+        "SANA news October 15 16 17 18 19 2026 Sana Biotechnology"
+      ],
+      "evidence": [
+        {
+          "url": "https://ir.sana.com/news-releases/",
+          "note": "Official archive search result showed recent items from Sept and May 2026, not within window."
+        }
+      ],
+      "note": "No in-window item surfaced on targeted search."
+    },
+    {
+      "ticker": "SANM",
+      "status": "evidence_found",
+      "company_identity": "Sanmina Corporation (Nasdaq: SANM)",
+      "queries": [
+        "SANM news October 15 16 17 18 19 2026 Sanmina",
+        "site:ir.sanmina.com/news/news-details/2026 Sanmina October 19 2026 third quarter fiscal 2026 results"
+      ],
+      "evidence": [
+        {
+          "url": "https://ir.sanmina.com/news/news-details/2026/SANMINA-CORPORATION-INVITES-YOU-TO-JOIN-ITS-FOURTH-QUARTER-AND-FISCAL-YEAR-2026-EARNINGS-CONFERENCE-CALL/default.aspx",
+          "date": "2026-10-19",
+          "title": "Sanmina Corporation Invites You to Join Its Fourth Quarter and Fiscal Year 2026 Earnings Conference Call",
+          "note": "Official issuer page opened; dated Oct 19, identifies NASDAQ: SANM, schedules call Nov 9 at 5:00 PM ET (lines 56-65). This is real timely news; suitable replacement title."
+        }
+      ]
+    },
+    {
+      "ticker": "SCM",
+      "status": "source_error",
+      "company_identity": "Stellus Capital Investment Corporation (NYSE: SCM)",
+      "queries": [
+        "SCM news October 15 16 17 18 19 2026 Stellus Capital",
+        "site:stelluscapital.gcs-web.com October 14 2026 quarterly dividend SCM"
+      ],
+      "evidence": [
+        {
+          "url": "https://stelluscapital.gcs-web.com/",
+          "note": "Search result snippet identifies Oct 14, 2026 fourth-quarter dividend declaration (before news window); official site open failed. Date falls before window start."
+        }
+      ],
+      "note": "Primary result retrieval errored; no eligible in-window story established."
+    },
+    {
+      "ticker": "SDRL",
+      "status": "checked_no_relevant_result",
+      "company_identity": "Seadrill Limited (NYSE: SDRL)",
+      "queries": [
+        "SDRL news October 15 16 17 18 19 2026 Seadrill"
+      ],
+      "evidence": [
+        {
+          "url": "https://ir.seadrill.com/news/",
+          "note": "Official issuer news archive opened but content rendered empty beyond navigation. Search result listed latest release Oct 12, 2026 contract awards/extensions, before window."
+        }
+      ]
+    },
+    {
+      "ticker": "SHAK",
+      "status": "source_error",
+      "company_identity": "Shake Shack Inc. (NYSE: SHAK)",
+      "queries": [
+        "SHAK news October 15 16 17 18 19 2026 Shake Shack"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.marketbeat.com/stocks/NYSE/SHAK/news/",
+          "note": "Search surfaced Oct 19 institutional ownership filing coverage and Oct 17 secondary news; no primary item was opened or verified. Could be non-news filing/aggregation."
+        }
+      ],
+      "note": "Potential leads require original filing or issuer source."
+    },
+    {
+      "ticker": "SHLS",
+      "status": "evidence_found",
+      "company_identity": "Shoals Technologies Group, Inc. (Nasdaq: SHLS)",
+      "queries": [
+        "SHLS news October 15 16 17 18 19 2026 Shoals Technologies"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/10/19/3383269/0/en/shoals-technologies-group-inc-announces-third-quarter-2026-earnings-release-date-and-conference-call.html",
+          "date": "2026-10-19T07:00:00-04:00",
+          "title": "Shoals Technologies Group, Inc. Announces Third Quarter 2026 Earnings Release Date and Conference Call",
+          "note": "Original issuer-wire release opened; identifies Nasdaq: SHLS and schedules Q3 results Nov 4 pre-market/call 8:00 ET (lines 52-60). Timely eligible news."
+        }
+      ]
+    },
+    {
+      "ticker": "SI",
+      "status": "source_error",
+      "company_identity": "Unresolved: the queried SI symbol did not clearly identify the queue's issuer; search results instead included unrelated Solaria/SEI.",
+      "queries": [
+        "SI news October 15 16 17 18 19 2026 Should be Solaria Infrastructure?"
+      ],
+      "evidence": [],
+      "note": "Need queue issuer/company identity before a reliable ticker-specific search."
+    },
+    {
+      "ticker": "SIMO",
+      "status": "source_error",
+      "company_identity": "Silicon Motion Technology Corporation (NasdaqGS: SIMO)",
+      "queries": [
+        "SIMO news October 15 16 17 18 19 2026 Silicon Motion",
+        "site:ir.siliconmotion.com October 16 2026 annual dividend increase press release SIMO"
+      ],
+      "evidence": [
+        {
+          "url": "https://ir.siliconmotion.com/news-releases/news-release-details/silicon-motion-announces-annual-dividend-increase-1",
+          "date": "2026-10-16",
+          "title": "Silicon Motion Announces Annual Dividend Increase",
+          "note": "Search result from official issuer IR shows Oct 16 news, identifies SIMO, dividend increased to $2.30/ADS from $2.00. Open returned HTTP 403; facts/date from official search result only, not fully opened."
+        },
+        {
+          "url": "https://ir.siliconmotion.com/events/",
+          "note": "Official events page search result confirms upcoming Q3 earnings call Oct 29, but page is not a news release and its open was blocked."
+        }
+      ],
+      "note": "Strong timely official-source lead, but primary page not directly retrievable in open, so original claim not fully validated; keep source_error pending alternative official copy."
+    }
+  ]
+}
