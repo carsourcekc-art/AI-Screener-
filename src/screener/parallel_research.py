@@ -1,0 +1,189 @@
+"""Offline assignment and merge checks for independent ChatGPT research workers.
+
+This module never starts models, searches, APIs, workflows or schedules.
+"""
+from __future__ import annotations
+
+from copy import deepcopy
+from datetime import timedelta
+import hashlib
+import json
+
+from .chatgpt_supplement import reviewed_item, timestamp
+
+TERMINAL = {"verified", "checked_no_relevant_result", "source_error",
+            "unsupported_definition", "not_applicable"}
+META = ("cutoff", "news_window_start", "baseline_sha256",
+        "compatibility_baseline_sha256")
+
+
+def canonical_hash(value):
+    raw = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def evidence_pair(item):
+    kind = item.get("kind")
+    if kind == "news":
+        field = "News Title"
+    elif kind == "earnings_date":
+        field = "Earnings Date"
+    elif kind == "field_value":
+        field = item.get("field")
+    else:
+        raise ValueError("Unsupported evidence kind")
+    return item.get("ticker"), field
+
+
+def make_plan(queue, template, run_id, workers=5):
+    if type(workers) is not int or not 1 <= workers <= 5:
+        raise ValueError("Choose one to five research workers")
+    if not str(run_id).strip():
+        raise ValueError("A run ID is required")
+    if (queue.get("cutoff") != template.get("cutoff")
+            or queue.get("baseline_hashes", {}).get("extended.csv") != template.get("baseline_sha256")
+            or queue.get("baseline_hashes", {}).get("screener.csv") != template.get("compatibility_baseline_sha256")):
+        raise ValueError("Queue/template provenance mismatch")
+    end = timestamp(template["cutoff"])
+    if timestamp(template["news_window_start"]) != end - timedelta(days=4):
+        raise ValueError("Keep the original four-day news window")
+    rows, tickers = [], set()
+    for row in queue.get("rows", []):
+        ticker = row.get("ticker")
+        fields = row.get("missing_fields", [])
+        if not isinstance(ticker, str) or not ticker or ticker in tickers:
+            raise ValueError("Queue tickers must be unique and nonblank")
+        if not fields or len(set(fields)) != len(fields) or not all(isinstance(f, str) and f for f in fields):
+            raise ValueError("Each ticker needs unique nonblank fields")
+        tickers.add(ticker)
+        rows.append(deepcopy(row))
+    shards = [{"shard_id": f"batch-{index+1:02d}", "rows": rows[index::workers]}
+              for index in range(workers)]
+    core = {"version": 1, "run_id": str(run_id), "queue_digest": canonical_hash(queue),
+            "evidence_metadata": {name: template[name] for name in META},
+            "checkpoint_tickers": 20, "shards": shards}
+    return dict(core, plan_digest=canonical_hash(core))
+
+
+def _owners(plan):
+    core = {k: v for k, v in plan.items() if k != "plan_digest"}
+    if canonical_hash(core) != plan.get("plan_digest"):
+        raise ValueError("Plan changed after assignment")
+    owners, seen_shards = {}, set()
+    for shard in plan["shards"]:
+        sid = shard["shard_id"]
+        if sid in seen_shards:
+            raise ValueError("Duplicate shard")
+        seen_shards.add(sid)
+        for row in shard["rows"]:
+            for field in row["missing_fields"]:
+                pair = row["ticker"], field
+                if pair in owners:
+                    raise ValueError("Overlapping shard assignment")
+                owners[pair] = sid
+    return owners
+
+
+def merge_shards(plan, template, checkpoints):
+    """Merge partial work; never turn incomplete or rejected work into completion.
+
+    Supply only the latest committed checkpoint for each shard. Workers retain
+    previous raw notes in their own history; they write one latest attempt per
+    ticker/field. The importer remains the final authority for CSV acceptance.
+    """
+    owners = _owners(plan)
+    if {name: template.get(name) for name in META} != plan["evidence_metadata"]:
+        raise ValueError("Evidence metadata changed")
+    merged, items, plugin_checks, models = {}, [], [], {}
+    rejected, seen_shards = [], set()
+    cutoff = timestamp(template["cutoff"])
+    start = timestamp(template["news_window_start"])
+    for checkpoint in checkpoints:
+        sid = checkpoint.get("shard_id")
+        if sid not in {s["shard_id"] for s in plan["shards"]} or sid in seen_shards:
+            raise ValueError("Unknown or duplicate checkpoint shard")
+        seen_shards.add(sid)
+        if (checkpoint.get("run_id") != plan["run_id"]
+                or checkpoint.get("plan_digest") != plan["plan_digest"]):
+            raise ValueError("Checkpoint belongs to another plan/run")
+        if type(checkpoint.get("revision")) is not int or checkpoint["revision"] < 1:
+            raise ValueError("Checkpoint needs a positive revision")
+        models[sid] = checkpoint.get("model") or "unknown"
+        for entry in checkpoint.get("attempts", []):
+            pair = entry.get("ticker"), entry.get("field")
+            if owners.get(pair) != sid or pair in merged:
+                raise ValueError("Unknown, foreign or duplicate field attempt")
+            timestamp(entry.get("checked_at_utc"))
+            outcome = entry.get("outcome")
+            if not isinstance(outcome, str) or not outcome:
+                raise ValueError("Attempt needs an outcome")
+            if outcome in TERMINAL and not str(entry.get("reason") or "").strip():
+                raise ValueError("Terminal attempts need a reason")
+            if outcome == "checked_no_relevant_result" and not (
+                    entry.get("queries") or entry.get("sources_checked")):
+                raise ValueError("No-result needs an actual search/source trail")
+            merged[pair] = deepcopy(entry)
+        accepted_local = set()
+        for item in checkpoint.get("items", []):
+            pair = evidence_pair(item)
+            if owners.get(pair) != sid:
+                raise ValueError("Foreign evidence ticker/field")
+            try:
+                reviewed_item(item, cutoff, start)
+            except (ValueError, TypeError, KeyError, OverflowError) as exc:
+                rejected.append({"ticker": pair[0], "field": pair[1],
+                                 "shard_id": sid, "reason": str(exc),
+                                 "url": item.get("url", "")})
+                continue
+            # A shard must resolve competing candidates itself, before merging.
+            if pair in accepted_local:
+                raise ValueError("Multiple accepted candidates for one field")
+            accepted_local.add(pair)
+            items.append(deepcopy(item))
+        for check in checkpoint.get("plugin_checks", []):
+            if (type(check.get("calls")) is not int or check["calls"] < 0
+                    or not check.get("name") or not check.get("status")):
+                raise ValueError("Plugin checks need actual name/status/call count")
+            plugin_checks.append(dict(deepcopy(check), shard_id=sid))
+    supported = {evidence_pair(item) for item in items}
+    retry = []
+    for pair, entry in merged.items():
+        if entry["outcome"] == "verified" and pair not in supported:
+            entry["previous_outcome"] = "verified"
+            entry["outcome"] = "source_error"
+            entry["reason"] += "; reviewed evidence absent or rejected; repair required"
+            retry.append({"ticker": pair[0], "field": pair[1],
+                          "shard_id": owners[pair], "reason": "evidence_not_accepted"})
+    pending = [{"ticker": pair[0], "field": pair[1], "shard_id": owner}
+               for pair, owner in sorted(owners.items())
+               if pair not in merged or merged[pair]["outcome"] not in TERMINAL]
+    errors = [{"ticker": pair[0], "field": pair[1], "shard_id": owners[pair],
+               "reason": "source_error"}
+              for pair, entry in sorted(merged.items()) if entry["outcome"] == "source_error"]
+    # Source errors remain explicit; they are retry candidates after repair,
+    # not instructions for endless repeated calls against an unchanged failure.
+    report = {"run_id": plan["run_id"], "plan_digest": plan["plan_digest"],
+              "expected_tickers": sum(len(s["rows"]) for s in plan["shards"]),
+              "expected_fields": len(owners), "logged_fields": len(merged),
+              "pending_fields": pending, "rejected_evidence": rejected,
+              "retry_candidates": retry + [x for x in errors
+                  if (x["ticker"], x["field"]) not in {(r["ticker"], r["field"]) for r in retry}],
+              "missing_shards": [s["shard_id"] for s in plan["shards"]
+                                 if s["shard_id"] not in seen_shards],
+              "plugin_calls": sum(x["calls"] for x in plugin_checks),
+              "ready_for_import": not pending,
+              "verified_import": False, "complete": False}
+    log = {"run_id": plan["run_id"], "baseline_sha256": template["baseline_sha256"],
+           "model": models, "attempts": [merged[k] for k in sorted(merged)],
+           "plugin_checks": plugin_checks}
+    evidence = dict(deepcopy(template), items=items)
+    return {"research_log": log, "evidence": evidence, "report": report}
+
+
+def repaired_retry_plan(report, repaired_pairs, already_retried=()):
+    """Requeue a failed field once only after its actual failure is repaired."""
+    repaired = {tuple(x) for x in repaired_pairs}
+    retried = {tuple(x) for x in already_retried}
+    return [deepcopy(item) for item in report["retry_candidates"]
+            if (item["ticker"], item["field"]) in repaired
+            and (item["ticker"], item["field"]) not in retried]
