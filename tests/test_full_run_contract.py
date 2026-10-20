@@ -179,6 +179,50 @@ class FullRunTests(unittest.TestCase):
             verify_saved(self.output, "a" * 40)
 
 
+    def test_rejected_evidence_is_flagged_without_stopping_valid_imports(self):
+        self.evidence["items"] = [story()]
+        self.evidence["items"][0]["published_at"] = "2026-10-16T12:00:00-04:00"
+        result = self.finish(continue_on_rejected=True)
+        self.assertTrue(result["research_complete"])
+        self.assertEqual(result["status"], "READY_TO_SAVE")
+        self.assertEqual(len(result["rejected_evidence"]), 1)
+        self.assertTrue(result["warnings"])
+        saved_log = json.loads((self.output / "research_log.json").read_text())
+        attempt = next(a for a in saved_log["attempts"] if a["field"] == "News Title")
+        self.assertEqual(attempt["previous_outcome"], "verified")
+        self.assertEqual(attempt["outcome"], "source_error")
+
+
+    def test_digest_exception_rolls_back_partial_changes_and_saves(self):
+        def broken(stage, cutoff, symbols):
+            (stage / "extended_chatgpt_reviewed.csv").write_text("partial")
+            raise RuntimeError("offline simulated failure")
+        result = self.finish(digest_enricher=broken)
+        self.assertTrue(result["research_complete"])
+        self.assertTrue(result["digest_followup"]["continued_without_gemini"])
+        self.assertEqual(len(read_csv(self.output / "extended_chatgpt_reviewed.csv")[1]), 2)
+
+    def test_existing_failed_digest_status_can_update(self):
+        self.rows[1]["Daily Digest"] = ""
+        self.rows[1]["Daily Digest AI Status"] = "GEMINI_ERROR_503"
+        write_csv(self.root / "extended.csv", self.rows)
+        write_csv(self.root / "screener.csv", self.rows)
+        (self.root / "full_run_status.json").unlink()
+        self.contract = prepare(self.root, CUTOFF)
+        self.evidence = json.loads((self.root / "chatgpt_evidence_template.json").read_text())
+        self.evidence["items"] = [story(), story("earnings_date")]
+        self.log["baseline_sha256"] = self.contract["baseline_hashes"]["extended.csv"]
+        def recovered(stage, cutoff, symbols):
+            for name in ("extended_chatgpt_reviewed.csv", "screener_chatgpt_reviewed.csv"):
+                path = stage / name
+                _, rows = read_csv(path)
+                rows[1]["Daily Digest"] = "Saved summary [BBB-1]."
+                rows[1]["Daily Digest AI Status"] = "OK"
+                write_csv(path, rows)
+            return {"status": "OK", "updated_tickers": ["BBB"]}
+        self.assertTrue(self.finish(digest_enricher=recovered)["research_complete"])
+
+
 class FinancialEvidenceTests(unittest.TestCase):
     def evidence(self, field, inputs, **kwargs):
         item = story("field_value")
@@ -282,18 +326,6 @@ class DigestFollowupTests(unittest.TestCase):
             self.assertEqual(saved["Daily Digest AI Status"], "OK")
             self.assertEqual(saved["Price"], "7.000000")
 
-    def test_rejected_evidence_is_flagged_without_stopping_valid_imports(self):
-        self.evidence["items"] = [story()]
-        self.evidence["items"][0]["published_at"] = "2026-10-16T12:00:00-04:00"
-        result = self.finish(continue_on_rejected=True)
-        self.assertTrue(result["research_complete"])
-        self.assertEqual(result["status"], "READY_TO_SAVE")
-        self.assertEqual(len(result["rejected_evidence"]), 1)
-        self.assertTrue(result["warnings"])
-        saved_log = json.loads((self.output / "research_log.json").read_text())
-        attempt = next(a for a in saved_log["attempts"] if a["field"] == "News Title")
-        self.assertEqual(attempt["previous_outcome"], "verified")
-        self.assertEqual(attempt["outcome"], "source_error")
 
 
 if __name__ == "__main__":
