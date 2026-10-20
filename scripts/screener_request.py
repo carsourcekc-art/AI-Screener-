@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Validated, resumable completion requests. This module never collects stocks."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+PREFIX = "outputs/research/requests/"
+RESULTS = PREFIX + "results/"
+PREPARED = Path(".screener-request.json")
+
+
+def run(*args, **kwargs):
+    return subprocess.run(args, check=True, text=True, **kwargs)
+
+
+def validate_request(path, data):
+    if not re.fullmatch(re.escape(PREFIX) + r"[A-Za-z0-9][A-Za-z0-9._-]{0,100}\.json", path):
+        raise ValueError("Invalid request path")
+    if data.get("enabled") is not True:
+        raise ValueError("Request must explicitly set enabled=true")
+    request_id = data.get("request_id", "")
+    if not isinstance(request_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,100}", request_id):
+        raise ValueError("Invalid request ID")
+    if Path(path).stem != request_id:
+        raise ValueError("Request ID must match its filename")
+    action = data.get("action")
+    if action not in {"self_test", "finish"}:
+        raise ValueError("Unsupported action")
+    run_id = str(data.get("run_id", ""))
+    source = str(data.get("source_directory", ""))
+    if not re.fullmatch(r"[0-9]{8,16}", run_id):
+        raise ValueError("Invalid run ID")
+    if not re.fullmatch(r"outputs/research/[0-9]{4}-[0-9]{2}-[0-9]{2}/" + run_id, source):
+        raise ValueError("Source directory must match run ID")
+    result = dict(enabled=True, request_id=request_id, action=action, run_id=run_id, source_directory=source)
+    if action == "finish":
+        for key, suffix in (("evidence_path", "approved_evidence.json"), ("research_log_path", "research_log.json")):
+            expected = source + "/chatgpt/" + suffix
+            if data.get(key) != expected:
+                raise ValueError("Evidence and log must belong to this source run")
+            result[key] = expected
+        output = str(data.get("output_directory", ""))
+        if not re.fullmatch(re.escape(source) + r"/chatgpt/reviewed-[0-9]{3}", output):
+            raise ValueError("Output must be reviewed-NNN under this run")
+        result["output_directory"] = output
+        result["skip_gemini"] = data.get("skip_gemini", False)
+        if not isinstance(result["skip_gemini"], bool):
+            raise ValueError("skip_gemini must be boolean")
+    return result
+
+
+def digest(request):
+    return hashlib.sha256(json.dumps(request, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def output(**values):
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a") as handle:
+            for key, value in values.items():
+                handle.write(f"{key}={str(value).lower() if isinstance(value, bool) else value}\n")
+
+
+def write_result(request, status, **extra):
+    path = Path(RESULTS + request["request_id"] + ".json")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = dict(request_id=request["request_id"], run_id=request["run_id"],
+                   request_sha256=digest(request), status=status,
+                   workflow_run_id=os.environ.get("GITHUB_RUN_ID"),
+                   updated_utc=datetime.now(timezone.utc).isoformat(), **extra)
+    path.write_text(json.dumps(payload, indent=2) + "\n")
+    return path
+
+
+def prepare():
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        path = os.environ.get("REQUEST_PATH_INPUT", "")
+    else:
+        sha = os.environ.get("GITHUB_SHA", "")
+        if not re.fullmatch(r"[0-9a-f]{40}", sha):
+            raise ValueError("Missing event commit")
+        changed = run("git", "diff-tree", "--no-commit-id", "--name-only", "-r", sha,
+                      capture_output=True).stdout.splitlines()
+        paths = [p for p in changed if re.fullmatch(re.escape(PREFIX) + r"[^/]+\.json", p)]
+        if len(paths) != 1:
+            raise ValueError("Exactly one request file must change in a request commit")
+        path = paths[0]
+    request = validate_request(path, json.loads(Path(path).read_text()))
+    result_path = RESULTS + request["request_id"] + ".json"
+    run("git", "fetch", "--quiet", "origin", "main")
+    previous = subprocess.run(["git", "show", "origin/main:" + result_path], text=True, capture_output=True)
+    skip = False
+    if previous.returncode == 0:
+        prior = json.loads(previous.stdout)
+        if prior.get("request_sha256") != digest(request):
+            raise ValueError("A request ID cannot be reused with different settings")
+        skip = prior.get("status") in {"VERIFIED", "SELF_TEST_PASSED"}
+    PREPARED.write_text(json.dumps(request, indent=2) + "\n")
+    output(action=request["action"], request_id=request["request_id"], run_id=request["run_id"],
+           source_directory=request["source_directory"], output_directory=request.get("output_directory", ""),
+           result_path=result_path, skip=skip)
+    print("Validated request", request["request_id"], "(already complete)" if skip else "")
+
+
+def execute():
+    request = json.loads(PREPARED.read_text())
+    if request["action"] == "self_test":
+        write_result(request, "SELF_TEST_PASSED", source_collections=0, gemini_calls=0)
+        print("Synthetic checks passed; no source collection or Gemini calls.")
+        return
+    for key in ("evidence_path", "research_log_path"):
+        if not Path(request[key]).is_file():
+            raise ValueError("Missing saved input: " + request[key])
+    env = dict(os.environ)
+    if request.get("skip_gemini"):
+        env["SCREENER_SKIP_GEMINI"] = "true"
+    try:
+        run(sys.executable, "scripts/finish_full_screener_run.py",
+            "--run-directory", request["source_directory"], "--evidence", request["evidence_path"],
+            "--research-log", request["research_log_path"], "--output", request["output_directory"], env=env)
+    except Exception as exc:
+        write_result(request, "FAILED", error=str(exc), source_collections=0)
+        raise
+    write_result(request, "IMPORTED", output_directory=request["output_directory"], source_collections=0)
+
+
+def publish(receipt=False):
+    request = json.loads(PREPARED.read_text())
+    paths = [RESULTS + request["request_id"] + ".json"]
+    if receipt:
+        paths += ["outputs/research/full_runs/" + request["run_id"] + ".json", "docs/SCREENER_STATE.json"]
+    elif request["action"] == "finish":
+        paths += [request["output_directory"], request["source_directory"] + "/chatgpt/gemini_checkpoint.json"]
+    paths = [p for p in paths if Path(p).exists()]
+    if not paths:
+        raise ValueError("No completion progress to save")
+    run("git", "config", "user.name", "github-actions[bot]")
+    run("git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+    run("git", "add", "-f", "--", *paths)
+    clean = subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0
+    if not clean:
+        run("git", "commit", "-m", "Save screener completion " + request["request_id"])
+    for attempt in range(3):
+        pushed = subprocess.run(["git", "push", "origin", "HEAD:main"])
+        if pushed.returncode == 0:
+            output(commit=run("git", "rev-parse", "HEAD", capture_output=True).stdout.strip())
+            return
+        run("git", "fetch", "origin", "main")
+        run("git", "rebase", "origin/main")
+    raise RuntimeError("Could not save completion after three pushes")
+
+
+def finalize():
+    request = json.loads(PREPARED.read_text())
+    receipt = Path("outputs/research/full_runs/" + request["run_id"] + ".json")
+    if not receipt.is_file():
+        raise ValueError("No verified completion receipt")
+    write_result(request, "VERIFIED", receipt_path=str(receipt),
+                 output_directory=request["output_directory"], source_collections=0)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=["prepare", "execute", "publish", "finalize"])
+    parser.add_argument("--receipt", action="store_true")
+    args = parser.parse_args()
+    if args.command == "publish":
+        publish(args.receipt)
+    else:
+        globals()[args.command]()
