@@ -157,7 +157,8 @@ report and the actual import report. For each source_error or import rejection:
 
 1. Repair the actual cause or find an eligible alternative.
 2. Assign the affected fields to their original owner or explicitly transfer
-   ownership after that worker stops (the replacement agent takes over the\n   original shard ID and file; do not change the immutable plan).
+   ownership after that worker stops (the replacement agent takes over the
+   original shard ID and file; do not change the immutable plan).
 3. Retry once after the repair, saving the real new outcome and previous notes.
 4. Merge/import again. If still unsupported or unavailable, deliver blanks
    with the final failure reason; do not repeat forever.
