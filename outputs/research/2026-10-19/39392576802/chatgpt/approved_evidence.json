@@ -143,6 +143,82 @@
         "long_term_debt": 1135.3,
         "stockholders_equity": -467.2
       }
+    },
+    {
+      "ticker": "CALX",
+      "kind": "news",
+      "url": "https://www.calix.com/press-release/2026/10/trusted-secure-predictable-ai-connexions.html",
+      "source_kind": "issuer",
+      "issuer_evidence": "Calix's press-release page identifies Calix, Inc. (NYSE: CALX).",
+      "publication_evidence": "Issuer release is dated October 19, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-19",
+      "summary": "Calix announced new AI Agent Workforce and SmartLife features at its ConneXions 2026 event.",
+      "reviewed_by": "GPT-6 Luna; issuer release and date checked",
+      "checked_at_utc": "2026-10-20T19:45:00Z",
+      "reviewed": true
+    },
+    {
+      "ticker": "CGEM",
+      "kind": "news",
+      "url": "https://investors.cullinantherapeutics.com/news-releases/news-release-details/zipalertinib-demonstrates-clinically-meaningful-intracranial",
+      "source_kind": "issuer",
+      "issuer_evidence": "Cullinan Therapeutics investor news archive identifies the issuer and lists this Oct 19 release.",
+      "publication_evidence": "Issuer news archive displays October 19, 2026 for this release.",
+      "publication_precision": "date",
+      "published_date": "2026-10-19",
+      "summary": "Cullinan reported clinical activity for zipalertinib in patients with NSCLC and active CNS metastases.",
+      "reviewed_by": "GPT-6 Luna; issuer release archive and date checked",
+      "checked_at_utc": "2026-10-20T19:45:00Z",
+      "reviewed": true
+    },
+    {
+      "ticker": "CIGI",
+      "kind": "field_value",
+      "field": "LT Debt/Equity",
+      "unit": "ratio",
+      "url": "https://corporate.colliers.com/news/news-details/2026/Colliers-Reports-Second-Quarter-Results/default.aspx",
+      "source_kind": "issuer",
+      "issuer_evidence": "Colliers issuer financial release identifies Colliers International Group Inc.",
+      "publication_evidence": "Q2 2026 results release dated July 30, 2026; balance sheet as of June 30.",
+      "publication_precision": "date",
+      "published_date": "2026-07-30",
+      "as_of": "2026-06-30",
+      "period_end": "2026-06-30",
+      "currency": "USD thousands",
+      "basis": "Non-current long-term debt divided by total shareholders' equity from the same quarter-end balance sheet.",
+      "definition_reference": "docs/FULL_RUN_PROCEDURE.md: LT Debt/Equity",
+      "inputs": {
+        "long_term_debt": 2486537,
+        "stockholders_equity": 1544683
+      },
+      "reviewed_by": "GPT-6 Luna; issuer Q2 financial tables checked",
+      "checked_at_utc": "2026-10-20T19:45:00Z",
+      "reviewed": true
+    },
+    {
+      "ticker": "CLMT",
+      "kind": "field_value",
+      "field": "LT Debt/Equity",
+      "unit": "ratio",
+      "url": "https://www.sec.gov/Archives/edgar/data/2013745/000201374526000024/clmt-20260630.htm",
+      "source_kind": "sec",
+      "issuer_evidence": "SEC Form 10-Q identifies Calumet, Inc.",
+      "publication_evidence": "SEC filing accepted August 7, 2026; period ended June 30, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-08-07",
+      "as_of": "2026-06-30",
+      "period_end": "2026-06-30",
+      "currency": "USD millions",
+      "basis": "Long-term debt less current portion divided by total stockholders' equity from the same balance sheet; negative equity retained.",
+      "definition_reference": "docs/FULL_RUN_PROCEDURE.md: LT Debt/Equity",
+      "inputs": {
+        "long_term_debt": 2225.2,
+        "stockholders_equity": -1137.1
+      },
+      "reviewed_by": "GPT-6 Luna; SEC filing balance sheet and debt note checked",
+      "checked_at_utc": "2026-10-20T19:45:00Z",
+      "reviewed": true
     }
   ]
 }
