@@ -1,5 +1,25 @@
 # Required combined screener run
 
+## Current parallel continuation update — 2026-10-20
+
+Read PARALLEL_RESEARCH_PROCEDURE.md and SCREENER_RECOVERY.md first for current
+agent roles and job-launch routes. This update supersedes older single-worker,
+manual-dispatch and parent-model-only wording below. Explicit Luna low worker
+agents may do bulk research while a stronger parent coordinates. Use five
+isolated assignments, checkpoint <=20 tickers per worker, coordinator-only
+shared writes, an independent repair role and a bounded repair retry pass.
+The completion request workflow saves outputs, fetches the committed files and
+writes its receipt without requiring a user button click when execution works.
+The latest real synthetic job failed before code execution; implementation is
+saved, runtime validation pending. Do not claim unattended readiness yet.
+All original dates, baseline hashes, units and source retention rules apply.
+Financial as_of/consensus_as_of may retain date-only precision: compare the full
+New York calendar-day bound conservatively; do not fabricate a clock time.
+Audit/retry markers keep affected work pending while partial CSVs still save.
+Use a real observed time; an unknown historical check time stays unknown, with
+the old claim preserved in history. No terminal count can erase audit gaps.
+
+
 Updated 2026-10-20. This is the current operating procedure for a full test or
 manual real run. It supersedes older language treating the ChatGPT supplement
 as an optional afterthought. Start/resume with [RUN_FULL_SCREENER.txt](RUN_FULL_SCREENER.txt).
@@ -178,8 +198,9 @@ The first live test of the whole combined procedure remains pending.
 
 
 RELIABLE CONTINUATION RULES (2026-10-20)
-- Bulk research must use Luna low. If the conversation is on another model,
-  finish setup only and ask Mike to switch manually before starting bulk work.
+- Bulk research must use actual Luna low workers when explicit child model
+  selection is available; the coordinating parent may use another model. If
+  child selection is absent, use the actual Luna low conversation before bulk.
 - Gemini is optional for delivering researched CSVs. Retry saved missing
   summaries in small batches. Missing key, server failure or unexpected adapter
   error must leave an honest status and continue imports, saving and web/plugin work.
