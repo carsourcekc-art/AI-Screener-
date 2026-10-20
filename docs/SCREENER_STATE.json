@@ -23,13 +23,13 @@
   },
   "latest_output": "outputs/research/2026-10-16/39106662123/screener.csv",
   "running_job": null,
-  "last_real_progress_utc": "2026-10-20T20:02:00Z",
+  "last_real_progress_utc": "2026-10-20T20:10:00Z",
   "blocked": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
     "Two weekday full runs at the measured 58m54s runtime would use about 2,600 Actions minutes per month before overhead; morning/evening caching and refresh separation need testing before schedules are enabled.",
     "Insider Transactions and Institutional Transactions were blank in the short export; no new tested fix was implemented for them."
   ],
-  "next_command": "Continue saved queue from row 41 (AWF), checkpoint every 20 rows. After all 430 ticker rows have terminal outcomes, run the completion-only workflow, retry Gemini for new news, verify saved outputs and write the completion receipt. Keep daily schedules off.",
+  "next_command": "Continue saved queue from row 121 (ELOX), checkpoint every 20 rows. After all 430 ticker rows have terminal outcomes, run completion-only workflow, retry Gemini for new news, verify saved outputs and write completion receipt. Keep daily schedules off.",
   "status": "CHATGPT_RESEARCH_IN_PROGRESS",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -663,5 +663,17 @@
       "daily_schedules": "off",
       "next_action": "Continue rows 101-120 beginning DGXX; checkpoint every 20 tickers."
     }
+  },
+  "active_run": {
+    "run_id": "39392576802",
+    "phase": "chatgpt research",
+    "completed_tickers": 120,
+    "total_tickers": 430,
+    "research_log_commit": "saved",
+    "approved_evidence_commit": "c404a2fe21239e36e7a72d92f90ef85d4ae73aea",
+    "completed_batches": 6,
+    "next_batch_start": 121,
+    "source_runs_started": 0,
+    "gemini_calls": 0
   }
 }
