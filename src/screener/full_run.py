@@ -114,7 +114,7 @@ def _preserved(source, output, report):
                 raise ValueError("An existing value changed: " + field)
 
 
-def finalize(run_directory, evidence_path, research_log_path, output_directory, *, digest_enricher=None):
+def finalize(run_directory, evidence_path, research_log_path, output_directory, *, digest_enricher=None, continue_on_rejected=False):
     """Create new reviewed CSVs and a completion report; never overwrite a source."""
     root, destination = Path(run_directory), Path(output_directory)
     if destination.exists():
@@ -168,7 +168,12 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
         applied = {(item["ticker"], item["field"]) for item in full["applied"]}
         for pair, entry in attempts.items():
             if entry["outcome"] == "verified" and pair not in applied:
-                raise ValueError("Verified research item did not pass reviewed import")
+                if not continue_on_rejected:
+                    raise ValueError("Verified research item did not pass reviewed import")
+                entry["previous_outcome"] = "verified"
+                entry["outcome"] = "source_error"
+                entry["reason"] = (entry.get("reason", "") +
+                    "; evidence was rejected by importer and flagged; remaining run continued").strip("; ")
         _preserved(root / "extended.csv", stage / "extended_chatgpt_reviewed.csv", full)
         _preserved(root / "screener.csv", stage / "screener_chatgpt_reviewed.csv", short)
         with (stage / "field_coverage.csv").open("w", newline="") as handle:
@@ -183,7 +188,7 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
                     writer.writerow([original, name, a.get(name, 0), b[name], len(after)])
         write_json(stage / "approved_evidence.json", evidence)
         write_json(stage / "research_log.json", log)
-        research_complete = not pending and plugins_tested and not full["rejected"]
+        research_complete = not pending and plugins_tested and (continue_on_rejected or not full["rejected"])
         result = {"version": 1, "run_id": contract["run_id"], "complete": False,
                   "status": "READY_TO_SAVE" if research_complete else "PARTIAL_CHATGPT_RESEARCH",
                   "research_complete": research_complete, "baseline_hashes": contract["baseline_hashes"],
@@ -191,6 +196,7 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
                   "earnings_dates_added": full["earnings_dates_added"], "fields_added": full["fields_added"],
                   "pending_fields": pending, "plugin_stage_tested": plugins_tested,
                   "plugin_checks": plugins, "rejected_evidence": full["rejected"],
+                  "warnings": ([str(len(full["rejected"])) + " evidence item(s) rejected and flagged; valid rows retained"] if full["rejected"] else []),
                   "digest_followup": digest_result,
                   "remaining_priority_gaps": sum(blank(row.get(field)) for row in read_csv(stage / "extended_chatgpt_reviewed.csv")[1] for field in FIELDS),
                   "remaining_gaps": sum(blank(row.get(field)) for row in read_csv(stage / "extended_chatgpt_reviewed.csv")[1] for field in read_csv(root / "extended.csv")[0]),
