@@ -48,6 +48,7 @@ jobs:
         run: |
           python -m py_compile scripts/screener_request.py scripts/finish_full_screener_run.py scripts/verify_committed_screener_run.py
           python -m unittest discover -s tests -p test_screener_request.py
+          python -m unittest discover -s tests -p test_source_screener_request.py
           python -m unittest discover -s tests -p test_full_run_contract.py
           python -m unittest discover -s tests -p test_full_run_audit.py
           python -m unittest discover -s tests -p test_evidence_dates.py
