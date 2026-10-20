@@ -88,6 +88,20 @@ class PublishedOutputVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Claimed completion"):
             self.verify()
 
+    def test_audit_retry_marker_blocks_claimed_completion(self):
+        self.log["attempts"][0]["audit_requires_retry"] = True
+        self.make_remote()
+        with self.assertRaisesRegex(ValueError, "Claimed completion"):
+            self.verify()
+
+    def test_import_retry_marker_stays_pending_in_partial_receipt(self):
+        self.status["research_complete"] = False
+        self.log["attempts"][0]["retry_required"] = True
+        self.make_remote()
+        result = self.verify()
+        self.assertFalse(result["complete"])
+        self.assertEqual(result["queued_fields_pending"], 1)
+
     def test_partial_output_stays_partial(self):
         self.status["research_complete"] = False
         self.log["attempts"] = []
