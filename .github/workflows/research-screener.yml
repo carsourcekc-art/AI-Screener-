@@ -1,10 +1,16 @@
 name: Research Screener Validation
+run-name: ${{ inputs.request_id && format('Screener request {0}', inputs.request_id) || format('Research Screener Validation #{0}', github.run_number) }}
 
 on:
   # Automatic triggers paused at Mike's request to conserve Actions minutes.
   # Start a deliberate test manually while screener fixes are being reviewed.
   workflow_dispatch:
     inputs:
+      request_id:
+        description: Optional unique request ID for automatic launch tracking
+        required: false
+        default: ''
+        type: string
       target:
         description: Number of tickers for further lookups (all basic source rows are saved)
         required: true
