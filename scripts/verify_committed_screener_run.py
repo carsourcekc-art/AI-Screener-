@@ -115,7 +115,8 @@ def download_and_verify(repository, output_directory, commit, run_id, fetch=None
             raise ValueError("Claimed completion does not match queue, plugins or accepted imports")
         receipt.update(repository=repository, output_directory=output_directory,
                        readback_method="pinned GitHub raw HTTPS, all manifest entries",
-                       queued_fields_verified=len(required),
+                       queued_fields_total=len(required),
+                       queued_fields_terminal=len(required) - len(pending),
                        queued_fields_pending=len(pending),
                        verified_import_mismatches=len(invalid_verified),
                        verified_at_utc=datetime.now(timezone.utc).isoformat())
