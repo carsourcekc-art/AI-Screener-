@@ -183,14 +183,16 @@ class FullRunTests(unittest.TestCase):
         self.evidence["items"] = [story()]
         self.evidence["items"][0]["published_at"] = "2026-10-16T12:00:00-04:00"
         result = self.finish(continue_on_rejected=True)
-        self.assertTrue(result["research_complete"])
-        self.assertEqual(result["status"], "READY_TO_SAVE")
+        self.assertFalse(result["research_complete"])
+        self.assertEqual(result["status"], "PARTIAL_CHATGPT_RESEARCH")
         self.assertEqual(len(result["rejected_evidence"]), 1)
         self.assertTrue(result["warnings"])
         saved_log = json.loads((self.output / "research_log.json").read_text())
         attempt = next(a for a in saved_log["attempts"] if a["field"] == "News Title")
         self.assertEqual(attempt["previous_outcome"], "verified")
         self.assertEqual(attempt["outcome"], "source_error")
+        self.assertTrue(attempt["retry_required"])
+        self.assertIn(("AAA", "News Title"), result["pending_fields"])
 
 
     def test_digest_exception_rolls_back_partial_changes_and_saves(self):
