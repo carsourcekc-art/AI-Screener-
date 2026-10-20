@@ -70,7 +70,7 @@ def test_interrupted_real_entrypoint_publishes_all_selected_basic_and_finished_f
     spec = importlib.util.spec_from_file_location("run_research_test", repo / "scripts/run_research.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    for path in ("config/research.json", "docs/reference/finviz_reference.json"):
+    for path in ("config/research.json", "docs/reference/finviz_reference.json", "docs/reference/research_export_schema.json"):
         dest = tmp_path / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(repo / path, dest)
