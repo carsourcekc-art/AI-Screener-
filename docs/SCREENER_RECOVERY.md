@@ -2,10 +2,9 @@
 Updated 2026-10-20T17:19:08.027Z. Read this with AGENTS.md, FULL_RUN_PROCEDURE.md and SCREENER_STATE.json.
 
 ## Current authorization
-Mike authorized investigating access and saving reliable recovery instructions.
-Live source collection, Gemini calls, bulk research, workflow launches and schedule changes remain on hold pending his confirmation.
-Do not read "continue" in an old record as overriding this current hold.
-After approval, finish existing run 39392576802; do not collect the stocks again.
+Mike authorized repairs and synthetic tests only. Do not launch source collection,
+Gemini, imports on real data or bulk research until he switches to Luna low and
+asks to run. Run 39392576802 remains preserved for later resumption.
 
 ## Confirmed access
 - GitHub is connected as thedukeryan. Repository reads succeeded on October 20.
@@ -72,3 +71,26 @@ GitHub, not the chat transcript or temporary local files, holds the authoritativ
 
 ## Simple restart instruction
 Use thedukeryan/AI-Screener-. Read AGENTS.md, docs/SCREENER_RECOVERY.md and docs/SCREENER_STATE.json. Resume the saved run and its committed queue/log. Respect the current approval hold; after approval, continue unfinished work without recollecting stocks or enabling schedules.
+
+
+RELIABLE CONTINUATION RULES (2026-10-20)
+- Bulk research must use Luna low. If the conversation is on another model,
+  finish setup only and ask Mike to switch manually before starting bulk work.
+- Gemini is optional for delivering researched CSVs. Retry saved missing
+  summaries in small batches. Missing key, server failure or unexpected adapter
+  error must leave an honest status and continue imports, saving and web/plugin work.
+  SCREENER_SKIP_GEMINI=true explicitly disables summary calls when necessary.
+- Reject/flag individual old, ambiguous or unsupported findings; continue with
+  accepted findings and preserve all useful ticker rows. Keep exact snapshot dates.
+- A GitHub job that fails before its first step is a separate execution problem,
+  not evidence of a Gemini error. Inspect its actual error message; do not guess
+  billing, storage, or connection failure from an empty runner field.
+- If GitHub execution is unavailable during an authorized run, continue independent
+  conversation web/plugin research and save checkpoints through the working file
+  connection. Never halt all research just because summaries cannot start.
+- Save after at most 20 tickers and before any planned handoff; resume from saved
+  queue/log and verify counts rather than trusting the previous chat.
+- During setup-only authorization, do not research the real queue or call Gemini.
+  Synthetic offline tests in a test-only GitHub job are allowed.
+- Report code saved, tests passed, execution unavailable, and real-run completion
+  separately. Never declare readiness while required checks remain unexecuted.
