@@ -99,7 +99,9 @@ def download_and_verify(repository, output_directory, commit, run_id, fetch=None
                 raise ValueError("Unknown or duplicate research attempt")
             attempts[pair] = entry
         pending = {pair for pair in required if pair not in attempts or
-                   attempts[pair].get("outcome") not in TERMINAL}
+                   attempts[pair].get("outcome") not in TERMINAL or
+                   attempts[pair].get("audit_requires_retry") is True or
+                   attempts[pair].get("retry_required") is True}
         called = any(type(check.get("calls")) is int and check["calls"] > 0
                      for check in log.get("plugin_checks", []))
         report_path = root / "extended_chatgpt_reviewed.report.json"
