@@ -9245,6 +9245,552 @@
         "https://investors.tootsieroll.com/news-releases"
       ],
       "reason": "Required source-matched inputs were not fully verified in this pass; no value is inferred."
+    },
+    {
+      "ticker": "TREX",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "TREX issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://www.trex.com/our-company/investor-relations/"
+      ],
+      "reason": "Issuer IR page lists Oct 1 earnings timing notice, before window."
+    },
+    {
+      "ticker": "TRTX",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "TRTX issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://investors.tpgrefinance.com/news/news-details/2026/TPG-RE-Finance-Trust-Inc--Announces-Second-Quarter-2026-Earnings-Release-and-Conference-Call-Dates/default.aspx"
+      ],
+      "reason": "No qualifying in-window issuer release verified."
+    },
+    {
+      "ticker": "TRTX",
+      "field": "Earnings Date",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "TRTX issuer confirmed results-release or earnings-call date"
+      ],
+      "sources_checked": [
+        "https://investors.tpgrefinance.com/news/news-details/2026/TPG-RE-Finance-Trust-Inc--Announces-Second-Quarter-2026-Earnings-Release-and-Conference-Call-Dates/default.aspx"
+      ],
+      "reason": "No issuer-confirmed upcoming results-release or earnings-call date was verified in this pass."
+    },
+    {
+      "ticker": "TTD",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "TTD issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://investors.thetradedesk.com/news-and-events/news/default.aspx"
+      ],
+      "reason": "No qualifying in-window issuer release verified."
+    },
+    {
+      "ticker": "TTD",
+      "field": "Earnings Date",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "TTD issuer confirmed results-release or earnings-call date"
+      ],
+      "sources_checked": [
+        "https://investors.thetradedesk.com/news-and-events/news/default.aspx"
+      ],
+      "reason": "No issuer-confirmed upcoming results-release or earnings-call date was verified in this pass."
+    },
+    {
+      "ticker": "TUSK",
+      "field": "Earnings Date",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "TUSK issuer confirmed results-release or earnings-call date"
+      ],
+      "sources_checked": [
+        "https://ir.mammothenergy.com/news-releases"
+      ],
+      "reason": "No issuer-confirmed upcoming results-release or earnings-call date was verified in this pass."
+    },
+    {
+      "ticker": "TUSK",
+      "field": "LT Debt/Equity",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "TUSK official source inputs required for LT Debt/Equity"
+      ],
+      "sources_checked": [
+        "https://ir.mammothenergy.com/news-releases"
+      ],
+      "reason": "Required source-matched inputs were not fully verified; no value is inferred."
+    },
+    {
+      "ticker": "TWFG",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "TWFG issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://investors.twfg.com/news-releases"
+      ],
+      "reason": "No qualifying in-window issuer release verified."
+    },
+    {
+      "ticker": "TWFG",
+      "field": "Earnings Date",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "TWFG issuer confirmed results-release or earnings-call date"
+      ],
+      "sources_checked": [
+        "https://investors.twfg.com/news-releases"
+      ],
+      "reason": "No issuer-confirmed upcoming results-release or earnings-call date was verified in this pass."
+    },
+    {
+      "ticker": "TYRA",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "TYRA issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://ir.tyra.bio/news-releases"
+      ],
+      "reason": "No qualifying in-window issuer release verified; clinical-stage biotech."
+    },
+    {
+      "ticker": "TYRA",
+      "field": "Earnings Date",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "TYRA issuer confirmed results-release or earnings-call date"
+      ],
+      "sources_checked": [
+        "https://ir.tyra.bio/news-releases"
+      ],
+      "reason": "No issuer-confirmed upcoming results-release or earnings-call date was verified in this pass."
+    },
+    {
+      "ticker": "TYRA",
+      "field": "Revenue Surprise %",
+      "outcome": "not_applicable",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "TYRA official source inputs required for Revenue Surprise %"
+      ],
+      "sources_checked": [
+        "https://ir.tyra.bio/news-releases"
+      ],
+      "reason": "Clinical-stage biotechnology company without operating product revenue; operating-revenue surprise does not apply."
+    },
+    {
+      "ticker": "UA",
+      "field": "Earnings Date",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "UA issuer confirmed results-release or earnings-call date"
+      ],
+      "sources_checked": [
+        "https://about.underarmour.com/en/investors/news.html"
+      ],
+      "reason": "No issuer-confirmed upcoming results-release or earnings-call date was verified in this pass."
+    },
+    {
+      "ticker": "UCTT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "UCTT issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://www.uct.com/investors/overview/default.aspx"
+      ],
+      "reason": "No qualifying in-window issuer release verified; Q3 schedule notice was Oct 5."
+    },
+    {
+      "ticker": "UFPI",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "UFPI issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://investors.ufpi.com/news-releases"
+      ],
+      "reason": "No qualifying in-window issuer release verified."
+    },
+    {
+      "ticker": "UFPI",
+      "field": "Earnings Date",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "UFPI issuer confirmed results-release or earnings-call date"
+      ],
+      "sources_checked": [
+        "https://investors.ufpi.com/news-releases"
+      ],
+      "reason": "No issuer-confirmed upcoming results-release or earnings-call date was verified in this pass."
+    },
+    {
+      "ticker": "UFPT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "UFPT issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://ufpt.com/news/"
+      ],
+      "reason": "No qualifying in-window issuer release verified."
+    },
+    {
+      "ticker": "UGP",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "UGP issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://ri.ultrapar.com/en/news"
+      ],
+      "reason": "No qualifying in-window issuer release verified."
+    },
+    {
+      "ticker": "UGP",
+      "field": "Revenue Surprise %",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "UGP official source inputs required for Revenue Surprise %"
+      ],
+      "sources_checked": [
+        "https://ri.ultrapar.com/en/news"
+      ],
+      "reason": "Required source-matched inputs were not fully verified; no value is inferred."
+    },
+    {
+      "ticker": "UGP",
+      "field": "EPS Growth This Year",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "UGP official source inputs required for EPS Growth This Year"
+      ],
+      "sources_checked": [
+        "https://ri.ultrapar.com/en/news"
+      ],
+      "reason": "Required source-matched inputs were not fully verified; no value is inferred."
+    },
+    {
+      "ticker": "UGP",
+      "field": "LT Debt/Equity",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "UGP official source inputs required for LT Debt/Equity"
+      ],
+      "sources_checked": [
+        "https://ri.ultrapar.com/en/news"
+      ],
+      "reason": "Required source-matched inputs were not fully verified; no value is inferred."
+    },
+    {
+      "ticker": "UNF",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "UNF issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://investor.unifirst.com/news-releases"
+      ],
+      "reason": "No qualifying in-window issuer release verified."
+    },
+    {
+      "ticker": "UNF",
+      "field": "Earnings Date",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "UNF issuer confirmed results-release or earnings-call date"
+      ],
+      "sources_checked": [
+        "https://investor.unifirst.com/news-releases"
+      ],
+      "reason": "No issuer-confirmed upcoming results-release or earnings-call date was verified in this pass."
+    },
+    {
+      "ticker": "UPBD",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "UPBD issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://investors.upbound.com/news-releases"
+      ],
+      "reason": "No qualifying in-window issuer release verified before Oct 20; later result-date coverage was after cutoff."
+    },
+    {
+      "ticker": "UPBD",
+      "field": "Earnings Date",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "UPBD issuer confirmed results-release or earnings-call date"
+      ],
+      "sources_checked": [
+        "https://investors.upbound.com/news-releases"
+      ],
+      "reason": "No issuer-confirmed upcoming results-release or earnings-call date was verified in this pass."
+    },
+    {
+      "ticker": "UPST",
+      "field": "Earnings Date",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "UPST issuer confirmed results-release or earnings-call date"
+      ],
+      "sources_checked": [
+        "https://ir.upstart.com/news-releases"
+      ],
+      "reason": "No issuer-confirmed upcoming results-release or earnings-call date was verified in this pass."
+    },
+    {
+      "ticker": "URGN",
+      "field": "Earnings Date",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "URGN issuer confirmed results-release or earnings-call date"
+      ],
+      "sources_checked": [
+        "https://investors.urogen.com/news-releases"
+      ],
+      "reason": "No issuer-confirmed upcoming results-release or earnings-call date was verified in this pass."
+    },
+    {
+      "ticker": "VAC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "VAC issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://ir.marriottvacationsworldwide.com/news-releases"
+      ],
+      "reason": "No qualifying in-window issuer release verified."
+    },
+    {
+      "ticker": "VCV",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "VCV issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://www.invesco.com/us/financial-products/closed-end/overview?productId=VCV"
+      ],
+      "reason": "Closed-end municipal fund; no eligible release verified."
+    },
+    {
+      "ticker": "VCV",
+      "field": "Earnings Date",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "VCV issuer confirmed results-release or earnings-call date"
+      ],
+      "sources_checked": [
+        "https://www.invesco.com/us/financial-products/closed-end/overview?productId=VCV"
+      ],
+      "reason": "No issuer-confirmed upcoming results-release or earnings-call date was verified in this pass."
+    },
+    {
+      "ticker": "VCV",
+      "field": "Revenue Surprise %",
+      "outcome": "not_applicable",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "VCV official source inputs required for Revenue Surprise %"
+      ],
+      "sources_checked": [
+        "https://www.invesco.com/us/financial-products/closed-end/overview?productId=VCV"
+      ],
+      "reason": "Closed-end municipal fund; operating-company metrics do not apply."
+    },
+    {
+      "ticker": "VCV",
+      "field": "EPS Growth This Year",
+      "outcome": "not_applicable",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "VCV official source inputs required for EPS Growth This Year"
+      ],
+      "sources_checked": [
+        "https://www.invesco.com/us/financial-products/closed-end/overview?productId=VCV"
+      ],
+      "reason": "Closed-end municipal fund; operating-company metrics do not apply."
+    },
+    {
+      "ticker": "VCV",
+      "field": "LT Debt/Equity",
+      "outcome": "not_applicable",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "VCV official source inputs required for LT Debt/Equity"
+      ],
+      "sources_checked": [
+        "https://www.invesco.com/us/financial-products/closed-end/overview?productId=VCV"
+      ],
+      "reason": "Closed-end municipal fund; operating-company metrics do not apply."
+    },
+    {
+      "ticker": "VEEA",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "VEEA issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://investors.veea.com/news-releases"
+      ],
+      "reason": "No qualifying in-window issuer release verified."
+    },
+    {
+      "ticker": "VEEA",
+      "field": "Earnings Date",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "VEEA issuer confirmed results-release or earnings-call date"
+      ],
+      "sources_checked": [
+        "https://investors.veea.com/news-releases"
+      ],
+      "reason": "No issuer-confirmed upcoming results-release or earnings-call date was verified in this pass."
+    },
+    {
+      "ticker": "VEEA",
+      "field": "Revenue Surprise %",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "VEEA official source inputs required for Revenue Surprise %"
+      ],
+      "sources_checked": [
+        "https://investors.veea.com/news-releases"
+      ],
+      "reason": "Required source-matched inputs were not fully verified; no value is inferred."
+    },
+    {
+      "ticker": "VEEA",
+      "field": "EPS Growth This Year",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "VEEA official source inputs required for EPS Growth This Year"
+      ],
+      "sources_checked": [
+        "https://investors.veea.com/news-releases"
+      ],
+      "reason": "Required source-matched inputs were not fully verified; no value is inferred."
+    },
+    {
+      "ticker": "VEEA",
+      "field": "LT Debt/Equity",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "VEEA official source inputs required for LT Debt/Equity"
+      ],
+      "sources_checked": [
+        "https://investors.veea.com/news-releases"
+      ],
+      "reason": "Required source-matched inputs were not fully verified; no value is inferred."
+    },
+    {
+      "ticker": "VEL",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "VEL issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://investors.velocityfinancial.com/news-releases"
+      ],
+      "reason": "No qualifying in-window issuer release verified."
+    },
+    {
+      "ticker": "VEL",
+      "field": "Earnings Date",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "VEL issuer confirmed results-release or earnings-call date"
+      ],
+      "sources_checked": [
+        "https://investors.velocityfinancial.com/news-releases"
+      ],
+      "reason": "No issuer-confirmed upcoming results-release or earnings-call date was verified in this pass."
+    },
+    {
+      "ticker": "VFS",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "VFS issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://ir.vinfastauto.us/news"
+      ],
+      "reason": "No qualifying in-window issuer release verified."
+    },
+    {
+      "ticker": "VFS",
+      "field": "LT Debt/Equity",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-21T00:45:00Z",
+      "queries": [
+        "VFS official source inputs required for LT Debt/Equity"
+      ],
+      "sources_checked": [
+        "https://ir.vinfastauto.us/news"
+      ],
+      "reason": "Required source-matched inputs were not fully verified; no value is inferred."
     }
   ],
   "plugin_checks": [
@@ -9499,6 +10045,20 @@
       "calls": 1,
       "status": "restricted",
       "reason": "Actual batch call returned restricted access; no restricted content was used."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers; potential release leads were checked against issuer sources and date cutoff."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual call returned restricted access; no restricted content was used."
     }
   ],
   "gemini_retry": {
@@ -9791,6 +10351,22 @@
       "date": "2026-09-29",
       "status": "excluded_before_window",
       "notes": "Q3 earnings-date announcement is pre-window."
+    },
+    {
+      "ticker": "URGN",
+      "field": "News Title",
+      "url": "https://investors.urogen.com/news-releases",
+      "date": "2026-10-19",
+      "status": "verified_imported",
+      "notes": "FDA acceptance of UGN-103 NDA; issuer release dated Oct 19."
+    },
+    {
+      "ticker": "UPBD",
+      "field": "News Title",
+      "url": "https://investors.upbound.com/news-releases",
+      "date": "2026-10-20",
+      "status": "excluded_after_cutoff",
+      "notes": "Search lead about Oct 29 earnings-date announcement is dated Oct 20, after saved cutoff."
     }
   ],
   "batch_notes": [
@@ -9990,6 +10566,13 @@
       "status": "complete",
       "completed_at_utc": "2026-10-21T00:20:00Z",
       "notes": "All fields terminal. TBBK Oct 16 announcement verified and imported; issuer-confirmed earnings dates recorded for TBBK, TNET and TPG. TNET's Oct 15 5 PM ET notice is flagged before the saved window, and TPG's Sep 29 notice is pre-window."
+    },
+    {
+      "batch": 20,
+      "rows": "381-400 (TREX-VFS)",
+      "status": "complete",
+      "completed_at_utc": "2026-10-21T00:45:00Z",
+      "notes": "All queued fields terminal. URGN Oct 19 FDA acceptance announcement verified and imported. UCTT/TREX dated notices are pre-window; UPBD search lead was after cutoff. VCV fund metrics marked not applicable; other missing numeric inputs remain blank."
     }
   ]
 }
