@@ -260,6 +260,97 @@
       ],
       "sources_checked": [],
       "reason": "No same-period long-term debt and stockholders-equity inputs fully reconciled to the required definition were verified in this pass."
+    },
+    {
+      "ticker": "ABM",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T18:31:00Z",
+      "queries": [
+        "ABM issuer news and original releases October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://www.abm.com/news-events/abm-extends-partnership-with-sofi-stadium-and-youtube-theater"
+      ],
+      "reason": "Outside four-day window (Oct 13, 2026); excluded, continue."
+    },
+    {
+      "ticker": "ACI",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T18:31:00Z",
+      "queries": [
+        "ACI issuer news and original releases October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1646972/000164697226000062/ex991-pressreleasebodannou.htm"
+      ],
+      "reason": "Date-only Oct 15 cannot establish publication after window opens late Oct 15 ET; excluded, continue."
+    },
+    {
+      "ticker": "AGCO",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T18:31:00Z",
+      "queries": [
+        "AGCO issuer news and original releases October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://investors.agcocorp.com/news-releases"
+      ],
+      "reason": "Issuer archive shows Oct 20 post-cutoff item and prior releases Oct 7/5; no eligible Oct 15-19 item found."
+    },
+    {
+      "ticker": "AHRT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T18:31:00Z",
+      "queries": [
+        "AHRT issuer news and original releases October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://ir.ahrealtytrust.com/news-releases/news-release-details/ah-realty-trust-announces-quarterly-dividend-0"
+      ],
+      "reason": "Saved candidate dated Sep 17, outside four-day window; no in-window item found in checked issuer material."
+    },
+    {
+      "ticker": "AKTS",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T18:31:00Z",
+      "queries": [
+        "AKTS issuer news and original releases October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/10/01/3372850/0/en/aktis-oncology-initiates-second-phase-1b-clinical-trial-for-aky-2519-a-miniprotein-radioconjugate-targeting-b7-h3.html"
+      ],
+      "reason": "Saved candidate dated Oct 1, outside four-day window; no in-window item found in checked material."
+    },
+    {
+      "ticker": "ALM",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T18:31:00Z",
+      "queries": [
+        "ALM issuer news and original releases October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://almonty.com/investors/market-announcements/"
+      ],
+      "reason": "Issuer archive: Oct 13 Investor Day release, outside four-day window; no in-window item found."
+    },
+    {
+      "ticker": "AERO",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-20T18:31:00Z",
+      "queries": [
+        "AERO issuer news and original releases October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/de/news-release/2026/10/19/3383928/0/en/aerom%C3%A9xico-reports-unaudited-third-quarter-2026-results.html"
+      ],
+      "reason": "Verified issuer-wire release timestamp Oct 19 17:06 ET; accepted, already in evidence."
     }
   ],
   "plugin_checks": [
@@ -283,5 +374,55 @@
     "failed_existing": 80,
     "unattempted_existing": 35,
     "detail": "Available connected tools do not expose Gemini API invocation. Existing completion workflow only runs Gemini for newly imported news, so it will not retry the 115 existing records."
+  },
+  "excluded_older_candidates": [
+    {
+      "ticker": "ACI",
+      "field": "News Title",
+      "url": "https://www.sec.gov/Archives/edgar/data/1646972/000164697226000062/ex991-pressreleasebodannou.htm",
+      "published": "2026-10-15",
+      "reason": "Outside the saved four-day news window; excluded while continuing the run."
+    },
+    {
+      "ticker": "ABM",
+      "field": "News Title",
+      "url": "https://www.abm.com/news-events/abm-extends-partnership-with-sofi-stadium-and-youtube-theater",
+      "published": "2026-10-13",
+      "reason": "Outside the saved four-day news window; excluded while continuing the run."
+    },
+    {
+      "ticker": "AGCO",
+      "field": "News Title",
+      "url": "https://agco.gcs-web.com/news-releases/news-release-details/agco-tech-day-2026-spotlights-autonomy-ai-and-mixed-fleet",
+      "published": "2026-10-05",
+      "reason": "Outside the saved four-day news window; excluded while continuing the run."
+    },
+    {
+      "ticker": "AHRT",
+      "field": "News Title",
+      "url": "https://ir.ahrealtytrust.com/news-releases/news-release-details/ah-realty-trust-announces-quarterly-dividend-0",
+      "published": "2026-09-17",
+      "reason": "Outside the saved four-day news window; excluded while continuing the run."
+    },
+    {
+      "ticker": "AKTS",
+      "field": "News Title",
+      "url": "https://www.globenewswire.com/news-release/2026/10/01/3372850/0/en/aktis-oncology-initiates-second-phase-1b-clinical-trial-for-aky-2519-a-miniprotein-radioconjugate-targeting-b7-h3.html",
+      "published": "2026-10-01T08:00:00-04:00",
+      "reason": "Outside the saved four-day news window; excluded while continuing the run."
+    },
+    {
+      "ticker": "ALM",
+      "field": "News Title",
+      "url": "https://almonty.com/almonty-to-host-investor-day-october-19-2026/",
+      "published": "2026-10-13",
+      "reason": "Outside the saved four-day news window; excluded while continuing the run."
+    }
+  ],
+  "reconciliation": {
+    "date": "2026-10-20",
+    "note": "Corrected first checkpoint: removed six out-of-window evidence candidates; retained valid AERO result; added seven missing News Title outcomes. Count is not treated as complete tickers until each queued field is reconciled.",
+    "older_candidates_removed": 6,
+    "missing_news_attempts_added": 7
   }
 }
