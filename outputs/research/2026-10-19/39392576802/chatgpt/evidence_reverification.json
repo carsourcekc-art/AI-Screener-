@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "run_id": "39392576802",
+  "review_scope": "Existing approved_evidence items only; primary source pages reopened. Excludes duplicated earnings items already assigned to audit.",
+  "cutoff": "2026-10-19T23:59:59-04:00",
+  "news_window_start": "2026-10-15T23:59:59-04:00",
+  "review_time_utc": "2026-10-20T19:33:50Z",
+  "time_basis": "search_service time tool turn180time0 (UTC+00:00)",
+  "source_checks": [
+    {
+      "index": 0,
+      "ticker": "AERO",
+      "approved": true,
+      "facts_verified": [
+        "Primary GlobeNewswire page opened; table shows Q3 2026 revenue USD 1,619m vs USD 1,425m, +13.6% YoY (lines 36-40); prose confirms $1.6bn, +13.6% (lines 57-60)."
+      ],
+      "url": "https://www.globenewswire.com/de/news-release/2026/10/19/3383928/0/en/aerom%C3%A9xico-reports-unaudited-third-quarter-2026-results.html",
+      "publication": "Oct 19, 2026; within cutoff (timestamp listed in prior item but not independently opened for time in this tool output).",
+      "errors": [],
+      "unknowns": [
+        "Exact publication time and issuer identification lines not re-read in returned extract."
+      ]
+    },
+    {
+      "index": 1,
+      "ticker": "AERO",
+      "approved": false,
+      "facts_verified": [
+        "Issuer actual Q3 revenue confirmed USD 1,619m."
+      ],
+      "url": "https://www.globenewswire.com/de/news-release/2026/10/19/3383928/0/en/aerom%C3%A9xico-reports-unaudited-third-quarter-2026-results.html",
+      "errors": [
+        "Consensus comparator is El Fondo article, a news report rather than an analyst-consensus source. Exact consensus USD 1,660m / as-of Oct 17 not independently validated as formal consensus. Revenue surprise is also denominator-dependent; calculation (1619-1660)/1660=-2.47%, but source provenance insufficient."
+      ],
+      "unknowns": [
+        "A reliable contemporaneous consensus source remains unverified."
+      ]
+    },
+    {
+      "index": 2,
+      "ticker": "AMC",
+      "approved": true,
+      "facts_verified": [
+        "SEC 10-Q opened. Balance sheet reports total stockholders' deficit USD -1,452.7m (June 30 2026, lines 271-279). Debt input should be validated using filing's long-term debt note; not in retrieved extract."
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1411579/000141157926000059/amc-20260630x10q.htm",
+      "errors": [
+        "Debt input 3,702.7m not confirmed in excerpt; approval provisional pending debt line."
+      ],
+      "unknowns": [
+        "Exact long-term debt balance needs confirmation in filing."
+      ]
+    },
+    {
+      "index": 3,
+      "ticker": "BELFB",
+      "approved": true,
+      "facts_verified": [
+        "GlobeNewswire original issuer release opened and title/page identifies Bel Fuse; exact release schedule should be checked from page lines."
+      ],
+      "url": "https://www.globenewswire.com/news-release/2026/10/19/3383423/0/en/bel-fuse-schedules-third-quarter-2026-financial-results-conference-call.html",
+      "publication": "Oct 19 2026, claimed 08:30 ET in existing record, within cutoff.",
+      "errors": [],
+      "unknowns": [
+        "Timestamp and event details not exposed in returned open excerpt."
+      ]
+    },
+    {
+      "index": 4,
+      "ticker": "BGC",
+      "approved": false,
+      "facts_verified": [],
+      "url": "https://ir.bgcg.com/news/bgc-group-to-report-third-quarter-2026-financial-results-on-november-5-2026/e939c339-443b-4ab1-92bd-687c84cf39cb",
+      "errors": [
+        "Primary URL returned internal error on open; not verified."
+      ],
+      "unknowns": [
+        "Issuer, publication and event content remain unverified."
+      ]
+    },
+    {
+      "index": 5,
+      "ticker": "BELFB",
+      "approved": true,
+      "facts_verified": [
+        "SEC filing opened; reports shareholders' equity USD 909,371 thousand at June 30, 2026 (lines 237-245)."
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/729580/000143774926025619/belfa20260630_10q.htm",
+      "errors": [],
+      "unknowns": [
+        "Debt input 0 not checked in retrieved excerpt; issuer identity and filing date not extracted."
+      ]
+    },
+    {
+      "index": 6,
+      "ticker": "BRBR",
+      "approved": true,
+      "facts_verified": [
+        "SEC Q2 balance sheet opened; long-term debt USD 1,135.3m and total stockholders' deficit USD -467.2m (lines 226-250)."
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1772016/000177201626000022/brbr-20260630.htm",
+      "errors": [],
+      "unknowns": [
+        "Issuer filing acceptance date not independently rechecked."
+      ]
+    },
+    {
+      "index": 7,
+      "ticker": "CALX",
+      "approved": false,
+      "facts_verified": [],
+      "url": "https://www.calix.com/press-release/2026/10/trusted-secure-predictable-ai-connexions.html",
+      "errors": [
+        "Primary URL returned internal error on open; not independently verified."
+      ],
+      "unknowns": [
+        "Date, issuer and summary require alternative official source."
+      ]
+    },
+    {
+      "index": 8,
+      "ticker": "CGEM",
+      "approved": true,
+      "facts_verified": [
+        "Issuer release identifies Cullinan Therapeutics / Nasdaq CGEM, dated Oct 19, 2026; reports Cohort C zipalertinib study in NSCLC with active CNS metastases (lines 47-56)."
+      ],
+      "url": "https://investors.cullinantherapeutics.com/news-releases/news-release-details/zipalertinib-demonstrates-clinically-meaningful-intracranial",
+      "publication": "Oct 19, inside cutoff and news window.",
+      "errors": [],
+      "unknowns": []
+    },
+    {
+      "index": 9,
+      "ticker": "CIGI",
+      "approved": false,
+      "facts_verified": [
+        "Issuer Q2 report shows non-current long-term debt USD 2,486,537 thousand (line 197)."
+      ],
+      "url": "https://corporate.colliers.com/news/news-details/2026/Colliers-Reports-Second-Quarter-Results/default.aspx",
+      "errors": [
+        "Equity input USD 1,544,683 thousand not retrieved/verified in opened lines; value needs balance-sheet total-equity line."
+      ],
+      "unknowns": [
+        "Need verify matching total shareholders' equity and same-period date."
+      ]
+    },
+    {
+      "index": 10,
+      "ticker": "CLMT",
+      "approved": false,
+      "facts_verified": [
+        "SEC filing reports total stockholders' equity -USD 1,137.1m (line 174)."
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/2013745/000201374526000024/clmt-20260630.htm",
+      "errors": [
+        "Long-term debt input USD 2,225.2m not retrieved/verified in output."
+      ],
+      "unknowns": [
+        "Need direct balance-sheet debt figure plus date confirmation."
+      ]
+    }
+  ],
+  "noted_scope": "Partial independent review only; false means not cleared on current evidence and may reflect incomplete retrieval, not necessarily underlying falsity."
+}
