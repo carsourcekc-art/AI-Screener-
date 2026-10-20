@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Resume saved run 39392576802: source collection is already saved (500 rows); ChatGPT research is active. Do not repeat collection. Finish all 430 queued tickers, then import, retry Gemini for new news, save and verify final CSVs. Daily schedules stay off.",
+  "current_task": "Parallel Luna workflow and concrete repairs saved; existing run39392576802 research audited/reconciled. No stock recollection. GitHub execution failed before code, so focused tests and final import/Gemini/CSV verification remain pending. Daily schedules paused.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -23,14 +23,12 @@
   },
   "latest_output": "outputs/research/2026-10-16/39106662123/screener.csv",
   "running_job": null,
-  "last_real_progress_utc": "2026-10-21T01:30:00Z",
+  "last_real_progress_utc": "2026-10-20T19:47:00.861Z",
   "blocked": [
-    "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
-    "Two weekday full runs at the measured 58m54s runtime would use about 2,600 Actions minutes per month before overhead; morning/evening caching and refresh separation need testing before schedules are enabled.",
-    "Insider Transactions and Institutional Transactions were blank in the short export; no new tested fix was implemented for them."
+    "Actual synthetic GitHub run39484731640 failed before first step. File connection and request trigger work; detailed failure annotations not exposed, cause unknown. No local code service. Runtime tests, live Gemini retry and combined output verification remain unexecuted."
   ],
-  "next_command": "Run completion-only workflow using the saved approved evidence and research log. Retry Gemini for newly verified news, complete imports/summaries, save final combined files, fetch them back, verify the manifest, and write the completion receipt. Keep daily schedules off.",
-  "status": "CHATGPT_RESEARCH_COMPLETE",
+  "next_command": "One-time recovery check: inspect current execution/error details. If available run focused tests, fix real failures, then completion-only request for39392576802 using audited evidence/log and reviewed-001. Never recollect stocks or enable daily schedules.",
+  "status": "REPAIRS_SAVED_EXECUTION_BLOCKED",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -231,7 +229,7 @@
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-10-20T17:19:08.027Z",
+  "updated_utc": "2026-10-20T19:47:00.861Z",
   "latest_test_output": {
     "run_id": "38701607876",
     "rows": 22,
@@ -487,13 +485,18 @@
   },
   "automation_pause": {
     "requested_local": "2026-10-16 America/Chicago",
-    "checked_utc": "2026-10-16T21:06:01.906Z",
+    "checked_utc": "2026-10-20T19:47:00.861Z",
     "workflows_manual_only": 12,
     "code_trigger_workflows_changed": 9,
     "active_runs": 0,
     "queued_runs": 0,
     "report": "docs/PAUSED_AND_NEXT_STEPS_2026-10-16.md",
-    "new_run_launched": false
+    "new_run_launched": false,
+    "chatgpt_morning_paused": true,
+    "chatgpt_evening_paused": true,
+    "github_daily": "paused",
+    "one_time_recovery_task_id": "6ad7c4c419cc8191919c4004bfca66fe",
+    "one_time_recovery_schedule": "BEGIN:VEVENT\nDTSTART:20261020T204508Z\nEND:VEVENT"
   },
   "github_budget": {
     "source": "User report",
@@ -561,7 +564,7 @@
     "automatic_schedules_enabled": false
   },
   "full_run_process": {
-    "version": 1,
+    "version": 2,
     "start_prompt": "docs/RUN_FULL_SCREENER.txt",
     "procedure": "docs/FULL_RUN_PROCEDURE.md",
     "source_workflow": ".github/workflows/research-screener.yml",
@@ -571,43 +574,46 @@
       "workflow": "Research Screener Validation #16",
       "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/39392576802",
       "target": 500,
-      "phase": "chatgpt_research_in_progress",
+      "phase": "research audit saved; focused runtime validation and final completion pending",
       "started_local": "2026-10-20T03:19 America/Chicago",
       "daily_schedule": "off",
       "prior_preflight_run": "39392270873",
       "preflight_fix_commit": "f5f36467106496224ebc8523a75596ffaeef8051",
       "source_directory": "outputs/research/2026-10-19/39392576802",
       "chatgpt": {
-        "model": "GPT-6 Luna (current conversation model; low-cost bulk run)",
-        "completed_ticker_count": 100,
+        "model": "Explicit GPT-6 Luna low repair worker; engineering/audit Sol. Prior bulk model claim preserved in log.",
+        "completed_ticker_count": 430,
         "total_queued_tickers": 430,
-        "next_batch_start": 101,
+        "next_batch_start": null,
         "batch_size": 20,
         "evidence_path": "outputs/research/2026-10-19/39392576802/chatgpt/approved_evidence.json",
         "research_log_path": "outputs/research/2026-10-19/39392576802/chatgpt/research_log.json",
-        "research_commit": "407915bc7069eedabcd2219167ab50bf29d60b02",
-        "gemini_retry_status": "Code change saved but runtime test job failed before first step; no Gemini call yet.",
+        "research_commit": "f3848e7333ccba09e031f9571091729bb3504627",
+        "gemini_retry_status": "Code repaired, live untested; no new calls.",
         "daily_schedule": "off",
-        "checkpoint_validation": "100/430 queue tickers complete (153/153 fields terminal). Batch 5 completed; near-window items are flagged and DCTH's filing source gap is recorded.",
+        "checkpoint_validation": "813 exact unique queue keys recorded;18 malformed news entries genuinely retried;29rechecked candidates;716historical check times unknown with preserved claims.",
         "plugin_calls_logged": {
-          "zacks": 21,
-          "the_fly": 5
-        }
+          "zacks": 86,
+          "the_fly": 22,
+          "certainty": "historical recorded claims; not independently re-counted from raw receipts"
+        },
+        "recorded_terminal_fields": 813,
+        "independent_whole_queue_certification": false,
+        "evidence_commit": "460acb04d3633f07df1fcbdcba29c08a77f7224d"
       },
       "source_collection_status": "SAVED_500_ROWS",
       "user_hold": null,
       "recovery_checkpoint": {
-        "recorded_utc": "2026-10-20T19:00:00Z",
+        "recorded_utc": "2026-10-20T19:47:00.861Z",
         "source_run_id": "39392576802",
-        "completed_queue_tickers": 40,
+        "completed_queue_tickers": 430,
         "total_queue_tickers": 430,
-        "next_ticker": "AWF",
-        "batch2_status": "complete",
-        "research_commit": "f873451b3662d7a4155d0ddd4f3d197fa43e5e86",
+        "next_ticker": null,
+        "research_commit": "f3848e7333ccba09e031f9571091729bb3504627",
         "new_source_runs": 0,
         "new_gemini_calls": 0,
         "daily_schedules": "off",
-        "next_action": "Continue at AWF, save progress every 20 ticker rows, then run completion-only import/Gemini/save/verification."
+        "next_action": "One-time recovery check: inspect current execution/error details. If available run focused tests, fix real failures, then completion-only request for39392576802 using audited evidence/log and reviewed-001. Never recollect stocks or enable daily schedules."
       }
     },
     "latest_combined_output": null,
@@ -629,51 +635,71 @@
       "LT Debt/Equity"
     ],
     "completion_receipt": "outputs/research/full_runs/RUN_ID.json",
-    "live_validation": "Active: source collection already saved (500 rows). ChatGPT research resumed by user; first 20 queue tickers fully reconciled. No source recollection.",
-    "validation": "Historical checks predate current repairs. Current repairs read back exactly but NOT executed.",
+    "live_validation": "Source500rows already saved. Audited813queuedfield records,18genuine Luna repairs and29candidates. Final importer/Gemini/receipt still pending.",
+    "validation": "Repairs and focused tests SAVED; synthetic job failed before code execution. JSON structural invariants checked in conversation; Python/runtime tests NOT_RUN.",
     "evidence": "docs/diagnostics/FULL_RUN_SETUP_2026-10-20.json",
     "source_step_timeout_minutes": 145,
     "source_job_timeout_minutes": 160,
     "manual_only_workflows": 13,
     "recovery_document": "docs/SCREENER_RECOVERY.md",
     "access_assessment": {
-      "checked_utc": "2026-10-20T17:19:08.027Z",
-      "github_connection": "CONNECTED_as_thedukeryan",
-      "app_permission": "Allow all actions",
-      "file_read": "verified",
-      "file_write": "verified recovery document and prompt updates",
-      "local_code_service": "unavailable in this conversation",
-      "browser_control": "not exposed in this conversation",
-      "workflow_dispatch_action": "not exposed in this conversation",
-      "preferred_fallback": "Request-file trigger installed and proved to create test job; execution still fails before first step.",
+      "checked_utc": "2026-10-20T19:47:00.861Z",
+      "github_connection": "CONNECTED_FILE_READ_AND_WRITE_VERIFIED",
+      "request_file_trigger": "ACTUAL_JOB_CREATED",
+      "latest_test_run": "39484731640",
+      "latest_test_result": "FAILED_BEFORE_FIRST_STEP",
+      "execution_error_cause": "UNKNOWN",
+      "annotations_access": "NOT_EXPOSED",
+      "local_code_service": "UNAVAILABLE",
+      "browser_control": "NOT_EXPOSED",
       "new_source_runs": 0,
-      "new_gemini_calls": 0,
-      "schedule_changes": 0
+      "new_gemini_calls": 0
     },
     "recovery_checkpoint": {
-      "recorded_utc": "2026-10-20T20:02:00Z",
+      "recorded_utc": "2026-10-20T19:47:00.861Z",
       "source_run_id": "39392576802",
-      "completed_queue_tickers": 100,
+      "completed_queue_tickers": 430,
       "total_queue_tickers": 430,
-      "next_ticker": "DGXX",
-      "batch5_status": "complete with source/date gaps flagged",
-      "research_commit": "407915bc7069eedabcd2219167ab50bf29d60b02",
+      "next_ticker": null,
+      "research_commit": "f3848e7333ccba09e031f9571091729bb3504627",
       "new_source_runs": 0,
       "new_gemini_calls": 0,
       "daily_schedules": "off",
-      "next_action": "Continue rows 101-120 beginning DGXX; checkpoint every 20 tickers."
-    }
+      "next_action": "One-time recovery check: inspect current execution/error details. If available run focused tests, fix real failures, then completion-only request for39392576802 using audited evidence/log and reviewed-001. Never recollect stocks or enable daily schedules."
+    },
+    "parallel_procedure": "docs/PARALLEL_RESEARCH_PROCEDURE.md",
+    "parallel_system_repair": "docs/diagnostics/PARALLEL_SYSTEM_REPAIR_2026-10-20.json"
   },
   "active_run": {
     "run_id": "39392576802",
-    "phase": "chatgpt research complete; import/Gemini/final verification pending",
+    "phase": "research audit saved; focused runtime validation and final completion pending",
     "completed_tickers": 430,
     "total_tickers": 430,
-    "research_log_commit": "c081b77387119d0dcedc9bad5823532493505035",
-    "approved_evidence_commit": "897a169ed5944d67d215cc165a285d4774b6e18e",
+    "research_log_commit": "f3848e7333ccba09e031f9571091729bb3504627",
+    "approved_evidence_commit": "460acb04d3633f07df1fcbdcba29c08a77f7224d",
     "completed_batches": 22,
     "next_batch_start": null,
     "source_runs_started": 0,
-    "gemini_calls": 0
+    "gemini_calls": 0,
+    "queued_fields": 813,
+    "recorded_terminal_fields": 813,
+    "coverage_basis": "Recorded terminal outcomes;18 malformed news entries actually retried; historical whole-queue execution not independently certified",
+    "candidate_items": 29,
+    "queued_verified_candidates": 26,
+    "historical_observation_times_unknown": 716
+  },
+  "historical_blocked_notes": [
+    "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
+    "Two weekday full runs at the measured 58m54s runtime would use about 2,600 Actions minutes per month before overhead; morning/evening caching and refresh separation need testing before schedules are enabled.",
+    "Insider Transactions and Institutional Transactions were blank in the short export; no new tested fix was implemented for them."
+  ],
+  "parallel_research": {
+    "workers": 5,
+    "model": "gpt-6-luna",
+    "reasoning": "low",
+    "coordinator": 1,
+    "repair_engineer": 1,
+    "checkpoint_tickers": 20,
+    "readiness": "SAVED_RUNTIME_VALIDATION_BLOCKED"
   }
 }
