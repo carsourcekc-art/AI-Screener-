@@ -742,6 +742,58 @@
         "https://ir.bgcg.com/news/bgc-group-to-report-third-quarter-2026-financial-results-on-november-5-2026/e939c339-443b-4ab1-92bd-687c84cf39cb"
       ],
       "reason": "Original issuer announcement falls within the saved news window; approved evidence added."
+    },
+    {
+      "ticker": "AYI",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T19:15:00Z",
+      "queries": [
+        "AYI official investor news archive October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://www.investors.acuitybrands.com/news-releases"
+      ],
+      "reason": "Acuity's issuer news page shows its latest release Sep 29, before the window."
+    },
+    {
+      "ticker": "AZZ",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T19:15:00Z",
+      "queries": [
+        "AZZ official investor news archive October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://investor.azz.com/press-releases"
+      ],
+      "reason": "AZZ issuer archive shows releases dated Oct 13 and Oct 8 as newest, both before the window opens."
+    },
+    {
+      "ticker": "BANR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T19:15:00Z",
+      "queries": [
+        "BANR official investor news archive October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://investor.bannerbank.com/overview/default.aspx"
+      ],
+      "reason": "Banner investor site shows its latest earnings announcement dated Sep 30, before the window."
+    },
+    {
+      "ticker": "BCAL",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T19:15:00Z",
+      "queries": [
+        "BCAL official investor news archive October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://ir.californiabankofcommerce.com/financials/quarterly-results/default.aspx"
+      ],
+      "reason": "California BanCorp's official quarterly-results archive shows Q2 results and no in-window company release in the checked results."
     }
   ],
   "plugin_checks": [
@@ -907,6 +959,13 @@
       "status": "in_progress",
       "completed_at_utc": "2026-10-20T19:10:00Z",
       "notes": "Verified and saved eligible Oct 19 issuer announcements for BELFB and BGC; remaining items are still being checked."
+    },
+    {
+      "batch": 3,
+      "rows": "41-60 (AWF-BTQ)",
+      "status": "in_progress",
+      "completed_at_utc": "2026-10-20T19:15:00Z",
+      "notes": "6 of 44 queue items terminal: BELFB and BGC verified in-window news; AYI, AZZ, BANR and BCAL checked with no in-window result."
     }
   ]
 }
