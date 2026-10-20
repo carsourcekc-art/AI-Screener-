@@ -106,6 +106,8 @@ def _preserved(source, output, report, digest_tickers=()):
         for field in old_columns:
             if old["Ticker"] in changed and field in {"Populated Field Count", "ChatGPT Supplement Cutoff", "ChatGPT Supplement Evidence ID"}:
                 continue
+            if old["Ticker"] in digest_tickers and field in {"Daily Digest AI Status", "News Evidence JSON"}:
+                continue
             if old["Ticker"] in news and field in news_metadata:
                 continue
             if old["Ticker"] in earnings and field.startswith("Earnings Date "):
@@ -160,7 +162,18 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
         digest_result = {"status": "NOT_REQUESTED"}
         if digest_enricher is not None:
             news_symbols = {item["ticker"] for item in full["applied"] if item["field"] == "News Title"}
-            digest_result = digest_enricher(stage, contract["cutoff"], news_symbols)
+            # A failed optional summarizer must not discard accepted research.
+            # Roll back partial adapter writes before continuing to save.
+            backups = {name: (stage / name).read_bytes() for name in
+                       ("extended_chatgpt_reviewed.csv", "screener_chatgpt_reviewed.csv")}
+            try:
+                digest_result = digest_enricher(stage, contract["cutoff"], news_symbols)
+            except Exception as exc:
+                for name, data in backups.items():
+                    (stage / name).write_bytes(data)
+                digest_result = {"status": "GEMINI_FOLLOWUP_FAILED",
+                                 "error_type": type(exc).__name__,
+                                 "new_digests": 0, "continued_without_gemini": True}
             for name, report in (("extended_chatgpt_reviewed.csv", full), ("screener_chatgpt_reviewed.csv", short)):
                 report["output_sha256"] = digest(stage / name)
                 report["output_columns"] = len(read_csv(stage / name)[0])
