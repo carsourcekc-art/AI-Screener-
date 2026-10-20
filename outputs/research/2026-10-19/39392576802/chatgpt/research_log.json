@@ -716,6 +716,32 @@
         "https://ir.ateapharma.com/news-releases/news-release-details/atea-pharmaceuticals-reports-second-quarter-2026-financial/"
       ],
       "reason": "No matched pre-release consensus revenue estimate was established for the biotech's latest reported period; no surprise was inferred."
+    },
+    {
+      "ticker": "BELFB",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-20T19:10:00Z",
+      "queries": [
+        "BELFB issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/10/19/3383423/0/en/bel-fuse-schedules-third-quarter-2026-financial-results-conference-call.html"
+      ],
+      "reason": "Original issuer announcement falls within the saved news window; approved evidence added."
+    },
+    {
+      "ticker": "BGC",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-20T19:10:00Z",
+      "queries": [
+        "BGC issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://ir.bgcg.com/news/bgc-group-to-report-third-quarter-2026-financial-results-on-november-5-2026/e939c339-443b-4ab1-92bd-687c84cf39cb"
+      ],
+      "reason": "Original issuer announcement falls within the saved news window; approved evidence added."
     }
   ],
   "plugin_checks": [
@@ -738,6 +764,12 @@
       "calls": 1,
       "status": "success",
       "reason": "Actual five-ticker call returned article for ATLC (Oct 7, outside cutoff window), no_data for ASAN, ATLQ, AUNA and AVIR."
+    },
+    {
+      "name": "Zacks real-time news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Actual batched calls covered 20 tickers. Returned mostly no_data or generic market commentary; no Zacks item imported as company news."
     }
   ],
   "gemini_retry": {
@@ -868,6 +900,13 @@
       "status": "complete",
       "completed_at_utc": "2026-10-20T19:00:00Z",
       "notes": "All missing fields have terminal outcomes. Auna Oct 15 item excluded because its 8:30 AM ET timestamp precedes the Oct 15 11:59 PM ET window start."
+    },
+    {
+      "batch": 3,
+      "rows": "41-60 (AWF-BTQ)",
+      "status": "in_progress",
+      "completed_at_utc": "2026-10-20T19:10:00Z",
+      "notes": "Verified and saved eligible Oct 19 issuer announcements for BELFB and BGC; remaining items are still being checked."
     }
   ]
 }
