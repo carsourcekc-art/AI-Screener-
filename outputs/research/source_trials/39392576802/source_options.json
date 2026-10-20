@@ -1,0 +1,53 @@
+{
+  "collected_utc": "2026-10-20T08:21:16.695975+00:00",
+  "sources": [
+    {
+      "source": "nasdaq_directory",
+      "url": "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
+      "requests": 1,
+      "http_status": 200,
+      "bytes": 348698,
+      "status": "OK",
+      "returned_rows": 5617,
+      "seconds": 0.611
+    },
+    {
+      "source": "other_listings",
+      "url": "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt",
+      "requests": 1,
+      "http_status": 200,
+      "bytes": 543129,
+      "status": "OK",
+      "returned_rows": 7674,
+      "seconds": 0.354
+    },
+    {
+      "source": "tradingview",
+      "url": "https://scanner.tradingview.com/america/scan",
+      "requests": 1,
+      "http_status": 200,
+      "bytes": 54557,
+      "status": "OK",
+      "returned_rows": 500,
+      "provider_total": 2975,
+      "fields": [
+        "d",
+        "s"
+      ],
+      "seconds": 0.174
+    },
+    {
+      "source": "fmp_screener",
+      "status": "NO_CONFIGURED_KEY",
+      "requests": 0
+    }
+  ],
+  "account_usage_before_test": "Not exposed; earlier test usage must not be treated as zero.",
+  "limits": "Availability test only. HTTP success does not establish complete coverage, subscription access, licensing, or repeated-day reliability.",
+  "primary_choice": "Existing Yahoo filtered discovery; its runtime/request report is captured by run_research.py.",
+  "notes": {
+    "nasdaq": "Free automated directory; lacks cap/price filters and therefore does not solve per-ticker work.",
+    "tradingview": "Public scanner is already used by inherited field adapter, but no supported unattended data API is offered. Manual export remains an option.",
+    "fmp": "Supported screener API; the configured account must actually permit the endpoint. No purchase or upgrade is made."
+  }
+}
