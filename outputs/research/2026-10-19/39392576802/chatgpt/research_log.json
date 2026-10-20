@@ -965,6 +965,19 @@
         "https://ir.braveheart.bio/news-events/news-releases"
       ],
       "reason": "Issuer news page returned HTTP 403 and the search result did not expose a reliable publication date; no date-sensitive item imported."
+    },
+    {
+      "ticker": "BTQ",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T19:25:00Z",
+      "queries": [
+        "BTQ Technologies official investor releases October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://www.btq.com/investors"
+      ],
+      "reason": "BTQ issuer page lists Sep 30 as latest release, before the window."
     }
   ],
   "plugin_checks": [
@@ -993,6 +1006,12 @@
       "calls": 4,
       "status": "success",
       "reason": "Actual batched calls covered 20 tickers. Returned mostly no_data or generic market commentary; no Zacks item imported as company news."
+    },
+    {
+      "name": "The Fly Market Intelligence",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual 20-ticker query returned restricted access; its only ticker-specific result was an AZZ price-target note dated Oct 15 05:28 ET, before the news window. No restricted content used."
     }
   ],
   "gemini_retry": {
@@ -1144,6 +1163,13 @@
       "status": "in_progress",
       "completed_at_utc": "2026-10-20T19:20:00Z",
       "notes": "18/20 News Title items are terminal; BGC and BELFB were verified in-window, most others had no relevant in-window release, AWF and BRVE source access/date checks remain flagged as errors."
+    },
+    {
+      "batch": 3,
+      "rows": "41-60 (AWF-BTQ)",
+      "status": "in_progress",
+      "completed_at_utc": "2026-10-20T19:25:00Z",
+      "notes": "All 20 News Title queue items now have terminal outcomes; BGC and BELFB verified, AWF and BRVE access/date problems remain flagged. Numeric items still pending."
     }
   ]
 }
