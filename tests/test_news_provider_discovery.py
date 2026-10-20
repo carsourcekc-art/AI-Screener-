@@ -78,3 +78,40 @@ def test_discovered_url_requires_original_publisher_time(tmp_path):
     assert result.items == ()
     assert result.status == 'partial'
     assert any('original publication time unavailable' in x for x in result.failures)
+
+
+
+class FakeClock:
+    def __init__(self):
+        self.now = 0.0
+        self.waits = []
+
+    def monotonic(self):
+        return self.now
+
+    def sleep(self, seconds):
+        self.waits.append(seconds)
+        self.now += seconds
+
+
+def test_alpaca_runs_before_newsdata_and_newsdata_is_paced():
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    rows = [{'Ticker': str(i), 'Company': 'Issuer ' + str(i)} for i in range(12)]
+    client = Client({'status': 'success', 'results': [], 'news': []})
+    clock = FakeClock()
+    discovery = KeyedNewsDiscovery(rows, cutoff, client,
+        env={'NEWSDATA_API_KEY': 'NEWS', 'ALPACA_API_KEY': 'ALPACA', 'ALPACA_SECRET_KEY': 'SECRET'},
+        monotonic=clock.monotonic, sleep=clock.sleep)
+    discovery.load()
+
+    assert 'alpaca.markets' in client.calls[0][0]
+    assert all('newsdata.io' in call[0] for call in client.calls[1:])
+    assert clock.waits == pytest.approx([30.1, 30.1])
+    assert discovery.report['providers']['newsdata']['requests'] == 3
+    assert discovery.report['providers']['newsdata']['rate_limit_wait_seconds'] == pytest.approx(60.2)
+
+
+def test_newsdata_spacing_cannot_be_lowered_below_free_tier_limit():
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    with pytest.raises(ValueError, match='at least 30.1 seconds'):
+        KeyedNewsDiscovery([], cutoff, Client({}), env={}, newsdata_interval_seconds=30.0)
