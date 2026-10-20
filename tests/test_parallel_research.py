@@ -89,6 +89,84 @@ class ParallelResearchTests(unittest.TestCase):
         self.assertEqual(len(result["report"]["rejected_evidence"]), 1)
         self.assertEqual(result["evidence"]["items"], [])
         self.assertEqual(len(result["report"]["retry_candidates"]), 1)
+        self.assertTrue(result["research_log"]["attempts"][0]["retry_required"])
+        self.assertIn({"ticker": "T0", "field": "News Title", "shard_id": "batch-01"},
+                      result["report"]["pending_fields"])
+        self.assertFalse(result["report"]["ready_for_import"])
+
+    def completed_checkpoints(self):
+        checkpoints = []
+        for index, shard in enumerate(self.plan["shards"]):
+            cp = self.checkpoint(index)
+            cp["attempts"] = [self.attempt(row["ticker"], field)
+                              for row in shard["rows"] for field in row["missing_fields"]]
+            checkpoints.append(cp)
+        return checkpoints
+
+    def test_complete_work_with_audit_or_retry_flag_stays_pending(self):
+        for flag in ("audit_requires_retry", "retry_required"):
+            with self.subTest(flag=flag):
+                checkpoints = self.completed_checkpoints()
+                checkpoints[0]["attempts"][0][flag] = True
+                result = merge_shards(self.plan, self.template, checkpoints)
+                self.assertEqual(len(result["report"]["pending_fields"]), 1)
+                self.assertFalse(result["report"]["ready_for_import"])
+
+    def test_first_rejection_blocks_ready_even_when_all_fields_logged(self):
+        checkpoints = self.completed_checkpoints()
+        checkpoints[0]["attempts"][0]["outcome"] = "verified"
+        result = merge_shards(self.plan, self.template, checkpoints)
+        self.assertFalse(result["report"]["ready_for_import"])
+        self.assertEqual(len(result["report"]["pending_fields"]), 1)
+
+    def test_exhausted_actual_repair_can_leave_terminal_source_error(self):
+        checkpoints = self.completed_checkpoints()
+        entry = checkpoints[0]["attempts"][0]
+        entry.update(outcome="source_error", previous_outcome="verified",
+                     retry_after_repair_completed=True, retry_required=False,
+                     audit_requires_retry=False, reason="Repaired source retried; still unavailable")
+        result = merge_shards(self.plan, self.template, checkpoints)
+        self.assertEqual(result["report"]["pending_fields"], [])
+        self.assertEqual(result["report"]["retry_candidates"], [])
+        self.assertTrue(result["report"]["ready_for_import"])
+        self.assertFalse(result["report"]["complete"])
+
+    def test_historical_unknown_time_preserves_claim_without_relabeling(self):
+        cp = self.checkpoint()
+        entry = self.attempt()
+        claimed = entry["checked_at_utc"]
+        entry.update(checked_at_utc=None, observation_time_status="unknown_historical",
+                     saved_at_utc="2026-10-20T18:00:00Z",
+                     original_claimed_checked_at_utc=claimed)
+        cp["attempts"] = [entry]
+        actual = merge_shards(self.plan, self.template, [cp])["research_log"]["attempts"][0]
+        self.assertIsNone(actual["checked_at_utc"])
+        self.assertEqual(actual["original_claimed_checked_at_utc"], claimed)
+        self.assertEqual(actual["saved_at_utc"], "2026-10-20T18:00:00Z")
+
+    def test_null_observation_requires_explicit_valid_historical_metadata(self):
+        for patch in ({}, {"saved_at_utc": "2026-10-20T18:00:00Z"},
+                      {"observation_time_status": "unknown_historical"},
+                      {"observation_time_status": "unknown_historical", "saved_at_utc": "bad"}):
+            with self.subTest(patch=patch):
+                cp = self.checkpoint()
+                entry = self.attempt()
+                entry.update(checked_at_utc=None, **patch)
+                cp["attempts"] = [entry]
+                with self.assertRaises(ValueError):
+                    merge_shards(self.plan, self.template, [cp])
+
+    def test_unknown_evidence_kind_is_rejected_but_other_work_survives(self):
+        cp = self.checkpoint()
+        cp["attempts"] = [self.attempt()]
+        cp["items"] = [{"ticker": "T0", "kind": "unrecognized",
+                        "url": "https://example.com/unknown"}]
+        result = merge_shards(self.plan, self.template, [cp])
+        self.assertEqual(len(result["report"]["rejected_evidence"]), 1)
+        self.assertEqual(len(result["research_log"]["attempts"]), 1)
+        cp["items"][0]["ticker"] = "T1"
+        with self.assertRaises(ValueError):
+            merge_shards(self.plan, self.template, [cp])
 
     def test_valid_evidence_and_plugin_calls_survive(self):
         cp = self.checkpoint()
