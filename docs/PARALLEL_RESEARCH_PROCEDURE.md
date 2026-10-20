@@ -76,7 +76,12 @@ Never overwrite a newer checkpoint with an older copy.
 
 Existing valid cumulative research can seed a worker checkpoint only for that
 worker's assigned fields. Audit its actual search trail and accepted evidence
-first. Do not relabel an unchecked inherited entry as a new search.
+first. Do not relabel an unchecked inherited entry as a new search. If an
+adequately recorded inherited attempt has no reliable observation time, retain
+checked_at_utc=null with observation_time_status="unknown_historical" and a
+valid saved_at_utc. Preserve its original claimed timestamp in a separate audit
+field. The save time is not the observation time. Null terminal timestamps
+without this explicit uncertainty metadata fail validation.
 
 ## Actual research and truthful status
 
@@ -147,7 +152,11 @@ Merge outputs are approved_evidence.json, research_log.json and merge_report.jso
 The merge rejects changed provenance, unknown/duplicate shard files, ownership
 conflicts, duplicate field attempts and unsupported evidence. Invalid individual
 evidence is flagged and excluded while valid evidence survives. Verified
-attempts without accepted evidence become source_error with retry candidates.
+attempts without accepted evidence become source_error with retry_required=true
+on the first rejection. This remains pending and cannot make ready_for_import
+true. Either audit_requires_retry=true or retry_required=true also keeps any
+otherwise terminal attempt pending. Unknown evidence kinds are rejected per
+item; foreign ticker/field ownership still fails safely.
 Missing worker checkpoints leave pending fields; they do not fabricate success.
 The merge report always sets complete=false and verified_import=false.
 
@@ -161,7 +170,11 @@ report and the actual import report. For each source_error or import rejection:
    original shard ID and file; do not change the immutable plan).
 3. Retry once after the repair, saving the real new outcome and previous notes.
 4. Merge/import again. If still unsupported or unavailable, deliver blanks
-   with the final failure reason; do not repeat forever.
+   with the final failure reason; do not repeat forever. Record the actual
+   repair retry as retry_after_repair_completed=true and clear audit_requires_retry
+   and retry_required only after that retry. A terminal source_error may then
+   remain as an honest exhausted gap. A missing or rejected first-pass finding
+   cannot skip its required repair retry just by changing its outcome.
 
 The helper repaired_retry_plan selects only explicitly repaired fields that
 have not already used their repair retry. It does not automatically execute
@@ -180,7 +193,7 @@ authorized mechanism can finish the work.
 
 ## Verification of this implementation
 
-Added offline planner/merge code and ten focused unittest cases in
+Added offline planner/merge code and sixteen focused unittest cases in
 tests/test_parallel_research.py. Run:
 
 ```bash
