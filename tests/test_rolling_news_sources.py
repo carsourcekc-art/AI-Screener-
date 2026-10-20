@@ -122,3 +122,25 @@ def test_three_newest_future_and_stale_dates_excluded(tmp_path):
     result=RollingNewsSources(cache_dir=tmp_path,cutoff=CUT,getter=getter,feeds=[('wire',rss)]).items_for('EX','Example Holdings')
     assert len(result.items)==3 and [row['content']['pubDate'][:10] for row in result.items]==['2026-10-12','2026-10-11','2026-10-10']
     assert 'Future article excluded' in result.failures
+
+
+
+def test_keyless_shared_feed_runs_before_keyed_provider_discovery(tmp_path):
+    events = []
+    feed_url = 'https://wire.example/rss'
+
+    def getter(url, **kwargs):
+        events.append('public_feed')
+        return Response(b'<rss><channel></channel></rss>', url)
+
+    def discovery():
+        events.append('keyed_provider')
+        return {'items': [], 'successes': [], 'failures': [], 'pending': 0}
+
+    source = RollingNewsSources(
+        cache_dir=tmp_path, cutoff=CUT, getter=getter,
+        feeds=[('wire', feed_url)], discovery=discovery,
+    )
+    source._load_shared()
+
+    assert events == ['public_feed', 'keyed_provider']
