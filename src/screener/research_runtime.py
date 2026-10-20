@@ -12,7 +12,7 @@ DEFAULTS = {
 def runtime_settings(raw):
     values = dict(DEFAULTS, **raw.get("research_runtime", {}))
     for key, ceiling in (("collector_seconds", 7200), ("extras_seconds", 1200),
-                         ("news_seconds", 3600), ("news_request_limit", 5000),
+                         ("news_seconds", 5400), ("news_request_limit", 5000),
                          ("newsdata_request_cap", 200), ("alpaca_news_request_cap", 50),
                          ("web_max_tickers", 20)):
         value = values[key]
