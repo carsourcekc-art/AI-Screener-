@@ -14,29 +14,63 @@ from screener.full_run import finalize, read_csv, blank
 
 
 def gemini_followup(stage, cutoff, symbols):
+    """Summarize new and previously failed news in small, independently retried batches."""
     key = os.getenv("GEMINI_API_KEY")
-    if not symbols:
-        return {"status": "NO_NEW_NEWS", "new_digests": 0}
-    if not key:
-        return {"status": "GEMINI_API_KEY_MISSING", "new_digests": 0}
     import pandas as pd
     from screener.news_digest import enrich_news_frame
+
     path = stage / "extended_chatgpt_reviewed.csv"
     columns, rows = read_csv(path)
-    selected = [row for row in rows if row["Ticker"] in symbols and blank(row.get("Daily Digest"))]
+    retryable = lambda value: (str(value or "").startswith("GEMINI_ERROR_")
+                               or str(value or "") == "AI_INPUT_LIMIT")
+    selected = [row for row in rows
+                if blank(row.get("Daily Digest"))
+                and (row["Ticker"] in symbols or retryable(row.get("Daily Digest AI Status")))]
     if not selected:
-        return {"status": "NO_MISSING_NEW_DIGESTS", "new_digests": 0}
-    enhanced = enrich_news_frame(pd.DataFrame(selected), gemini_key=key, now=timestamp(cutoff))
-    updates, added = {}, 0
-    for row in enhanced.to_dict("records"):
-        updates[row["Ticker"]] = {name: row.get(name, "") for name in
-                                  ("Daily Digest AI Status", "News Evidence JSON")}
-        if not blank(row.get("Daily Digest")):
-            updates[row["Ticker"]]["Daily Digest"] = row["Daily Digest"]
-            added += 1
-    # Preserve the exact strings/units in every unrelated source cell.
+        return {"status": "NO_MISSING_DIGESTS", "new_digests": 0,
+                "eligible": 0, "retried_existing": 0}
+    if not key:
+        return {"status": "GEMINI_API_KEY_MISSING", "new_digests": 0,
+                "eligible": len(selected), "retried_existing": sum(
+                    row["Ticker"] not in symbols for row in selected)}
+
+    updates = {}
+    api_calls = 0
+    retry_count = 0
+    batch_results = []
+    # Five ticker requests keep each request below the former four-batch ceiling.
+    for start in range(0, len(selected), 5):
+        batch = selected[start:start + 5]
+        pending = batch
+        batch_statuses = {}
+        for attempt in range(2):
+            if not pending:
+                break
+            enhanced = enrich_news_frame(pd.DataFrame(pending), gemini_key=key,
+                                         now=timestamp(cutoff))
+            api_calls += 1
+            retry = []
+            for row in enhanced.to_dict("records"):
+                symbol = str(row.get("Ticker") or "").strip().upper()
+                status = str(row.get("Daily Digest AI Status") or "")
+                updates[symbol] = {name: row.get(name, "") for name in
+                                   ("Daily Digest AI Status", "News Evidence JSON")}
+                if not blank(row.get("Daily Digest")):
+                    updates[symbol]["Daily Digest"] = row["Daily Digest"]
+                batch_statuses[symbol] = status
+                if (attempt == 0 and blank(row.get("Daily Digest"))
+                        and status.startswith("GEMINI_ERROR_")):
+                    retry.append(next(item for item in batch if item["Ticker"] == symbol))
+            if retry:
+                retry_count += len(retry)
+                pending = retry
+            else:
+                pending = []
+        batch_results.append({"tickers": len(batch), "statuses": batch_statuses})
+
+    # Update only digest fields; preserve every unrelated original value/string.
     for name, compatibility in (("extended_chatgpt_reviewed.csv", False),
-                                 ("screener_chatgpt_reviewed.csv", True)):
+                                ("screener_chatgpt_reviewed.csv", True)):
         file = stage / name
         fields, data = read_csv(file)
         for row in data:
@@ -49,15 +83,26 @@ def gemini_followup(stage, cutoff, symbols):
                     fields.append(field)
                 row[field] = value
             if "Populated Field Count" in row:
-                row["Populated Field Count"] = sum(not blank(value) for field, value in row.items()
-                                                  if field != "Populated Field Count")
-        with file.open("w", newline="") as handle:
+                row["Populated Field Count"] = sum(
+                    not blank(value) for field, value in row.items()
+                    if field != "Populated Field Count")
+        with file.open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=fields)
             writer.writeheader()
             writer.writerows(data)
-    statuses = enhanced["Daily Digest AI Status"].value_counts(dropna=False).to_dict()
-    return {"status": "ATTEMPTED", "new_digests": added, "statuses": statuses}
 
+    final_rows = read_csv(stage / "extended_chatgpt_reviewed.csv")[1]
+    success = sum(not blank(updates.get(row["Ticker"], {}).get("Daily Digest"))
+                  for row in selected)
+    status_counts = {}
+    for row in selected:
+        status = str(updates.get(row["Ticker"], {}).get("Daily Digest AI Status") or "")
+        status_counts[status] = status_counts.get(status, 0) + 1
+    existing = sum(row["Ticker"] not in symbols for row in selected)
+    return {"status": "ATTEMPTED", "eligible": len(selected),
+            "retried_existing": existing, "new_digests": success,
+            "api_calls": api_calls, "retried_after_error": retry_count,
+            "statuses": status_counts, "batches": batch_results}
 
 def main():
     parser = argparse.ArgumentParser()
