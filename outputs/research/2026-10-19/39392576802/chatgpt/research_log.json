@@ -189,16 +189,16 @@
     {
       "ticker": "AERO",
       "field": "Revenue Surprise %",
-      "outcome": "unsupported_definition",
-      "checked_at_utc": "2026-10-20T16:20:00Z",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-20T18:34:00Z",
       "queries": [
-        "AERO Q3 2026 revenue actual and consensus before October 19 release"
+        "AERO Q3 2026 revenue actual and pre-release consensus estimate"
       ],
       "sources_checked": [
         "https://www.globenewswire.com/de/news-release/2026/10/19/3383928/0/en/aerom%C3%A9xico-reports-unaudited-third-quarter-2026-results.html",
-        "https://www.zacks.com/stock/news/3010836/aeromexico-aero-q3-earnings-how-key-metrics-compare-to-wall-street-estimates"
+        "https://www.el-fondo.com/en/news/aeromexico-reports-third-quarter-results-on-monday"
       ],
-      "reason": "Actual revenue $1.619bn is verified, but the located consensus material is post-release; no pre-release consensus timestamp verified."
+      "reason": "Issuer release reports USD 1.619bn for quarter ended Sep 30; Oct 17 pre-release article cites USD 1.66bn analyst consensus. Imported surprise = -2.47%."
     },
     {
       "ticker": "AERO",
@@ -357,9 +357,9 @@
     {
       "name": "Zacks Financial Data — get_real_time_news",
       "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
-      "calls": 2,
+      "calls": 3,
       "status": "success",
-      "reason": "Call 1 ABG result published Oct 20 (after cutoff), ABM results Oct 13 (outside four-day window); ABCL/ABEO/ABVX no_data. Call 2 ACLS results Oct 16 and Oct 5; ACI Oct 8; other requested tickers no_data. No plugin content imported because results were outside window or not original eligible evidence."
+      "reason": "Third actual call requested ABM, ACI, AERO, AGCO and ABVX. ABM/ACI/AGCO/AERO had returned content but dated after snapshot cutoff; ABVX no_data. No content imported because returned items failed the snapshot cutoff."
     },
     {
       "name": "The Fly Market Intelligence — search_news_articles",
@@ -421,8 +421,10 @@
   ],
   "reconciliation": {
     "date": "2026-10-20",
-    "note": "Corrected first checkpoint: removed six out-of-window evidence candidates; retained valid AERO result; added seven missing News Title outcomes. Count is not treated as complete tickers until each queued field is reconciled.",
+    "note": "First 20 queue rows now have terminal attempts for all 27 queued items, with valid AERO news and Revenue Surprise evidence. Six older news candidates excluded. This is one completed queue batch; research for the remaining 410 queued tickers remains.",
     "older_candidates_removed": 6,
-    "missing_news_attempts_added": 7
+    "missing_news_attempts_added": 7,
+    "first_batch_terminal_items": 27,
+    "first_batch_queue_items": 27
   }
 }
