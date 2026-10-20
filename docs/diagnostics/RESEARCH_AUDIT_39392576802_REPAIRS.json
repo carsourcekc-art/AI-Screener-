@@ -1,0 +1,561 @@
+{
+  "run_id": "39392576802",
+  "audit_recorded_at_utc": "2026-10-20T19:35:45.675Z",
+  "actor": "GPT-6.1 Sol independent audit agent; document/schema audit plus bounded recheck of existing evidence",
+  "research_log_commit": "c081b77387119d0dcedc9bad5823532493505035",
+  "research_log_blob_sha": "0636995b6178c164092bf3d3179a279b231de5f7",
+  "evidence_commit": "897a169ed5944d67d215cc165a285d4774b6e18e",
+  "evidence_blob_sha": "bd33dcad8ab3336cc25669ffd4151db0f00f6b86",
+  "counts": {
+    "queue_tickers": 430,
+    "queued_fields": 813,
+    "attempt_keys": 815,
+    "evidence_items": 29,
+    "news_items": 11,
+    "earnings_items": 12,
+    "financial_items": 6,
+    "malformed_news_attempts": 18,
+    "checked_at_after_own_commit": 758,
+    "evidence_checked_at_after_own_commit": 24,
+    "plugin_calls_claimed": {
+      "zacks": 86,
+      "the_fly": 22
+    }
+  },
+  "out_of_queue_keys": [
+    "BRBR|News Title",
+    "BRVE|News Title"
+  ],
+  "provenance_rule": "Do not use commit time as observation time. Preserve original claims, mark impossible checked_at as unknown/unverified, record saved_at from commit. Fresh checks may use this actual audit observation time with explicit audit scope. Never relabel an audit of a log as a new web search.",
+  "items": [
+    {
+      "index": 0,
+      "ticker": "AERO",
+      "field": "News Title",
+      "schema_action": "no schema correction",
+      "fresh_recheck": true,
+      "patch": {},
+      "audit": {
+        "ref": "turn178view1",
+        "notes": "Issuer-wire original publication timestamp and Q3 revenue reconfirmed."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 1,
+      "ticker": "AERO",
+      "field": "Revenue Surprise %",
+      "schema_action": "retain date-only as_of; apply importer date-precision fix",
+      "fresh_recheck": true,
+      "patch": {},
+      "audit": {
+        "ref": "turn181view0",
+        "notes": "USD1,619m actual and pre-result Oct17 USD1,660m consensus reconfirmed; date precision importer fix required."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 2,
+      "ticker": "AMC",
+      "field": "LT Debt/Equity",
+      "schema_action": "retain date-only as_of; apply importer date-precision fix",
+      "fresh_recheck": true,
+      "patch": {},
+      "audit": {
+        "ref": "turn178view3",
+        "notes": "Same-period financial inputs reconfirmed (3702.7/-1452.7); filing publication date not separately reverified."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 3,
+      "ticker": "BELFB",
+      "field": "News Title",
+      "schema_action": "no schema correction",
+      "fresh_recheck": true,
+      "patch": {},
+      "audit": {
+        "ref": "turn181view2",
+        "notes": "Oct19 08:30 ET issuer-wire announcement reconfirmed."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 4,
+      "ticker": "BGC",
+      "field": "News Title",
+      "schema_action": "no schema correction",
+      "fresh_recheck": false,
+      "patch": {},
+      "audit": {
+        "notes": "Source blocked/unavailable in this audit; preserve prior evidence claim separately; do not invent fresh verification."
+      },
+      "rechecked_at_utc": null
+    },
+    {
+      "index": 5,
+      "ticker": "BELFB",
+      "field": "LT Debt/Equity",
+      "schema_action": "retain date-only as_of; apply importer date-precision fix",
+      "fresh_recheck": true,
+      "patch": {},
+      "audit": {
+        "ref": "turn178view6",
+        "notes": "Debt zero, equity909371 reconfirmed; filing publication date not separately reverified."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 6,
+      "ticker": "BRBR",
+      "field": "LT Debt/Equity",
+      "schema_action": "retain date-only as_of; apply importer date-precision fix",
+      "fresh_recheck": true,
+      "patch": {},
+      "audit": {
+        "ref": "turn178view7",
+        "notes": "Debt1135.3, equity-467.2 reconfirmed; filing publication date not separately reverified."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 7,
+      "ticker": "CALX",
+      "field": "News Title",
+      "schema_action": "no schema correction",
+      "fresh_recheck": false,
+      "patch": {},
+      "audit": {
+        "notes": "Source blocked/unavailable in this audit; preserve prior evidence claim separately; do not invent fresh verification."
+      },
+      "rechecked_at_utc": null
+    },
+    {
+      "index": 8,
+      "ticker": "CGEM",
+      "field": "News Title",
+      "schema_action": "no schema correction",
+      "fresh_recheck": false,
+      "patch": {},
+      "audit": {
+        "notes": "Source blocked/unavailable in this audit; preserve prior evidence claim separately; do not invent fresh verification."
+      },
+      "rechecked_at_utc": null
+    },
+    {
+      "index": 9,
+      "ticker": "CIGI",
+      "field": "LT Debt/Equity",
+      "schema_action": "retain date-only as_of; apply importer date-precision fix",
+      "fresh_recheck": true,
+      "patch": {},
+      "audit": {
+        "ref": "turn178view9",
+        "notes": "Noncurrent debt2486537/equity1544683 reconfirmed; publication metadata retained pending check."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 10,
+      "ticker": "CLMT",
+      "field": "LT Debt/Equity",
+      "schema_action": "retain date-only as_of; apply importer date-precision fix",
+      "fresh_recheck": true,
+      "patch": {},
+      "audit": {
+        "ref": "turn178view11",
+        "notes": "Noncurrent debt2225.2/equity-1137.1 reconfirmed; filing publication date not separately reverified."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 11,
+      "ticker": "DCOM",
+      "field": "News Title",
+      "schema_action": "no schema correction",
+      "fresh_recheck": false,
+      "patch": {},
+      "audit": {
+        "notes": "Source blocked/unavailable in this audit; preserve prior evidence claim separately; do not invent fresh verification."
+      },
+      "rechecked_at_utc": null
+    },
+    {
+      "index": 12,
+      "ticker": "IRWD",
+      "field": "News Title",
+      "schema_action": "no schema correction",
+      "fresh_recheck": true,
+      "patch": {
+        "url": "https://investor.ironwoodpharma.com/press-releases/press-release-details/2026/Ironwood-Pharmaceuticals-Appoints-Tammi-Gaskins-as-Chief-Executive-Officer/default.aspx"
+      },
+      "audit": {
+        "ref": "turn184view2",
+        "url": "https://investor.ironwoodpharma.com/press-releases/press-release-details/2026/Ironwood-Pharmaceuticals-Appoints-Tammi-Gaskins-as-Chief-Executive-Officer/default.aspx",
+        "notes": "Direct issuer release reconfirmed Oct16, appointment effective Jan1 2027."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 13,
+      "ticker": "RLI",
+      "field": "News Title",
+      "schema_action": "no schema correction",
+      "fresh_recheck": false,
+      "patch": {},
+      "audit": {
+        "notes": "Source blocked/unavailable in this audit; preserve prior evidence claim separately; do not invent fresh verification."
+      },
+      "rechecked_at_utc": null
+    },
+    {
+      "index": 14,
+      "ticker": "PRI",
+      "field": "Earnings Date",
+      "schema_action": "change kind from field_value to earnings_date",
+      "fresh_recheck": true,
+      "patch": {
+        "url": "https://investors.primerica.com/news-events/press-releases/detail/387/primerica-schedules-third-quarter-2026-financial-results",
+        "published_date": "2026-10-14"
+      },
+      "audit": {
+        "ref": "turn177view7",
+        "url": "https://investors.primerica.com/news-events/press-releases/detail/387/primerica-schedules-third-quarter-2026-financial-results",
+        "published_date": "2026-10-14",
+        "notes": "Issuer Oct14 announcement: release Nov4 AMC; call Nov5 10AM. Existing Nov5 earnings_call is supported."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 15,
+      "ticker": "PSBD",
+      "field": "Earnings Date",
+      "schema_action": "change kind from field_value to earnings_date",
+      "fresh_recheck": true,
+      "patch": {
+        "published_date": "2026-10-14"
+      },
+      "audit": {
+        "ref": "turn175view4",
+        "published_date": "2026-10-14",
+        "notes": "Issuer release footer Oct14; Nov4 BMO results confirmed."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 16,
+      "ticker": "RLI",
+      "field": "Earnings Date",
+      "schema_action": "change kind from field_value to earnings_date",
+      "fresh_recheck": true,
+      "patch": {},
+      "audit": {
+        "ref": "turn175view5",
+        "notes": "Oct1 announcement; Oct19 AMC results confirmed; event same calendar date as cutoff accepted by current importer."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 17,
+      "ticker": "SFBS",
+      "field": "News Title",
+      "schema_action": "no schema correction",
+      "fresh_recheck": false,
+      "patch": {},
+      "audit": {
+        "notes": "Source blocked/unavailable in this audit; preserve prior evidence claim separately; do not invent fresh verification."
+      },
+      "rechecked_at_utc": null
+    },
+    {
+      "index": 18,
+      "ticker": "SFBS",
+      "field": "Earnings Date",
+      "schema_action": "change kind from field_value to earnings_date",
+      "fresh_recheck": true,
+      "patch": {},
+      "audit": {
+        "ref": "turn175view7",
+        "notes": "Sep29 announcement; Oct19 4PM ET release confirmed."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 19,
+      "ticker": "RWAY",
+      "field": "Earnings Date",
+      "schema_action": "change kind from field_value to earnings_date",
+      "fresh_recheck": true,
+      "patch": {},
+      "audit": {
+        "ref": "turn175view8",
+        "notes": "Oct6 announcement; Nov5 AMC release confirmed."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 20,
+      "ticker": "SIMO",
+      "field": "Earnings Date",
+      "schema_action": "change kind from field_value to earnings_date",
+      "fresh_recheck": false,
+      "patch": {},
+      "audit": {
+        "notes": "Source blocked/unavailable in this audit; preserve prior evidence claim separately; do not invent fresh verification."
+      },
+      "rechecked_at_utc": null
+    },
+    {
+      "index": 21,
+      "ticker": "TBBK",
+      "field": "News Title",
+      "schema_action": "no schema correction",
+      "fresh_recheck": true,
+      "patch": {},
+      "audit": {
+        "ref": "turn184view0",
+        "notes": "Oct16 announcement and Oct29 release date confirmed."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 22,
+      "ticker": "TBBK",
+      "field": "Earnings Date",
+      "schema_action": "change kind from field_value to earnings_date",
+      "fresh_recheck": true,
+      "patch": {},
+      "audit": {
+        "ref": "turn184view0",
+        "notes": "Oct16 announcement and Oct29 AMC release confirmed."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 23,
+      "ticker": "TNET",
+      "field": "Earnings Date",
+      "schema_action": "change kind from field_value to earnings_date",
+      "fresh_recheck": true,
+      "patch": {
+        "url": "https://investor.trinet.com/news/news-details/2026/TriNet-to-Report-Third-Quarter-2026-Financial-Results-on-October-29/default.aspx"
+      },
+      "audit": {
+        "ref": "turn184view1",
+        "url": "https://investor.trinet.com/news/news-details/2026/TriNet-to-Report-Third-Quarter-2026-Financial-Results-on-October-29/default.aspx",
+        "notes": "Oct15 announcement; Oct29 BMO results confirmed."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 24,
+      "ticker": "TPG",
+      "field": "Earnings Date",
+      "schema_action": "change kind from field_value to earnings_date",
+      "fresh_recheck": true,
+      "patch": {},
+      "audit": {
+        "ref": "turn177view2",
+        "notes": "Issuer archive Sep29 announcement explicitly Oct29 BMO release."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 25,
+      "ticker": "URGN",
+      "field": "News Title",
+      "schema_action": "no schema correction",
+      "fresh_recheck": true,
+      "patch": {},
+      "audit": {
+        "ref": "turn177view3",
+        "notes": "Issuer archive shows Oct19 FDA acceptance announcement."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 26,
+      "ticker": "WEX",
+      "field": "Earnings Date",
+      "schema_action": "change kind from field_value to earnings_date",
+      "fresh_recheck": true,
+      "patch": {
+        "url": "https://www.nasdaq.com/press-release/wex-inc-release-third-quarter-2026-financial-results-october-28-2026-2026-10-14",
+        "source_kind": "issuer_wire"
+      },
+      "audit": {
+        "ref": "turn184view4",
+        "url": "https://www.nasdaq.com/press-release/wex-inc-release-third-quarter-2026-financial-results-october-28-2026-2026-10-14",
+        "source_kind": "issuer_wire",
+        "notes": "Business Wire issuer release hosted by Nasdaq confirms Oct14 16:30ET publication, Oct28 AMC release."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 27,
+      "ticker": "WLDN",
+      "field": "Earnings Date",
+      "schema_action": "change kind from field_value to earnings_date",
+      "fresh_recheck": true,
+      "patch": {},
+      "audit": {
+        "ref": "turn177view5",
+        "notes": "Oct6 announcement; Nov5 AMC release confirmed."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    },
+    {
+      "index": 28,
+      "ticker": "ZYME",
+      "field": "Earnings Date",
+      "schema_action": "change kind from field_value to earnings_date",
+      "fresh_recheck": true,
+      "patch": {
+        "publication_precision": "date",
+        "published_date": "2026-10-15",
+        "delete_fields": [
+          "published_at"
+        ]
+      },
+      "audit": {
+        "ref": "turn177view6",
+        "publication_precision": "date",
+        "published_date": "2026-10-15",
+        "delete_fields": [
+          "published_at"
+        ],
+        "notes": "Oct15 publication date confirmed. Exact 06:00 time not confirmed by opened issuer page; date precision sufficient for earnings."
+      },
+      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+    }
+  ],
+  "attempt_repairs": [
+    {
+      "key": "RTAC|News Title",
+      "previous_outcome": "not_applicable",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "RTSN|News Title",
+      "previous_outcome": "unsupported_definition",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "RUM|News Title",
+      "previous_outcome": "unsupported_definition",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "RVII|News Title",
+      "previous_outcome": "not_applicable",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "RWAY|News Title",
+      "previous_outcome": "unsupported_definition",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "RWT|News Title",
+      "previous_outcome": "unsupported_definition",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "RZAI|News Title",
+      "previous_outcome": "unsupported_definition",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "RZLT|News Title",
+      "previous_outcome": "unsupported_definition",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "SAFE|News Title",
+      "previous_outcome": "unsupported_definition",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "SAIA|News Title",
+      "previous_outcome": "unsupported_definition",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "SANA|News Title",
+      "previous_outcome": "unsupported_definition",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "SANM|News Title",
+      "previous_outcome": "unsupported_definition",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "SCM|News Title",
+      "previous_outcome": "unsupported_definition",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "SDRL|News Title",
+      "previous_outcome": "unsupported_definition",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "SHAK|News Title",
+      "previous_outcome": "unsupported_definition",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "SHLS|News Title",
+      "previous_outcome": "unsupported_definition",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "SI|News Title",
+      "previous_outcome": "unsupported_definition",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    },
+    {
+      "key": "SIMO|News Title",
+      "previous_outcome": "unsupported_definition",
+      "action": "preserve previous record; set source_error with retry_required=true; run actual news query/page check later",
+      "reason": "News attempt incorrectly used operating-company financial-input boilerplate; not a valid news finding."
+    }
+  ],
+  "additional_retries": {
+    "source_errors": [
+      "AWF|News Title",
+      "BRVE|News Title",
+      "CTVA|News Title",
+      "DCTH|News Title"
+    ],
+    "missing_opened_sources": [
+      "ABVX|LT Debt/Equity",
+      "AERO|LT Debt/Equity"
+    ],
+    "unsupported_definition_total": 287,
+    "note": "Missing source-matched inputs are a source/input gap, not necessarily an unsupported definition. Prioritize news+earnings and retry financial gaps after actual source repair; do not zero-fill."
+  },
+  "limits": [
+    "Raw search/tool result receipts not saved; JSON claims cannot independently prove every listed query/page was actually called.",
+    "No billing/tokens/elapsed instrumentation; cannot independently confirm exact credit use or fivefold speedup.",
+    "Fresh evidence audit is not a new 430-ticker bulk pass."
+  ]
+}
