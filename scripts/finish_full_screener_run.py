@@ -82,7 +82,9 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None):
             checkpoint_error = "UNREADABLE_CHECKPOINT"
     for row in selected:
         entry = cached.get(row["Ticker"], {})
-        fields = entry.get("fields", {}) if isinstance(entry, dict) else {}
+        entry = entry if isinstance(entry, dict) else {}
+        fields = entry.get("fields", {})
+        fields = fields if isinstance(fields, dict) else {}
         if (entry.get("signature") == _signature(row, cutoff)
                 and not blank(fields.get("Daily Digest"))
                 and fields.get("Daily Digest AI Status") == "OK"):
