@@ -571,7 +571,7 @@
       "workflow": "Research Screener Validation #16",
       "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/39392576802",
       "target": 500,
-      "phase": "awaiting_user_confirmation",
+      "phase": "setup_repairs_saved_tests_blocked",
       "started_local": "2026-10-20T03:19 America/Chicago",
       "daily_schedule": "off",
       "prior_preflight_run": "39392270873",
@@ -586,14 +586,14 @@
         "evidence_path": "outputs/research/2026-10-19/39392576802/chatgpt/approved_evidence.json",
         "research_log_path": "outputs/research/2026-10-19/39392576802/chatgpt/research_log.json",
         "research_commit": "734e74b01c36020ffbfaf1301fecf6c1b3d151ca",
-        "gemini_retry_status": "Implementation required: completion-only script must include existing eligible missing digests, not only new news. Existing Gemini secret runs inside GitHub; direct Gemini tool is unnecessary.",
+        "gemini_retry_status": "Saved: all existing unsummarized headlines selected; small batches; missing key/explicit skip/adapter exceptions continue saving. Runtime tests blocked before first step.",
         "daily_schedule": "off",
         "checkpoint_validation": "20-ticker checkpoint exists but evidence/log need correction; not 20 fully validated completions. Reconcile queue/log before advancing."
       },
       "source_collection_status": "SAVED_500_ROWS",
       "user_hold": {
-        "scope": "No live collection, Gemini calls, bulk research, workflow launches or schedule changes until confirmation. Access investigation and recovery-document saves authorized.",
-        "recorded_utc": "2026-10-20T17:19:08.027Z"
+        "scope": "Setup repairs and synthetic tests only. No source collection, real research/imports or Gemini calls until Mike switches to Luna low and authorizes execution.",
+        "recorded_utc": "2026-10-20T18:26:47.995Z"
       }
     },
     "latest_combined_output": null,
@@ -615,8 +615,8 @@
       "LT Debt/Equity"
     ],
     "completion_receipt": "outputs/research/full_runs/RUN_ID.json",
-    "live_validation": "Source run 39392576802 saved; combined run not complete. Finishing held pending confirmation; see SCREENER_RECOVERY.md.",
-    "validation": "19 offline unit tests, Python compilation and manual-only workflow YAML passed",
+    "live_validation": "Not ready: setup code saved and read back; test-only job 39474724464 failed before first step. No real run launched.",
+    "validation": "Historical checks predate current repairs. Current repairs read back exactly but NOT executed.",
     "evidence": "docs/diagnostics/FULL_RUN_SETUP_2026-10-20.json",
     "source_step_timeout_minutes": 145,
     "source_job_timeout_minutes": 160,
@@ -631,18 +631,27 @@
       "local_code_service": "unavailable in this conversation",
       "browser_control": "not exposed in this conversation",
       "workflow_dispatch_action": "not exposed in this conversation",
-      "preferred_fallback": "Proposed request-file push trigger for completion-only workflow; not implemented or tested",
+      "preferred_fallback": "Request-file trigger installed and proved to create test job; execution still fails before first step.",
       "new_source_runs": 0,
       "new_gemini_calls": 0,
       "schedule_changes": 0
     },
     "recovery_checkpoint": {
-      "recorded_utc": "2026-10-20T17:19:08.027Z",
-      "document_commit": "2cc7390883f42e3e6ea2912494d99279a0882a54",
+      "recorded_utc": "2026-10-20T18:26:47.995Z",
       "source_run_id": "39392576802",
-      "new_research_tickers_this_assessment": 0,
-      "next_action": "Wait for user confirmation; do not treat this documentation update as approval to run.",
-      "save_policy": "Commit evidence/log after at most 20 tickers and before a planned handoff; verify saved bytes before advancing state. On resume reconcile committed outcomes with queue."
+      "next_action": "Resolve test execution, run focused synthetic checks, then hand off for manual switch to Luna low. Do not run actual queue during setup.",
+      "save_policy": "Save evidence/log every 20 tickers; read back before advancing.",
+      "repair_commits": [
+        "cefcbe197e7bc646026455f977221370e564e4ad",
+        "b2e04dd86c6f86fd9d0d1e0544ebbda494aab4a6",
+        "b6b257d53304133fe8cc420a3a290f2d3b1ae00b"
+      ],
+      "test_run": "39474724464",
+      "test_result": "FAILED_BEFORE_FIRST_STEP",
+      "failure_reason": "Unknown; no job log exists and check annotations endpoint unavailable in connector.",
+      "new_source_runs": 0,
+      "new_gemini_calls": 0,
+      "new_research_tickers": 0
     }
   }
 }
