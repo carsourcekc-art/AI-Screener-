@@ -229,16 +229,7 @@ class RollingNewsSources:
     def _load_shared(self):
         if self._loaded: return
         self._loaded = True
-        if self.discovery is not None:
-            discovered = self.discovery()
-            self._shared_successes.extend(discovered.get('successes', []))
-            self._shared_failures.extend(discovered.get('failures', []))
-            self._shared_pending += discovered.get('pending', 0)
-            for row in discovered.get('items', []):
-                link = row.get('content', {}).get('canonicalUrl', {}).get('url')
-                if _public_url(link):
-                    self.state['observed'][canonical_url(link)] = row
-            self._save()
+        # Use broad keyless feeds before spending a provider's limited credits.
         for index, (name, url) in enumerate(self.feeds):
             try:
                 payload, actual = self._get(url)
@@ -251,6 +242,16 @@ class RollingNewsSources:
                 self._shared_pending += len(self.feeds) - index; break
             except (requests.RequestException, ValueError, ElementTree.ParseError):
                 self._shared_failures.append(name)
+        if self.discovery is not None:
+            discovered = self.discovery()
+            self._shared_successes.extend(discovered.get('successes', []))
+            self._shared_failures.extend(discovered.get('failures', []))
+            self._shared_pending += discovered.get('pending', 0)
+            for row in discovered.get('items', []):
+                link = row.get('content', {}).get('canonicalUrl', {}).get('url')
+                if _public_url(link):
+                    self.state['observed'][canonical_url(link)] = row
+            self._save()
         self._shared = list(self.state['observed'].values())
 
     def _issuer_candidates(self, website, limit):
