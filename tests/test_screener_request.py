@@ -81,7 +81,7 @@ class RequestContractTests(unittest.TestCase):
                                                    "REQUEST_PATH_INPUT": str(request_path)}), \
                      mock.patch.object(module, "output"), \
                      mock.patch.object(module, "run", side_effect=[
-                         SimpleNamespace(stdout=""), SimpleNamespace(stdout=commit + "\\n")]), \
+                         SimpleNamespace(stdout=""), SimpleNamespace(stdout=commit + "\n")]), \
                      mock.patch.object(module.subprocess, "run", return_value=SimpleNamespace(
                          returncode=0, stdout=json.dumps(prior))):
                     module.prepare()
