@@ -364,9 +364,9 @@
     {
       "name": "The Fly Market Intelligence — search_news_articles",
       "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
-      "calls": 1,
+      "calls": 2,
       "status": "restricted",
-      "reason": "Tool returned accessType restricted; used only as discovery. Traced candidate leads to public originals where possible."
+      "reason": "An earlier single-symbol discovery call and a 20-symbol Oct 15+ batch call both returned restricted access. The batch surfaced only older or pre-window items for ARCB, ARRY, ANGO, ARE and an Oct 15 ASAN item before the cutoff; no restricted content was imported."
     }
   ],
   "gemini_retry": {
@@ -426,5 +426,23 @@
     "missing_news_attempts_added": 7,
     "first_batch_terminal_items": 27,
     "first_batch_queue_items": 27
-  }
+  },
+  "candidate_ledger": [
+    {
+      "ticker": "ASAN",
+      "field": "News Title",
+      "url": "The Fly restricted search result; no public original verified",
+      "date": "2026-10-15 04:55 ET",
+      "status": "excluded_before_window",
+      "reason": "Before Oct 15 23:59 ET cutoff."
+    },
+    {
+      "ticker": "ARRY",
+      "field": "News Title",
+      "url": "The Fly restricted search result; no public original verified",
+      "date": "2026-10-15 04:32 ET",
+      "status": "excluded_before_window",
+      "reason": "Before Oct 15 23:59 ET cutoff."
+    }
+  ]
 }
