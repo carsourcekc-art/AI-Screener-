@@ -2005,6 +2005,19 @@
         "https://investors.endava.com/"
       ],
       "reason": "No matching long-term-debt and equity inputs from a current issuer filing were verified in this pass."
+    },
+    {
+      "ticker": "CRVS",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T20:02:00Z",
+      "queries": [
+        "CRVS Corvus Pharmaceuticals issuer news October 15–19, 2026"
+      ],
+      "sources_checked": [
+        "https://investor.corvuspharma.com/press-releases/"
+      ],
+      "reason": "Issuer archive shows June 9 as latest company release, before the window."
     }
   ],
   "plugin_checks": [
@@ -2297,6 +2310,13 @@
       "status": "in_progress",
       "completed_at_utc": "2026-10-20T20:00:00Z",
       "notes": "News reviewed; DCOM Oct 16 earnings-date announcement verified. CNS, CTY and DFH Oct 15 items are flagged near-window; DCTH's Oct 19 13D/A alert is a source-access gap. Numeric fields are not yet complete."
+    },
+    {
+      "batch": 5,
+      "rows": "81-100 (CNS-DFH)",
+      "status": "complete",
+      "completed_at_utc": "2026-10-20T20:02:00Z",
+      "notes": "28/28 queued fields are terminal. DCOM Oct 16 news verified; near-window candidates and the DCTH filing-source gap are flagged."
     }
   ]
 }
