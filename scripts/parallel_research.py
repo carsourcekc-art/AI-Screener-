@@ -15,6 +15,7 @@ def read(path):
 
 
 def write(path, value):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
     with Path(path).open("x", encoding="utf-8") as handle:
         handle.write(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
 
