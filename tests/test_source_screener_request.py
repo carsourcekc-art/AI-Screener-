@@ -1,0 +1,83 @@
+import importlib.util
+import json
+from pathlib import Path
+from types import SimpleNamespace
+import unittest
+from unittest import mock
+
+spec = importlib.util.spec_from_file_location("source_screener_request", Path(__file__).parents[1] / "scripts/source_screener_request.py")
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+class SourceLaunchTests(unittest.TestCase):
+    def request(self, **changes):
+        value = dict(enabled=True, action="collect", authorization="new_collection",
+                     request_id="source-test-001", target=500)
+        value.update(changes)
+        return value
+
+    def validate(self, value):
+        return module.validate_request("outputs/research/source_requests/source-test-001.json", value)
+
+    def test_explicit_source_request_allowed(self):
+        self.assertEqual(self.validate(self.request())["target"], 500)
+
+    def test_implicit_or_wrong_targets_rejected(self):
+        for changes in ({"enabled": 1}, {"enabled": False}, {"authorization": ""},
+                        {"target": "500"}, {"target": 100}, {"action": "finish"},
+                        {"unknown_flag": True}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.validate(self.request(**changes))
+
+    def test_path_cannot_select_arbitrary_file(self):
+        with self.assertRaises(ValueError):
+            module.validate_request("../source-test-001.json", self.request())
+
+    def test_incomplete_source_run_blocks_recollection(self):
+        for state in ({"active_run": {"run_id": "39392576802", "complete": False}},
+                      {"full_run_process": {"active_run": {"run_id": "39392576802"}}},
+                      {"active_run": {"user_hold": "User said stop"}}):
+            with self.subTest(state=state), self.assertRaises(ValueError):
+                module.ensure_no_unfinished_run(state)
+        module.ensure_no_unfinished_run({"active_run": {"run_id": "12345678", "complete": True}})
+
+    def test_internal_metadata_does_not_change_request_identity(self):
+        value = self.request()
+        self.assertEqual(module.digest(value), module.digest(dict(value, _new=False)))
+
+    def test_network_error_is_never_reposted(self):
+        value = dict(self.request(), _new=True)
+        with mock.patch.object(module, "PREPARED", SimpleNamespace(read_text=lambda: json.dumps(value))), \
+             mock.patch.object(module, "find_run", return_value=None), \
+             mock.patch.object(module, "api", side_effect=RuntimeError("Unknown delivery")) as api, \
+             mock.patch.object(module, "write_result"):
+            with self.assertRaises(RuntimeError):
+                module.dispatch()
+            self.assertEqual(api.call_count, 1)
+            self.assertEqual(api.call_args.args[0], "POST")
+
+    def test_existing_run_is_recovered_without_new_dispatch(self):
+        value = dict(self.request(), _new=False)
+        existing = dict(id=123456789, html_url="https://github.com/example/run")
+        with mock.patch.object(module, "PREPARED", SimpleNamespace(read_text=lambda: json.dumps(value))), \
+             mock.patch.object(module, "find_run", return_value=existing), \
+             mock.patch.object(module, "api") as api, \
+             mock.patch.object(module, "write_result") as save:
+            module.dispatch()
+            api.assert_not_called()
+            self.assertEqual(save.call_args.kwargs["source_run_id"], "123456789")
+
+    def test_prior_unconfirmed_intent_never_repeats_collection(self):
+        value = dict(self.request(), _new=False)
+        with mock.patch.object(module, "PREPARED", SimpleNamespace(read_text=lambda: json.dumps(value))), \
+             mock.patch.object(module, "find_run", return_value=None), \
+             mock.patch.object(module, "api") as api, \
+             mock.patch.object(module, "write_result"):
+            with self.assertRaises(RuntimeError):
+                module.dispatch()
+            api.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()
