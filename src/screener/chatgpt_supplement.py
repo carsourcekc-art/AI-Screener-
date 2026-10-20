@@ -29,7 +29,7 @@ def reviewed_value(item, cutoff, published):
         raise ValueError("Unsupported field or units")
     if not item.get("basis") or not item.get("definition_reference"):
         raise ValueError("Saved field definition and basis are required")
-    if timestamp(item["as_of"]) > cutoff:
+    if dated_bounds(item["as_of"])[1] > cutoff:
         raise ValueError("Field inputs are after the cutoff")
     inputs = item.get("inputs", {})
     def number(name):
@@ -54,7 +54,7 @@ def reviewed_value(item, cutoff, published):
         public_source(item["consensus_url"])
         if consensus <= 0 or actual < 0 or not item.get("currency"):
             raise ValueError("Revenue and consensus need matching currency and period")
-        if timestamp(item["consensus_as_of"]) >= published:
+        if dated_bounds(item["consensus_as_of"])[1] >= published:
             raise ValueError("Consensus must predate the original result release")
         value = 100 * (actual - consensus) / consensus
     else:
@@ -78,6 +78,20 @@ def timestamp(value):
     if stamp.tzinfo is None:
         raise ValueError("A timestamp must include its timezone")
     return stamp
+
+
+def dated_bounds(value):
+    """Keep date-only precision; never invent an observation clock time.
+
+    A date spans its full New York calendar day, as publication dates do.
+    Comparisons use the latest possible time so ambiguous cutoff days reject.
+    """
+    if isinstance(value, str) and len(value) == 10:
+        day = date.fromisoformat(value)
+        return (datetime.combine(day, time.min, ET),
+                datetime.combine(day + timedelta(days=1), time.min, ET) - timedelta(microseconds=1))
+    stamp = timestamp(value)
+    return stamp, stamp
 
 
 def public_source(value):
@@ -148,15 +162,19 @@ def apply_reviewed(frame, evidence, *, compatibility=False):
     report = {"rows_before": len(rows), "news_added": 0, "earnings_dates_added": 0,
               "fields_added": {}, "rejected": [], "kept_existing": [], "applied": [],
               "scope": "Reviewed source supplement; no claim of complete news coverage"}
-    for item in evidence.get("items", []):
+    for item_index, item in enumerate(evidence.get("items", [])):
         symbol = str(item.get("ticker", ""))
+        context = {"ticker": symbol, "field": item.get("field") or (
+            "News Title" if item.get("kind") == "news" else "Earnings Date"),
+            "kind": item.get("kind"), "item_index": item_index,
+            "evidence_id": item.get("evidence_id", item.get("url"))}
         if symbol not in by_ticker:
-            report["rejected"].append({"ticker": symbol, "reason": "Ticker absent from baseline"})
+            report["rejected"].append({**context, "reason": "Ticker absent from baseline"})
             continue
         try:
             low, _ = reviewed_item(item, cutoff, start)
         except (KeyError, TypeError, ValueError, OverflowError) as exc:
-            report["rejected"].append({"ticker": symbol, "reason": str(exc)})
+            report["rejected"].append({**context, "reason": str(exc)})
             continue
         row = by_ticker[symbol]
         is_news = item["kind"] == "news"
