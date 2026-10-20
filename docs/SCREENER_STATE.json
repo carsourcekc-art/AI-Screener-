@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Run 14 complete and reviewed. Five-year high/low export fix and bounded news-cap increases committed; next is one deliberate manual validation of these changes, with automatic schedules still paused.",
+  "current_task": "Quota-aware news pacing, source order, and longer run budgets are implemented on branch codex/news-quota-aware-20261020. Offline checks passed; no provider API calls or live screener run were started. Automatic schedules remain paused.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -29,8 +29,8 @@
     "Two weekday full runs at the measured 58m54s runtime would use about 2,600 Actions minutes per month before overhead; morning/evening caching and refresh separation need testing before schedules are enabled.",
     "Insider Transactions and Institutional Transactions were blank in the short export; no new tested fix was implemented for them."
   ],
-  "next_command": "Run one manual 500-ticker validation after the export/news-cap changes. Confirm 5-Year High and 5-Year Low populate, no lifetime high/low fields appear in published outputs, and compare news coverage to Run 14. Keep morning/evening schedules disabled until reuse/caching reduces runtime and the manual validation passes.",
-  "status": "RUN14_REVIEWED_POSTRUN_FIXES_READY_FOR_MANUAL_VALIDATION",
+  "next_command": "After the user explicitly asks to start it, run one manual 500-ticker validation. Compare news coverage and runtime with Run 14; confirm actual NewsData/Alpaca request counts and that 5-Year High/Low and the other fields still populate.",
+  "status": "NEWS_QUOTA_AWARE_CHANGES_READY_FOR_MANUAL_500_TICKER_VALIDATION",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -231,7 +231,7 @@
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-10-17T07:53:57.003Z",
+  "updated_utc": "2026-10-20T05:42:32.572Z",
   "latest_test_output": {
     "run_id": "38701607876",
     "rows": 22,
@@ -402,24 +402,28 @@
     "All-Time High / All-Time Low": "Confirmed rolling five-year replacement. Research inherited a disabled-download gate; fixed on October 16 with explicit aliases."
   },
   "current_enrichment": {
-    "date": "2026-10-16",
+    "date": "2026-10-20",
     "report": "docs/RELIABILITY_AND_ENRICHMENT_2026-10-16.md",
-    "news_seconds": 2700,
-    "collector_seconds": 6600,
+    "news_seconds": 5400,
+    "collector_seconds": 7200,
     "extras_seconds": 900,
     "web_model": "gpt-6-luna",
     "web_reasoning": "low",
     "web_max_tickers": 5,
     "provider_caps": {
-      "newsdata": 20,
-      "alpaca": 8
+      "newsdata": 100,
+      "alpaca": 16
     },
     "bigdata": "EXCLUDED_NONRESETTING_CREDITS",
     "gemini": "CONNECTED_RESEARCH_PATH_NOT_YET_LIVE_VERIFIED",
     "market_report": "CONNECTED_DAILY_AND_FIVE_SESSION_MOVES",
     "new_full_live_run": false,
     "web_mode": "CHATGPT_HANDOFF_AND_REVIEWED_IMPORT",
-    "automatic_gpt_api_enabled": false
+    "automatic_gpt_api_enabled": false,
+    "newsdata_min_interval_seconds": 30.1,
+    "previous_full_run": "Run 14: 500 tickers, 58m54s; 20 NewsData requests and 8 Alpaca news requests; no request-level HTTP failures",
+    "live_run_after_change": false,
+    "automatic_runs_enabled": false
   },
   "latest_source_supplement_review": {
     "date": "2026-10-16",
@@ -534,5 +538,23 @@
     "financial_plugin_content_calls": 0,
     "github_actions_launched": 0,
     "new_full_live_run": false
+  },
+  "latest_news_quota_change": {
+    "branch": "codex/news-quota-aware-20261020",
+    "source_order": [
+      "broad keyless public feeds",
+      "Alpaca news",
+      "NewsData"
+    ],
+    "newsdata_request_cap_per_run": 100,
+    "newsdata_min_interval_seconds": 30.1,
+    "news_stage_seconds": 5400,
+    "collector_seconds": 7200,
+    "fallback": "On a provider error or cap, record partial coverage and continue through remaining sources.",
+    "gpt_web": "Not called by GitHub; remains a manual handoff.",
+    "offline_checks": "Python compilation, research-settings validation, mocked provider order/pacing/deadline behavior, and public-feed-before-keyed order passed. Full pytest suite unavailable in this environment.",
+    "provider_api_calls_this_change": 0,
+    "github_screener_runs_this_change": 0,
+    "automatic_schedules_enabled": false
   }
 }
