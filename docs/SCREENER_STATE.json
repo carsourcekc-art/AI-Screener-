@@ -571,11 +571,24 @@
       "workflow": "Research Screener Validation #16",
       "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/39392576802",
       "target": 500,
-      "phase": "checks_queued",
+      "phase": "chatgpt_research_in_progress",
       "started_local": "2026-10-20T03:19 America/Chicago",
       "daily_schedule": "off",
       "prior_preflight_run": "39392270873",
-      "preflight_fix_commit": "f5f36467106496224ebc8523a75596ffaeef8051"
+      "preflight_fix_commit": "f5f36467106496224ebc8523a75596ffaeef8051",
+      "source_directory": "outputs/research/2026-10-19/39392576802",
+      "chatgpt": {
+        "model": "GPT-6 Luna Work Mode, low reasoning effort",
+        "completed_ticker_count": 20,
+        "total_queued_tickers": 430,
+        "next_batch_start": 21,
+        "batch_size": 20,
+        "evidence_path": "outputs/research/2026-10-19/39392576802/chatgpt/approved_evidence.json",
+        "research_log_path": "outputs/research/2026-10-19/39392576802/chatgpt/research_log.json",
+        "research_commit": "734e74b01c36020ffbfaf1301fecf6c1b3d151ca",
+        "gemini_retry_status": "blocked: no direct Gemini tool; completion workflow only new news",
+        "daily_schedule": "off"
+      }
     },
     "latest_combined_output": null,
     "stages": [
