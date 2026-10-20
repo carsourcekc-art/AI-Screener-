@@ -2,6 +2,11 @@
 import importlib.util
 from pathlib import Path
 import unittest
+import json
+import os
+import tempfile
+from unittest import mock
+from types import SimpleNamespace
 
 spec = importlib.util.spec_from_file_location("screener_request", Path(__file__).parents[1] / "scripts/screener_request.py")
 module = importlib.util.module_from_spec(spec)
@@ -60,6 +65,57 @@ class RequestContractTests(unittest.TestCase):
         value.pop("research_log_path")
         value.pop("output_directory")
         self.assertEqual(self.validate(value)["action"], "self_test")
+
+    def test_imported_replay_only_retries_remote_verification(self):
+        request = self.validate(self.request())
+        prior = dict(status="IMPORTED", request_sha256=module.digest(request))
+        commit = "a" * 40
+        original = Path.cwd()
+        with tempfile.TemporaryDirectory() as temporary:
+            try:
+                os.chdir(temporary)
+                request_path = Path("outputs/research/requests/finish-test-001.json")
+                request_path.parent.mkdir(parents=True)
+                request_path.write_text(json.dumps(request))
+                with mock.patch.dict(os.environ, {"GITHUB_EVENT_NAME": "workflow_dispatch",
+                                                   "REQUEST_PATH_INPUT": str(request_path)}), \
+                     mock.patch.object(module, "output"), \
+                     mock.patch.object(module, "run", side_effect=[
+                         SimpleNamespace(stdout=""), SimpleNamespace(stdout=commit + "\\n")]), \
+                     mock.patch.object(module.subprocess, "run", return_value=SimpleNamespace(
+                         returncode=0, stdout=json.dumps(prior))):
+                    module.prepare()
+                with mock.patch.object(module, "run") as runner:
+                    module.execute()
+                    runner.assert_not_called()
+                with mock.patch.object(module, "run") as runner, \
+                     mock.patch.object(module, "output") as writer:
+                    module.publish()
+                    runner.assert_not_called()
+                    writer.assert_called_once_with(commit=commit)
+            finally:
+                os.chdir(original)
+
+    def test_internal_resume_metadata_does_not_change_request_identity(self):
+        request = self.validate(self.request())
+        resumed = dict(request, _resume_commit="a" * 40)
+        self.assertEqual(module.digest(request), module.digest(resumed))
+
+    def test_final_receipt_must_match_request(self):
+        original = Path.cwd()
+        with tempfile.TemporaryDirectory() as temporary:
+            try:
+                os.chdir(temporary)
+                request = self.validate(self.request())
+                module.PREPARED.write_text(json.dumps(request))
+                receipt = Path("outputs/research/full_runs/39392576802.json")
+                receipt.parent.mkdir(parents=True)
+                receipt.write_text(json.dumps(dict(run_id="39392576802",
+                    request_id="wrong", output_directory=request["output_directory"], complete=True)))
+                with self.assertRaises(ValueError):
+                    module.finalize()
+            finally:
+                os.chdir(original)
 
 
 if __name__ == "__main__":
