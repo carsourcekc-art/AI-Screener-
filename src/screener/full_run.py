@@ -89,12 +89,12 @@ def prepare(run_directory, cutoff):
     return result
 
 
-def _preserved(source, output, report):
+def _preserved(source, output, report, digest_tickers=()):
     old_columns, before = read_csv(source)
     _, after = read_csv(output)
     if [row["Ticker"] for row in before] != [row["Ticker"] for row in after]:
         raise ValueError("Ticker rows/order changed")
-    changed = {item["ticker"] for item in report["applied"]}
+    changed = {item["ticker"] for item in report["applied"]} | set(digest_tickers)
     news = {item["ticker"] for item in report["applied"] if item["field"] == "News Title"}
     earnings = {item["ticker"] for item in report["applied"] if item["field"] == "Earnings Date"}
     news_metadata = {"News URL", "News Published At", "News Published Date", "News Publication Precision",
@@ -174,8 +174,9 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
                 entry["outcome"] = "source_error"
                 entry["reason"] = (entry.get("reason", "") +
                     "; evidence was rejected by importer and flagged; remaining run continued").strip("; ")
-        _preserved(root / "extended.csv", stage / "extended_chatgpt_reviewed.csv", full)
-        _preserved(root / "screener.csv", stage / "screener_chatgpt_reviewed.csv", short)
+        digest_tickers = digest_result.get("updated_tickers", [])
+        _preserved(root / "extended.csv", stage / "extended_chatgpt_reviewed.csv", full, digest_tickers)
+        _preserved(root / "screener.csv", stage / "screener_chatgpt_reviewed.csv", short, digest_tickers)
         with (stage / "field_coverage.csv").open("w", newline="") as handle:
             writer = csv.writer(handle)
             writer.writerow(["Export", "Exact field title", "After sources", "After ChatGPT", "Total rows"])
