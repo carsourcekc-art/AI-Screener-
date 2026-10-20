@@ -978,6 +978,253 @@
         "https://www.btq.com/investors"
       ],
       "reason": "BTQ issuer page lists Sep 30 as latest release, before the window."
+    },
+    {
+      "ticker": "AWF",
+      "field": "Revenue Surprise %",
+      "outcome": "not_applicable",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "AWF latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://www.blackrock.com/us/individual/products/225713/"
+      ],
+      "reason": "AWF is a closed-end income fund; it does not report company operating revenue for the screener's revenue-surprise definition."
+    },
+    {
+      "ticker": "AWF",
+      "field": "EPS Growth This Year",
+      "outcome": "not_applicable",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "AWF latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://www.blackrock.com/us/individual/products/225713/"
+      ],
+      "reason": "AWF is a closed-end income fund, not an operating company with annual EPS estimates under the screener definition."
+    },
+    {
+      "ticker": "AWF",
+      "field": "LT Debt/Equity",
+      "outcome": "not_applicable",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "AWF latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://www.blackrock.com/us/individual/products/225713/"
+      ],
+      "reason": "A fund's leverage/NAV disclosures are not the corporate long-term debt divided by stockholders' equity definition used by this screener."
+    },
+    {
+      "ticker": "BELFB",
+      "field": "Revenue Surprise %",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "BELFB latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/729580/000143774926025619/belfa20260630_10q.htm"
+      ],
+      "reason": "Q2 revenue is reported, but no dated pre-release consensus for the same period was verified; no surprise value inferred."
+    },
+    {
+      "ticker": "BELFB",
+      "field": "EPS Growth This Year",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "BELFB latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/729580/000143774926025619/belfa20260630_10q.htm"
+      ],
+      "reason": "No dated annual estimate on a matching EPS basis and positive prior-year base was verified in this pass."
+    },
+    {
+      "ticker": "BGB",
+      "field": "Earnings Date",
+      "outcome": "not_applicable",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "BGB latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://www.blackstone.com/fund/bgb-blackstone-strategic-credit-2027-term-fund/"
+      ],
+      "reason": "BGB is a closed-end fund, not an operating company with a quarterly earnings release date."
+    },
+    {
+      "ticker": "BGB",
+      "field": "Revenue Surprise %",
+      "outcome": "not_applicable",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "BGB latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://www.blackstone.com/fund/bgb-blackstone-strategic-credit-2027-term-fund/"
+      ],
+      "reason": "BGB is a closed-end fund and does not report operating-company revenue for this field."
+    },
+    {
+      "ticker": "BGB",
+      "field": "EPS Growth This Year",
+      "outcome": "not_applicable",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "BGB latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://www.blackstone.com/fund/bgb-blackstone-strategic-credit-2027-term-fund/"
+      ],
+      "reason": "BGB is a closed-end fund, not an operating company with annual EPS estimates under the screener definition."
+    },
+    {
+      "ticker": "BGB",
+      "field": "LT Debt/Equity",
+      "outcome": "not_applicable",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "BGB latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://www.blackstone.com/fund/bgb-blackstone-strategic-credit-2027-term-fund/"
+      ],
+      "reason": "Fund leverage and net asset value are not comparable to this screener's corporate debt/equity definition."
+    },
+    {
+      "ticker": "BHVN",
+      "field": "Revenue Surprise %",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "BHVN latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://ir.biohaven.com/"
+      ],
+      "reason": "The issuer is a clinical-stage biotech and no same-period revenue actual/consensus pair was verified before release."
+    },
+    {
+      "ticker": "BLSM",
+      "field": "Revenue Surprise %",
+      "outcome": "not_applicable",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "BLSM latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1839970/000119312526395043/blsm-20260630.htm"
+      ],
+      "reason": "Issuer's Q2 filing describes a clinical-stage biotech and reports no operating product revenue to compare with consensus."
+    },
+    {
+      "ticker": "BLSM",
+      "field": "EPS Growth This Year",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "BLSM latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1839970/000119312526395043/blsm-20260630.htm"
+      ],
+      "reason": "No usable annual EPS estimate with a positive prior-year EPS base was established for this clinical-stage company."
+    },
+    {
+      "ticker": "BLSM",
+      "field": "LT Debt/Equity",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "BLSM latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1839970/000119312526395043/blsm-20260630.htm"
+      ],
+      "reason": "The Q2 filing presents stockholders' deficit and convertible preferred-stock claims; no validated screener-compatible debt/equity input pair was established."
+    },
+    {
+      "ticker": "BRVE",
+      "field": "Revenue Surprise %",
+      "outcome": "not_applicable",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "BRVE latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://braveheartbio.gcs-web.com/news-releases/news-release-details/braveheart-bio-reports-second-quarter-2026-financial-results-and"
+      ],
+      "reason": "Braveheart Bio is a clinical-stage biotech and its Q2 results provide no operating product revenue for the screener's comparison."
+    },
+    {
+      "ticker": "BRVE",
+      "field": "EPS Growth This Year",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "BRVE latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://braveheartbio.gcs-web.com/news-releases/news-release-details/braveheart-bio-reports-second-quarter-2026-financial-results-and"
+      ],
+      "reason": "Q2 loss/EPS is negative and no matching annual estimate with a positive prior-year base was verified."
+    },
+    {
+      "ticker": "BTQ",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "BTQ latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://www.btq.com/investors"
+      ],
+      "reason": "BTQ's issuer investor page lists no upcoming earnings release date in the checked 2026 releases."
+    },
+    {
+      "ticker": "BTQ",
+      "field": "Revenue Surprise %",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "BTQ latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://www.btq.com/investors"
+      ],
+      "reason": "No matched same-period actual revenue and pre-release consensus source was verified for BTQ."
+    },
+    {
+      "ticker": "BTQ",
+      "field": "EPS Growth This Year",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "BTQ latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://www.btq.com/investors"
+      ],
+      "reason": "No matching annual EPS estimate and prior-year basis was verified for BTQ."
+    },
+    {
+      "ticker": "BTQ",
+      "field": "LT Debt/Equity",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-20T19:30:00Z",
+      "queries": [
+        "BTQ latest issuer/SEC financials and applicable screener definition"
+      ],
+      "sources_checked": [
+        "https://www.btq.com/investors"
+      ],
+      "reason": "No validated long-term debt and stockholders' equity pair from a same-period primary filing was established in this pass."
     }
   ],
   "plugin_checks": [
@@ -1170,6 +1417,13 @@
       "status": "in_progress",
       "completed_at_utc": "2026-10-20T19:25:00Z",
       "notes": "All 20 News Title queue items now have terminal outcomes; BGC and BELFB verified, AWF and BRVE access/date problems remain flagged. Numeric items still pending."
+    },
+    {
+      "batch": 3,
+      "rows": "41-60 (AWF-BTQ)",
+      "status": "in_progress",
+      "completed_at_utc": "2026-10-20T19:30:00Z",
+      "notes": "Balance-sheet ratios verified for BELFB and BRBR; closed-end-fund fields marked not applicable; unsupported estimate-dependent fields remain explicitly flagged."
     }
   ]
 }
