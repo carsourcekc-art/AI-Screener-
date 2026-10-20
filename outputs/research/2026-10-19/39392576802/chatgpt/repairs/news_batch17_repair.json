@@ -4,9 +4,9 @@
   "repair_batch": "news_batch17",
   "cutoff": "2026-10-19T23:59:59-04:00",
   "news_window_start": "2026-10-15T23:59:59-04:00",
-  "checked_at_utc": "2026-10-20T19:36:31Z",
-  "checked_at_basis": "Web time tool turn192time0, UTC+00:00",
-  "scope_note": "Targeted discovery for 18 tickers only; did not use restricted TheFly, TipRanks, or Bigdata sources. Search results were opened on official issuer sites where a timely lead appeared. This does not claim exhaustive news coverage. Queue file path was not accessible by guessed chatgpt/queue.json; company identities are taken from search listings and official sources where available, so reconcile them against the queue before merging.",
+  "checked_at_utc": "2026-10-20T19:39:06Z",
+  "checked_at_basis": "Web time tool turn195time0, UTC+00:00",
+  "scope_note": "Targeted discovery for 18 tickers only; did not use restricted TheFly, TipRanks, or Bigdata sources. Queue identities were checked in chatgpt_work_queue.json. Opened official issuer originals where available; bounded search only, not an exhaustive no-news certification.",
   "queries": [
     {
       "engine": "system2",
@@ -99,6 +99,18 @@
     {
       "engine": "system1",
       "query": "site:ir.rozeai.com news October 15 2026 Roze AI RZAI"
+    },
+    {
+      "engine": "system2",
+      "query": "\"RUM Group Inc.\" news October 15 2026 16 17 18 19 press release"
+    },
+    {
+      "engine": "system2",
+      "query": "\"SHOULDER INNOVATIONS, INC.\" news October 15 2026 16 17 18 19 press release"
+    },
+    {
+      "engine": "system2",
+      "query": "\"Silicon Motion Announces Annual Dividend Increase\" October 16 2026 GlobeNewswire PRNewswire"
     }
   ],
   "attempts": [
@@ -130,12 +142,24 @@
     {
       "ticker": "RUM",
       "status": "checked_no_relevant_result",
-      "company_identity": "Ticker-company mapping needs queue reconciliation; search returned RUM Group / Rumble naming collision.",
+      "company_identity": "RUM Group Inc. (Nasdaq: RUM; queue identity confirmed)",
       "queries": [
-        "RUM ticker October 15 2026 news"
+        "RUM ticker October 15 2026 news",
+        "\"RUM Group Inc.\" news October 15 2026 16 17 18 19 press release"
       ],
-      "evidence": [],
-      "note": "Results were mostly historical/news archive pages; no eligible primary item found. Ticker identity unresolved."
+      "evidence": [
+        {
+          "url": "https://www.rum.group/blog/rum-group-inc-reports-record-second-quarter-2026-results/",
+          "date": "2026-08-10",
+          "title": "RUM Group Inc. Reports Record Second Quarter 2026 Results",
+          "note": "Opened official issuer page; identifies RUM Group Inc. Nasdaq RUM and dated Aug 10, outside the Oct15-19 window (lines 7-15). No qualifying in-window original surfaced in targeted search."
+        },
+        {
+          "url": "https://investors.rumble.com/news-events/press-releases/",
+          "note": "Opened official IR press release archive; page structure loaded but press-release items were not rendered in response."
+        }
+      ],
+      "note": "Corrected queue identity was used for targeted retry. Search surfaced only old official release leads; no in-window issuer news found. This is not an exhaustive proof that no news existed."
     },
     {
       "ticker": "RVII",
@@ -338,17 +362,25 @@
     },
     {
       "ticker": "SI",
-      "status": "source_error",
-      "company_identity": "Unresolved: the queried SI symbol did not clearly identify the queue's issuer; search results instead included unrelated Solaria/SEI.",
+      "status": "evidence_found",
+      "company_identity": "SHOULDER INNOVATIONS, INC. (NYSE: SI; queue identity confirmed)",
       "queries": [
-        "SI news October 15 16 17 18 19 2026 Should be Solaria Infrastructure?"
+        "SI news October 15 16 17 18 19 2026 Should be Solaria Infrastructure?",
+        "\"SHOULDER INNOVATIONS, INC.\" news October 15 2026 16 17 18 19 press release"
       ],
-      "evidence": [],
-      "note": "Need queue issuer/company identity before a reliable ticker-specific search."
+      "evidence": [
+        {
+          "url": "https://ir.shoulderinnovations.com/news-events/news-releases/detail/54/shoulder-innovations-to-report-third-quarter-2026-financial-results-on-november-5-2026",
+          "date": "2026-10-15",
+          "title": "Shoulder Innovations to Report Third Quarter 2026 Financial Results on November 5, 2026",
+          "note": "Original issuer IR release opened. Identifies NYSE: SI and says Q3 results after close Nov 5, call 4:30 p.m. ET (lines 28-41). Publication evidence explicitly says Oct15; no time shown."
+        }
+      ],
+      "note": "Correct company identity from queue resolved ticker collision; verified timely original issuer announcement."
     },
     {
       "ticker": "SIMO",
-      "status": "source_error",
+      "status": "evidence_found",
       "company_identity": "Silicon Motion Technology Corporation (NasdaqGS: SIMO)",
       "queries": [
         "SIMO news October 15 16 17 18 19 2026 Silicon Motion",
@@ -356,17 +388,61 @@
       ],
       "evidence": [
         {
-          "url": "https://ir.siliconmotion.com/news-releases/news-release-details/silicon-motion-announces-annual-dividend-increase-1",
-          "date": "2026-10-16",
+          "url": "https://www.globenewswire.com/news-release/2026/10/16/3382554/0/en/Silicon-Motion-Announces-Annual-Dividend-Increase.html",
+          "date": "2026-10-16T08:00:00-04:00",
           "title": "Silicon Motion Announces Annual Dividend Increase",
-          "note": "Search result from official issuer IR shows Oct 16 news, identifies SIMO, dividend increased to $2.30/ADS from $2.00. Open returned HTTP 403; facts/date from official search result only, not fully opened."
-        },
-        {
-          "url": "https://ir.siliconmotion.com/events/",
-          "note": "Official events page search result confirms upcoming Q3 earnings call Oct 29, but page is not a news release and its open was blocked."
+          "note": "Original issuer-wire page opened as alternative to blocked IR page. Identifies NasdaqGS: SIMO and says annual cash dividend increases to $2.30 per ADS, +15% vs $2.00 in 2025 (lines 52-64)."
         }
       ],
-      "note": "Strong timely official-source lead, but primary page not directly retrievable in open, so original claim not fully validated; keep source_error pending alternative official copy."
+      "note": "Primary issuer-wire original was opened successfully; replacement for blocked IR URL."
+    }
+  ],
+  "evidence_items": [
+    {
+      "ticker": "SANM",
+      "kind": "news",
+      "url": "https://ir.sanmina.com/news/news-details/2026/SANMINA-CORPORATION-INVITES-YOU-TO-JOIN-ITS-FOURTH-QUARTER-AND-FISCAL-YEAR-2026-EARNINGS-CONFERENCE-CALL/default.aspx",
+      "source_kind": "issuer",
+      "issuer_evidence": "Sanmina Corporation issuer IR page identifies Sanmina Corporation (NASDAQ: SANM), lines 56-60.",
+      "publication_evidence": "Issuer release explicitly dated October 19, 2026; exact time not displayed in opened primary page.",
+      "publication_precision": "date",
+      "published_date": "2026-10-19",
+      "summary": "Sanmina announced its fourth-quarter and fiscal-year 2026 earnings conference call for November 9, 2026 at 5:00 p.m. ET.",
+      "reviewed": true,
+      "reviewed_by": "GPT-6 Luna Low; issuer original page opened",
+      "checked_at_utc": "2026-10-20T19:39:06Z"
+    },
+    {
+      "ticker": "SANM",
+      "kind": "field_value",
+      "field": "Earnings Date",
+      "value": "2026-11-09",
+      "unit": "date",
+      "url": "https://ir.sanmina.com/news/news-details/2026/SANMINA-CORPORATION-INVITES-YOU-TO-JOIN-ITS-FOURTH-QUARTER-AND-FISCAL-YEAR-2026-EARNINGS-CONFERENCE-CALL/default.aspx",
+      "source_kind": "issuer",
+      "issuer_evidence": "Issuer release identifies Sanmina Corporation (NASDAQ: SANM), lines 56-60.",
+      "publication_evidence": "Issuer release dated October 19, 2026; call time is November 9 at 5:00 p.m. ET (lines 58-60).",
+      "publication_precision": "date",
+      "published_date": "2026-10-19",
+      "confirmation": "issuer_confirmed",
+      "event_basis": "earnings_call",
+      "reviewed": true,
+      "reviewed_by": "GPT-6 Luna Low; issuer original page opened",
+      "checked_at_utc": "2026-10-20T19:39:06Z"
+    },
+    {
+      "ticker": "SHLS",
+      "kind": "news",
+      "url": "https://www.globenewswire.com/news-release/2026/10/19/3383269/0/en/shoals-technologies-group-inc-announces-third-quarter-2026-earnings-release-date-and-conference-call.html",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "Original GlobeNewswire issuer wire attributes release to Shoals Technologies Group; release identifies Nasdaq: SHLS (lines 52-57).",
+      "publication_evidence": "GlobeNewswire shows October 19, 2026 at 07:00 ET (line 54).",
+      "publication_precision": "timestamp",
+      "published_at": "2026-10-19T07:00:00-04:00",
+      "summary": "Shoals announced Q3 2026 results would be released before market open November 4, followed by an 8:00 a.m. ET conference call.",
+      "reviewed": true,
+      "reviewed_by": "GPT-6 Luna Low; issuer wire original opened",
+      "checked_at_utc": "2026-10-20T19:39:06Z"
     }
   ]
 }
