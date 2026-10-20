@@ -59,7 +59,7 @@
     "workflow": ".github/workflows/source-screener-request.yml",
     "script": "scripts/source_screener_request.py",
     "tests": "tests/test_source_screener_request.py",
-    "test_count": 8,
+    "test_count": 10,
     "launches": 0,
     "schedules_enabled": false,
     "source_workflow_change": "Optional request_id and exact run-name correlation only; all collection steps/settings preserved",
@@ -76,7 +76,11 @@
       "Saved unfinished run and user hold prevent recollection",
       "Queued or running source workflow prevents overlap",
       "Dispatch intent saved before one POST",
-      "Repeated or ambiguous request looks up exact run title; no blind redispatch"
-    ]
+      "Repeated or ambiguous request looks up exact run title; no blind redispatch",
+      "Recursive user_hold checks across shared state",
+      "Reload current main state immediately before the one dispatch POST"
+    ],
+    "latest_guard_fix_commit": "21868a716b815843315495f42518120f78262ca2",
+    "latest_tests_commit": "42ffa6262bfb57dd3e78eac6a70ce2fd9bb0f142"
   }
 }
