@@ -421,14 +421,14 @@
       "ticker": "ANRO",
       "field": "News Title",
       "outcome": "checked_no_relevant_result",
-      "checked_at_utc": "2026-10-20T18:48:00Z",
+      "checked_at_utc": "2026-10-20T19:00:00Z",
       "queries": [
-        "ANRO official investor news releases October 15–19, 2026"
+        "ANRO issuer/SEC news or filed financial information through 2026-10-19; Zacks latest-news check where returned"
       ],
       "sources_checked": [
-        "https://investors.altoneuroscience.com/news/default.aspx"
+        "https://investors.altoneuroscience.com/financials/sec-filings/default.aspx"
       ],
-      "reason": "Issuer archive lists Q2 results and conference participation through September; no in-window item found."
+      "reason": "Alto Neuroscience issuer archive and Q2 filing search found no announcement inside the Oct 15–19 window."
     },
     {
       "ticker": "ARCB",
@@ -473,14 +473,14 @@
       "ticker": "ARTV",
       "field": "News Title",
       "outcome": "checked_no_relevant_result",
-      "checked_at_utc": "2026-10-20T18:48:00Z",
+      "checked_at_utc": "2026-10-20T19:00:00Z",
       "queries": [
-        "ARTV official investor news releases October 15–19, 2026"
+        "ARTV issuer/SEC news or filed financial information through 2026-10-19; Zacks latest-news check where returned"
       ],
       "sources_checked": [
         "https://investors.artivabio.com/News-and-Events/news/default.aspx"
       ],
-      "reason": "Issuer news archive results identify May releases as latest; no in-window item found."
+      "reason": "Issuer archive shows Oct 2, 2026 as the latest surfaced release, before the window."
     },
     {
       "ticker": "ASTH",
@@ -546,6 +546,176 @@
         "https://www.avient.com/investors/investor-news"
       ],
       "reason": "Issuer archive latest release is Oct 14, before the window opens."
+    },
+    {
+      "ticker": "ASAN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T19:00:00Z",
+      "queries": [
+        "ASAN issuer/SEC news or filed financial information through 2026-10-19; Zacks latest-news check where returned"
+      ],
+      "sources_checked": [
+        "https://investors.asana.com/news"
+      ],
+      "reason": "Asana issuer news archive shows latest release Sep 28, before window."
+    },
+    {
+      "ticker": "ATLC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T19:00:00Z",
+      "queries": [
+        "ATLC issuer/SEC news or filed financial information through 2026-10-19; Zacks latest-news check where returned"
+      ],
+      "sources_checked": [
+        "https://www.zacks.com/stock/news/3001690/should-value-investors-buy-atlanticus-(atlc)-stock?",
+        "https://ir.atlanticus.com/"
+      ],
+      "reason": "Zacks returned an Oct 7 value-investing article, outside the Oct 15–19 news window; issuer search found no in-window release."
+    },
+    {
+      "ticker": "ATLQ",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T19:00:00Z",
+      "queries": [
+        "ATLQ issuer/SEC news or filed financial information through 2026-10-19; Zacks latest-news check where returned"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/2128739/000121390026089619/ea0300820-10q_jab1.htm"
+      ],
+      "reason": "SEC records identify JAB Acquisition Corp I as a blank-check company; the latest surfaced quarterly filing was for June 30, with no in-window issuer announcement found."
+    },
+    {
+      "ticker": "AUNA",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T19:00:00Z",
+      "queries": [
+        "AUNA issuer/SEC news or filed financial information through 2026-10-19; Zacks latest-news check where returned"
+      ],
+      "sources_checked": [
+        "https://finance.yahoo.com/healthcare/articles/auna-reports-preliminary-key-performance-123000148.html"
+      ],
+      "reason": "Auna's Oct 15 preliminary operating update was published at 8:30 AM EDT, before the news window began at 11:59 PM EDT that day."
+    },
+    {
+      "ticker": "AVIR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-20T19:00:00Z",
+      "queries": [
+        "AVIR issuer/SEC news or filed financial information through 2026-10-19; Zacks latest-news check where returned"
+      ],
+      "sources_checked": [
+        "https://ir.ateapharma.com/news-releases/news-release-details/atea-pharmaceuticals-reports-second-quarter-2026-financial/"
+      ],
+      "reason": "Atea's issuer archive shows its latest financial-results release on Aug 12, before the window."
+    },
+    {
+      "ticker": "AMC",
+      "field": "LT Debt/Equity",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-20T19:00:00Z",
+      "queries": [
+        "AMC issuer/SEC news or filed financial information through 2026-10-19; Zacks latest-news check where returned"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1411579/000141157926000059/amc-20260630x10q.htm"
+      ],
+      "reason": "SEC Q2 2026 balance sheet reports corporate borrowings of $3,702.7m and stockholders' deficit of $1,452.7m as of June 30; ratio is -2.549."
+    },
+    {
+      "ticker": "ANRO",
+      "field": "Revenue Surprise %",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-20T19:00:00Z",
+      "queries": [
+        "ANRO issuer/SEC news or filed financial information through 2026-10-19; Zacks latest-news check where returned"
+      ],
+      "sources_checked": [
+        "https://investors.altoneuroscience.com/financials/sec-filings/default.aspx"
+      ],
+      "reason": "The issuer's Q2 2026 filing is available, but no comparable positive revenue actual and pre-release consensus pair was established; no figure inferred."
+    },
+    {
+      "ticker": "ARTV",
+      "field": "Revenue Surprise %",
+      "outcome": "not_applicable",
+      "checked_at_utc": "2026-10-20T19:00:00Z",
+      "queries": [
+        "ARTV issuer/SEC news or filed financial information through 2026-10-19; Zacks latest-news check where returned"
+      ],
+      "sources_checked": [
+        "https://investors.artivabio.com/News-and-Events/news/news-details/2026/Artiva-Biotherapeutics-Reports-Second-Quarter-2026-Financial-Results-and-Recent-Business-Highlights/default.aspx"
+      ],
+      "reason": "Clinical-stage issuer's Q2 report describes R&D spending and cash, with no product revenue to compare against consensus."
+    },
+    {
+      "ticker": "ATLQ",
+      "field": "Earnings Date",
+      "outcome": "not_applicable",
+      "checked_at_utc": "2026-10-20T19:00:00Z",
+      "queries": [
+        "ATLQ issuer/SEC news or filed financial information through 2026-10-19; Zacks latest-news check where returned"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/2128739/000121390026089619/ea0300820-10q_jab1.htm"
+      ],
+      "reason": "JAB Acquisition Corp I is a blank-check company; no operating-company earnings release schedule applies."
+    },
+    {
+      "ticker": "ATLQ",
+      "field": "Revenue Surprise %",
+      "outcome": "not_applicable",
+      "checked_at_utc": "2026-10-20T19:00:00Z",
+      "queries": [
+        "ATLQ issuer/SEC news or filed financial information through 2026-10-19; Zacks latest-news check where returned"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/2128739/000121390026089619/ea0300820-10q_jab1.htm"
+      ],
+      "reason": "JAB Acquisition Corp I is a blank-check company without operating revenue results to compare with analyst revenue consensus."
+    },
+    {
+      "ticker": "ATLQ",
+      "field": "EPS Growth This Year",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-20T19:00:00Z",
+      "queries": [
+        "ATLQ issuer/SEC news or filed financial information through 2026-10-19; Zacks latest-news check where returned"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/2128739/000121390026089619/ea0300820-10q_jab1.htm"
+      ],
+      "reason": "No comparable operating-company annual EPS estimate and prior-year EPS basis was established for this blank-check company."
+    },
+    {
+      "ticker": "ATLQ",
+      "field": "LT Debt/Equity",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-20T19:00:00Z",
+      "queries": [
+        "ATLQ issuer/SEC news or filed financial information through 2026-10-19; Zacks latest-news check where returned"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/2128739/000121390026089619/ea0300820-10q_jab1.htm"
+      ],
+      "reason": "The blank-check company's filing does not establish a useful operating-company long-term debt/equity measure for the screener field."
+    },
+    {
+      "ticker": "AVIR",
+      "field": "Revenue Surprise %",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-20T19:00:00Z",
+      "queries": [
+        "AVIR issuer/SEC news or filed financial information through 2026-10-19; Zacks latest-news check where returned"
+      ],
+      "sources_checked": [
+        "https://ir.ateapharma.com/news-releases/news-release-details/atea-pharmaceuticals-reports-second-quarter-2026-financial/"
+      ],
+      "reason": "No matched pre-release consensus revenue estimate was established for the biotech's latest reported period; no surprise was inferred."
     }
   ],
   "plugin_checks": [
@@ -562,6 +732,12 @@
       "calls": 2,
       "status": "restricted",
       "reason": "An earlier single-symbol discovery call and a 20-symbol Oct 15+ batch call both returned restricted access. The batch surfaced only older or pre-window items for ARCB, ARRY, ANGO, ARE and an Oct 15 ASAN item before the cutoff; no restricted content was imported."
+    },
+    {
+      "name": "Zacks real-time news",
+      "calls": 1,
+      "status": "success",
+      "reason": "Actual five-ticker call returned article for ATLC (Oct 7, outside cutoff window), no_data for ASAN, ATLQ, AUNA and AVIR."
     }
   ],
   "gemini_retry": {
@@ -685,6 +861,13 @@
         "AVIR: Revenue Surprise %"
       ],
       "status": "Partial; keep cursor at row 21 until remaining 20-row batch fields are terminal."
+    },
+    {
+      "batch": 2,
+      "rows": "21-40 (ALRS-AVNT)",
+      "status": "complete",
+      "completed_at_utc": "2026-10-20T19:00:00Z",
+      "notes": "All missing fields have terminal outcomes. Auna Oct 15 item excluded because its 8:30 AM ET timestamp precedes the Oct 15 11:59 PM ET window start."
     }
   ]
 }
