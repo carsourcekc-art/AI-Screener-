@@ -49,6 +49,34 @@
   "tests_added": 10,
   "tests_executed": 0,
   "readback_verified": true,
-  "latest_workflow_commit": "a4b7d039c70508fb6c1fb30855a86cd6f96c1e7b",
-  "readback": "All three modified files fetched through connector and matched exact intended bytes; this is not execution."
+  "latest_workflow_commit": "5f35c81bac3a46738034928dd1227edfa96d05ce",
+  "readback": "All three modified files fetched through connector and matched exact intended bytes; this is not execution.",
+  "source_launcher": {
+    "implemented": true,
+    "validated_by_readback": true,
+    "executed": false,
+    "request_created": false,
+    "workflow": ".github/workflows/source-screener-request.yml",
+    "script": "scripts/source_screener_request.py",
+    "tests": "tests/test_source_screener_request.py",
+    "test_count": 8,
+    "launches": 0,
+    "schedules_enabled": false,
+    "source_workflow_change": "Optional request_id and exact run-name correlation only; all collection steps/settings preserved",
+    "request_example": {
+      "enabled": true,
+      "action": "collect",
+      "authorization": "new_collection",
+      "request_id": "AUTHORIZED_UNIQUE_ID",
+      "target": 500
+    },
+    "request_path": "outputs/research/source_requests/AUTHORIZED_UNIQUE_ID.json",
+    "guards": [
+      "Explicit enabled/action/authorization/target500 allowlist",
+      "Saved unfinished run and user hold prevent recollection",
+      "Queued or running source workflow prevents overlap",
+      "Dispatch intent saved before one POST",
+      "Repeated or ambiguous request looks up exact run title; no blind redispatch"
+    ]
+  }
 }
