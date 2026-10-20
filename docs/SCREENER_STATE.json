@@ -23,7 +23,7 @@
   },
   "latest_output": "outputs/research/2026-10-16/39106662123/screener.csv",
   "running_job": null,
-  "last_real_progress_utc": "2026-10-20T19:35:00Z",
+  "last_real_progress_utc": "2026-10-20T19:46:00Z",
   "blocked": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
     "Two weekday full runs at the measured 58m54s runtime would use about 2,600 Actions minutes per month before overhead; morning/evening caching and refresh separation need testing before schedules are enabled.",
@@ -579,19 +579,19 @@
       "source_directory": "outputs/research/2026-10-19/39392576802",
       "chatgpt": {
         "model": "GPT-6 Luna (current conversation model; low-cost bulk run)",
-        "completed_ticker_count": 60,
+        "completed_ticker_count": 80,
         "total_queued_tickers": 430,
-        "next_batch_start": 61,
+        "next_batch_start": 81,
         "batch_size": 20,
         "evidence_path": "outputs/research/2026-10-19/39392576802/chatgpt/approved_evidence.json",
         "research_log_path": "outputs/research/2026-10-19/39392576802/chatgpt/research_log.json",
-        "research_commit": "bf07075be7aaefb2a72789b42d3966754f7768c3",
+        "research_commit": "3096cd9358fae369710582207b81a075a71ae9dc",
         "gemini_retry_status": "Code change saved but runtime test job failed before first step; no Gemini call yet.",
         "daily_schedule": "off",
-        "checkpoint_validation": "60/430 queue tickers complete (94/94 fields terminal). Batch 3 (AWF-BTQ) complete; 2 source errors are recorded for review.",
+        "checkpoint_validation": "80/430 queue tickers complete (125/125 fields terminal). Batch 4 completed with near-window candidates flagged.",
         "plugin_calls_logged": {
-          "zacks": 13,
-          "the_fly": 3
+          "zacks": 17,
+          "the_fly": 4
         }
       },
       "source_collection_status": "SAVED_500_ROWS",
@@ -651,17 +651,17 @@
       "schedule_changes": 0
     },
     "recovery_checkpoint": {
-      "recorded_utc": "2026-10-20T19:35:00Z",
+      "recorded_utc": "2026-10-20T19:46:00Z",
       "source_run_id": "39392576802",
-      "completed_queue_tickers": 60,
+      "completed_queue_tickers": 80,
       "total_queue_tickers": 430,
-      "next_ticker": "BV",
-      "batch3_status": "complete with 2 source errors recorded",
-      "research_commit": "bf07075be7aaefb2a72789b42d3966754f7768c3",
+      "next_ticker": "CNS",
+      "batch4_status": "complete; Oct 15 borderline candidates flagged",
+      "research_commit": "3096cd9358fae369710582207b81a075a71ae9dc",
       "new_source_runs": 0,
       "new_gemini_calls": 0,
       "daily_schedules": "off",
-      "next_action": "Continue at BV for rows 61-80; checkpoint after this 20-row batch."
+      "next_action": "Continue rows 81-100 beginning CNS and checkpoint after the next 20 ticker rows."
     }
   }
 }
