@@ -74,6 +74,8 @@ jobs:
           SOURCE_RUN_ID: ${{ steps.request.outputs.run_id }}
           REQUEST_ID: ${{ steps.request.outputs.request_id }}
         run: |
+          git fetch origin main
+          git rebase origin/main
           python scripts/verify_committed_screener_run.py \
             --repository "$GITHUB_REPOSITORY" --output-directory "$OUTPUT_DIRECTORY" \
             --commit "$OUTPUT_COMMIT" --run-id "$SOURCE_RUN_ID" --request-id "$REQUEST_ID"
