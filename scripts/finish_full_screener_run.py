@@ -101,7 +101,8 @@ def gemini_followup(stage, cutoff, symbols):
     existing = sum(row["Ticker"] not in symbols for row in selected)
     return {"status": "ATTEMPTED", "eligible": len(selected),
             "retried_existing": existing, "new_digests": success,
-            "api_calls": api_calls, "retried_after_error": retry_count,
+            "batch_invocations": api_calls, "retried_after_error": retry_count,
+            "updated_tickers": list(updates),
             "statuses": status_counts, "batches": batch_results}
 
 def main():
@@ -114,7 +115,7 @@ def main():
         if not Path(value).resolve().is_relative_to(allowed):
             parser.error("All run paths must stay inside outputs/research")
     result = finalize(args.run_directory, args.evidence, args.research_log, args.output,
-                      digest_enricher=gemini_followup)
+                      digest_enricher=gemini_followup, continue_on_rejected=True)
     print(json.dumps(result, indent=2))
 
 
