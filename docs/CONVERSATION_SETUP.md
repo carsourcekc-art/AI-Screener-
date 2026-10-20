@@ -1,6 +1,22 @@
 # Automated Screener Conversation Setup
 
-**Current hold:** Mike paused all automatic GitHub runs to conserve remaining Actions minutes. All 12 workflows are manual-only. Read [pause and next steps](PAUSED_AND_NEXT_STEPS_2026-10-16.md) first. The intended supplement is ChatGPT web/plugins followed by verified GitHub updates; the earlier GPT API route was a misunderstanding.
+## Required full-run process — October 20, 2026
+
+Use [RUN_FULL_SCREENER.txt](RUN_FULL_SCREENER.txt) to start or resume the
+complete test. Read [FULL_RUN_PROCEDURE.md](FULL_RUN_PROCEDURE.md).
+The required sequence is GitHub sources/APIs, ChatGPT web/plugins, reviewed
+missing-field import, Gemini follow-up, and verified final files in GitHub.
+A successful source workflow is only the first phase. Do not call it the
+finished test or start another source run to finish the ChatGPT phase.
+The saved queue covers all selected stocks; batches of 20 are checkpoints.
+The completion workflow finishes the SAME run without repeating collection.
+Current state and per-run completion receipts are authoritative over older
+optional-handoff, source-only or pilot descriptions below.
+Do not repeat old source/model pilots or reopen completed field reviews before
+this full test unless a concrete new failure requires it.
+Automatic schedules remain paused; setup changes do not authorize a run.
+
+**Current hold:** Mike paused all automatic GitHub runs to conserve remaining Actions minutes. All source and completion workflows are manual-only. Read [pause and next steps](PAUSED_AND_NEXT_STEPS_2026-10-16.md) first. The required process uses ChatGPT web/plugins followed by verified GitHub updates; the earlier GPT API route was a misunderstanding.
 
 ## Current screener goal — read first
 
@@ -15,7 +31,7 @@ Read SCREENER_STATE.json and the latest SCREENER_PROGRESS.jsonl entries for
 actual results. Keep historical test failures as history, not current blockers.
 
 October 16 continuation: read [reliability and enrichment checkpoint](RELIABILITY_AND_ENRICHMENT_2026-10-16.md).
-Mike accepts roughly 1–2 hours for reliability. Research news now has 45 minutes,
+Mike accepts roughly 1–2 hours for reliability. Research news now has 90 minutes,
 Gemini is connected to the 500-stock path, five-year downloads are enabled in
 research, and four-hour requests are batched. A short market report is implemented, pending live coverage measurements.
 The October17 matched20 ChatGPT test is saved in CHATGPT_SUPPLEMENT_TEST_2026-10-17.md.
@@ -42,7 +58,8 @@ challenger passes backtest, holdback, and forward-validation gates.
 ## Automation ownership
 
 - GitHub Actions collects data, freezes picks, scores results, and stores ledgers.
-- Routine ChatGPT tasks summarize existing outputs; they do not recreate data.
+- The full-run ChatGPT phase researches missing fields and saves reviewed
+  supplements; routine pick-reporting tasks summarize saved completed outputs.
 - Weekly research may create challengers in separate research outputs.
 - Only an audited promotion changes the frozen production strategy list.
 - Brokerage execution remains approval-only until explicitly enabled after

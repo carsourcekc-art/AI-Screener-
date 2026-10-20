@@ -1,5 +1,17 @@
 # Automated Screener
 
+## Start or resume the FULL run
+
+Use [the complete starting prompt](docs/RUN_FULL_SCREENER.txt) and
+[saved procedure](docs/FULL_RUN_PROCEDURE.md).
+The required phases are GitHub sources/APIs, ChatGPT web/plugins, reviewed
+missing-field imports, Gemini follow-up and final GitHub save/read-back.
+The first workflow creates the work queue and marks the combined run incomplete.
+The short completion workflow finishes the same run without repeating stock
+collection. Final files, per-field counts and a completion receipt are saved.
+All automatic schedules remain paused. The historical schedule description
+below does not enable them. The first combined live validation is still pending.
+
 ## Current collection goal and status — 2026-10-15
 
 Read [the current goals and saving rules](docs/SCREENER_GOALS.md) first.

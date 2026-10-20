@@ -1,0 +1,97 @@
+FULL SCREENER RUN — START OR RESUME
+
+Repository: thedukeryan/AI-Screener-
+
+Run ONE complete roughly 500-ticker test using the real repeatable process:
+GitHub sources and APIs -> ChatGPT web and connected plugins -> verified
+missing-field imports -> Gemini follow-up for new news -> final files in GitHub.
+The ChatGPT phase is REQUIRED. A successful source workflow is not completion.
+Do not use the OpenAI API as a substitute for this conversation's web/plugins.
+
+If I submit this prompt to start a run, it authorizes one complete run and its
+necessary GitHub data writes. If I say prepare/review only or wait, do not launch.
+Keep all daily schedules paused. Never start a second source run merely to
+complete the ChatGPT portion of an existing run.
+
+FIRST READ
+Read AGENTS.md, docs/FULL_RUN_PROCEDURE.md, docs/CONVERSATION_SETUP.md,
+docs/SCREENER_GOALS.md, docs/SCREENER_STATE.json and the latest progress entries.
+Follow the current procedure over older source-only or small-pilot instructions.
+Use docs/CHATGPT_SUPPLEMENT_TEST_2026-10-17.md and
+docs/diagnostics/SOURCE_SUPPLEMENT_REVIEW_2026-10-16.md for tested methods.
+Do not repeat the entire source/model comparison before each run.
+
+RESUME OR COLLECT
+Find the active workflow/run ID and saved full_run_status.json first. Resume
+unfinished work; do not duplicate API usage or overwrite a historical source file.
+If no run is active, start Research Screener Validation
+(.github/workflows/research-screener.yml) on main with target=500 and its actual
+configured API sources enabled. Use the GitHub connector when it supports
+dispatch. This prompt also authorizes using the signed-in GitHub browser to
+press Run workflow if the connector lacks that action. Do not claim dispatch
+is impossible merely because one connector action is absent.
+Record the returned Actions run ID in docs/SCREENER_STATE.json immediately.
+Monitor the existing run, retain useful partial data and source-error details.
+After source results are saved, obtain the immutable extended.csv, screener.csv,
+health.json, provider reports, manifest.json, chatgpt_work_queue.json,
+chatgpt_evidence_template.json and full_run_status.json from that SAME run.
+
+REQUIRED CHATGPT WEB/PLUGIN PHASE
+Research every queued ticker using the prior tested source order and definitions.
+Work in batches of 20 for checkpointing, not a 20-ticker limit on the full test.
+Prioritize News Title and Earnings Date. In the same source visits also seek
+Revenue Surprise %, EPS Growth This Year and LT Debt/Equity when missing.
+Retain other valuable verified findings in the evidence/candidate ledger; never
+guess units or insert an unsupported numerical substitute.
+Use targeted issuer/company searches. Check original IR/newsroom releases,
+SEC filings and original wire announcements first. Yahoo, Zacks, MarketBeat,
+Simply Wall St and other tested sites are discovery leads, not proof of dates.
+Use eligible installed plugins such as Zacks and The Fly for unresolved
+discovery; execute and log actual applicable plugin content calls in this test.
+Trace restricted plugin leads to an eligible original public source for saving.
+Bigdata is excluded. Do not archive TipRanks/restricted plugin text.
+Open and verify issuer identity, original publication date, facts and source.
+Respect the run's exact cutoff and four-day news window. Do not manufacture
+clock times, use a quote-page refresh date, insert later news into an older
+snapshot, or treat an empty search as proof that no news exists.
+Use the cheaper model when actually available and effective; escalate only
+genuine unresolved leads. Record the actual model/settings; do not pretend
+model switching occurred or estimate subscription credits from runtime.
+One sensible discovery pass per missing ticker plus selective verification is
+enough. Do not repeatedly dig for promotional or low-value items.
+
+CHECKPOINT
+Save approved_evidence.json and research_log.json under the SAME source run's
+chatgpt/ directory after each batch. Use the schemas in FULL_RUN_PROCEDURE.md.
+Track every ticker/field as verified, checked_no_relevant_result, source_error,
+unsupported_definition, not_applicable, or still pending. Log exact sources,
+searches, verification times and plugin usage/failures.
+Update the active run ID, progress path and next batch in SCREENER_STATE.json.
+If interrupted, preserve progress and resume it; do not rerun collection.
+
+FINISH THE SAME RUN
+Commit the cumulative reviewed evidence and log. Dispatch
+Complete Research Run After ChatGPT (.github/workflows/complete-research-run.yml)
+on main with that run's source directory, evidence path, research-log path and
+a new chatgpt/reviewed-001 output directory (increment the suffix for a revision).
+This short finishing workflow imports verified findings into NEW full and short
+CSV copies and asks Gemini to summarize newly added news. It does not repeat
+stock discovery or provider collection. Check the actual Gemini result/status.
+Keep all original rows, existing useful fields and original snapshots.
+Never silently fill Insider Transactions or Institutional Transactions using an
+incomplete or differently defined estimate. Preserve their accepted SEC/sample
+methods and incomplete statuses; Trades stays low priority.
+
+VERIFY AND REPORT
+Fetch the saved combined files at their actual GitHub commit. Verify their
+manifest with scripts/full_screener_run.py verify-saved. Only after this remote
+read-back succeeds, save its completion receipt to
+outputs/research/full_runs/RUN_ID.json and update SCREENER_STATE.json plus
+SCREENER_PROGRESS.jsonl with the final paths and status.
+If any required GPT work remains or plugins were not exercised, report PARTIAL
+and the exact remaining task. Never call the source-only file the finished test.
+Report briefly: tickers retained; source-only versus GPT-added news and fields;
+plugin results; actual Gemini results; API calls/errors and known quota usage;
+Actions runtime; and remaining gaps. Provide links to BOTH final CSVs and the
+per-field coverage report. Use exact full field titles; save full detail in
+GitHub so I do not have to read a long chat report.

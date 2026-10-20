@@ -1,0 +1,226 @@
+"""Durable contract for source collection followed by ChatGPT research.
+
+This module makes no network or model calls. The reusable conversation prompt
+owns web/plugin research, GitHub publication and remote read-back verification.
+"""
+from __future__ import annotations
+
+import csv
+from datetime import timedelta
+import hashlib
+import json
+from pathlib import Path
+import re
+import tempfile
+
+from .chatgpt_supplement import apply_file, timestamp
+
+FIELDS = ("News Title", "Earnings Date", "Revenue Surprise %",
+          "EPS Growth This Year", "LT Debt/Equity")
+TERMINAL = {"verified", "checked_no_relevant_result", "source_error",
+            "unsupported_definition", "not_applicable"}
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def read_csv(path):
+    with Path(path).open(newline="", encoding="utf-8-sig") as handle:
+        reader = csv.DictReader(handle)
+        return list(reader.fieldnames or []), list(reader)
+
+
+def blank(value):
+    return value is None or not str(value).strip()
+
+
+def counts(columns, rows):
+    return {name: sum(not blank(row.get(name)) for row in rows) for name in columns}
+
+
+def write_json(path, value):
+    Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
+
+
+def prepare(run_directory, cutoff):
+    """Save the entire missing-field queue after the immutable source CSVs exist."""
+    root = Path(run_directory)
+    end = timestamp(cutoff)
+    hashes = {name: digest(root / name) for name in ("extended.csv", "screener.csv")}
+    marker = root / "full_run_status.json"
+    if marker.exists():
+        previous = json.loads(marker.read_text())
+        if previous["baseline_hashes"] != hashes or previous["cutoff"] != cutoff:
+            raise ValueError("Existing full-run contract does not match baseline")
+        return previous
+    columns, rows = read_csv(root / "extended.csv")
+    symbols = [row.get("Ticker") for row in rows]
+    if not rows or not all(symbols) or len(set(symbols)) != len(symbols):
+        raise ValueError("Source tickers must be unique and nonblank")
+    short_symbols = [row.get("Ticker") for row in read_csv(root / "screener.csv")[1]]
+    if symbols != short_symbols:
+        raise ValueError("Full and short exports must have the same ticker order")
+    queue = []
+    for row in rows:
+        missing = [name for name in FIELDS if blank(row.get(name))]
+        if missing:
+            queue.append({"ticker": row["Ticker"], "company": row.get("Company", ""),
+                          "missing_fields": missing})
+    evidence = {"cutoff": cutoff,
+                "news_window_start": (end - timedelta(days=4)).isoformat(),
+                "baseline_sha256": hashes["extended.csv"],
+                "compatibility_baseline_sha256": hashes["screener.csv"], "items": []}
+    write_json(root / "chatgpt_work_queue.json",
+               {"baseline_hashes": hashes, "cutoff": cutoff, "rows": queue,
+                "field_counts_after_sources": counts(columns, rows),
+                "batch_size": 20, "pilot_limit": None})
+    write_json(root / "chatgpt_evidence_template.json", evidence)
+    result = {"version": 1, "run_id": root.name, "status": "AWAITING_CHATGPT_RESEARCH",
+              "complete": False, "cutoff": cutoff, "baseline_hashes": hashes,
+              "rows": len(rows), "queued_tickers": len(queue),
+              "queued_fields": sum(len(row["missing_fields"]) for row in queue),
+              "required_phases": ["github_sources_and_apis", "chatgpt_web_and_plugins",
+                                  "reviewed_import", "github_save_and_readback"],
+              "start_prompt": "docs/RUN_FULL_SCREENER.txt",
+              "procedure": "docs/FULL_RUN_PROCEDURE.md",
+              "note": "A successful GitHub source job is not a completed combined run."}
+    write_json(marker, result)
+    return result
+
+
+def _preserved(source, output, report):
+    old_columns, before = read_csv(source)
+    _, after = read_csv(output)
+    if [row["Ticker"] for row in before] != [row["Ticker"] for row in after]:
+        raise ValueError("Ticker rows/order changed")
+    changed = {item["ticker"] for item in report["applied"]}
+    news = {item["ticker"] for item in report["applied"] if item["field"] == "News Title"}
+    earnings = {item["ticker"] for item in report["applied"] if item["field"] == "Earnings Date"}
+    news_metadata = {"News URL", "News Published At", "News Published Date", "News Publication Precision",
+                     "News Time", "News Age (Hours)", "News Status", "News Coverage Scope", "News Source Method",
+                     "News Publication Cutoff UTC", "News Enriched At UTC", "News Keyless Pending",
+                     "Daily Digest AI Status", "News Count Basis", "News Count Lookback", "News Count 24H",
+                     "News Evidence JSON", "Daily Digest Method"}
+    for old, new in zip(before, after):
+        for field in old_columns:
+            if old["Ticker"] in changed and field in {"Populated Field Count", "ChatGPT Supplement Cutoff", "ChatGPT Supplement Evidence ID"}:
+                continue
+            if old["Ticker"] in news and field in news_metadata:
+                continue
+            if old["Ticker"] in earnings and field.startswith("Earnings Date "):
+                continue
+            if not blank(old.get(field)) and old[field] != new.get(field):
+                raise ValueError("An existing value changed: " + field)
+
+
+def finalize(run_directory, evidence_path, research_log_path, output_directory, *, digest_enricher=None):
+    """Create new reviewed CSVs and a completion report; never overwrite a source."""
+    root, destination = Path(run_directory), Path(output_directory)
+    if destination.exists():
+        raise ValueError("Choose a new output directory")
+    contract = json.loads((root / "full_run_status.json").read_text())
+    for name, sha in contract["baseline_hashes"].items():
+        if digest(root / name) != sha:
+            raise ValueError("Baseline hash changed")
+    queue = json.loads((root / "chatgpt_work_queue.json").read_text())
+    if queue["baseline_hashes"] != contract["baseline_hashes"]:
+        raise ValueError("Work queue baseline mismatch")
+    evidence = json.loads(Path(evidence_path).read_text())
+    if evidence["cutoff"] != contract["cutoff"]:
+        raise ValueError("Evidence cutoff does not match run")
+    expected_start = (timestamp(contract["cutoff"]) - timedelta(days=4)).isoformat()
+    if timestamp(evidence["news_window_start"]) != timestamp(expected_start):
+        raise ValueError("Evidence window does not match run")
+    log = json.loads(Path(research_log_path).read_text())
+    if log.get("run_id") != contract["run_id"] or log.get("baseline_sha256") != contract["baseline_hashes"]["extended.csv"]:
+        raise ValueError("Research log is not for this run")
+    required = {(row["ticker"], field) for row in queue["rows"] for field in row["missing_fields"]}
+    attempts = {}
+    for entry in log.get("attempts", []):
+        pair = (entry["ticker"], entry["field"])
+        if pair not in required or pair in attempts:
+            raise ValueError("Unknown or duplicate research work item")
+        timestamp(entry["checked_at_utc"])
+        if entry["outcome"] in TERMINAL and not (entry.get("sources_checked") or entry.get("queries") or entry.get("reason")):
+            raise ValueError("Research attempt needs an audit trail")
+        attempts[pair] = entry
+    pending = sorted(pair for pair in required if pair not in attempts or attempts[pair]["outcome"] not in TERMINAL)
+    plugins = log.get("plugin_checks", [])
+    for check in plugins:
+        if type(check.get("calls")) is not int or check["calls"] < 0 or not check.get("name") or not check.get("status"):
+            raise ValueError("Plugin check needs a name, status and actual call count")
+    plugins_tested = any(check["calls"] > 0 for check in plugins)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as work:
+        stage = Path(work) / "reviewed"
+        stage.mkdir()
+        full = apply_file(root / "extended.csv", evidence_path, stage / "extended_chatgpt_reviewed.csv")
+        short = apply_file(root / "screener.csv", evidence_path, stage / "screener_chatgpt_reviewed.csv", compatibility=True)
+        digest_result = {"status": "NOT_REQUESTED"}
+        if digest_enricher is not None:
+            news_symbols = {item["ticker"] for item in full["applied"] if item["field"] == "News Title"}
+            digest_result = digest_enricher(stage, contract["cutoff"], news_symbols)
+            for name, report in (("extended_chatgpt_reviewed.csv", full), ("screener_chatgpt_reviewed.csv", short)):
+                report["output_sha256"] = digest(stage / name)
+                report["output_columns"] = len(read_csv(stage / name)[0])
+                write_json((stage / name).with_suffix(".report.json"), report)
+        applied = {(item["ticker"], item["field"]) for item in full["applied"]}
+        for pair, entry in attempts.items():
+            if entry["outcome"] == "verified" and pair not in applied:
+                raise ValueError("Verified research item did not pass reviewed import")
+        _preserved(root / "extended.csv", stage / "extended_chatgpt_reviewed.csv", full)
+        _preserved(root / "screener.csv", stage / "screener_chatgpt_reviewed.csv", short)
+        with (stage / "field_coverage.csv").open("w", newline="") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(["Export", "Exact field title", "After sources", "After ChatGPT", "Total rows"])
+            for original, updated in (("extended.csv", "extended_chatgpt_reviewed.csv"),
+                                      ("screener.csv", "screener_chatgpt_reviewed.csv")):
+                columns, before = read_csv(root / original)
+                new_columns, after = read_csv(stage / updated)
+                a, b = counts(columns, before), counts(new_columns, after)
+                for name in new_columns:
+                    writer.writerow([original, name, a.get(name, 0), b[name], len(after)])
+        write_json(stage / "approved_evidence.json", evidence)
+        write_json(stage / "research_log.json", log)
+        research_complete = not pending and plugins_tested and not full["rejected"]
+        result = {"version": 1, "run_id": contract["run_id"], "complete": False,
+                  "status": "READY_TO_SAVE" if research_complete else "PARTIAL_CHATGPT_RESEARCH",
+                  "research_complete": research_complete, "baseline_hashes": contract["baseline_hashes"],
+                  "rows": full["rows_after"], "news_added": full["news_added"],
+                  "earnings_dates_added": full["earnings_dates_added"], "fields_added": full["fields_added"],
+                  "pending_fields": pending, "plugin_stage_tested": plugins_tested,
+                  "plugin_checks": plugins, "rejected_evidence": full["rejected"],
+                  "digest_followup": digest_result,
+                  "remaining_priority_gaps": sum(blank(row.get(field)) for row in read_csv(stage / "extended_chatgpt_reviewed.csv")[1] for field in FIELDS),
+                  "remaining_gaps": sum(blank(row.get(field)) for row in read_csv(stage / "extended_chatgpt_reviewed.csv")[1] for field in read_csv(root / "extended.csv")[0]),
+                  "publication": "Commit all these files, fetch them at that commit, verify the manifest, then save the completion receipt."}
+        write_json(stage / "full_run_status.json", result)
+        write_json(stage / "manifest.json", {p.name: digest(p) for p in stage.iterdir() if p.is_file()})
+        stage.rename(destination)
+    return result
+
+
+def verify_saved(downloaded_directory, commit):
+    """Verify a folder fetched at a pinned GitHub commit before making a receipt.
+
+    The caller must actually fetch the files from GitHub. This function performs
+    no remote calls and cannot itself attest where its input folder came from.
+    """
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise ValueError("A pinned GitHub commit SHA is required")
+    root = Path(downloaded_directory)
+    manifest = json.loads((root / "manifest.json").read_text())
+    required = {"full_run_status.json", "extended_chatgpt_reviewed.csv",
+                "screener_chatgpt_reviewed.csv", "approved_evidence.json",
+                "research_log.json", "field_coverage.csv"}
+    if not required.issubset(manifest):
+        raise ValueError("Saved output manifest is incomplete")
+    for name, expected in manifest.items():
+        if Path(name).name != name or digest(root / name) != expected:
+            raise ValueError("Saved output manifest mismatch")
+    status = json.loads((root / "full_run_status.json").read_text())
+    complete = status["research_complete"]
+    return dict(status, complete=complete,
+                status=("COMPLETE_WITH_GAPS" if status["remaining_gaps"] else "COMPLETE") if complete else "PARTIAL_CHATGPT_RESEARCH",
+                saved_commit=commit, remotely_fetched_files_verified=True)

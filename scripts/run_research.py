@@ -23,6 +23,7 @@ from screener.compact import atomic_json, coverage, deterministic_candidate_samp
 from screener.research import add_vwap_fields, atomic_frame, discovery_values, retain_research_rows
 from screener.research_runtime import runtime_settings
 from screener.market_report import field_guide, render_market_report
+from screener.full_run import prepare as prepare_full_run
 
 
 def main():
@@ -196,11 +197,13 @@ def main():
         vwap_status_counts=retained["VWAP Status"].value_counts(dropna=False).to_dict(),
         collector_completed=collector_error is None and extended.exists(),
         collector_error=collector_error, collection=report,
+        end_to_end_status="AWAITING_CHATGPT_RESEARCH",
         missing_columns=[col for col, count in coverage(exported).items() if count == 0],
         limits=["Missing optional fields retained as blank; rows are not removed for completeness",
                 "Stable sample of a provider-filtered universe; not every listed stock",
                 "Source coverage, repeated-session reliability and all-field accuracy remain unproven",
                 "Long-horizon backtests require dated records and later outcomes that do not exist yet"])
+    prepare_full_run(output, cutoff.isoformat())
     manifest = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                 for p in output.iterdir() if p.is_file() and p.name != "manifest.json"}
     atomic_json(output / "manifest.json", manifest)
@@ -210,6 +213,13 @@ def main():
     if set(pd.read_csv(output / "selected_basic.csv")["Ticker"]) - set(pd.read_csv(output / "extended.csv")["Ticker"]):
         raise RuntimeError("A selected ticker was lost during saving")
     print(f"Saved research CSV: {session}; {len(retained)} stocks; {len(basic)} basic records archived; collector completed={health['collector_completed']}", flush=True)
+    print("Source stage saved. Full run awaits required ChatGPT web/plugin research and GitHub save; read docs/RUN_FULL_SCREENER.txt", flush=True)
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+            summary.write("\n## Source stage saved; combined run still incomplete\n\n"
+                          "Required next step: ChatGPT web/plugin research, reviewed import, "
+                          "and final GitHub save/read-back.\n\n"
+                          "Use docs/RUN_FULL_SCREENER.txt and this run's full_run_status.json.\n")
 
 
 if __name__ == "__main__":

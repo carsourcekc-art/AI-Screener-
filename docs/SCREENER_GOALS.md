@@ -1,6 +1,18 @@
 # Screener goals and data-saving rules
 
-Updated: 2026-10-16, UTC.
+## October 20 required full-run clarification
+
+One complete run includes GitHub source/API collection, followed by required
+ChatGPT web/plugin research of remaining news and important fields, reviewed
+imports, Gemini follow-up on new news, and final GitHub save/read-back.
+Use docs/RUN_FULL_SCREENER.txt and docs/FULL_RUN_PROCEDURE.md across
+conversations. The GitHub source workflow alone does not test the full process.
+No source run or daily schedule is started by saving these changes.
+Current research settings are 90 minutes for news, 120 for the collector,
+NewsData cap 100 with 30.1-second pacing and Alpaca cap 16.
+Older limits and optional-handoff wording below are historical.
+
+Updated: 2026-10-20, UTC.
 Authority: Mike's confirmed goal and subsequent reliability/source instructions in this conversation.
 
 ## Read this first
@@ -68,8 +80,8 @@ Latest saved 500-stock live test: [run 38827008172](https://github.com/thedukery
 ## Reliability and source decisions — October 16
 
 - Results and stability matter more than speed; roughly 1–2 hours, delays and divided work are acceptable. Keep individual request watchdogs and save completed batches.
-- Research news now has a 45-minute local allowance, 0.5-second public-request spacing, and resumable cursor/checkpoints. The collector has 110 minutes plus a separate 15-minute extras allowance. These local limits do not enlarge provider account quotas.
-- Keep measured keyed-provider caps (NewsData 20 / Alpaca news 8); save requests/errors and label remaining account credits unknown. Do not burn unknown credits merely because runtime increased.
+- Research news has a 90-minute local allowance, 0.5-second public-request spacing, and resumable cursor/checkpoints. The collector has 120 minutes plus a separate 15-minute extras allowance. These local limits do not enlarge provider account quotas.
+- Current keyed-provider caps are NewsData 100 / Alpaca news 16, with NewsData paced at 30.1 seconds. Save requests/errors and label remaining account credits unknown.
 - Exclude Bigdata completely from new source work because its credits do not reset. Do not reopen billing investigations or consume its credits.
 - Gemini Daily Digest is now connected to the 500-stock research path, summarizing already saved dated headlines. A configured valid key and a live run are required to establish current success.
 - ChatGPT in this conversation researches the saved missing-fields list and writes reviewed supplements back into GitHub. Automatic GPT API searches are disabled by default and the research workflow no longer passes OPENAI_API_KEY. The matched20 test supports Luna low as the initial discovery option with selective verification/escalation; other numerical fields remain candidates until their definitions/dates are validated. See CHATGPT_SUPPLEMENT_TEST_2026-10-17.md.

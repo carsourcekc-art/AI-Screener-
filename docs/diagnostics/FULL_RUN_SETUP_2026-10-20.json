@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-20",
+  "base_commit": "904f418d28ae253a6e4e1873079c63da74066365",
+  "status": "IMPLEMENTED_OFFLINE_CHECKED_NOT_LIVE_VALIDATED",
+  "authorization": "Prepare repeatable process and prompt only; do not launch.",
+  "changes": [
+    "Required final missing-field queue over all selected stocks",
+    "Saved start/resume full prompt",
+    "Manual finishing workflow imports evidence and asks Gemini for new-news summaries without repeating collection",
+    "Source-only full-run marker stays incomplete",
+    "Verified input calculations for LT Debt/Equity, Revenue Surprise %, EPS Growth This Year",
+    "Per-field source/combined coverage and final manifest receipt",
+    "Setup/goals/state/progress updated",
+    "Source step/job timeout headroom corrected to 145/160 minutes for 120m collector plus 15m extras and setup/save"
+  ],
+  "tests": {
+    "offline_unit_tests": 19,
+    "result": "passed",
+    "python_compilation": "passed",
+    "workflow_yaml": "passed; workflow_dispatch only",
+    "full_project_pytest": "not executed; pytest absent locally",
+    "source_api_calls": 0,
+    "plugin_content_calls": 0,
+    "gemini_calls": 0,
+    "github_actions_started": 0
+  },
+  "limitations": [
+    "Conversation tools run in an active supported conversation; GitHub alone does not execute conversation plugins.",
+    "First combined live test pending.",
+    "Unsupported definitions and incomplete insider/institutional transaction data stay missing/candidate-only.",
+    "No subscription-credit or remaining-provider-balance estimates from runtime."
+  ]
+}

@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Quota-aware news pacing, source order, and longer run budgets are implemented on branch codex/news-quota-aware-20261020. Offline checks passed; no provider API calls or live screener run were started. Automatic schedules remain paused.",
+  "current_task": "Required combined source/API + ChatGPT web/plugin + reviewed import + Gemini follow-up + GitHub read-back process implemented and offline-tested. Awaiting user confirmation to start one full 500-ticker run; no workflows started.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -29,8 +29,8 @@
     "Two weekday full runs at the measured 58m54s runtime would use about 2,600 Actions minutes per month before overhead; morning/evening caching and refresh separation need testing before schedules are enabled.",
     "Insider Transactions and Institutional Transactions were blank in the short export; no new tested fix was implemented for them."
   ],
-  "next_command": "After the user explicitly asks to start it, run one manual 500-ticker validation. Compare news coverage and runtime with Run 14; confirm actual NewsData/Alpaca request counts and that 5-Year High/Low and the other fields still populate.",
-  "status": "NEWS_QUOTA_AWARE_CHANGES_READY_FOR_MANUAL_500_TICKER_VALIDATION",
+  "next_command": "Use docs/RUN_FULL_SCREENER.txt to start/resume one 500-ticker run. Complete mandatory ChatGPT web/plugin research, commit evidence/log, run the completion-only workflow, then verify final GitHub files and save the completion receipt. Do not stop at source-only results.",
+  "status": "FULL_RUN_PROCESS_IMPLEMENTED_OFFLINE_TESTED_AWAITING_USER_START",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -231,7 +231,7 @@
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-10-20T05:42:32.572Z",
+  "updated_utc": "2026-10-20T08:04:36.945Z",
   "latest_test_output": {
     "run_id": "38701607876",
     "rows": 22,
@@ -508,8 +508,11 @@
     "model_policy": "Cheaper Luna/lower reasoning when equally effective; stronger models or reasoning when justified.",
     "api_path_status": "DISABLED_BY_DEFAULT: environment OPENAI_API_KEY ignored and removed from research workflow; no production caller injects a key.",
     "bigdata": "EXCLUDED",
-    "implementation_status": "IMPLEMENTED_AND_20_SYMBOL_TESTED: handoff JSON, reviewed evidence importer and immutable updated500copy saved.",
-    "report": "docs/CHATGPT_SUPPLEMENT_TEST_2026-10-17.md"
+    "implementation_status": "REQUIRED_FULL_RUN_PHASE_WITH_DURABLE_QUEUE_AND_COMPLETION_GATE; first combined live validation pending",
+    "report": "docs/CHATGPT_SUPPLEMENT_TEST_2026-10-17.md",
+    "start_prompt": "docs/RUN_FULL_SCREENER.txt",
+    "procedure": "docs/FULL_RUN_PROCEDURE.md",
+    "implementation_scope": "Full queue after sources; conversation web/plugins; completion-only workflow imports verified news, earnings and three supported financial fields, then Gemini for new news; completion receipt after GitHub read-back."
   },
   "latest_chatgpt_trial": {
     "date": "2026-10-17",
@@ -556,5 +559,38 @@
     "provider_api_calls_this_change": 0,
     "github_screener_runs_this_change": 0,
     "automatic_schedules_enabled": false
+  },
+  "full_run_process": {
+    "version": 1,
+    "start_prompt": "docs/RUN_FULL_SCREENER.txt",
+    "procedure": "docs/FULL_RUN_PROCEDURE.md",
+    "source_workflow": ".github/workflows/research-screener.yml",
+    "completion_workflow": ".github/workflows/complete-research-run.yml",
+    "active_run": null,
+    "latest_combined_output": null,
+    "stages": [
+      "GitHub sources and APIs",
+      "ChatGPT web and installed plugins",
+      "Reviewed import",
+      "Gemini for new news",
+      "GitHub save and pinned read-back"
+    ],
+    "source_only_is_complete": false,
+    "checkpoint_batch_size": 20,
+    "pilot_limit": null,
+    "priority_fields": [
+      "News Title",
+      "Earnings Date",
+      "Revenue Surprise %",
+      "EPS Growth This Year",
+      "LT Debt/Equity"
+    ],
+    "completion_receipt": "outputs/research/full_runs/RUN_ID.json",
+    "live_validation": "PENDING; no combined live run launched by setup",
+    "validation": "19 offline unit tests, Python compilation and manual-only workflow YAML passed",
+    "evidence": "docs/diagnostics/FULL_RUN_SETUP_2026-10-20.json",
+    "source_step_timeout_minutes": 145,
+    "source_job_timeout_minutes": 160,
+    "manual_only_workflows": 13
   }
 }

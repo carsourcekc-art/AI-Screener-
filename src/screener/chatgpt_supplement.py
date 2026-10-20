@@ -10,6 +10,7 @@ from datetime import date, datetime, time, timedelta, timezone
 import hashlib
 import ipaddress
 import json
+import math
 from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
@@ -17,6 +18,59 @@ from zoneinfo import ZoneInfo
 ET = ZoneInfo("America/New_York")
 BLOCKED = {"bigdata.com", "tipranks.com", "thefly.com", "theflyonthewall.com"}
 SOURCE_KINDS = {"issuer", "sec", "issuer_wire", "original_reporting"}
+VALUE_FIELDS = {"LT Debt/Equity": "ratio", "Revenue Surprise %": "percentage_points",
+                "EPS Growth This Year": "percentage_points"}
+
+
+def reviewed_value(item, cutoff, published):
+    """Compute supported missing fields from explicitly dated, reviewed inputs."""
+    field = item.get("field")
+    if field not in VALUE_FIELDS or item.get("unit") != VALUE_FIELDS[field]:
+        raise ValueError("Unsupported field or units")
+    if not item.get("basis") or not item.get("definition_reference"):
+        raise ValueError("Saved field definition and basis are required")
+    if timestamp(item["as_of"]) > cutoff:
+        raise ValueError("Field inputs are after the cutoff")
+    inputs = item.get("inputs", {})
+    def number(name):
+        value = inputs[name]
+        if isinstance(value, bool):
+            raise ValueError("Boolean is not a financial input")
+        value = float(value)
+        if not math.isfinite(value):
+            raise ValueError("Financial input must be finite")
+        return value
+    if field == "LT Debt/Equity":
+        if date.fromisoformat(item["period_end"]) > cutoff.date():
+            raise ValueError("Balance sheet period is after cutoff")
+        debt, equity = number("long_term_debt"), number("stockholders_equity")
+        if debt < 0 or equity == 0 or not item.get("currency"):
+            raise ValueError("Invalid same-currency debt/equity inputs")
+        value = debt / equity
+    elif field == "Revenue Surprise %":
+        if date.fromisoformat(item["period_end"]) > cutoff.date():
+            raise ValueError("Revenue period is after cutoff")
+        actual, consensus = number("actual_revenue"), number("consensus_revenue")
+        public_source(item["consensus_url"])
+        if consensus <= 0 or actual < 0 or not item.get("currency"):
+            raise ValueError("Revenue and consensus need matching currency and period")
+        if timestamp(item["consensus_as_of"]) >= published:
+            raise ValueError("Consensus must predate the original result release")
+        value = 100 * (actual - consensus) / consensus
+    else:
+        current, prior = number("annual_eps_estimate"), number("prior_year_eps")
+        if prior <= 0 or item.get("eps_basis") not in {"GAAP", "adjusted"}:
+            raise ValueError("EPS needs a positive prior base and matching accounting basis")
+        year, previous = item["fiscal_year"], item["prior_fiscal_year"]
+        if type(year) is not int or type(previous) is not int or year != previous + 1:
+            raise ValueError("EPS fiscal years must be consecutive")
+        if not date.fromisoformat(item["fiscal_year_start"]) <= cutoff.date() <= date.fromisoformat(item["fiscal_year_end"]):
+            raise ValueError("EPS estimate must refer to the current fiscal year")
+        public_source(item["estimate_url"])
+        value = 100 * (current / prior - 1)
+    if not math.isfinite(value):
+        raise ValueError("Calculated value must be finite")
+    return value
 
 
 def timestamp(value):
@@ -75,12 +129,14 @@ def reviewed_item(item, cutoff, window_start):
             raise ValueError("Earnings date must be upcoming and issuer-confirmed")
         if item.get("event_basis") not in {"results_release", "earnings_call"}:
             raise ValueError("Distinguish results release from earnings call")
+    elif item.get("kind") == "field_value":
+        reviewed_value(item, cutoff, low)
     else:
-        raise ValueError("Only news and confirmed earnings dates are supported")
+        raise ValueError("Unsupported reviewed evidence kind")
     return low, high
 
 
-def apply_reviewed(frame, evidence):
+def apply_reviewed(frame, evidence, *, compatibility=False):
     """Return preserved rows plus missing-only additions and an auditable report."""
     rows = [dict(row) for row in frame]
     by_ticker = {row["Ticker"]: row for row in rows}
@@ -90,7 +146,7 @@ def apply_reviewed(frame, evidence):
     if start > cutoff:
         raise ValueError("Invalid news window")
     report = {"rows_before": len(rows), "news_added": 0, "earnings_dates_added": 0,
-              "rejected": [], "kept_existing": [], "applied": [],
+              "fields_added": {}, "rejected": [], "kept_existing": [], "applied": [],
               "scope": "Reviewed source supplement; no claim of complete news coverage"}
     for item in evidence.get("items", []):
         symbol = str(item.get("ticker", ""))
@@ -99,12 +155,15 @@ def apply_reviewed(frame, evidence):
             continue
         try:
             low, _ = reviewed_item(item, cutoff, start)
-        except (TypeError, ValueError) as exc:
+        except (KeyError, TypeError, ValueError, OverflowError) as exc:
             report["rejected"].append({"ticker": symbol, "reason": str(exc)})
             continue
         row = by_ticker[symbol]
         is_news = item["kind"] == "news"
-        field = "News Title" if is_news else "Earnings Date"
+        is_value = item["kind"] == "field_value"
+        field = item["field"] if is_value else "News Title" if is_news else "Earnings Date"
+        if compatibility and field == "Revenue Surprise %":
+            field = "Revenue Surprise"
         if str(row.get(field) or "").strip():
             report["kept_existing"].append({"ticker": symbol, "field": field})
             continue
@@ -136,6 +195,13 @@ def apply_reviewed(frame, evidence):
                 except (ValueError, TypeError):
                     row["News Count 24H"] = 1
             report["news_added"] += 1
+        elif is_value:
+            value = reviewed_value(item, cutoff, low)
+            row[field] = f"{value:.2f}%" if compatibility and item["unit"] == "percentage_points" else value
+            row[field + " ChatGPT Source"] = item["url"]
+            row[field + " ChatGPT As Of"] = item["as_of"]
+            row[field + " ChatGPT Basis"] = item["basis"]
+            report["fields_added"][field] = report["fields_added"].get(field, 0) + 1
         else:
             row.update({"Earnings Date": item["value"], "Earnings Date Source": item["url"],
                         "Earnings Date Confirmation": "issuer_confirmed", "Earnings Date Event Basis": item["event_basis"],
@@ -171,7 +237,7 @@ def apply_file(input_path, evidence_path, output_path, *, compatibility=False):
     with source.open(newline="") as handle:
         reader = csv.DictReader(handle)
         columns, frame = list(reader.fieldnames or []), list(reader)
-    rows, report = apply_reviewed(frame, evidence)
+    rows, report = apply_reviewed(frame, evidence, compatibility=compatibility)
     if not compatibility:
         for row in rows:
             for name in row:

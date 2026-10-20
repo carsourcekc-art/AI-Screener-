@@ -42,7 +42,8 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 140
+    # 120m collector + 15m extras + discovery/save/setup need outer headroom.
+    timeout-minutes: 160
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -73,7 +74,7 @@ jobs:
           PYTHONUNBUFFERED: '1'
         run: python -u scripts/source_options_probe.py --output outputs/research/source_trials/${{ github.run_id }}
       - name: Collect and preserve useful research records
-        timeout-minutes: 130
+        timeout-minutes: 145
         env:
           SEC_CONTACT_EMAIL: michaelmt8665@gmail.com
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
