@@ -1225,6 +1225,32 @@
         "https://www.btq.com/investors"
       ],
       "reason": "No validated long-term debt and stockholders' equity pair from a same-period primary filing was established in this pass."
+    },
+    {
+      "ticker": "BELFB",
+      "field": "LT Debt/Equity",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-20T19:35:00Z",
+      "queries": [
+        "BELFB June 30 2026 10-Q long-term debt stockholders equity"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/729580/000143774926025619/belfa20260630_10q.htm"
+      ],
+      "reason": "Q2 2026 Form 10-Q reports long-term debt of zero and shareholders' equity of $909.371m at June 30; ratio is 0."
+    },
+    {
+      "ticker": "BRBR",
+      "field": "LT Debt/Equity",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-20T19:35:00Z",
+      "queries": [
+        "BRBR June 30 2026 10-Q long-term debt stockholders equity"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1772016/000177201626000022/brbr-20260630.htm"
+      ],
+      "reason": "Q3 FY2026 Form 10-Q reports long-term debt of $1,135.3m and stockholders' deficit of $467.2m at June 30; ratio is -2.430."
     }
   ],
   "plugin_checks": [
@@ -1424,6 +1450,13 @@
       "status": "in_progress",
       "completed_at_utc": "2026-10-20T19:30:00Z",
       "notes": "Balance-sheet ratios verified for BELFB and BRBR; closed-end-fund fields marked not applicable; unsupported estimate-dependent fields remain explicitly flagged."
+    },
+    {
+      "batch": 3,
+      "rows": "41-60 (AWF-BTQ)",
+      "status": "complete",
+      "completed_at_utc": "2026-10-20T19:35:00Z",
+      "notes": "39/39 queue fields have terminal outcomes. Two in-window news items and two debt/equity ratios were verified; unsupported fields and two source errors are recorded explicitly."
     }
   ]
 }
