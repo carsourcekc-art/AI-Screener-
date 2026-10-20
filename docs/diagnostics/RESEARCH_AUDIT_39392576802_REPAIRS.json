@@ -52,7 +52,20 @@
         "ref": "turn181view0",
         "notes": "USD1,619m actual and pre-result Oct17 USD1,660m consensus reconfirmed; date precision importer fix required."
       },
-      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+      "rechecked_at_utc": "2026-10-20T19:39:39.443Z",
+      "consensus_verification": {
+        "url": "https://www.el-fondo.com/en/news/aeromexico-reports-third-quarter-results-on-monday",
+        "ref": "turn196view5",
+        "published_date": "2026-10-17",
+        "expected_period": "Q3 2026",
+        "consensus_revenue_usd_millions": 1660,
+        "source_label": "El Fondo Newsdesk — Automated market news",
+        "wording": "The page explicitly labels the Q3 USD1.66bn revenue figure as a consensus estimate; it is not merely issuer guidance.",
+        "limitation": "No underlying revenue consensus vendor, analyst count, constituent forecasts or frozen raw estimates are disclosed. The Source:Finnhub label follows the EPS table; do not attribute revenue consensus to Finnhub.",
+        "accepted_under_current_method": "Secondary pre-release consensus article allowed by saved method; disclose attribution and limitation. No claim of independent direct estimates-API validation.",
+        "checked_at_utc": "2026-10-20T19:39:39.443Z"
+      },
+      "fresh_recheck_complete": true
     },
     {
       "index": 2,
@@ -63,9 +76,18 @@
       "patch": {},
       "audit": {
         "ref": "turn178view3",
-        "notes": "Same-period financial inputs reconfirmed (3702.7/-1452.7); filing publication date not separately reverified."
+        "notes": "Financial inputs and original publication date/period now both reconfirmed; use saved date-only precision and fixed importer."
       },
-      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+      "rechecked_at_utc": "2026-10-20T19:39:39.443Z",
+      "publication_verification": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1411579/000141157926000059/0001411579-26-000059-index.html",
+        "ref": "turn196view0",
+        "date": "2026-07-23",
+        "accepted_text": "2026-07-23 16:03:34",
+        "notes": "SEC index identifies same AMC10-Q, period2026-06-30 and filing date. No clock timezone inferred.",
+        "checked_at_utc": "2026-10-20T19:39:39.443Z"
+      },
+      "fresh_recheck_complete": true
     },
     {
       "index": 3,
@@ -101,9 +123,18 @@
       "patch": {},
       "audit": {
         "ref": "turn178view6",
-        "notes": "Debt zero, equity909371 reconfirmed; filing publication date not separately reverified."
+        "notes": "Financial inputs and original publication date/period now both reconfirmed; use saved date-only precision and fixed importer."
       },
-      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+      "rechecked_at_utc": "2026-10-20T19:39:39.443Z",
+      "publication_verification": {
+        "url": "https://www.sec.gov/Archives/edgar/data/729580/000143774926025619/0001437749-26-025619-index.htm",
+        "ref": "turn197view0",
+        "date": "2026-08-04",
+        "accepted_text": "2026-08-04 14:11:03",
+        "notes": "SEC index identifies same Bel10-Q, period2026-06-30 and filing date. No clock timezone inferred.",
+        "checked_at_utc": "2026-10-20T19:39:39.443Z"
+      },
+      "fresh_recheck_complete": true
     },
     {
       "index": 6,
@@ -114,9 +145,18 @@
       "patch": {},
       "audit": {
         "ref": "turn178view7",
-        "notes": "Debt1135.3, equity-467.2 reconfirmed; filing publication date not separately reverified."
+        "notes": "Financial inputs and original publication date/period now both reconfirmed; use saved date-only precision and fixed importer."
       },
-      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+      "rechecked_at_utc": "2026-10-20T19:39:39.443Z",
+      "publication_verification": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1772016/000177201626000022/0001772016-26-000022-index.htm",
+        "ref": "turn197view1",
+        "date": "2026-08-04",
+        "accepted_text": "2026-08-04 10:08:37",
+        "notes": "SEC index identifies same BellRing10-Q, period2026-06-30 and filing date. No clock timezone inferred.",
+        "checked_at_utc": "2026-10-20T19:39:39.443Z"
+      },
+      "fresh_recheck_complete": true
     },
     {
       "index": 7,
@@ -151,9 +191,17 @@
       "patch": {},
       "audit": {
         "ref": "turn178view9",
-        "notes": "Noncurrent debt2486537/equity1544683 reconfirmed; publication metadata retained pending check."
+        "notes": "Financial inputs and original publication date/period now both reconfirmed; use saved date-only precision and fixed importer."
       },
-      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+      "rechecked_at_utc": "2026-10-20T19:39:39.443Z",
+      "publication_verification": {
+        "url": "https://corporate.colliers.com/news/news-details/2026/Colliers-Reports-Second-Quarter-Results/default.aspx",
+        "ref": "turn196view4",
+        "date": "2026-07-30",
+        "notes": "Issuer headline date07/30/2026 and datelineJuly30,2026 confirm publication; release identifies all amountsUSD and quarterJune30.",
+        "checked_at_utc": "2026-10-20T19:39:39.443Z"
+      },
+      "fresh_recheck_complete": true
     },
     {
       "index": 10,
@@ -164,9 +212,18 @@
       "patch": {},
       "audit": {
         "ref": "turn178view11",
-        "notes": "Noncurrent debt2225.2/equity-1137.1 reconfirmed; filing publication date not separately reverified."
+        "notes": "Financial inputs and original publication date/period now both reconfirmed; use saved date-only precision and fixed importer."
       },
-      "rechecked_at_utc": "2026-10-20T19:35:45.675Z"
+      "rechecked_at_utc": "2026-10-20T19:39:39.443Z",
+      "publication_verification": {
+        "url": "https://www.sec.gov/Archives/edgar/data/2013745/000201374526000024/0002013745-26-000024-index.html",
+        "ref": "turn196view3",
+        "date": "2026-08-07",
+        "accepted_text": "2026-08-07 16:28:01",
+        "notes": "SEC index identifies same Calumet10-Q, period2026-06-30 and filing date. No clock timezone inferred.",
+        "checked_at_utc": "2026-10-20T19:39:39.443Z"
+      },
+      "fresh_recheck_complete": true
     },
     {
       "index": 11,
@@ -557,5 +614,10 @@
     "Raw search/tool result receipts not saved; JSON claims cannot independently prove every listed query/page was actually called.",
     "No billing/tokens/elapsed instrumentation; cannot independently confirm exact credit use or fivefold speedup.",
     "Fresh evidence audit is not a new 430-ticker bulk pass."
-  ]
+  ],
+  "followup_audit": {
+    "recorded_at_utc": "2026-10-20T19:39:39.443Z",
+    "model": "GPT-6.1 Sol Work Mode audit agent",
+    "scope": "Bounded verification of five existing financial publication dates plus existing AERO pre-release consensus. No new ticker research."
+  }
 }
