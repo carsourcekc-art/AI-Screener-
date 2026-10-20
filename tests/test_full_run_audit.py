@@ -27,6 +27,29 @@ class FullRunAuditRetryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "real observation time"):
             self.finish(continue_on_rejected=True)
 
+    def test_explicit_historical_unknown_time_is_disclosed_without_faking_check_time(self):
+        self.log["attempts"][0].update(
+            checked_at_utc=None, observation_time_status="unknown_historical",
+            saved_at_utc="2026-10-20T08:00:00Z",
+            original_claimed_checked_at_utc="2026-10-21T01:30:00Z")
+        result = self.finish(continue_on_rejected=True)
+        self.assertTrue(result["research_complete"])
+        self.assertEqual(result["historical_observation_times_unknown"], 1)
+        self.assertTrue(result["warnings"])
+        saved = json.loads((self.output / "research_log.json").read_text())
+        attempt = saved["attempts"][0]
+        self.assertIsNone(attempt["checked_at_utc"])
+        self.assertEqual(attempt["saved_at_utc"], "2026-10-20T08:00:00Z")
+        self.assertEqual(attempt["original_claimed_checked_at_utc"], "2026-10-21T01:30:00Z")
+
+    def test_explicit_historical_unknown_time_rejects_malformed_save_time(self):
+        self.log["attempts"][0].update(
+            checked_at_utc=None, observation_time_status="unknown_historical",
+            saved_at_utc="not-a-timestamp")
+        with self.assertRaises(ValueError):
+            self.finish(continue_on_rejected=True)
+        self.assertFalse(self.output.exists())
+
     def test_nonterminal_unknown_time_remains_pending_without_halting_import(self):
         self.log["attempts"][0].update(outcome="pending", checked_at_utc=None)
         result = self.finish(continue_on_rejected=True)
