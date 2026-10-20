@@ -113,7 +113,14 @@ def merge_shards(plan, template, checkpoints):
             pair = entry.get("ticker"), entry.get("field")
             if owners.get(pair) != sid or pair in merged:
                 raise ValueError("Unknown, foreign or duplicate field attempt")
-            timestamp(entry.get("checked_at_utc"))
+            if entry.get("checked_at_utc") is not None:
+                timestamp(entry["checked_at_utc"])
+            elif entry.get("observation_time_status") == "unknown_historical":
+                # Preserve any original claimed timestamp in its separate audit
+                # field; the save time is never a substitute observation time.
+                timestamp(entry.get("saved_at_utc"))
+            else:
+                raise ValueError("Missing observation time needs explicit historical uncertainty")
             outcome = entry.get("outcome")
             if not isinstance(outcome, str) or not outcome:
                 raise ValueError("Attempt needs an outcome")
@@ -125,7 +132,24 @@ def merge_shards(plan, template, checkpoints):
             merged[pair] = deepcopy(entry)
         accepted_local = set()
         for item in checkpoint.get("items", []):
-            pair = evidence_pair(item)
+            # An unknown evidence kind is a per-item rejection, while a known
+            # foreign ticker/field must never cross a worker boundary.
+            if not isinstance(item, dict):
+                rejected.append({"ticker": None, "field": None, "shard_id": sid,
+                                 "reason": "Evidence must be an object", "url": ""})
+                continue
+            ticker = item.get("ticker")
+            if not any(pair[0] == ticker and owner == sid for pair, owner in owners.items()):
+                raise ValueError("Foreign evidence ticker")
+            try:
+                pair = evidence_pair(item)
+            except ValueError as exc:
+                if item.get("field") is not None and owners.get((ticker, item["field"])) != sid:
+                    raise ValueError("Foreign evidence field")
+                rejected.append({"ticker": ticker, "field": item.get("field"),
+                                 "shard_id": sid, "reason": str(exc),
+                                 "url": item.get("url", "")})
+                continue
             if owners.get(pair) != sid:
                 raise ValueError("Foreign evidence ticker/field")
             try:
@@ -152,14 +176,20 @@ def merge_shards(plan, template, checkpoints):
             entry["previous_outcome"] = "verified"
             entry["outcome"] = "source_error"
             entry["reason"] += "; reviewed evidence absent or rejected; repair required"
+            if entry.get("retry_after_repair_completed") is not True:
+                entry["retry_required"] = True
             retry.append({"ticker": pair[0], "field": pair[1],
                           "shard_id": owners[pair], "reason": "evidence_not_accepted"})
     pending = [{"ticker": pair[0], "field": pair[1], "shard_id": owner}
                for pair, owner in sorted(owners.items())
-               if pair not in merged or merged[pair]["outcome"] not in TERMINAL]
+               if pair not in merged or merged[pair]["outcome"] not in TERMINAL
+               or merged[pair].get("audit_requires_retry") is True
+               or merged[pair].get("retry_required") is True]
     errors = [{"ticker": pair[0], "field": pair[1], "shard_id": owners[pair],
                "reason": "source_error"}
-              for pair, entry in sorted(merged.items()) if entry["outcome"] == "source_error"]
+              for pair, entry in sorted(merged.items())
+              if entry["outcome"] == "source_error"
+              and entry.get("retry_after_repair_completed") is not True]
     # Source errors remain explicit; they are retry candidates after repair,
     # not instructions for endless repeated calls against an unchanged failure.
     report = {"run_id": plan["run_id"], "plan_digest": plan["plan_digest"],
