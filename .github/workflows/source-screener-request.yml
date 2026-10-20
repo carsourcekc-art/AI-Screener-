@@ -1,0 +1,53 @@
+name: Start Authorized Screener Request
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'outputs/research/source_requests/*.json'
+  workflow_dispatch:
+    inputs:
+      request_path:
+        description: Explicitly authorized new collection request
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: screener-source-request-launcher
+  cancel-in-progress: false
+
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check source-launch safeguards offline
+        run: |
+          python -m py_compile scripts/source_screener_request.py
+          python -m unittest discover -s tests -p test_source_screener_request.py
+      - name: Validate request and preserve dispatch intent
+        id: prepare
+        env:
+          REQUEST_PATH_INPUT: ${{ inputs.request_path }}
+        run: |
+          python scripts/source_screener_request.py prepare
+          python scripts/source_screener_request.py publish
+      - name: Start one source run or recover its existing run ID
+        if: steps.prepare.outcome == 'success'
+        run: python scripts/source_screener_request.py dispatch
+      - name: Preserve confirmed run ID or honest delivery status
+        if: always() && steps.prepare.outcome == 'success'
+        run: python scripts/source_screener_request.py publish
