@@ -15,11 +15,25 @@ complete the ChatGPT portion of an existing run.
 
 FIRST READ
 Read AGENTS.md, docs/FULL_RUN_PROCEDURE.md, docs/CONVERSATION_SETUP.md,
-docs/SCREENER_GOALS.md, docs/SCREENER_STATE.json and the latest progress entries.
+docs/SCREENER_GOALS.md, docs/SCREENER_STATE.json, docs/SCREENER_RECOVERY.md
+and the latest progress entries.
 Follow the current procedure over older source-only or small-pilot instructions.
 Use docs/CHATGPT_SUPPLEMENT_TEST_2026-10-17.md and
 docs/diagnostics/SOURCE_SUPPLEMENT_REVIEW_2026-10-16.md for tested methods.
 Do not repeat the entire source/model comparison before each run.
+
+ACCESS AND RECOVERY
+Use the access checks and durable checkpoint rules in SCREENER_RECOVERY.md.
+A working GitHub file connection is separate from browser/code-running access.
+Check available launch routes before declaring GitHub inaccessible. Do not ask
+me to reconnect a working account. A request-file launch route is only usable
+after it has actually been installed and tested; never describe it as working
+from the plan alone. Respect any current user hold recorded in shared state.
+If local code cannot run, move authorized tests/imports to GitHub using a
+working launch route. Keep safe independent research and checkpointing moving.
+An unavailable launch route must not trigger another source collection.
+Save/read back progress every 20 tickers and before a planned stop/model change.
+Resume from committed queue/log entries, not from a remembered ticker count.
 
 RESUME OR COLLECT
 Find the active workflow/run ID and saved full_run_status.json first. Resume
