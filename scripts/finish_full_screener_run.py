@@ -16,8 +16,6 @@ from screener.full_run import finalize, read_csv, blank
 def gemini_followup(stage, cutoff, symbols):
     """Summarize new and previously failed news in small, independently retried batches."""
     key = os.getenv("GEMINI_API_KEY")
-    import pandas as pd
-    from screener.news_digest import enrich_news_frame
 
     path = stage / "extended_chatgpt_reviewed.csv"
     columns, rows = read_csv(path)
@@ -25,14 +23,19 @@ def gemini_followup(stage, cutoff, symbols):
                                or str(value or "") == "AI_INPUT_LIMIT")
     selected = [row for row in rows
                 if blank(row.get("Daily Digest"))
-                and (row["Ticker"] in symbols or retryable(row.get("Daily Digest AI Status")))]
+                and (row["Ticker"] in symbols or retryable(row.get("Daily Digest AI Status"))
+                     or not blank(row.get("News Title"))))]
     if not selected:
         return {"status": "NO_MISSING_DIGESTS", "new_digests": 0,
                 "eligible": 0, "retried_existing": 0}
-    if not key:
-        return {"status": "GEMINI_API_KEY_MISSING", "new_digests": 0,
+    disabled = os.getenv("SCREENER_SKIP_GEMINI", "").lower() in {"1", "true", "yes"}
+    if not key or disabled:
+        return {"status": "SKIPPED_BY_REQUEST" if disabled else "GEMINI_API_KEY_MISSING", "new_digests": 0,
                 "eligible": len(selected), "retried_existing": sum(
                     row["Ticker"] not in symbols for row in selected)}
+
+    import pandas as pd
+    from screener.news_digest import enrich_news_frame
 
     updates = {}
     api_calls = 0
