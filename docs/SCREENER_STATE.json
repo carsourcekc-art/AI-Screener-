@@ -23,13 +23,13 @@
   },
   "latest_output": "outputs/research/2026-10-16/39106662123/screener.csv",
   "running_job": null,
-  "last_real_progress_utc": "2026-10-20T23:35:00Z",
+  "last_real_progress_utc": "2026-10-20T23:55:00Z",
   "blocked": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
     "Two weekday full runs at the measured 58m54s runtime would use about 2,600 Actions minutes per month before overhead; morning/evening caching and refresh separation need testing before schedules are enabled.",
     "Insider Transactions and Institutional Transactions were blank in the short export; no new tested fix was implemented for them."
   ],
-  "next_command": "Continue saved queue from row 341, checkpoint every 20 rows. After all 430 ticker rows have terminal outcomes, run completion-only workflow, retry Gemini for new news, verify saved outputs and write completion receipt. Keep daily schedules off.",
+  "next_command": "Continue saved queue from row 361, checkpoint every 20 rows. After all 430 ticker rows have terminal outcomes, run completion-only workflow, retry Gemini for new news, verify saved outputs and write completion receipt. Keep daily schedules off.",
   "status": "CHATGPT_RESEARCH_IN_PROGRESS",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -667,12 +667,12 @@
   "active_run": {
     "run_id": "39392576802",
     "phase": "chatgpt research",
-    "completed_tickers": 340,
+    "completed_tickers": 360,
     "total_tickers": 430,
-    "research_log_commit": "99cea27a98088bbfcefaa4209ab25a8f46e6cc46",
-    "approved_evidence_commit": "b9c2e7d3b590aa35d302ccf41ca912fa38b2543f",
-    "completed_batches": 17,
-    "next_batch_start": 341,
+    "research_log_commit": "e38c19df57bd473605d995878e6d1e824e1b2449",
+    "approved_evidence_commit": "ecd01e12590835d13da9c9963ec1f3152b1607d1",
+    "completed_batches": 18,
+    "next_batch_start": 361,
     "source_runs_started": 0,
     "gemini_calls": 0
   }
