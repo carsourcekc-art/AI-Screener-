@@ -2,8 +2,8 @@
   "run_id": "39392576802",
   "shard_id": "news-repair-3",
   "model": "gpt-6-luna low",
-  "revision": 2,
-  "checked_at_utc": "2026-10-21T04:31:47Z",
+  "revision": 3,
+  "checked_at_utc": "2026-10-21T04:36:38Z",
   "attempts": [
     {
       "ticker": "ABEO",
@@ -542,6 +542,311 @@
         "https://investing.macerich.com/news-releases/news/news-details/macerich-schedules-third-quarter-2026-earnings-release-and"
       ],
       "reason": "Official investor page shows Oct 14 earnings notice; no in-window item."
+    },
+    {
+      "ticker": "MCRI",
+      "company": "Monarch Casino & Resort, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "Monarch Casino & Resort MCRI news October 16 17 18 19 2026",
+        "Monarch Casino MCRI October 19 2026 news OR October 18 2026"
+      ],
+      "sources_checked": [
+        "https://monarchcasino.com/press-releases"
+      ],
+      "reason": "Issuer archive and targeted discovery showed no in-window company-specific item; latest located release was July 2026."
+    },
+    {
+      "ticker": "MGTX",
+      "company": "MeiraGTx Holdings plc",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "MeiraGTx Holdings MGTX news October 16 17 18 19 2026",
+        "MeiraGTx MGTX company news October 19 2026"
+      ],
+      "sources_checked": [
+        "https://investors.meiragtx.com/news-releases"
+      ],
+      "reason": "Issuer archive showed April as latest release; targeted discovery surfaced no qualifying in-window company-specific report."
+    },
+    {
+      "ticker": "MNR",
+      "company": "Mach Natural Resources LP",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "Mach Natural Resources MNR news October 16 17 18 19 2026",
+        "Mach Natural Resources MNR company news October 19 2026"
+      ],
+      "sources_checked": [
+        "https://ir.machnr.com/news-events/press-releases"
+      ],
+      "reason": "Issuer release archive newest item was Aug 6, 2026; no qualifying in-window news located."
+    },
+    {
+      "ticker": "MSA",
+      "company": "MSA Safety Incorporated",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "MSA Safety Incorporated MSA news October 16 17 18 19 2026",
+        "MSA Safety news October 19 2026 company"
+      ],
+      "sources_checked": [
+        "https://news.msasafety.com/press-releases?l=100",
+        "https://blog.msasafety.com/"
+      ],
+      "reason": "Issuer press archive showed Sep 16 as latest release. Corporate blog listed Oct 16/19 general educational content, not company-specific developments."
+    },
+    {
+      "ticker": "NAN",
+      "company": "Nuveen New York Quality Municipal Income Fund",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "Nuveen New York Quality Municipal Income Fund news Oct 16 17 18 19 2026",
+        "Nuveen New York Quality Municipal Income Fund October 2026 press release NAN"
+      ],
+      "sources_checked": [
+        "https://www.nuveen.com/en-us/closed-end-funds/nan-nuveen-new-york-quality-municipal-income-fund"
+      ],
+      "reason": "Targeted issuer/fund and news search surfaced only prior Oct 1 distribution and Oct 2 SEC prospectus; no in-window fund-specific item."
+    },
+    {
+      "ticker": "NGVC",
+      "company": "Natural Grocers by Vitamin Cottage, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "Natural Grocers company news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "Natural Grocers by Vitamin Cottage October 2026 news press release NGVC"
+      ],
+      "sources_checked": [
+        "https://investors.naturalgrocers.com/newsreleases?l=10"
+      ],
+      "reason": "Opened issuer releases; latest was Oct 8, announcing World Food Day donation planned for Oct 16. No in-window publication found."
+    },
+    {
+      "ticker": "NRIX",
+      "company": "Nurix Therapeutics, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "Nurix Therapeutics news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "Nurix Therapeutics October 16 2026 news release company"
+      ],
+      "sources_checked": [
+        "https://nurixtx.gcs-web.com/press-releases"
+      ],
+      "reason": "Issuer archive listed Oct 12, Oct 7, and Oct 5 as newest releases; no in-window publication found."
+    },
+    {
+      "ticker": "NXRT",
+      "company": "NexPoint Residential Trust, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "NexPoint Residential Trust news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "NexPoint Residential Trust October 16 2026 press release news"
+      ],
+      "sources_checked": [
+        "https://nxrt.nexpoint.com/news/default.aspx"
+      ],
+      "reason": "Issuer news archive showed Oct 6 earnings-call notice as latest; no in-window company news found."
+    },
+    {
+      "ticker": "OII",
+      "company": "Oceaneering International, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "Oceaneering International OII news October 16 17 18 19 2026",
+        "Oceaneering International October 19 2026 news"
+      ],
+      "sources_checked": [
+        "https://markets.financialcontent.com/stocks/quote/news?ChannelType=PRESSRELEASES&Symbol=NY:OII"
+      ],
+      "reason": "Opened company press-release syndication archive; latest surfaced company release Oct 1, no in-window item. Secondary old contract page hit was not current/reliable."
+    },
+    {
+      "ticker": "PAM",
+      "company": "Pampa Energía S.A.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "Pampa Energia PAM news October 16 17 18 19 2026",
+        "Pampa Energía October 19 2026 company news Spanish"
+      ],
+      "sources_checked": [
+        "https://ri.pampa.com/en/financial-information/press-releases/"
+      ],
+      "reason": "Issuer English press-release archive latest dated Sep 7, 2026; second search found no in-window company-specific item."
+    },
+    {
+      "ticker": "PD",
+      "company": "PagerDuty, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "PagerDuty PD news October 16 17 18 19 2026",
+        "PagerDuty October 19 2026 news announcement"
+      ],
+      "sources_checked": [
+        "https://www.pagerduty.com/newsroom/"
+      ],
+      "reason": "Issuer newsroom list showed Aug 27 as latest 2026 announcement; product/community search did not establish in-window company-specific news."
+    },
+    {
+      "ticker": "PFN",
+      "company": "PIMCO Income Strategy Fund II",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "PIMCO Income Strategy Fund II PFN news October 16 17 18 19 2026",
+        "PIMCO Income Strategy Fund II news release October 2026 October 16 19"
+      ],
+      "sources_checked": [
+        "https://www.cefconnect.com/fund/PFN",
+        "https://www.pimco.com/us/en/resources/cef-press-releases"
+      ],
+      "reason": "Fund/news discovery surfaced Oct 1 common distribution notice (before window) and older filings only; no in-window item."
+    },
+    {
+      "ticker": "PMM",
+      "company": "Franklin Managed Municipal Income Trust",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "Franklin Managed Municipal Income Trust PMM news October 16 17 18 19 2026",
+        "Franklin Managed Municipal Income Trust October 19 2026 PMM company news"
+      ],
+      "sources_checked": [
+        "https://www.franklintempleton.com/investments/options/closed-end-funds/products/38918/SINGLCLASS/putnam-managed-municipal-income-trust/PMM"
+      ],
+      "reason": "Fund site and press searches showed Oct 1 distribution / earlier issuer notices; no in-window fund-specific announcement."
+    },
+    {
+      "ticker": "PSBD",
+      "company": "Palmer Square Capital BDC Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "Palmer Square Capital BDC PSBD October 16 17 18 19 2026",
+        "Palmer Square Capital BDC Inc October 19 2026 press release"
+      ],
+      "sources_checked": [
+        "https://www.palmersquarebdc.com/news-events/press-releases/detail/42/palmer-square-capital-bdc-inc-announces-third-quarter-2026-earnings-release-and-conference-call"
+      ],
+      "reason": "Opened Oct 14 earnings-call notice, pre-window; no in-window company-specific item found."
+    },
+    {
+      "ticker": "PWP",
+      "company": "Perella Weinberg Partners",
+      "field": "News Title",
+      "outcome": "source_error",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "Perella Weinberg Partners PWP news October 16 17 18 19 2026",
+        "Perella Weinberg Partners October 19 2026 news merger"
+      ],
+      "sources_checked": [
+        "https://www.ft.com/content/d5a46c91-7e08-4787-806a-c8c43c4ab6c1",
+        "https://investors.pwpartners.com/news-events/news-releases/?page=1"
+      ],
+      "reason": "FT showed an Oct 18 company-specific feature headline but blocked facts behind subscription; Reuters report on merger collapse was dated Oct 14, outside window. Issuer release archive showed no in-window release."
+    },
+    {
+      "ticker": "RCKT",
+      "company": "Rocket Pharmaceuticals, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "Rocket Pharmaceuticals RCKT news October 16 17 18 19 2026",
+        "Rocket Pharmaceuticals October 19 2026 press release news"
+      ],
+      "sources_checked": [
+        "https://rocketpharmaceuticals.gcs-web.com/news-releases/"
+      ],
+      "reason": "Issuer releases showed latest Oct 15 investor-webinar update, before window opening (late Oct 15 ET); no later qualifying release found."
+    },
+    {
+      "ticker": "RLI",
+      "company": "RLI Corp.",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "RLI Corp RLI company news October 16 17 18 19 2026",
+        "RLI Corp October 19 2026 earnings release company"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/84246/000110465926116895/rli-ex99d1.htm"
+      ],
+      "reason": "SEC exhibit for RLI Corp reports Q3 2026 results and is dated October 19, 2026."
+    },
+    {
+      "ticker": "RUM",
+      "company": "RUM Group Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "RUM Group Inc RUM news October 16 17 18 19 2026",
+        "RUM Group Inc October 16 2026 company news Rumble"
+      ],
+      "sources_checked": [
+        "https://investors.rumble.com/",
+        "https://www.rum.group/blog/"
+      ],
+      "reason": "Issuer investor site and targeted news search surfaced latest releases from Sep/Oct 2; no in-window company-specific news found."
+    },
+    {
+      "ticker": "RZLT",
+      "company": "Rezolute, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "Rezolute Inc RZLT news October 16 17 18 19 2026",
+        "Rezolute October 19 2026 company announcement RZLT"
+      ],
+      "sources_checked": [
+        "https://ir.rezolutebio.com/news",
+        "https://ir.rezolutebio.com/sec-filings/content/0001104659-26-115874/tm2627620d1_8k.htm"
+      ],
+      "reason": "Issuer archive and SEC exhibit show latest release Oct 14 enrollment update, before window; no in-window publication found."
+    },
+    {
+      "ticker": "SCM",
+      "company": "Stellus Capital Investment Corporation",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "queries": [
+        "Stellus Capital Investment Corporation SCM news October 16 17 18 19 2026",
+        "Stellus Capital Investment Corporation October 2026 news release"
+      ],
+      "sources_checked": [
+        "https://www.prnewswire.com/news-releases/stellus-capital-investment-corporation-announces-0-25-fourth-quarter-2026-regular-dividend-payable-monthly-in-increments-of-0-0833-in-november-and-december-2026--and-january-2027--302909141.html"
+      ],
+      "reason": "Opened Oct 14 dividend notice, before window; issuer/news searches showed no later item."
     }
   ],
   "items": [
@@ -586,6 +891,20 @@
       "checked_at_utc": "2026-10-21T04:31:47Z",
       "reviewed": true,
       "reviewed_by": "gpt-6-luna low; this conversation opened and reviewed the SEC-filed LCI communication"
+    },
+    {
+      "ticker": "RLI",
+      "kind": "news",
+      "url": "https://www.sec.gov/Archives/edgar/data/84246/000110465926116895/rli-ex99d1.htm",
+      "source_kind": "sec",
+      "issuer_evidence": "SEC exhibit 99.1 identifies RLI Corp. (NYSE: RLI) and contains its third-quarter 2026 results release.",
+      "publication_evidence": "Release text is dated October 19, 2026; SEC archive page opened and displayed the exhibit and publication text.",
+      "summary": "RLI Corp. reported third-quarter 2026 net earnings of $81.0 million, or $0.88 per share, and operating earnings of $79.3 million, or $0.86 per share.",
+      "date_precision": "date",
+      "published_date": "2026-10-19",
+      "checked_at_utc": "2026-10-21T04:36:38Z",
+      "reviewed": true,
+      "reviewed_by": "gpt-6-luna low; this conversation opened and reviewed the SEC original exhibit"
     }
   ],
   "source_checks": [
@@ -868,6 +1187,265 @@
         "turn276view0"
       ],
       "response": "Opened FND original release and Nasdaq-hosted BusinessWire syndicated release for GDYN date/time."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "search",
+      "queries": [
+        "Monarch Casino & Resort MCRI news October 16 17 18 19 2026",
+        "MeiraGTx Holdings MGTX news October 16 17 18 19 2026",
+        "Mach Natural Resources MNR news October 16 17 18 19 2026",
+        "MSA Safety Incorporated MSA news October 16 17 18 19 2026"
+      ],
+      "urls": [],
+      "status": "success",
+      "refs": [
+        "turn343search33",
+        "turn343search8",
+        "turn343search7",
+        "turn343search4"
+      ],
+      "response": "Search surfaced issuer archives and general news; MSA blog showed Oct 16/19 general posts. No qualifying original news identified."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "open",
+      "queries": [],
+      "urls": [],
+      "status": "success",
+      "refs": [
+        "turn398view0",
+        "turn398view1",
+        "turn398view2",
+        "turn398view3"
+      ],
+      "response": "Opened issuer archives for MCRI, MGTX, MNR, and MSA."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "search",
+      "queries": [
+        "Monarch Casino MCRI October 19 2026 news OR October 18 2026",
+        "MeiraGTx MGTX company news October 19 2026",
+        "Mach Natural Resources MNR company news October 19 2026",
+        "MSA Safety news October 19 2026 company"
+      ],
+      "urls": [],
+      "status": "success",
+      "refs": [
+        "turn378search9",
+        "turn378search1",
+        "turn378search5"
+      ],
+      "response": "Second distinct targeted search for four companies; returned pre-window archive items or unrelated results."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "search",
+      "queries": [
+        "Nuveen New York Quality Municipal Income Fund news Oct 16 17 18 19 2026",
+        "Natural Grocers company news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "Nurix Therapeutics news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "NexPoint Residential Trust news October 16 2026 OR October 17 OR October 18 OR October 19"
+      ],
+      "urls": [],
+      "status": "success",
+      "refs": [
+        "turn351search32",
+        "turn351search0",
+        "turn351search5",
+        "turn351search4"
+      ],
+      "response": "Targeted discovery surfaced current archive pages; apparent NGVC text referred to Oct 8 publication."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "open",
+      "queries": [],
+      "urls": [],
+      "status": "success",
+      "refs": [
+        "turn398view4",
+        "turn358view1",
+        "turn358view2",
+        "turn358view3"
+      ],
+      "response": "Opened issuer/fund pages for NAN, NGVC, NRIX, NXRT."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "search",
+      "queries": [
+        "Nuveen New York Quality Municipal Income Fund October 2026 press release NAN",
+        "Natural Grocers by Vitamin Cottage October 2026 news press release NGVC",
+        "Nurix Therapeutics October 16 2026 news release company",
+        "NexPoint Residential Trust October 16 2026 press release news"
+      ],
+      "urls": [],
+      "status": "success",
+      "refs": [
+        "turn384search2",
+        "turn384search0",
+        "turn384search3",
+        "turn384search5"
+      ],
+      "response": "Second distinct targeted query set; issuer releases and filings were dated before window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "search",
+      "queries": [
+        "Oceaneering International OII news October 16 17 18 19 2026",
+        "Pampa Energia PAM news October 16 17 18 19 2026",
+        "PagerDuty PD news October 16 17 18 19 2026",
+        "PIMCO Income Strategy Fund II PFN news October 16 17 18 19 2026"
+      ],
+      "urls": [],
+      "status": "success",
+      "refs": [
+        "turn354search18",
+        "turn354search25",
+        "turn354search11",
+        "turn354search29"
+      ],
+      "response": "Search surfaced company news/archives; no in-window company-specific release."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "search",
+      "queries": [
+        "Oceaneering International October 19 2026 news",
+        "Pampa Energía October 19 2026 company news Spanish",
+        "PagerDuty October 19 2026 news announcement",
+        "PIMCO Income Strategy Fund II news release October 2026 October 16 19"
+      ],
+      "urls": [],
+      "status": "success",
+      "refs": [
+        "turn385search12",
+        "turn385search6",
+        "turn385search5",
+        "turn385search24"
+      ],
+      "response": "Second distinct routes found no in-window company news; search results included stale or irrelevant pages."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "open",
+      "queries": [],
+      "urls": [],
+      "status": "success",
+      "refs": [
+        "turn398view8",
+        "turn398view9",
+        "turn398view10",
+        "turn398view11"
+      ],
+      "response": "Opened OII news syndication archive, PAM issuer release archive, PagerDuty newsroom, and PFN fund summary."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "search",
+      "queries": [
+        "Franklin Managed Municipal Income Trust PMM news October 16 17 18 19 2026",
+        "Palmer Square Capital BDC PSBD October 16 17 18 19 2026",
+        "Perella Weinberg Partners PWP news October 16 17 18 19 2026",
+        "Rocket Pharmaceuticals RCKT news October 16 17 18 19 2026"
+      ],
+      "urls": [],
+      "status": "success",
+      "refs": [
+        "turn363search11",
+        "turn363search4",
+        "turn363news49",
+        "turn363search15"
+      ],
+      "response": "PWP FT Oct 18 feature found, while issuer release archive and other company news led to old releases."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "open",
+      "queries": [],
+      "urls": [],
+      "status": "success",
+      "refs": [
+        "turn398view12",
+        "turn374view5",
+        "turn374view0",
+        "turn398view15"
+      ],
+      "response": "Opened PMM fund page, PSBD original issuer release, FT article (subscription barrier), RCKT issuer archive."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "search",
+      "queries": [
+        "Franklin Managed Municipal Income Trust PMM news October 16 17 18 19 2026",
+        "Palmer Square Capital BDC Inc October 19 2026 press release",
+        "Perella Weinberg Partners October 19 2026 news merger",
+        "Rocket Pharmaceuticals October 19 2026 press release news"
+      ],
+      "urls": [],
+      "status": "success",
+      "refs": [
+        "turn389search10",
+        "turn389search1",
+        "turn389news49",
+        "turn389search14"
+      ],
+      "response": "Second targeted search; PWP FT page remained access-restricted, RCKT latest issuer announcement Oct 15 pre-window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "search",
+      "queries": [
+        "RLI Corp RLI company news October 16 17 18 19 2026",
+        "RUM Group Inc RUM news October 16 17 18 19 2026",
+        "Rezolute Inc RZLT news October 16 17 18 19 2026",
+        "Stellus Capital Investment Corp SCM news October 16 17 18 19 2026"
+      ],
+      "urls": [],
+      "status": "success",
+      "refs": [
+        "turn364search0",
+        "turn364search16",
+        "turn364search2",
+        "turn364search6"
+      ],
+      "response": "Search identified possible RLI Oct 19 earnings exhibit, verified below; other issuer/news results pre-window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "search",
+      "queries": [
+        "Stellus Capital Investment Corporation October 2026 news release",
+        "Rezolute October 19 2026 company announcement RZLT",
+        "RUM Group Inc October 16 2026 company news Rumble",
+        "RLI Corp October 19 2026 earnings release company"
+      ],
+      "urls": [],
+      "status": "success",
+      "refs": [
+        "turn370search2",
+        "turn370search16",
+        "turn370search32",
+        "turn370search0"
+      ],
+      "response": "Second targeted search; Oct 14 SCM/RZLT prior releases and RUM archives; RLI SEC exhibit dated Oct 19."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "open",
+      "queries": [],
+      "urls": [],
+      "status": "success",
+      "refs": [
+        "turn374view1",
+        "turn398view17",
+        "turn374view4",
+        "turn398view19"
+      ],
+      "response": "Opened SEC RLI earnings exhibit, Rumble investor page, Rezolute archive and 8-K, and PR Newswire Stellus announcement (Oct 14)."
     }
   ],
   "raw_errors": [
@@ -882,6 +1460,21 @@
       "url": "https://www.businesswire.com/news/home/20261015447091/en/",
       "status": "inaccessible",
       "detail": "Direct BusinessWire link inaccessible to the search tool; syndicated Nasdaq copy opened for factual/date verification."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "open",
+      "refs": [
+        "turn364search0",
+        "turn364search3",
+        "turn364search39",
+        "turn363search49",
+        "turn363search0",
+        "turn363search15",
+        "turn364search2",
+        "turn364search6"
+      ],
+      "error": "ClientResponseError 500, message=Internal Server Error, url=http://search.openai.internal/internal/tool_call/process_session"
     }
   ]
 }
