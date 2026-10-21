@@ -2,8 +2,8 @@
   "run_id": "39392576802",
   "shard_id": "news-repair-3",
   "model": "gpt-6-luna low",
-  "revision": 1,
-  "checked_at_utc": "2026-10-21T04:29:46Z",
+  "revision": 2,
+  "checked_at_utc": "2026-10-21T04:31:47Z",
   "attempts": [
     {
       "ticker": "ABEO",
@@ -264,6 +264,284 @@
         "https://www.sec.gov/Archives/edgar/data/1754836/000110465926115751/tm2617192d2_8k.htm"
       ],
       "reason": "SEC filing/event and original Business Wire item were dated Oct 14, before window; no in-window item surfaced."
+    },
+    {
+      "ticker": "ENGS",
+      "company": "Energys Group Limited",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "Energys Group company news October 16-19 2026; PR Newswire archive"
+      ],
+      "sources_checked": [
+        "https://www.prnewswire.com/news/energys-group-limited/"
+      ],
+      "reason": "PR Newswire archive opened; latest surfaced release Jun 3, 2025, no in-window item."
+    },
+    {
+      "ticker": "ESTA",
+      "company": "Establishment Labs Holdings Inc",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "Establishment Labs company news October 16-19 2026; issuer press archive"
+      ],
+      "sources_checked": [
+        "https://investors.establishmentlabs.com/press-releases/"
+      ],
+      "reason": "Issuer press archive opened; Oct 5 FDA release surfaced latest before window."
+    },
+    {
+      "ticker": "EXP",
+      "company": "Eagle Materials Inc",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "Eagle Materials company news October 16-19 2026; official issuer archive"
+      ],
+      "sources_checked": [
+        "https://ir.eaglematerials.com/press-releases"
+      ],
+      "reason": "Issuer archive opened. Oct 20 earnings notice post-cutoff; prior release Aug 3."
+    },
+    {
+      "ticker": "FF",
+      "company": "FutureFuel Corp.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "FutureFuel company news October 16-19 2026; GlobeNewswire issuer feed"
+      ],
+      "sources_checked": [
+        "https://rss.globenewswire.com/en/search/organization/FutureFuel%2520Corp%C2%A7?page=1"
+      ],
+      "reason": "GlobeNewswire issuer feed opened; latest surfaced Aug 10/Jul 28, none in-window."
+    },
+    {
+      "ticker": "FIZZ",
+      "company": "National Beverage Corp.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "National Beverage company news October 16-19 2026; official press releases"
+      ],
+      "sources_checked": [
+        "https://ir.nationalbeverage.com/press-releases"
+      ],
+      "reason": "Official archive opened; latest listed Sep 10."
+    },
+    {
+      "ticker": "FND",
+      "company": "Floor & Decor Holdings, Inc.",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "Floor & Decor news October 16-19 2026; official press archive"
+      ],
+      "sources_checked": [
+        "https://ir.flooranddecor.com/news-events/press-releases/detail/307/floor-decor-announces-new-store-opening-in-cape-coral"
+      ],
+      "reason": "Issuer archive disclosed Oct 19 Cape Coral store release; original opened and date/facts confirmed."
+    },
+    {
+      "ticker": "FRPH",
+      "company": "FRP Holdings, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "FRP Holdings news October 16-19 2026; official events/press"
+      ],
+      "sources_checked": [
+        "https://investors.frpdev.com/events"
+      ],
+      "reason": "Official investor events archive opened; no in-window item surfaced."
+    },
+    {
+      "ticker": "FTHY",
+      "company": "First Trust High Yield Opportunities 2027 Term Fund",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "FTHY fund news October 16-19 2026; official fund archive"
+      ],
+      "sources_checked": [
+        "https://www.ftportfolios.com/Retail/Cef/Ceffundnewsarchive.aspx?SubCategoryCode=PRESS_RELEASE_DISTRIBUTIONS&Ticker=FTHY"
+      ],
+      "reason": "Official archive opened; latest distribution notice Sep 21."
+    },
+    {
+      "ticker": "GDYN",
+      "company": "Grid Dynamics Holdings, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "Grid Dynamics news October 16-19 2026; Sysco award Business Wire"
+      ],
+      "sources_checked": [
+        "https://www.nasdaq.com/press-release/sysco-awards-partner-year-award-grid-dynamics-2026-10-15"
+      ],
+      "reason": "Sysco award release found/opened; Oct 15 9:15 AM EDT before window."
+    },
+    {
+      "ticker": "GLOO",
+      "company": "Gloo Holdings, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "Gloo Holdings news October 16-19 2026; issuer releases"
+      ],
+      "sources_checked": [
+        "https://investors.gloo.com/news-events/news-releases"
+      ],
+      "reason": "Issuer results show Oct 9 hackathon winners latest; no later in-window item."
+    },
+    {
+      "ticker": "GPRE",
+      "company": "Green Plains, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "Green Plains news October 16-19 2026; issuer releases"
+      ],
+      "sources_checked": [
+        "https://investor.gpreinc.com/news/default.aspx"
+      ],
+      "reason": "Oct 1 results latest surfaced; no qualifying item; issuer news page opened."
+    },
+    {
+      "ticker": "HAPN",
+      "company": "Happen, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "Happen company news October 16-19 2026; issuer releases"
+      ],
+      "sources_checked": [
+        "https://ir.happen.com/news-events/news-releases/"
+      ],
+      "reason": "Issuer archive surfaced Oct 6 earnings notice and Sep 30 milestone only."
+    },
+    {
+      "ticker": "HGTY",
+      "company": "Hagerty, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "Hagerty company news October 16-19 2026; issuer archive"
+      ],
+      "sources_checked": [
+        "https://investor.hagerty.com/news"
+      ],
+      "reason": "Issuer archive opened: Oct 20 notice after cutoff, Oct 9 before window."
+    },
+    {
+      "ticker": "HQL",
+      "company": "TeklaLife Sciences Investors",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "Tekla Life Sciences Investors HQL October 2026 news; SEC/issuer archive"
+      ],
+      "sources_checked": [],
+      "reason": "Fund-specific, manager, and corrected SEC searches found no eligible in-window announcement; only stale fund news/unrelated filing results."
+    },
+    {
+      "ticker": "HUCK",
+      "company": "Huckleberry.ai, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "Huckleberry.ai news October 16-19 2026; SEC/issuer archive"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1505952/000110465926109635/tm2625825d1_8k.htm"
+      ],
+      "reason": "Only Sep 22 asset sale/name change filing surfaced; SEC original opened, pre-window."
+    },
+    {
+      "ticker": "INBX",
+      "company": "Inhibrx Biosciences, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "Inhibrx Biosciences news October 16-19 2026; issuer archive"
+      ],
+      "sources_checked": [
+        "https://inhibrxbiosciences.investorroom.com/news-releases?l=100"
+      ],
+      "reason": "Issuer archive latest Jul 16; Oct 13 conference notice pre-window."
+    },
+    {
+      "ticker": "KREF",
+      "company": "KKR Real Estate Finance Trust Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "KREF news October 16-19 2026; official archive"
+      ],
+      "sources_checked": [
+        "https://www.kkrreit.com/for-investors/news-and-events/press-releases/2026"
+      ],
+      "reason": "Official archive: Oct 20 preferred dividend after cutoff; Oct 14 earnings notice pre-window."
+    },
+    {
+      "ticker": "LCII",
+      "company": "LCI Industries",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "LCI Industries news Oct 16-19 2026; SEC definitive proxy Oct 19"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/763744/000076374426000092/proxycovervfinal.htm"
+      ],
+      "reason": "SEC Rule 425 dated Oct 19 describes definitive proxy mailing for LCI/PATK all-stock merger; original opened."
+    },
+    {
+      "ticker": "LILAK",
+      "company": "Liberty Latin America Ltd.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "Liberty Latin America company news Oct 16-19 2026; official news"
+      ],
+      "sources_checked": [
+        "https://www.lla.com/blog/liberty-latin-america-announces-executive-team-changes-"
+      ],
+      "reason": "Official executive-team release Oct 14, before window; no later item surfaced."
+    },
+    {
+      "ticker": "MAC",
+      "company": "Macerich Company (The)",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "queries": [
+        "Macerich company news Oct 16-19 2026; official news"
+      ],
+      "sources_checked": [
+        "https://investing.macerich.com/news-releases/news/news-details/macerich-schedules-third-quarter-2026-earnings-release-and"
+      ],
+      "reason": "Official investor page shows Oct 14 earnings notice; no in-window item."
     }
   ],
   "items": [
@@ -280,6 +558,34 @@
       "checked_at_utc": "2026-10-21T04:29:46Z",
       "reviewed": true,
       "reviewed_by": "gpt-6-luna low; this conversation opened and reviewed the Reuters original report"
+    },
+    {
+      "ticker": "FND",
+      "kind": "news",
+      "url": "https://ir.flooranddecor.com/news-events/press-releases/detail/307/floor-decor-announces-new-store-opening-in-cape-coral",
+      "source_kind": "issuer",
+      "issuer_evidence": "Floor & Decor (NYSE:FND) issuer release announces its new Cape Coral, Florida warehouse store/design center.",
+      "publication_evidence": "Issuer archive lists Oct 19, 2026 at 4:35 PM EDT; release says released Oct 19, 2026.",
+      "summary": "Floor & Decor announced its Cape Coral store opening, its third Fort Myers-area location, with grand-opening events and promotions.",
+      "date_precision": "timestamp",
+      "published_at": "2026-10-19T16:35:00-04:00",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "reviewed": true,
+      "reviewed_by": "gpt-6-luna low; this conversation opened and reviewed the original issuer release"
+    },
+    {
+      "ticker": "LCII",
+      "kind": "news",
+      "url": "https://www.sec.gov/Archives/edgar/data/763744/000076374426000092/proxycovervfinal.htm",
+      "source_kind": "sec",
+      "issuer_evidence": "SEC Rule 425 filing by LCI Industries names LCI as subject and describes the definitive proxy for the pending all-stock merger with Patrick.",
+      "publication_evidence": "Filing states Date: October 19, 2026, and says definitive proxy/prospectus first mailed on or about October 19.",
+      "summary": "LCI Industries filed and began mailing the definitive joint proxy/prospectus for its all-stock merger with Patrick Industries; it states the exchange ratio and solicits shareholder votes.",
+      "date_precision": "date",
+      "published_date": "2026-10-19",
+      "checked_at_utc": "2026-10-21T04:31:47Z",
+      "reviewed": true,
+      "reviewed_by": "gpt-6-luna low; this conversation opened and reviewed the SEC-filed LCI communication"
     }
   ],
   "source_checks": [
@@ -391,6 +697,177 @@
         "turn217view3"
       ],
       "response": "Opened Reuters original with publication time and factual details; AZZ result listing confirms Oct 16 filing; OTC Markets page was blocked/empty; SEC filing confirms EIC Oct 14."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "system2_search_query",
+      "queries": [
+        "Energys Group company news October 16-19 2026; PR Newswire archive",
+        "Establishment Labs company news October 16-19 2026; issuer press archive",
+        "Eagle Materials company news October 16-19 2026; official issuer archive",
+        "FutureFuel company news October 16-19 2026; GlobeNewswire issuer feed"
+      ],
+      "status": "success",
+      "refs": [
+        "turn239search29",
+        "turn239search12",
+        "turn239search0",
+        "turn214search19"
+      ],
+      "response": "Issuer archives searched ENGS/ESTA/EXP/FF; EXP Oct 20 item is after cutoff."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "system2_search_query",
+      "queries": [
+        "National Beverage company news October 16-19 2026; official press releases",
+        "Floor & Decor news October 16-19 2026; official press archive",
+        "FRP Holdings news October 16-19 2026; official events/press",
+        "FTHY fund news October 16-19 2026; official fund archive"
+      ],
+      "status": "success",
+      "refs": [
+        "turn241search16",
+        "turn241search17",
+        "turn241search32",
+        "turn255search3"
+      ],
+      "response": "FIZZ latest Sep 10; FND issuer archive lead; no eligible FRPH/FTHY item."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "system2_search_query",
+      "queries": [
+        "Grid Dynamics news October 16-19 2026; Sysco award Business Wire",
+        "Gloo Holdings news October 16-19 2026; issuer releases",
+        "Green Plains news October 16-19 2026; issuer releases",
+        "Happen company news October 16-19 2026; issuer releases"
+      ],
+      "status": "success",
+      "refs": [
+        "turn245search33",
+        "turn245search3",
+        "turn245search14",
+        "turn245search0"
+      ],
+      "response": "GDYN Oct 15 release; GLOO Oct 9 latest; GPRE Oct 1 latest; HAPN Oct 6 latest."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "system2_search_query",
+      "queries": [
+        "Hagerty company news October 16-19 2026; issuer archive",
+        "Tekla Life Sciences Investors HQL October 2026 news; SEC/issuer archive",
+        "Huckleberry.ai news October 16-19 2026; SEC/issuer archive",
+        "Inhibrx Biosciences news October 16-19 2026; issuer archive"
+      ],
+      "status": "success",
+      "refs": [
+        "turn247search2",
+        "turn247search11",
+        "turn247search5",
+        "turn247search1"
+      ],
+      "response": "HGTY, HQL, HUCK, INBX routes; no in-window item verified."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "system2_search_query",
+      "queries": [
+        "KREF news October 16-19 2026; official archive",
+        "LCI Industries news Oct 16-19 2026; SEC definitive proxy Oct 19",
+        "Liberty Latin America company news Oct 16-19 2026; official news",
+        "Macerich company news Oct 16-19 2026; official news"
+      ],
+      "status": "success",
+      "refs": [
+        "turn249search0",
+        "turn251search0",
+        "turn258search0",
+        "turn258search2"
+      ],
+      "response": "KREF/LILAK/MAC pre-window or after cutoff; LCII Oct 19 SEC filing qualifies."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "system2_search_query",
+      "queries": [
+        "Grid Dynamics Sysco award Oct 15 2026 Business Wire",
+        "Tekla HQL October 2026 news, four routes",
+        "SEC CIK 884121 HQL October 2026"
+      ],
+      "status": "success",
+      "refs": [
+        "turn270search0",
+        "turn279search0",
+        "turn279search1",
+        "turn279search8",
+        "turn282search1"
+      ],
+      "response": "Distinct follow-ups confirmed GDYN award pre-window and no eligible HQL news."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "open",
+      "queries": [],
+      "urls": [
+        "https://www.prnewswire.com/news/energys-group-limited/",
+        "https://investors.establishmentlabs.com/press-releases/",
+        "https://ir.eaglematerials.com/press-releases",
+        "https://rss.globenewswire.com/en/search/organization/FutureFuel%2520Corp%C2%A7?page=1",
+        "https://ir.nationalbeverage.com/press-releases",
+        "https://ir.flooranddecor.com/news-events/press-releases/detail/307/floor-decor-announces-new-store-opening-in-cape-coral",
+        "https://investors.frpdev.com/events",
+        "https://www.ftportfolios.com/Retail/Cef/Ceffundnewsarchive.aspx?SubCategoryCode=PRESS_RELEASE_DISTRIBUTIONS&Ticker=FTHY",
+        "https://www.nasdaq.com/press-release/sysco-awards-partner-year-award-grid-dynamics-2026-10-15",
+        "https://investors.gloo.com/news-events/news-releases",
+        "https://investor.gpreinc.com/news/default.aspx",
+        "https://ir.happen.com/news-events/news-releases/",
+        "https://investor.hagerty.com/news",
+        "https://www.sec.gov/Archives/edgar/data/1505952/000110465926109635/tm2625825d1_8k.htm",
+        "https://inhibrxbiosciences.investorroom.com/news-releases?l=100",
+        "https://www.kkrreit.com/for-investors/news-and-events/press-releases/2026",
+        "https://www.sec.gov/Archives/edgar/data/763744/000076374426000092/proxycovervfinal.htm",
+        "https://www.lla.com/blog/liberty-latin-america-announces-executive-team-changes-",
+        "https://investing.macerich.com/news-releases/news/news-details/macerich-schedules-third-quarter-2026-earnings-release-and"
+      ],
+      "status": "success",
+      "refs": [
+        "turn259view0",
+        "turn259view1",
+        "turn259view2",
+        "turn259view3",
+        "turn259view4",
+        "turn259view5",
+        "turn259view6",
+        "turn259view7",
+        "turn259view8",
+        "turn259view9",
+        "turn259view10",
+        "turn259view11",
+        "turn259view12",
+        "turn259view13",
+        "turn259view14",
+        "turn259view15",
+        "turn259view16",
+        "turn259view17"
+      ],
+      "response": "Opened issuer/SEC pages for the 20 assigned tickers; FND Oct 19 release and LCII Oct 19 SEC proxy qualify."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "click/open",
+      "queries": [],
+      "urls": [
+        "https://ir.flooranddecor.com/news-events/press-releases/detail/307/floor-decor-announces-new-store-opening-in-cape-coral",
+        "https://www.nasdaq.com/press-release/sysco-awards-partner-year-award-grid-dynamics-2026-10-15"
+      ],
+      "status": "success",
+      "refs": [
+        "turn260view0",
+        "turn276view0"
+      ],
+      "response": "Opened FND original release and Nasdaq-hosted BusinessWire syndicated release for GDYN date/time."
     }
   ],
   "raw_errors": [
@@ -399,6 +876,12 @@
       "url": "https://www.otcmarkets.com/stock/ENGS/news/Energys-Group-Announces-Receipt-of-Determination-Letter-from-Nasdaq-Capital-Market?e=&id=3383078",
       "status": "page_empty_after_open",
       "detail": "Opened OTC Markets search lead; response returned one line with no page content. This was an incidental extra query outside the 20-ticker saved subset, not included in attempt counts."
+    },
+    {
+      "ref": "turn273view0",
+      "url": "https://www.businesswire.com/news/home/20261015447091/en/",
+      "status": "inaccessible",
+      "detail": "Direct BusinessWire link inaccessible to the search tool; syndicated Nasdaq copy opened for factual/date verification."
     }
   ]
 }
