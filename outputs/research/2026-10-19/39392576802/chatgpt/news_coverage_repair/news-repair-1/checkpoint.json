@@ -1,0 +1,1200 @@
+{
+  "run_id": "39392576802",
+  "shard_id": "news-repair-1",
+  "model": "gpt-6-luna low",
+  "revision": 1,
+  "checked_at_utc": "2026-10-21T04:30:15Z",
+  "attempts": [
+    {
+      "ticker": "ABVX",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"Abivax SA\" news after:2026-10-15 before:2026-10-20",
+        "\"Abivax SA\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://www.webdisclosure.com/press-release/abivax-epa-abvx-abivax-to-present-data-on-obefazimod-at-united-european-gastroenterology-ueg-week-2026-pCVxCat6xrt"
+      ],
+      "reason": "Search surfaced issuer releases dated Sep 21 and Sep 30; opened Sep 30 EQS release confirming publication date and UEG meeting dates, all before the window."
+    },
+    {
+      "ticker": "AHRT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"AH Realty Trust, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"AH Realty Trust\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://ir.ahrealtytrust.com/events-and-resources/press-releases/"
+      ],
+      "reason": "Issuer archive search and open show latest listed company release Oct 1 and Sep 17; no in-window item surfaced."
+    },
+    {
+      "ticker": "ALRS",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"Alerus Financial Corporation\" news after:2026-10-15 before:2026-10-20",
+        "\"Alerus Financial Corporation\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://investors.alerus.com/news-events/press-releases"
+      ],
+      "reason": "Opened issuer press-release archive; latest listed release July 29 and event notice Oct 1, before the window."
+    },
+    {
+      "ticker": "ANRO",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"Alto Neuroscience, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"Alto Neuroscience\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://investors.altoneuroscience.com/news/default.aspx"
+      ],
+      "reason": "Issuer archive search and broad reporting feed show Sep 9 latest issuer release and no dated in-window company-specific item."
+    },
+    {
+      "ticker": "ASAN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"Asana, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"Asana Inc\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://investors.asana.com/news"
+      ],
+      "reason": "Opened issuer news archive: newest release Sep 28, no in-window item."
+    },
+    {
+      "ticker": "ATRO",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"Astronics Corporation\" news after:2026-10-15 before:2026-10-20",
+        "\"Astronics Corporation\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://investors.astronics.com/news-events/press-releases"
+      ],
+      "reason": "Opened issuer press-release archive; surfaced 2026 entries latest are Aug 11/Jul 28, no in-window item."
+    },
+    {
+      "ticker": "AWF",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"AllianceBernstein Global High Income Fund\" news after:2026-10-15 before:2026-10-20",
+        "\"AllianceBernstein Global High Income Fund\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://www.prnewswire.com/news/alliancebernstein-global-high-income-fund%2C-inc./"
+      ],
+      "reason": "Opened PR Newswire fund archive; 2026 postings shown are Aug 28 and earlier, no in-window publication. Oct 16 dividend payment date is not a new announcement."
+    },
+    {
+      "ticker": "BCAL",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"California BanCorp\" news after:2026-10-15 before:2026-10-20",
+        "\"California BanCorp\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/07/27/3333449/0/en/california-bancorp-reports-strong-second-quarter-earnings-significant-loan-growth-and-improved-credit-quality.html"
+      ],
+      "reason": "Opened company release page entry dated July 27; repayment date Oct 15 is not an in-window publication."
+    },
+    {
+      "ticker": "BHVN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"Biohaven Ltd.\" news after:2026-10-15 before:2026-10-20",
+        "\"Biohaven Ltd\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://ir.biohaven.com/sec-filings/sec-filing/8-k/0001935979-26-000080",
+        "https://ir.biohaven.com/node/11861/html"
+      ],
+      "reason": "Biohaven SEC filing index opened: filing date Oct 15 but document date Oct 8. Linked filing/press release page was inaccessible (403), so retained release date is pre-window; no new publication date verified in-window."
+    },
+    {
+      "ticker": "BORR",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"Borr Drilling Limited\" news after:2026-10-15 before:2026-10-20",
+        "\"Borr Drilling Limited\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://live.euronext.com/de/product/equities/BMG1466R1732-MERK"
+      ],
+      "reason": "Euronext issuer regulated-news list and contemporaneous ADVFN syndication both list a Borr Drilling PDMR transaction notification dated Oct 16; a separate Sept 30 contracting update is outside the window."
+    },
+    {
+      "ticker": "BV",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"BrightView Holdings, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"BrightView Holdings\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://investor.brightview.com/press-releases/default.aspx"
+      ],
+      "reason": "Issuer archive search surfaced Oct 1 as latest item; no window item verified."
+    },
+    {
+      "ticker": "CAR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"Avis Budget Group, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"Avis Budget Group\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://avisbudgetgroup.gcs-web.com/news-releases/news-release-details/avis-budget-group-announce-third-quarter-2026-results-november"
+      ],
+      "reason": "Company archive lists latest release Oct 9; Oct 5 SEC matter also predates start. No in-window company-specific news."
+    },
+    {
+      "ticker": "CLMT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"Calumet, Inc\" news after:2026-10-15 before:2026-10-20",
+        "\"Calumet, Inc\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://www.prnewswire.com/news-releases/calumet-issues-redemption-notice-for-150-million-of-9-75-of-senior-notes-due-2028--302909967.html"
+      ],
+      "reason": "Opened PR Newswire original: release dated Oct 15 but no time shown; saved window begins Oct 15 23:59:59 EDT. Its date cannot establish eligibility, so excluded as date/source mismatch."
+    },
+    {
+      "ticker": "CNS",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"Cohen & Steers Inc\" news after:2026-10-15 before:2026-10-20",
+        "\"Cohen & Steers Inc\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://www.cohenandsteers.com/news/cohen-steers-reports-results-for-third-quarter-2026/",
+        "https://www.sec.gov/Archives/edgar/data/1284812/000128481226000195/cns-20261015.htm"
+      ],
+      "reason": "Opened issuer earnings release: published Oct 15 with no time shown; SEC filing date/event date also Oct 15. Cannot prove publication after 23:59:59 EDT start, excluded as date mismatch."
+    },
+    {
+      "ticker": "CRTO",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"Criteo S.A.\" news after:2026-10-15 before:2026-10-20",
+        "\"Criteo S.A.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://criteo.investorroom.com/releases?keywords=2026"
+      ],
+      "reason": "Issuer archive and broad news results surfaced latest company-specific announcement Sep 16; later law-firm alert/result not qualifying company news."
+    },
+    {
+      "ticker": "CV",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"CapsoVision, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"CapsoVision, Inc.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://investors.capsovision.com/news-releases/news-release-details/capsovision-present-20th-annual-ld-micro-main-event"
+      ],
+      "reason": "Issuer archive surfaced Oct 13 presentation announcement; page open was blocked 403, date is before window. No later eligible item."
+    },
+    {
+      "ticker": "DAN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"Dana Incorporated\" news after:2026-10-15 before:2026-10-20",
+        "\"Dana Incorporated\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://dana.mediaroom.com/index.php?mobile=No&s=26450"
+      ],
+      "reason": "Issuer archive shows Oct 7 results-date notice as latest; Oct 16 SEC form 425 result is merger communication but search/open did not establish an in-window company publication independently."
+    },
+    {
+      "ticker": "DGXX",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"Digi Power X Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"Digi Power X Inc\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://newsfilter.io/ticker/DGXX"
+      ],
+      "reason": "Issuer release surfaced Oct 13 financing commitment/update, before the window; second route shows no later in-window news."
+    },
+    {
+      "ticker": "DOLE",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"Dole plc\" news after:2026-10-15 before:2026-10-20",
+        "\"Dole plc\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://www.businesswire.com/news/home/20261019416840/en/Dole-plc-Schedules-Third-Quarter-2026-Financial-Results-Release"
+      ],
+      "reason": "Business Wire company release dated Oct 19 says Dole will announce Q3 financial results Nov 9 before market open and host webcast at 8:00 a.m. ET."
+    },
+    {
+      "ticker": "DY",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:30:15Z",
+      "queries": [
+        "\"Dycom Industries, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"Dycom Industries\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://ir.dycomind.com/news"
+      ],
+      "reason": "Issuer news archive and press-feed results show Aug 26 Q2 results and earlier; no in-window item surfaced."
+    }
+  ],
+  "items": [
+    {
+      "ticker": "BORR",
+      "kind": "news",
+      "title": "Borr Drilling Limited - Notification of PDMR Transaction",
+      "url": "https://live.euronext.com/de/product/equities/BMG1466R1732-MERK",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "Euronext’s Borr Drilling regulated-news list shows this issuer notice dated 16/10/2026; contemporaneous syndicated result also lists the notice on October 16.",
+      "publication_evidence": "Published/listed 2026-10-16 (date precision only; exact time not shown).",
+      "publication_date": "2026-10-16",
+      "summary": "Borr Drilling filed a notification concerning a person discharging managerial responsibilities (PDMR) transaction.",
+      "reviewed": true,
+      "reviewed_by": "gpt-6-luna low; actual news discovery and source review in this pass",
+      "checked_at_utc": "2026-10-21T04:30:15Z"
+    },
+    {
+      "ticker": "DOLE",
+      "kind": "news",
+      "title": "Dole plc Schedules Third Quarter 2026 Financial Results Release",
+      "url": "https://www.businesswire.com/news/home/20261019416840/en/Dole-plc-Schedules-Third-Quarter-2026-Financial-Results-Release",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "Business Wire page names Dole plc and identifies the notice as a company release.",
+      "publication_evidence": "The Business Wire page/search result is dated 2026-10-19.",
+      "publication_date": "2026-10-19",
+      "summary": "Dole said it would announce third-quarter 2026 results on November 9 before market open and host a webcast at 8:00 a.m. Eastern.",
+      "reviewed": true,
+      "reviewed_by": "gpt-6-luna low; actual news discovery and source review in this pass",
+      "checked_at_utc": "2026-10-21T04:30:15Z"
+    }
+  ],
+  "source_checks": [
+    {
+      "ticker": "ABVX",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Abivax SA\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn200search8"
+      ],
+      "status": "returned",
+      "response": "Search surfaced issuer releases dated Sep 21 and Sep 30; opened Sep 30 EQS release confirming publication date and UEG meeting dates, all before the window."
+    },
+    {
+      "ticker": "ABVX",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Abivax SA\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn213search21"
+      ],
+      "status": "returned",
+      "response": "Search surfaced issuer releases dated Sep 21 and Sep 30; opened Sep 30 EQS release confirming publication date and UEG meeting dates, all before the window."
+    },
+    {
+      "ticker": "ABVX",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://www.webdisclosure.com/press-release/abivax-epa-abvx-abivax-to-present-data-on-obefazimod-at-united-european-gastroenterology-ueg-week-2026-pCVxCat6xrt",
+      "citation_refs": [
+        "turn227view0"
+      ],
+      "status": "returned",
+      "response": "Search surfaced issuer releases dated Sep 21 and Sep 30; opened Sep 30 EQS release confirming publication date and UEG meeting dates, all before the window."
+    },
+    {
+      "ticker": "AHRT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"AH Realty Trust, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn200search1"
+      ],
+      "status": "returned",
+      "response": "Issuer archive search and open show latest listed company release Oct 1 and Sep 17; no in-window item surfaced."
+    },
+    {
+      "ticker": "AHRT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"AH Realty Trust\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn213search0"
+      ],
+      "status": "returned",
+      "response": "Issuer archive search and open show latest listed company release Oct 1 and Sep 17; no in-window item surfaced."
+    },
+    {
+      "ticker": "AHRT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://ir.ahrealtytrust.com/events-and-resources/press-releases/",
+      "citation_refs": [
+        "turn227view2"
+      ],
+      "status": "returned",
+      "response": "Issuer archive search and open show latest listed company release Oct 1 and Sep 17; no in-window item surfaced."
+    },
+    {
+      "ticker": "ALRS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Alerus Financial Corporation\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn200search7"
+      ],
+      "status": "returned",
+      "response": "Opened issuer press-release archive; latest listed release July 29 and event notice Oct 1, before the window."
+    },
+    {
+      "ticker": "ALRS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Alerus Financial Corporation\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn213search6"
+      ],
+      "status": "returned",
+      "response": "Opened issuer press-release archive; latest listed release July 29 and event notice Oct 1, before the window."
+    },
+    {
+      "ticker": "ALRS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://investors.alerus.com/news-events/press-releases",
+      "citation_refs": [
+        "turn227view3"
+      ],
+      "status": "returned",
+      "response": "Opened issuer press-release archive; latest listed release July 29 and event notice Oct 1, before the window."
+    },
+    {
+      "ticker": "ANRO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Alto Neuroscience, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn200search0"
+      ],
+      "status": "returned",
+      "response": "Issuer archive search and broad reporting feed show Sep 9 latest issuer release and no dated in-window company-specific item."
+    },
+    {
+      "ticker": "ANRO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Alto Neuroscience\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn213search1"
+      ],
+      "status": "returned",
+      "response": "Issuer archive search and broad reporting feed show Sep 9 latest issuer release and no dated in-window company-specific item."
+    },
+    {
+      "ticker": "ANRO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://investors.altoneuroscience.com/news/default.aspx",
+      "citation_refs": [
+        "turn213search12"
+      ],
+      "status": "returned",
+      "response": "Issuer archive search and broad reporting feed show Sep 9 latest issuer release and no dated in-window company-specific item."
+    },
+    {
+      "ticker": "ANRO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://investors.altoneuroscience.com/news/default.aspx",
+      "citation_refs": [
+        "turn213search23"
+      ],
+      "status": "returned",
+      "response": "Issuer archive search and broad reporting feed show Sep 9 latest issuer release and no dated in-window company-specific item."
+    },
+    {
+      "ticker": "ASAN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Asana, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn202search29"
+      ],
+      "status": "returned",
+      "response": "Opened issuer news archive: newest release Sep 28, no in-window item."
+    },
+    {
+      "ticker": "ASAN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Asana Inc\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn215search21"
+      ],
+      "status": "returned",
+      "response": "Opened issuer news archive: newest release Sep 28, no in-window item."
+    },
+    {
+      "ticker": "ASAN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://investors.asana.com/news",
+      "citation_refs": [
+        "turn227view4"
+      ],
+      "status": "returned",
+      "response": "Opened issuer news archive: newest release Sep 28, no in-window item."
+    },
+    {
+      "ticker": "ASAN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://investors.asana.com/news",
+      "citation_refs": [
+        "turn227view5"
+      ],
+      "status": "returned",
+      "response": "Opened issuer news archive: newest release Sep 28, no in-window item."
+    },
+    {
+      "ticker": "ATRO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Astronics Corporation\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn202search1"
+      ],
+      "status": "returned",
+      "response": "Opened issuer press-release archive; surfaced 2026 entries latest are Aug 11/Jul 28, no in-window item."
+    },
+    {
+      "ticker": "ATRO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Astronics Corporation\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn202search8"
+      ],
+      "status": "returned",
+      "response": "Opened issuer press-release archive; surfaced 2026 entries latest are Aug 11/Jul 28, no in-window item."
+    },
+    {
+      "ticker": "ATRO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://investors.astronics.com/news-events/press-releases",
+      "citation_refs": [
+        "turn215search3"
+      ],
+      "status": "returned",
+      "response": "Opened issuer press-release archive; surfaced 2026 entries latest are Aug 11/Jul 28, no in-window item."
+    },
+    {
+      "ticker": "ATRO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://investors.astronics.com/news-events/press-releases",
+      "citation_refs": [
+        "turn227view6"
+      ],
+      "status": "returned",
+      "response": "Opened issuer press-release archive; surfaced 2026 entries latest are Aug 11/Jul 28, no in-window item."
+    },
+    {
+      "ticker": "AWF",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"AllianceBernstein Global High Income Fund\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn202search3"
+      ],
+      "status": "returned",
+      "response": "Opened PR Newswire fund archive; 2026 postings shown are Aug 28 and earlier, no in-window publication. Oct 16 dividend payment date is not a new announcement."
+    },
+    {
+      "ticker": "AWF",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"AllianceBernstein Global High Income Fund\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn215search14"
+      ],
+      "status": "returned",
+      "response": "Opened PR Newswire fund archive; 2026 postings shown are Aug 28 and earlier, no in-window publication. Oct 16 dividend payment date is not a new announcement."
+    },
+    {
+      "ticker": "AWF",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://www.prnewswire.com/news/alliancebernstein-global-high-income-fund%2C-inc./",
+      "citation_refs": [
+        "turn227view7"
+      ],
+      "status": "returned",
+      "response": "Opened PR Newswire fund archive; 2026 postings shown are Aug 28 and earlier, no in-window publication. Oct 16 dividend payment date is not a new announcement."
+    },
+    {
+      "ticker": "BCAL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"California BanCorp\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn202search5"
+      ],
+      "status": "returned",
+      "response": "Opened company release page entry dated July 27; repayment date Oct 15 is not an in-window publication."
+    },
+    {
+      "ticker": "BCAL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"California BanCorp\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn215search17"
+      ],
+      "status": "returned",
+      "response": "Opened company release page entry dated July 27; repayment date Oct 15 is not an in-window publication."
+    },
+    {
+      "ticker": "BCAL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://www.globenewswire.com/news-release/2026/07/27/3333449/0/en/california-bancorp-reports-strong-second-quarter-earnings-significant-loan-growth-and-improved-credit-quality.html",
+      "citation_refs": [
+        "turn227view8"
+      ],
+      "status": "returned",
+      "response": "Opened company release page entry dated July 27; repayment date Oct 15 is not an in-window publication."
+    },
+    {
+      "ticker": "BHVN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Biohaven Ltd.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn205search7"
+      ],
+      "status": "returned",
+      "response": "Biohaven SEC filing index opened: filing date Oct 15 but document date Oct 8. Linked filing/press release page was inaccessible (403), so retained release date is pre-window; no new publication date verified in-window."
+    },
+    {
+      "ticker": "BHVN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Biohaven Ltd\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn218search2"
+      ],
+      "status": "returned",
+      "response": "Biohaven SEC filing index opened: filing date Oct 15 but document date Oct 8. Linked filing/press release page was inaccessible (403), so retained release date is pre-window; no new publication date verified in-window."
+    },
+    {
+      "ticker": "BHVN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://ir.biohaven.com/sec-filings/sec-filing/8-k/0001935979-26-000080",
+      "citation_refs": [
+        "turn218search9"
+      ],
+      "status": "returned",
+      "response": "Biohaven SEC filing index opened: filing date Oct 15 but document date Oct 8. Linked filing/press release page was inaccessible (403), so retained release date is pre-window; no new publication date verified in-window."
+    },
+    {
+      "ticker": "BHVN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://ir.biohaven.com/sec-filings/sec-filing/8-k/0001935979-26-000080",
+      "citation_refs": [
+        "turn218search21"
+      ],
+      "status": "returned",
+      "response": "Biohaven SEC filing index opened: filing date Oct 15 but document date Oct 8. Linked filing/press release page was inaccessible (403), so retained release date is pre-window; no new publication date verified in-window."
+    },
+    {
+      "ticker": "BHVN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://ir.biohaven.com/sec-filings/sec-filing/8-k/0001935979-26-000080",
+      "citation_refs": [
+        "turn223view0"
+      ],
+      "status": "returned",
+      "response": "Biohaven SEC filing index opened: filing date Oct 15 but document date Oct 8. Linked filing/press release page was inaccessible (403), so retained release date is pre-window; no new publication date verified in-window."
+    },
+    {
+      "ticker": "BHVN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://ir.biohaven.com/sec-filings/sec-filing/8-k/0001935979-26-000080",
+      "citation_refs": [
+        "turn227view10"
+      ],
+      "status": "returned",
+      "response": "Biohaven SEC filing index opened: filing date Oct 15 but document date Oct 8. Linked filing/press release page was inaccessible (403), so retained release date is pre-window; no new publication date verified in-window."
+    },
+    {
+      "ticker": "BHVN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://ir.biohaven.com/sec-filings/sec-filing/8-k/0001935979-26-000080",
+      "citation_refs": [
+        "turn230view0"
+      ],
+      "status": "access_blocked",
+      "response": "Biohaven SEC filing index opened: filing date Oct 15 but document date Oct 8. Linked filing/press release page was inaccessible (403), so retained release date is pre-window; no new publication date verified in-window."
+    },
+    {
+      "ticker": "BORR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Borr Drilling Limited\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn205search5"
+      ],
+      "status": "returned",
+      "response": "Euronext issuer regulated-news list and contemporaneous ADVFN syndication both list a Borr Drilling PDMR transaction notification dated Oct 16; a separate Sept 30 contracting update is outside the window."
+    },
+    {
+      "ticker": "BORR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Borr Drilling Limited\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn218search8"
+      ],
+      "status": "returned",
+      "response": "Euronext issuer regulated-news list and contemporaneous ADVFN syndication both list a Borr Drilling PDMR transaction notification dated Oct 16; a separate Sept 30 contracting update is outside the window."
+    },
+    {
+      "ticker": "BORR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://live.euronext.com/de/product/equities/BMG1466R1732-MERK",
+      "citation_refs": [
+        "turn218search23"
+      ],
+      "status": "eligible",
+      "response": "Euronext issuer regulated-news list and contemporaneous ADVFN syndication both list a Borr Drilling PDMR transaction notification dated Oct 16; a separate Sept 30 contracting update is outside the window."
+    },
+    {
+      "ticker": "BORR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://live.euronext.com/de/product/equities/BMG1466R1732-MERK",
+      "citation_refs": [
+        "turn229search1"
+      ],
+      "status": "eligible",
+      "response": "Euronext issuer regulated-news list and contemporaneous ADVFN syndication both list a Borr Drilling PDMR transaction notification dated Oct 16; a separate Sept 30 contracting update is outside the window."
+    },
+    {
+      "ticker": "BV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"BrightView Holdings, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn205search0"
+      ],
+      "status": "returned",
+      "response": "Issuer archive search surfaced Oct 1 as latest item; no window item verified."
+    },
+    {
+      "ticker": "BV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"BrightView Holdings\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn205search36"
+      ],
+      "status": "returned",
+      "response": "Issuer archive search surfaced Oct 1 as latest item; no window item verified."
+    },
+    {
+      "ticker": "BV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://investor.brightview.com/press-releases/default.aspx",
+      "citation_refs": [
+        "turn218search16"
+      ],
+      "status": "returned",
+      "response": "Issuer archive search surfaced Oct 1 as latest item; no window item verified."
+    },
+    {
+      "ticker": "BV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://investor.brightview.com/press-releases/default.aspx",
+      "citation_refs": [
+        "turn227view11"
+      ],
+      "status": "returned",
+      "response": "Issuer archive search surfaced Oct 1 as latest item; no window item verified."
+    },
+    {
+      "ticker": "CAR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Avis Budget Group, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn205search4"
+      ],
+      "status": "returned",
+      "response": "Company archive lists latest release Oct 9; Oct 5 SEC matter also predates start. No in-window company-specific news."
+    },
+    {
+      "ticker": "CAR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Avis Budget Group\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn205search35"
+      ],
+      "status": "returned",
+      "response": "Company archive lists latest release Oct 9; Oct 5 SEC matter also predates start. No in-window company-specific news."
+    },
+    {
+      "ticker": "CAR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://avisbudgetgroup.gcs-web.com/news-releases/news-release-details/avis-budget-group-announce-third-quarter-2026-results-november",
+      "citation_refs": [
+        "turn218search15"
+      ],
+      "status": "returned",
+      "response": "Company archive lists latest release Oct 9; Oct 5 SEC matter also predates start. No in-window company-specific news."
+    },
+    {
+      "ticker": "CAR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://avisbudgetgroup.gcs-web.com/news-releases/news-release-details/avis-budget-group-announce-third-quarter-2026-results-november",
+      "citation_refs": [
+        "turn218search18"
+      ],
+      "status": "returned",
+      "response": "Company archive lists latest release Oct 9; Oct 5 SEC matter also predates start. No in-window company-specific news."
+    },
+    {
+      "ticker": "CLMT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Calumet, Inc\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn207search4"
+      ],
+      "status": "returned",
+      "response": "Opened PR Newswire original: release dated Oct 15 but no time shown; saved window begins Oct 15 23:59:59 EDT. Its date cannot establish eligibility, so excluded as date/source mismatch."
+    },
+    {
+      "ticker": "CLMT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Calumet, Inc\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn207search47"
+      ],
+      "status": "returned",
+      "response": "Opened PR Newswire original: release dated Oct 15 but no time shown; saved window begins Oct 15 23:59:59 EDT. Its date cannot establish eligibility, so excluded as date/source mismatch."
+    },
+    {
+      "ticker": "CLMT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://www.prnewswire.com/news-releases/calumet-issues-redemption-notice-for-150-million-of-9-75-of-senior-notes-due-2028--302909967.html",
+      "citation_refs": [
+        "turn220search8"
+      ],
+      "status": "returned",
+      "response": "Opened PR Newswire original: release dated Oct 15 but no time shown; saved window begins Oct 15 23:59:59 EDT. Its date cannot establish eligibility, so excluded as date/source mismatch."
+    },
+    {
+      "ticker": "CLMT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://www.prnewswire.com/news-releases/calumet-issues-redemption-notice-for-150-million-of-9-75-of-senior-notes-due-2028--302909967.html",
+      "citation_refs": [
+        "turn223view4"
+      ],
+      "status": "returned",
+      "response": "Opened PR Newswire original: release dated Oct 15 but no time shown; saved window begins Oct 15 23:59:59 EDT. Its date cannot establish eligibility, so excluded as date/source mismatch."
+    },
+    {
+      "ticker": "CNS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Cohen & Steers Inc\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn207search23"
+      ],
+      "status": "returned",
+      "response": "Opened issuer earnings release: published Oct 15 with no time shown; SEC filing date/event date also Oct 15. Cannot prove publication after 23:59:59 EDT start, excluded as date mismatch."
+    },
+    {
+      "ticker": "CNS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Cohen & Steers Inc\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn220search0"
+      ],
+      "status": "returned",
+      "response": "Opened issuer earnings release: published Oct 15 with no time shown; SEC filing date/event date also Oct 15. Cannot prove publication after 23:59:59 EDT start, excluded as date mismatch."
+    },
+    {
+      "ticker": "CNS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://www.cohenandsteers.com/news/cohen-steers-reports-results-for-third-quarter-2026/",
+      "citation_refs": [
+        "turn220search2"
+      ],
+      "status": "returned",
+      "response": "Opened issuer earnings release: published Oct 15 with no time shown; SEC filing date/event date also Oct 15. Cannot prove publication after 23:59:59 EDT start, excluded as date mismatch."
+    },
+    {
+      "ticker": "CNS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://www.cohenandsteers.com/news/cohen-steers-reports-results-for-third-quarter-2026/",
+      "citation_refs": [
+        "turn223view5"
+      ],
+      "status": "returned",
+      "response": "Opened issuer earnings release: published Oct 15 with no time shown; SEC filing date/event date also Oct 15. Cannot prove publication after 23:59:59 EDT start, excluded as date mismatch."
+    },
+    {
+      "ticker": "CRTO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Criteo S.A.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn207search1"
+      ],
+      "status": "returned",
+      "response": "Issuer archive and broad news results surfaced latest company-specific announcement Sep 16; later law-firm alert/result not qualifying company news."
+    },
+    {
+      "ticker": "CRTO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Criteo S.A.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn207search24"
+      ],
+      "status": "returned",
+      "response": "Issuer archive and broad news results surfaced latest company-specific announcement Sep 16; later law-firm alert/result not qualifying company news."
+    },
+    {
+      "ticker": "CRTO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://criteo.investorroom.com/releases?keywords=2026",
+      "citation_refs": [
+        "turn220search23"
+      ],
+      "status": "returned",
+      "response": "Issuer archive and broad news results surfaced latest company-specific announcement Sep 16; later law-firm alert/result not qualifying company news."
+    },
+    {
+      "ticker": "CRTO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://criteo.investorroom.com/releases?keywords=2026",
+      "citation_refs": [
+        "turn220search33"
+      ],
+      "status": "returned",
+      "response": "Issuer archive and broad news results surfaced latest company-specific announcement Sep 16; later law-firm alert/result not qualifying company news."
+    },
+    {
+      "ticker": "CV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"CapsoVision, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn207search0"
+      ],
+      "status": "returned",
+      "response": "Issuer archive surfaced Oct 13 presentation announcement; page open was blocked 403, date is before window. No later eligible item."
+    },
+    {
+      "ticker": "CV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"CapsoVision, Inc.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn220search11"
+      ],
+      "status": "returned",
+      "response": "Issuer archive surfaced Oct 13 presentation announcement; page open was blocked 403, date is before window. No later eligible item."
+    },
+    {
+      "ticker": "CV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://investors.capsovision.com/news-releases/news-release-details/capsovision-present-20th-annual-ld-micro-main-event",
+      "citation_refs": [
+        "turn220search18"
+      ],
+      "status": "returned",
+      "response": "Issuer archive surfaced Oct 13 presentation announcement; page open was blocked 403, date is before window. No later eligible item."
+    },
+    {
+      "ticker": "CV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://investors.capsovision.com/news-releases/news-release-details/capsovision-present-20th-annual-ld-micro-main-event",
+      "citation_refs": [
+        "turn223view6"
+      ],
+      "status": "access_blocked",
+      "response": "Issuer archive surfaced Oct 13 presentation announcement; page open was blocked 403, date is before window. No later eligible item."
+    },
+    {
+      "ticker": "DAN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Dana Incorporated\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn210search0"
+      ],
+      "status": "returned",
+      "response": "Issuer archive shows Oct 7 results-date notice as latest; Oct 16 SEC form 425 result is merger communication but search/open did not establish an in-window company publication independently."
+    },
+    {
+      "ticker": "DAN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Dana Incorporated\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn210search6"
+      ],
+      "status": "returned",
+      "response": "Issuer archive shows Oct 7 results-date notice as latest; Oct 16 SEC form 425 result is merger communication but search/open did not establish an in-window company publication independently."
+    },
+    {
+      "ticker": "DAN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://dana.mediaroom.com/index.php?mobile=No&s=26450",
+      "citation_refs": [
+        "turn222search11"
+      ],
+      "status": "returned",
+      "response": "Issuer archive shows Oct 7 results-date notice as latest; Oct 16 SEC form 425 result is merger communication but search/open did not establish an in-window company publication independently."
+    },
+    {
+      "ticker": "DAN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://dana.mediaroom.com/index.php?mobile=No&s=26450",
+      "citation_refs": [
+        "turn222search12"
+      ],
+      "status": "returned",
+      "response": "Issuer archive shows Oct 7 results-date notice as latest; Oct 16 SEC form 425 result is merger communication but search/open did not establish an in-window company publication independently."
+    },
+    {
+      "ticker": "DGXX",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Digi Power X Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn210search11"
+      ],
+      "status": "returned",
+      "response": "Issuer release surfaced Oct 13 financing commitment/update, before the window; second route shows no later in-window news."
+    },
+    {
+      "ticker": "DGXX",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Digi Power X Inc\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn210search16"
+      ],
+      "status": "returned",
+      "response": "Issuer release surfaced Oct 13 financing commitment/update, before the window; second route shows no later in-window news."
+    },
+    {
+      "ticker": "DGXX",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://newsfilter.io/ticker/DGXX",
+      "citation_refs": [
+        "turn222search15"
+      ],
+      "status": "returned",
+      "response": "Issuer release surfaced Oct 13 financing commitment/update, before the window; second route shows no later in-window news."
+    },
+    {
+      "ticker": "DGXX",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://newsfilter.io/ticker/DGXX",
+      "citation_refs": [
+        "turn222search23"
+      ],
+      "status": "returned",
+      "response": "Issuer release surfaced Oct 13 financing commitment/update, before the window; second route shows no later in-window news."
+    },
+    {
+      "ticker": "DOLE",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Dole plc\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn210search8"
+      ],
+      "status": "returned",
+      "response": "Business Wire company release dated Oct 19 says Dole will announce Q3 financial results Nov 9 before market open and host webcast at 8:00 a.m. ET."
+    },
+    {
+      "ticker": "DOLE",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Dole plc\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn222search32"
+      ],
+      "status": "returned",
+      "response": "Business Wire company release dated Oct 19 says Dole will announce Q3 financial results Nov 9 before market open and host webcast at 8:00 a.m. ET."
+    },
+    {
+      "ticker": "DOLE",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://www.businesswire.com/news/home/20261019416840/en/Dole-plc-Schedules-Third-Quarter-2026-Financial-Results-Release",
+      "citation_refs": [
+        "turn229search0"
+      ],
+      "status": "eligible",
+      "response": "Business Wire company release dated Oct 19 says Dole will announce Q3 financial results Nov 9 before market open and host webcast at 8:00 a.m. ET."
+    },
+    {
+      "ticker": "DY",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Dycom Industries, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [
+        "turn210search5"
+      ],
+      "status": "returned",
+      "response": "Issuer news archive and press-feed results show Aug 26 Q2 results and earlier; no in-window item surfaced."
+    },
+    {
+      "ticker": "DY",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Dycom Industries\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [
+        "turn210search30"
+      ],
+      "status": "returned",
+      "response": "Issuer news archive and press-feed results show Aug 26 Q2 results and earlier; no in-window item surfaced."
+    },
+    {
+      "ticker": "DY",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://ir.dycomind.com/news",
+      "citation_refs": [
+        "turn222search6"
+      ],
+      "status": "returned",
+      "response": "Issuer news archive and press-feed results show Aug 26 Q2 results and earlier; no in-window item surfaced."
+    },
+    {
+      "ticker": "DY",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "search_result",
+      "url": "https://ir.dycomind.com/news",
+      "citation_refs": [
+        "turn222search25"
+      ],
+      "status": "returned",
+      "response": "Issuer news archive and press-feed results show Aug 26 Q2 results and earlier; no in-window item surfaced."
+    }
+  ],
+  "raw_errors": [
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://ir.abivax.com/news-releases/news-release-details/abivax-presents-business-updates-and-first-half-2026-financial/",
+      "error": "403 Forbidden",
+      "checked_at_utc": "2026-10-21T04:30:15Z"
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://investors.capsovision.com/news-releases/news-release-details/capsovision-present-20th-annual-ld-micro-main-event",
+      "error": "403 Forbidden",
+      "checked_at_utc": "2026-10-21T04:30:15Z"
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://ir.biohaven.com/node/11861/html",
+      "error": "403 Forbidden",
+      "checked_at_utc": "2026-10-21T04:30:15Z"
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/dole-plc-schedules-third-quarter-100000176.html",
+      "error": "429 Too Many Requests",
+      "checked_at_utc": "2026-10-21T04:30:15Z"
+    }
+  ]
+}
