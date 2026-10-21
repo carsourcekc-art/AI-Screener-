@@ -1,0 +1,758 @@
+{
+  "run_id": "39392576802",
+  "shard_id": "earnings-repair-1",
+  "model": "gpt-6-luna low",
+  "revision": 1,
+  "checked_at_utc": "2026-10-21T07:19:13Z",
+  "attempts": [
+    {
+      "ticker": "ENGS",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:13Z",
+      "queries": [
+        "\"Energys Group Limited\" Q3 2026 earnings results date investor relations",
+        "Energys Group Limited next financial results/earnings call date Q3 2026"
+      ],
+      "source_checks": [
+        {
+          "tool": "system2_search_query",
+          "query": "\"Energys Group Limited\" Q3 2026 earnings results date investor relations",
+          "citation_refs": [
+            "turn530search12"
+          ],
+          "status": "returned",
+          "response": "Company-specific targeted earnings-date search returned issuer/market results for review."
+        },
+        {
+          "tool": "system2_search_query",
+          "query": "Energys Group Limited next financial results/earnings call date Q3 2026",
+          "citation_refs": [
+            "turn538search31"
+          ],
+          "status": "returned",
+          "response": "Distinct alternate targeted query completed; reviewed for issuer confirmation."
+        },
+        {
+          "tool": "open",
+          "url": "https://ir.energysgroup.com/financials/sec-filings",
+          "citation_refs": [
+            "turn554view6"
+          ],
+          "status": "no_data",
+          "response": "Issuer IR/filings route returned filings but no scheduled next results date; search dates were third-party estimates only."
+        }
+      ],
+      "reason": "Issuer IR/filings route returned filings but no scheduled next results date; search dates were third-party estimates only."
+    },
+    {
+      "ticker": "PSNY",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:19:13Z",
+      "queries": [
+        "\"Polestar Automotive Holding UK PLC\" Q3 2026 results date earnings call investor relations",
+        "Polestar PSNY Q3 2026 November 5 results release"
+      ],
+      "source_checks": [
+        {
+          "tool": "system2_search_query",
+          "query": "\"Polestar Automotive Holding UK PLC\" Q3 2026 results date earnings call investor relations",
+          "citation_refs": [
+            "turn530search2"
+          ],
+          "status": "returned",
+          "response": "Company-specific targeted earnings-date search returned issuer/market results for review."
+        },
+        {
+          "tool": "system2_search_query",
+          "query": "Polestar PSNY Q3 2026 November 5 results release",
+          "citation_refs": [
+            "turn538search6"
+          ],
+          "status": "returned",
+          "response": "Distinct alternate targeted query completed; reviewed for issuer confirmation."
+        },
+        {
+          "tool": "open",
+          "url": "https://www.sec.gov/Archives/edgar/data/1884082/000188408226000013/psny-20260630_d2.htm",
+          "citation_refs": [
+            "turn571view0"
+          ],
+          "status": "eligible",
+          "response": "Polestar release says preliminary Q3 financial and operational results will be announced November 5, 2026; accompanying audio call is scheduled. SEC Form 6-K identifies the attached press release as dated September 3, 2026."
+        }
+      ],
+      "items": [
+        {
+          "kind": "earnings_date",
+          "field": "Earnings Date",
+          "value": "2026-11-05",
+          "confirmation": "issuer_confirmed",
+          "event_basis": "results_release",
+          "source_kind": "sec",
+          "url": "https://www.sec.gov/Archives/edgar/data/1884082/000188408226000013/psny-20260630_d2.htm",
+          "issuer_evidence": "Polestar release says preliminary Q3 financial and operational results will be announced November 5, 2026; accompanying audio call is scheduled.",
+          "publication_evidence": "SEC Form 6-K identifies the attached press release as dated September 3, 2026.",
+          "publication_precision": "date",
+          "published_date": "2026-09-03",
+          "reviewed": true,
+          "reviewed_by": "gpt-6-luna low; actual issuer/source review for earnings repair",
+          "checked_at_utc": "2026-10-21T07:19:13Z"
+        }
+      ]
+    },
+    {
+      "ticker": "RNA",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:13Z",
+      "queries": [
+        "\"Atrium Therapeutics, Inc.\" Q3 2026 earnings results date investor relations",
+        "Atrium Therapeutics RNA next financial results or earnings call Q3 2026"
+      ],
+      "source_checks": [
+        {
+          "tool": "system2_search_query",
+          "query": "\"Atrium Therapeutics, Inc.\" Q3 2026 earnings results date investor relations",
+          "citation_refs": [
+            "turn530search1"
+          ],
+          "status": "returned",
+          "response": "Company-specific targeted earnings-date search returned issuer/market results for review."
+        },
+        {
+          "tool": "system2_search_query",
+          "query": "Atrium Therapeutics RNA next financial results or earnings call Q3 2026",
+          "citation_refs": [
+            "turn538search17"
+          ],
+          "status": "returned",
+          "response": "Distinct alternate targeted query completed; reviewed for issuer confirmation."
+        },
+        {
+          "tool": "open",
+          "url": "https://www.sec.gov/Archives/edgar/data/1979049/000095017026126512/rna-20260630.htm",
+          "citation_refs": [
+            "turn554view7"
+          ],
+          "status": "no_data",
+          "response": "Issuer SEC quarterly filing was opened; it contains no subsequent results-release date. Bounded company-specific searches did not find an issuer schedule."
+        }
+      ],
+      "reason": "Issuer SEC quarterly filing was opened; it contains no subsequent results-release date. Bounded company-specific searches did not find an issuer schedule."
+    },
+    {
+      "ticker": "RVII",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:13Z",
+      "queries": [
+        "\"Robinhood Ventures Fund II\" Q3 2026 earnings results date investor relations",
+        "Robinhood Ventures Fund II next Q3 2026 quarterly results announcement"
+      ],
+      "source_checks": [
+        {
+          "tool": "system2_search_query",
+          "query": "\"Robinhood Ventures Fund II\" Q3 2026 earnings results date investor relations",
+          "citation_refs": [
+            "turn530search0"
+          ],
+          "status": "returned",
+          "response": "Company-specific targeted earnings-date search returned issuer/market results for review."
+        },
+        {
+          "tool": "system2_search_query",
+          "query": "Robinhood Ventures Fund II next Q3 2026 quarterly results announcement",
+          "citation_refs": [
+            "turn538search0"
+          ],
+          "status": "returned",
+          "response": "Distinct alternate targeted query completed; reviewed for issuer confirmation."
+        },
+        {
+          "tool": "open",
+          "url": "https://www.sec.gov/Archives/edgar/data/2035479/000110465926095456/rvi-20260630x10q.htm",
+          "citation_refs": [
+            "turn554view8"
+          ],
+          "status": "no_data",
+          "response": "Issuer SEC Q2 filing was opened; no subsequent quarterly results date was scheduled. No issuer confirmation in bounded searches."
+        }
+      ],
+      "reason": "Issuer SEC Q2 filing was opened; no subsequent quarterly results date was scheduled. No issuer confirmation in bounded searches."
+    },
+    {
+      "ticker": "SCM",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:13Z",
+      "queries": [
+        "\"Stellus Capital Investment Corp\" Q3 2026 results date earnings call",
+        "Stellus Capital Investment Corp Q3 2026 earnings date issuer events"
+      ],
+      "source_checks": [
+        {
+          "tool": "system2_search_query",
+          "query": "\"Stellus Capital Investment Corp\" Q3 2026 results date earnings call",
+          "citation_refs": [
+            "turn531search0"
+          ],
+          "status": "returned",
+          "response": "Company-specific targeted earnings-date search returned issuer/market results for review."
+        },
+        {
+          "tool": "system2_search_query",
+          "query": "Stellus Capital Investment Corp Q3 2026 earnings date issuer events",
+          "citation_refs": [
+            "turn542search0"
+          ],
+          "status": "returned",
+          "response": "Distinct alternate targeted query completed; reviewed for issuer confirmation."
+        },
+        {
+          "tool": "open",
+          "url": "https://www.stelluscapital.com/investor-relations/events-and-presentations/",
+          "citation_refs": [
+            "turn554view9"
+          ],
+          "status": "no_data",
+          "response": "Issuer event archive was opened and showed no scheduled upcoming Q3 announcement; search surfaced third-party estimate only."
+        }
+      ],
+      "reason": "Issuer event archive was opened and showed no scheduled upcoming Q3 announcement; search surfaced third-party estimate only."
+    },
+    {
+      "ticker": "SPB",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:13Z",
+      "queries": [
+        "\"Spectrum Brands Holdings, Inc.\" Q4 FY2026 results date",
+        "Spectrum Brands Q4 2026 results announcement issuer events"
+      ],
+      "source_checks": [
+        {
+          "tool": "system2_search_query",
+          "query": "\"Spectrum Brands Holdings, Inc.\" Q4 FY2026 results date",
+          "citation_refs": [
+            "turn531search1"
+          ],
+          "status": "returned",
+          "response": "Company-specific targeted earnings-date search returned issuer/market results for review."
+        },
+        {
+          "tool": "system2_search_query",
+          "query": "Spectrum Brands Q4 2026 results announcement issuer events",
+          "citation_refs": [
+            "turn542search6"
+          ],
+          "status": "returned",
+          "response": "Distinct alternate targeted query completed; reviewed for issuer confirmation."
+        },
+        {
+          "tool": "open",
+          "url": "https://ir.spectrumbrands.com/events-and-presentations",
+          "citation_refs": [
+            "turn554view10"
+          ],
+          "status": "no_data",
+          "response": "Issuer event calendar explicitly showed no upcoming events; no company Q4 FY2026 release schedule surfaced."
+        }
+      ],
+      "reason": "Issuer event calendar explicitly showed no upcoming events; no company Q4 FY2026 release schedule surfaced."
+    },
+    {
+      "ticker": "STRA",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:19:13Z",
+      "queries": [
+        "\"Strategic Education, Inc.\" Q3 2026 results date",
+        "Strategic Education Inc Q3 2026 results call November 5"
+      ],
+      "source_checks": [
+        {
+          "tool": "system2_search_query",
+          "query": "\"Strategic Education, Inc.\" Q3 2026 results date",
+          "citation_refs": [
+            "turn531search9"
+          ],
+          "status": "returned",
+          "response": "Company-specific targeted earnings-date search returned issuer/market results for review."
+        },
+        {
+          "tool": "system2_search_query",
+          "query": "Strategic Education Inc Q3 2026 results call November 5",
+          "citation_refs": [
+            "turn542search2"
+          ],
+          "status": "returned",
+          "response": "Distinct alternate targeted query completed; reviewed for issuer confirmation."
+        },
+        {
+          "tool": "open",
+          "url": "https://www.nasdaq.com/press-release/strategic-education-inc-schedules-third-quarter-2026-results-conference-call-2026-09",
+          "citation_refs": [
+            "turn574view0"
+          ],
+          "status": "eligible",
+          "response": "Strategic Education says it will issue Q3 results before market open November 5, 2026, with conference call at 10:00 a.m. ET. Nasdaq Business Wire page states Published Sep 30, 2026 4:05pm EDT and identifies Strategic Education as source."
+        }
+      ],
+      "items": [
+        {
+          "kind": "earnings_date",
+          "field": "Earnings Date",
+          "value": "2026-11-05",
+          "confirmation": "issuer_confirmed",
+          "event_basis": "results_release",
+          "source_kind": "issuer_wire",
+          "url": "https://www.nasdaq.com/press-release/strategic-education-inc-schedules-third-quarter-2026-results-conference-call-2026-09",
+          "issuer_evidence": "Strategic Education says it will issue Q3 results before market open November 5, 2026, with conference call at 10:00 a.m. ET.",
+          "publication_evidence": "Nasdaq Business Wire page states Published Sep 30, 2026 4:05pm EDT and identifies Strategic Education as source.",
+          "publication_precision": "timestamp",
+          "published_at": "2026-09-30T16:05:00-04:00",
+          "reviewed": true,
+          "reviewed_by": "gpt-6-luna low; actual issuer/source review for earnings repair",
+          "checked_at_utc": "2026-10-21T07:19:13Z"
+        }
+      ]
+    },
+    {
+      "ticker": "SWMR",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:13Z",
+      "queries": [
+        "\"Swarmer, Inc\" Q3 2026 earnings results date",
+        "Swarmer Inc next earnings call Q3 2026 issuer"
+      ],
+      "source_checks": [
+        {
+          "tool": "system2_search_query",
+          "query": "\"Swarmer, Inc\" Q3 2026 earnings results date",
+          "citation_refs": [
+            "turn531search7"
+          ],
+          "status": "returned",
+          "response": "Company-specific targeted earnings-date search returned issuer/market results for review."
+        },
+        {
+          "tool": "system2_search_query",
+          "query": "Swarmer Inc next earnings call Q3 2026 issuer",
+          "citation_refs": [
+            "turn542search11"
+          ],
+          "status": "returned",
+          "response": "Distinct alternate targeted query completed; reviewed for issuer confirmation."
+        },
+        {
+          "tool": "open",
+          "url": "https://ir.swarmerinc.com/news-events/press-releases",
+          "citation_refs": [
+            "turn554view11"
+          ],
+          "status": "no_data",
+          "response": "Issuer archive showed Q2 results/call only; no Q3 results date was scheduled in the reviewed material."
+        }
+      ],
+      "reason": "Issuer archive showed Q2 results/call only; no Q3 results date was scheduled in the reviewed material."
+    },
+    {
+      "ticker": "TDOC",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:19:13Z",
+      "queries": [
+        "\"Teladoc Health, Inc.\" Q3 2026 earnings date issuer",
+        "Teladoc Health Q3 2026 Oct 28 results release issuer"
+      ],
+      "source_checks": [
+        {
+          "tool": "system2_search_query",
+          "query": "\"Teladoc Health, Inc.\" Q3 2026 earnings date issuer",
+          "citation_refs": [
+            "turn552search3"
+          ],
+          "status": "returned",
+          "response": "Company-specific targeted earnings-date search returned issuer/market results for review."
+        },
+        {
+          "tool": "system2_search_query",
+          "query": "Teladoc Health Q3 2026 Oct 28 results release issuer",
+          "citation_refs": [
+            "turn552search12"
+          ],
+          "status": "returned",
+          "response": "Distinct alternate targeted query completed; reviewed for issuer confirmation."
+        },
+        {
+          "tool": "open",
+          "url": "https://ir.teladoc.com/news-and-events/investor-news/press-release-details/2026/Teladoc-Health-to-Announce-Third-Quarter-2026-Financial-Results/default.aspx",
+          "citation_refs": [
+            "turn574view1"
+          ],
+          "status": "eligible",
+          "response": "Teladoc says Q3 results will be released after market close October 28, 2026; call at 5:00 p.m. ET. Issuer press release is dated October 14, 2026."
+        }
+      ],
+      "items": [
+        {
+          "kind": "earnings_date",
+          "field": "Earnings Date",
+          "value": "2026-10-28",
+          "confirmation": "issuer_confirmed",
+          "event_basis": "results_release",
+          "source_kind": "issuer",
+          "url": "https://ir.teladoc.com/news-and-events/investor-news/press-release-details/2026/Teladoc-Health-to-Announce-Third-Quarter-2026-Financial-Results/default.aspx",
+          "issuer_evidence": "Teladoc says Q3 results will be released after market close October 28, 2026; call at 5:00 p.m. ET.",
+          "publication_evidence": "Issuer press release is dated October 14, 2026.",
+          "publication_precision": "date",
+          "published_date": "2026-10-14",
+          "reviewed": true,
+          "reviewed_by": "gpt-6-luna low; actual issuer/source review for earnings repair",
+          "checked_at_utc": "2026-10-21T07:19:13Z"
+        }
+      ]
+    },
+    {
+      "ticker": "TNL",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:19:13Z",
+      "queries": [
+        "\"Travel & Leisure Co.\" Q3 2026 results date",
+        "Travel + Leisure Co Q3 2026 Oct 27 results issuer release"
+      ],
+      "source_checks": [
+        {
+          "tool": "system2_search_query",
+          "query": "\"Travel & Leisure Co.\" Q3 2026 results date",
+          "citation_refs": [
+            "turn552search0"
+          ],
+          "status": "returned",
+          "response": "Company-specific targeted earnings-date search returned issuer/market results for review."
+        },
+        {
+          "tool": "system2_search_query",
+          "query": "Travel + Leisure Co Q3 2026 Oct 27 results issuer release",
+          "citation_refs": [
+            "turn552search13"
+          ],
+          "status": "returned",
+          "response": "Distinct alternate targeted query completed; reviewed for issuer confirmation."
+        },
+        {
+          "tool": "open",
+          "url": "https://investor.travelandleisureco.com/news-events/press-releases/detail/982/travel-leisure-co-to-report-third-quarter-2026-financial-results-on-october-27-2026",
+          "citation_refs": [
+            "turn571view1"
+          ],
+          "status": "eligible",
+          "response": "Travel + Leisure says Q3 results will be released before market open October 27, 2026, followed by call at 8:30 a.m. EDT. Issuer archive lists announcement on September 30, 2026; Nasdaq-distributed company release gives publication Sep 30, 2026 4:30pm EDT."
+        }
+      ],
+      "items": [
+        {
+          "kind": "earnings_date",
+          "field": "Earnings Date",
+          "value": "2026-10-27",
+          "confirmation": "issuer_confirmed",
+          "event_basis": "results_release",
+          "source_kind": "issuer",
+          "url": "https://investor.travelandleisureco.com/news-events/press-releases/detail/982/travel-leisure-co-to-report-third-quarter-2026-financial-results-on-october-27-2026",
+          "issuer_evidence": "Travel + Leisure says Q3 results will be released before market open October 27, 2026, followed by call at 8:30 a.m. EDT.",
+          "publication_evidence": "Issuer archive lists announcement on September 30, 2026; Nasdaq-distributed company release gives publication Sep 30, 2026 4:30pm EDT.",
+          "publication_precision": "timestamp",
+          "published_at": "2026-09-30T16:30:00-04:00",
+          "reviewed": true,
+          "reviewed_by": "gpt-6-luna low; actual issuer/source review for earnings repair",
+          "checked_at_utc": "2026-10-21T07:19:13Z"
+        }
+      ]
+    },
+    {
+      "ticker": "TWFG",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:13Z",
+      "queries": [
+        "\"TWFG, Inc.\" Q3 2026 earnings date issuer",
+        "TWFG Inc next quarterly earnings announcement 2026 issuer"
+      ],
+      "source_checks": [
+        {
+          "tool": "system2_search_query",
+          "query": "\"TWFG, Inc.\" Q3 2026 earnings date issuer",
+          "citation_refs": [
+            "turn546search5"
+          ],
+          "status": "returned",
+          "response": "Company-specific targeted earnings-date search returned issuer/market results for review."
+        },
+        {
+          "tool": "system2_search_query",
+          "query": "TWFG Inc next quarterly earnings announcement 2026 issuer",
+          "citation_refs": [
+            "turn546search7"
+          ],
+          "status": "returned",
+          "response": "Distinct alternate targeted query completed; reviewed for issuer confirmation."
+        },
+        {
+          "tool": "open",
+          "url": "https://ir.twfg.com/news-events/",
+          "citation_refs": [
+            "turn554view12"
+          ],
+          "status": "no_data",
+          "response": "Issuer events/press releases page showed Q2 Aug 5 and older items only; third-party estimates lacked issuer confirmation."
+        }
+      ],
+      "reason": "Issuer events/press releases page showed Q2 Aug 5 and older items only; third-party estimates lacked issuer confirmation."
+    },
+    {
+      "ticker": "UPBD",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:19:13Z",
+      "queries": [
+        "\"UPBOUND GROUP, INC.\" Q3 2026 earnings date",
+        "Upbound Group Q3 2026 Oct 29 results issuer release"
+      ],
+      "source_checks": [
+        {
+          "tool": "system2_search_query",
+          "query": "\"UPBOUND GROUP, INC.\" Q3 2026 earnings date",
+          "citation_refs": [
+            "turn532search6"
+          ],
+          "status": "returned",
+          "response": "Company-specific targeted earnings-date search returned issuer/market results for review."
+        },
+        {
+          "tool": "system2_search_query",
+          "query": "Upbound Group Q3 2026 Oct 29 results issuer release",
+          "citation_refs": [
+            "turn552search4"
+          ],
+          "status": "returned",
+          "response": "Distinct alternate targeted query completed; reviewed for issuer confirmation."
+        },
+        {
+          "tool": "open",
+          "url": "https://investor.upbound.com/news-releases/news-release-details/upbound-group-inc-announces-timing-third-quarter-2026-financial",
+          "citation_refs": [
+            "turn554view4"
+          ],
+          "status": "eligible",
+          "response": "Upbound says Q3 results will be issued before market open October 29, 2026, with conference call at 9:00 a.m. ET. Issuer release dateline is October 13, 2026."
+        }
+      ],
+      "items": [
+        {
+          "kind": "earnings_date",
+          "field": "Earnings Date",
+          "value": "2026-10-29",
+          "confirmation": "issuer_confirmed",
+          "event_basis": "results_release",
+          "source_kind": "issuer",
+          "url": "https://investor.upbound.com/news-releases/news-release-details/upbound-group-inc-announces-timing-third-quarter-2026-financial",
+          "issuer_evidence": "Upbound says Q3 results will be issued before market open October 29, 2026, with conference call at 9:00 a.m. ET.",
+          "publication_evidence": "Issuer release dateline is October 13, 2026.",
+          "publication_precision": "date",
+          "published_date": "2026-10-13",
+          "reviewed": true,
+          "reviewed_by": "gpt-6-luna low; actual issuer/source review for earnings repair",
+          "checked_at_utc": "2026-10-21T07:19:13Z"
+        }
+      ]
+    },
+    {
+      "ticker": "VEL",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:13Z",
+      "queries": [
+        "\"Velocity Financial, Inc.\" Q3 2026 earnings date issuer",
+        "Velocity Financial next earnings call Q3 2026 issuer events"
+      ],
+      "source_checks": [
+        {
+          "tool": "system2_search_query",
+          "query": "\"Velocity Financial, Inc.\" Q3 2026 earnings date issuer",
+          "citation_refs": [
+            "turn534search27"
+          ],
+          "status": "returned",
+          "response": "Company-specific targeted earnings-date search returned issuer/market results for review."
+        },
+        {
+          "tool": "system2_search_query",
+          "query": "Velocity Financial next earnings call Q3 2026 issuer events",
+          "citation_refs": [
+            "turn552search35"
+          ],
+          "status": "returned",
+          "response": "Distinct alternate targeted query completed; reviewed for issuer confirmation."
+        },
+        {
+          "tool": "open",
+          "url": "https://ir.velocityfinancial.com/events-and-presentations",
+          "citation_refs": [
+            "turn554view13"
+          ],
+          "status": "no_data",
+          "response": "Issuer events page showed Q2 Aug 5 and older items; next date appeared only as an external estimate."
+        }
+      ],
+      "reason": "Issuer events page showed Q2 Aug 5 and older items; next date appeared only as an external estimate."
+    },
+    {
+      "ticker": "VOYA",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:19:13Z",
+      "queries": [
+        "\"Voya Financial, Inc.\" Q3 2026 results date issuer",
+        "Voya Financial Q3 2026 November 2 results announcement issuer"
+      ],
+      "source_checks": [
+        {
+          "tool": "system2_search_query",
+          "query": "\"Voya Financial, Inc.\" Q3 2026 results date issuer",
+          "citation_refs": [
+            "turn534search1"
+          ],
+          "status": "returned",
+          "response": "Company-specific targeted earnings-date search returned issuer/market results for review."
+        },
+        {
+          "tool": "system2_search_query",
+          "query": "Voya Financial Q3 2026 November 2 results announcement issuer",
+          "citation_refs": [
+            "turn549search0"
+          ],
+          "status": "returned",
+          "response": "Distinct alternate targeted query completed; reviewed for issuer confirmation."
+        },
+        {
+          "tool": "open",
+          "url": "https://investors.voya.com/news/news-details/2026/Voya-Financial-schedules-announcement-of-third-quarter-2026-results/default.aspx",
+          "citation_refs": [
+            "turn554view5"
+          ],
+          "status": "eligible",
+          "response": "Voya says it will announce Q3 results after market close November 2, 2026; call is scheduled November 3 at 10 a.m. ET. Issuer release dated October 1, 2026."
+        }
+      ],
+      "items": [
+        {
+          "kind": "earnings_date",
+          "field": "Earnings Date",
+          "value": "2026-11-02",
+          "confirmation": "issuer_confirmed",
+          "event_basis": "results_release",
+          "source_kind": "issuer",
+          "url": "https://investors.voya.com/news/news-details/2026/Voya-Financial-schedules-announcement-of-third-quarter-2026-results/default.aspx",
+          "issuer_evidence": "Voya says it will announce Q3 results after market close November 2, 2026; call is scheduled November 3 at 10 a.m. ET.",
+          "publication_evidence": "Issuer release dated October 1, 2026.",
+          "publication_precision": "date",
+          "published_date": "2026-10-01",
+          "reviewed": true,
+          "reviewed_by": "gpt-6-luna low; actual issuer/source review for earnings repair",
+          "checked_at_utc": "2026-10-21T07:19:13Z"
+        }
+      ]
+    },
+    {
+      "ticker": "WABC",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:13Z",
+      "queries": [
+        "\"WESTAMERICA BANCORPORATION\" Q3 2026 earnings announcement date",
+        "Westamerica Bancorporation next quarterly earnings release 2026 issuer"
+      ],
+      "source_checks": [
+        {
+          "tool": "system2_search_query",
+          "query": "\"WESTAMERICA BANCORPORATION\" Q3 2026 earnings announcement date",
+          "citation_refs": [
+            "turn534search18"
+          ],
+          "status": "returned",
+          "response": "Company-specific targeted earnings-date search returned issuer/market results for review."
+        },
+        {
+          "tool": "system2_search_query",
+          "query": "Westamerica Bancorporation next quarterly earnings release 2026 issuer",
+          "citation_refs": [
+            "turn549search13"
+          ],
+          "status": "returned",
+          "response": "Distinct alternate targeted query completed; reviewed for issuer confirmation."
+        },
+        {
+          "tool": "open",
+          "url": "https://investor.westamerica.com/news-events/press-releases",
+          "citation_refs": [
+            "turn554view14"
+          ],
+          "status": "no_data",
+          "response": "Issuer release archive showed Q3 results already reported Oct 15 and no next post-cutoff date announcement."
+        }
+      ],
+      "reason": "Issuer release archive showed Q3 results already reported Oct 15 and no next post-cutoff date announcement."
+    },
+    {
+      "ticker": "WLK",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:13Z",
+      "queries": [
+        "\"WESTLAKE CORP\" Q3 2026 earnings date issuer",
+        "Westlake Corporation next earnings call Q3 2026 issuer events"
+      ],
+      "source_checks": [
+        {
+          "tool": "system2_search_query",
+          "query": "\"WESTLAKE CORP\" Q3 2026 earnings date issuer",
+          "citation_refs": [
+            "turn534search6"
+          ],
+          "status": "returned",
+          "response": "Company-specific targeted earnings-date search returned issuer/market results for review."
+        },
+        {
+          "tool": "system2_search_query",
+          "query": "Westlake Corporation next earnings call Q3 2026 issuer events",
+          "citation_refs": [
+            "turn549search27"
+          ],
+          "status": "returned",
+          "response": "Distinct alternate targeted query completed; reviewed for issuer confirmation."
+        },
+        {
+          "tool": "open",
+          "url": "https://ir.westlake.com/events-and-presentations",
+          "citation_refs": [
+            "turn554view15"
+          ],
+          "status": "no_data",
+          "response": "Issuer events archive had no future Q3 date; external estimate was not issuer-confirmed."
+        }
+      ],
+      "reason": "Issuer events archive had no future Q3 date; external estimate was not issuer-confirmed."
+    }
+  ],
+  "counts": {
+    "checked": 16,
+    "verified": 6,
+    "checked_no_relevant_result": 10,
+    "source_error": 0,
+    "items": 6
+  }
+}
