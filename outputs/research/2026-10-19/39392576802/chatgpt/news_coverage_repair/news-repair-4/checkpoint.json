@@ -2,8 +2,8 @@
   "run_id": "39392576802",
   "shard_id": "news-repair-4",
   "model": "gpt-6-luna low",
-  "revision": "cumulative first 60 of 77 assigned rows; exact news window Oct 15 2026 23:59:59 ET through Oct 19 2026 23:59:59 ET",
-  "checked_at_utc": "2026-10-21T04:37:29Z",
+  "revision": "cumulative 77 of 77 assigned rows; exact news window Oct 15 2026 23:59:59 ET through Oct 19 2026 23:59:59 ET",
+  "checked_at_utc": "2026-10-21T04:43:01Z",
   "attempts": [
     {
       "ticker": "ABG",
@@ -825,6 +825,250 @@
         "https://robinhood.com/newsroom/rvii-yc-s26/"
       ],
       "reason": "Issuer article is undated in the opened page; a separate search result reports the $15.75m YC investment announcement on October 1, before window. No eligible in-window fund news verified."
+    },
+    {
+      "ticker": "SAFE",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "Safehold Inc SAFE news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "Safehold Inc. SAFE latest news press release October 16 17 18 19 2026"
+      ],
+      "sources_checked": [
+        [
+          "https://safeholdinc.gcs-web.com/news-releases"
+        ]
+      ],
+      "reason": "Issuer archive shows its latest release dated September 15, 2026; October 15 was the dividend payment date, not a publication date. Bounded company-specific search and a distinct second search route found no independently verified eligible news item; this is not an exhaustive no-news claim."
+    },
+    {
+      "ticker": "SDRL",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "Seadrill Limited SDRL news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "Seadrill Limited SDRL company announcement October 16 17 18 19 2026"
+      ],
+      "sources_checked": [
+        [
+          "https://www.seadrill.com/news-test/"
+        ]
+      ],
+      "reason": "Issuer press-release endpoint data showed latest release October 12, 2026, an earnings-call schedule; opened legacy news-test page rendered navigation only. Bounded company-specific search and a distinct second search route found no independently verified eligible news item; this is not an exhaustive no-news claim."
+    },
+    {
+      "ticker": "SI",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "Shoulder Innovations SI company news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "Shoulder Innovations Inc SI company news releases October 16 17 18 19 2026"
+      ],
+      "sources_checked": [
+        [
+          "https://ir.shoulderinnovations.com/news-events/news-releases/detail/54/shoulder-innovations-to-report-third-quarter-2026-financial-results-on-november-5-2026"
+        ]
+      ],
+      "reason": "Original issuer release published October 15, 2026 at 4:05 PM EDT, before the window start at 11:59:59 PM EDT. Bounded company-specific search and a distinct second search route found no independently verified eligible news item; this is not an exhaustive no-news claim."
+    },
+    {
+      "ticker": "SKYH",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "Sky Harbour Group SKYH news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "Sky Harbour Group Corp SKYH company announcement October 16 17 18 19 2026"
+      ],
+      "sources_checked": [
+        [
+          "https://ir.skyharbour.group/news/default.aspx"
+        ]
+      ],
+      "reason": "Issuer news archive returned no readable release listings in opened IR page; search results point to August 12, 2026 as latest results release. Bounded company-specific search and a distinct second search route found no independently verified eligible news item; this is not an exhaustive no-news claim."
+    },
+    {
+      "ticker": "SOUN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "SoundHound AI October 16 2026 news OR press release",
+        "SoundHound AI SOUN announcement news 16 October 2026 press release"
+      ],
+      "sources_checked": [],
+      "reason": "Search routes and issuer newsroom results show latest relevant announcements dated October 8; no qualifying Oct 16–19 item verified. Bounded company-specific search and a distinct second search route found no independently verified eligible news item; this is not an exhaustive no-news claim."
+    },
+    {
+      "ticker": "SRTA",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "Strata Critical Medical October 16 2026 news press release",
+        "Strata Critical Medical SRTA press release October 16 2026 company news"
+      ],
+      "sources_checked": [
+        [
+          "https://ir.stratacritical.com/"
+        ]
+      ],
+      "reason": "Issuer IR page lists latest news September 8, 2026; latest results release Aug 4; no in-window item verified. Bounded company-specific search and a distinct second search route found no independently verified eligible news item; this is not an exhaustive no-news claim."
+    },
+    {
+      "ticker": "SUPX",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "SuperX AI Technology October 16 2026 OR October 17 OR October 18 OR October 19 news",
+        "SuperX AI Technology SUPX press release October 16 2026 news October 17 October 19"
+      ],
+      "sources_checked": [
+        [
+          "https://chartexchange.com/symbol/nasdaq-supx/news/"
+        ]
+      ],
+      "reason": "Issuer news and PR wires show September 28/29 latest announcements; apparent Oct 16 ChartExchange lead was a stale listing for a September release, not an October 16 publication. Bounded company-specific search and a distinct second search route found no independently verified eligible news item; this is not an exhaustive no-news claim."
+    },
+    {
+      "ticker": "TARA",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "Protara Therapeutics October 16 2026 news OR announcement",
+        "Protara Therapeutics TARA announcement news October 16 2026 press release"
+      ],
+      "sources_checked": [],
+      "reason": "Issuer result page shows latest financial/business update August 11; issuer homepage surfaced no in-window item. No qualifying company-specific item verified. Bounded company-specific search and a distinct second search route found no independently verified eligible news item; this is not an exhaustive no-news claim."
+    },
+    {
+      "ticker": "TG",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "Tredegar Corporation TG news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "Tredegar TG latest press release October 16 17 18 19 2026 company"
+      ],
+      "sources_checked": [
+        [
+          "https://tredegarcorp.gcs-web.com/news-releases"
+        ]
+      ],
+      "reason": "Issuer release archive shows latest release September 15, 2026; no qualifying in-window item. Bounded company-specific search and a distinct second search route found no independently verified eligible news item; this is not an exhaustive no-news claim."
+    },
+    {
+      "ticker": "TPG",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "TPG Inc news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "TPG Inc company news release October 16 17 18 19 2026"
+      ],
+      "sources_checked": [],
+      "reason": "Issuer IR archive search results show its Q3 earnings notice dated September 28, 2026; page open returned 403. Second company-specific route surfaced no verifiable in-window issuer/original report. Bounded company-specific search and a distinct second search route found no independently verified eligible news item; this is not an exhaustive no-news claim."
+    },
+    {
+      "ticker": "UFPI",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "UFP Industries UFPI news October 16 2026 company press release",
+        "UFP Industries UFPI October 16 17 18 19 2026 news announcement"
+      ],
+      "sources_checked": [
+        [
+          "https://www.ufpinvestor.com/news-releases/news-release-details/ufp-industries-host-third-quarter-financial-results-conference"
+        ]
+      ],
+      "reason": "Issuer page opened its Q3 call notice dated October 6, 2026; no newer qualifying item verified. Bounded company-specific search and a distinct second search route found no independently verified eligible news item; this is not an exhaustive no-news claim."
+    },
+    {
+      "ticker": "VEL",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "Velocity Financial VEL news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "Velocity Financial VEL October 16 17 18 19 2026 latest press release"
+      ],
+      "sources_checked": [],
+      "reason": "Issuer news search results show latest financial results announcement August 5, 2026; no in-window announcement found through two routes. Bounded company-specific search and a distinct second search route found no independently verified eligible news item; this is not an exhaustive no-news claim."
+    },
+    {
+      "ticker": "VIR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "Vir Biotechnology VIR October 16 2026 company news OR press release",
+        "Vir Biotechnology VIR issuer announcement October 16 17 18 19 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Issuer IR and SEC results show relevant Gilead collaboration announcement October 14, 2026, outside the window. Bounded company-specific search and a distinct second search route found no independently verified eligible news item; this is not an exhaustive no-news claim."
+    },
+    {
+      "ticker": "WEN",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "Wendy's Company WEN October 16 2026 news OR press release OR Oct 17 OR Oct 19",
+        "Wendy's Company WEN press release October 16 17 18 19 2026"
+      ],
+      "sources_checked": [
+        "https://www.irwendys.com/news/news-details/2026/Fresh-Beef-Fresh-Deal-Wendys-Debuts-the-7-99-Daves-Single-Combo-Meal/default.aspx"
+      ],
+      "reason": "Original issuer release dated October 19, 2026 introduces a $7.99 Dave’s Single combo meal."
+    },
+    {
+      "ticker": "WLFC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "Willis Lease Finance WLFC company news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "Willis Lease Finance WLFC issuer news October 16 17 18 19 2026 company announcement"
+      ],
+      "sources_checked": [],
+      "reason": "Issuer newsroom and SEC results show latest release dated September 22, 2026; no qualifying Oct 16–19 item. Bounded company-specific search and a distinct second search route found no independently verified eligible news item; this is not an exhaustive no-news claim."
+    },
+    {
+      "ticker": "WT",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "WisdomTree Inc WT news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "WisdomTree WT company news October 16 2026 Q3 earnings call announcement source"
+      ],
+      "sources_checked": [
+        "https://ir.wisdomtree.com/news-events/press-releases/detail/810/wisdomtree-schedules-earnings-conference-call-for-q3-on"
+      ],
+      "reason": "Original WisdomTree release published October 16, 2026 at 6:00 AM EDT schedules Q3 earnings conference call for Oct 30, within the window."
+    },
+    {
+      "ticker": "ZTR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "queries": [
+        "ZTR Virtus Total Return Fund October 16 2026 OR October 17 OR October 18 OR October 19 news press release",
+        "Virtus Total Return Fund Inc ZTR news release October 2026 monthly distribution October 16 19 2026"
+      ],
+      "sources_checked": [
+        [
+          "https://ir.virtus.com/news/news-details/2026/Virtus-Total-Return-Fund-Inc--Announces-Distributions-d73a34bb0/default.aspx"
+        ]
+      ],
+      "reason": "Issuer/fund release announces October monthly distribution on September 2, 2026, outside window; closed-end fund, no later eligible item surfaced. Bounded company-specific search and a distinct second search route found no independently verified eligible news item; this is not an exhaustive no-news claim."
     }
   ],
   "items": [
@@ -883,6 +1127,34 @@
       "summary": "Phathom announced it would report third-quarter 2026 financial results and provide a business update on October 29, with a conference call scheduled for 8:00 am EDT.",
       "reviewed": true,
       "reviewed_by": "This Luna low conversation opened and reviewed the original issuer release listing and investor page."
+    },
+    {
+      "ticker": "WEN",
+      "kind": "news",
+      "title": "Fresh Beef, Fresh Deal: Wendy's Debuts the $7.99 Dave's Single® Combo Meal",
+      "url": "https://www.irwendys.com/news/news-details/2026/Fresh-Beef-Fresh-Deal-Wendys-Debuts-the-7-99-Daves-Single-Combo-Meal/default.aspx",
+      "source_kind": "issuer",
+      "issuer_evidence": "Original issuer release identifies The Wendy's Company (Nasdaq: WEN).",
+      "publication_evidence": "Issuer IR release is dated October 19, 2026; it says the offer starts that day.",
+      "published_date": "2026-10-19",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "summary": "Wendy's introduced a $7.99 Dave's Single combo meal at participating U.S. restaurants for a limited time.",
+      "reviewed": true,
+      "reviewed_by": "This Luna low conversation opened and reviewed the original issuer release."
+    },
+    {
+      "ticker": "WT",
+      "kind": "news",
+      "title": "WisdomTree Schedules Earnings Conference Call for Q3 on October 30, 2026 at 11:00 a.m. ET",
+      "url": "https://ir.wisdomtree.com/news-events/press-releases/detail/810/wisdomtree-schedules-earnings-conference-call-for-q3-on",
+      "source_kind": "issuer",
+      "issuer_evidence": "Original issuer release identifies WisdomTree, Inc. (NYSE: WT).",
+      "publication_evidence": "Issuer release says “Released October 16, 2026”; the source timestamps publication at 6:00 AM EDT.",
+      "published_at": "2026-10-16T06:00:00-04:00",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "summary": "WisdomTree scheduled its third-quarter results conference call for October 30, 2026 at 11:00 a.m. ET.",
+      "reviewed": true,
+      "reviewed_by": "This Luna low conversation opened and reviewed the original issuer release."
     }
   ],
   "source_checks": [
@@ -2726,6 +2998,682 @@
       "short_factual_response": "Issuer article is undated in the opened page; a separate search result reports the $15.75m YC investment announcement on October 1, before window. No eligible in-window fund news verified.",
       "raw_error": null,
       "checked_at_utc": "2026-10-21T04:37:29Z"
+    },
+    {
+      "ticker": "SAFE",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Safehold Inc SAFE news October 16 2026 OR October 17 OR October 18 OR October 19",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn455search9",
+        "turn455search11",
+        "turn455search26"
+      ],
+      "short_factual_response": "Issuer archive shows its latest release dated September 15, 2026; October 15 was the dividend payment date, not a publication date.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SAFE",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Safehold Inc. SAFE latest news press release October 16 17 18 19 2026",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn471search13",
+        "turn471search22",
+        "turn471search29"
+      ],
+      "short_factual_response": "Issuer archive shows its latest release dated September 15, 2026; October 15 was the dividend payment date, not a publication date.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SAFE",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": null,
+      "url": [
+        "https://safeholdinc.gcs-web.com/news-releases"
+      ],
+      "status": "pageopened; date/findings recorded",
+      "refs": [
+        "turn501view0"
+      ],
+      "short_factual_response": "Issuer archive shows its latest release dated September 15, 2026; October 15 was the dividend payment date, not a publication date.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SDRL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Seadrill Limited SDRL news October 16 2026 OR October 17 OR October 18 OR October 19",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn455search5",
+        "turn455search8",
+        "turn455search16"
+      ],
+      "short_factual_response": "Issuer press-release endpoint data showed latest release October 12, 2026, an earnings-call schedule; opened legacy news-test page rendered navigation only.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SDRL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Seadrill Limited SDRL company announcement October 16 17 18 19 2026",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn471search3",
+        "turn471search6",
+        "turn471search18"
+      ],
+      "short_factual_response": "Issuer press-release endpoint data showed latest release October 12, 2026, an earnings-call schedule; opened legacy news-test page rendered navigation only.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SDRL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": null,
+      "url": [
+        "https://www.seadrill.com/news-test/"
+      ],
+      "status": "pageopened; date/findings recorded",
+      "refs": [
+        "turn501view1"
+      ],
+      "short_factual_response": "Issuer press-release endpoint data showed latest release October 12, 2026, an earnings-call schedule; opened legacy news-test page rendered navigation only.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SI",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Shoulder Innovations SI company news October 16 2026 OR October 17 OR October 18 OR October 19",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn455search0",
+        "turn455search1",
+        "turn455search3"
+      ],
+      "short_factual_response": "Original issuer release published October 15, 2026 at 4:05 PM EDT, before the window start at 11:59:59 PM EDT.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SI",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Shoulder Innovations Inc SI company news releases October 16 17 18 19 2026",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn471search0",
+        "turn471search1",
+        "turn471search4"
+      ],
+      "short_factual_response": "Original issuer release published October 15, 2026 at 4:05 PM EDT, before the window start at 11:59:59 PM EDT.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SI",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": null,
+      "url": [
+        "https://ir.shoulderinnovations.com/news-events/news-releases/detail/54/shoulder-innovations-to-report-third-quarter-2026-financial-results-on-november-5-2026"
+      ],
+      "status": "pageopened; date/findings recorded",
+      "refs": [
+        "turn505view0"
+      ],
+      "short_factual_response": "Original issuer release published October 15, 2026 at 4:05 PM EDT, before the window start at 11:59:59 PM EDT.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SKYH",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Sky Harbour Group SKYH news October 16 2026 OR October 17 OR October 18 OR October 19",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn455search10",
+        "turn455search30"
+      ],
+      "short_factual_response": "Issuer news archive returned no readable release listings in opened IR page; search results point to August 12, 2026 as latest results release.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SKYH",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Sky Harbour Group Corp SKYH company announcement October 16 17 18 19 2026",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn471search5",
+        "turn471search7",
+        "turn471search11"
+      ],
+      "short_factual_response": "Issuer news archive returned no readable release listings in opened IR page; search results point to August 12, 2026 as latest results release.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SKYH",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": null,
+      "url": [
+        "https://ir.skyharbour.group/news/default.aspx"
+      ],
+      "status": "pageopened; date/findings recorded",
+      "refs": [
+        "turn501view2"
+      ],
+      "short_factual_response": "Issuer news archive returned no readable release listings in opened IR page; search results point to August 12, 2026 as latest results release.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SOUN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "SoundHound AI October 16 2026 news OR press release",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn459search5",
+        "turn459search6",
+        "turn459search9"
+      ],
+      "short_factual_response": "Search routes and issuer newsroom results show latest relevant announcements dated October 8; no qualifying Oct 16–19 item verified.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SOUN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "SoundHound AI SOUN announcement news 16 October 2026 press release",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn475search8",
+        "turn475search13",
+        "turn475search32"
+      ],
+      "short_factual_response": "Search routes and issuer newsroom results show latest relevant announcements dated October 8; no qualifying Oct 16–19 item verified.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SRTA",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Strata Critical Medical October 16 2026 news press release",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn459search4",
+        "turn459search8",
+        "turn459search11"
+      ],
+      "short_factual_response": "Issuer IR page lists latest news September 8, 2026; latest results release Aug 4; no in-window item verified.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SRTA",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Strata Critical Medical SRTA press release October 16 2026 company news",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn475search0",
+        "turn475search1",
+        "turn475search5"
+      ],
+      "short_factual_response": "Issuer IR page lists latest news September 8, 2026; latest results release Aug 4; no in-window item verified.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SRTA",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": null,
+      "url": [
+        "https://ir.stratacritical.com/"
+      ],
+      "status": "pageopened; date/findings recorded",
+      "refs": [
+        "turn501view3"
+      ],
+      "short_factual_response": "Issuer IR page lists latest news September 8, 2026; latest results release Aug 4; no in-window item verified.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SUPX",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "SuperX AI Technology October 16 2026 OR October 17 OR October 18 OR October 19 news",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn459search0",
+        "turn459search1",
+        "turn459search7"
+      ],
+      "short_factual_response": "Issuer news and PR wires show September 28/29 latest announcements; apparent Oct 16 ChartExchange lead was a stale listing for a September release, not an October 16 publication.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SUPX",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "SuperX AI Technology SUPX press release October 16 2026 news October 17 October 19",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn475search3",
+        "turn475search10",
+        "turn475search15",
+        "turn475search17"
+      ],
+      "short_factual_response": "Issuer news and PR wires show September 28/29 latest announcements; apparent Oct 16 ChartExchange lead was a stale listing for a September release, not an October 16 publication.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "SUPX",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": null,
+      "url": [
+        "https://chartexchange.com/symbol/nasdaq-supx/news/"
+      ],
+      "status": "searchresults; stale/misleading lead resolved",
+      "refs": [
+        "turn466view0"
+      ],
+      "short_factual_response": "Issuer news and PR wires show September 28/29 latest announcements; apparent Oct 16 ChartExchange lead was a stale listing for a September release, not an October 16 publication.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "TARA",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Protara Therapeutics October 16 2026 news OR announcement",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn459search3",
+        "turn459search20",
+        "turn459search35"
+      ],
+      "short_factual_response": "Issuer result page shows latest financial/business update August 11; issuer homepage surfaced no in-window item. No qualifying company-specific item verified.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "TARA",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Protara Therapeutics TARA announcement news October 16 2026 press release",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn475search6",
+        "turn475search25",
+        "turn475search40"
+      ],
+      "short_factual_response": "Issuer result page shows latest financial/business update August 11; issuer homepage surfaced no in-window item. No qualifying company-specific item verified.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "TG",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Tredegar Corporation TG news October 16 2026 OR October 17 OR October 18 OR October 19",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn461search2",
+        "turn461search9",
+        "turn461search20"
+      ],
+      "short_factual_response": "Issuer release archive shows latest release September 15, 2026; no qualifying in-window item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "TG",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Tredegar TG latest press release October 16 17 18 19 2026 company",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn479search0",
+        "turn479search1",
+        "turn479search6"
+      ],
+      "short_factual_response": "Issuer release archive shows latest release September 15, 2026; no qualifying in-window item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "TG",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": null,
+      "url": [
+        "https://tredegarcorp.gcs-web.com/news-releases"
+      ],
+      "status": "pageopened; date/findings recorded",
+      "refs": [
+        "turn505view2"
+      ],
+      "short_factual_response": "Issuer release archive shows latest release September 15, 2026; no qualifying in-window item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "TPG",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "TPG Inc news October 16 2026 OR October 17 OR October 18 OR October 19",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn461search8",
+        "turn461search17",
+        "turn461search28"
+      ],
+      "short_factual_response": "Issuer IR archive search results show its Q3 earnings notice dated September 28, 2026; page open returned 403. Second company-specific route surfaced no verifiable in-window issuer/original report.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "TPG",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "TPG Inc company news release October 16 17 18 19 2026",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn479search9",
+        "turn479search21",
+        "turn479search30"
+      ],
+      "short_factual_response": "Issuer IR archive search results show its Q3 earnings notice dated September 28, 2026; page open returned 403. Second company-specific route surfaced no verifiable in-window issuer/original report.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "UFPI",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "UFP Industries UFPI news October 16 2026 company press release",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn461search10",
+        "turn461search12",
+        "turn461search23"
+      ],
+      "short_factual_response": "Issuer page opened its Q3 call notice dated October 6, 2026; no newer qualifying item verified.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "UFPI",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "UFP Industries UFPI October 16 17 18 19 2026 news announcement",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn479search2",
+        "turn479search14",
+        "turn479search17"
+      ],
+      "short_factual_response": "Issuer page opened its Q3 call notice dated October 6, 2026; no newer qualifying item verified.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "UFPI",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": null,
+      "url": [
+        "https://www.ufpinvestor.com/news-releases/news-release-details/ufp-industries-host-third-quarter-financial-results-conference"
+      ],
+      "status": "pageopened; date/findings recorded",
+      "refs": [
+        "turn494view3"
+      ],
+      "short_factual_response": "Issuer page opened its Q3 call notice dated October 6, 2026; no newer qualifying item verified.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "VEL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Velocity Financial VEL news October 16 2026 OR October 17 OR October 18 OR October 19",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn461search3",
+        "turn461search18",
+        "turn461search34"
+      ],
+      "short_factual_response": "Issuer news search results show latest financial results announcement August 5, 2026; no in-window announcement found through two routes.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "VEL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Velocity Financial VEL October 16 17 18 19 2026 latest press release",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn479search8",
+        "turn479search12",
+        "turn479search27",
+        "turn479search32"
+      ],
+      "short_factual_response": "Issuer news search results show latest financial results announcement August 5, 2026; no in-window announcement found through two routes.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "VIR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Vir Biotechnology VIR October 16 2026 company news OR press release",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn463news49",
+        "turn463search6",
+        "turn463search8"
+      ],
+      "short_factual_response": "Issuer IR and SEC results show relevant Gilead collaboration announcement October 14, 2026, outside the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "VIR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Vir Biotechnology VIR issuer announcement October 16 17 18 19 2026 news",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn499search6",
+        "turn499search7",
+        "turn499search20"
+      ],
+      "short_factual_response": "Issuer IR and SEC results show relevant Gilead collaboration announcement October 14, 2026, outside the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "WEN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Wendy's Company WEN October 16 2026 news OR press release OR Oct 17 OR Oct 19",
+      "url": null,
+      "status": "searchresults; eligible in-window lead verified",
+      "refs": [
+        "turn463search2",
+        "turn463search23",
+        "turn463search35"
+      ],
+      "short_factual_response": "Original issuer release dated October 19, 2026 introduces a $7.99 Dave’s Single combo meal.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "WEN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Wendy's Company WEN press release October 16 17 18 19 2026",
+      "url": null,
+      "status": "searchresults; eligible in-window lead verified",
+      "refs": [
+        "turn468search0",
+        "turn468search1",
+        "turn468search4"
+      ],
+      "short_factual_response": "Original issuer release dated October 19, 2026 introduces a $7.99 Dave’s Single combo meal.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "WEN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": null,
+      "url": [
+        "https://www.irwendys.com/news/news-details/2026/Fresh-Beef-Fresh-Deal-Wendys-Debuts-the-7-99-Daves-Single-Combo-Meal/default.aspx"
+      ],
+      "status": "pageopened; eligible source verified",
+      "refs": [
+        "turn494view0"
+      ],
+      "short_factual_response": "Original issuer release dated October 19, 2026 introduces a $7.99 Dave’s Single combo meal.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "WLFC",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Willis Lease Finance WLFC company news October 16 2026 OR October 17 OR October 18 OR October 19",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn463search5",
+        "turn463search12",
+        "turn463search14"
+      ],
+      "short_factual_response": "Issuer newsroom and SEC results show latest release dated September 22, 2026; no qualifying Oct 16–19 item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "WLFC",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Willis Lease Finance WLFC issuer news October 16 17 18 19 2026 company announcement",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn499search4",
+        "turn499search5",
+        "turn499search21"
+      ],
+      "short_factual_response": "Issuer newsroom and SEC results show latest release dated September 22, 2026; no qualifying Oct 16–19 item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "WT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "WisdomTree Inc WT news October 16 2026 OR October 17 OR October 18 OR October 19",
+      "url": null,
+      "status": "searchresults; eligible in-window lead verified",
+      "refs": [
+        "turn463search0",
+        "turn463search7",
+        "turn463search18"
+      ],
+      "short_factual_response": "Original WisdomTree release published October 16, 2026 at 6:00 AM EDT schedules Q3 earnings conference call for Oct 30, within the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "WT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "WisdomTree WT company news October 16 2026 Q3 earnings call announcement source",
+      "url": null,
+      "status": "searchresults; eligible in-window lead verified",
+      "refs": [
+        "turn499search0",
+        "turn499search2",
+        "turn499search9"
+      ],
+      "short_factual_response": "Original WisdomTree release published October 16, 2026 at 6:00 AM EDT schedules Q3 earnings conference call for Oct 30, within the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "WT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": null,
+      "url": [
+        "https://ir.wisdomtree.com/news-events/press-releases/detail/810/wisdomtree-schedules-earnings-conference-call-for-q3-on"
+      ],
+      "status": "pageopened; eligible source verified",
+      "refs": [
+        "turn494view1"
+      ],
+      "short_factual_response": "Original WisdomTree release published October 16, 2026 at 6:00 AM EDT schedules Q3 earnings conference call for Oct 30, within the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "ZTR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "ZTR Virtus Total Return Fund October 16 2026 OR October 17 OR October 18 OR October 19 news press release",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn465search2",
+        "turn465search20",
+        "turn465search21"
+      ],
+      "short_factual_response": "Issuer/fund release announces October monthly distribution on September 2, 2026, outside window; closed-end fund, no later eligible item surfaced.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "ZTR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Virtus Total Return Fund Inc ZTR news release October 2026 monthly distribution October 16 19 2026",
+      "url": null,
+      "status": "searchresults; no eligible in-window item verified",
+      "refs": [
+        "turn503search0",
+        "turn503search2",
+        "turn503search7"
+      ],
+      "short_factual_response": "Issuer/fund release announces October monthly distribution on September 2, 2026, outside window; closed-end fund, no later eligible item surfaced.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
+    },
+    {
+      "ticker": "ZTR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": null,
+      "url": [
+        "https://ir.virtus.com/news/news-details/2026/Virtus-Total-Return-Fund-Inc--Announces-Distributions-d73a34bb0/default.aspx"
+      ],
+      "status": "pageopened; date/findings recorded",
+      "refs": [
+        "turn505view3"
+      ],
+      "short_factual_response": "Issuer/fund release announces October monthly distribution on September 2, 2026, outside window; closed-end fund, no later eligible item surfaced.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:43:01Z"
     }
   ],
   "additional_items": [
@@ -2745,6 +3693,22 @@
       "summary": "PGE said it planned to release third-quarter 2026 earnings before U.S. markets opened October 29 and host an analyst call that day.",
       "reviewed": true,
       "reviewed_by": "This Luna low conversation opened and reviewed the original issuer release. Parent review requested before importing this opportunistic item."
+    },
+    {
+      "ticker": "WT",
+      "kind": "earnings_date",
+      "value": "2026-10-30",
+      "confirmation": "issuer_confirmed",
+      "event_basis": "earnings_call",
+      "url": "https://ir.wisdomtree.com/news-events/press-releases/detail/810/wisdomtree-schedules-earnings-conference-call-for-q3-on",
+      "source_kind": "issuer",
+      "issuer_evidence": "Original issuer release identifies WisdomTree, Inc. (NYSE: WT).",
+      "publication_evidence": "Issuer release published October 16, 2026 at 6:00 AM EDT and schedules the Q3 call for October 30 at 11:00 AM ET.",
+      "published_at": "2026-10-16T06:00:00-04:00",
+      "checked_at_utc": "2026-10-21T04:43:01Z",
+      "summary": "Issuer-confirmed date of the Q3 earnings call, captured opportunistically from the same original release opened for the news check.",
+      "reviewed": true,
+      "reviewed_by": "This Luna low conversation opened and reviewed the original issuer release; parent review requested before import."
     }
   ]
 }
