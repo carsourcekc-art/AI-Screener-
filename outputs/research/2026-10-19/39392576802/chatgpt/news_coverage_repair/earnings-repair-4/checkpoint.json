@@ -1,0 +1,798 @@
+{
+  "run_id": "39392576802",
+  "shard_id": "earnings-repair-4",
+  "model": "gpt-6-luna-low",
+  "revision": 1,
+  "attempts": [
+    {
+      "ticker": "PRGS",
+      "company": "PROGRESS SOFTWARE CORP /MA",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "Progress Software PRGS investor relations next quarterly earnings release date 2026 October 2026"
+      ],
+      "sources_checked": [
+        "turn558view3"
+      ],
+      "source_refs": [
+        "turn535search0",
+        "turn535search1",
+        "turn535search3"
+      ],
+      "reason": "Opened issuer Sep 30 Q3 results release; no explicit next results/call date found in reviewed material."
+    },
+    {
+      "ticker": "RDN",
+      "company": "RADIAN GROUP INC",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "Radian Group RDN investor relations next quarterly earnings release date Q3 2026"
+      ],
+      "sources_checked": [
+        "turn569search2"
+      ],
+      "source_refs": [
+        "turn560search0",
+        "turn569search0",
+        "turn569search2"
+      ],
+      "reason": "Issuer source confirms the next scheduled results release date, which is on or after the cutoff.",
+      "evidence": {
+        "kind": "earnings_date",
+        "field": "Earnings Date",
+        "value": "2026-11-04",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer",
+        "url": "https://www.radian.com/news?id=25381",
+        "issuer_evidence": "Issuer release explicitly states Q3 2026 results announced after market close Wednesday, November 4, 2026; issuer identity NYSE:RDN.",
+        "publication_evidence": "Issuer page dates the announcement October 9, 2026.",
+        "publication_precision": "date",
+        "published_date": "October 9, 2026",
+        "checked_at_utc": "2026-10-21T07:18:21Z",
+        "reviewed": true,
+        "reviewer": "OpenAI Codex research agent"
+      }
+    },
+    {
+      "ticker": "RTSN",
+      "company": "Retension Pharmaceuticals, Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "Retension Pharmaceuticals RTSN investor relations quarterly results 2026 earnings date"
+      ],
+      "sources_checked": [
+        "turn569search32"
+      ],
+      "source_refs": [
+        "turn535search17",
+        "turn535search18",
+        "turn569search9",
+        "turn569search32"
+      ],
+      "reason": "Issuer IR results and filings reviewed; IPO pricing release does not announce results/call date."
+    },
+    {
+      "ticker": "SAFE",
+      "company": "Safehold Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "Safehold SAFE investor relations Q3 2026 earnings release date"
+      ],
+      "sources_checked": [
+        "turn569search17"
+      ],
+      "source_refs": [
+        "turn535search22",
+        "turn560search6",
+        "turn569search17"
+      ],
+      "reason": "Issuer archive reviewed through releases available by cutoff; third-quarter notice search result is dated after cutoff and is ineligible."
+    },
+    {
+      "ticker": "SOC",
+      "company": "Sable Offshore Corp.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "Sable Offshore Corp SOC Q3 2026 earnings release date investor relations"
+      ],
+      "sources_checked": [
+        "turn569search24"
+      ],
+      "source_refs": [
+        "turn537search1",
+        "turn537search27",
+        "turn569search20",
+        "turn569search24"
+      ],
+      "reason": "Issuer page reviewed; only prior Q2 call schedule found."
+    },
+    {
+      "ticker": "SRI",
+      "company": "STONERIDGE INC",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "Stoneridge SRI Q3 2026 earnings date release conference call investor relations"
+      ],
+      "sources_checked": [
+        "turn564search3"
+      ],
+      "source_refs": [
+        "turn537search0",
+        "turn564search3",
+        "turn564search8",
+        "turn564search13"
+      ],
+      "reason": "Issuer search results show prior Q2 schedule. Q3 notice found with publication two days after cutoff, excluded."
+    },
+    {
+      "ticker": "SUPX",
+      "company": "SuperX AI Technology Ltd",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "SuperX AI Technology SUPX next quarterly results date 2026 earnings release"
+      ],
+      "sources_checked": [
+        "turn564search35"
+      ],
+      "source_refs": [
+        "turn537search5",
+        "turn564search20",
+        "turn564search27",
+        "turn564search35"
+      ],
+      "reason": "Issuer releases reviewed; no future financial results date stated."
+    },
+    {
+      "ticker": "TARA",
+      "company": "Protara Therapeutics, Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "Protara Therapeutics TARA Q3 2026 results release date investor relations"
+      ],
+      "sources_checked": [
+        "turn564search15"
+      ],
+      "source_refs": [
+        "turn537search7",
+        "turn564search10",
+        "turn564search15",
+        "turn564search33"
+      ],
+      "reason": "Issuer Q2 results/IR materials reviewed; 4Q clinical interim trial data is not an earnings date."
+    },
+    {
+      "ticker": "TIC",
+      "company": "TIC Solutions, Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "TIC Solutions Inc TIC Q3 2026 earnings date release 2026 investor relations"
+      ],
+      "sources_checked": [
+        "turn564search25"
+      ],
+      "source_refs": [
+        "turn539search1",
+        "turn564search14",
+        "turn564search25",
+        "turn564search29"
+      ],
+      "reason": "Issuer Q2 release/date notice reviewed; no next-quarter date in results reviewed."
+    },
+    {
+      "ticker": "TTD",
+      "company": "Trade Desk, Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "Trade Desk TTD Q3 2026 earnings release date October 2026 investor relations"
+      ],
+      "sources_checked": [
+        "turn566search0"
+      ],
+      "source_refs": [
+        "turn539search9",
+        "turn539search17",
+        "turn566search0",
+        "turn566search24"
+      ],
+      "reason": "Issuer Q2 release and IR listing reviewed; no explicit Q3 date."
+    },
+    {
+      "ticker": "UFPI",
+      "company": "UFP INDUSTRIES INC",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "UFP Industries UFPI Q3 2026 earnings results October 28 release issuer"
+      ],
+      "sources_checked": [
+        "turn558view0"
+      ],
+      "source_refs": [
+        "turn539search0",
+        "turn539search2"
+      ],
+      "reason": "Issuer source confirms the next scheduled results release date, which is on or after the cutoff.",
+      "evidence": {
+        "kind": "earnings_date",
+        "field": "Earnings Date",
+        "value": "2026-10-28",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer",
+        "url": "https://www.ufpinvestor.com/news-releases/news-release-details/ufp-industries-host-third-quarter-financial-results-conference",
+        "issuer_evidence": "Issuer release states UFP Industries (Nasdaq: UFPI) will announce Q3 2026 results after market close Wednesday, October 28, 2026.",
+        "publication_evidence": "Issuer page dates the announcement October 6, 2026.",
+        "publication_precision": "date",
+        "published_date": "October 6, 2026",
+        "checked_at_utc": "2026-10-21T07:18:21Z",
+        "reviewed": true,
+        "reviewer": "OpenAI Codex research agent"
+      }
+    },
+    {
+      "ticker": "VCV",
+      "company": "Invesco California Value Municipal Income Trust",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "Invesco California Value Municipal Income Trust VCV earnings call 2026 results date"
+      ],
+      "sources_checked": [
+        "turn566search2"
+      ],
+      "source_refs": [
+        "turn539search11",
+        "turn539search32",
+        "turn566search2",
+        "turn566search17"
+      ],
+      "reason": "Issuer fund materials reviewed; no next results release/call date stated."
+    },
+    {
+      "ticker": "VIR",
+      "company": "Vir Biotechnology, Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "Vir Biotechnology VIR Q3 2026 earnings results release date conference call issuer"
+      ],
+      "sources_checked": [
+        "turn566search8"
+      ],
+      "source_refs": [
+        "turn544search7",
+        "turn544search10",
+        "turn566search3",
+        "turn566search8"
+      ],
+      "reason": "Issuer events and Q2 call materials reviewed; no next earnings date stated."
+    },
+    {
+      "ticker": "VVX",
+      "company": "V2X, Inc.",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "V2X VVX Q3 2026 earnings call date 2026 investor relations"
+      ],
+      "sources_checked": [
+        "turn558view1"
+      ],
+      "source_refs": [
+        "turn544search2",
+        "turn544search3"
+      ],
+      "reason": "Issuer source confirms the next scheduled results release date, which is on or after the cutoff.",
+      "evidence": {
+        "kind": "earnings_date",
+        "field": "Earnings Date",
+        "value": "2026-11-02",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer",
+        "url": "https://investors.gov2x.com/news/news-details/2026/V2X-to-Announce-Third-Quarter-2026-Financial-Results/default.aspx",
+        "issuer_evidence": "Issuer release states V2X, Inc. (NYSE: VVX) will report Q3 2026 results Monday, November 2, 2026 after market close.",
+        "publication_evidence": "Issuer page dates the announcement October 8, 2026.",
+        "publication_precision": "date",
+        "published_date": "October 8, 2026",
+        "checked_at_utc": "2026-10-21T07:18:21Z",
+        "reviewed": true,
+        "reviewer": "OpenAI Codex research agent"
+      }
+    },
+    {
+      "ticker": "WK",
+      "company": "WORKIVA INC",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "Workiva WK Q3 2026 earnings release date 2026 issuer investor relations"
+      ],
+      "sources_checked": [
+        "turn558view2"
+      ],
+      "source_refs": [
+        "turn544search0",
+        "turn544search1",
+        "turn544search4"
+      ],
+      "reason": "Issuer source confirms the next scheduled results release date, which is on or after the cutoff.",
+      "evidence": {
+        "kind": "earnings_date",
+        "field": "Earnings Date",
+        "value": "2026-11-05",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer",
+        "url": "https://investor.workiva.com/news-releases/news-release-details/workiva-sets-date-third-quarter-2026-financial-release-and",
+        "issuer_evidence": "Issuer release states Workiva Inc. (NYSE: WK) will release Q3 results after market close November 5, 2026.",
+        "publication_evidence": "Issuer page dates the announcement October 6, 2026.",
+        "publication_precision": "date",
+        "published_date": "October 6, 2026",
+        "checked_at_utc": "2026-10-21T07:18:21Z",
+        "reviewed": true,
+        "reviewer": "OpenAI Codex research agent"
+      }
+    },
+    {
+      "ticker": "ZJYL",
+      "company": "Jin Medical International Ltd.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "Jin Medical International ZJYL interim annual results 2026 earnings date"
+      ],
+      "sources_checked": [
+        "turn566search14"
+      ],
+      "source_refs": [
+        "turn544search24",
+        "turn544search35",
+        "turn566search14",
+        "turn566search23"
+      ],
+      "reason": "Issuer first-half results located; no future results/call date found."
+    }
+  ],
+  "items": [
+    {
+      "ticker": "RDN",
+      "company": "RADIAN GROUP INC",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "Radian Group RDN investor relations next quarterly earnings release date Q3 2026"
+      ],
+      "sources_checked": [
+        "turn569search2"
+      ],
+      "source_refs": [
+        "turn560search0",
+        "turn569search0",
+        "turn569search2"
+      ],
+      "reason": "Issuer source confirms the next scheduled results release date, which is on or after the cutoff.",
+      "evidence": {
+        "kind": "earnings_date",
+        "field": "Earnings Date",
+        "value": "2026-11-04",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer",
+        "url": "https://www.radian.com/news?id=25381",
+        "issuer_evidence": "Issuer release explicitly states Q3 2026 results announced after market close Wednesday, November 4, 2026; issuer identity NYSE:RDN.",
+        "publication_evidence": "Issuer page dates the announcement October 9, 2026.",
+        "publication_precision": "date",
+        "published_date": "October 9, 2026",
+        "checked_at_utc": "2026-10-21T07:18:21Z",
+        "reviewed": true,
+        "reviewer": "OpenAI Codex research agent"
+      }
+    },
+    {
+      "ticker": "UFPI",
+      "company": "UFP INDUSTRIES INC",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "UFP Industries UFPI Q3 2026 earnings results October 28 release issuer"
+      ],
+      "sources_checked": [
+        "turn558view0"
+      ],
+      "source_refs": [
+        "turn539search0",
+        "turn539search2"
+      ],
+      "reason": "Issuer source confirms the next scheduled results release date, which is on or after the cutoff.",
+      "evidence": {
+        "kind": "earnings_date",
+        "field": "Earnings Date",
+        "value": "2026-10-28",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer",
+        "url": "https://www.ufpinvestor.com/news-releases/news-release-details/ufp-industries-host-third-quarter-financial-results-conference",
+        "issuer_evidence": "Issuer release states UFP Industries (Nasdaq: UFPI) will announce Q3 2026 results after market close Wednesday, October 28, 2026.",
+        "publication_evidence": "Issuer page dates the announcement October 6, 2026.",
+        "publication_precision": "date",
+        "published_date": "October 6, 2026",
+        "checked_at_utc": "2026-10-21T07:18:21Z",
+        "reviewed": true,
+        "reviewer": "OpenAI Codex research agent"
+      }
+    },
+    {
+      "ticker": "VVX",
+      "company": "V2X, Inc.",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "V2X VVX Q3 2026 earnings call date 2026 investor relations"
+      ],
+      "sources_checked": [
+        "turn558view1"
+      ],
+      "source_refs": [
+        "turn544search2",
+        "turn544search3"
+      ],
+      "reason": "Issuer source confirms the next scheduled results release date, which is on or after the cutoff.",
+      "evidence": {
+        "kind": "earnings_date",
+        "field": "Earnings Date",
+        "value": "2026-11-02",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer",
+        "url": "https://investors.gov2x.com/news/news-details/2026/V2X-to-Announce-Third-Quarter-2026-Financial-Results/default.aspx",
+        "issuer_evidence": "Issuer release states V2X, Inc. (NYSE: VVX) will report Q3 2026 results Monday, November 2, 2026 after market close.",
+        "publication_evidence": "Issuer page dates the announcement October 8, 2026.",
+        "publication_precision": "date",
+        "published_date": "October 8, 2026",
+        "checked_at_utc": "2026-10-21T07:18:21Z",
+        "reviewed": true,
+        "reviewer": "OpenAI Codex research agent"
+      }
+    },
+    {
+      "ticker": "WK",
+      "company": "WORKIVA INC",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:18:21Z",
+      "actualqueries": [
+        "Workiva WK Q3 2026 earnings release date 2026 issuer investor relations"
+      ],
+      "sources_checked": [
+        "turn558view2"
+      ],
+      "source_refs": [
+        "turn544search0",
+        "turn544search1",
+        "turn544search4"
+      ],
+      "reason": "Issuer source confirms the next scheduled results release date, which is on or after the cutoff.",
+      "evidence": {
+        "kind": "earnings_date",
+        "field": "Earnings Date",
+        "value": "2026-11-05",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer",
+        "url": "https://investor.workiva.com/news-releases/news-release-details/workiva-sets-date-third-quarter-2026-financial-release-and",
+        "issuer_evidence": "Issuer release states Workiva Inc. (NYSE: WK) will release Q3 results after market close November 5, 2026.",
+        "publication_evidence": "Issuer page dates the announcement October 6, 2026.",
+        "publication_precision": "date",
+        "published_date": "October 6, 2026",
+        "checked_at_utc": "2026-10-21T07:18:21Z",
+        "reviewed": true,
+        "reviewer": "OpenAI Codex research agent"
+      }
+    }
+  ],
+  "source_checks": [
+    {
+      "ticker": "PRGS",
+      "tool": "web_search",
+      "query": "Progress Software PRGS investor relations next quarterly earnings release date 2026 October 2026",
+      "status": "searchresults",
+      "refs": "turn535search0; turn535search1; turn535search3",
+      "short_factual_response": "Opened issuer Sep 30 Q3 results release; no explicit next results/call date found in reviewed material."
+    },
+    {
+      "ticker": "PRGS",
+      "tool": "web_open",
+      "query": "open issuer source identified in search results",
+      "url_or_ref": "turn558view3",
+      "status": "pageopened",
+      "refs": "turn558view3",
+      "short_factual_response": "Opened issuer Sep 30 Q3 results release; no explicit next results/call date found in reviewed material."
+    },
+    {
+      "ticker": "RDN",
+      "tool": "web_search",
+      "query": "Radian Group RDN investor relations next quarterly earnings release date Q3 2026",
+      "status": "searchresults",
+      "refs": "turn560search0; turn569search0; turn569search2",
+      "short_factual_response": "Search lead to issuer-confirmed future reporting date; followed by issuer page open."
+    },
+    {
+      "ticker": "RDN",
+      "tool": "web_open",
+      "query": "open issuer source identified in search results",
+      "url_or_ref": "turn569search2",
+      "status": "pageopened",
+      "refs": "turn569search2",
+      "short_factual_response": "Issuer page confirms event date and publication date."
+    },
+    {
+      "ticker": "RTSN",
+      "tool": "web_search",
+      "query": "Retension Pharmaceuticals RTSN investor relations quarterly results 2026 earnings date",
+      "status": "searchresults",
+      "refs": "turn535search17; turn535search18; turn569search9; turn569search32",
+      "short_factual_response": "Issuer IR results and filings reviewed; IPO pricing release does not announce results/call date."
+    },
+    {
+      "ticker": "RTSN",
+      "tool": "web_open",
+      "query": "open issuer source identified in search results",
+      "url_or_ref": "turn569search32",
+      "status": "pageopened",
+      "refs": "turn569search32",
+      "short_factual_response": "Issuer IR results and filings reviewed; IPO pricing release does not announce results/call date."
+    },
+    {
+      "ticker": "SAFE",
+      "tool": "web_search",
+      "query": "Safehold SAFE investor relations Q3 2026 earnings release date",
+      "status": "searchresults",
+      "refs": "turn535search22; turn560search6; turn569search17",
+      "short_factual_response": "Issuer archive reviewed through releases available by cutoff; third-quarter notice search result is dated after cutoff and is ineligible."
+    },
+    {
+      "ticker": "SAFE",
+      "tool": "web_open",
+      "query": "open issuer source identified in search results",
+      "url_or_ref": "turn569search17",
+      "status": "pageopened",
+      "refs": "turn569search17",
+      "short_factual_response": "Issuer archive reviewed through releases available by cutoff; third-quarter notice search result is dated after cutoff and is ineligible."
+    },
+    {
+      "ticker": "SOC",
+      "tool": "web_search",
+      "query": "Sable Offshore Corp SOC Q3 2026 earnings release date investor relations",
+      "status": "searchresults",
+      "refs": "turn537search1; turn537search27; turn569search20; turn569search24",
+      "short_factual_response": "Issuer page reviewed; only prior Q2 call schedule found."
+    },
+    {
+      "ticker": "SOC",
+      "tool": "web_open",
+      "query": "open issuer source identified in search results",
+      "url_or_ref": "turn569search24",
+      "status": "pageopened",
+      "refs": "turn569search24",
+      "short_factual_response": "Issuer page reviewed; only prior Q2 call schedule found."
+    },
+    {
+      "ticker": "SRI",
+      "tool": "web_search",
+      "query": "Stoneridge SRI Q3 2026 earnings date release conference call investor relations",
+      "status": "searchresults",
+      "refs": "turn537search0; turn564search3; turn564search8; turn564search13",
+      "short_factual_response": "Issuer search results show prior Q2 schedule. Q3 notice found with publication two days after cutoff, excluded."
+    },
+    {
+      "ticker": "SRI",
+      "tool": "web_open",
+      "query": "open issuer source identified in search results",
+      "url_or_ref": "turn564search3",
+      "status": "pageopened",
+      "refs": "turn564search3",
+      "short_factual_response": "Issuer search results show prior Q2 schedule. Q3 notice found with publication two days after cutoff, excluded."
+    },
+    {
+      "ticker": "SUPX",
+      "tool": "web_search",
+      "query": "SuperX AI Technology SUPX next quarterly results date 2026 earnings release",
+      "status": "searchresults",
+      "refs": "turn537search5; turn564search20; turn564search27; turn564search35",
+      "short_factual_response": "Issuer releases reviewed; no future financial results date stated."
+    },
+    {
+      "ticker": "SUPX",
+      "tool": "web_open",
+      "query": "open issuer source identified in search results",
+      "url_or_ref": "turn564search35",
+      "status": "pageopened",
+      "refs": "turn564search35",
+      "short_factual_response": "Issuer releases reviewed; no future financial results date stated."
+    },
+    {
+      "ticker": "TARA",
+      "tool": "web_search",
+      "query": "Protara Therapeutics TARA Q3 2026 results release date investor relations",
+      "status": "searchresults",
+      "refs": "turn537search7; turn564search10; turn564search15; turn564search33",
+      "short_factual_response": "Issuer Q2 results/IR materials reviewed; 4Q clinical interim trial data is not an earnings date."
+    },
+    {
+      "ticker": "TARA",
+      "tool": "web_open",
+      "query": "open issuer source identified in search results",
+      "url_or_ref": "turn564search15",
+      "status": "pageopened",
+      "refs": "turn564search15",
+      "short_factual_response": "Issuer Q2 results/IR materials reviewed; 4Q clinical interim trial data is not an earnings date."
+    },
+    {
+      "ticker": "TIC",
+      "tool": "web_search",
+      "query": "TIC Solutions Inc TIC Q3 2026 earnings date release 2026 investor relations",
+      "status": "searchresults",
+      "refs": "turn539search1; turn564search14; turn564search25; turn564search29",
+      "short_factual_response": "Issuer Q2 release/date notice reviewed; no next-quarter date in results reviewed."
+    },
+    {
+      "ticker": "TIC",
+      "tool": "web_open",
+      "query": "open issuer source identified in search results",
+      "url_or_ref": "turn564search25",
+      "status": "pageopened",
+      "refs": "turn564search25",
+      "short_factual_response": "Issuer Q2 release/date notice reviewed; no next-quarter date in results reviewed."
+    },
+    {
+      "ticker": "TTD",
+      "tool": "web_search",
+      "query": "Trade Desk TTD Q3 2026 earnings release date October 2026 investor relations",
+      "status": "searchresults",
+      "refs": "turn539search9; turn539search17; turn566search0; turn566search24",
+      "short_factual_response": "Issuer Q2 release and IR listing reviewed; no explicit Q3 date."
+    },
+    {
+      "ticker": "TTD",
+      "tool": "web_open",
+      "query": "open issuer source identified in search results",
+      "url_or_ref": "turn566search0",
+      "status": "pageopened",
+      "refs": "turn566search0",
+      "short_factual_response": "Issuer Q2 release and IR listing reviewed; no explicit Q3 date."
+    },
+    {
+      "ticker": "UFPI",
+      "tool": "web_search",
+      "query": "UFP Industries UFPI Q3 2026 earnings results October 28 release issuer",
+      "status": "searchresults",
+      "refs": "turn539search0; turn539search2",
+      "short_factual_response": "Search lead to issuer-confirmed future reporting date; followed by issuer page open."
+    },
+    {
+      "ticker": "UFPI",
+      "tool": "web_open",
+      "query": "open issuer source identified in search results",
+      "url_or_ref": "turn558view0",
+      "status": "pageopened",
+      "refs": "turn558view0",
+      "short_factual_response": "Issuer page confirms event date and publication date."
+    },
+    {
+      "ticker": "VCV",
+      "tool": "web_search",
+      "query": "Invesco California Value Municipal Income Trust VCV earnings call 2026 results date",
+      "status": "searchresults",
+      "refs": "turn539search11; turn539search32; turn566search2; turn566search17",
+      "short_factual_response": "Issuer fund materials reviewed; no next results release/call date stated."
+    },
+    {
+      "ticker": "VCV",
+      "tool": "web_open",
+      "query": "open issuer source identified in search results",
+      "url_or_ref": "turn566search2",
+      "status": "pageopened",
+      "refs": "turn566search2",
+      "short_factual_response": "Issuer fund materials reviewed; no next results release/call date stated."
+    },
+    {
+      "ticker": "VIR",
+      "tool": "web_search",
+      "query": "Vir Biotechnology VIR Q3 2026 earnings results release date conference call issuer",
+      "status": "searchresults",
+      "refs": "turn544search7; turn544search10; turn566search3; turn566search8",
+      "short_factual_response": "Issuer events and Q2 call materials reviewed; no next earnings date stated."
+    },
+    {
+      "ticker": "VIR",
+      "tool": "web_open",
+      "query": "open issuer source identified in search results",
+      "url_or_ref": "turn566search8",
+      "status": "pageopened",
+      "refs": "turn566search8",
+      "short_factual_response": "Issuer events and Q2 call materials reviewed; no next earnings date stated."
+    },
+    {
+      "ticker": "VVX",
+      "tool": "web_search",
+      "query": "V2X VVX Q3 2026 earnings call date 2026 investor relations",
+      "status": "searchresults",
+      "refs": "turn544search2; turn544search3",
+      "short_factual_response": "Search lead to issuer-confirmed future reporting date; followed by issuer page open."
+    },
+    {
+      "ticker": "VVX",
+      "tool": "web_open",
+      "query": "open issuer source identified in search results",
+      "url_or_ref": "turn558view1",
+      "status": "pageopened",
+      "refs": "turn558view1",
+      "short_factual_response": "Issuer page confirms event date and publication date."
+    },
+    {
+      "ticker": "WK",
+      "tool": "web_search",
+      "query": "Workiva WK Q3 2026 earnings release date 2026 issuer investor relations",
+      "status": "searchresults",
+      "refs": "turn544search0; turn544search1; turn544search4",
+      "short_factual_response": "Search lead to issuer-confirmed future reporting date; followed by issuer page open."
+    },
+    {
+      "ticker": "WK",
+      "tool": "web_open",
+      "query": "open issuer source identified in search results",
+      "url_or_ref": "turn558view2",
+      "status": "pageopened",
+      "refs": "turn558view2",
+      "short_factual_response": "Issuer page confirms event date and publication date."
+    },
+    {
+      "ticker": "ZJYL",
+      "tool": "web_search",
+      "query": "Jin Medical International ZJYL interim annual results 2026 earnings date",
+      "status": "searchresults",
+      "refs": "turn544search24; turn544search35; turn566search14; turn566search23",
+      "short_factual_response": "Issuer first-half results located; no future results/call date found."
+    },
+    {
+      "ticker": "ZJYL",
+      "tool": "web_open",
+      "query": "open issuer source identified in search results",
+      "url_or_ref": "turn566search14",
+      "status": "pageopened",
+      "refs": "turn566search14",
+      "short_factual_response": "Issuer first-half results located; no future results/call date found."
+    }
+  ]
+}
