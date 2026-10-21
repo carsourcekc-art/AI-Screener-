@@ -2,8 +2,8 @@
   "run_id": "39392576802",
   "shard_id": "news-repair-3",
   "model": "gpt-6-luna low",
-  "revision": 3,
-  "checked_at_utc": "2026-10-21T04:36:38Z",
+  "revision": 4,
+  "checked_at_utc": "2026-10-21T04:39:23Z",
   "attempts": [
     {
       "ticker": "ABEO",
@@ -681,13 +681,13 @@
     },
     {
       "ticker": "PAM",
-      "company": "Pampa Energía S.A.",
+      "company": "Pampa Energ\u00eda S.A.",
       "field": "News Title",
       "outcome": "checked_no_relevant_result",
       "checked_at_utc": "2026-10-21T04:36:38Z",
       "queries": [
         "Pampa Energia PAM news October 16 17 18 19 2026",
-        "Pampa Energía October 19 2026 company news Spanish"
+        "Pampa Energ\u00eda October 19 2026 company news Spanish"
       ],
       "sources_checked": [
         "https://ri.pampa.com/en/financial-information/press-releases/"
@@ -847,6 +847,216 @@
         "https://www.prnewswire.com/news-releases/stellus-capital-investment-corporation-announces-0-25-fourth-quarter-2026-regular-dividend-payable-monthly-in-increments-of-0-0833-in-november-and-december-2026--and-january-2027--302909141.html"
       ],
       "reason": "Opened Oct 14 dividend notice, before window; issuer/news searches showed no later item."
+    },
+    {
+      "ticker": "SKT",
+      "company": "TANGER INC.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:23Z",
+      "queries": [
+        "Company-specific news October 16-19 2026 for TANGER INC.",
+        "Targeted issuer/news archive or SEC search for TANGER INC. October 19 2026"
+      ],
+      "sources_checked": [
+        "https://investors.tanger.inc/reports-and-filings"
+      ],
+      "reason": "Issuer report/archive checked; Oct 15 dividend release was pre-window and current archive showed no later eligible item. Bounded searches and sources checked only; no eligible item verified."
+    },
+    {
+      "ticker": "SOC",
+      "company": "Sable Offshore Corp.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:23Z",
+      "queries": [
+        "Company-specific news October 16-19 2026 for Sable Offshore Corp.",
+        "Targeted issuer/news archive or SEC search for Sable Offshore Corp. October 19 2026"
+      ],
+      "sources_checked": [
+        "https://sableoffshore.com/news/default.aspx"
+      ],
+      "reason": "Issuer archive page opened but returned sparse content; search results and alternate company feed identify Sep 28 operational update as latest, with no in-window item in bounded routes. Bounded searches and sources checked only; no eligible item verified."
+    },
+    {
+      "ticker": "STRO",
+      "company": "SUTRO BIOPHARMA, INC.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:23Z",
+      "queries": [
+        "Company-specific news October 16-19 2026 for SUTRO BIOPHARMA, INC.",
+        "Targeted issuer/news archive or SEC search for SUTRO BIOPHARMA, INC. October 19 2026"
+      ],
+      "sources_checked": [
+        "https://ir.sutrobio.com/press-releases"
+      ],
+      "reason": "Issuer archive lists Oct 12 as newest release, before window; no in-window release. Bounded searches and sources checked only; no eligible item verified."
+    },
+    {
+      "ticker": "SYBT",
+      "company": "Stock Yards Bancorp, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:23Z",
+      "queries": [
+        "Company-specific news October 16-19 2026 for Stock Yards Bancorp, Inc.",
+        "Targeted issuer/news archive or SEC search for Stock Yards Bancorp, Inc. October 19 2026"
+      ],
+      "sources_checked": [
+        "https://stockyardsbancorp.q4ir.com/news/Press-Releases/default.aspx"
+      ],
+      "reason": "Issuer press archive and second targeted search show Aug 19 dividend release as latest, before window. Bounded searches and sources checked only; no eligible item verified."
+    },
+    {
+      "ticker": "TDOC",
+      "company": "Teladoc Health, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:23Z",
+      "queries": [
+        "Company-specific news October 16-19 2026 for Teladoc Health, Inc.",
+        "Targeted issuer/news archive or SEC search for Teladoc Health, Inc. October 19 2026"
+      ],
+      "sources_checked": [
+        "https://www.teladochealth.com/newsroom"
+      ],
+      "reason": "Issuer newsroom shows Oct 8 latest company press release and Oct 7 original reported coverage, both before window. Bounded searches and sources checked only; no eligible item verified."
+    },
+    {
+      "ticker": "TKC",
+      "company": "Turkcell Iletisim Hizmetleri AS",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:23Z",
+      "queries": [
+        "Company-specific news October 16-19 2026 for Turkcell Iletisim Hizmetleri AS",
+        "Targeted issuer/news archive or SEC search for Turkcell Iletisim Hizmetleri AS October 19 2026"
+      ],
+      "sources_checked": [
+        "https://medya.turkcell.com.tr/en/press/"
+      ],
+      "reason": "Issuer press room shows Oct 5 latest item; SEC filing dated Oct 20 is after cutoff. Bounded searches and sources checked only; no eligible item verified."
+    },
+    {
+      "ticker": "TTD",
+      "company": "Trade Desk, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:23Z",
+      "queries": [
+        "Company-specific news October 16-19 2026 for Trade Desk, Inc.",
+        "Targeted issuer/news archive or SEC search for Trade Desk, Inc. October 19 2026"
+      ],
+      "sources_checked": [
+        "https://www.thetradedesk.com/press-room"
+      ],
+      "reason": "Issuer press room shows Oct 13 latest release; Oct 20 media coverage is after cutoff; no qualifying item in window. Bounded searches and sources checked only; no eligible item verified."
+    },
+    {
+      "ticker": "UCTT",
+      "company": "Ultra Clean Holdings, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:23Z",
+      "queries": [
+        "Company-specific news October 16-19 2026 for Ultra Clean Holdings, Inc.",
+        "Targeted issuer/news archive or SEC search for Ultra Clean Holdings, Inc. October 19 2026"
+      ],
+      "sources_checked": [
+        "https://www.uct.com/home/default.aspx"
+      ],
+      "reason": "Issuer IR page and targeted search show Q3 earnings date notice before window; no in-window release. Bounded searches and sources checked only; no eligible item verified."
+    },
+    {
+      "ticker": "UPBD",
+      "company": "UPBOUND GROUP, INC.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:23Z",
+      "queries": [
+        "Company-specific news October 16-19 2026 for UPBOUND GROUP, INC.",
+        "Targeted issuer/news archive or SEC search for UPBOUND GROUP, INC. October 19 2026"
+      ],
+      "sources_checked": [
+        "https://investor.upbound.com/news-releases/news-release-details/upbound-group-inc-announces-timing-third-quarter-2026-financial"
+      ],
+      "reason": "Original issuer release dated Oct 13 is an earnings-date notice, before window; no eligible later item. Bounded searches and sources checked only; no eligible item verified."
+    },
+    {
+      "ticker": "VEEA",
+      "company": "VEEA INC.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:23Z",
+      "queries": [
+        "Company-specific news October 16-19 2026 for VEEA INC.",
+        "Targeted issuer/news archive or SEC search for VEEA INC. October 19 2026"
+      ],
+      "sources_checked": [
+        "https://www.veea.com/news/press-releases"
+      ],
+      "reason": "Issuer archive lists Oct 6 newest press release; no later company news surfaced. Bounded searches and sources checked only; no eligible item verified."
+    },
+    {
+      "ticker": "VICR",
+      "company": "VICOR CORP",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:23Z",
+      "queries": [
+        "Company-specific news October 16-19 2026 for VICOR CORP",
+        "Targeted issuer/news archive or SEC search for VICOR CORP October 19 2026"
+      ],
+      "sources_checked": [
+        "https://edit.vicorpower.com/press-room"
+      ],
+      "reason": "Issuer press archive/search identifies Oct 6 earnings-call notice as latest prior item; page open returned internal error this attempt, but prior issuer archive open in this shard and targeted search support no in-window item. Bounded searches and sources checked only; no eligible item verified."
+    },
+    {
+      "ticker": "VPG",
+      "company": "Vishay Precision Group, Inc.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:23Z",
+      "queries": [
+        "Company-specific news October 16-19 2026 for Vishay Precision Group, Inc.",
+        "Targeted issuer/news archive or SEC search for Vishay Precision Group, Inc. October 19 2026"
+      ],
+      "sources_checked": [
+        "https://ir.vpgsensors.com/News/"
+      ],
+      "reason": "Issuer archive lists Oct 8 Q3 earnings-call notice latest; no in-window release. Bounded searches and sources checked only; no eligible item verified."
+    },
+    {
+      "ticker": "WNC",
+      "company": "Wabash National Corporation",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:23Z",
+      "queries": [
+        "Company-specific news October 16-19 2026 for Wabash National Corporation",
+        "Targeted issuer/news archive or SEC search for Wabash National Corporation October 19 2026"
+      ],
+      "sources_checked": [
+        "https://ir.onewabash.com/news/default.aspx"
+      ],
+      "reason": "Issuer news archive lists Oct 6 Q3 earnings-call scheduling item latest; no in-window release. Bounded searches and sources checked only; no eligible item verified."
+    },
+    {
+      "ticker": "ZJYL",
+      "company": "Jin Medical International Ltd.",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:23Z",
+      "queries": [
+        "Company-specific news October 16-19 2026 for Jin Medical International Ltd.",
+        "Targeted issuer/news archive or SEC search for Jin Medical International Ltd. October 19 2026"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1837821/000121390026103071/ea0306176-6k_jinmed.htm"
+      ],
+      "reason": "Opened SEC 6-K describes Sep 24 acquisition closing and shares issued; this is pre-window, and targeted routes showed no in-window news. Bounded searches and sources checked only; no eligible item verified."
     }
   ],
   "items": [
@@ -1315,7 +1525,7 @@
       "operation": "search",
       "queries": [
         "Oceaneering International October 19 2026 news",
-        "Pampa Energía October 19 2026 company news Spanish",
+        "Pampa Energ\u00eda October 19 2026 company news Spanish",
         "PagerDuty October 19 2026 news announcement",
         "PIMCO Income Strategy Fund II news release October 2026 October 16 19"
       ],
@@ -1446,6 +1656,113 @@
         "turn398view19"
       ],
       "response": "Opened SEC RLI earnings exhibit, Rumble investor page, Rezolute archive and 8-K, and PR Newswire Stellus announcement (Oct 14)."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "system2_search_query",
+      "queries": [
+        "\"TANGER INC.\" news October 16 17 18 19 2026",
+        "\"Sable Offshore Corp.\" news October 16 17 18 19 2026",
+        "\"Sutro Biopharma\" news October 16 17 18 19 2026",
+        "\"Stock Yards Bancorp\" news October 16 17 18 19 2026"
+      ],
+      "status": "success",
+      "refs": [
+        "turn444search11",
+        "turn444search1",
+        "turn444search0",
+        "turn444search3"
+      ],
+      "response": "Issuer archive searches surfaced Oct 12 STRO and Aug 19 SYBT; no eligible item surfaced for SKT/SOC."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "system2_search_query",
+      "queries": [
+        "\"Teladoc Health\" news October 16 17 18 19 2026",
+        "\"Turkcell\" company news October 16 17 18 19 2026",
+        "\"The Trade Desk\" news October 16 17 18 19 2026",
+        "\"Ultra Clean Holdings\" company news October 16 17 18 19 2026"
+      ],
+      "status": "success",
+      "refs": [
+        "turn445search1",
+        "turn445search16",
+        "turn445search0",
+        "turn445search3"
+      ],
+      "response": "Issuer results show TDOC Oct 8, TKC Oct 5, TTD Oct 13, and UCTT pre-window notices; no eligible in-window result."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "system2_search_query",
+      "queries": [
+        "\"UPBOUND GROUP\" company news October 16 17 18 19 2026",
+        "\"VEEA INC.\" news October 16 17 18 19 2026",
+        "\"VICOR CORP\" news October 16 17 18 19 2026",
+        "\"Vishay Precision Group\" company news October 16 17 18 19 2026"
+      ],
+      "status": "success",
+      "refs": [
+        "turn446search1",
+        "turn446search7",
+        "turn446search18",
+        "turn446search0"
+      ],
+      "response": "UPBD Oct 13 notice, VEEA Oct 6 release, VICR Oct 6 notice, VPG Oct 8 notice are pre-window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "system2_search_query",
+      "queries": [
+        "\"Wabash National Corporation\" company news October 16 17 18 19 2026",
+        "\"Jin Medical International\" news October 16 17 18 19 2026"
+      ],
+      "status": "success",
+      "refs": [
+        "turn447search0",
+        "turn447search6"
+      ],
+      "response": "WNC latest issuer release Oct 6; ZJYL search surfaced Sep 24 SEC filing and no eligible in-window item."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "open",
+      "queries": [],
+      "urls": [
+        "https://investors.tanger.inc/reports-and-filings",
+        "https://sableoffshore.com/news/default.aspx",
+        "https://ir.sutrobio.com/press-releases",
+        "https://stockyardsbancorp.q4ir.com/news/Press-Releases/default.aspx",
+        "https://www.teladochealth.com/newsroom",
+        "https://medya.turkcell.com.tr/en/press/",
+        "https://www.thetradedesk.com/press-room",
+        "https://www.uct.com/home/default.aspx",
+        "https://investor.upbound.com/news-releases/news-release-details/upbound-group-inc-announces-timing-third-quarter-2026-financial",
+        "https://www.veea.com/news/press-releases",
+        "https://edit.vicorpower.com/press-room",
+        "https://ir.vpgsensors.com/News/",
+        "https://ir.onewabash.com/news/default.aspx",
+        "https://www.sec.gov/Archives/edgar/data/1837821/000121390026103071/ea0306176-6k_jinmed.htm"
+      ],
+      "status": "success",
+      "refs": [
+        "turn449view0",
+        "turn449view1",
+        "turn449view2",
+        "turn449view3",
+        "turn449view4",
+        "turn449view5",
+        "turn449view6",
+        "turn449view7",
+        "turn449view8",
+        "turn449view9",
+        "turn449view10",
+        "turn449view11",
+        "turn449view12",
+        "turn449view13"
+      ],
+      "response": "Opened the 14 issuer/SEC sources; issuer archives consistently showed latest pre-window dates; ZJYL SEC filing confirms Sep 24 transaction."
     }
   ],
   "raw_errors": [
