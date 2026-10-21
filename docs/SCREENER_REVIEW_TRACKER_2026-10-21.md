@@ -18,13 +18,44 @@ Read this file, docs/SCREENER_STATE.json, docs/SCREENER_PROGRESS.jsonl, AGENTS.m
 The numbered list omitted product names. Prior context identifies OpenBB, pandas-ta, TA-Lib, BeautifulSoup4, feedparser, vectorbt, Backtrader, FinNLP. Row2 describes an alternative to pandas-ta, so ta is reviewed too. Row9 is treated as FinGPT as an explicit inference.
 
 ## Questions and decisions
-- Q1 Durable tracking: audit what is actually retained, gaps in suggestion/topic tracking, and safe recovery pointers. PENDING.
-- Q2 Tool recommendations: evaluate existing use, additional fields/catalysts, history/backtest limitations, runtime, complexity, license and future uses. PENDING.
-- Q3 ChatGPT Daily Digest fallback: assess feasibility and current import support; no digest generation or implementation authorized in this review. PENDING.
-- Q4 Search result difference: distinguish data coverage from accuracy, first-pass versus cumulative additions, and proven process problems from inference. PENDING.
+- Q1 Durable tracking: COMPLETE. Extensive state/receipts/tests exist; exhaustive earlier-chat retention cannot be certified. This index now records every topic in this request with explicit status and report links.
+- Q2 Tool recommendations: COMPLETE as documentation/source inspection; no integrations or performance benchmarks were executed.
+- Q3 ChatGPT Daily Digest fallback: ASSESSMENT COMPLETE. Feasible in conversation without Gemini/API; existing importer cannot accept Daily Digest. Validated offline digest artifact/import option remains PROPOSED, not implemented.
+- Q4 Search result difference: COMPLETE from saved evidence. Earlier narrow source checks and mixed field reasons plus weak receipts/completion counters undermined follow-up; repair used individual discovery, original sources and corrected earnings classification. No causal model comparison established.
 
 ## Current saved run facts
 500 rows. News115 at baseline; first GPT followup reported7 additions; repaired cumulative additions31, final146. Earnings387 baseline ->429,42added. Financial6added. Total79 unique field additions (News Time follows News Title and is not counted twice). Source-error fields8. Gemini digests0filled,146missing for rows with news. Historical whole-queue independent certification false;314 observation clocks unknown. Strict future source-quality policy tested offline; fresh unattended daily execution remains unproven. Focused code checks139passed. Daily schedules paused.
 
 ## Checkpoint
-Review in progress. Each agent owns a report; coordinator publishes shared tracker, state and progress. Results and recommendations must be labeled research or tested or implemented; no recommendation may be represented as deployed.
+Review complete. All five reports published with this index, shared state and progress. All recommendations below are PROPOSED; no production code, screener data or schedule changes were made. Dependency availability inspections ran; candidate-engine tests did not run because packages/pytest were absent. Prior139 focused tests are historical run-repair validation, not tests of these proposed integrations.
+
+## Tool decisions and useful future features
+| Tool/category | Existing use | Recommendation and potential fields/features | Status |
+|---|---|---|---|
+| OpenBB | Not declared in inspected manifests; no integration found in inspected code | Useful provider integration for financial statements, prices, filings and estimates only when a selected underlying provider offers missing data economically. Does not itself fix missing transaction/trades fields or provide unbiased history. Larger integration; defer. | PROPOSED / DEFER |
+| ta and pandas-ta | Neither declared; existing pandas/numpy calculations already supply many indicators | If a concrete feature is wanted, evaluate ta for moving-average convergence/divergence, directional trend strength, Bollinger/Donchian breakout and volume-flow features from existing bars. Current pandas-ta is beta and requires Python>=3.12 versus project>=3.11; verify exact provenance/version before adoption. | PROPOSED / OPTIONAL |
+| TA-Lib | Not declared in inspected manifests | Optional fast/parity calculations and candlestick patterns; verify formulas/warmup and binary compatibility. Do not add just to duplicate existing indicators. | PROPOSED / OPTIONAL |
+| BeautifulSoup4 | Not declared. Existing collector already uses HTMLParser | Only consider when a real HTML extraction gap is measured; support issuer releases, earnings notices and catalysts using existing bounded client. Not a data source or block bypass. | PROPOSED / DEFER |
+| feedparser | Not declared. RSS/Atom ingestion ALREADY IMPLEMENTED with ElementTree | First improve/measure existing source registry, issuer-feed discovery and cache. Add this parser only for demonstrated feed/date-format gaps; conditional requests may reduce unchanged downloads. No feed creates exhaustive coverage. | PROPOSED / EXTEND EXISTING FIRST |
+| vectorbt | Not declared in inspected manifests | First future candidate for fast signal/parameter backtesting and portfolio statistics, separate from daily collection. Needs historical as-known inputs and universe, costs and executable timing. | PROPOSED / FUTURE RESEARCH |
+| Backtrader | Not declared in inspected manifests | Future alternative for order lifecycle, stops, commissions, cash and portfolio simulation. Evaluate only if that simulation detail is needed. | PROPOSED / FUTURE RESEARCH |
+| FinNLP | Not declared in inspected manifests | Mine selected source adapters for filings/news, checking each source cost/availability first. Do not adopt whole framework for bulk scraping. | PROPOSED / DEFER |
+| FinGPT (inferred row9) | Not declared in inspected manifests | Future sentiment/event classifier on verified text; training/inference compute and factual evaluation required. Not a news feed or guaranteed momentum predictor. | PROPOSED / DEFER |
+
+Already present in pinned collectors/news_sources.py: PRNewswire/GlobeNewswire public RSS, shared per-stage caching, RSS/Atom parsing through ElementTree, HTMLParser issuer-feed discovery and bounded request controls. This review read the real GitHub file, rather than assuming a partial local checkout was the full repository.
+
+## Priority order for future implementation (not started)
+1. Add a reviewed ChatGPT Daily Digest input to the existing completion path, selecting Gemini or ChatGPT explicitly; source/cutoff/hash provenance, known tickers, preserved existing text, separate acceptance/rejection and both export files. Do not mislabel ChatGPT as Gemini or disguise digest text as News Title.
+2. Improve existing feed/source coverage using measured per-domain success, issuer identity, dates and accepted additions, not just successful HTTP responses. Cache unchanged feeds and stop restricted routes.
+3. Repair concrete missing-data definitions/providers and extended-to-main exports. Indicators/backtest engines do not supply Insider Transactions, Institutional Transactions or Trades data. The extended file has some transaction estimates while main fields are empty; definitions/mappings require separate investigation before copying.
+4. Consider only a few approved new technical features calculated from saved bars; measure added predictive value out of sample. No package alone proves momentum prediction.
+5. Build immutable daily history and a future backtest lab. An engine is not a reliable historical dataset: require date-specific universe including delistings, as-known fundamentals/news, corporate actions, costs and next-executable-time rules.
+
+## Answers preserved for future conversations
+- Tracking: run IDs, saved evidence, original sources, accepted/rejected imports, changes and test reports are retained. Not every past chat idea can be certified. This current request and all nine tool categories are now explicitly indexed here. New conversations must read the records; they do not automatically inherit all chat text.
+- Daily Digest: YES ChatGPT can write it from available verified source facts and import into the CSV through a proposed dedicated validation route. Current code does NOT yet support that offline digest input. Headline-only summaries must be labeled headline-only; article verification cannot be claimed when text was not read. No146-digest generation started.
+- First versus second: same saved stock universe and cutoff;115 source news,7 initially reported GPT additions,31 cumulative accepted GPT additions in reviewed result. Difference24 is arithmetic, not a second batch of31. Source checks and earnings definitions improved; old incomplete receipts prevent a universal accuracy or model-quality conclusion. Original LTGO News reason included irrelevant product-revenue-definition language after issuer-archive-only check.87 original Earnings Date outcomes were marked unsupported;80 were specifically rechecked in recovery. Optional source failures must remain separate from no-result.
+- Resource scope this review: five actual agents (four Luna low, one Sol high), official documentation browsing, read-only repository/source inspections and documentation/checkpoint GitHub writes. Zero fresh screener runs, zero market-provider API calls, zero Gemini/OpenAI API calls, zero new dependency installs. No production integration, no schedule activation. No new backtest or candidate-package runtime benchmark executed.
+
+## Resume message
+Use thedukeryan/AI-Screener-. Read AGENTS.md, docs/SCREENER_STATE.json and docs/SCREENER_REVIEW_TRACKER_2026-10-21.md plus linked reports. Continue only the task I request. Preserve run39392576802 and its verified outputs; do not repeat collection, research or digest generation merely to recover context. Keep daily schedules paused. Clearly distinguish proposed, implemented and tested work.
