@@ -2,7 +2,7 @@
   "run_id": "39392576802",
   "shard_id": "news-repair-4",
   "model": "gpt-6-luna low",
-  "revision": "initial 20 of 77 assigned rows; exact news window Oct 15 2026 23:59:59 ET through Oct 19 2026 23:59:59 ET",
+  "revision": "cumulative first 40 of 77 assigned rows; exact news window Oct 15 2026 23:59:59 ET through Oct 19 2026 23:59:59 ET",
   "checked_at_utc": "2026-10-21T04:31:13Z",
   "attempts": [
     {
@@ -233,6 +233,300 @@
       ],
       "sources_checked": [],
       "reason": "Opened issuer press-release archive; latest surfaced release was October 8, before the window."
+    },
+    {
+      "ticker": "EDIT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Editas Medicine\" EDIT news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Editas Medicine, Inc.\" EDIT press release October 2026",
+        "\"Editas Medicine, Inc.\" EDIT news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://www.editasmedicine.com/newsroom/"
+      ],
+      "reason": "Issuer newsroom lists Oct 14 as latest item, before the window."
+    },
+    {
+      "ticker": "EIG",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Employers Holdings Inc\" EIG news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Employers Holdings Inc\" EIG press release October 2026",
+        "\"Employers Holdings Inc\" EIG news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://investor.eig.com/press-releases"
+      ],
+      "reason": "Searches and issuer archive surfaced Sept 29 earnings notice and no eligible Oct 15–19 item."
+    },
+    {
+      "ticker": "EVLV",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Evolv Technologies Holdings\" EVLV news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Evolv Technologies Holdings, Inc.\" EVLV press release October 2026",
+        "\"Evolv Technologies Holdings, Inc.\" EVLV news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://ir.evolvtechnology.com/news/press-releases"
+      ],
+      "reason": "Issuer archive latest visible items Oct 7, Oct 6 and Oct 5, before the window."
+    },
+    {
+      "ticker": "EXPO",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Exponent Inc\" EXPO news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Exponent, Inc.\" EXPO press release October 2026",
+        "\"Exponent, Inc.\" EXPO news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://investors.exponent.com/investors/news-events/default.aspx"
+      ],
+      "reason": "Issuer archive surfaced Oct 8 earnings-date notice and no qualifying in-window release."
+    },
+    {
+      "ticker": "FFIN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"First Financial Bankshares\" FFIN news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"First Financial Bankshares, Inc.\" FFIN press release October 2026",
+        "\"First Financial Bankshares, Inc.\" FFIN news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://www.prnewswire.com/news-releases/first-financial-bankshares-announces-third-quarter-2026-earnings-302910462.html"
+      ],
+      "reason": "Original company-issued earnings release published Oct 15, 2026 at 16:05 ET, before the window start at 23:59:59 ET."
+    },
+    {
+      "ticker": "FLO",
+      "field": "News Title",
+      "outcome": "source_error",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Flowers Foods\" FLO news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Flowers Foods, Inc.\" FLO press release October 2026",
+        "\"Flowers Foods, Inc.\" FLO news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://flowersfoods.com/news/news-releases/"
+      ],
+      "reason": "The official site URL was inaccessible to the web open tool; search did not return a clearly qualifying original item."
+    },
+    {
+      "ticker": "FORM",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"FormFactor Inc\" FORM news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"FormFactor, Inc.\" FORM press release October 2026",
+        "\"FormFactor, Inc.\" FORM news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://www.formfactor.com/company/news-events/press-releases/"
+      ],
+      "reason": "Issuer archive surfaced Oct 7 earnings-date notice and earlier releases; no in-window item."
+    },
+    {
+      "ticker": "FRSH",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Freshworks Inc\" FRSH news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Freshworks Inc.\" FRSH press release October 2026",
+        "\"Freshworks Inc.\" FRSH news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://www.freshworks.com/company/newsroom/"
+      ],
+      "reason": "Issuer newsroom lists Oct 12 as latest company update before the window; no eligible item found."
+    },
+    {
+      "ticker": "FTRE",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Fortrea Holdings\" FTRE news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Fortrea Holdings Inc.\" FTRE press release October 2026",
+        "\"Fortrea Holdings Inc.\" FTRE news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [],
+      "reason": "Company-specific broad search routes surfaced no eligible in-window reporting or issuer release; no candidate found in the bounded searches."
+    },
+    {
+      "ticker": "GGT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Gabelli Multi-Media Trust\" GGT news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Gabelli Multi-Media Trust, Inc.\" GGT press release October 2026",
+        "\"Gabelli Multi-Media Trust, Inc.\" GGT news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [],
+      "reason": "Closed-end fund; no in-window fund announcement surfaced in bounded issuer and broad searches."
+    },
+    {
+      "ticker": "GNL",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Global Net Lease\" GNL news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Global Net Lease, Inc.\" GNL press release October 2026",
+        "\"Global Net Lease, Inc.\" GNL news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://ir.globalnetlease.com/investors/news/"
+      ],
+      "reason": "Issuer archive lists its Q3 results-date notice as Oct 15 without a time; conservative date-only boundary cannot establish publication after the 23:59:59 ET window start."
+    },
+    {
+      "ticker": "GRBK",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Green Brick Partners\" GRBK news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Green Brick Partners, Inc.\" GRBK press release October 2026",
+        "\"Green Brick Partners, Inc.\" GRBK news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://ir.greenbrickpartners.com/news-events/press-releases"
+      ],
+      "reason": "Searches surfaced no in-window release; the CEO promotion effective Oct 15 had been announced July 30, outside window."
+    },
+    {
+      "ticker": "HCSG",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Healthcare Services Group\" HCSG news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Healthcare Services Group, Inc.\" HCSG press release October 2026",
+        "\"Healthcare Services Group, Inc.\" HCSG news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://investor.hcsgcorp.com/overview/default.aspx"
+      ],
+      "reason": "Issuer page and release archive surfaced Oct 7 acquisition announcement as latest news, before window."
+    },
+    {
+      "ticker": "HIO",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Western Asset High Income Opportunity Fund\" HIO news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Western Asset High Income Opportunity Fund\" HIO press release October 2026",
+        "\"Western Asset High Income Opportunity Fund\" HIO news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://www.franklintempleton.com/investments/options/closed-end-funds/products/90073/SINGLCLASS/western-asset-high-income-opportunity-fund-inc/HIO"
+      ],
+      "reason": "Fund queries surfaced distribution/market records but no eligible October 15–19 fund announcement."
+    },
+    {
+      "ticker": "HR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Healthcare Realty Trust\" HR news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Healthcare Realty Trust Incorporated\" HR press release October 2026",
+        "\"Healthcare Realty Trust Incorporated\" HR news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://investors.healthcarerealty.com/corporate-profile/press-releases/"
+      ],
+      "reason": "Issuer archive and investor profile show Oct 5 earnings-date notice and no later in-window issuer release."
+    },
+    {
+      "ticker": "HVII",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Hennessy Capital Investment Corp\" HVII news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Hennessy Capital Investment Corp. VII\" HVII press release October 2026",
+        "\"Hennessy Capital Investment Corp. VII\" HVII news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1846416/000149315226043680/form8-k.htm"
+      ],
+      "reason": "SEC 8-K surfaced was dated Sept 22, before window; no eligible in-window company announcement surfaced."
+    },
+    {
+      "ticker": "INGM",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Ingram Micro Holding Corporation\" INGM news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Ingram Micro Holding Corporation\" INGM press release October 2026",
+        "\"Ingram Micro Holding Corporation\" INGM news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://ir.ingrammicro.com/press-releases/detail/975/ingram-micro-to-report-third-quarter-2026-financial-results-on-october-29-2026"
+      ],
+      "reason": "Issuer IR home page dates the announcement Oct 19, 2026 at 3:00am PDT; original release identifies Ingram Micro Holding Corporation (NYSE: INGM) and announces the Q3 results release and call for Oct 29."
+    },
+    {
+      "ticker": "ISD",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"PGIM Short Duration High Yield Opportunities Fund\" ISD news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"PGIM Short Duration High Yield Opportunities Fund\" ISD press release October 2026",
+        "\"PGIM Short Duration High Yield Opportunities Fund\" ISD news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://www.nasdaq.com/press-release/pgim-closed-end-funds-declare-distributions-september-october-and-november-2026"
+      ],
+      "reason": "PGIM distributions announcement surfaced as a September release, before window; no eligible fund-specific in-window item."
+    },
+    {
+      "ticker": "KROS",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Keros Therapeutics\" KROS news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Keros Therapeutics, Inc.\" KROS press release October 2026",
+        "\"Keros Therapeutics, Inc.\" KROS news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [],
+      "reason": "Company-specific broad searches surfaced no in-window company announcement; search-result market and analyst pages were not treated as news evidence."
+    },
+    {
+      "ticker": "LCLN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:34:19Z",
+      "queries": [
+        "\"Lincoln International\" LCLN news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+        "site:investors OR site:ir \"Lincoln International, Inc.\" LCLN press release October 2026",
+        "\"Lincoln International, Inc.\" LCLN news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis"
+      ],
+      "sources_checked": [
+        "https://investors.lincolninternational.com/news"
+      ],
+      "reason": "Issuer news page lists Oct 15 earnings-date notice without a time; with window opening at 23:59:59 ET, date-only evidence cannot verify it occurred inside the window."
     }
   ],
   "items": [
@@ -249,6 +543,20 @@
       "summary": "Calix unveiled updates to its Agent Workforce and Calix One platform and SmartLife capabilities at ConneXions 2026, including a new Agent Workforce Control Center, expanded agentic workflows, and planned Workflow Studio.",
       "reviewed": true,
       "reviewed_by": "This Luna low conversation opened and reviewed the original issuer press release and issuer IR listing."
+    },
+    {
+      "ticker": "INGM",
+      "kind": "news",
+      "title": "Ingram Micro to Report Third Quarter 2026 Financial Results on October 29, 2026",
+      "url": "https://ir.ingrammicro.com/press-releases/detail/975/ingram-micro-to-report-third-quarter-2026-financial-results-on-october-29-2026",
+      "source_kind": "issuer",
+      "issuer_evidence": "The original issuer press release identifies Ingram Micro Holding Corporation (NYSE: INGM).",
+      "publication_evidence": "The issuer IR home page lists the release date as October 19, 2026 at 3:00am PDT.",
+      "published_date": "2026-10-19",
+      "checked_at_utc": "2026-10-21T04:33:55Z",
+      "summary": "Ingram Micro announced it would release third-quarter 2026 results after market close on October 29 and hold a conference call that day at 2:00 p.m. PT / 5:00 p.m. ET.",
+      "reviewed": true,
+      "reviewed_by": "This Luna low conversation opened and reviewed the original issuer press release and issuer IR news listing."
     }
   ],
   "source_checks": [
@@ -609,6 +917,700 @@
       "refs": [],
       "short_factual_response": "Opened issuer press-release archive; latest surfaced release was October 8, before the window.",
       "raw_error": null
+    },
+    {
+      "ticker": "EDIT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Editas Medicine\" EDIT news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://www.editasmedicine.com/newsroom/",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [
+        "turn295search0",
+        "turn321view0"
+      ],
+      "short_factual_response": "Issuer newsroom lists Oct 14 as latest item, before the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EDIT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Editas Medicine, Inc.\" EDIT press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer newsroom lists Oct 14 as latest item, before the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EDIT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Editas Medicine, Inc.\" EDIT news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer newsroom lists Oct 14 as latest item, before the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EIG",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Employers Holdings Inc\" EIG news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://investor.eig.com/press-releases",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [],
+      "short_factual_response": "Searches and issuer archive surfaced Sept 29 earnings notice and no eligible Oct 15–19 item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EIG",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Employers Holdings Inc\" EIG press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Searches and issuer archive surfaced Sept 29 earnings notice and no eligible Oct 15–19 item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EIG",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Employers Holdings Inc\" EIG news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Searches and issuer archive surfaced Sept 29 earnings notice and no eligible Oct 15–19 item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EVLV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Evolv Technologies Holdings\" EVLV news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://ir.evolvtechnology.com/news/press-releases",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [
+        "turn295search10",
+        "turn321view2"
+      ],
+      "short_factual_response": "Issuer archive latest visible items Oct 7, Oct 6 and Oct 5, before the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EVLV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Evolv Technologies Holdings, Inc.\" EVLV press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer archive latest visible items Oct 7, Oct 6 and Oct 5, before the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EVLV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Evolv Technologies Holdings, Inc.\" EVLV news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer archive latest visible items Oct 7, Oct 6 and Oct 5, before the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EXPO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Exponent Inc\" EXPO news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://investors.exponent.com/investors/news-events/default.aspx",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [
+        "turn295search13",
+        "turn321view3"
+      ],
+      "short_factual_response": "Issuer archive surfaced Oct 8 earnings-date notice and no qualifying in-window release.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EXPO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Exponent, Inc.\" EXPO press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer archive surfaced Oct 8 earnings-date notice and no qualifying in-window release.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EXPO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Exponent, Inc.\" EXPO news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer archive surfaced Oct 8 earnings-date notice and no qualifying in-window release.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FFIN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"First Financial Bankshares\" FFIN news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://www.prnewswire.com/news-releases/first-financial-bankshares-announces-third-quarter-2026-earnings-302910462.html",
+      "status": "pageopened; outside_window",
+      "refs": [
+        "turn298search1",
+        "turn311view1"
+      ],
+      "short_factual_response": "Original company-issued earnings release published Oct 15, 2026 at 16:05 ET, before the window start at 23:59:59 ET.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FFIN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"First Financial Bankshares, Inc.\" FFIN press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Original company-issued earnings release published Oct 15, 2026 at 16:05 ET, before the window start at 23:59:59 ET.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FFIN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"First Financial Bankshares, Inc.\" FFIN news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Original company-issued earnings release published Oct 15, 2026 at 16:05 ET, before the window start at 23:59:59 ET.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FLO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Flowers Foods\" FLO news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://flowersfoods.com/news/news-releases/",
+      "status": "pageopened; source_error",
+      "refs": [],
+      "short_factual_response": "The official site URL was inaccessible to the web open tool; search did not return a clearly qualifying original item.",
+      "raw_error": "URL not accessible via open tool",
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FLO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Flowers Foods, Inc.\" FLO press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "The official site URL was inaccessible to the web open tool; search did not return a clearly qualifying original item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FLO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Flowers Foods, Inc.\" FLO news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "The official site URL was inaccessible to the web open tool; search did not return a clearly qualifying original item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FORM",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"FormFactor Inc\" FORM news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://www.formfactor.com/company/news-events/press-releases/",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [
+        "turn298search2",
+        "turn321view6"
+      ],
+      "short_factual_response": "Issuer archive surfaced Oct 7 earnings-date notice and earlier releases; no in-window item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FORM",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"FormFactor, Inc.\" FORM press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer archive surfaced Oct 7 earnings-date notice and earlier releases; no in-window item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FORM",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"FormFactor, Inc.\" FORM news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer archive surfaced Oct 7 earnings-date notice and earlier releases; no in-window item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FRSH",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Freshworks Inc\" FRSH news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://www.freshworks.com/company/newsroom/",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [
+        "turn298search7",
+        "turn311view6"
+      ],
+      "short_factual_response": "Issuer newsroom lists Oct 12 as latest company update before the window; no eligible item found.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FRSH",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Freshworks Inc.\" FRSH press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer newsroom lists Oct 12 as latest company update before the window; no eligible item found.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FRSH",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Freshworks Inc.\" FRSH news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer newsroom lists Oct 12 as latest company update before the window; no eligible item found.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FTRE",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Fortrea Holdings\" FTRE news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": null,
+      "status": "searchresults; no eligible item surfaced in bounded result; no page opened",
+      "refs": [],
+      "short_factual_response": "Company-specific broad search routes surfaced no eligible in-window reporting or issuer release; no candidate found in the bounded searches.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FTRE",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Fortrea Holdings Inc.\" FTRE press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Company-specific broad search routes surfaced no eligible in-window reporting or issuer release; no candidate found in the bounded searches.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FTRE",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Fortrea Holdings Inc.\" FTRE news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Company-specific broad search routes surfaced no eligible in-window reporting or issuer release; no candidate found in the bounded searches.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "GGT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Gabelli Multi-Media Trust\" GGT news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": null,
+      "status": "searchresults; no eligible item surfaced in bounded result; no page opened",
+      "refs": [],
+      "short_factual_response": "Closed-end fund; no in-window fund announcement surfaced in bounded issuer and broad searches.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "GGT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Gabelli Multi-Media Trust, Inc.\" GGT press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Closed-end fund; no in-window fund announcement surfaced in bounded issuer and broad searches.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "GGT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Gabelli Multi-Media Trust, Inc.\" GGT news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Closed-end fund; no in-window fund announcement surfaced in bounded issuer and broad searches.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "GNL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Global Net Lease\" GNL news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://ir.globalnetlease.com/investors/news/",
+      "status": "pageopened; outside_window",
+      "refs": [
+        "turn299search1",
+        "turn311view3"
+      ],
+      "short_factual_response": "Issuer archive lists its Q3 results-date notice as Oct 15 without a time; conservative date-only boundary cannot establish publication after the 23:59:59 ET window start.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "GNL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Global Net Lease, Inc.\" GNL press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer archive lists its Q3 results-date notice as Oct 15 without a time; conservative date-only boundary cannot establish publication after the 23:59:59 ET window start.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "GNL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Global Net Lease, Inc.\" GNL news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer archive lists its Q3 results-date notice as Oct 15 without a time; conservative date-only boundary cannot establish publication after the 23:59:59 ET window start.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "GRBK",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Green Brick Partners\" GRBK news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://ir.greenbrickpartners.com/news-events/press-releases",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [],
+      "short_factual_response": "Searches surfaced no in-window release; the CEO promotion effective Oct 15 had been announced July 30, outside window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "GRBK",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Green Brick Partners, Inc.\" GRBK press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Searches surfaced no in-window release; the CEO promotion effective Oct 15 had been announced July 30, outside window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "GRBK",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Green Brick Partners, Inc.\" GRBK news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Searches surfaced no in-window release; the CEO promotion effective Oct 15 had been announced July 30, outside window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "HCSG",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Healthcare Services Group\" HCSG news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://investor.hcsgcorp.com/overview/default.aspx",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [
+        "turn300search0",
+        "turn311view4"
+      ],
+      "short_factual_response": "Issuer page and release archive surfaced Oct 7 acquisition announcement as latest news, before window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "HCSG",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Healthcare Services Group, Inc.\" HCSG press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer page and release archive surfaced Oct 7 acquisition announcement as latest news, before window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "HCSG",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Healthcare Services Group, Inc.\" HCSG news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer page and release archive surfaced Oct 7 acquisition announcement as latest news, before window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "HIO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Western Asset High Income Opportunity Fund\" HIO news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://www.franklintempleton.com/investments/options/closed-end-funds/products/90073/SINGLCLASS/western-asset-high-income-opportunity-fund-inc/HIO",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [],
+      "short_factual_response": "Fund queries surfaced distribution/market records but no eligible October 15–19 fund announcement.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "HIO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Western Asset High Income Opportunity Fund\" HIO press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Fund queries surfaced distribution/market records but no eligible October 15–19 fund announcement.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "HIO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Western Asset High Income Opportunity Fund\" HIO news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Fund queries surfaced distribution/market records but no eligible October 15–19 fund announcement.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "HR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Healthcare Realty Trust\" HR news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://investors.healthcarerealty.com/corporate-profile/press-releases/",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [
+        "turn300search1",
+        "turn311view5"
+      ],
+      "short_factual_response": "Issuer archive and investor profile show Oct 5 earnings-date notice and no later in-window issuer release.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "HR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Healthcare Realty Trust Incorporated\" HR press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer archive and investor profile show Oct 5 earnings-date notice and no later in-window issuer release.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "HR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Healthcare Realty Trust Incorporated\" HR news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer archive and investor profile show Oct 5 earnings-date notice and no later in-window issuer release.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "HVII",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Hennessy Capital Investment Corp\" HVII news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1846416/000149315226043680/form8-k.htm",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [],
+      "short_factual_response": "SEC 8-K surfaced was dated Sept 22, before window; no eligible in-window company announcement surfaced.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "HVII",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Hennessy Capital Investment Corp. VII\" HVII press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "SEC 8-K surfaced was dated Sept 22, before window; no eligible in-window company announcement surfaced.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "HVII",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Hennessy Capital Investment Corp. VII\" HVII news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "SEC 8-K surfaced was dated Sept 22, before window; no eligible in-window company announcement surfaced.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "INGM",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Ingram Micro Holding Corporation\" INGM news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://ir.ingrammicro.com/press-releases/detail/975/ingram-micro-to-report-third-quarter-2026-financial-results-on-october-29-2026",
+      "status": "pageopened; verified eligible item",
+      "refs": [
+        "turn311view0",
+        "turn325view0"
+      ],
+      "short_factual_response": "Issuer IR home page dates the announcement Oct 19, 2026 at 3:00am PDT; original release identifies Ingram Micro Holding Corporation (NYSE: INGM) and announces the Q3 results release and call for Oct 29.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "INGM",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Ingram Micro Holding Corporation\" INGM press release October 2026",
+      "url": null,
+      "status": "searchresults; verified lead on issuer page",
+      "refs": [],
+      "short_factual_response": "Issuer IR home page dates the announcement Oct 19, 2026 at 3:00am PDT; original release identifies Ingram Micro Holding Corporation (NYSE: INGM) and announces the Q3 results release and call for Oct 29.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "INGM",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Ingram Micro Holding Corporation\" INGM news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; verified lead on issuer page",
+      "refs": [],
+      "short_factual_response": "Issuer IR home page dates the announcement Oct 19, 2026 at 3:00am PDT; original release identifies Ingram Micro Holding Corporation (NYSE: INGM) and announces the Q3 results release and call for Oct 29.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "ISD",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"PGIM Short Duration High Yield Opportunities Fund\" ISD news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://www.nasdaq.com/press-release/pgim-closed-end-funds-declare-distributions-september-october-and-november-2026",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [
+        "turn301search6"
+      ],
+      "short_factual_response": "PGIM distributions announcement surfaced as a September release, before window; no eligible fund-specific in-window item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "ISD",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"PGIM Short Duration High Yield Opportunities Fund\" ISD press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "PGIM distributions announcement surfaced as a September release, before window; no eligible fund-specific in-window item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "ISD",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"PGIM Short Duration High Yield Opportunities Fund\" ISD news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "PGIM distributions announcement surfaced as a September release, before window; no eligible fund-specific in-window item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "KROS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Keros Therapeutics\" KROS news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": null,
+      "status": "searchresults; no eligible item surfaced in bounded result; no page opened",
+      "refs": [],
+      "short_factual_response": "Company-specific broad searches surfaced no in-window company announcement; search-result market and analyst pages were not treated as news evidence.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "KROS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Keros Therapeutics, Inc.\" KROS press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Company-specific broad searches surfaced no in-window company announcement; search-result market and analyst pages were not treated as news evidence.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "KROS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Keros Therapeutics, Inc.\" KROS news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Company-specific broad searches surfaced no in-window company announcement; search-result market and analyst pages were not treated as news evidence.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "LCLN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Lincoln International\" LCLN news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://investors.lincolninternational.com/news",
+      "status": "pageopened; outside_window",
+      "refs": [
+        "turn301search1"
+      ],
+      "short_factual_response": "Issuer news page lists Oct 15 earnings-date notice without a time; with window opening at 23:59:59 ET, date-only evidence cannot verify it occurred inside the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "LCLN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Lincoln International, Inc.\" LCLN press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer news page lists Oct 15 earnings-date notice without a time; with window opening at 23:59:59 ET, date-only evidence cannot verify it occurred inside the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "LCLN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Lincoln International, Inc.\" LCLN news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer news page lists Oct 15 earnings-date notice without a time; with window opening at 23:59:59 ET, date-only evidence cannot verify it occurred inside the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
     }
   ]
 }
