@@ -2,8 +2,8 @@
   "run_id": "39392576802",
   "shard_id": "news-repair-5",
   "model": "gpt-6-luna low",
-  "revision": 4,
-  "checked_at_utc": "2026-10-21T04:44:04.405Z",
+  "revision": 5,
+  "checked_at_utc": "2026-10-21T04:44:40.165Z",
   "attempts": [
     {
       "ticker": "ABM",
@@ -573,7 +573,7 @@
       ],
       "sources_checked": [
         "https://lifetimebrands.gcs-web.com/news-releases",
-        "https://lifetimebrands.gcs-web.com/news-releases/news/news-details/2026/Lifetime-Brands-Inc-Reports-Second-Quarter-2026-Financial-Results"
+        "https://lifetimebrands.gcs-web.com/news-releases/news-release-details/lifetime-brands-inc-reports-second-quarter-2026-financial"
       ],
       "reason": "Issuer archive open returned an internal error; targeted search surfaced the original Q2 release dated Aug. 6, and no eligible item in bounded alternatives."
     },
@@ -605,7 +605,7 @@
       ],
       "sources_checked": [
         "https://www.legalzoom.com/press-releases/",
-        "https://legalzoom.gcs-web.com/news-releases/news/news-details/legalzoom-and-usaa-join-forces-deliver-legal-solutions-americas",
+        "https://legalzoom.gcs-web.com/news-releases/news-release-details/legalzoom-and-usaa-join-forces-deliver-legal-solutions-americas",
         "https://www.businesswire.com/news/home/20261015558142/en/LegalZoom-and-USAA-Join-Forces-to-Deliver-Legal-Solutions-for-Americas-Service-Members-and-Their-Families"
       ],
       "reason": "Official LegalZoom and original Business Wire releases confirm a USAA alliance dated Oct. 15, 2026; the issuer page gives no time, while a separate discovery result lists 8:00 a.m. ET, before the 11:59:59 p.m. ET window start."
@@ -1571,7 +1571,7 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "LegalZoom LZ company news October 16 2026",
       "status": "pageopened",
-      "url": "https://legalzoom.gcs-web.com/news-releases/news/news-details/legalzoom-and-usaa-join-forces-deliver-legal-solutions-americas",
+      "url": "https://legalzoom.gcs-web.com/news-releases/news-release-details/legalzoom-and-usaa-join-forces-deliver-legal-solutions-americas",
       "refs": [
         "turn458search0",
         "turn478search14",
@@ -1663,8 +1663,8 @@
         "turn467view6",
         "turn514view0"
       ],
-      "short_factual_response": "Original issuer release dated Oct. 14, 2026 (NYSE: MED) says Q3 results will be announced Oct. 26; both dates are outside the news window.",
-      "raw_error": "Internal Error, dynamic module blank, or no readable listing on opened issuer page."
+      "short_factual_response": "IR archive page displayed a captcha failure; the separate original issuer release page was opened.",
+      "raw_error": "The captcha test has failed."
     },
     {
       "tool": "mcp__codex_apps__search_service_web_run",
@@ -1848,7 +1848,7 @@
     {
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "NeoVolta NEOV company news October 16 2026",
-      "status": "pageopened",
+      "status": "blocked",
       "url": "https://neovolta.com/news/",
       "refs": [
         "turn460search14",
@@ -1856,7 +1856,8 @@
         "turn482search37",
         "turn467view10"
       ],
-      "short_factual_response": "Official newsroom page opened with zero readable lines; second route surfaced only older 2026 releases (latest visible Aug. 31 in an index). Original archive is not readable enough to establish absence; bounded check remains source_error."
+      "short_factual_response": "Official newsroom returned zero readable lines; alternative search results were older than the target window.",
+      "raw_error": "Opened official newsroom returned zero readable lines."
     },
     {
       "tool": "mcp__codex_apps__search_service_web_run",
@@ -1881,7 +1882,7 @@
     {
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "NextNav NN company news October 16 2026",
-      "status": "blocked",
+      "status": "pageopened",
       "url": "https://ir.nextnav.com/news/",
       "refs": [
         "turn460search4",
@@ -1891,8 +1892,7 @@
         "turn514view4",
         "turn514view5"
       ],
-      "short_factual_response": "Issuer news archive and second search route surfaced July 29 partnership material and older releases; no eligible Oct. 16–19 item surfaced. Archive itself returned no readable listing.",
-      "raw_error": "Internal Error, dynamic module blank, or no readable listing on opened issuer page."
+      "short_factual_response": "Official Q4-hosted NextNav news archive open showed navigation but no readable news entries."
     },
     {
       "tool": "mcp__codex_apps__search_service_web_run",
@@ -1900,14 +1900,10 @@
       "status": "pageopened",
       "url": "https://nextnav.com/type/press-release/",
       "refs": [
-        "turn460search4",
-        "turn482search2",
         "turn482search3",
-        "turn467view11",
-        "turn514view4",
-        "turn514view5"
+        "turn515view0"
       ],
-      "short_factual_response": "Issuer news archive and second search route surfaced July 29 partnership material and older releases; no eligible Oct. 16–19 item surfaced. Archive itself returned no readable listing."
+      "short_factual_response": "Official NextNav press-release archive opened and lists current press release titles; alternative search result lists older releases, no eligible Oct. 16–19 news surfaced."
     },
     {
       "tool": "mcp__codex_apps__search_service_web_run",
@@ -1966,15 +1962,14 @@
     {
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "Ranpak Holdings PACK company news October 16 2026",
-      "status": "blocked",
+      "status": "pageopened",
       "url": "https://ir.ranpak.com/news/",
       "refs": [
         "turn462search5",
         "turn485search17",
         "turn467view13"
       ],
-      "short_factual_response": "Issuer news archive opened but its news list was blank; alternative company news searches surfaced Q2 results dated July 30 and no October item. Bounded check.",
-      "raw_error": "Internal Error, dynamic module blank, or no readable listing on opened issuer page."
+      "short_factual_response": "Official Ranpak archive open did not expose readable news entries; search results surfaced July 2026 releases."
     },
     {
       "tool": "mcp__codex_apps__search_service_web_run",
@@ -2017,12 +2012,10 @@
       "status": "pageopened",
       "url": "https://patria.gcs-web.com/",
       "refs": [
-        "turn462search6",
         "turn485search0",
-        "turn485search4",
-        "turn467view14"
+        "turn515view1"
       ],
-      "short_factual_response": "Official investor release search shows the latest dated 2026 items in July; IR archive open errored, but the alternative issuer domain surfaced no in-window announcement."
+      "short_factual_response": "Official Patria investor page opened; latest press releases shown were July 31, July 29 and July 2, 2026."
     },
     {
       "tool": "mcp__codex_apps__search_service_web_run",
@@ -2095,7 +2088,7 @@
     {
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "PLDT PHI company news October 16 2026 investor news",
-      "status": "blocked",
+      "status": "pageopened",
       "url": "https://edge.pse.com.ph/companyDisclosures/form.do?cmpy_id=6",
       "refs": [
         "turn464search6",
@@ -2105,8 +2098,7 @@
         "turn467view16",
         "turn496view2"
       ],
-      "short_factual_response": "Exchange disclosure table open did not render filings; search surfaced an Oct. 16 shareholder-list filing, an administrative disclosure, and latest press release references from Sept. 23. No substantive qualifying news found in bounded routes.",
-      "raw_error": "Internal Error, dynamic module blank, or no readable listing on opened issuer page."
+      "short_factual_response": "Philippine Stock Exchange disclosure page for PLDT opened, but the filing rows were dynamically blank."
     },
     {
       "tool": "mcp__codex_apps__search_service_web_run",
@@ -2251,6 +2243,71 @@
         "turn508view2"
       ],
       "short_factual_response": "Official Redwire Stalker UAS release dated Oct. 15 is outside the window; company page shows date-only, while a secondary distribution result reports 7:00 a.m. EDT, well before 11:59:59 p.m. ET window start."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Karat Packaging Inc investor relations news releases official site",
+      "status": "searchresults",
+      "refs": [
+        "turn507search6",
+        "turn508view0",
+        "turn510view0"
+      ],
+      "short_factual_response": "Official IR site found; Nasdaq: KRT identity confirmed, press release archive page opened without readable news list."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Live Oak Bancshares third quarter 2026 financial results October 7 2026 official news release",
+      "status": "searchresults",
+      "refs": [
+        "turn507search2",
+        "turn508view1"
+      ],
+      "short_factual_response": "Original issuer notice dated Oct. 7 announces Oct. 21 results and Oct. 22 call; outside target window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"LegalZoom and USAA Join Forces\" Business Wire Oct 15 2026 time",
+      "status": "searchresults",
+      "refs": [
+        "turn512search0",
+        "turn512search10",
+        "turn508view4"
+      ],
+      "short_factual_response": "Original issuer/Business Wire article is date-only Oct. 15; discovery result records 8:00 a.m. EDT, before requested window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Redwire Secures Additional Orders Deliver Stalker UAS Oct 15 2026 press release date time",
+      "status": "searchresults",
+      "refs": [
+        "turn507search0",
+        "turn507search7",
+        "turn508view2"
+      ],
+      "short_factual_response": "Original issuer release dated Oct. 15; distribution result lists 7:00 a.m. EDT, before requested window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "open official NextNav press-release archive",
+      "status": "pageopened",
+      "url": "https://nextnav.com/type/press-release/",
+      "refs": [
+        "turn482search3",
+        "turn515view0"
+      ],
+      "short_factual_response": "Archive opened and lists press-release titles; no eligible target-window item surfaced."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "open official Patria investor-relations homepage",
+      "status": "pageopened",
+      "url": "https://patria.gcs-web.com/",
+      "refs": [
+        "turn485search0",
+        "turn515view1"
+      ],
+      "short_factual_response": "Official page lists 2026 press releases through July 31; no in-window item."
     }
   ],
   "items": [
