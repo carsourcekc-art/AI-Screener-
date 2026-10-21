@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Grouped repair worklist and bounded missing-field sample tests COMPLETE; planning/research only. No screener run or production edit.",
+  "current_task": "IMPLEMENTING authorized seven-day current news plus weekly2/3/4 history, offline ChatGPT digest fallback, prompt/resume consistency, and GitHub failure diagnosis. Small offline tests only; no large/live screener run.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,7 +25,7 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-21T10:47:48Z",
   "blocked": [],
-  "next_command": "Use docs/SCREENER_REPAIR_WORKLIST_2026-10-21.md as the ordered repair queue. Do not start implementation or a screener run until requested. Keep daily schedules paused.",
+  "next_command": "Continue this authorized implementation and verify code changes locally; save code/docs and results to GitHub. Keep source run39392576802 immutable and all schedules paused. Do not run large/live collection until user authorizes it.",
   "status": "COMPLETE_WITH_GAPS",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -882,5 +882,39 @@
     "gemini_calls": 0,
     "workflow_launches": 0,
     "daily_schedules": "paused"
+  },
+  "active_implementation": {
+    "status": "IN_PROGRESS",
+    "date": "2026-10-21",
+    "assignments": {
+      "weekly_news_collection": "gpt-6.1-sol high",
+      "weekly_news_imports": "gpt-6.1-sol high",
+      "reviewed_digest_repair": "gpt-6.1-sol high",
+      "github_readiness_repair": "gpt-6.1-sol high",
+      "prompt_reliability_update": "gpt-6-luna low"
+    },
+    "scope": "Production code/prompt repairs and bounded offline tests authorized; no full screener/live research/provider/Gemini call/workflow launch or schedule activation",
+    "news_buckets_calendar_days": {
+      "current": [
+        0,
+        7
+      ],
+      "2w": [
+        8,
+        14
+      ],
+      "3w": [
+        15,
+        21
+      ],
+      "4w": [
+        22,
+        28
+      ]
+    },
+    "news_date_format": "MM/DD/YY",
+    "news_age_format": "Nd",
+    "cutoff_timezone": "America/New_York",
+    "saved_run_immutable": "39392576802"
   }
 }
