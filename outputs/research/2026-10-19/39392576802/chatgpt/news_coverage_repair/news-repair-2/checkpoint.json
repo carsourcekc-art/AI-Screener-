@@ -2,8 +2,8 @@
   "run_id": "39392576802",
   "shard_id": "news-repair-2",
   "model": "gpt-6-luna low",
-  "revision": "initial 20 of 76 assigned rows; news window Oct 15 2026 23:59:59 ET through Oct 19 2026 23:59:59 ET",
-  "checked_at_utc": "2026-10-21T04:30:05Z",
+  "revision": "40 of 76 assigned rows checked; 20\u201339 cumulative appended after initial 0\u201319",
+  "checked_at_utc": "2026-10-21T04:32:43Z",
   "attempts": [
     {
       "ticker": "ABCL",
@@ -264,6 +264,266 @@
         "https://www.ennis.com/press-releases/"
       ],
       "reason": "Issuer archive latest results release dated Sep 21; no eligible window item."
+    },
+    {
+      "ticker": "EFR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Eaton Vance Senior Floating-Rate Trust news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.eatonvance.com/resources/closed-end-funds-press-releases.html"
+      ],
+      "reason": "Issuer closed-end-fund announcement route showed most recent release Oct 1; no in-window item surfaced."
+    },
+    {
+      "ticker": "ELVN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Enliven Therapeutics news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://ir.enliventherapeutics.com/news/press-releases"
+      ],
+      "reason": "Issuer archive lists Oct 14 board appointment as latest, outside window."
+    },
+    {
+      "ticker": "ESOA",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Energy Services of America Corporation news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://energyservicesofamerica.com/news-updates/"
+      ],
+      "reason": "Issuer newsroom contains no in-window announcement; other surfaced filings/releases dated Oct 1 or earlier."
+    },
+    {
+      "ticker": "EWTX",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Edgewise Therapeutics news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.edgewisetx.com/overview/default.aspx"
+      ],
+      "reason": "Issuer IR latest news page identifies Oct 8 as newest release; no in-window item."
+    },
+    {
+      "ticker": "FENC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Fennec Pharmaceuticals news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://fennecpharmaceuticalsinc.gcs-web.com/"
+      ],
+      "reason": "Issuer IR archive latest press release Sep 17; no in-window item."
+    },
+    {
+      "ticker": "FIVN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Five9 Inc news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.five9.com/news-releases/news-release-details/fortune-media-and-great-place-work-name-five9-2026-best"
+      ],
+      "reason": "Opened original issuer release dated Oct 15 9:00 AM EDT, before window opens at 23:59:59 ET; excluded."
+    },
+    {
+      "ticker": "FMC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "FMC Corporation news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.fmc.com/en/articles/fmc-corporation-provides-update-third-quarter-expectations-and-announces-comprehensive"
+      ],
+      "reason": "Opened original issuer release dated Oct 15; date-only publication cannot establish it followed 23:59:59 ET window opening, excluded."
+    },
+    {
+      "ticker": "FPH",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Five Point Holdings news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://ir.fivepoint.com/news-releases/2026"
+      ],
+      "reason": "Issuer archive latest Oct 15 earnings-date notice is date-only, cannot establish post-23:59:59 ET publication; excluded."
+    },
+    {
+      "ticker": "FTDR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Frontdoor Inc news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.frontdoorhome.com/press-releases"
+      ],
+      "reason": "Issuer release feed rendered without entries; second broad company query surfaced no eligible release. Bounded search, no in-window item verified."
+    },
+    {
+      "ticker": "GDOT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Green Dot Corporation news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://ir.greendot.com/news/news-releases/"
+      ],
+      "reason": "Issuer news releases page latest visible items are Aug 10 2026 and older; no in-window item."
+    },
+    {
+      "ticker": "GKOS",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Glaukos Corporation news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.glaukos.com/news/news-details/2026/Glaukos-Announces-Exclusive-License-Agreement-with-RevOpsis-Therapeutics-to-Develop-and-Commercialize-RO-104-a-First-in-Class-Tri-Specific-Biologic-for-Retinal-Diseases/default.aspx"
+      ],
+      "reason": "Opened issuer release dated Oct 8; no more recent eligible item surfaced."
+    },
+    {
+      "ticker": "GOOD",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Gladstone Commercial Corporation news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.gladstonecommercial.com/newsroom/press-releases"
+      ],
+      "reason": "Issuer archive latest release Oct 13 4:15pm EDT; before window."
+    },
+    {
+      "ticker": "GTX",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Garrett Motion Inc news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://garrettmotion.gcs-web.com/press-releases"
+      ],
+      "reason": "Issuer archive latest Oct 14 earnings-call notice; no eligible in-window item."
+    },
+    {
+      "ticker": "HFRO",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Highland Floating Rate Opportunities Fund news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.highlandfunds.com/opportunities-income-fund/"
+      ],
+      "reason": "Fund issuer page and second broad news route showed no eligible in-window announcement."
+    },
+    {
+      "ticker": "HNRG",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Hallador Energy Company news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://halladorenergy.com/news-events/news/news-details/2026/Hallador-Executes-700M-Sale-Record-Price-Lifts-Forward-Sales-to-3-Billion/default.aspx"
+      ],
+      "reason": "Opened original issuer release dated Oct 8; no in-window item surfaced."
+    },
+    {
+      "ticker": "HTB",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "HomeTrust Bancshares news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://ir.htb.com/news-events/news/default.aspx"
+      ],
+      "reason": "Company IR news feed extraction did not expose listing; separate issuer/SEC search found Oct 6 earnings notice and Oct 5 buyback completion, both pre-window."
+    },
+    {
+      "ticker": "IMVT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Immunovant Inc news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.immunovant.com/investors/news-events/press-releases"
+      ],
+      "reason": "Issuer releases latest Sep 23; no in-window item."
+    },
+    {
+      "ticker": "IRT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Independence Realty Trust news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.irtliving.com/press-releases/press-release/2026/IRT-Announces-Dates-for-Third-Quarter-2026-Earnings-Release-and-Conference-Call/default.aspx"
+      ],
+      "reason": "Opened original issuer earnings-date notice Oct 14, outside window; no in-window item."
+    },
+    {
+      "ticker": "KRC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Kilroy Realty Corporation news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.kilroyrealty.com/"
+      ],
+      "reason": "Company IR page latest surfaced Q2 results; broad second query found next Q3 date notice but dated weeks before window; no eligible item."
+    },
+    {
+      "ticker": "KZIA",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:43Z",
+      "queries": [
+        "Kazia Therapeutics news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.kaziatx.com/media-center/news"
+      ],
+      "reason": "Issuer newsroom latest Sep 22; no eligible in-window item."
     }
   ],
   "items": [],
@@ -466,6 +726,267 @@
       "status": "opened; no eligible in-window company-news item verified",
       "refs": [],
       "short_factual_response": "Issuer archive latest results release dated Sep 21; no eligible window item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "EFR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Eaton Vance Senior Floating-Rate Trust news October 16 2026",
+      "url": "https://www.eatonvance.com/resources/closed-end-funds-press-releases.html",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn287search5",
+        "turn287search20"
+      ],
+      "short_factual_response": "Issuer closed-end-fund announcement route showed most recent release Oct 1; no in-window item surfaced.",
+      "raw_error": null
+    },
+    {
+      "ticker": "ELVN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Enliven Therapeutics news October 16 2026",
+      "url": "https://ir.enliventherapeutics.com/news/press-releases",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn263search2",
+        "turn277view1"
+      ],
+      "short_factual_response": "Issuer archive lists Oct 14 board appointment as latest, outside window.",
+      "raw_error": null
+    },
+    {
+      "ticker": "ESOA",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Energy Services of America Corporation news October 16 2026",
+      "url": "https://energyservicesofamerica.com/news-updates/",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn263search32",
+        "turn277view2"
+      ],
+      "short_factual_response": "Issuer newsroom contains no in-window announcement; other surfaced filings/releases dated Oct 1 or earlier.",
+      "raw_error": null
+    },
+    {
+      "ticker": "EWTX",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Edgewise Therapeutics news October 16 2026",
+      "url": "https://investors.edgewisetx.com/overview/default.aspx",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn263search7",
+        "turn277view3"
+      ],
+      "short_factual_response": "Issuer IR latest news page identifies Oct 8 as newest release; no in-window item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "FENC",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Fennec Pharmaceuticals news October 16 2026",
+      "url": "https://fennecpharmaceuticalsinc.gcs-web.com/",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn265search20",
+        "turn278view0"
+      ],
+      "short_factual_response": "Issuer IR archive latest press release Sep 17; no in-window item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "FIVN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Five9 Inc news October 16 2026",
+      "url": "https://investors.five9.com/news-releases/news-release-details/fortune-media-and-great-place-work-name-five9-2026-best",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn287search0",
+        "turn288view1"
+      ],
+      "short_factual_response": "Opened original issuer release dated Oct 15 9:00 AM EDT, before window opens at 23:59:59 ET; excluded.",
+      "raw_error": null
+    },
+    {
+      "ticker": "FMC",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "FMC Corporation news October 16 2026",
+      "url": "https://www.fmc.com/en/articles/fmc-corporation-provides-update-third-quarter-expectations-and-announces-comprehensive",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn265search0",
+        "turn278view2"
+      ],
+      "short_factual_response": "Opened original issuer release dated Oct 15; date-only publication cannot establish it followed 23:59:59 ET window opening, excluded.",
+      "raw_error": null
+    },
+    {
+      "ticker": "FPH",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Five Point Holdings news October 16 2026",
+      "url": "https://ir.fivepoint.com/news-releases/2026",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn265search4",
+        "turn278view3"
+      ],
+      "short_factual_response": "Issuer archive latest Oct 15 earnings-date notice is date-only, cannot establish post-23:59:59 ET publication; excluded.",
+      "raw_error": null
+    },
+    {
+      "ticker": "FTDR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Frontdoor Inc news October 16 2026",
+      "url": "https://investors.frontdoorhome.com/press-releases",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn267search25",
+        "turn284view3",
+        "turn287search26"
+      ],
+      "short_factual_response": "Issuer release feed rendered without entries; second broad company query surfaced no eligible release. Bounded search, no in-window item verified.",
+      "raw_error": null
+    },
+    {
+      "ticker": "GDOT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Green Dot Corporation news October 16 2026",
+      "url": "https://ir.greendot.com/news/news-releases/",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn267search21",
+        "turn280view1"
+      ],
+      "short_factual_response": "Issuer news releases page latest visible items are Aug 10 2026 and older; no in-window item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "GKOS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Glaukos Corporation news October 16 2026",
+      "url": "https://investors.glaukos.com/news/news-details/2026/Glaukos-Announces-Exclusive-License-Agreement-with-RevOpsis-Therapeutics-to-Develop-and-Commercialize-RO-104-a-First-in-Class-Tri-Specific-Biologic-for-Retinal-Diseases/default.aspx",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn267search13",
+        "turn280view2"
+      ],
+      "short_factual_response": "Opened issuer release dated Oct 8; no more recent eligible item surfaced.",
+      "raw_error": null
+    },
+    {
+      "ticker": "GOOD",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Gladstone Commercial Corporation news October 16 2026",
+      "url": "https://www.gladstonecommercial.com/newsroom/press-releases",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn267search0",
+        "turn280view3"
+      ],
+      "short_factual_response": "Issuer archive latest release Oct 13 4:15pm EDT; before window.",
+      "raw_error": null
+    },
+    {
+      "ticker": "GTX",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Garrett Motion Inc news October 16 2026",
+      "url": "https://garrettmotion.gcs-web.com/press-releases",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn271search5",
+        "turn283view0"
+      ],
+      "short_factual_response": "Issuer archive latest Oct 14 earnings-call notice; no eligible in-window item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "HFRO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Highland Floating Rate Opportunities Fund news October 16 2026",
+      "url": "https://www.highlandfunds.com/opportunities-income-fund/",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn271search36",
+        "turn271search38"
+      ],
+      "short_factual_response": "Fund issuer page and second broad news route showed no eligible in-window announcement.",
+      "raw_error": null
+    },
+    {
+      "ticker": "HNRG",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Hallador Energy Company news October 16 2026",
+      "url": "https://halladorenergy.com/news-events/news/news-details/2026/Hallador-Executes-700M-Sale-Record-Price-Lifts-Forward-Sales-to-3-Billion/default.aspx",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn271search3",
+        "turn283view1"
+      ],
+      "short_factual_response": "Opened original issuer release dated Oct 8; no in-window item surfaced.",
+      "raw_error": null
+    },
+    {
+      "ticker": "HTB",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "HomeTrust Bancshares news October 16 2026",
+      "url": "https://ir.htb.com/news-events/news/default.aspx",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn271search0",
+        "turn283view2"
+      ],
+      "short_factual_response": "Company IR news feed extraction did not expose listing; separate issuer/SEC search found Oct 6 earnings notice and Oct 5 buyback completion, both pre-window.",
+      "raw_error": null
+    },
+    {
+      "ticker": "IMVT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Immunovant Inc news October 16 2026",
+      "url": "https://www.immunovant.com/investors/news-events/press-releases",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn274search1",
+        "turn283view3"
+      ],
+      "short_factual_response": "Issuer releases latest Sep 23; no in-window item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "IRT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Independence Realty Trust news October 16 2026",
+      "url": "https://investors.irtliving.com/press-releases/press-release/2026/IRT-Announces-Dates-for-Third-Quarter-2026-Earnings-Release-and-Conference-Call/default.aspx",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn290search0",
+        "turn290search1"
+      ],
+      "short_factual_response": "Opened original issuer earnings-date notice Oct 14, outside window; no in-window item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "KRC",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Kilroy Realty Corporation news October 16 2026",
+      "url": "https://investors.kilroyrealty.com/",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn274search26",
+        "turn274search29"
+      ],
+      "short_factual_response": "Company IR page latest surfaced Q2 results; broad second query found next Q3 date notice but dated weeks before window; no eligible item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "KZIA",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Kazia Therapeutics news October 16 2026",
+      "url": "https://www.kaziatx.com/media-center/news",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn274search3",
+        "turn284view2"
+      ],
+      "short_factual_response": "Issuer newsroom latest Sep 22; no eligible in-window item.",
       "raw_error": null
     }
   ]
