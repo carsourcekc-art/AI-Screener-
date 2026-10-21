@@ -1,0 +1,201 @@
+{
+  "run_id": "39392576802",
+  "shard_id": "news-repair-5",
+  "model": "gpt-6-luna low",
+  "revision": "news coverage recovery checkpoint",
+  "checked_at_utc": "2026-10-21T04:32:26.452Z",
+  "attempts": [
+    {
+      "ticker": "ABM",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:26.452Z",
+      "actualqueries": [
+        "ABM Industries news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://abm.gcs-web.com/news-events/press-releases"
+      ],
+      "reason": "Issuer archive opened; latest displayed releases are September 24 and earlier, outside window."
+    },
+    {
+      "ticker": "ACRE",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:26.452Z",
+      "actualqueries": [
+        "Ares Commercial Real Estate ACRE news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.acre.ares.com/news"
+      ],
+      "reason": "Issuer archive opened; latest release shown is Aug. 4, 2026."
+    },
+    {
+      "ticker": "AGO",
+      "field": "News Title",
+      "outcome": "source_error",
+      "checked_at_utc": "2026-10-21T04:32:26.452Z",
+      "actualqueries": [
+        "Assured Guaranty AGO news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://info.assuredguaranty.com/press-room/default.aspx"
+      ],
+      "reason": "Issuer pressroom page opened but returned no readable release listing; bounded check cannot establish absence."
+    },
+    {
+      "ticker": "ALNT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:26.452Z",
+      "actualqueries": [
+        "Allient Inc ALNT news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://allient.com/category/press-releases/"
+      ],
+      "reason": "Issuer press-release archive opened; latest substantive release is Oct. 8. Search surfaced Oct. 16 blog/informational content, not substantive company news."
+    },
+    {
+      "ticker": "ANGO",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:26.452Z",
+      "actualqueries": [
+        "AngioDynamics Inc ANGO company news press release October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.angiodynamics.com/news-events/press-releases"
+      ],
+      "reason": "Issuer archive opened; latest entry Oct. 14, preceding window; next entries Oct. 8."
+    },
+    {
+      "ticker": "ARTV",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:26.452Z",
+      "actualqueries": [
+        "Artiva Biotherapeutics ARTV news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.artivabio.com/overview/default.aspx"
+      ],
+      "reason": "Issuer IR overview confirms company identity; latest-news module returned no entries. Search surfaced issuer item dated Oct. 2 only."
+    },
+    {
+      "ticker": "ATLQ",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:26.452Z",
+      "actualqueries": [
+        "JAB Acquisition Corp I ATLQ news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/2128739/000121390026092644/ea0303040-8k_jabacq1.htm"
+      ],
+      "reason": "SEC 8-K opened; content concerns Aug. 17 name/ticker settlement and was filed Aug. 21, outside window."
+    },
+    {
+      "ticker": "AVNT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:32:26.452Z",
+      "actualqueries": [
+        "Avient Corporation AVNT news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.avient.com/investors/investor-news"
+      ],
+      "reason": "Issuer investor news archive opened; latest item Oct. 14; preceding entries Oct. 9 and Oct. 6, all before window."
+    }
+  ],
+  "source_checks": [
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "ABM Industries news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn232search17"
+      ],
+      "short_factual_response": "Issuer press release archive surfaced; opened archive showed latest September 2026."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Ares Commercial Real Estate ACRE news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.acre.ares.com/news",
+      "refs": [
+        "turn232search3",
+        "turn233view1"
+      ],
+      "short_factual_response": "Issuer archive lists Aug. 4, 2026 as newest release."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Assured Guaranty AGO news October 16 2026",
+      "status": "pageopened",
+      "url": "https://info.assuredguaranty.com/press-room/default.aspx",
+      "refs": [
+        "turn232search20",
+        "turn233view2"
+      ],
+      "short_factual_response": "Opened pressroom displayed navigation/contact elements but no readable release list."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Allient Inc ALNT news October 16 2026",
+      "status": "pageopened",
+      "url": "https://allient.com/category/press-releases/",
+      "refs": [
+        "turn232search1",
+        "turn233view3"
+      ],
+      "short_factual_response": "Archive shows Oct. 8 latest substantive release; search also returned Oct. 16 blog."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "AngioDynamics Inc ANGO company news press release October 16 2026",
+      "status": "pageopened",
+      "url": "https://investors.angiodynamics.com/news-events/press-releases",
+      "refs": [
+        "turn266search0",
+        "turn269view0"
+      ],
+      "short_factual_response": "Latest issuer release dated Oct. 14, followed by Oct. 8 items."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Artiva Biotherapeutics ARTV news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investors.artivabio.com/overview/default.aspx",
+      "refs": [
+        "turn266search30",
+        "turn269view1"
+      ],
+      "short_factual_response": "Official IR page confirms Artiva identity; latest-news module blank; search result has Oct. 2 issuer release."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "JAB Acquisition Corp I ATLQ news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.sec.gov/Archives/edgar/data/2128739/000121390026092644/ea0303040-8k_jabacq1.htm",
+      "refs": [
+        "turn266search10",
+        "turn269view2"
+      ],
+      "short_factual_response": "SEC filing concerns Aug. 17 settlement, dated Aug. 21."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Avient Corporation AVNT news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.avient.com/investors/investor-news",
+      "refs": [
+        "turn266search1",
+        "turn269view3"
+      ],
+      "short_factual_response": "Official investor archive shows Oct. 14, Oct. 9 and Oct. 6 entries as newest."
+    }
+  ]
+}
