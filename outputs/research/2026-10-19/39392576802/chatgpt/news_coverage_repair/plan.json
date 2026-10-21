@@ -1,0 +1,2305 @@
+{
+  "run_id": "39392576802",
+  "source_directory": "outputs/research/2026-10-19/39392576802",
+  "kind": "news_coverage_recovery",
+  "created_at_utc": "2026-10-21T04:28:07.714Z",
+  "cutoff": "2026-10-19T23:59:59-04:00",
+  "news_window_start": "2026-10-15T23:59:59-04:00",
+  "baseline_sha256": "53d91b50c9b235c54852368cce4123b0f89b93d2b3cca103efb1cbdf1c63e854",
+  "scope": "All queued news without retained verified candidates, due inadequate historical search audit trail; preserve original claim history; no source recollection.",
+  "assignment_rule": "Original full queue row index modulo5, same ticker ownership as deterministic full plan",
+  "shards": [
+    {
+      "shard_id": "news-repair-1",
+      "rows": [
+        {
+          "ticker": "ABVX",
+          "company": "Abivax SA",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer news archive lists Sept 30 and Sept 21 releases as newest, before the window."
+        },
+        {
+          "ticker": "AHRT",
+          "company": "AH Realty Trust, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Saved candidate dated Sep 17, outside four-day window; no in-window item found in checked issuer material."
+        },
+        {
+          "ticker": "ALRS",
+          "company": "Alerus Financial Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer's latest release is Oct 1, outside the window; earlier entries are Aug 27 and July 29."
+        },
+        {
+          "ticker": "ANRO",
+          "company": "Alto Neuroscience, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Alto Neuroscience issuer archive and Q2 filing search found no announcement inside the Oct 15–19 window."
+        },
+        {
+          "ticker": "ASAN",
+          "company": "Asana, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Asana issuer news archive shows latest release Sep 28, before window."
+        },
+        {
+          "ticker": "ATRO",
+          "company": "Astronics Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive latest release is Aug 31, before window."
+        },
+        {
+          "ticker": "AWF",
+          "company": "Alliancebernstein Global High I",
+          "previous_outcome": "source_error",
+          "previous_reason": "Nasdaq press-release archive showed data unavailable and Zacks returned no_data; no accessible issuer archive confirmed in this pass."
+        },
+        {
+          "ticker": "BCAL",
+          "company": "California BanCorp",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "California BanCorp's official quarterly-results archive shows Q2 results and no in-window company release in the checked results."
+        },
+        {
+          "ticker": "BHVN",
+          "company": "Biohaven Ltd.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Biohaven issuer page lists Oct 8 as latest press release, before the window."
+        },
+        {
+          "ticker": "BORR",
+          "company": "Borr Drilling Limited",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Borr Drilling's latest surfaced issuer announcement is dated Sep 30, before the window."
+        },
+        {
+          "ticker": "BV",
+          "company": "BrightView Holdings, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "BrightView's issuer archive shows its latest earnings release and dividend news dated Oct 1, before the window."
+        },
+        {
+          "ticker": "CAR",
+          "company": "Avis Budget Group, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Avis Budget's issuer archive shows its Q3 results announcement dated Oct 9, before the window."
+        },
+        {
+          "ticker": "CLMT",
+          "company": "Calumet, Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Calumet's Oct 15 debt-redemption announcement has no verified time and cannot be confirmed after the saved Oct 15 11:59 PM EDT window start."
+        },
+        {
+          "ticker": "CNS",
+          "company": "Cohen & Steers Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Cohen & Steers' Q3 results were released Oct 15 after the close, before the saved window begins at 11:59 PM EDT; flagged as a near-window item."
+        },
+        {
+          "ticker": "CRTO",
+          "company": "Criteo S.A.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Criteo's issuer archive shows Oct 5 as its latest release, before the window."
+        },
+        {
+          "ticker": "CV",
+          "company": "CapsoVision, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "CapsoVision's latest issuer release is dated Oct 13, before the window."
+        },
+        {
+          "ticker": "DAN",
+          "company": "Dana Incorporated",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Dana's latest surfaced release is its Oct 7 Q3 earnings-date announcement, before the window."
+        },
+        {
+          "ticker": "DGXX",
+          "company": "Digi Power X Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer/SEC results page shows the latest identified Q2 report is Aug 14; no eligible Oct 15–19 company release."
+        },
+        {
+          "ticker": "DOLE",
+          "company": "Dole plc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Latest identified Q2 results release is outside window; Zacks Oct 12 generic stock commentary is also before window."
+        },
+        {
+          "ticker": "DY",
+          "company": "Dycom Industries, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer news archive's latest identified Q2 earnings release is Aug 26; Oct 20 Zacks result is after cutoff."
+        },
+        {
+          "ticker": "EFOR",
+          "company": "Everforth, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer investor page's latest identified news is Oct 14, before the window."
+        },
+        {
+          "ticker": "ELMT",
+          "company": "The Elmet Group Co.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "The broad search did not surface a qualifying issuer release in Oct 15–19; no eligible item was verified in the available issuer material."
+        },
+        {
+          "ticker": "ENVA",
+          "company": "Enova International, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer IR page lists Oct 8 Q3 earnings-call notice; before the window. Other latest identified release Sept 14."
+        },
+        {
+          "ticker": "EVTC",
+          "company": "Evertec, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release surfaced in this pass."
+        },
+        {
+          "ticker": "FCEL",
+          "company": "FuelCell Energy, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer newsroom lists Oct 12 manufacturing appointment and Oct 7 CFO transition, both before window; no eligible item found."
+        },
+        {
+          "ticker": "FIBK",
+          "company": "First Interstate BancSystem, In",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer investor page and search show upcoming Q3 results on Oct 22; the dated notice was Oct 5, before window."
+        },
+        {
+          "ticker": "FLWS",
+          "company": "1-800-FLOWERS.COM, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release was verified in this pass."
+        },
+        {
+          "ticker": "FOSL",
+          "company": "Fossil Group, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer page lists Aug 12 Q2 results and July 22 date notice; no eligible in-window release."
+        },
+        {
+          "ticker": "FSV",
+          "company": "FirstService Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release was verified in this pass."
+        },
+        {
+          "ticker": "FXHO",
+          "company": "UTime Limited",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No in-window issuer news verified in the search results or company materials checked."
+        },
+        {
+          "ticker": "GHY",
+          "company": "PGIM Global Short Duration High",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end high-yield fund; no eligible announcement verified."
+        },
+        {
+          "ticker": "GOLF",
+          "company": "Acushnet Holdings Corp.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive's latest identified results are May 15; no in-window release verified."
+        },
+        {
+          "ticker": "GTN",
+          "company": "Gray Media, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "HE",
+          "company": "Hawaiian Electric Industries, I",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible issuer release in the saved news window surfaced in this search pass."
+        },
+        {
+          "ticker": "HMN",
+          "company": "Horace Mann Educators Corporati",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement surfaced."
+        },
+        {
+          "ticker": "HSHP",
+          "company": "Himalaya Shipping Ltd.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement surfaced."
+        },
+        {
+          "ticker": "IMPP",
+          "company": "Imperial Petroleum Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement surfaced."
+        },
+        {
+          "ticker": "INN",
+          "company": "Summit Hotel Properties, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release identified in this pass."
+        },
+        {
+          "ticker": "KFRC",
+          "company": "Kforce, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement identified."
+        },
+        {
+          "ticker": "KTF",
+          "company": "DWS Municipal Income Trust",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end municipal fund; no eligible in-window issuer announcement identified."
+        },
+        {
+          "ticker": "LEA",
+          "company": "Lear Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement identified."
+        },
+        {
+          "ticker": "LOPE",
+          "company": "Grand Canyon Education, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found in this pass."
+        },
+        {
+          "ticker": "LZM",
+          "company": "Lifezone Metals Limited",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "MBGL",
+          "company": "Mobility Global Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer IR page shows Oct 8 Q3-results date notice; before window."
+        },
+        {
+          "ticker": "MKTX",
+          "company": "MarketAxess Holdings, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window company release verified in this pass."
+        },
+        {
+          "ticker": "MPB",
+          "company": "Mid Penn Bancorp",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "MUJ",
+          "company": "Blackrock MuniHoldings New Jers",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end municipal bond fund; no qualifying in-window release verified."
+        },
+        {
+          "ticker": "NEXA",
+          "company": "Nexa Resources S.A.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "NNNN",
+          "company": "Anbio Biotechnology",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified in this search pass."
+        },
+        {
+          "ticker": "NVEC",
+          "company": "NVE Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer release archive's latest identified item is July 22; Oct 21 earnings event is not an eligible in-window release."
+        },
+        {
+          "ticker": "OFG",
+          "company": "OFG Bancorp",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PAGP",
+          "company": "Plains GP Holdings, L.P.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PBH",
+          "company": "Prestige Consumer Healthcare In",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PEPG",
+          "company": "PepGen Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive shows latest reports Aug 6; clinical-stage company has no operating product revenue for screen definition."
+        },
+        {
+          "ticker": "PHK",
+          "company": "Pimco High Income Fund Pimco Hi",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end fund; no qualifying in-window release verified."
+        },
+        {
+          "ticker": "PTON",
+          "company": "Peloton Interactive, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release found."
+        },
+        {
+          "ticker": "QS",
+          "company": "QuantumScape Corp",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release found."
+        },
+        {
+          "ticker": "RES",
+          "company": "RPC INC",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release found."
+        },
+        {
+          "ticker": "RTAC",
+          "company": "Renatus Tactical Acquisition Corp I",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Search results primarily showed historical-price pages; no timely company news lead found. This is a bounded search result, not proof no news existed."
+        },
+        {
+          "ticker": "RWT",
+          "company": "REDWOOD TRUST INC",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Official IR page lists latest news Oct 13, 2026, before window start (lines 95-103)."
+        },
+        {
+          "ticker": "SANA",
+          "company": "Sana Biotechnology, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No in-window item surfaced on targeted search."
+        },
+        {
+          "ticker": "SFBS",
+          "company": "ServisFirst Bancshares, Inc.",
+          "previous_outcome": "source_error",
+          "previous_reason": "Primary source could not be reverified during bounded audit/repair; prior claim preserved outside approved items."
+        },
+        {
+          "ticker": "SJT",
+          "company": "San Juan Basin Royalty Trust",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "SND",
+          "company": "Smart Sand, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window company release verified."
+        },
+        {
+          "ticker": "STRA",
+          "company": "Strategic Education, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "SWMR",
+          "company": "Swarmer, Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "THO",
+          "company": "THOR INDUSTRIES INC",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "TREX",
+          "company": "Trex Company, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer IR page lists Oct 1 earnings timing notice, before window."
+        },
+        {
+          "ticker": "TYRA",
+          "company": "Tyra Biosciences, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified; clinical-stage biotech."
+        },
+        {
+          "ticker": "UGP",
+          "company": "Ultrapar Participacoes S.A. (Ne",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "VAC",
+          "company": "Marriott Vacations Worldwide Co",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "VGM",
+          "company": "Invesco Trust for Investment Grade Municipals",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end municipal trust; no eligible in-window announcement."
+        },
+        {
+          "ticker": "VMD",
+          "company": "Viemed Healthcare, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "WHWK",
+          "company": "Whitehawk Therapeutics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "WLTH",
+          "company": "Wealthfront Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "WYHG",
+          "company": "Wing Yip Food Holdings Group Ltd",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        }
+      ]
+    },
+    {
+      "shard_id": "news-repair-2",
+      "rows": [
+        {
+          "ticker": "ABCL",
+          "company": "AbCellera Biologics Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer news archive results show latest release Oct 8, 2026, before the four-day window."
+        },
+        {
+          "ticker": "ACDC",
+          "company": "ProFrac Holding Corp.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer press-release archive lists Aug 6, 2026 as latest, before the window."
+        },
+        {
+          "ticker": "AKTS",
+          "company": "Aktis Oncology, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Saved candidate dated Oct 1, outside four-day window; no in-window item found in checked material."
+        },
+        {
+          "ticker": "ALTI",
+          "company": "AlTi Global, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "AlTi's material credit agreement was filed Oct 20, after the Oct 19 snapshot cutoff; issuer press-release archive shows no in-window release."
+        },
+        {
+          "ticker": "ARCB",
+          "company": "ArcBest Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive lists Oct 13 as latest item, before window."
+        },
+        {
+          "ticker": "ASTH",
+          "company": "Astrana Health Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer's latest release is Oct 9; no in-window release found."
+        },
+        {
+          "ticker": "AUB",
+          "company": "Atlantic Union Bankshares Corpo",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Latest result published Oct 20 at 6:45am ET, after cutoff; prior release Sep 29."
+        },
+        {
+          "ticker": "AYI",
+          "company": "Acuity Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Acuity's issuer news page shows its latest release Sep 29, before the window."
+        },
+        {
+          "ticker": "BDC",
+          "company": "Belden Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Belden's latest surfaced news is its Q2 results/dividend material from August; no in-window item found."
+        },
+        {
+          "ticker": "BILI",
+          "company": "Bilibili Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Bilibili's latest surfaced shareholder-meeting announcement is dated Sep 25, before the window."
+        },
+        {
+          "ticker": "BZUN",
+          "company": "Baozun Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Baozun's issuer page lists Sep 24 share-repurchase news as its newest release before the window."
+        },
+        {
+          "ticker": "CHH",
+          "company": "Choice Hotels International, In",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Choice Hotels' Q3 earnings-date announcement was Oct 7, before the window."
+        },
+        {
+          "ticker": "CLOV",
+          "company": "Clover Health Investments, Corp",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Clover Health's latest surfaced releases are dated Oct 8 and Oct 7, before the window."
+        },
+        {
+          "ticker": "CNXN",
+          "company": "PC Connection, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "PC Connection's latest surfaced release set its Q3 report date in mid-October, before the saved window."
+        },
+        {
+          "ticker": "CRVS",
+          "company": "Corvus Pharmaceuticals, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive shows June 9 as latest company release, before the window."
+        },
+        {
+          "ticker": "CVBF",
+          "company": "CVB Financial Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "CVB Financial's issuer press-release archive shows July 22 as its latest surfaced release, before the window."
+        },
+        {
+          "ticker": "DAVA",
+          "company": "Endava plc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Endava's issuer page shows Sep 21 as its latest news, before the window."
+        },
+        {
+          "ticker": "DHF",
+          "company": "Dreyfus High Yield Strategies F",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end high-yield fund; checked fund page and search results, no eligible in-window issuer announcement located."
+        },
+        {
+          "ticker": "DPC",
+          "company": "DPC Holdings PLC",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer news archive lists Oct 12 sale announcement, before window."
+        },
+        {
+          "ticker": "EBF",
+          "company": "Ennis, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer results page is dated Sep 21; no eligible in-window release found."
+        },
+        {
+          "ticker": "EFR",
+          "company": "Eaton Vance Senior Floating-Rat",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end floating-rate fund; no eligible in-window issuer announcement located. Operating-company earnings metrics are not applicable."
+        },
+        {
+          "ticker": "ELVN",
+          "company": "Enliven Therapeutics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window release found; the issuer's recent corporate updates identified by search were outside the saved window."
+        },
+        {
+          "ticker": "ESOA",
+          "company": "Energy Services of America Corp",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release surfaced in this pass."
+        },
+        {
+          "ticker": "EWTX",
+          "company": "Edgewise Therapeutics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Latest identified issuer earnings release is Aug 6; no qualifying in-window release surfaced."
+        },
+        {
+          "ticker": "FENC",
+          "company": "Fennec Pharmaceuticals Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release surfaced in this pass."
+        },
+        {
+          "ticker": "FIVN",
+          "company": "Five9, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer press-release search lists an Oct 15 workplace recognition release; date-only, cannot establish it was posted after the saved Oct 15 23:59 ET opening. Flagged and excluded."
+        },
+        {
+          "ticker": "FMC",
+          "company": "FMC Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer release is dated Oct 15, but page provides no clock time; cannot establish it was after window opening late that day. Flagged and excluded."
+        },
+        {
+          "ticker": "FPH",
+          "company": "Five Point Holdings, LLC",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release was verified in this pass."
+        },
+        {
+          "ticker": "FTDR",
+          "company": "frontdoor, inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer page shows Q2 report and Oct 8 Q3 earnings notice; no eligible in-window announcement."
+        },
+        {
+          "ticker": "GDOT",
+          "company": "Green Dot Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible issuer announcement found in the checked window."
+        },
+        {
+          "ticker": "GKOS",
+          "company": "Glaukos Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer search found an upcoming Q3 results notice dated Oct 7, before window; no in-window release verified."
+        },
+        {
+          "ticker": "GOOD",
+          "company": "Gladstone Commercial Corporatio",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "GTX",
+          "company": "Garrett Motion Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "HFRO",
+          "company": "Highland Floating Rate Opportun",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end income fund; no eligible release was found in the search pass."
+        },
+        {
+          "ticker": "HNRG",
+          "company": "Hallador Energy Company",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement surfaced."
+        },
+        {
+          "ticker": "HTB",
+          "company": "HomeTrust Bancshares, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement surfaced."
+        },
+        {
+          "ticker": "IMVT",
+          "company": "Immunovant, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive's latest identified corporate update is Aug 6, before window."
+        },
+        {
+          "ticker": "IRT",
+          "company": "Independence Realty Trust, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release identified in this pass."
+        },
+        {
+          "ticker": "KRC",
+          "company": "Kilroy Realty Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement identified."
+        },
+        {
+          "ticker": "KZIA",
+          "company": "Kazia Therapeutics Limited",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer describes clinical oncology drug-development company; no eligible in-window release identified."
+        },
+        {
+          "ticker": "LGN",
+          "company": "Legence Corp.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement identified."
+        },
+        {
+          "ticker": "LTGO",
+          "company": "Latigo Biotherapeutics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found; clinical-stage biotech has no operating product revenue for the screen definition."
+        },
+        {
+          "ticker": "M",
+          "company": "Macy's Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "MCHB",
+          "company": "Mechanics Bancorp",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "MFP",
+          "company": "Midera Food Processing, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "MLYS",
+          "company": "Mineralys Therapeutics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window release verified; clinical-stage biotech operating revenue metric not applicable."
+        },
+        {
+          "ticker": "NAC",
+          "company": "Nuveen California Quality Munic",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end municipal fund; no qualifying in-window release verified."
+        },
+        {
+          "ticker": "NFJ",
+          "company": "AllianzGI NFJ Dividend, Interes",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end fund; no qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "NPKI",
+          "company": "NPK International Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "NVRI",
+          "company": "Enviri Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "OIA",
+          "company": "Invesco Municipal Income Opport",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end municipal fund; no qualifying in-window release verified."
+        },
+        {
+          "ticker": "ORC",
+          "company": "Orchid Island Capital, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PAGS",
+          "company": "PagSeguro Digital Ltd.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PCN",
+          "company": "Pimco Corporate & Income Strate",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end fund; no qualifying in-window release verified."
+        },
+        {
+          "ticker": "PFBC",
+          "company": "Preferred Bank",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PLBL",
+          "company": "Polibeli Group Ltd",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PRVA",
+          "company": "Privia Health Group, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release found."
+        },
+        {
+          "ticker": "PURR",
+          "company": "Hyperliquid Strategies Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release found."
+        },
+        {
+          "ticker": "QUBT",
+          "company": "Quantum Computing Inc.",
+          "previous_outcome": "checked_no_relevant_result"
+        },
+        {
+          "ticker": "RHLD",
+          "company": "Resolute Holdings Management, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release found."
+        },
+        {
+          "ticker": "RTSN",
+          "company": "Retension Pharmaceuticals, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No in-window release lead surfaced."
+        },
+        {
+          "ticker": "RZAI",
+          "company": "Roze AI Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Search returned historical trading pages; no timely issuer news lead. Company identity is provisional."
+        },
+        {
+          "ticker": "SHAK",
+          "company": "Shake Shack, Inc.",
+          "previous_outcome": "source_error",
+          "previous_reason": "Potential leads require original filing or issuer source."
+        },
+        {
+          "ticker": "SNDR",
+          "company": "Schneider National, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "SPTX",
+          "company": "Seaport Therapeutics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "STRD",
+          "company": "Strategy Inc - 10.00% Series A ",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Preferred stock security; no eligible in-window issuer announcement found."
+        },
+        {
+          "ticker": "SWRD",
+          "company": "Stewards Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "TDAY",
+          "company": "USA TODAY Co., Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "TIC",
+          "company": "TIC Solutions, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "TRTX",
+          "company": "TPG RE Finance Trust, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "UNF",
+          "company": "UNIFIRST CORP",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "VCV",
+          "company": "Invesco California Value Municipal Income Trust",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end municipal fund; no eligible release verified."
+        },
+        {
+          "ticker": "VIAV",
+          "company": "VIAVI SOLUTIONS INC.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive's latest identified results announcement was July 15, before window."
+        },
+        {
+          "ticker": "VYGR",
+          "company": "Voyager Therapeutics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "WMK",
+          "company": "WEIS MARKETS INC",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "XHR",
+          "company": "Xenia Hotels & Resorts, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        }
+      ]
+    },
+    {
+      "shard_id": "news-repair-3",
+      "rows": [
+        {
+          "ticker": "ABEO",
+          "company": "Abeona Therapeutics Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer Recent News lists Oct 2, 2026 as latest release, before the window."
+        },
+        {
+          "ticker": "ACI",
+          "company": "Albertsons Companies, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Date-only Oct 15 cannot establish publication after window opens late Oct 15 ET; excluded, continue."
+        },
+        {
+          "ticker": "AFYA",
+          "company": "Afya Limited",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Latest located source release was Oct 1, 2026, outside window; no later in-window result located."
+        },
+        {
+          "ticker": "ALLT",
+          "company": "Allot Ltd.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer release archive newest located press item Aug 12, 2026."
+        },
+        {
+          "ticker": "AMC",
+          "company": "AMC Entertainment Holdings, Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive's latest release is Oct 9; Oct 19 market-activity articles are not company announcements."
+        },
+        {
+          "ticker": "ARE",
+          "company": "Alexandria Real Estate Equities",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer's listed Q3 call announcement is Aug 25; no in-window release found."
+        },
+        {
+          "ticker": "ATEX",
+          "company": "Anterix Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive latest is Sep 21, before window."
+        },
+        {
+          "ticker": "AUNA",
+          "company": "Auna SA",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Auna's Oct 15 preliminary operating update was published at 8:30 AM EDT, before the news window began at 11:59 PM EDT that day."
+        },
+        {
+          "ticker": "AZZ",
+          "company": "AZZ Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "AZZ issuer archive shows releases dated Oct 13 and Oct 8 as newest, both before the window opens."
+        },
+        {
+          "ticker": "BIO",
+          "company": "Bio-Rad Laboratories, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Bio-Rad issuer page shows Q2 results dated Aug 4 and next Q3 results scheduled for Nov 4; no in-window release found."
+        },
+        {
+          "ticker": "BRSP",
+          "company": "BrightSpire Capital, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "BrightSpire issuer archive shows the latest earnings-date announcement on Oct 1, before the window."
+        },
+        {
+          "ticker": "CBRL",
+          "company": "Cracker Barrel Old Country Stor",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Cracker Barrel's issuer press-release archive shows its latest release dated Sep 9, before the window."
+        },
+        {
+          "ticker": "CHY",
+          "company": "Calamos Convertible and High In",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Calamos' monthly distribution notice is dated Oct 1, before the window; no in-window fund news found."
+        },
+        {
+          "ticker": "CMP",
+          "company": "Compass Minerals Intl Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "SEC filing for Compass Minerals was accepted Oct 15 at 4:36 PM ET, before the window opened at 11:59 PM ET."
+        },
+        {
+          "ticker": "CRML",
+          "company": "Critical Metals Corp.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Critical Metals' issuer archive shows Oct 5 as the latest release, before the window."
+        },
+        {
+          "ticker": "CTVA",
+          "company": "Corteva, Inc.",
+          "previous_outcome": "source_error",
+          "previous_reason": "No issuer release page result could be confirmed in this search pass; broad web results were stock recaps, not company announcements."
+        },
+        {
+          "ticker": "CVEO",
+          "company": "Civeo Corporation (Canada)",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Civeo's issuer archive shows July 23 as its latest surfaced news, before the window."
+        },
+        {
+          "ticker": "DIBS",
+          "company": "1stdibs.com, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer calendar lists Oct 13 Q3 earnings-date announcement and Oct 6 investor conference, both before the window."
+        },
+        {
+          "ticker": "ECVT",
+          "company": "Ecovyst Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive's latest identified results are May 5; no eligible in-window release found."
+        },
+        {
+          "ticker": "EIC",
+          "company": "Eagle Point Income Company Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end income fund; no eligible in-window issuer announcement located. Operating-company revenue/EPS/debt-equity metrics are not applicable."
+        },
+        {
+          "ticker": "ENGS",
+          "company": "Energys Group Limited",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window release could be verified from the checked search results or company site."
+        },
+        {
+          "ticker": "ESTA",
+          "company": "Establishment Labs Holdings Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release surfaced in this pass."
+        },
+        {
+          "ticker": "EXP",
+          "company": "Eagle Materials Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release surfaced in this pass."
+        },
+        {
+          "ticker": "FF",
+          "company": "FutureFuel Corp.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release surfaced in this pass."
+        },
+        {
+          "ticker": "FIZZ",
+          "company": "National Beverage Corp.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release was verified in this pass."
+        },
+        {
+          "ticker": "FND",
+          "company": "Floor & Decor Holdings, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release was verified in this pass."
+        },
+        {
+          "ticker": "FRPH",
+          "company": "FRP Holdings, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release was verified in this pass."
+        },
+        {
+          "ticker": "FTHY",
+          "company": "First Trust High Yield Opportunities 2027 Term Fund",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end term fund; no eligible in-window announcement was verified."
+        },
+        {
+          "ticker": "GDYN",
+          "company": "Grid Dynamics Holdings, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible issuer announcement found in the checked window."
+        },
+        {
+          "ticker": "GLOO",
+          "company": "Gloo Holdings, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "GPRE",
+          "company": "Green Plains, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive lists Oct 1 production milestone and prior Q2 report, outside window."
+        },
+        {
+          "ticker": "HAPN",
+          "company": "Happen, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "HGTY",
+          "company": "Hagerty, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement surfaced."
+        },
+        {
+          "ticker": "HQL",
+          "company": "TeklaLife Sciences Investors",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end life-sciences fund; no eligible issuer announcement surfaced."
+        },
+        {
+          "ticker": "HUCK",
+          "company": "Huckleberry.ai, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement surfaced."
+        },
+        {
+          "ticker": "INBX",
+          "company": "Inhibrx Biosciences, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive's latest identified items are Sep 4 and July 16, before window."
+        },
+        {
+          "ticker": "KREF",
+          "company": "KKR Real Estate Finance Trust I",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement identified."
+        },
+        {
+          "ticker": "LCII",
+          "company": "LCI Industries",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement identified."
+        },
+        {
+          "ticker": "LILAK",
+          "company": "Liberty Latin America Ltd.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement identified."
+        },
+        {
+          "ticker": "MAC",
+          "company": "Macerich Company (The)",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "MCRI",
+          "company": "Monarch Casino & Resort, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "MGTX",
+          "company": "MeiraGTx Holdings plc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "MNR",
+          "company": "Mach Natural Resources LP",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "MSA",
+          "company": "MSA Safety Incorporated",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "NAN",
+          "company": "Nuveen New York Quality Municip",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end municipal fund; no qualifying in-window release verified."
+        },
+        {
+          "ticker": "NGVC",
+          "company": "Natural Grocers by Vitamin Cott",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "NRIX",
+          "company": "Nurix Therapeutics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "NXRT",
+          "company": "NexPoint Residential Trust, Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "OII",
+          "company": "Oceaneering International, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PAM",
+          "company": "Pampa Energia S.A.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PD",
+          "company": "PagerDuty, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PFN",
+          "company": "PIMCO Income Strategy Fund II",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end fund; no qualifying in-window release verified."
+        },
+        {
+          "ticker": "PMM",
+          "company": "FRANKLIN MANAGED MUNICIPAL INCOME TRUST",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end municipal income fund; no qualifying in-window release verified."
+        },
+        {
+          "ticker": "PSBD",
+          "company": "Palmer Square Capital BDC Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window company release found; earnings-date notice is for Nov 4."
+        },
+        {
+          "ticker": "PWP",
+          "company": "Perella Weinberg Partners",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release found."
+        },
+        {
+          "ticker": "RCKT",
+          "company": "ROCKET PHARMACEUTICALS, INC.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release found."
+        },
+        {
+          "ticker": "RLI",
+          "company": "RLI CORP",
+          "previous_outcome": "source_error",
+          "previous_reason": "Primary source could not be reverified during bounded audit/repair; prior claim preserved outside approved items."
+        },
+        {
+          "ticker": "RUM",
+          "company": "RUM Group Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Corrected queue identity was used for targeted retry. Search surfaced only old official release leads; no in-window issuer news found. This is not an exhaustive proof that no news existed."
+        },
+        {
+          "ticker": "RZLT",
+          "company": "Rezolute, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No in-window official news identified."
+        },
+        {
+          "ticker": "SCM",
+          "company": "Stellus Capital Investment Corp",
+          "previous_outcome": "source_error",
+          "previous_reason": "Primary result retrieval errored; no eligible in-window story established."
+        },
+        {
+          "ticker": "SKT",
+          "company": "TANGER INC.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "SOC",
+          "company": "Sable Offshore Corp.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "STRO",
+          "company": "SUTRO BIOPHARMA, INC.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "SYBT",
+          "company": "Stock Yards Bancorp, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive's latest identified release is July 29, before the window."
+        },
+        {
+          "ticker": "TDOC",
+          "company": "Teladoc Health, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "TKC",
+          "company": "Turkcell Iletisim Hizmetleri AS",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "TTD",
+          "company": "Trade Desk, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "UCTT",
+          "company": "Ultra Clean Holdings, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified; Q3 schedule notice was Oct 5."
+        },
+        {
+          "ticker": "UPBD",
+          "company": "UPBOUND GROUP, INC.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified before Oct 20; later result-date coverage was after cutoff."
+        },
+        {
+          "ticker": "VEEA",
+          "company": "VEEA INC.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "VICR",
+          "company": "VICOR CORP",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer search results list Sept 30 revenue-guidance update and Oct 6 earnings-call notice, both before window."
+        },
+        {
+          "ticker": "VPG",
+          "company": "Vishay Precision Group, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "WNC",
+          "company": "Wabash National Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "ZJYL",
+          "company": "Jin Medical International Ltd.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        }
+      ]
+    },
+    {
+      "shard_id": "news-repair-4",
+      "rows": [
+        {
+          "ticker": "ABG",
+          "company": "Asbury Automotive Group Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Located Oct 6 earnings-schedule and Sep 25 dealership-opening releases, no qualifying in-window release; exact company IR route did not return recent news."
+        },
+        {
+          "ticker": "ACLS",
+          "company": "Axcelis Technologies, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive shows Oct 20 release is post-cutoff; prior listed release is Sep 21."
+        },
+        {
+          "ticker": "AGCO",
+          "company": "AGCO Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive shows Oct 20 post-cutoff item and prior releases Oct 7/5; no eligible Oct 15-19 item found."
+        },
+        {
+          "ticker": "ALM",
+          "company": "Almonty Industries Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive: Oct 13 Investor Day release, outside four-day window; no in-window item found."
+        },
+        {
+          "ticker": "ANAB",
+          "company": "AnaptysBio, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive's latest release is Sep 21, before the window."
+        },
+        {
+          "ticker": "ARRY",
+          "company": "Array Technologies, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer's latest listed release is Oct 14, before window."
+        },
+        {
+          "ticker": "ATLC",
+          "company": "Atlanticus Holdings Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Zacks returned an Oct 7 value-investing article, outside the Oct 15–19 news window; issuer search found no in-window release."
+        },
+        {
+          "ticker": "AVIR",
+          "company": "Atea Pharmaceuticals, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Atea's issuer archive shows its latest financial-results release on Aug 12, before the window."
+        },
+        {
+          "ticker": "BANR",
+          "company": "Banner Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Banner investor site shows its latest earnings announcement dated Sep 30, before the window."
+        },
+        {
+          "ticker": "BGB",
+          "company": "Blackstone / GSO Strategic Cred",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Blackstone identifies BGB as a closed-end fund; its fund page showed no recent in-window release."
+        },
+        {
+          "ticker": "BKKT",
+          "company": "Bakkt, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Bakkt issuer archive shows its latest surfaced release dated Sep 9, before the window."
+        },
+        {
+          "ticker": "CALX",
+          "company": "Calix, Inc",
+          "previous_outcome": "source_error",
+          "previous_reason": "Primary source could not be reverified during bounded audit/repair; prior claim preserved outside approved items."
+        },
+        {
+          "ticker": "CBSH",
+          "company": "Commerce Bancshares, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Commerce Bancshares' latest surfaced release is dated Oct 1, before the window."
+        },
+        {
+          "ticker": "CMRC",
+          "company": "Commerce.com, Inc. - Series 1",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Commerce.com has an Oct 20 product announcement after cutoff; its Oct 15 Q3-date announcement has no time proving it falls within the Oct 15 11:59 PM EDT window."
+        },
+        {
+          "ticker": "CRNT",
+          "company": "Ceragon Networks Ltd.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Ceragon's investor archive shows Q2 2026 results as the latest surfaced releases, before the window."
+        },
+        {
+          "ticker": "CTY",
+          "company": "City Therapeutics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "City Therapeutics' IPO pricing announcement is dated Oct 15 at 6:37 PM ET, before the news window starts at 11:59 PM ET; flagged as near-window."
+        },
+        {
+          "ticker": "CVI",
+          "company": "CVR Energy Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "CVR Energy's latest company releases surfaced in the archive are Q2 results and June leadership changes; no in-window release found."
+        },
+        {
+          "ticker": "DCTH",
+          "company": "Delcath Systems, Inc.",
+          "previous_outcome": "source_error",
+          "previous_reason": "Issuer press-release page has no in-window release, but a third-party filing alert shows an Oct 19 Schedule 13D/A. The original SEC filing was not independently opened in this pass, so no filing headline imported."
+        },
+        {
+          "ticker": "DK",
+          "company": "Delek US Holdings, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer newsroom shows Q2 materials, no eligible in-window issuer announcement; Oct 13 external coverage and Oct 15 generic Zacks commentary are excluded."
+        },
+        {
+          "ticker": "DTIL",
+          "company": "Precision BioSciences, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer press release archive's latest identified item is Oct 8, before window."
+        },
+        {
+          "ticker": "EDIT",
+          "company": "Editas Medicine, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive lists Oct 14 conference/poster news and Oct 8 trial news, before window."
+        },
+        {
+          "ticker": "EIG",
+          "company": "Employers Holdings Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer's latest identified item is Sept 29 earnings-date notice, before window."
+        },
+        {
+          "ticker": "EVLV",
+          "company": "Evolv Technologies Holdings, In",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer IR page surfaced current Q2 2026 results page; no eligible Oct 15–19 announcement was identified."
+        },
+        {
+          "ticker": "EXPO",
+          "company": "Exponent, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release surfaced in this pass."
+        },
+        {
+          "ticker": "FFIN",
+          "company": "First Financial Bankshares, Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release surfaced in this pass."
+        },
+        {
+          "ticker": "FLO",
+          "company": "Flowers Foods, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release was verified in this pass."
+        },
+        {
+          "ticker": "FORM",
+          "company": "FormFactor, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release was verified in this pass."
+        },
+        {
+          "ticker": "FRSH",
+          "company": "Freshworks Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release was verified in this pass."
+        },
+        {
+          "ticker": "FTRE",
+          "company": "Fortrea Holdings Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release was verified in this pass."
+        },
+        {
+          "ticker": "GGT",
+          "company": "Gabelli Multi-Media Trust, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end multimedia fund; no eligible fund announcement was verified."
+        },
+        {
+          "ticker": "GNL",
+          "company": "Global Net Lease, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer wire release announcing Q3 results was published Oct 15 at 06:00 ET, before window opening late Oct 15; excluded."
+        },
+        {
+          "ticker": "GRBK",
+          "company": "Green Brick Partners, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive lists Oct 1 earnings-call notice, before window."
+        },
+        {
+          "ticker": "HCSG",
+          "company": "Healthcare Services Group, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "HIO",
+          "company": "Western Asset High Income Oppor",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end high-income fund; no eligible in-window announcement surfaced."
+        },
+        {
+          "ticker": "HR",
+          "company": "Healthcare Realty Trust Incorpo",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement surfaced."
+        },
+        {
+          "ticker": "HVII",
+          "company": "Hennessy Capital Investment Cor",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "SPAC issuer; no eligible in-window announcement surfaced."
+        },
+        {
+          "ticker": "INGM",
+          "company": "Ingram Micro Holding Corporatio",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement surfaced."
+        },
+        {
+          "ticker": "ISD",
+          "company": "PGIM Short Duration High Yield ",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end high-yield fund; no eligible in-window issuer announcement identified."
+        },
+        {
+          "ticker": "KROS",
+          "company": "Keros Therapeutics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement identified."
+        },
+        {
+          "ticker": "LCLN",
+          "company": "Lincoln International, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Search result showed a Nov 5 earnings-date announcement dated Oct 15 at 6:00 AM PDT, before the saved window opens at 23:59 ET."
+        },
+        {
+          "ticker": "LLYVK",
+          "company": "Liberty Live Holdings, Inc. - S",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer page's latest releases are dated March 2026, before window."
+        },
+        {
+          "ticker": "LXU",
+          "company": "LSB Industries, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "MAX",
+          "company": "MediaAlpha, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "MEC",
+          "company": "Mayville Engineering Company, I",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "MH",
+          "company": "McGraw Hill, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "MNSO",
+          "company": "MINISO Group Holding Limited",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer page's latest identified items are Oct 9 and Sep 29, before window."
+        },
+        {
+          "ticker": "MSGE",
+          "company": "Madison Square Garden Entertain",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "NEO",
+          "company": "NeoGenomics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "NMIH",
+          "company": "NMI Holdings Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "NTSK",
+          "company": "Netskope, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "NZF",
+          "company": "Nuveen Municipal Credit Income ",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end municipal credit fund; no qualifying in-window release verified."
+        },
+        {
+          "ticker": "ONB",
+          "company": "Old National Bancorp",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PARR",
+          "company": "Par Pacific Holdings, Inc. Comm",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Search surfaced Q3 earnings schedule notice dated about Oct 13, before window; no eligible in-window issuer announcement found."
+        },
+        {
+          "ticker": "PHAT",
+          "company": "Phathom Pharmaceuticals, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "POR",
+          "company": "PORTLAND GENERAL ELECTRIC CO /OR/",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PSFE",
+          "company": "Paysafe Ltd",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "QFIN",
+          "company": "Qfin Holdings, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release found."
+        },
+        {
+          "ticker": "RDN",
+          "company": "RADIAN GROUP INC",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release found."
+        },
+        {
+          "ticker": "RNA",
+          "company": "Atrium Therapeutics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release found."
+        },
+        {
+          "ticker": "RVII",
+          "company": "Robinhood Ventures Fund II",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No dated timely news release surfaced in targeted search; this does not establish that no news exists."
+        },
+        {
+          "ticker": "SAFE",
+          "company": "Safehold Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Official release says dividend payable Oct 15; release itself was Sept 15 (lines 2-8), before window. Dividend payment date is not publication date."
+        },
+        {
+          "ticker": "SDRL",
+          "company": "Seadrill Limited",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Official issuer news archive opened but content rendered empty beyond navigation. Search result listed latest release Oct 12, 2026 contract awards/extensions, before window."
+        },
+        {
+          "ticker": "SI",
+          "company": "SHOULDER INNOVATIONS, INC.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Original issuer announcement dated October15 is before the news-window start on October15 at23:59:59ET; kept the confirmed earnings date separately. No publication time invented."
+        },
+        {
+          "ticker": "SKYH",
+          "company": "Sky Harbour Group Corp",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "SOUN",
+          "company": "SOUNDHOUND AI, INC.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "SRTA",
+          "company": "Strata Critical Medical, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "SUPX",
+          "company": "SuperX AI Technology Ltd",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "TARA",
+          "company": "Protara Therapeutics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found; clinical-stage company."
+        },
+        {
+          "ticker": "TG",
+          "company": "Tredegar Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "TPG",
+          "company": "TPG Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive lists Q3 earnings notice dated Sep 29, before window."
+        },
+        {
+          "ticker": "UFPI",
+          "company": "UFP INDUSTRIES INC",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "VEL",
+          "company": "Velocity Financial, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "VIR",
+          "company": "Vir Biotechnology, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "WEN",
+          "company": "Wendy's Co",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "WLFC",
+          "company": "WILLIS LEASE FINANCE CORP",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "WT",
+          "company": "WisdomTree, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "ZTR",
+          "company": "Virtus Total Return Fund Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end total-return fund; no eligible in-window issuer announcement verified."
+        }
+      ]
+    },
+    {
+      "shard_id": "news-repair-5",
+      "rows": [
+        {
+          "ticker": "ABM",
+          "company": "ABM Industries Incorporated",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Outside four-day window (Oct 13, 2026); excluded, continue."
+        },
+        {
+          "ticker": "ACRE",
+          "company": "Ares Commercial Real Estate Cor",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer news archive lists Aug 4, 2026 as newest release."
+        },
+        {
+          "ticker": "AGO",
+          "company": "Assured Guaranty Ltd.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer pressroom lists Sep 25, 2026 release as newest, before the window."
+        },
+        {
+          "ticker": "ALNT",
+          "company": "Allient Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer news archive's latest substantive press release is Aug 19; Sept blog entries are informational, outside the window."
+        },
+        {
+          "ticker": "ANGO",
+          "company": "AngioDynamics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive's latest release is Oct 14, before the window opens."
+        },
+        {
+          "ticker": "ARTV",
+          "company": "Artiva Biotherapeutics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive shows Oct 2, 2026 as the latest surfaced release, before the window."
+        },
+        {
+          "ticker": "ATLQ",
+          "company": "JAB Acquisition Corp I",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "SEC records identify JAB Acquisition Corp I as a blank-check company; the latest surfaced quarterly filing was for June 30, with no in-window issuer announcement found."
+        },
+        {
+          "ticker": "AVNT",
+          "company": "Avient Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive latest release is Oct 14, before the window opens."
+        },
+        {
+          "ticker": "BBCP",
+          "company": "Concrete Pumping Holdings, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer press-release archive shows latest results/news from September, before the window."
+        },
+        {
+          "ticker": "BGC",
+          "company": "BGC Group, Inc.",
+          "previous_outcome": "source_error",
+          "previous_reason": "Primary source could not be reverified during bounded audit/repair; prior claim preserved outside approved items."
+        },
+        {
+          "ticker": "BLSM",
+          "company": "BlossomHill Therapeutics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "BlossomHill's latest surfaced issuer release is the Sep 15 clinical update, before the window."
+        },
+        {
+          "ticker": "BTQ",
+          "company": "BTQ Technologies Corp.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "BTQ issuer page lists Sep 30 as latest release, before the window."
+        },
+        {
+          "ticker": "CAMP",
+          "company": "CAMP4 THERAPEUTICS CORPORATION",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "CAMP4's latest issuer press release in the checked archive is dated Oct 14, before the news window opens."
+        },
+        {
+          "ticker": "CDZI",
+          "company": "Cadiz, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Cadiz's latest surfaced release is its Sep 25 preferred-share dividend announcement, before the window."
+        },
+        {
+          "ticker": "CLMB",
+          "company": "Climb Global Solutions, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Climb Global's Q3 call announcement was published Oct 15 at 8:30 AM EDT, before the window starts at 11:59 PM EDT."
+        },
+        {
+          "ticker": "CNMD",
+          "company": "CONMED Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "CONMED's latest surfaced Q3-reporting announcement was dated Oct 1, before the window."
+        },
+        {
+          "ticker": "CRSP",
+          "company": "CRISPR Therapeutics AG",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "CRISPR Therapeutics' latest surfaced company announcement was dated Oct 2, before the window."
+        },
+        {
+          "ticker": "CUBE",
+          "company": "CubeSmart",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "CubeSmart's latest issuer release is its Oct 6 Q3 earnings-date announcement, before the window."
+        },
+        {
+          "ticker": "CWBC",
+          "company": "Community West Bancshares",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Community West's issuer page shows Q2 2026 results as its latest quarterly news, before the window."
+        },
+        {
+          "ticker": "DFH",
+          "company": "Dream Finders Homes, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Dream Finders' Oct 15 Beazer shareholder-vote announcement has no verified release time to establish that it followed the 11:59 PM EDT window start; flagged as near-window."
+        },
+        {
+          "ticker": "DMRA",
+          "company": "Damora Therapeutics, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer release archive's latest identified item is Oct 2 inducement grant, before window."
+        },
+        {
+          "ticker": "DXPE",
+          "company": "DXP Enterprises, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer news archive's latest identified result is Aug 5 Q2 release, before window."
+        },
+        {
+          "ticker": "EFC",
+          "company": "Ellington Financial Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer news archive's latest identified Q2 results are Aug 6; no eligible in-window item found."
+        },
+        {
+          "ticker": "ELE",
+          "company": "Elemental Royalty Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive's latest identified news is Sept 30; no eligible in-window item found."
+        },
+        {
+          "ticker": "ENS",
+          "company": "EnerSys",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release surfaced in this pass."
+        },
+        {
+          "ticker": "EVN",
+          "company": "Eaton Vance Municipal Income Tr",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end municipal fund; no qualifying in-window fund announcement surfaced."
+        },
+        {
+          "ticker": "FBP",
+          "company": "First BanCorp. New",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release surfaced in this pass."
+        },
+        {
+          "ticker": "FG",
+          "company": "F&G Annuities & Life, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release surfaced in this pass."
+        },
+        {
+          "ticker": "FLOC",
+          "company": "Flowco Holdings Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer IR page lists Q3 results notice dated Oct 14 for Nov 4; before window."
+        },
+        {
+          "ticker": "FORR",
+          "company": "Forrester Research, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release was verified in this pass."
+        },
+        {
+          "ticker": "FRT",
+          "company": "Federal Realty Investment Trust",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer page lists upcoming Q3 earnings notice but no qualifying Oct 15–19 company announcement was verified in checked results."
+        },
+        {
+          "ticker": "FUL",
+          "company": "H. B. Fuller Company",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release was verified in this pass."
+        },
+        {
+          "ticker": "GHRS",
+          "company": "GH Research PLC",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible issuer release found; no operating revenue surprise evidence was identified."
+        },
+        {
+          "ticker": "GNW",
+          "company": "Genworth Financial Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "GRDN",
+          "company": "Guardian Pharmacy Services, Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "HDSN",
+          "company": "Hudson Technologies, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "HLF",
+          "company": "Herbalife Ltd.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer IR page shows latest dated news Oct 5 and Oct 1, before window."
+        },
+        {
+          "ticker": "HRB",
+          "company": "H&R Block, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive shows latest fiscal results Aug 11, before window."
+        },
+        {
+          "ticker": "HYT",
+          "company": "Blackrock Corporate High Yield ",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Closed-end high-yield fund; third-party Oct 15 market article is not issuer news."
+        },
+        {
+          "ticker": "INMD",
+          "company": "InMode Ltd.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Search results show preliminary Q3 update and results-date notice published Oct 12, before window."
+        },
+        {
+          "ticker": "ITG",
+          "company": "ITG, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement identified."
+        },
+        {
+          "ticker": "KRT",
+          "company": "Karat Packaging Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer announcement identified."
+        },
+        {
+          "ticker": "LCUT",
+          "company": "Lifetime Brands, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Latest identified issuer results call was Aug 6, before window."
+        },
+        {
+          "ticker": "LOB",
+          "company": "Live Oak Bancshares, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer page shows Oct 7 Q3 earnings-date announcement, before window."
+        },
+        {
+          "ticker": "LZ",
+          "company": "LegalZoom.com, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "MBC",
+          "company": "MasterBrand, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "MED",
+          "company": "MEDIFAST INC",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "MIRM",
+          "company": "Mirum Pharmaceuticals, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "MP",
+          "company": "MP Materials Corp.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "MTUS",
+          "company": "Metallus Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "NEOV",
+          "company": "NeoVolta Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "NN",
+          "company": "NextNav Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "ODC",
+          "company": "Oil-Dri Corporation Of America",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PACK",
+          "company": "Ranpak Holdings Corp",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PAX",
+          "company": "Patria Investments Limited",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PEB",
+          "company": "Pebblebrook Hotel Trust",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PHI",
+          "company": "PLDT Inc. Sponsored",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement verified."
+        },
+        {
+          "ticker": "PRGS",
+          "company": "PROGRESS SOFTWARE CORP /MA",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer's latest identified fiscal results release is Sep 30, before window."
+        },
+        {
+          "ticker": "PSNY",
+          "company": "Polestar Automotive Holding UK PLC",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer quarterly results page shows H1 report Sept 3; no eligible in-window item found."
+        },
+        {
+          "ticker": "RDW",
+          "company": "Redwire Corporation",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer IR page lists Oct 15 UAS order announcement, but page is date-only and cannot establish it posted after the window opened at 23:59 ET; flagged and excluded."
+        },
+        {
+          "ticker": "RWAY",
+          "company": "Runway Growth Finance Corp.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Only recent official release lead was Oct 13, outside the four-day window."
+        },
+        {
+          "ticker": "SAIA",
+          "company": "Saia, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Official issuer page dated Sep 29, outside window (lines 6-11). Search also surfaced Oct 13 terminal news but not a press release lead."
+        },
+        {
+          "ticker": "SLS",
+          "company": "SELLAS Life Sciences Group, Inc",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer's latest identified results release was Aug 11; no eligible in-window release found."
+        },
+        {
+          "ticker": "STDN",
+          "company": "Standard Nuclear, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer archive's latest identified earnings notice is Aug 12; no eligible in-window item found."
+        },
+        {
+          "ticker": "TATT",
+          "company": "TAT TECHNOLOGIES LTD",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "THG",
+          "company": "HANOVER INSURANCE GROUP, INC.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "TNET",
+          "company": "TRINET GROUP, INC.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer notice dated Oct 15 at 5:00 PM EDT is before the window opens 23:59:59 ET; excluded."
+        },
+        {
+          "ticker": "TR",
+          "company": "TOOTSIE ROLL INDUSTRIES INC",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer announcement found."
+        },
+        {
+          "ticker": "TWFG",
+          "company": "TWFG, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "UFPT",
+          "company": "UFP Technologies, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "VFS",
+          "company": "VinFast Auto Ltd.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "VITL",
+          "company": "Vital Farms, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        },
+        {
+          "ticker": "VSEC",
+          "company": "VSE CORP",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No eligible in-window issuer release verified."
+        },
+        {
+          "ticker": "WEX",
+          "company": "WEX Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "Issuer earnings-date notice was published Oct 14 at 4:30 PM EDT, before the window."
+        },
+        {
+          "ticker": "WW",
+          "company": "WW International, Inc.",
+          "previous_outcome": "checked_no_relevant_result",
+          "previous_reason": "No qualifying in-window issuer release verified."
+        }
+      ]
+    }
+  ]
+}
