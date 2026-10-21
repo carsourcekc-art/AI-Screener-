@@ -1,0 +1,1046 @@
+{
+  "run_id": "39392576802",
+  "shard_id": "earnings-repair-5",
+  "model": "gpt-6-luna-low",
+  "revision": 1,
+  "checked_at_utc": "2026-10-21T07:20:23Z",
+  "attempts": [
+    {
+      "ticker": "PSFE",
+      "company": "Paysafe Ltd",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "Paysafe Ltd PSFE next earnings release conference call date Q3 2026 investor relations"
+      ],
+      "sources_checked": [
+        "turn555view0",
+        "turn555view1"
+      ],
+      "source_refs": [
+        "turn540search0",
+        "turn540search3",
+        "turn540search8"
+      ],
+      "reason": "Issuer Events page explicitly says no upcoming events are scheduled; archive lists Q2 2026 call on Aug. 13 only. No issuer-confirmed next results/call date surfaced in this bounded pass."
+    },
+    {
+      "ticker": "RHLD",
+      "company": "Resolute Holdings Management, Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "Resolute Holdings Management RHLD next quarterly results earnings release 2026 investor relations"
+      ],
+      "sources_checked": [
+        "turn555view2"
+      ],
+      "source_refs": [
+        "turn540search18",
+        "turn540search23",
+        "turn540search29"
+      ],
+      "reason": "Original issuer Q2 results release reviewed; it reports the prior quarter but does not announce a future reporting or earnings-call date. No issuer-confirmed date found in bounded company-specific search."
+    },
+    {
+      "ticker": "RUM",
+      "company": "RUM Group Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "RUM Group Inc RUM next earnings date results conference call 2026 investor relations"
+      ],
+      "sources_checked": [
+        "turn555view3"
+      ],
+      "source_refs": [
+        "turn540search6",
+        "turn540search10",
+        "turn540search19",
+        "turn540search22"
+      ],
+      "reason": "Original issuer Q2 release confirms the Aug. 10, 2026 call; it provides a Q3 revenue outlook but no date for Q3 results or call. No issuer-confirmed future date surfaced."
+    },
+    {
+      "ticker": "SANA",
+      "company": "Sana Biotechnology, Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "Sana Biotechnology SANA third quarter 2026 financial results conference call date",
+        "site:ir.sana.com/news-releases Sana Biotechnology Q3 2026 earnings results conference call"
+      ],
+      "sources_checked": [
+        "turn567view0",
+        "turn572view3"
+      ],
+      "source_refs": [
+        "turn540search1",
+        "turn540search2",
+        "turn540search15",
+        "turn540search17",
+        "turn563search13",
+        "turn567search12",
+        "turn567view0",
+        "turn572view3"
+      ],
+      "reason": "Issuer news archive and result releases reviewed; the latest financial-results item surfaced was Q2 2026 (Aug. 10), and no Q3 reporting or call date was announced in the reviewed issuer material."
+    },
+    {
+      "ticker": "SOUN",
+      "company": "SoundHound AI, Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "SoundHound AI SOUN announce third quarter 2026 financial results date conference call"
+      ],
+      "sources_checked": [
+        "turn555view5"
+      ],
+      "source_refs": [
+        "turn543search9",
+        "turn543search10",
+        "turn543search13",
+        "turn543search16"
+      ],
+      "reason": "Issuer events archive lists the Q2 2026 earnings call on Aug. 5 and no later earnings event; issuer news archive search similarly surfaces the August notice but no Q3 date."
+    },
+    {
+      "ticker": "SRTA",
+      "company": "Strata Critical Medical, Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "Strata Critical Medical SRTA earnings results 2026 next conference call"
+      ],
+      "sources_checked": [
+        "turn555view6"
+      ],
+      "source_refs": [
+        "turn543search0",
+        "turn543search1",
+        "turn543search5",
+        "turn543search11",
+        "turn543search12"
+      ],
+      "reason": "Issuer archive shows Sep. 8 conference presentation, Aug. 4 Q2 results, and July 21 Q2 call notice. No next results-release or earnings-call date is stated."
+    },
+    {
+      "ticker": "SVC",
+      "company": "Service Properties Trust",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "Service Properties Trust SVC third quarter 2026 results date conference call",
+        "Service Properties Trust Third Quarter 2026 Conference Call Scheduled November 5 2026 Business Wire Oct 13 4:15 PM ET"
+      ],
+      "sources_checked": [
+        "turn572view0",
+        "turn555view7"
+      ],
+      "source_refs": [
+        "turn543search2",
+        "turn543search3",
+        "turn543search15",
+        "turn555view7",
+        "turn567search0",
+        "turn567search3",
+        "turn572view0"
+      ],
+      "reason": "Original issuer release confirms the Q3 2026 results press release after market close on Nov. 4, 2026 (and the follow-up call Nov. 5). Publication occurred Oct. 13, before the cutoff.",
+      "evidence": {
+        "kind": "earnings_date",
+        "field": "Earnings Date",
+        "value": "2026-11-04",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer",
+        "url": "https://www.svcreit.com/news/2026/10-13-2026-211545626",
+        "issuer_evidence": "Original Service Properties Trust release says it will issue a press release with third-quarter 2026 results after the Nasdaq close on Wednesday, Nov. 4, 2026; the release identifies Service Properties Trust (Nasdaq: SVC).",
+        "publication_evidence": "Issuer-hosted release is dated Oct. 13, 2026; the Business Wire distribution record gives Oct. 13, 2026 at 4:15 p.m. EDT.",
+        "publication_precision": "timestamp",
+        "published_date": "2026-10-13",
+        "published_at": "2026-10-13T16:15:00-04:00",
+        "checked_at_utc": "2026-10-21T07:20:23Z",
+        "reviewed": true,
+        "reviewer": "OpenAI Codex research agent"
+      }
+    },
+    {
+      "ticker": "TATT",
+      "company": "TAT TECHNOLOGIES LTD",
+      "field": "Earnings Date",
+      "outcome": "source_error",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "TAT Technologies TATT third quarter 2026 results announcement date earnings call",
+        "TAT Technologies TATT investor news upcoming earnings date company announced Q3 2026"
+      ],
+      "sources_checked": [
+        "turn555view8",
+        "turn567view1",
+        "turn559search1"
+      ],
+      "source_refs": [
+        "turn543search23",
+        "turn543search42",
+        "turn543search45",
+        "turn559search0",
+        "turn559search1",
+        "turn559search2",
+        "turn559search3",
+        "turn555view8",
+        "turn567view1"
+      ],
+      "reason": "The original issuer newsroom could not be opened (403, then timeout). SEC and issuer search results confirm the prior Aug. 5 Q2 release; the surfaced Nov. 11 date is explicitly an unconfirmed estimate. No issuer-confirmed next date could be verified."
+    },
+    {
+      "ticker": "TLSI",
+      "company": "TriSalus Life Sciences, Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "TriSalus Life Sciences TLSI third quarter 2026 earnings call date results release"
+      ],
+      "sources_checked": [
+        "turn555view9"
+      ],
+      "source_refs": [
+        "turn551search8",
+        "turn551search9",
+        "turn551search11",
+        "turn551search13",
+        "turn555view9"
+      ],
+      "reason": "Issuer release announces only the Q2 results call on Aug. 6; no subsequent results-release or earnings-call date found in the bounded issuer check."
+    },
+    {
+      "ticker": "TUSK",
+      "company": "MAMMOTH ENERGY SERVICES, INC.",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "Mammoth Energy Services TUSK third quarter 2026 results conference call date"
+      ],
+      "sources_checked": [
+        "turn555view10",
+        "turn563view2"
+      ],
+      "source_refs": [
+        "turn551search0",
+        "turn551search1",
+        "turn551search2",
+        "turn551search4",
+        "turn555view10",
+        "turn563view2"
+      ],
+      "reason": "Original issuer press release confirms the Q3 2026 conference call date, Oct. 30, 2026; the issuer archive gives its publication timestamp Oct. 14 at 7:30 a.m. EDT.",
+      "evidence": {
+        "kind": "earnings_date",
+        "field": "Earnings Date",
+        "value": "2026-10-30",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "earnings_call",
+        "source_kind": "issuer",
+        "url": "https://ir.mammothenergy.com/news-events/press-releases/detail/148/mammoth-announces-third-quarter-2026-conference-call",
+        "issuer_evidence": "Mammoth Energy Services, Inc. (Nasdaq: TUSK) will host a conference call Friday, Oct. 30, 2026 to discuss third-quarter results.",
+        "publication_evidence": "Issuer press-release archive dates the notice Oct. 14, 2026 at 7:30 a.m. EDT.",
+        "publication_precision": "timestamp",
+        "published_date": "2026-10-14",
+        "published_at": "2026-10-14T07:30:00-04:00",
+        "checked_at_utc": "2026-10-21T07:20:23Z",
+        "reviewed": true,
+        "reviewer": "OpenAI Codex research agent"
+      }
+    },
+    {
+      "ticker": "UNF",
+      "company": "UNIFIRST CORP",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "UniFirst UNF Q1 fiscal 2027 earnings conference call date",
+        "UniFirst Corporation Plans to Announce Fourth Quarter Results on October 21, 2026"
+      ],
+      "sources_checked": [
+        "turn555view11",
+        "turn563view3"
+      ],
+      "source_refs": [
+        "turn551search25",
+        "turn551search29",
+        "turn551search34",
+        "turn555view11",
+        "turn563view3"
+      ],
+      "reason": "Original issuer notice confirms results-release date Oct. 21, 2026; published Oct. 13 at 12:25 p.m. EDT. It states no quarterly call is planned due to the pending transaction.",
+      "evidence": {
+        "kind": "earnings_date",
+        "field": "Earnings Date",
+        "value": "2026-10-21",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer",
+        "url": "https://investors.unifirst.com/news-releases/news/news-details/2026/unifirst-corporation-plans-announce-fourth-quarter-results-16",
+        "issuer_evidence": "UniFirst Corporation (NYSE: UNF) will report fourth-quarter fiscal 2026 financial results on Oct. 21, 2026 before market open; it will not conduct a quarterly conference call.",
+        "publication_evidence": "Issuer release page states Oct. 13, 2026 at 12:25 p.m. EDT.",
+        "publication_precision": "timestamp",
+        "published_date": "2026-10-13",
+        "published_at": "2026-10-13T12:25:00-04:00",
+        "checked_at_utc": "2026-10-21T07:20:23Z",
+        "reviewed": true,
+        "reviewer": "OpenAI Codex research agent"
+      }
+    },
+    {
+      "ticker": "VEEA",
+      "company": "VEEA INC.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "Veea Inc VEEA quarterly results earnings call 2026 date",
+        "Veea Inc VEEA earnings release date third quarter 2026 company announcement"
+      ],
+      "sources_checked": [
+        "turn555view12",
+        "turn567view2"
+      ],
+      "source_refs": [
+        "turn551search24",
+        "turn551search30",
+        "turn551search33",
+        "turn551search40",
+        "turn563search14",
+        "turn563search19",
+        "turn555view12",
+        "turn567view2"
+      ],
+      "reason": "Issuer investor page directs investors to SEC filings for results and archive contains company updates but no scheduled next results release or earnings call. No issuer-confirmed date found."
+    },
+    {
+      "ticker": "VITL",
+      "company": "Vital Farms, Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "Vital Farms VITL third quarter 2026 financial results date conference call issuer"
+      ],
+      "sources_checked": [
+        "turn575view4"
+      ],
+      "source_refs": [
+        "turn553search0",
+        "turn553search2",
+        "turn553search3",
+        "turn553search4",
+        "turn575view4"
+      ],
+      "reason": "Issuer IR overview shows Q2 2026 as the latest quarterly-results material and no next results-release/call announcement. The bounded issuer search did not establish an eligible confirmed date by the Oct. 19 cutoff."
+    },
+    {
+      "ticker": "VYGR",
+      "company": "Voyager Therapeutics, Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "Voyager Therapeutics VYGR third quarter 2026 results conference call date"
+      ],
+      "sources_checked": [
+        "turn555view14"
+      ],
+      "source_refs": [
+        "turn553search10",
+        "turn553search14",
+        "turn553search23",
+        "turn553search33",
+        "turn555view14"
+      ],
+      "reason": "Issuer homepage lists Q2 results (Aug. 6) and a Sep. 1 conference notice but no scheduled Q3 results release or earnings call."
+    },
+    {
+      "ticker": "WLFC",
+      "company": "WILLIS LEASE FINANCE CORP",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "Willis Lease Finance WLFC third quarter 2026 results call date official",
+        "Willis Lease Finance WLFC announce Q3 2026 results conference call date official"
+      ],
+      "sources_checked": [
+        "turn575view1",
+        "turn575view3"
+      ],
+      "source_refs": [
+        "turn553search5",
+        "turn553search11",
+        "turn563search3",
+        "turn563search9",
+        "turn563search15",
+        "turn563search17",
+        "turn575view1",
+        "turn575view3"
+      ],
+      "reason": "Issuer newsroom and earnings page reviewed; most recent confirmed event is Q2 call Aug. 4, with no readable Q3 date. Third-party estimated dates are not issuer confirmation."
+    },
+    {
+      "ticker": "ZTR",
+      "company": "Virtus Total Return Fund Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "Virtus Total Return Fund ZTR earnings results third quarter 2026 conference call",
+        "Virtus Total Return Fund ZTR issuer earnings financial results conference call October 2026"
+      ],
+      "sources_checked": [
+        "turn563view5",
+        "turn563view6"
+      ],
+      "source_refs": [
+        "turn553search32",
+        "turn553search35",
+        "turn553search41",
+        "turn559search6",
+        "turn559search14",
+        "turn559search15",
+        "turn563view5",
+        "turn563view6"
+      ],
+      "reason": "Issuer material found for ZTR concerns fund distributions; the Oct. 30 Q3 earnings notice belongs to Virtus Investment Partners, not the Virtus Total Return Fund. No issuer-confirmed ZTR earnings release or call date found."
+    }
+  ],
+  "items": [
+    {
+      "ticker": "SVC",
+      "company": "Service Properties Trust",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "Service Properties Trust SVC third quarter 2026 results date conference call",
+        "Service Properties Trust Third Quarter 2026 Conference Call Scheduled November 5 2026 Business Wire Oct 13 4:15 PM ET"
+      ],
+      "sources_checked": [
+        "turn572view0",
+        "turn555view7"
+      ],
+      "source_refs": [
+        "turn543search2",
+        "turn543search3",
+        "turn543search15",
+        "turn555view7",
+        "turn567search0",
+        "turn567search3",
+        "turn572view0"
+      ],
+      "reason": "Original issuer release confirms the Q3 2026 results press release after market close on Nov. 4, 2026 (and the follow-up call Nov. 5). Publication occurred Oct. 13, before the cutoff.",
+      "evidence": {
+        "kind": "earnings_date",
+        "field": "Earnings Date",
+        "value": "2026-11-04",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer",
+        "url": "https://www.svcreit.com/news/2026/10-13-2026-211545626",
+        "issuer_evidence": "Original Service Properties Trust release says it will issue a press release with third-quarter 2026 results after the Nasdaq close on Wednesday, Nov. 4, 2026; the release identifies Service Properties Trust (Nasdaq: SVC).",
+        "publication_evidence": "Issuer-hosted release is dated Oct. 13, 2026; the Business Wire distribution record gives Oct. 13, 2026 at 4:15 p.m. EDT.",
+        "publication_precision": "timestamp",
+        "published_date": "2026-10-13",
+        "published_at": "2026-10-13T16:15:00-04:00",
+        "checked_at_utc": "2026-10-21T07:20:23Z",
+        "reviewed": true,
+        "reviewer": "OpenAI Codex research agent"
+      }
+    },
+    {
+      "ticker": "TUSK",
+      "company": "MAMMOTH ENERGY SERVICES, INC.",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "Mammoth Energy Services TUSK third quarter 2026 results conference call date"
+      ],
+      "sources_checked": [
+        "turn555view10",
+        "turn563view2"
+      ],
+      "source_refs": [
+        "turn551search0",
+        "turn551search1",
+        "turn551search2",
+        "turn551search4",
+        "turn555view10",
+        "turn563view2"
+      ],
+      "reason": "Original issuer press release confirms the Q3 2026 conference call date, Oct. 30, 2026; the issuer archive gives its publication timestamp Oct. 14 at 7:30 a.m. EDT.",
+      "evidence": {
+        "kind": "earnings_date",
+        "field": "Earnings Date",
+        "value": "2026-10-30",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "earnings_call",
+        "source_kind": "issuer",
+        "url": "https://ir.mammothenergy.com/news-events/press-releases/detail/148/mammoth-announces-third-quarter-2026-conference-call",
+        "issuer_evidence": "Mammoth Energy Services, Inc. (Nasdaq: TUSK) will host a conference call Friday, Oct. 30, 2026 to discuss third-quarter results.",
+        "publication_evidence": "Issuer press-release archive dates the notice Oct. 14, 2026 at 7:30 a.m. EDT.",
+        "publication_precision": "timestamp",
+        "published_date": "2026-10-14",
+        "published_at": "2026-10-14T07:30:00-04:00",
+        "checked_at_utc": "2026-10-21T07:20:23Z",
+        "reviewed": true,
+        "reviewer": "OpenAI Codex research agent"
+      }
+    },
+    {
+      "ticker": "UNF",
+      "company": "UNIFIRST CORP",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:20:23Z",
+      "actualqueries": [
+        "UniFirst UNF Q1 fiscal 2027 earnings conference call date",
+        "UniFirst Corporation Plans to Announce Fourth Quarter Results on October 21, 2026"
+      ],
+      "sources_checked": [
+        "turn555view11",
+        "turn563view3"
+      ],
+      "source_refs": [
+        "turn551search25",
+        "turn551search29",
+        "turn551search34",
+        "turn555view11",
+        "turn563view3"
+      ],
+      "reason": "Original issuer notice confirms results-release date Oct. 21, 2026; published Oct. 13 at 12:25 p.m. EDT. It states no quarterly call is planned due to the pending transaction.",
+      "evidence": {
+        "kind": "earnings_date",
+        "field": "Earnings Date",
+        "value": "2026-10-21",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer",
+        "url": "https://investors.unifirst.com/news-releases/news/news-details/2026/unifirst-corporation-plans-announce-fourth-quarter-results-16",
+        "issuer_evidence": "UniFirst Corporation (NYSE: UNF) will report fourth-quarter fiscal 2026 financial results on Oct. 21, 2026 before market open; it will not conduct a quarterly conference call.",
+        "publication_evidence": "Issuer release page states Oct. 13, 2026 at 12:25 p.m. EDT.",
+        "publication_precision": "timestamp",
+        "published_date": "2026-10-13",
+        "published_at": "2026-10-13T12:25:00-04:00",
+        "checked_at_utc": "2026-10-21T07:20:23Z",
+        "reviewed": true,
+        "reviewer": "OpenAI Codex research agent"
+      }
+    }
+  ],
+  "source_checks": [
+    {
+      "ticker": "PSFE",
+      "tool": "web_search",
+      "query": "Paysafe Ltd PSFE next earnings release conference call date Q3 2026 investor relations",
+      "status": "searchresults",
+      "refs": "turn540search0; turn540search3; turn540search8",
+      "short_factual_response": "Issuer Events page explicitly says no upcoming events are scheduled; archive lists Q2 2026 call on Aug. 13 only. No issuer-confirmed next results/call date surfaced in this bounded pass."
+    },
+    {
+      "ticker": "PSFE",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn555view0",
+      "url": "https://ir.paysafe.com/news-events/events-presentations",
+      "status": "pageopened",
+      "refs": "turn555view0",
+      "short_factual_response": "Issuer Events page says no upcoming events; past Q2 2026 earnings call Aug. 13, 2026."
+    },
+    {
+      "ticker": "PSFE",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn555view1",
+      "url": "https://ir.paysafe.com/",
+      "status": "pageopened",
+      "refs": "turn555view1",
+      "short_factual_response": "Issuer IR homepage reviewed; latest visible product/news item Oct. 2 and Q2 materials; no next earnings date stated."
+    },
+    {
+      "ticker": "RHLD",
+      "tool": "web_search",
+      "query": "Resolute Holdings Management RHLD next quarterly results earnings release 2026 investor relations",
+      "status": "searchresults",
+      "refs": "turn540search18; turn540search23; turn540search29",
+      "short_factual_response": "Original issuer Q2 results release reviewed; it reports the prior quarter but does not announce a future reporting or earnings-call date. No issuer-confirmed date found in bounded company-specific search."
+    },
+    {
+      "ticker": "RHLD",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn555view2",
+      "url": "https://resoluteholdings.com/resolute-holdings-reports-second-quarter-2026-results/",
+      "status": "pageopened",
+      "refs": "turn555view2",
+      "short_factual_response": "Original issuer Q2 results release opened; confirms RHLD identity and past Q2 results, but no next results/call date."
+    },
+    {
+      "ticker": "RUM",
+      "tool": "web_search",
+      "query": "RUM Group Inc RUM next earnings date results conference call 2026 investor relations",
+      "status": "searchresults",
+      "refs": "turn540search6; turn540search10; turn540search19; turn540search22",
+      "short_factual_response": "Original issuer Q2 release confirms the Aug. 10, 2026 call; it provides a Q3 revenue outlook but no date for Q3 results or call. No issuer-confirmed future date surfaced."
+    },
+    {
+      "ticker": "RUM",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn555view3",
+      "url": "https://www.rum.group/blog/rum-group-inc-reports-record-second-quarter-2026-results/",
+      "status": "pageopened",
+      "refs": "turn555view3",
+      "short_factual_response": "Original issuer Q2 results release opened; identifies RUM Group and specifies the Aug. 10 Q2 call as a past event."
+    },
+    {
+      "ticker": "SANA",
+      "tool": "web_search",
+      "query": "Sana Biotechnology SANA third quarter 2026 financial results conference call date",
+      "status": "searchresults",
+      "refs": "turn540search1; turn540search2; turn540search15; turn540search17; turn563search13; turn567search12",
+      "short_factual_response": "Issuer news archive and result releases reviewed; the latest financial-results item surfaced was Q2 2026 (Aug. 10), and no Q3 reporting or call date was announced in the reviewed issuer material."
+    },
+    {
+      "ticker": "SANA",
+      "tool": "web_search",
+      "query": "site:ir.sana.com/news-releases Sana Biotechnology Q3 2026 earnings results conference call",
+      "status": "searchresults",
+      "refs": "turn540search1; turn540search2; turn540search15; turn540search17; turn563search13; turn567search12",
+      "short_factual_response": "Issuer news archive and result releases reviewed; the latest financial-results item surfaced was Q2 2026 (Aug. 10), and no Q3 reporting or call date was announced in the reviewed issuer material."
+    },
+    {
+      "ticker": "SANA",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn567view0",
+      "url": "https://ir.sana.com/news-releases/",
+      "status": "pageopened",
+      "refs": "turn567view0",
+      "short_factual_response": "Original issuer News Releases archive opened; latest visible items dated Aug. 10 and July 13, 2026."
+    },
+    {
+      "ticker": "SANA",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn572view3",
+      "url": "https://ir.sana.com/news-releases/news-release-details/sana-biotechnology-reports-first-quarter-2026-financial-results",
+      "status": "pageopened",
+      "refs": "turn572view3",
+      "short_factual_response": "Issuer Q1 results release reached through archive; this is historical and gives no future results date."
+    },
+    {
+      "ticker": "SOUN",
+      "tool": "web_search",
+      "query": "SoundHound AI SOUN announce third quarter 2026 financial results date conference call",
+      "status": "searchresults",
+      "refs": "turn543search9; turn543search10; turn543search13; turn543search16",
+      "short_factual_response": "Issuer events archive lists the Q2 2026 earnings call on Aug. 5 and no later earnings event; issuer news archive search similarly surfaces the August notice but no Q3 date."
+    },
+    {
+      "ticker": "SOUN",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn555view5",
+      "url": "https://investors.soundhound.com/events-presentations/events-presentations",
+      "status": "pageopened",
+      "refs": "turn555view5",
+      "short_factual_response": "Issuer events archive opened; Q2 2026 call Aug. 5 is latest scheduled earnings event, followed by earlier events."
+    },
+    {
+      "ticker": "SRTA",
+      "tool": "web_search",
+      "query": "Strata Critical Medical SRTA earnings results 2026 next conference call",
+      "status": "searchresults",
+      "refs": "turn543search0; turn543search1; turn543search5; turn543search11; turn543search12",
+      "short_factual_response": "Issuer archive shows Sep. 8 conference presentation, Aug. 4 Q2 results, and July 21 Q2 call notice. No next results-release or earnings-call date is stated."
+    },
+    {
+      "ticker": "SRTA",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn555view6",
+      "url": "https://ir.stratacritical.com/news-events/press-releases",
+      "status": "pageopened",
+      "refs": "turn555view6",
+      "short_factual_response": "Issuer release archive opened; latest release Sep. 8 and prior Q2 results/call notices in July/August."
+    },
+    {
+      "ticker": "SVC",
+      "tool": "web_search",
+      "query": "Service Properties Trust SVC third quarter 2026 results date conference call",
+      "status": "searchresults",
+      "refs": "turn543search2; turn543search3; turn543search15; turn555view7; turn567search0; turn567search3",
+      "short_factual_response": "Original issuer release confirms the Q3 2026 results press release after market close on Nov. 4, 2026 (and the follow-up call Nov. 5). Publication occurred Oct. 13, before the cutoff."
+    },
+    {
+      "ticker": "SVC",
+      "tool": "web_search",
+      "query": "Service Properties Trust Third Quarter 2026 Conference Call Scheduled November 5 2026 Business Wire Oct 13 4:15 PM ET",
+      "status": "searchresults",
+      "refs": "turn543search2; turn543search3; turn543search15; turn555view7; turn567search0; turn567search3",
+      "short_factual_response": "Original issuer release confirms the Q3 2026 results press release after market close on Nov. 4, 2026 (and the follow-up call Nov. 5). Publication occurred Oct. 13, before the cutoff."
+    },
+    {
+      "ticker": "SVC",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn572view0",
+      "url": "https://www.svcreit.com/news/2026/10-13-2026-211545626",
+      "status": "pageopened",
+      "refs": "turn572view0",
+      "short_factual_response": "Original issuer release states results will be issued after close Nov. 4, 2026, and call held Nov. 5; identifies Service Properties Trust (Nasdaq: SVC)."
+    },
+    {
+      "ticker": "SVC",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn555view7",
+      "url": "https://www.nasdaq.com/press-release/service-properties-trust-third-quarter-2026-conference-call-scheduled-thursday",
+      "status": "pageopened",
+      "refs": "turn555view7",
+      "short_factual_response": "Issuer-sourced Business Wire distribution lists publication Oct. 13, 2026 at 4:15 p.m. EDT."
+    },
+    {
+      "ticker": "TATT",
+      "tool": "web_search",
+      "query": "TAT Technologies TATT third quarter 2026 results announcement date earnings call",
+      "status": "searchresults",
+      "refs": "turn543search23; turn543search42; turn543search45; turn559search0; turn559search1; turn559search2",
+      "short_factual_response": "The original issuer newsroom could not be opened (403, then timeout). SEC and issuer search results confirm the prior Aug. 5 Q2 release; the surfaced Nov. 11 date is explicitly an unconfirmed estimate. No issuer-confirmed next date could be verified."
+    },
+    {
+      "ticker": "TATT",
+      "tool": "web_search",
+      "query": "TAT Technologies TATT investor news upcoming earnings date company announced Q3 2026",
+      "status": "searchresults",
+      "refs": "turn543search23; turn543search42; turn543search45; turn559search0; turn559search1; turn559search2",
+      "short_factual_response": "The original issuer newsroom could not be opened (403, then timeout). SEC and issuer search results confirm the prior Aug. 5 Q2 release; the surfaced Nov. 11 date is explicitly an unconfirmed estimate. No issuer-confirmed next date could be verified."
+    },
+    {
+      "ticker": "TATT",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn555view8",
+      "url": "https://tat-technologies.com/investors/investors-news/",
+      "status": "blocked",
+      "refs": "turn555view8",
+      "short_factual_response": "Original issuer newsroom fetch returned HTTP 403 Forbidden.",
+      "raw_error": "403 Forbidden"
+    },
+    {
+      "ticker": "TATT",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn567view1",
+      "url": "https://tat-technologies.com/investors/investors-news/",
+      "status": "blocked",
+      "refs": "turn567view1",
+      "short_factual_response": "Second original issuer newsroom fetch timed out with HTTP 400.",
+      "raw_error": "400 Timeout fetching"
+    },
+    {
+      "ticker": "TATT",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn559search1",
+      "url": "https://www.sec.gov/Archives/edgar/data/808439/000117891326003832/zk2635845.htm",
+      "status": "pageopened",
+      "refs": "turn559search1",
+      "short_factual_response": "SEC-hosted issuer filing confirms prior Q2 earnings release/call on Aug. 5, but does not announce the next results date."
+    },
+    {
+      "ticker": "TLSI",
+      "tool": "web_search",
+      "query": "TriSalus Life Sciences TLSI third quarter 2026 earnings call date results release",
+      "status": "searchresults",
+      "refs": "turn551search8; turn551search9; turn551search11; turn551search13; turn555view9",
+      "short_factual_response": "Issuer release announces only the Q2 results call on Aug. 6; no subsequent results-release or earnings-call date found in the bounded issuer check."
+    },
+    {
+      "ticker": "TLSI",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn555view9",
+      "url": "https://investors.trisaluslifesci.com/news-releases/news/news-details/2026/trisalus-life-sciences-host-second-quarter-2026-financial",
+      "status": "pageopened",
+      "refs": "turn555view9",
+      "short_factual_response": "Original issuer release identifies Nasdaq: TLSI and confirms only the Aug. 6, 2026 Q2 call."
+    },
+    {
+      "ticker": "TUSK",
+      "tool": "web_search",
+      "query": "Mammoth Energy Services TUSK third quarter 2026 results conference call date",
+      "status": "searchresults",
+      "refs": "turn551search0; turn551search1; turn551search2; turn551search4; turn555view10; turn563view2",
+      "short_factual_response": "Original issuer press release confirms the Q3 2026 conference call date, Oct. 30, 2026; the issuer archive gives its publication timestamp Oct. 14 at 7:30 a.m. EDT."
+    },
+    {
+      "ticker": "TUSK",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn555view10",
+      "url": "https://ir.mammothenergy.com/news-events/press-releases/detail/148/mammoth-announces-third-quarter-2026-conference-call",
+      "status": "pageopened",
+      "refs": "turn555view10",
+      "short_factual_response": "Original issuer release identifies Nasdaq: TUSK and confirms the Oct. 30, 2026 Q3 earnings call."
+    },
+    {
+      "ticker": "TUSK",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn563view2",
+      "url": "https://ir.mammothenergy.com/news-events/press-releases",
+      "status": "pageopened",
+      "refs": "turn563view2",
+      "short_factual_response": "Issuer archive shows this announcement published Oct. 14, 2026 at 7:30 a.m. EDT."
+    },
+    {
+      "ticker": "UNF",
+      "tool": "web_search",
+      "query": "UniFirst UNF Q1 fiscal 2027 earnings conference call date",
+      "status": "searchresults",
+      "refs": "turn551search25; turn551search29; turn551search34; turn555view11; turn563view3",
+      "short_factual_response": "Original issuer notice confirms results-release date Oct. 21, 2026; published Oct. 13 at 12:25 p.m. EDT. It states no quarterly call is planned due to the pending transaction."
+    },
+    {
+      "ticker": "UNF",
+      "tool": "web_search",
+      "query": "UniFirst Corporation Plans to Announce Fourth Quarter Results on October 21, 2026",
+      "status": "searchresults",
+      "refs": "turn551search25; turn551search29; turn551search34; turn555view11; turn563view3",
+      "short_factual_response": "Original issuer notice confirms results-release date Oct. 21, 2026; published Oct. 13 at 12:25 p.m. EDT. It states no quarterly call is planned due to the pending transaction."
+    },
+    {
+      "ticker": "UNF",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn555view11",
+      "url": "https://investors.unifirst.com/news-releases/news/news-details/2026/unifirst-corporation-plans-announce-fourth-quarter-results-16",
+      "status": "pageopened",
+      "refs": "turn555view11",
+      "short_factual_response": "Original issuer notice confirms NYSE: UNF will report Q4 FY2026 results on Oct. 21; states no quarterly call will be held."
+    },
+    {
+      "ticker": "UNF",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn563view3",
+      "url": "https://investors.unifirst.com/events-and-presentations/past-events",
+      "status": "pageopened",
+      "refs": "turn563view3",
+      "short_factual_response": "Issuer event calendar reviewed; prior earnings call dates only."
+    },
+    {
+      "ticker": "VEEA",
+      "tool": "web_search",
+      "query": "Veea Inc VEEA quarterly results earnings call 2026 date",
+      "status": "searchresults",
+      "refs": "turn551search24; turn551search30; turn551search33; turn551search40; turn563search14; turn563search19",
+      "short_factual_response": "Issuer investor page directs investors to SEC filings for results and archive contains company updates but no scheduled next results release or earnings call. No issuer-confirmed date found."
+    },
+    {
+      "ticker": "VEEA",
+      "tool": "web_search",
+      "query": "Veea Inc VEEA earnings release date third quarter 2026 company announcement",
+      "status": "searchresults",
+      "refs": "turn551search24; turn551search30; turn551search33; turn551search40; turn563search14; turn563search19",
+      "short_factual_response": "Issuer investor page directs investors to SEC filings for results and archive contains company updates but no scheduled next results release or earnings call. No issuer-confirmed date found."
+    },
+    {
+      "ticker": "VEEA",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn555view12",
+      "url": "https://www.veea.com/company/investors",
+      "status": "pageopened",
+      "refs": "turn555view12",
+      "short_factual_response": "Issuer investor page says financial results are in SEC filings; no future results/call date displayed."
+    },
+    {
+      "ticker": "VEEA",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn567view2",
+      "url": "https://www.veea.com/news/press-releases",
+      "status": "pageopened",
+      "refs": "turn567view2",
+      "short_factual_response": "Issuer press-release archive opened; latest substantive releases were July/Sep and none specified an upcoming earnings date."
+    },
+    {
+      "ticker": "VITL",
+      "tool": "web_search",
+      "query": "Vital Farms VITL third quarter 2026 financial results date conference call issuer",
+      "status": "searchresults",
+      "refs": "turn553search0; turn553search2; turn553search3; turn553search4; turn575view4",
+      "short_factual_response": "Issuer IR overview shows Q2 2026 as the latest quarterly-results material and no next results-release/call announcement. The bounded issuer search did not establish an eligible confirmed date by the Oct. 19 cutoff."
+    },
+    {
+      "ticker": "VITL",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn575view4",
+      "url": "https://investors.vitalfarms.com/overview/default.aspx",
+      "status": "pageopened",
+      "refs": "turn575view4",
+      "short_factual_response": "Issuer IR overview opened; latest quarterly results displayed are Q2 2026, with no future results date shown."
+    },
+    {
+      "ticker": "VYGR",
+      "tool": "web_search",
+      "query": "Voyager Therapeutics VYGR third quarter 2026 results conference call date",
+      "status": "searchresults",
+      "refs": "turn553search10; turn553search14; turn553search23; turn553search33; turn555view14",
+      "short_factual_response": "Issuer homepage lists Q2 results (Aug. 6) and a Sep. 1 conference notice but no scheduled Q3 results release or earnings call."
+    },
+    {
+      "ticker": "VYGR",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn555view14",
+      "url": "https://ir.voyagertherapeutics.com/",
+      "status": "pageopened",
+      "refs": "turn555view14",
+      "short_factual_response": "Issuer IR homepage opened; latest news is Sep. 1 investor conference notice and Aug. 6 Q2 results; no future earnings date shown."
+    },
+    {
+      "ticker": "WLFC",
+      "tool": "web_search",
+      "query": "Willis Lease Finance WLFC third quarter 2026 results call date official",
+      "status": "searchresults",
+      "refs": "turn553search5; turn553search11; turn563search3; turn563search9; turn563search15; turn563search17",
+      "short_factual_response": "Issuer newsroom and earnings page reviewed; most recent confirmed event is Q2 call Aug. 4, with no readable Q3 date. Third-party estimated dates are not issuer confirmation."
+    },
+    {
+      "ticker": "WLFC",
+      "tool": "web_search",
+      "query": "Willis Lease Finance WLFC announce Q3 2026 results conference call date official",
+      "status": "searchresults",
+      "refs": "turn553search5; turn553search11; turn563search3; turn563search9; turn563search15; turn563search17",
+      "short_factual_response": "Issuer newsroom and earnings page reviewed; most recent confirmed event is Q2 call Aug. 4, with no readable Q3 date. Third-party estimated dates are not issuer confirmation."
+    },
+    {
+      "ticker": "WLFC",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn575view1",
+      "url": "https://www.wlfc.global/news-room",
+      "status": "pageopened",
+      "refs": "turn575view1",
+      "short_factual_response": "Issuer newsroom opened; latest 2026 items include Sep. 22 update and Q2 results/call Aug. 4, no Q3 earnings schedule."
+    },
+    {
+      "ticker": "WLFC",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn575view3",
+      "url": "https://www.wlfc.global/earnings-calls-and-events",
+      "status": "pageopened",
+      "refs": "turn575view3",
+      "short_factual_response": "Issuer earnings calls page shows prior calls through Q2 2026; an upcoming-call link provides no readable date or release detail."
+    },
+    {
+      "ticker": "ZTR",
+      "tool": "web_search",
+      "query": "Virtus Total Return Fund ZTR earnings results third quarter 2026 conference call",
+      "status": "searchresults",
+      "refs": "turn553search32; turn553search35; turn553search41; turn559search6; turn559search14; turn559search15",
+      "short_factual_response": "Issuer material found for ZTR concerns fund distributions; the Oct. 30 Q3 earnings notice belongs to Virtus Investment Partners, not the Virtus Total Return Fund. No issuer-confirmed ZTR earnings release or call date found."
+    },
+    {
+      "ticker": "ZTR",
+      "tool": "web_search",
+      "query": "Virtus Total Return Fund ZTR issuer earnings financial results conference call October 2026",
+      "status": "searchresults",
+      "refs": "turn553search32; turn553search35; turn553search41; turn559search6; turn559search14; turn559search15",
+      "short_factual_response": "Issuer material found for ZTR concerns fund distributions; the Oct. 30 Q3 earnings notice belongs to Virtus Investment Partners, not the Virtus Total Return Fund. No issuer-confirmed ZTR earnings release or call date found."
+    },
+    {
+      "ticker": "ZTR",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn563view5",
+      "url": "https://ir.virtus.com/news/default.aspx",
+      "status": "pageopened",
+      "refs": "turn563view5",
+      "short_factual_response": "Virtus issuer news archive searched; the Q3 reporting notice surfaced is for Virtus Investment Partners, not ZTR."
+    },
+    {
+      "ticker": "ZTR",
+      "tool": "web_open",
+      "query": "open issuer/source page identified in search results",
+      "url_or_ref": "turn563view6",
+      "url": "https://ir.virtus.com/news/news-details/2026/Virtus-Total-Return-Fund-Inc--Announces-Distributions-d73a34bb0/default.aspx",
+      "status": "pageopened",
+      "refs": "turn563view6",
+      "short_factual_response": "Issuer release identifies ZTR as a closed-end fund and announces distributions, not quarterly earnings or a call."
+    },
+    {
+      "ticker": "SANA",
+      "tool": "web_search",
+      "query": "Sana Biotechnology SANA Q3 2026 upcoming earnings release conference call November 2026 official",
+      "status": "searchresults",
+      "refs": "turn563search0; turn563search1; turn563search2; turn563search24",
+      "short_factual_response": "Issuer event/news searches found investor presentations and historical results, no announced Q3 reporting date."
+    },
+    {
+      "ticker": "TATT",
+      "tool": "web_search",
+      "query": "TAT Technologies TATT investor news upcoming earnings date company announced Q3 2026",
+      "status": "searchresults",
+      "refs": "turn559search0; turn559search1; turn559search2; turn559search3",
+      "short_factual_response": "Issuer/SEC results show only the Aug. 5 Q2 release; surfaced Nov. 11 date is labeled unconfirmed estimate."
+    },
+    {
+      "ticker": "VEEA",
+      "tool": "web_search",
+      "query": "Veea Inc VEEA earnings release date third quarter 2026 company announcement",
+      "status": "searchresults",
+      "refs": "turn563search6; turn563search8; turn563search14; turn563search19",
+      "short_factual_response": "Issuer releases and SEC filing search surfaced no future earnings schedule."
+    },
+    {
+      "ticker": "WLFC",
+      "tool": "web_search",
+      "query": "Willis Lease Finance WLFC announce Q3 2026 results conference call date official",
+      "status": "searchresults",
+      "refs": "turn563search3; turn563search4; turn563search9; turn563search17",
+      "short_factual_response": "Official results found only the Q2 call; third-party estimates were not treated as confirmed."
+    },
+    {
+      "ticker": "SVC",
+      "tool": "web_search",
+      "query": "Service Properties Trust Third Quarter 2026 Conference Call Scheduled November 5 2026 Business Wire Oct 13 4:15 PM ET",
+      "status": "searchresults",
+      "refs": "turn567search0; turn567search3; turn567search4",
+      "short_factual_response": "Original issuer-hosted notice and Business Wire syndication identify Nov. 4 results release and Nov. 5 call; dated Oct. 13."
+    },
+    {
+      "ticker": "ZTR",
+      "tool": "web_search",
+      "query": "Virtus Total Return Fund ZTR issuer earnings financial results conference call October 2026",
+      "status": "searchresults",
+      "refs": "turn559search6; turn559search14; turn559search15; turn559search16",
+      "short_factual_response": "Issuer confirms monthly distributions for ZTR; Oct. 30 earnings notice belongs to the adviser Virtus Investment Partners."
+    }
+  ]
+}
