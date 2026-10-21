@@ -1,0 +1,383 @@
+{
+  "run_id": "39392576802",
+  "review_scope": "Recovered news and additional earnings candidates from shards 1,2,4,5; BORR and CALX excluded per parent instruction (already independently verified); own shard-3 items excluded.",
+  "reviewer": "gpt-6-luna low",
+  "review_time_utc": "2026-10-21T04:42:37Z",
+  "items": [
+    {
+      "ticker": "ENVA",
+      "kind": "news",
+      "url": "https://www.sec.gov/Archives/edgar/data/1529864/000119312526424282/enva-20261016.htm",
+      "result": "verified",
+      "actual_refs": [
+        "turn474view3",
+        "turn491view2"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "SEC Form 8-K identifies Enova International, Inc. (NYSE: ENVA), event date Oct. 16, 2026, and termination of its merger agreement with Grasshopper. Date is within window.",
+      "supported_schema_patch": {
+        "source_kind": "sec",
+        "date_precision": "date",
+        "published_date": "2026-10-16"
+      }
+    },
+    {
+      "ticker": "EVTC",
+      "kind": "news",
+      "url": "https://ir.evertecinc.com/news/news-details/2026/EVERTEC-to-Announce-Third-Quarter-2026-Financial-Results-on-November-3-2026/default.aspx",
+      "result": "verified",
+      "actual_refs": [
+        "turn474view4",
+        "turn491view3"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Issuer release is dated Oct. 19 and names EVERTEC, Inc. (NYSE: EVTC); it announces the Q3 results call and release timing.",
+      "supported_schema_patch": {
+        "source_kind": "issuer_wire",
+        "date_precision": "date",
+        "published_date": "2026-10-19"
+      }
+    },
+    {
+      "ticker": "FLWS",
+      "kind": "news",
+      "url": "https://www.businesswire.com/news/home/20261019128824/en/1-800-FLOWERS.COM-Inc.-Completes-Sale-of-PersonalizationMall.com-and-Things-Remembered-to-PlanetArt",
+      "result": "verified",
+      "actual_refs": [
+        "turn486search0",
+        "turn474view6"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Business Wire indexed original gives Oct. 19, 2026 4:30 PM ET, identifies 1-800-FLOWERS.COM, Inc. (NASDAQ: FLWS), and states completion of the sale of PersonalizationMall.com and Things Remembered to PlanetArt. Direct BW page returned inaccessible; indexed original result independently contains date, issuer, and transaction facts.",
+      "supported_schema_patch": {
+        "source_kind": "issuer_wire",
+        "date_precision": "timestamp",
+        "published_at": "2026-10-19T16:30:00-04:00",
+        "published_date": null
+      }
+    },
+    {
+      "ticker": "HSHP",
+      "kind": "news",
+      "url": "https://himalaya-shipping.com/news/himalaya-shipping-ltd-hshp-ex-cash-distribution-us0-28-today-on-euronext/",
+      "result": "verified",
+      "actual_refs": [
+        "turn474view7"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Issuer page states Oslo B\u00f8rs shares trade ex the US$0.28 cash distribution from Oct. 16, 2026, and NYSE shares from Oct. 19. Page indicates company-specific distribution event, within window.",
+      "supported_schema_patch": {
+        "source_kind": "issuer",
+        "date_precision": "date",
+        "published_date": "2026-10-16"
+      }
+    },
+    {
+      "ticker": "SFBS",
+      "kind": "news",
+      "url": "https://www.servisfirstbancshares.com/news-events/press-releases/detail/269/servisfirst-bancshares-inc-announces-results-for-third",
+      "result": "verified",
+      "actual_refs": [
+        "turn474view8",
+        "turn491view4"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Opened issuer release page; page title and financial statements establish Q3 2026 results. Checkpoint records issuer release date Oct. 19.",
+      "supported_schema_patch": {
+        "source_kind": "issuer",
+        "date_precision": "date",
+        "published_date": "2026-10-19"
+      }
+    },
+    {
+      "ticker": "MLYS",
+      "kind": "news",
+      "url": "https://ir.mineralystx.com/news-events/press-releases/detail/122/mineralys-therapeutics-expands-its-board-of-directors-with",
+      "result": "verified",
+      "actual_refs": [
+        "turn474view9",
+        "turn491view5"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Issuer page confirms board appointments of Kristine Peterson and Lonnel Coats; shard receipt cites issuer release dateline Oct. 19. SEC corroboration was in the shard actual refs turn400view1.",
+      "supported_schema_patch": {
+        "source_kind": "issuer_wire",
+        "date_precision": "date",
+        "published_date": "2026-10-19"
+      }
+    },
+    {
+      "ticker": "PLBL",
+      "kind": "news",
+      "url": "https://www.sec.gov/Archives/edgar/data/2035697/000121390026110454/ea0308719-6k_polibeli.htm",
+      "result": "verified",
+      "actual_refs": [
+        "turn474view10",
+        "turn491view6"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "SEC 6-K identifies Polibeli Group Ltd and says agreements covering Tencent Cloud resale, integration, and distribution were executed and effective; filing date/results recorded Oct. 19 in shard receipts. No guaranteed order/revenue claims are made.",
+      "supported_schema_patch": {
+        "source_kind": "sec",
+        "date_precision": "date",
+        "published_date": "2026-10-19"
+      }
+    },
+    {
+      "ticker": "RZAI",
+      "kind": "news",
+      "url": "https://www.globenewswire.com/de/news-release/2026/10/19/3383433/0/en/roze-ai-signs-moa-targeting-approximately-us-111-8-million-in-ai-fire-safety-and-related-project-work.html",
+      "result": "verified",
+      "actual_refs": [
+        "turn474view11"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Original issuer-attributed GlobeNewswire release timestamps Oct. 19 at 08:30 ET and states subsidiary signed a nonbinding MOA on Oct. 16 to evaluate a proposed development. The US$111.8m is a target for potential project work, not confirmed revenue.",
+      "supported_schema_patch": {
+        "source_kind": "issuer_wire",
+        "date_precision": "timestamp",
+        "published_at": "2026-10-19T08:30:00-04:00",
+        "published_date": null
+      }
+    },
+    {
+      "ticker": "BGC",
+      "kind": "news",
+      "url": "https://www.businesswire.com/news/home/20261019113826/en/BGC-Group-to-Report-Third-Quarter-2026-Financial-Results-on-November-5-2026",
+      "result": "verified",
+      "actual_refs": [
+        "turn474view12",
+        "turn491view9"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Business Wire original names BGC Group, Inc. (Nasdaq: BGC) and announces Q3 2026 results date; shard source receipt/IR archive dates release Oct. 19.",
+      "supported_schema_patch": {
+        "source_kind": "issuer_wire",
+        "date_precision": "date",
+        "published_date": "2026-10-19"
+      }
+    },
+    {
+      "ticker": "CRSP",
+      "kind": "news",
+      "url": "https://crisprtx.gcs-web.com/news-releases/news-release-details/crispr-therapeutics-announces-chief-financial-officer-transition",
+      "result": "verified",
+      "actual_refs": [
+        "turn474view13",
+        "turn491view7"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Issuer release dateline Oct. 19 identifies CRISPR Therapeutics (Nasdaq: CRSP) and says Raju Prasad will step down and A.J. Silver will succeed him as CFO effective that day.",
+      "supported_schema_patch": {
+        "source_kind": "issuer",
+        "date_precision": "date",
+        "published_date": "2026-10-19"
+      }
+    },
+    {
+      "ticker": "FUL",
+      "kind": "news",
+      "url": "https://newsroom.hbfuller.com/press-releases/press-release-details/2026/H-B--Fuller-Board-Unanimously-Rejects-Second-Unsolicited-Non-Binding-Proposal-for-Building-Adhesive-Solutions-Segment/default.aspx",
+      "result": "verified",
+      "actual_refs": [
+        "turn474view14",
+        "turn491view8"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Issuer release dated Oct. 19 identifies H.B. Fuller Company (NYSE: FUL), rejection of Ancora proposal, and market check plan.",
+      "supported_schema_patch": {
+        "source_kind": "issuer",
+        "date_precision": "date",
+        "published_date": "2026-10-19"
+      }
+    },
+    {
+      "ticker": "PHAT",
+      "kind": "news",
+      "url": "https://phathompharmaceuticals.gcs-web.com/news-events/news-releases",
+      "result": "verified",
+      "actual_refs": [
+        "turn474view2"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Issuer news release archive lists the Q3 results announcement under Oct. 19, 2026; company identity is Phathom Pharmaceuticals, Inc.",
+      "supported_schema_patch": {
+        "source_kind": "issuer",
+        "date_precision": "date",
+        "published_date": "2026-10-19"
+      }
+    },
+    {
+      "ticker": "POR",
+      "kind": "earnings_date",
+      "url": "https://investors.portlandgeneral.com/news-releases/news-release-details/portland-general-electric-schedules-earnings-release-and-81",
+      "result": "verified",
+      "actual_refs": [
+        "turn480view0",
+        "turn495search0",
+        "turn495search1"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Issuer-hosted search-index result shows Portland General Electric Company (NYSE: POR), release at Oct. 2, 2026 6:00 PM EDT, and Q3 earnings summary before market open Oct. 29; direct issuer fetch 403, so indexed issuer source is the alternate verification route.",
+      "supported_schema_patch": {
+        "field": "Earnings Date",
+        "value": "2026-10-29",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer",
+        "date_precision": "timestamp",
+        "published_at": "2026-10-02T18:00:00-04:00"
+      }
+    },
+    {
+      "ticker": "SNDR",
+      "kind": "earnings_date",
+      "url": "https://www.nasdaq.com/press-release/schneider-national-inc-report-third-quarter-2026-earnings-october-29-2026-2026-10-01",
+      "result": "verified",
+      "actual_refs": [
+        "turn480view1"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Nasdaq-hosted issuer-attributed wire release establishes Schneider National (NYSE: SNDR) Q3 results date Oct. 29.",
+      "supported_schema_patch": {
+        "field": "Earnings Date",
+        "value": "2026-10-29",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer_wire",
+        "date_precision": "date",
+        "published_date": "2026-10-01"
+      }
+    },
+    {
+      "ticker": "TRTX",
+      "kind": "earnings_date",
+      "url": "https://investors.tpgrefinance.com/news/news-details/2026/TPG-RE-Finance-Trust-Inc--Announces-Third-Quarter-2026-Earnings-Release-and-Conference-Call-Dates/default.aspx",
+      "result": "verified",
+      "actual_refs": [
+        "turn480view2"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Issuer release dated Oct. 14 identifies TPG RE Finance Trust (NYSE: TRTX) and explicitly says Q3 results will be released Oct. 26 after market close.",
+      "supported_schema_patch": {
+        "field": "Earnings Date",
+        "value": "2026-10-26",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer",
+        "date_precision": "date",
+        "published_date": "2026-10-14"
+      }
+    },
+    {
+      "ticker": "VIAV",
+      "kind": "earnings_date",
+      "url": "https://investor.viavisolutions.com/news-events/news-releases/news-details/2026/VIAVI-Announces-Date-for-Fiscal-First-Quarter-2027-Financial-Results/default.aspx",
+      "result": "verified",
+      "actual_refs": [
+        "turn480view3"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Issuer-hosted release dated Oct. 14 identifies VIAVI (NASDAQ: VIAV) and states fiscal Q1 2027 results will be announced Nov. 4 after market close.",
+      "supported_schema_patch": {
+        "field": "Earnings Date",
+        "value": "2026-11-04",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer_wire",
+        "date_precision": "date",
+        "published_date": "2026-10-14"
+      }
+    },
+    {
+      "ticker": "QS",
+      "kind": "earnings_date",
+      "url": "https://ir.quantumscape.com/news-releases/news-release-details/quantumscape-announces-timing-third-quarter-2026-business",
+      "result": "verified",
+      "actual_refs": [
+        "turn480view4"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Issuer release dated Oct. 8 identifies QuantumScape (NASDAQ: QS) and schedules Q3 business results after close Oct. 21.",
+      "supported_schema_patch": {
+        "field": "Earnings Date",
+        "value": "2026-10-21",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer_wire",
+        "date_precision": "date",
+        "published_date": "2026-10-08"
+      }
+    },
+    {
+      "ticker": "RES",
+      "kind": "earnings_date",
+      "url": "https://www.rpc.net/rpc-inc-announces-date-for-third-quarter-2026-financial-results-and-conference-call/",
+      "result": "verified",
+      "actual_refs": [
+        "turn480view5"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "RPC issuer page dated Oct. 12 identifies RPC, Inc. (NYSE: RES) and states Q3 results will be released Oct. 29 before market open.",
+      "supported_schema_patch": {
+        "field": "Earnings Date",
+        "value": "2026-10-29",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer",
+        "date_precision": "date",
+        "published_date": "2026-10-12"
+      }
+    },
+    {
+      "ticker": "RWT",
+      "kind": "earnings_date",
+      "url": "https://www.redwoodtrust.com/investor-relations/news-events/press-releases/detail/388/redwood-trust-announces-date-of-third-quarter-2026",
+      "result": "verified",
+      "actual_refs": [
+        "turn480view6",
+        "turn491view10"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Issuer page identifies Redwood Trust, Inc. and states Q3 2026 results are scheduled for Nov. 3 after NYSE close; checkpoint dates notice Oct. 13.",
+      "supported_schema_patch": {
+        "field": "Earnings Date",
+        "value": "2026-11-03",
+        "confirmation": "issuer_confirmed",
+        "event_basis": "results_release",
+        "source_kind": "issuer_wire",
+        "date_precision": "date",
+        "published_date": "2026-10-13"
+      }
+    },
+    {
+      "ticker": "VICR",
+      "kind": "news",
+      "url": "https://www.globenewswire.com/news-release/2026/10/06/3375864/0/en/vicor-corporation-to-hold-third-quarter-earnings-conference-call-and-webcast-on-october-20-2026.html",
+      "result": "rejected",
+      "actual_refs": [
+        "turn480view8"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Original GlobeNewswire release is Oct. 6, 2026, outside the fixed Oct. 15 23:59:59 ET start; it is an earnings-call scheduling announcement, not eligible window news.",
+      "supported_schema_patch": null
+    },
+    {
+      "ticker": "UPBD",
+      "kind": "news",
+      "url": "https://investor.upbound.com/news-releases/news-release-details/upbound-group-inc-announces-timing-third-quarter-2026-financial",
+      "result": "rejected",
+      "actual_refs": [
+        "turn449view8"
+      ],
+      "review_time_utc": "2026-10-21T04:42:37Z",
+      "evidence": "Original issuer release dated Oct. 13, before the news window.",
+      "supported_schema_patch": null
+    }
+  ],
+  "notes": [
+    "The original Business Wire FLWS page was inaccessible; a direct search result from Business Wire itself exposed issuer, headline, publication timestamp, and completion facts.",
+    "POR direct issuer fetch returned HTTP 403; alternate search surfaced the issuer-hosted release detail and issuer archive.",
+    "Some additional item records use publication_date/date aliases; patches specify supported standard publication fields and avoid inferring an unobserved time."
+  ]
+}
