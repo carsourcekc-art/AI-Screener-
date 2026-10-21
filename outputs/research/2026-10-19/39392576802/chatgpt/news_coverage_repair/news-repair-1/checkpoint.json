@@ -3,7 +3,7 @@
   "shard_id": "news-repair-1",
   "model": "gpt-6-luna low",
   "revision": 4,
-  "checked_at_utc": "2026-10-21T04:39:52Z",
+  "checked_at_utc": "2026-10-21T04:40:15Z",
   "attempts": [
     {
       "ticker": "ABVX",
@@ -3806,6 +3806,20 @@
       "url": "https://www.businesswire.com/news/home/20261019416840/en/Dole-plc-Schedules-Third-Quarter-2026-Financial-Results-Release",
       "error": "URL not accessible via this tool; direct open returned Internal Error",
       "checked_at_utc": "2026-10-21T04:34:59Z"
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/servisfirst-q3-earnings-snapshot-201122399.html",
+      "error": "429 Too Many Requests",
+      "checked_at_utc": "2026-10-21T04:40:15Z"
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/marriott-vacations-worldwide-completes-460-171500453.html",
+      "error": "429 Too Many Requests",
+      "checked_at_utc": "2026-10-21T04:40:15Z"
     }
   ],
   "counts": {
@@ -3813,7 +3827,7 @@
     "items": 6,
     "additional_items": 3,
     "source_checks": 242,
-    "raw_errors": 5,
+    "raw_errors": 7,
     "verified_attempts": 6,
     "checked_no_relevant_result": 69,
     "source_errors": 1
