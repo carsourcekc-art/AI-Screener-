@@ -5,11 +5,11 @@ This module never starts models, searches, APIs, workflows or schedules.
 from __future__ import annotations
 
 from copy import deepcopy
-from datetime import timedelta
 import hashlib
 import json
 
-from .chatgpt_supplement import normalize_evidence_schema, reviewed_item, timestamp
+from .chatgpt_supplement import (normalize_evidence_schema, reviewed_item, timestamp,
+                                 news_field, NEWS_CONTRACT_KEYS, validate_news_contract)
 from .research_quality import assess_research_quality
 
 TERMINAL = {"verified", "checked_no_relevant_result", "source_error",
@@ -23,10 +23,10 @@ def canonical_hash(value):
     return hashlib.sha256(raw.encode()).hexdigest()
 
 
-def evidence_pair(item):
+def evidence_pair(item, cutoff=None, metadata=None):
     kind = item.get("kind")
     if kind == "news":
-        field = "News Title"
+        field = news_field(item, cutoff, metadata)
     elif kind == "earnings_date":
         field = "Earnings Date"
     elif kind == "field_value":
@@ -45,9 +45,10 @@ def make_plan(queue, template, run_id, workers=5):
             or queue.get("baseline_hashes", {}).get("extended.csv") != template.get("baseline_sha256")
             or queue.get("baseline_hashes", {}).get("screener.csv") != template.get("compatibility_baseline_sha256")):
         raise ValueError("Queue/template provenance mismatch")
-    end = timestamp(template["cutoff"])
-    if timestamp(template["news_window_start"]) != end - timedelta(days=4):
-        raise ValueError("Keep the original four-day news window")
+    validate_news_contract(template, historical_four_days=True)
+    if template.get("news_contract_version") == 2:
+        if any(queue.get(key) != template.get(key) for key in (*NEWS_CONTRACT_KEYS, "news_window_start")):
+            raise ValueError("Queue/template weekly news contract mismatch")
     rows, tickers = [], set()
     for row in queue.get("rows", []):
         ticker = row.get("ticker")
@@ -61,7 +62,7 @@ def make_plan(queue, template, run_id, workers=5):
     shards = [{"shard_id": f"batch-{index+1:02d}", "rows": rows[index::workers]}
               for index in range(workers)]
     core = {"version": 1, "run_id": str(run_id), "queue_digest": canonical_hash(queue),
-            "evidence_metadata": {name: template[name] for name in META},
+            "evidence_metadata": {name: template[name] for name in (*META, *NEWS_CONTRACT_KEYS) if name in template},
             "checkpoint_tickers": 20, "shards": shards}
     if queue.get("coverage_policy") is not None or queue.get("required_research_coverage_policy") is not None:
         required = queue.get("required_research_coverage_policy", 1)
@@ -98,7 +99,7 @@ def merge_shards(plan, template, checkpoints):
     ticker/field. The importer remains the final authority for CSV acceptance.
     """
     owners = _owners(plan)
-    if {name: template.get(name) for name in META} != plan["evidence_metadata"]:
+    if {name: template[name] for name in (*META, *NEWS_CONTRACT_KEYS) if name in template} != plan["evidence_metadata"]:
         raise ValueError("Evidence metadata changed")
     merged, items, plugin_checks, models = {}, [], [], {}
     source_checks, policies = [], []
@@ -132,6 +133,11 @@ def merge_shards(plan, template, checkpoints):
                 ticker, field = check.get("ticker"), check.get("field")
                 if isinstance(ticker, str) and isinstance(field, str) and owners.get((ticker, field)) != sid:
                     raise ValueError("Foreign source receipt ticker/field")
+                if "fields" in check:
+                    fields = check["fields"]
+                    if (not isinstance(ticker, str) or not isinstance(fields, list) or not fields
+                            or any(not isinstance(name, str) or owners.get((ticker, name)) != sid for name in fields)):
+                        raise ValueError("Foreign source receipt fields scope")
                 source_checks.append(dict(deepcopy(check), shard_id=sid))
             else:
                 source_checks.append(deepcopy(check))
@@ -156,7 +162,7 @@ def merge_shards(plan, template, checkpoints):
                     entry.get("queries") or entry.get("sources_checked")):
                 raise ValueError("No-result needs an actual search/source trail")
             merged[pair] = deepcopy(entry)
-        accepted_local = set()
+        accepted_local = {}
         for item in checkpoint.get("items", []):
             # An unknown evidence kind is a per-item rejection, while a known
             # foreign ticker/field must never cross a worker boundary.
@@ -172,8 +178,9 @@ def merge_shards(plan, template, checkpoints):
                 if repairs:
                     schema_repairs.append({"ticker": ticker, "field": item.get("field"),
                                            "shard_id": sid, "repairs": repairs})
-                pair = evidence_pair(item)
-            except ValueError as exc:
+                reviewed_item(item, cutoff, start, template)
+                pair = evidence_pair(item, cutoff, template)
+            except (ValueError, TypeError, KeyError, OverflowError) as exc:
                 if item.get("field") is not None and owners.get((ticker, item["field"])) != sid:
                     raise ValueError("Foreign evidence field")
                 rejected.append({"ticker": ticker, "field": item.get("field"),
@@ -182,24 +189,22 @@ def merge_shards(plan, template, checkpoints):
                 continue
             if owners.get(pair) != sid:
                 raise ValueError("Foreign evidence ticker/field")
-            try:
-                reviewed_item(item, cutoff, start)
-            except (ValueError, TypeError, KeyError, OverflowError) as exc:
-                rejected.append({"ticker": pair[0], "field": pair[1],
-                                 "shard_id": sid, "reason": str(exc),
-                                 "url": item.get("url", "")})
-                continue
-            # A shard must resolve competing candidates itself, before merging.
             if pair in accepted_local:
-                raise ValueError("Multiple accepted candidates for one field")
-            accepted_local.add(pair)
+                if template.get("news_contract_version") != 2 or item.get("kind") != "news":
+                    raise ValueError("Multiple accepted candidates for one field")
+                previous_index = accepted_local[pair]
+                previous = items[previous_index]
+                if reviewed_item(item, cutoff, start, template)[0] > reviewed_item(previous, cutoff, start, template)[0]:
+                    items[previous_index] = deepcopy(item)
+                continue
+            accepted_local[pair] = len(items)
             items.append(deepcopy(item))
         for check in checkpoint.get("plugin_checks", []):
             if (type(check.get("calls")) is not int or check["calls"] < 0
                     or not check.get("name") or not check.get("status")):
                 raise ValueError("Plugin checks need actual name/status/call count")
             plugin_checks.append(dict(deepcopy(check), shard_id=sid))
-    supported = {evidence_pair(item) for item in items}
+    supported = {evidence_pair(item, cutoff, template) for item in items}
     retry = []
     for pair, entry in merged.items():
         if entry["outcome"] == "verified" and pair not in supported:
@@ -211,6 +216,7 @@ def merge_shards(plan, template, checkpoints):
             retry.append({"ticker": pair[0], "field": pair[1],
                           "shard_id": owners[pair], "reason": "evidence_not_accepted"})
     log = {"run_id": plan["run_id"], "baseline_sha256": template["baseline_sha256"],
+           **{key: template[key] for key in ("cutoff", "news_window_start", *NEWS_CONTRACT_KEYS) if key in template},
            "model": models, "attempts": [merged[k] for k in sorted(merged)],
            "plugin_checks": plugin_checks, "source_checks": source_checks}
     if policies:

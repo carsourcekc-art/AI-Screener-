@@ -151,7 +151,8 @@ def _research_checkpoint(frame):
                     frame[f"{label} Cache Updated At UTC"] = frame["Yahoo Ticker"].map(
                         lambda symbol: records.get(symbol, {}).get("updated_at"))
         save_checkpoint(os.environ["SCREENER_RESEARCH_CHECKPOINT"], frame,
-                        request_report=client.gate.report() if client else None)
+                        request_report=client.gate.report() if client else None,
+                        cutoff=globals().get("SOURCE_SNAPSHOT_CUTOFF"))
         print(f"Research checkpoint: {len(frame)} useful records saved", flush=True)
 
 COLLECTION_SETTINGS = None
@@ -235,7 +236,7 @@ def env_bool(name, default):
 
 # Extra data switches. These are already enabled.
 ADD_NEWS_AND_CATALYSTS = env_bool("SCREENER_ADD_NEWS", True)
-NEWS_LOOKBACK_DAYS = 4
+NEWS_LOOKBACK_DAYS = 28
 MAX_NEWS_HEADLINES = 3
 
 # Full-universe mode prioritizes coverage over speed.
@@ -2120,6 +2121,28 @@ def fetch_recent_news(symbol, company_name=None):
                         "News Count Lookback": None if unavailable else lookback_count,
                         "News Count 24H": None if unavailable else count_24h,
                     }
+    try:
+        from screener.news_history import (NEWS_HISTORY_COLUMNS, bucket_fields,
+                                           eligible_stories, history_start)
+    except ModuleNotFoundError:
+        # A pasted standalone Colab cell has no repository history helper.
+        # Keep its dated current headlines usable; weekly exports need the repo.
+        NEWS_HISTORY_COLUMNS = ()
+        def history_start(cutoff):
+            return cutoff - pd.Timedelta(days=28)
+        def bucket_fields(*args, **kwargs):
+            return {}
+        def eligible_stories(records, cutoff, **kwargs):
+            accepted, titles, urls = [], set(), set()
+            for record in sorted(records, key=lambda row: pd.Timestamp(row["published_at"]), reverse=True):
+                stamp = pd.Timestamp(record["published_at"])
+                age = (cutoff.tz_convert(ET).date() - stamp.tz_convert(ET).date()).days
+                title, url = record["title"].strip().lower(), record["url"]
+                if stamp > cutoff or not 0 <= age <= 7 or title in titles or url in urls:
+                    continue
+                accepted.append(dict(record, age=age))
+                titles.add(title); urls.add(url)
+            return accepted
     attempts = NewsAttempts(enabled=ADD_NEWS_AND_CATALYSTS)
     result = {
         "Yahoo Ticker": symbol,
@@ -2145,6 +2168,8 @@ def fetch_recent_news(symbol, company_name=None):
         "Daily Digest": "",
         "News Source Method": "None",
     }
+
+    result.update({column: None for column in NEWS_HISTORY_COLUMNS if column not in result})
 
     if not ADD_NEWS_AND_CATALYSTS:
         result.update(attempts.fields())
@@ -2175,7 +2200,7 @@ def fetch_recent_news(symbol, company_name=None):
         )
     )
     target_end = min(target_end, pd.Timestamp(NOW_ET))
-    lookback_start = target_end - pd.Timedelta(days=NEWS_LOOKBACK_DAYS)
+    lookback_start = history_start(target_end)
 
     raw_items = []
 
@@ -2268,29 +2293,15 @@ def fetch_recent_news(symbol, company_name=None):
             # Feed recovery cannot discard otherwise valid Yahoo evidence.
             attempts.failure("Public RSS recovery")
 
-    # Keep only recent headlines and remove duplicate titles.
-    recent = []
-    seen_titles = set()
-
-    for timestamp, title, url in sorted(
-        parsed,
-        key=lambda item: item[0],
-        reverse=True,
-    ):
-        if timestamp > target_end or timestamp < lookback_start:
-            continue
-
-        normalized_title = re.sub(
-            r"\s+",
-            " ",
-            title.strip().lower(),
-        )
-
-        if normalized_title in seen_titles:
-            continue
-
-        seen_titles.add(normalized_title)
-        recent.append((timestamp, title, url))
+    # Scan the same source response once for all calendar buckets. Ancillary
+    # Title2/3 remain additional current stories, never historical stand-ins.
+    history_records = [{"title": title, "url": url, "published_at": stamp.isoformat()}
+                       for stamp, title, url in parsed]
+    result.update(bucket_fields(history_records, target_end, require_verified=False,
+                               empty_status="OBSERVED_SOURCES_NO_MATCH" if attempts.successes else "NEWS_SOURCE_UNVERIFIED"))
+    history = eligible_stories(history_records, target_end, require_verified=False)
+    recent = [(pd.Timestamp(row["published_at"]), row["title"], row["url"])
+              for row in history if row["age"] <= 7]
 
     if not recent:
         result.update(attempts.fields())
@@ -4930,6 +4941,11 @@ if not ARCHIVE_CAPTURE:
                 "News URL", "News URL 2", "News URL 3", "News Published At",
                 "News Published At 2", "News Published At 3",
             ]
+            try:
+                from screener.news_history import NEWS_HISTORY_COLUMNS
+            except ModuleNotFoundError:
+                NEWS_HISTORY_COLUMNS = ()
+            news_retry_fields = list(dict.fromkeys(news_retry_fields + list(NEWS_HISTORY_COLUMNS)))
             retry_success = result_df["News Title"].isna() & (
                 result_df.get("News Title Retry", pd.Series(np.nan, index=result_df.index)).notna()
                 | result_df.get("News Status Retry", pd.Series("", index=result_df.index)).eq("NO_QUALIFYING_NEWS")
@@ -4942,7 +4958,10 @@ if not ARCHIVE_CAPTURE:
                     result_df[column] = np.nan
                 if result_df[retry_column].dtype == object and result_df[column].dtype != object:
                     result_df[column] = result_df[column].astype(object)
-                result_df.loc[retry_success, column] = result_df.loc[retry_success, retry_column]
+                use_retry = retry_success
+                if column.startswith(("News 2w", "News 3w", "News 4w")):
+                    use_retry = result_df[column].isna() & result_df[retry_column].notna()
+                result_df.loc[use_retry, column] = result_df.loc[use_retry, retry_column]
             result_df = result_df.drop(columns=[f"{column} Retry" for column in news_retry_fields], errors="ignore")
 
 
@@ -7078,6 +7097,13 @@ earnings_analyst_columns = [
 news_columns = [
     "News Time",
     "News Title",
+    "News Date", "News Days Old",
+    "News 2w", "News 2w Date", "News 2w Days Old",
+    "News 3w", "News 3w Date", "News 3w Days Old",
+    "News 4w", "News 4w Date", "News 4w Days Old",
+    "News 2w URL", "News 2w Published At", "News 2w Status",
+    "News 3w URL", "News 3w Published At", "News 3w Status",
+    "News 4w URL", "News 4w Published At", "News 4w Status",
     "News Title 2",
     "News Title 3",
     "News URL", "News URL 2", "News URL 3", "News Published At",
@@ -7137,6 +7163,12 @@ quality_columns = [
     "Data Quality Notes",
 ]
 
+try:
+    from screener.news_history import rebucket_news_frame
+except ModuleNotFoundError:
+    print("Weekly news exports require the repository history helper; standalone current news retained.")
+else:
+    result_df = rebucket_news_frame(result_df, SOURCE_SNAPSHOT_CUTOFF)
 ordered_columns = []
 for column in (
     primary_columns +

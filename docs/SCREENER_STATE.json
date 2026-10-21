@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "IMPLEMENTING authorized seven-day current news plus weekly2/3/4 history, offline ChatGPT digest fallback, prompt/resume consistency, and GitHub failure diagnosis. Small offline tests only; no large/live screener run.",
+  "current_task": "Weekly news/history, reviewed ChatGPT digest fallback, and prompt/finish repairs implemented;941 offline tests+125subtests passed. GitHub Actions blocked by account payment/spending condition. No full run started.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -23,9 +23,9 @@
   },
   "latest_output": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002/screener_chatgpt_reviewed.csv",
   "running_job": null,
-  "last_real_progress_utc": "2026-10-21T10:47:48Z",
+  "last_real_progress_utc": "2026-10-21T19:56:30Z",
   "blocked": [],
-  "next_command": "Continue this authorized implementation and verify code changes locally; save code/docs and results to GitHub. Keep source run39392576802 immutable and all schedules paused. Do not run large/live collection until user authorizes it.",
+  "next_command": "Read docs/NEWS_HISTORY_AND_FINISH_REPAIR_2026-10-21.md. Complete pinned publication readback, report the new fields and account blocker. No large/live screener run until explicitly requested; keep schedules paused and run39392576802 immutable.",
   "status": "COMPLETE_WITH_GAPS",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -884,7 +884,7 @@
     "daily_schedules": "paused"
   },
   "active_implementation": {
-    "status": "IN_PROGRESS",
+    "status": "IMPLEMENTED_OFFLINE_VERIFIED",
     "date": "2026-10-21",
     "assignments": {
       "weekly_news_collection": "gpt-6.1-sol high",
@@ -915,6 +915,54 @@
     "news_date_format": "MM/DD/YY",
     "news_age_format": "Nd",
     "cutoff_timezone": "America/New_York",
-    "saved_run_immutable": "39392576802"
+    "saved_run_immutable": "39392576802",
+    "last_updated_utc": "2026-10-21T19:56:30Z",
+    "report": "docs/NEWS_HISTORY_AND_FINISH_REPAIR_2026-10-21.md",
+    "news_columns": [
+      "News Title",
+      "News Date",
+      "News Days Old",
+      "News 2w",
+      "News 2w Date",
+      "News 2w Days Old",
+      "News 3w",
+      "News 3w Date",
+      "News 3w Days Old",
+      "News 4w",
+      "News 4w Date",
+      "News 4w Days Old"
+    ],
+    "offline_tests": {
+      "passed": 941,
+      "subtests_passed": 125,
+      "seconds": 38.97,
+      "warnings": 6,
+      "frozen_prompt_hashes_verified": 8,
+      "compilation": "PASS",
+      "diff_check": "PASS"
+    },
+    "live_run_started": false,
+    "provider_calls": 0,
+    "gemini_calls": 0,
+    "workflow_launches": 0,
+    "saved_old_run_changed": false,
+    "digest_fallback": "Implemented: reviewed ChatGPT headline-only artifact accepted offline for both exports with source/run/signature binding; no automatic OpenAI API",
+    "remaining_blockers": [
+      "GitHub job-start error is account payment or spending limit; no billing/payment change made. File saving/local finish remain available.",
+      "Live provider/Gemini/full-session/unattended behavior unproven. Daily schedules paused.",
+      "Other missing financial/transaction provider/definition work and optional backtesting remain proposed."
+    ]
+  },
+  "github_execution_blocker": {
+    "run_id": "39484731640",
+    "confirmed_error": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+    "source": "authenticated existing GitHub run summary observed via cloud browser",
+    "diagnostic": "docs/diagnostics/GITHUB_READINESS_2026-10-21.md",
+    "status": "ACCOUNT_RESOLUTION_REQUIRED",
+    "account_changed": false,
+    "repeated_probes_allowed": false,
+    "file_connector_working": true,
+    "local_finish_available": true,
+    "gemini_cause_not_inferred": true
   }
 }

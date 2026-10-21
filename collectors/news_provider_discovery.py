@@ -1,5 +1,6 @@
 """Bounded vendor discovery; every story still requires publisher verification."""
 from datetime import timedelta
+from screener.news_history import history_start
 import math
 import os
 import re
@@ -47,7 +48,7 @@ class KeyedNewsDiscovery:
 
     def load(self):
         output = {'items': [], 'successes': [], 'failures': [], 'pending': 0}
-        low = self.cutoff - timedelta(days=4)
+        low = history_start(self.cutoff)
         for provider in ('alpaca', 'newsdata'):
             record = self.report['providers'][provider] = {'status': 'credentials_missing', 'requests': 0, 'raw_records': 0, 'eligible_records': 0, 'http_statuses': [], 'rate_limit_wait_seconds': 0.0}
             if provider == 'newsdata':

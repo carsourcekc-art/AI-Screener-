@@ -21,6 +21,8 @@ from xml.etree import ElementTree
 
 import requests
 
+from screener.news_history import calendar_age, history_start, publication_date, publication_value
+
 from .news_sources import (FeedResult, PUBLIC_FEEDS, MAX_FEED_BYTES, _public_url,
                            direct_issuer_title, parse_feed, publication_time)
 
@@ -128,17 +130,18 @@ def verify_article(payload, actual_url, symbol, company_name, *, issuer_host=Non
             identity = page_url in candidates and (not heading or _same_title(title, heading))
         else:
             identity = len(nodes) == 1 and bool(heading) and _same_title(title, heading)
-        stamp = publication_time(node.get('datePublished')) if identity else None
+        stamp = publication_value(node.get('datePublished')) if identity else None
         if stamp: times.append(stamp)
     # Original dates in page metadata are allowed only when the page identity above
     # is verified. dateModified, updated, copyright/year and relative dates are not.
-    meta_date = publication_time(page.meta.get('article:published_time') or page.meta.get('datepublished'))
+    meta_date = publication_value(page.meta.get('article:published_time') or page.meta.get('datepublished'))
     if meta_date: times.append(meta_date)
     if not times: return None, 'original publication time unavailable'
     if len(set(times)) != 1: return None, 'conflicting original publication times'
     return {'content': {'title': title, 'canonicalUrl': {'url': page_url},
                         'pubDate': times[0].isoformat()},
-            'publication_verified': True}, ''
+            'publication_verified': True,
+            'publication_precision': 'timestamp' if isinstance(times[0], datetime) else 'date'}, ''
 
 
 @dataclass(frozen=True)
@@ -158,8 +161,8 @@ class RollingNewsSources:
     ``getter`` must impose a hard wall-clock timeout (the production runner injects
     its bounded client). Local requests timeouts alone are not a hard stage wall.
     Global and per-issuer limits produce explicit partial/not_checked results.
-    Cached stories never skip fresh source checks. Returned stories are newest
-    three inside [cutoff - four days, cutoff]. Files are atomic and writer-locked.
+    Cached stories never skip fresh source checks. Returned stories cover observed
+    New York calendar ages0–28 in one scan. Files are atomic and writer-locked.
     """
     def __init__(self, *, cache_dir, cutoff, getter=None, request_budget=250,
                  deadline=180, timeout=8, feeds=PUBLIC_FEEDS, issuer_request_limit=10,
@@ -168,7 +171,7 @@ class RollingNewsSources:
         if not isinstance(cutoff, datetime) or cutoff.tzinfo is None:
             raise ValueError('cutoff must be timezone aware')
         self.cutoff = cutoff.astimezone(timezone.utc)
-        self.start = self.cutoff - timedelta(days=4)
+        self.start = history_start(self.cutoff).astimezone(timezone.utc)
         self.getter = getter or requests.get; self.timeout = timeout
         self.feeds = tuple(feeds); self.remaining = max(0, int(request_budget))
         self.discovery = discovery
@@ -199,12 +202,12 @@ class RollingNewsSources:
             for key in ('stories', 'endpoints', 'observed'):
                 previous[key].update(self.state[key])
             self.state = previous
-            # Retain seven days (four-day output window plus catchup margin).
-            oldest = self.cutoff - timedelta(days=7)
+            # Retain35 calendar days (28day output plus a catchup margin).
+            oldest = self.cutoff.astimezone(history_start(self.cutoff).tzinfo).date() - timedelta(days=35)
             self.state['stories'] = {key: row for key, row in self.state['stories'].items()
-                if (publication_time(row.get('content', {}).get('pubDate')) or datetime.min.replace(tzinfo=timezone.utc)) >= oldest}
+                if (publication_date(row.get('content', {}).get('pubDate')) or datetime.min.date()) >= oldest}
             self.state['observed'] = {key: row for key, row in self.state['observed'].items()
-                if (publication_time(row.get('content', {}).get('pubDate')) or datetime.min.replace(tzinfo=timezone.utc)) >= oldest}
+                if (publication_date(row.get('content', {}).get('pubDate')) or datetime.min.date()) >= oldest}
             fd, temp = tempfile.mkstemp(dir=self.path.parent, prefix='.news-', suffix='.json')
             try:
                 with os.fdopen(fd, 'w') as file:
@@ -328,9 +331,9 @@ class RollingNewsSources:
                         story, reason = verify_article(payload, actual, symbol, company_name, issuer_host=issuer_host)
                         self._verified[verification_key] = (story, reason)
                     if story:
-                        stamp = publication_time(story['content']['pubDate'])
-                        if stamp > self.cutoff: failures.append('Future article excluded'); continue
-                        if stamp < self.start: continue
+                        age = calendar_age(story['content']['pubDate'], self.cutoff)
+                        if age is None: failures.append('Future article excluded'); continue
+                        if age > 28: continue
                         story['first_observed'] = datetime.now(timezone.utc).isoformat()
                         # This is current-run enrichment. A later first_observed cannot
                         # be silently inserted into an earlier frozen snapshot.
@@ -345,14 +348,14 @@ class RollingNewsSources:
                 pending = 1  # No complete no-news claim for a skipped issuer.
             stories = []
             for row in self.state['stories'].values():
-                stamp = publication_time(row.get('content', {}).get('pubDate'))
-                if stamp and self.start <= stamp <= self.cutoff and row.get('publication_verified') and (
+                age = calendar_age(row.get('content', {}).get('pubDate'), self.cutoff)
+                if age is not None and age <= 28 and row.get('publication_verified') and (
                     str(symbol) in row.get('symbols', []) or direct_issuer_title(row['content']['title'], symbol, company_name)):
                     stories.append(row)
             stories.sort(key=lambda row: (row['content']['pubDate'], row['content']['canonicalUrl']['url']), reverse=True)
             status = 'partial' if pending or (failures and successes) else ('error' if failures else ('checked' if successes else 'not_checked'))
             if status == 'checked' and not stories: status = 'no_match'
-            result = RollingFeedResult(tuple(stories[:3]), tuple(dict.fromkeys(successes)),
+            result = RollingFeedResult(tuple(stories), tuple(dict.fromkeys(successes)),
                 tuple(dict.fromkeys(failures)), status, pending, datetime.now(timezone.utc).isoformat())
             self._results[key] = result
             return result

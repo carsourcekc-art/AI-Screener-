@@ -1,5 +1,46 @@
 # Screener operating instructions
 
+## Current status and precedence — 2026-10-21
+
+For status and next action, trust `docs/SCREENER_STATE.json`, the latest saved
+run receipt and committed outputs, then the current dated sections of these
+instructions. Undated or earlier dated execution statements below are
+historical context and must not override newer verified state. Run
+39392576802 is `COMPLETE_WITH_GAPS` (500 rows; 79 accepted additions; 146
+current-news rows; 429 earnings dates; 8 source errors; 146 missing digests),
+verified at `ef34716e66703a20b5b2fd26f224fcbc76a9846e`. Historical certification
+is incomplete (314 observation times unknown). Daily schedules are paused.
+News/history and reviewed-digest repairs are implemented and verified offline; no new live run is authorized.
+
+“Run my github screener” authorizes one new 500-row collection only after state
+confirms there is no unfinished run or hold. “Continue” or “finish” resumes the
+saved run at its next incomplete step and never recollects stocks. Follow
+`docs/RUN_FULL_SCREENER.txt`; do not ask again for authorization already given
+by the user's explicit start request. If neither request is present, do offline
+work only. In all cases, keep moving through the saved research/checkpoint,
+reviewed import, optional digest and verification steps without asking for
+routine continuation.
+
+The reviewed ChatGPT digest fallback and revised news schema passed offline
+validation. See docs/NEWS_HISTORY_AND_FINISH_REPAIR_2026-10-21.md for the
+941-test/125-subtest receipt. Live providers and unattended execution remain unproved. New news uses 0–7 days for News Title, then separate
+8–14/15–21/22–28 day buckets: `News 2w`, `News 3w`, `News 4w`, each with
+matching `Date` and `Days Old` columns (`News 2w Date`, `News 2w Days Old`,
+etc.). Dates are MM/DD/YY, ages Nd. Use the saved New York cutoff and keep
+evidence URLs in history. One genuine 28-day query may cover multiple buckets;
+classify each finding by its original publication date without duplicating
+the story or inventing calls. Do not rewrite older four-day run contracts or
+frozen strategy prompts/config hashes during migration.
+
+GitHub Actions run `39484731640` failed before its first step. The signed-in UI
+reported recent failed account payments or a spending limit; which one is not
+established. Do not repeat an identical Actions launch while this blocker is
+unchanged, and do not alter billing/payment settings automatically. Local
+finish/import plus the working GitHub file connector remains the recovery path
+when saved inputs are present. A future 500-row Actions collection requires
+the account issue to be resolved; offline passes do not establish live or
+unattended readiness.
+
 Read docs/RESEARCH_SOURCE_QUALITY.md for current source receipts, safe schema
 repairs, required version2 research checks and local completion fallback.
 The coordinator supplies workers the exact assigned rows, source window,
@@ -11,7 +52,7 @@ For any full screener run, start or resume docs/RUN_FULL_SCREENER.txt and read
 docs/FULL_RUN_PROCEDURE.md, docs/SCREENER_GOALS.md and docs/SCREENER_STATE.json.
 
 The full run requires GitHub sources/APIs, ChatGPT web/eligible installed
-plugins, reviewed missing-field imports, Gemini follow-up for new news, and
+plugins, reviewed missing-field imports, the chosen provider for missing digests, and
 verified final files saved in GitHub. A successful source job is only phase one.
 Never label that source-only dataset a completed combined test.
 

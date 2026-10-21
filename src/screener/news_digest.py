@@ -64,7 +64,18 @@ def _published(value: Any) -> datetime | None:
     return parsed.to_pydatetime()
 
 
-def _headline_records(row: pd.Series, symbol: str, now: datetime) -> list[dict[str, Any]]:
+def _headline_records(
+    row: pd.Series, symbol: str, now: datetime, *,
+    lookback_days: int = 4, strict_cutoff: bool = False,
+) -> list[dict[str, Any]]:
+    if type(lookback_days) is not int or lookback_days < 1:
+        raise ValueError("lookback_days must be a positive integer")
+    lookback = timedelta(days=lookback_days)
+    # New recent-news contract uses New York calendar ages 0..7. Old
+    # four-day runs retain their original elapsed-time evidence window.
+    window_start = (datetime.combine(now.astimezone(ZoneInfo("America/New_York")).date()
+                    - lookback, clock_time.min, ZoneInfo("America/New_York"))
+                    if lookback_days == 7 else now - lookback)
     source = str(row.get("News Source Method") or "").strip()
     records = []
     for slot in range(1, MAX_ARTICLES_PER_TICKER + 1):
@@ -72,7 +83,18 @@ def _headline_records(row: pd.Series, symbol: str, now: datetime) -> list[dict[s
         title = re.sub(r"\s+", " ", str(row.get(f"News Title{suffix}") or "")).strip()
         url = str(row.get(f"News URL{suffix}") or "").strip()
         date_column = "News Published At" if slot == 1 else f"News Published At {slot}"
-        published = _published(row.get(date_column))
+        raw_publication = row.get(date_column)
+        raw_text = "" if _blank(raw_publication) else str(raw_publication).strip()
+        # A source date in the timestamp column is still a date, never UTC midnight.
+        raw_date = bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw_text))
+        published = None if raw_date else _published(raw_publication)
+        if strict_cutoff and published is not None:
+            try:
+                original = datetime.fromisoformat(raw_text.replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if original.tzinfo is None or original.utcoffset() is None:
+                continue
         parsed_url = urlparse(url)
         if (
             not title
@@ -82,19 +104,19 @@ def _headline_records(row: pd.Series, symbol: str, now: datetime) -> list[dict[s
             continue
         dated = {}
         if published is not None:
-            if published < now - LOOKBACK or published > now + timedelta(minutes=5):
+            if published < window_start or published > now + (timedelta() if strict_cutoff else timedelta(minutes=5)):
                 continue
             dated["published_at_utc"] = published.isoformat()
-        elif slot == 1 and row.get("News Publication Precision") == "date":
+        elif raw_date or row.get(f"News Publication Precision{suffix}") == "date":
             # A date is not a clock time. Include it only when the whole local
             # publication day fits inside the evidence window.
             try:
-                day = date.fromisoformat(str(row.get("News Published Date", "")))
+                day = date.fromisoformat(raw_text if raw_date else str(row.get(f"News Published Date{suffix}", "")))
             except (TypeError, ValueError):
                 continue
             start = datetime.combine(day, clock_time.min, ZoneInfo("America/New_York"))
             end = datetime.combine(day + timedelta(days=1), clock_time.min, ZoneInfo("America/New_York")) - timedelta(seconds=1)
-            if start < now - LOOKBACK or end > now:
+            if start < window_start or end > now:
                 continue
             dated.update(published_date=day.isoformat(), publication_precision="date")
         else:
@@ -251,6 +273,7 @@ def enrich_news_frame(
     gemini_key: str | None = None,
     now: datetime | None = None,
     priority_tickers: set[str] | None = None,
+    lookback_days: int = 4,
 ) -> pd.DataFrame:
     """Summarize current dated collector headlines without fetching another news feed.
 
@@ -279,7 +302,7 @@ def enrich_news_frame(
         symbol = _ticker(row.get("Ticker"))
         if not symbol:
             continue
-        records = _headline_records(row, symbol, now)
+        records = _headline_records(row, symbol, now, lookback_days=lookback_days)
         records_by_index[index] = records
         if records and _blank(row.get("Daily Digest")):
             # Duplicate tickers are combined only when their evidence IDs do not collide.

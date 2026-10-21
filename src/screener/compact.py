@@ -208,8 +208,10 @@ def strict_view(frame, profile, session):
 def export_frame(frame, reference):
     """Percent-distance technicals already use percentage points; do not rescale."""
     out = pd.DataFrame(index=frame.index)
+    from .news_history import NEWS_USER_COLUMNS
     pct_fields = set(reference["percent_columns"])
-    for field in reference["columns"]:
+    columns = list(dict.fromkeys(list(reference["columns"]) + list(NEWS_USER_COLUMNS)))
+    for field in columns:
         if field == "No.":
             out[field] = range(1, len(frame) + 1)
         elif field in INCOMPATIBLE:

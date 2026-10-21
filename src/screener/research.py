@@ -11,13 +11,14 @@ import re
 import pandas as pd
 
 from .compact import atomic_json, discovery_frame
+from .news_history import ensure_news_columns, rebucket_news_frame
 
 
 def atomic_frame(path, frame):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
-    frame.to_csv(temporary, index=False, na_rep="")
+    ensure_news_columns(frame).to_csv(temporary, index=False, na_rep="")
     os.replace(temporary, path)
 
 
@@ -84,10 +85,12 @@ def merge_useful(base, newer):
     return right.combine_first(left).sort_index().reset_index()
 
 
-def save_checkpoint(path, frame, *, request_report=None):
+def save_checkpoint(path, frame, *, request_report=None, cutoff=None):
     path = Path(path)
     previous = pd.read_csv(path, low_memory=False) if path.exists() else pd.DataFrame()
     retained = merge_useful(previous, frame)
+    if cutoff is not None:
+        retained = rebucket_news_frame(retained, cutoff)
     atomic_frame(path, retained)
     atomic_json(path.with_suffix(".json"), {
         "saved_rows": len(retained), "saved_utc": datetime.now(timezone.utc).isoformat(),
@@ -97,6 +100,8 @@ def save_checkpoint(path, frame, *, request_report=None):
 
 def retain_research_rows(base, collected, session):
     retained = merge_useful(base, collected)
+    cutoff = min(pd.Timestamp(session + " 23:59:59", tz="America/New_York"), pd.Timestamp.now(tz="UTC"))
+    retained = rebucket_news_frame(retained, cutoff)
     retained["Requested Session"] = session
     if "Price History Status" in collected:
         status = collected.set_index("Ticker")["Price History Status"] if "Ticker" in collected else None
@@ -112,7 +117,7 @@ def retain_research_rows(base, collected, session):
         retained.loc[attempted, "Detail Collection Status"] = "COMPANY_FIELDS_ATTEMPTED"
     retained["Retention Policy"] = "USEFUL_PARTIAL_ROWS_KEPT"
     retained["Saved At UTC"] = datetime.now(timezone.utc).isoformat()
-    return retained
+    return ensure_news_columns(retained)
 
 def add_vwap_fields(frame, current_bars_path, accepted_tickers, session):
     """Add same-session VWAP and close-to-VWAP distance from retained SIP bars.

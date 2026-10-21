@@ -21,6 +21,7 @@ import urllib.request
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from screener.full_run import TERMINAL, verify_saved
 from screener.research_quality import assess_research_quality, plugin_tested
+from screener.chatgpt_supplement import NEWS_CONTRACT_KEYS, validate_news_contract
 
 RECEIPT_ROOT = Path("outputs/research/full_runs")
 
@@ -89,6 +90,11 @@ def download_and_verify(repository, output_directory, commit, run_id, fetch=None
         if (queue.get("baseline_hashes") != receipt.get("baseline_hashes") or
                 contract.get("baseline_hashes") != receipt.get("baseline_hashes")):
             raise ValueError("Pinned source contract and combined output disagree")
+        if any(value.get("news_contract_version") == 2 for value in (contract, queue, receipt)):
+            validate_news_contract(contract, historical_four_days=True)
+            for key in ("cutoff", "news_window_start", *NEWS_CONTRACT_KEYS):
+                if queue.get(key) != contract.get(key) or receipt.get(key) != contract.get(key):
+                    raise ValueError("Pinned weekly source window and combined output disagree")
         log = json.loads((root / "research_log.json").read_text())
         if (log.get("run_id") != run_id or log.get("baseline_sha256") !=
                 receipt["baseline_hashes"]["extended.csv"]):

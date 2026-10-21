@@ -6,17 +6,18 @@ owns web/plugin research, GitHub publication and remote read-back verification.
 from __future__ import annotations
 
 import csv
-from datetime import timedelta
 import hashlib
 import json
 from pathlib import Path
 import re
 import tempfile
 
-from .chatgpt_supplement import apply_file, timestamp
+from .chatgpt_supplement import (apply_file, timestamp, NEWS_FIELDS, NEWS_CONTRACT_KEYS,
+                                 news_contract_metadata, validate_news_contract)
+from .news_history import NEWS_BUCKETS
 from .research_quality import assess_research_quality, plugin_tested, source_health
 
-FIELDS = ("News Title", "Earnings Date", "Revenue Surprise %",
+FIELDS = (*NEWS_FIELDS, "Earnings Date", "Revenue Surprise %",
           "EPS Growth This Year", "LT Debt/Equity")
 TERMINAL = {"verified", "checked_no_relevant_result", "source_error",
             "unsupported_definition", "not_applicable"}
@@ -44,12 +45,12 @@ def write_json(path, value):
     Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
 
 
-def prepare(run_directory, cutoff, *, coverage_policy_version=2):
+def prepare(run_directory, cutoff, *, coverage_policy_version=2, news_contract_version=2):
     """Save the entire missing-field queue after the immutable source CSVs exist."""
     root = Path(run_directory)
     if type(coverage_policy_version) is not int or coverage_policy_version not in {1, 2}:
         raise ValueError("Unsupported required research coverage policy")
-    end = timestamp(cutoff)
+    news_metadata = news_contract_metadata(cutoff, news_contract_version)
     hashes = {name: digest(root / name) for name in ("extended.csv", "screener.csv")}
     marker = root / "full_run_status.json"
     if marker.exists():
@@ -65,23 +66,23 @@ def prepare(run_directory, cutoff, *, coverage_policy_version=2):
     if symbols != short_symbols:
         raise ValueError("Full and short exports must have the same ticker order")
     queue = []
+    fields = FIELDS if news_contract_version == 2 else tuple(name for name in FIELDS if name not in NEWS_FIELDS[1:])
     for row in rows:
-        missing = [name for name in FIELDS if blank(row.get(name))]
+        missing = [name for name in fields if blank(row.get(name))]
         if missing:
             queue.append({"ticker": row["Ticker"], "company": row.get("Company", ""),
                           "missing_fields": missing})
-    evidence = {"cutoff": cutoff,
-                "news_window_start": (end - timedelta(days=4)).isoformat(),
+    evidence = {"cutoff": cutoff, **news_metadata,
                 "baseline_sha256": hashes["extended.csv"],
                 "compatibility_baseline_sha256": hashes["screener.csv"], "items": []}
     write_json(root / "chatgpt_work_queue.json",
-               {"baseline_hashes": hashes, "cutoff": cutoff, "rows": queue,
+               {"baseline_hashes": hashes, "cutoff": cutoff, **news_metadata, "rows": queue,
                 "required_research_coverage_policy": coverage_policy_version,
                 "field_counts_after_sources": counts(columns, rows),
                 "batch_size": 20, "pilot_limit": None})
     write_json(root / "chatgpt_evidence_template.json", evidence)
     result = {"version": 1, "run_id": root.name, "status": "AWAITING_CHATGPT_RESEARCH",
-              "complete": False, "cutoff": cutoff, "baseline_hashes": hashes,
+              "complete": False, "cutoff": cutoff, **news_metadata, "baseline_hashes": hashes,
               "required_research_coverage_policy": coverage_policy_version,
               "rows": len(rows), "queued_tickers": len(queue),
               "queued_fields": sum(len(row["missing_fields"]) for row in queue),
@@ -107,13 +108,20 @@ def _preserved(source, output, report, digest_tickers=()):
                      "News Publication Cutoff UTC", "News Enriched At UTC", "News Keyless Pending",
                      "Daily Digest AI Status", "News Count Basis", "News Count Lookback", "News Count 24H",
                      "News Evidence JSON", "Daily Digest Method"}
+    news_metadata.update({"News Date", "News Days Old"})
+    weekly_metadata = {bucket["title"]: {bucket[key] for key in ("date", "days", "url", "published", "status")}
+                       for bucket in NEWS_BUCKETS[1:]}
+    weekly_applied = {(item["ticker"], item["field"]) for item in report["applied"] if item["field"] in NEWS_FIELDS[1:]}
     for old, new in zip(before, after):
         for field in old_columns:
             if old["Ticker"] in changed and field in {"Populated Field Count", "ChatGPT Supplement Cutoff", "ChatGPT Supplement Evidence ID"}:
                 continue
-            if old["Ticker"] in digest_tickers and field in {"Daily Digest AI Status", "News Evidence JSON"}:
+            if old["Ticker"] in digest_tickers and field in {"Daily Digest AI Status", "News Evidence JSON", "Daily Digest Method", "Daily Digest Provider"}:
                 continue
             if old["Ticker"] in news and field in news_metadata:
+                continue
+            if any((old["Ticker"], title) in weekly_applied and field in metadata
+                   for title, metadata in weekly_metadata.items()):
                 continue
             if old["Ticker"] in earnings and field.startswith("Earnings Date "):
                 continue
@@ -136,9 +144,15 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
     evidence = json.loads(Path(evidence_path).read_text())
     if evidence["cutoff"] != contract["cutoff"]:
         raise ValueError("Evidence cutoff does not match run")
-    expected_start = (timestamp(contract["cutoff"]) - timedelta(days=4)).isoformat()
-    if timestamp(evidence["news_window_start"]) != timestamp(expected_start):
-        raise ValueError("Evidence window does not match run")
+    validate_news_contract(evidence, historical_four_days=True)
+    template = json.loads((root / "chatgpt_evidence_template.json").read_text())
+    for key in ("cutoff", "news_window_start", *NEWS_CONTRACT_KEYS):
+        if evidence.get(key) != template.get(key):
+            raise ValueError("Evidence window does not match run")
+    if contract.get("news_contract_version") == 2:
+        for key in ("news_window_start", *NEWS_CONTRACT_KEYS):
+            if contract.get(key) != evidence.get(key) or queue.get(key) != evidence.get(key):
+                raise ValueError("Weekly news contract metadata changed")
     log = json.loads(Path(research_log_path).read_text())
     if log.get("run_id") != contract["run_id"] or log.get("baseline_sha256") != contract["baseline_hashes"]["extended.csv"]:
         raise ValueError("Research log is not for this run")
@@ -231,10 +245,14 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
         research_complete = not pending and plugins_tested and (continue_on_rejected or not full["rejected"])
         historical_unknown = sum(entry.get("observation_time_status") == "unknown_historical"
                                  for entry in attempts.values())
+        priority_fields = FIELDS if evidence.get("news_contract_version") == 2 else tuple(field for field in FIELDS if field not in NEWS_FIELDS[1:])
         result = {"version": 1, "run_id": contract["run_id"], "complete": False,
+                  **{key: evidence[key] for key in ("cutoff", "news_window_start", *NEWS_CONTRACT_KEYS) if key in evidence},
                   "status": "READY_TO_SAVE" if research_complete else "PARTIAL_CHATGPT_RESEARCH",
                   "research_complete": research_complete, "baseline_hashes": contract["baseline_hashes"],
                   "rows": full["rows_after"], "news_added": full["news_added"],
+                  "current_news_added": full["current_news_added"],
+                  "news_added_by_period": full["news_added_by_period"],
                   "earnings_dates_added": full["earnings_dates_added"], "fields_added": full["fields_added"],
                   "pending_fields": pending, "plugin_stage_tested": plugins_tested,
                   "plugin_checks": plugins, "rejected_evidence": full["rejected"],
@@ -249,7 +267,7 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
                       "measured_source_checks", "malformed_source_checks", "accepted_field_additions",
                       "accepted_news_additions", "actions", "statuses")},
                   "digest_followup": digest_result,
-                  "remaining_priority_gaps": sum(blank(row.get(field)) for row in read_csv(stage / "extended_chatgpt_reviewed.csv")[1] for field in FIELDS),
+                  "remaining_priority_gaps": sum(blank(row.get(field)) for row in read_csv(stage / "extended_chatgpt_reviewed.csv")[1] for field in priority_fields),
                   "remaining_gaps": sum(blank(row.get(field)) for row in read_csv(stage / "extended_chatgpt_reviewed.csv")[1] for field in read_csv(root / "extended.csv")[0]),
                   "publication": "Commit all these files, fetch them at that commit, verify the manifest, then save the completion receipt."}
         write_json(stage / "retry_queue.json", {
@@ -282,6 +300,11 @@ def verify_saved(downloaded_directory, commit, *, required_policy_version=None):
         if Path(name).name != name or digest(root / name) != expected:
             raise ValueError("Saved output manifest mismatch")
     status = json.loads((root / "full_run_status.json").read_text())
+    evidence = json.loads((root / "approved_evidence.json").read_text())
+    validate_news_contract(evidence, historical_four_days=True)
+    if status.get("news_contract_version") == 2 or evidence.get("news_contract_version") == 2:
+        if any(status.get(key) != evidence.get(key) for key in ("cutoff", "news_window_start", *NEWS_CONTRACT_KEYS)):
+            raise ValueError("Saved weekly news contract metadata mismatch")
     log = json.loads((root / "research_log.json").read_text())
     required_policy = max(required_policy_version or 1,
                           status.get("required_research_coverage_policy", 1),

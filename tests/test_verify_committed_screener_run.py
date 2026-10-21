@@ -21,6 +21,8 @@ class PublishedOutputVerificationTests(unittest.TestCase):
         self.output = self.source + "/chatgpt/reviewed-001"
         self.hashes = {"extended.csv": "b" * 64, "screener.csv": "c" * 64}
         self.status = {"run_id": self.run_id, "research_complete": True,
+                       "cutoff": "2026-10-19T23:59:59-04:00",
+                       "news_window_start": "2026-10-15T23:59:59-04:00",
                        "remaining_gaps": 3, "pending_fields": [],
                        "baseline_hashes": self.hashes, "plugin_stage_tested": True}
         self.log = {"run_id": self.run_id, "baseline_sha256": self.hashes["extended.csv"],
@@ -36,7 +38,9 @@ class PublishedOutputVerificationTests(unittest.TestCase):
             return json.dumps(obj).encode("utf-8")
         bodies = {"full_run_status.json": encode(self.status),
                   "research_log.json": encode(self.log),
-                  "approved_evidence.json": b'{"items":[]}',
+                  "approved_evidence.json": encode({"items": [], "cutoff": self.status["cutoff"],
+                        "news_window_start": self.status["news_window_start"],
+                        **{key: self.status[key] for key in ("news_contract_version", "news_window_days", "primary_news_window_days") if key in self.status}}),
                   "extended_chatgpt_reviewed.csv": b"Ticker\nABC\n",
                   "screener_chatgpt_reviewed.csv": b"Ticker\nABC\n",
                   "field_coverage.csv": b"Export\n",
@@ -65,6 +69,20 @@ class PublishedOutputVerificationTests(unittest.TestCase):
         self.assertEqual(result["queued_fields_total"], 1)
         self.assertEqual(result["queued_fields_terminal"], 1)
         self.assertEqual(result["saved_commit"], self.commit)
+
+    def test_pinned_weekly_window_must_match_source_contract_and_queue(self):
+        from screener.chatgpt_supplement import news_contract_metadata
+        metadata = dict(cutoff=self.status["cutoff"], **news_contract_metadata(self.status["cutoff"]))
+        self.status.update(metadata)
+        self.queue.update(metadata)
+        self.make_remote()
+        self.files[self.source + "/full_run_status.json"] = json.dumps(
+            dict(baseline_hashes=self.hashes, **metadata)).encode()
+        self.assertTrue(self.verify()["complete"])
+        self.queue["primary_news_window_days"] = 14
+        self.files[self.source + "/chatgpt_work_queue.json"] = json.dumps(self.queue).encode()
+        with self.assertRaisesRegex(ValueError, "weekly source window"):
+            self.verify()
 
     def test_remote_csv_corruption_is_rejected(self):
         self.make_remote()

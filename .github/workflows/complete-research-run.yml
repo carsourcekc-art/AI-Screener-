@@ -20,6 +20,20 @@ on:
         description: New outputs/research/SESSION/RUN_ID/chatgpt/reviewed-001 directory
         required: true
         type: string
+      digest_provider:
+        description: Use reviewed ChatGPT evidence, available Gemini, or skip summaries
+        required: false
+        type: choice
+        default: auto
+        options:
+          - auto
+          - gemini
+          - chatgpt
+          - skip
+      digest_evidence_path:
+        description: Optional reviewed ChatGPT digest JSON under this run
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -44,17 +58,23 @@ jobs:
         env:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -p test_full_run_contract.py
-      - name: Import reviewed evidence and summarize newly found news
+      - name: Import reviewed evidence and finish chosen digests
         env:
           SOURCE_DIRECTORY: ${{ inputs.source_directory }}
           EVIDENCE_PATH: ${{ inputs.evidence_path }}
           RESEARCH_LOG_PATH: ${{ inputs.research_log_path }}
           OUTPUT_DIRECTORY: ${{ inputs.output_directory }}
+          DIGEST_PROVIDER: ${{ inputs.digest_provider || 'auto' }}
+          DIGEST_EVIDENCE_PATH: ${{ inputs.digest_evidence_path }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          digest_args=(--digest-provider "$DIGEST_PROVIDER")
+          if [[ -n "$DIGEST_EVIDENCE_PATH" ]]; then
+            digest_args+=(--digest-evidence "$DIGEST_EVIDENCE_PATH")
+          fi
           python scripts/finish_full_screener_run.py \
             --run-directory "$SOURCE_DIRECTORY" --evidence "$EVIDENCE_PATH" \
-            --research-log "$RESEARCH_LOG_PATH" --output "$OUTPUT_DIRECTORY"
+            --research-log "$RESEARCH_LOG_PATH" --output "$OUTPUT_DIRECTORY" "${digest_args[@]}"
       - name: Save the combined run in GitHub
         env:
           OUTPUT_DIRECTORY: ${{ inputs.output_directory }}

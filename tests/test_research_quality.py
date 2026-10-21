@@ -38,6 +38,36 @@ def strict_log(attempt=None, checks=None):
 
 
 class ResearchQualityTests(unittest.TestCase):
+    def test_one_actual_search_can_cover_all_weekly_fields_without_inflating_calls(self):
+        fields = ["News Title", "News 2w", "News 3w", "News 4w"]
+        receipts = [check(fields=fields), opened(fields=fields)]
+        log = strict_log(checks=receipts)
+        log.update(cutoff="2026-10-21T20:00:00Z", news_contract_version=2)
+        log["attempts"] = [no_result(field=field) for field in fields]
+        # The dated October1 item remains an unresolved week3 lead only.
+        receipts[1]["findings"][0]["eligibility"] = "in_window"
+        health = source_health(log)
+        self.assertEqual(health["measured_source_checks"], 2)
+        self.assertEqual([item["field"] for item in health["quality_pending_fields"]], ["News 3w"])
+
+    def test_unscoped_current_news_receipts_cannot_certify_a_weekly_search(self):
+        quality = assess_research_quality(strict_log(attempt=no_result(field="News 2w")))
+        self.assertEqual(quality["pending_fields"][0]["field"], "News 2w")
+
+    def test_shared_weekly_receipt_attributes_only_accepted_period_values(self):
+        receipt = opened(fields=["News Title", "News 2w"])
+        log = strict_log(checks=[receipt])
+        accepted = [{"ticker": "AAA", "field": "News 2w", "source": "https://alpha.example/story",
+                     "evidence_id": "news-week2"}]
+        health = source_health(log, accepted, [{"evidence_id": "news-week2", "source_check_ids": ["issuer"]}])
+        self.assertEqual(health["tools"]["web"]["linked_accepted_fields"], 1)
+        self.assertEqual(health["accepted_news_by_period"], {"News 2w": 1})
+
+    def test_invalid_shared_receipt_field_list_cannot_prove_completion(self):
+        valid, invalid = normalize_checks({"source_checks": [check(fields=["News Title", "Trades"])]})
+        self.assertEqual(valid, [])
+        self.assertIn("unique news periods", invalid[0]["validation_errors"][-1])
+
     def test_domain_uses_hostname_and_rejects_credentials_and_relative_urls(self):
         self.assertEqual(source_domain("HTTPS://WWW.SEC.GOV:443/Archives/a.htm?x=1"), "sec.gov")
         self.assertEqual(source_domain("https://investors.alpha.example/news"), "investors.alpha.example")
@@ -262,7 +292,7 @@ class ResearchQualityTests(unittest.TestCase):
             with self.subTest(policy=policy):
                 fixture = self.fixture()
                 (fixture.root / "full_run_status.json").unlink()
-                contract = prepare(fixture.root, fixtures.CUTOFF)
+                contract = prepare(fixture.root, fixtures.CUTOFF, news_contract_version=1)
                 self.assertEqual(contract["required_research_coverage_policy"], 2)
                 queue = json.loads((fixture.root / "chatgpt_work_queue.json").read_text())
                 self.assertEqual(queue["required_research_coverage_policy"], 2)
@@ -276,7 +306,7 @@ class ResearchQualityTests(unittest.TestCase):
     def test_new_contract_missing_news_proof_saves_partial_usable_output(self):
         fixture = self.fixture()
         (fixture.root / "full_run_status.json").unlink()
-        prepare(fixture.root, fixtures.CUTOFF)
+        prepare(fixture.root, fixtures.CUTOFF, news_contract_version=1)
         fixture.log["attempts"][0].update(outcome="checked_no_relevant_result")
         fixture.evidence["items"] = [fixture.evidence["items"][1]]
         result = fixture.finish()

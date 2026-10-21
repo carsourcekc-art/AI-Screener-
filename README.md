@@ -1,5 +1,30 @@
 # Automated Screener
 
+## Current status and how to continue — 2026-10-21
+
+The latest saved combined run is `39392576802`, `COMPLETE_WITH_GAPS`: 500 rows,
+79 accepted additions, 146 current-news rows, 429 earnings dates, 8
+source-error fields and 146 missing digests. Its outputs were verified at
+`ef34716e66703a20b5b2fd26f224fcbc76a9846e`; historical certification remains
+incomplete (314 old observation times unknown). Daily schedules are paused.
+News/history and reviewed-digest repairs are implemented and verified offline; no new live run is authorized.
+
+Use [the entry prompt](docs/RUN_FULL_SCREENER.txt): “run my github screener”
+starts one new collection only when state has no unfinished run or hold;
+“continue” or “finish” resumes the saved run without recollecting stocks.
+State, latest receipt and committed files override older status statements
+below, which are retained as historical notes.
+
+The reviewed ChatGPT digest fallback and new news buckets passed offline
+validation (941 tests, 125 subtests); live execution remains unproved. New news uses News Title for 0–7 calendar days, then News 2w 8–14,
+News 3w 15–21 and News 4w 22–28. Exact columns include `News 2w`, `News 2w
+Date`, `News 2w Days Old`, and analogous 3w/4w columns. Each bucket keeps its
+own headline, date and age; one genuine 28-day query may serve multiple buckets
+by original publication date, without duplicate stories or fabricated calls.
+Use the saved America/New_York cutoff and retain evidence URLs in history. The legacy schedule and strategy
+descriptions below are historical and do not enable schedules or authorize a
+run. Frozen prompts and config hashes remain unchanged.
+
 ## Start or resume the FULL run
 
 Use [the complete starting prompt](docs/RUN_FULL_SCREENER.txt) and
@@ -12,7 +37,7 @@ collection. Final files, per-field counts and a completion receipt are saved.
 All automatic schedules remain paused. The historical schedule description
 below does not enable them. The first combined live validation is still pending.
 
-## Current collection goal and status — 2026-10-15
+## Historical collection goal and status — 2026-10-15
 
 Read [the current goals and saving rules](docs/SCREENER_GOALS.md) first.
 Replace Finviz; collect roughly 500 useful micro/small/some mid-cap records

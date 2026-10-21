@@ -7,12 +7,14 @@ import json
 import os
 from pathlib import Path
 import sys
+import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from screener.chatgpt_supplement import timestamp
 from screener.full_run import finalize, read_csv, blank
+from screener.chatgpt_supplement import apply_file
 
 
 def _write_digest_updates(stage, updates):
@@ -49,7 +51,7 @@ def _signature(row, cutoff):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
-def gemini_followup(stage, cutoff, symbols, checkpoint_path=None):
+def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_days=4):
     """Retry missing summaries independently; failures cannot discard good batches.
 
     Checkpoints cache successful summaries only and are bound to the exact dated
@@ -150,7 +152,7 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None):
                 try:
                     invocations += 1
                     enhanced = enrich_news_frame(pd.DataFrame(pending), gemini_key=key,
-                                                 now=timestamp(cutoff))
+                                                 now=timestamp(cutoff), lookback_days=lookback_days)
                     received = {}
                     wanted = {row["Ticker"] for row in pending}
                     for row in enhanced.to_dict("records"):
@@ -210,19 +212,79 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None):
     return result
 
 
+def choose_digest_followup(provider, evidence_path, contract, checkpoint):
+    """Select a declared provider; this selection makes no model/API call."""
+    if provider not in {"auto", "gemini", "chatgpt", "skip"}:
+        raise ValueError("Unknown digest provider")
+    if evidence_path and provider in {"gemini", "skip"}:
+        raise ValueError("Digest evidence requires the auto or chatgpt provider")
+    if provider == "chatgpt" and not evidence_path:
+        raise ValueError("ChatGPT digests require a reviewed --digest-evidence file")
+    lookback = 7 if contract.get("news_contract_version") == 2 else 4
+    if evidence_path:
+        from screener.reviewed_digest import reviewed_digest_followup
+        return reviewed_digest_followup(evidence_path, run_id=contract["run_id"],
+                                        baseline_hashes=contract["baseline_hashes"],
+                                        lookback_days=lookback)
+    if provider == "skip":
+        return lambda stage, cutoff, symbols: {"status": "SKIPPED_BY_REQUEST", "provider": "skip",
+                                              "new_digests": 0, "updated_tickers": []}
+
+    def followup(stage, cutoff, symbols):
+        result = gemini_followup(stage, cutoff, symbols, checkpoint_path=checkpoint,
+                                 lookback_days=lookback)
+        result["provider"] = "gemini"
+        if result.get("remaining_digests", 0):
+            result["next_action"] = ("Prepare a digest template and use ChatGPT to review the saved "
+                                     "headline evidence; import it with --digest-evidence. Do not recollect stocks.")
+            if provider == "auto" and result["status"] == "GEMINI_API_KEY_MISSING":
+                result["status"] = "CHATGPT_DIGEST_EVIDENCE_REQUIRED"
+        return result
+    return followup
+
+
 def main():
     parser = argparse.ArgumentParser()
     for name in ("run-directory", "evidence", "research-log", "output"):
         parser.add_argument("--" + name, required=True)
+    parser.add_argument("--digest-provider", choices=("auto", "gemini", "chatgpt", "skip"), default="auto",
+                        help="auto prefers reviewed ChatGPT evidence; otherwise uses available Gemini")
+    parser.add_argument("--digest-evidence", help="Reviewed ChatGPT digest JSON; no OpenAI API is called")
+    parser.add_argument("--digest-template", help="Write a bound review template only, without finalizing or model calls")
     args = parser.parse_args()
     allowed = (ROOT / "outputs/research").resolve()
-    for value in (args.run_directory, args.evidence, args.research_log, args.output):
+    for value in (args.run_directory, args.evidence, args.research_log, args.output,
+                  args.digest_evidence, args.digest_template):
+        if value is None:
+            continue
         if not Path(value).resolve().is_relative_to(allowed):
             parser.error("All run paths must stay inside outputs/research")
+    contract = json.loads((Path(args.run_directory) / "full_run_status.json").read_text())
+    if args.digest_template:
+        from screener.reviewed_digest import build_reviewed_digest_template
+        target = Path(args.digest_template)
+        if target.exists():
+            parser.error("Choose a new digest template path to preserve previous review work")
+        with tempfile.TemporaryDirectory() as work:
+            stage = Path(work)
+            for source, output, compatibility in (("extended.csv", "extended_chatgpt_reviewed.csv", False),
+                                                   ("screener.csv", "screener_chatgpt_reviewed.csv", True)):
+                apply_file(Path(args.run_directory) / source, args.evidence, stage / output,
+                           compatibility=compatibility)
+            template = build_reviewed_digest_template(
+                stage, run_id=contract["run_id"], cutoff=contract["cutoff"],
+                baseline_hashes=contract["baseline_hashes"],
+                lookback_days=7 if contract.get("news_contract_version") == 2 else 4)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(template, indent=2) + "\n")
+        print(json.dumps({"status": "DIGEST_TEMPLATE_SAVED", "path": str(target), "model_calls": 0}))
+        return
     checkpoint = Path(args.run_directory) / "chatgpt/gemini_checkpoint.json"
 
-    def followup(stage, cutoff, symbols):
-        return gemini_followup(stage, cutoff, symbols, checkpoint_path=checkpoint)
+    try:
+        followup = choose_digest_followup(args.digest_provider, args.digest_evidence, contract, checkpoint)
+    except ValueError as exc:
+        parser.error(str(exc))
 
     result = finalize(args.run_directory, args.evidence, args.research_log, args.output,
                       digest_enricher=followup, continue_on_rejected=True)

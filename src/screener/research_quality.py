@@ -10,7 +10,8 @@ from copy import deepcopy
 from datetime import date
 from urllib.parse import urlsplit
 
-from .chatgpt_supplement import timestamp
+from .chatgpt_supplement import timestamp, NEWS_FIELDS
+from .news_history import bucket_for_publication
 
 STATUSES = {"success", "restricted", "quota", "authentication", "error", "no_data", "outside_window"}
 COMPLETED = {"success", "no_data", "outside_window"}
@@ -35,6 +36,25 @@ def source_domain(url):
 
 def _text(value):
     return isinstance(value, str) and bool(value.strip())
+
+
+def _covers_field(check, field):
+    """One actual company search may explicitly cover several news periods."""
+    return check.get("field") == field or field in check.get("fields", [])
+
+
+def _candidate_for_field(finding, field, log):
+    if finding.get("eligibility") != "in_window":
+        return False
+    if log.get("news_contract_version") != 2:
+        return True
+    if not log.get("cutoff"):
+        # Missing scope cannot prove that a potentially relevant lead is outside
+        # this field. Retain the pending lead conservatively.
+        return True
+    original = (finding.get("published_date") if finding.get("publication_precision") == "date"
+                else finding.get("published_at"))
+    return bucket_for_publication(original, log["cutoff"]) == field
 
 
 def _findings(check, errors):
@@ -120,6 +140,12 @@ def normalize_checks(log):
         if check.get("url") and not domain:
             errors.append("invalid source URL")
         check["findings"] = _findings(check, errors)
+        if "fields" in check:
+            fields = check["fields"]
+            if (not isinstance(fields, list) or not fields
+                    or not all(isinstance(field, str) and field in NEWS_FIELDS for field in fields)
+                    or len(set(fields)) != len(fields) or check.get("field") not in fields):
+                errors.append("fields must explicitly list unique news periods including field")
         if errors:
             invalid.append({"index": index, "check": original,
                             "validation_errors": errors})
@@ -156,7 +182,8 @@ def assess_research_quality(log, required_policy_version=None):
         warnings.append(str(unknown_times) + " genuine receipt(s) lack a retained fetch time; review times are not fetch times.")
     if strict:
         for attempt in log.get("attempts", []):
-            if attempt.get("field") != "News Title":
+            field = attempt.get("field")
+            if field not in NEWS_FIELDS:
                 continue
             outcome = attempt.get("outcome")
             # Actual reviewed imports remain authoritative for verified values.
@@ -169,7 +196,7 @@ def assess_research_quality(log, required_policy_version=None):
                 reasons.append("source_check_ids must reference actual receipts")
             checks = [by_id[ref] for ref in dict.fromkeys(refs) if ref in by_id
                       and by_id[ref].get("ticker") == attempt.get("ticker")
-                      and by_id[ref].get("field") == "News Title"]
+                      and _covers_field(by_id[ref], field)]
             if outcome in {"unsupported_definition", "not_applicable"}:
                 reasons.append("financial applicability cannot replace news research")
             elif outcome == "source_error":
@@ -193,12 +220,12 @@ def assess_research_quality(log, required_policy_version=None):
                     reasons.append("second distinct source route missing")
                 if not opened:
                     reasons.append("opened source with publication-date findings missing")
-                if any(finding.get("eligibility") == "in_window"
+                if any(_candidate_for_field(finding, field, log)
                        and finding.get("relevance") != "irrelevant"
                        for check in checks for finding in check["findings"]):
                     reasons.append("in-window candidate still requires resolution")
             if reasons:
-                pending.append({"ticker": attempt.get("ticker"), "field": "News Title",
+                pending.append({"ticker": attempt.get("ticker"), "field": field,
                                 "reasons": reasons})
     return {"policy_version": version,
             "strict": strict, "pending_fields": pending,
@@ -270,7 +297,7 @@ def source_health(log, accepted=(), evidence_items=(), *, required_policy_versio
                 continue
             check = valid_by_id.get(ref)
             if (check and check["status"] in COMPLETED and check.get("ticker") == pair[0]
-                    and check.get("field") == pair[1]):
+                    and _covers_field(check, pair[1])):
                 linked[ref].add(pair)
     tools = {}
     for check in checks:
@@ -296,7 +323,8 @@ def source_health(log, accepted=(), evidence_items=(), *, required_policy_versio
             "actions": dict(Counter(check["action"] for check in checks)),
             "statuses": dict(Counter(check["status"] for check in checks)),
             "accepted_field_additions": len(accepted_by_pair),
-            "accepted_news_additions": sum(pair[1] == "News Title" for pair in accepted_by_pair),
+            "accepted_news_additions": sum(pair[1] in NEWS_FIELDS for pair in accepted_by_pair),
+            "accepted_news_by_period": dict(Counter(pair[1] for pair in accepted_by_pair if pair[1] in NEWS_FIELDS)),
             "quality_pending_fields": quality["pending_fields"],
             "tools": {name: dict(value, actions=dict(value["actions"]), statuses=dict(value["statuses"]),
                                  linked_accepted_fields=len(value["linked_accepted_fields"]))

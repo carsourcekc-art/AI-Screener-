@@ -72,3 +72,10 @@ Small tests used four explicitly selected GPT-6-Luna low agents and one GPT-6.1 
 - Institutional: `docs/tool_review_2026-10-21/institutional_sample_test.md` — AAL unauthorized; ABCL/ABEO balance $0.00. Coverage remains unknown.
 
 Interpretation: the public web sample found a single supported addition in a four-company sample. The connected financial-data plugin could not return the insider/institutional data because access/balance errors blocked the calls; those failures do not establish that records are absent.
+
+
+## News/history and finishing implementation — 2026-10-21
+
+User-authorized implementation complete and checked offline. See `docs/NEWS_HISTORY_AND_FINISH_REPAIR_2026-10-21.md` for exact columns, code behavior, review-template workflow and941tests/125subtests passed. Current news0–7days; separate2w8–14,3w15–21,4w22–28; each headline/date/age exported. Historical run39392576802 is unchanged. ChatGPT digest import is now IMPLEMENTED and OFFLINE TESTED (this supersedes earlier proposed-only statements). Four Sol high engineering agents and one Luna low prompt agent were used; no full run, market-provider/Gemini call or workflow launch. Daily schedules paused.
+
+The GitHub job-start failure is now DIAGNOSED: signed-in run UI explicitly reported failed recent account payments or spending limit. Exact condition remains unknown; account resolution is still required. See `docs/diagnostics/GITHUB_READINESS_2026-10-21.md`. File saving and local finish are available. Other financial/provider field repairs and optional backtesting proposals remain pending. Offline success does not certify new full live runs or unattended scheduling.

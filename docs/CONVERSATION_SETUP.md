@@ -1,6 +1,43 @@
 # Automated Screener Conversation Setup
 
-## Required full-run process — October 20, 2026
+## Current status and entry flow — 2026-10-21
+
+Saved run `39392576802` is `COMPLETE_WITH_GAPS`: 500 rows, 79 additions, 146
+current-news rows, 429 earnings dates, 8 source errors and 146 missing digests.
+Files were verified at `ef34716e66703a20b5b2fd26f224fcbc76a9846e`; historical
+certification is incomplete (314 observation times unknown). Daily schedules
+are paused. Repairs are implemented and verified offline; no new live run is
+authorized. State, latest receipt and committed outputs override older dated
+notes below, which remain historical.
+
+Use `RUN_FULL_SCREENER.txt`: “run my github screener” authorizes one new
+collection only when state has no unfinished run or hold. “Continue” or
+“finish” resumes the saved run at its next incomplete step and never repeats
+stock collection. Do not ask the user to repeat authorization already given.
+
+New news uses the saved America/New_York cutoff: News Title, News Date (MM/DD/YY)
+and News Days Old (Nd) cover 0–7 days; News 2w/3w/4w cover 8–14, 15–21 and
+22–28 days. Each has a separate headline, matching Date and Days Old columns
+(e.g. News 2w Date, News 2w Days Old); dates are MM/DD/YY, ages Nd. A genuine
+28-day query can serve several buckets, with findings classified by original
+date and no duplicated stories or fabricated calls. Evidence URLs stay in
+history. Old four-day contracts are unchanged.
+
+Actions run 39484731640 failed before its first step. The signed-in UI reported
+recent failed account payments or a spending limit; which is the cause is not
+established. Do not repeat an identical launch while unchanged or alter
+billing/payment settings automatically. Local finish/import plus connector
+saving works when inputs are present. A future Actions source run requires
+account resolution; offline tests do not establish live readiness.
+
+The digest interface now supports `--digest-provider auto|gemini|chatgpt|skip`,
+`--digest-evidence PATH`, and `--digest-template PATH`. The template option
+prepares a run-bound input offline only. `auto` prefers reviewed ChatGPT
+evidence, then Gemini if available, else records ChatGPT evidence needed. These
+capabilities passed offline validation; see NEWS_HISTORY_AND_FINISH_REPAIR_2026-10-21.md.
+Live provider/Actions and unattended execution remain unproved.
+
+## Required full-run process — October 20, 2026 (historical procedure)
 
 Use [RUN_FULL_SCREENER.txt](RUN_FULL_SCREENER.txt) to start or resume the
 complete test. Read [FULL_RUN_PROCEDURE.md](FULL_RUN_PROCEDURE.md).
@@ -16,7 +53,7 @@ Do not repeat old source/model pilots or reopen completed field reviews before
 this full test unless a concrete new failure requires it.
 Automatic schedules remain paused; setup changes do not authorize a run.
 
-**Current hold:** Mike paused all automatic GitHub runs to conserve remaining Actions minutes. All source and completion workflows are manual-only. Read [pause and next steps](PAUSED_AND_NEXT_STEPS_2026-10-16.md) first. The required process uses ChatGPT web/plugins followed by verified GitHub updates; the earlier GPT API route was a misunderstanding.
+**Historical hold note:** Automatic GitHub runs were paused to conserve Actions minutes. Current schedule status is governed by the state above. The process uses ChatGPT web/plugins followed by verified GitHub updates; the earlier GPT API route was a misunderstanding.
 
 ## Current screener goal — read first
 

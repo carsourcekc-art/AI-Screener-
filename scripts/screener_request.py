@@ -52,6 +52,22 @@ def validate_request(path, data):
         result["skip_gemini"] = data.get("skip_gemini", False)
         if not isinstance(result["skip_gemini"], bool):
             raise ValueError("skip_gemini must be boolean")
+        if "digest_provider" in data:
+            provider = data["digest_provider"]
+            if not isinstance(provider, str) or provider not in {"auto", "gemini", "chatgpt", "skip"}:
+                raise ValueError("Unsupported digest provider")
+            result["digest_provider"] = provider
+        if data.get("digest_evidence_path"):
+            path = str(data["digest_evidence_path"])
+            relative = Path(path)
+            if (not path.startswith(source + "/chatgpt/") or relative.suffix != ".json"
+                    or ".." in relative.parts or "\\" in path):
+                raise ValueError("Digest evidence must belong to this source run")
+            if result.get("digest_provider", "auto") in {"gemini", "skip"}:
+                raise ValueError("Digest evidence requires auto or chatgpt")
+            result["digest_evidence_path"] = path
+        if result.get("digest_provider") == "chatgpt" and not result.get("digest_evidence_path"):
+            raise ValueError("ChatGPT digest provider requires saved evidence")
     return result
 
 
@@ -129,16 +145,24 @@ def execute():
     if request.get("_resume_commit"):
         print("Import already saved; retry committed-output verification only.")
         return
-    for key in ("evidence_path", "research_log_path"):
+    for key in ("evidence_path", "research_log_path", "digest_evidence_path"):
+        if key not in request:
+            continue
         if not Path(request[key]).is_file():
             raise ValueError("Missing saved input: " + request[key])
     env = dict(os.environ)
     if request.get("skip_gemini"):
         env["SCREENER_SKIP_GEMINI"] = "true"
+    digest_args = []
+    if "digest_provider" in request:
+        digest_args.extend(["--digest-provider", request["digest_provider"]])
+    if "digest_evidence_path" in request:
+        digest_args.extend(["--digest-evidence", request["digest_evidence_path"]])
     try:
         run(sys.executable, "scripts/finish_full_screener_run.py",
             "--run-directory", request["source_directory"], "--evidence", request["evidence_path"],
-            "--research-log", request["research_log_path"], "--output", request["output_directory"], env=env)
+            "--research-log", request["research_log_path"], "--output", request["output_directory"],
+            *digest_args, env=env)
     except Exception as exc:
         write_result(request, "FAILED", error=str(exc), source_collections=0)
         raise

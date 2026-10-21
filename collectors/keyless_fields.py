@@ -7,9 +7,11 @@ import tempfile
 import time
 from urllib.parse import urlparse
 
-from .news_ledger import RollingNewsSources, canonical_url
-from .news_sources import publication_time
+from .news_ledger import RollingNewsSources
 from screener.source_runtime import BoundedHttpClient
+from screener.news_history import (NEWS_BUCKETS, bucket_fields, calendar_age,
+                                   eligible_stories, ensure_news_columns, publication_value,
+                                   publication_eligible, unresolved_candidates)
 
 
 def checkpoint(path, record):
@@ -41,40 +43,47 @@ def merge_verified_news_fields(existing, observed, cutoff, keyword_groups):
     Neither a limited feed nor a failed issuer lookup proves absence of news.
     """
     cutoff = cutoff.astimezone(timezone.utc)
-    lower = cutoff - timedelta(days=4)
     stories = []
-    for slot in range(1, 4):
-        suffix = "" if slot == 1 else f" {slot}"
-        stamp = publication_time(existing.get("News Published At" + suffix))
-        title, url = _text(existing.get("News Title" + suffix)), _text(existing.get("News URL" + suffix))
-        if stamp and lower <= stamp <= cutoff and title and urlparse(url).scheme in {"https", "http"}:
-            stories.append((stamp, title, url))
-    had_valid_existing = bool(stories)
-    for item in observed.items:
-        content = item.get("content", {})
-        stamp = publication_time(content.get("pubDate"))
-        title = _text(content.get("title"))
-        link = content.get("canonicalUrl", {})
-        url = _text(link.get("url")) if isinstance(link, dict) else ""
-        if item.get("publication_verified") and stamp and lower <= stamp <= cutoff and title and url:
-            stories.append((stamp, title, url))
-    distinct, seen = [], set()
-    for story in sorted(stories, key=lambda row: row[0], reverse=True):
-        identity = canonical_url(story[2])
-        if identity not in seen:
-            distinct.append(story)
-            seen.add(identity)
+    slots = [("News Title" + suffix, "News URL" + suffix, "News Published At" + suffix)
+             for suffix in ("", " 2", " 3")]
+    slots += [(bucket["title"], bucket["url"], bucket["published"]) for bucket in NEWS_BUCKETS[1:]]
+    had_valid_existing = False
+    for title_column, url_column, stamp_column in slots:
+        stamp = existing.get(stamp_column)
+        title, url = _text(existing.get(title_column)), _text(existing.get(url_column))
+        age = calendar_age(stamp, cutoff)
+        if title:
+            source_status = existing.get(next((bucket["status"] for bucket in NEWS_BUCKETS if bucket["title"] == title_column), ""))
+            stories.append({"publication_verified": source_status == "VERIFIED_OBSERVED_HEADLINE",
+                            "title": title, "url": url, "published_at": stamp})
+            had_valid_existing |= bool(publication_eligible(stamp, cutoff) and age <= 7
+                                       and urlparse(url).scheme in {"https", "http"} and urlparse(url).hostname)
+    stories.extend(item for item in observed.items if item.get("publication_verified") is True)
+    history = eligible_stories(stories, cutoff, require_verified=False)
+    current = [row for row in history if row["age"] <= 7]
+    distinct = [(publication_value(row["published_at"]), row["title"], row["url"]) for row in current]
     output = {"News Keyless Status": observed.status,
               "News Coverage Scope": getattr(observed, "coverage_scope", "observed_sources_only"),
               "News Keyless Pending": observed.pending,
               "News Publication Cutoff UTC": cutoff.isoformat(),
               "News Enriched At UTC": datetime.now(timezone.utc).isoformat()}
+    unresolved = unresolved_candidates(stories, cutoff, existing.get("News Unresolved Candidates"))
+    unresolved_pending = sum(item.get("reason") in {"unknown_publication", "date_only_after_cutoff"}
+                             for item in unresolved)
+    if unresolved:
+        output["News Unresolved Candidates"] = json.dumps(unresolved, ensure_ascii=False)
+    if unresolved_pending:
+        output["News Keyless Pending"] = observed.pending + unresolved_pending
+        output["News Keyless Status"] = "partial"
+    output.update(bucket_fields(stories, cutoff,
+                  empty_status="OBSERVED_SOURCES_NO_MATCH" if observed.successes and not unresolved_pending
+                               else "NEWS_SOURCE_UNVERIFIED", require_verified=False))
     for slot in range(1, 4):
         suffix = "" if slot == 1 else f" {slot}"
-        story = distinct[slot-1] if len(distinct) >= slot else None
-        output["News Title"+suffix] = story[1] if story else None
-        output["News URL"+suffix] = story[2] if story else None
-        output["News Published At"+suffix] = story[0].isoformat() if story else None
+        story = current[slot-1] if len(current) >= slot else None
+        output["News Title"+suffix] = story["title"] if story else None
+        output["News URL"+suffix] = story["url"] if story else None
+        output["News Published At"+suffix] = story["published_at"] if story else None
     methods = [_text(existing.get("News Source Method"))]
     methods += list(observed.successes) + ["FAILED:"+m for m in observed.failures]
     output["News Source Method"] = ", ".join(dict.fromkeys(m for m in methods if m and m != "None")) or "None"
@@ -90,13 +99,16 @@ def merge_verified_news_fields(existing, observed, cutoff, keyword_groups):
                 pass
             return minimum
         output["News Count Lookback"] = retained_count("News Count Lookback", len(distinct))
-        output["News Count 24H"] = retained_count("News Count 24H", sum(stamp >= cutoff-timedelta(hours=24) for stamp, _, _ in distinct))
+        output["News Count 24H"] = retained_count("News Count 24H", sum(isinstance(stamp, datetime) and stamp >= cutoff-timedelta(hours=24) for stamp, _, _ in distinct))
         output["News Count Basis"] = "Minimum distinct observed articles; retained larger existing-source count"
         from zoneinfo import ZoneInfo
-        output["News Time"] = distinct[0][0].astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %I:%M %p ET")
+        output["News Time"] = (distinct[0][0].astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %I:%M %p ET")
+                               if isinstance(distinct[0][0], datetime) else distinct[0][0].isoformat())
     else:
         # Do not turn an observed-window check into a universe-wide checked zero.
-        output["News Status"] = "NEWS_SOURCE_PARTIAL_NO_MATCH" if observed.successes else "NEWS_SOURCE_FAILED" if observed.failures else "NEWS_SOURCE_UNVERIFIED"
+        output["News Status"] = ("NEWS_SOURCE_UNVERIFIED" if unresolved_pending else
+                                 "NEWS_SOURCE_PARTIAL_NO_MATCH" if observed.successes else
+                                 "NEWS_SOURCE_FAILED" if observed.failures else "NEWS_SOURCE_UNVERIFIED")
         output["News Count Lookback"] = None
         output["News Count 24H"] = None
         output["News Time"] = None
@@ -120,7 +132,7 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
                         min_interval_seconds=.2, provider_request_caps=None,
                         include_all_rows=False, on_checkpoint=None):
     """Visit a bounded candidate slice; save a fair cursor for the next run."""
-    result = frame.copy()
+    result = ensure_news_columns(frame)
     started = time.monotonic()
     mask = result["Current Filter Match"].fillna(False).astype(bool) if "Current Filter Match" in result and not include_all_rows else result.index.to_series().map(lambda _: True)
     indices = result.index[mask].tolist()

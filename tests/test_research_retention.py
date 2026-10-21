@@ -16,7 +16,9 @@ def test_six_hundred_rows_survive_two_hundred_missing_details():
     details = pd.DataFrame({"Ticker": [f"T{i}" for i in range(400)], "News Title": "Useful story", "Future Field": 7.0})
     out = retain_research_rows(base, details, "2026-10-15")
     assert len(out) == 600
-    assert out["News Title"].notna().sum() == 400
+    assert out["News Title"].notna().sum() == 0
+    assert out["News Unresolved Candidates"].notna().sum() == 400
+    assert json.loads(out.loc[out["News Unresolved Candidates"].notna(), "News Unresolved Candidates"].iloc[0])[0]["title"] == "Useful story"
     assert out["Future Field"].notna().sum() == 400
     assert out["Price"].eq(3).all()
 
@@ -97,7 +99,8 @@ def test_interrupted_real_entrypoint_publishes_all_selected_basic_and_finished_f
     assert set(saved.index) == {"AAA", "BBB", "CCC"}
     assert saved.at["AAA", "Extra Field"] == 7
     assert saved.at["AAA", "Price History Status"] == "COLLECTED"
-    assert saved.at["BBB", "News Title"] == "Verified story"
+    assert pd.isna(saved.at["BBB", "News Title"])
+    assert json.loads(saved.at["BBB", "News Unresolved Candidates"])[0]["title"] == "Verified story"
     assert len(pd.read_csv(root / "screener.csv")) == 3
     health = json.loads((root / "health.json").read_text())
     assert health["status"] == "PARTIAL"

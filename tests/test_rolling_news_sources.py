@@ -112,7 +112,7 @@ def test_budget_exhaustion_explicit_for_all_remaining_issuers(tmp_path):
     assert third.status=='partial' and third.pending>=1
 
 
-def test_three_newest_future_and_stale_dates_excluded(tmp_path):
+def test_history_retains_all_eligible_stories_and_excludes_future_dates(tmp_path):
     rss='https://wire.example/rss'
     dates=['2026-10-09T12:00:00Z','2026-10-10T12:00:00Z','2026-10-11T12:00:00Z','2026-10-12T12:00:00Z','2026-10-14T12:00:00Z']
     rows=[('https://wire.example/'+str(i),'Example Holdings release '+str(i),'Mon, 12 Oct 2026 18:00:00 GMT') for i in range(5)]
@@ -120,7 +120,7 @@ def test_three_newest_future_and_stale_dates_excluded(tmp_path):
         body=feed(rows) if current==rss else article(current,title=rows[int(current.rsplit('/',1)[1])][1],date=dates[int(current.rsplit('/',1)[1])])
         return Response(body,current)
     result=RollingNewsSources(cache_dir=tmp_path,cutoff=CUT,getter=getter,feeds=[('wire',rss)]).items_for('EX','Example Holdings')
-    assert len(result.items)==3 and [row['content']['pubDate'][:10] for row in result.items]==['2026-10-12','2026-10-11','2026-10-10']
+    assert len(result.items)==4 and [row['content']['pubDate'][:10] for row in result.items]==['2026-10-12','2026-10-11','2026-10-10','2026-10-09']
     assert 'Future article excluded' in result.failures
 
 

@@ -1,6 +1,8 @@
 # Screener repair worklist — 2026-10-21
 
-**Purpose:** Prepare an ordered, reviewable plan for repairing the prompts, GitHub workflow and weak or missing fields. This document records recommendations only. No production code, prompts, saved CSVs, schedules or screener workflows were changed for this plan.
+**Current implementation update:** News/history, offline reviewed ChatGPT digests, prompt/resume consistency and saved-window verification are now implemented and tested offline. See [implementation and test report](NEWS_HISTORY_AND_FINISH_REPAIR_2026-10-21.md). GitHub job admission is blocked by the account payment/spending condition, diagnosed from the actual run UI. No large run started; schedules remain paused. Other field/provider and optional backtest proposals below remain pending.
+
+**Historical planning purpose:** Prepare an ordered, reviewable plan for repairing the prompts, GitHub workflow and weak or missing fields. This document records recommendations only. No production code, prompts, saved CSVs, schedules or screener workflows were changed for this plan.
 
 **Starting point:** Run `39392576802` is saved as `COMPLETE_WITH_GAPS`: 500 rows, 79 accepted field additions, 146 news rows, 429 earnings dates, 8 source-error fields and 146 missing digests. The saved outputs are pinned at `ef34716e66703a20b5b2fd26f224fcbc76a9846e`. Historical queue certification is incomplete (314 observation times unknown). Preserve these files; future corrections should create a new reviewed revision. Daily schedules stay paused.
 

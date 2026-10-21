@@ -24,6 +24,7 @@ from screener.research import add_vwap_fields, atomic_frame, discovery_values, r
 from screener.research_runtime import runtime_settings
 from screener.market_report import field_guide, render_market_report
 from screener.full_run import prepare as prepare_full_run
+from screener.news_history import rebucket_news_frame
 
 
 def main():
@@ -170,6 +171,9 @@ def main():
     if extras_output.exists():
         from screener.research import merge_useful
         retained = merge_useful(retained, pd.read_csv(extras_output, low_memory=False))
+    # Every stage uses the same saved cutoff. An extras/checkpoint merge must
+    # not restore an old headline to the primary recent-news field.
+    retained = rebucket_news_frame(retained, cutoff)
     lifetime_fields = [
         "All-Time High", "All-Time Low", "All-Time High Date", "All-Time Low Date",
         "All-Time High/Low Period", "All-Time High/Low Source",

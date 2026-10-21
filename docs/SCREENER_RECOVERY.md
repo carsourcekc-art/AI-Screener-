@@ -1,15 +1,51 @@
 # Screener recovery and access
 
-## Current update — October21
+## Current status and next action — 2026-10-21
 
-Read RESEARCH_SOURCE_QUALITY.md. Local Python execution is now available;
+Run `39392576802` is saved `COMPLETE_WITH_GAPS`: 500 rows, 79 additions, 146
+current-news rows, 429 earnings dates, 8 source-error fields and 146 missing
+digests. The final files were verified at commit
+`ef34716e66703a20b5b2fd26f224fcbc76a9846e`; historical certification remains
+incomplete (314 observation times unknown). Daily schedules are paused. Current
+repairs are implemented and verified offline; no new live run is authorized.
+
+Use `RUN_FULL_SCREENER.txt` for the entry flow. “Run my github screener” starts
+one new collection only when there is no unfinished run or hold. “Continue” or
+“finish” resumes the saved run and never recollects stocks. State, latest
+receipt and committed files take precedence over older statuses below; those
+remain historical evidence. Continue routine saved work without asking the
+user to repeat authorization.
+
+New-run news rules use the saved America/New_York cutoff: News Title is 0–7
+calendar days; News 2w is 8–14, News 3w is 15–21, News 4w is 22–28. Keep each
+bucket's headline, MM/DD/YY date and Nd age separate, do not duplicate a story,
+and retain evidence URLs in history. Exact schema names follow the importer
+contract under validation. Existing four-day run contracts remain unchanged.
+The reviewed ChatGPT digest fallback is intended but unvalidated; do not call
+it tested until a current test is recorded. Exact columns are `News 2w`,
+`News 2w Date`, `News 2w Days Old`, and corresponding `News 3w`/`News 4w`
+headline, Date and Days Old columns. A single genuine 28-day query can feed
+several weekly buckets; classify by original publication date without
+duplicating stories or fabricating calls. Existing four-day contracts remain.
+
+Actions run `39484731640` failed before its first step. The signed-in UI
+reported recent failed account payments or a spending limit; the exact cause
+is not determined. Do not repeat identical launches while unchanged or change
+billing/payment settings automatically. Local finish/import and saving through
+the working file connector remain available when inputs are present. Future
+500-row Actions collection requires resolving the account issue; offline checks
+do not prove live or unattended readiness.
+
+## Current execution and research update — October 21
+
+Read RESEARCH_SOURCE_QUALITY.md. Local Python execution is available;
 139 focused tests passed. All378 remaining news entries were actually rechecked
 by five explicit Luna low workers, and80 wrongly unsupported earnings entries
 were also rechecked. The coordinator can import locally and publish/verify the
 saved CSVs through the working connector. Older execution-unavailable notes
-below are historical. GitHub's job-start failure itself remains unexplained;
-it no longer needs to block researched CSV delivery. Gemini's key is unavailable
-locally; missing summaries are an explicit optional gap.
+below are historical. The account payment/spending-limit issue above blocks
+Actions launches; it does not prevent local finish/import and connector saves.
+Gemini's key is unavailable locally; missing summaries are an explicit gap.
 
 For a contents read returning empty content on a large file, fetch its exact blob
 SHA through github_fetch_blob and verify source hashes before importing.
@@ -17,15 +53,15 @@ Latest authoritative merge: chatgpt/news_coverage_repair/merged_evidence.json
 and merged_research_log.json under the saved source directory. New reviewed
 files are saved under chatgpt/reviewed-001/. Consult actual state and receipt.
 
-Updated 2026-10-20. Read with AGENTS.md, FULL_RUN_PROCEDURE.md,
+Historical update, 2026-10-20. Read with AGENTS.md, FULL_RUN_PROCEDURE.md,
 PARALLEL_RESEARCH_PROCEDURE.md and the current SCREENER_STATE.json.
 This replaces older recovery notes; original audit history remains saved.
 
 ## Current run and authorization
 
-Mike authorized independent agents to repair the system and finish saved run
-39392576802. Source directory: outputs/research/2026-10-19/39392576802.
-The 500 source rows are saved. Do not collect again. Daily schedules remain off.
+Historical authorization for the repair/finish work on run 39392576802. The
+source directory is outputs/research/2026-10-19/39392576802. The 500 source
+rows are saved. Do not collect again. Daily schedules remain off.
 Five explicit Luna low research workers, a repair engineer and coordinator are
 authorized when the platform has those tools/slots. A stronger parent can
 coordinate while bulk research uses explicitly selected Luna low workers.
@@ -33,11 +69,10 @@ coordinate while bulk research uses explicitly selected Luna low workers.
 ## What is actually working
 
 GitHub reads and file writes work. Request-file commits create Actions runs.
-The latest synthetic check, 39484731640, failed before its first step; none of
-the newly saved code/tests ran. Its check output is empty and its two detailed
-error annotations cannot be read through the current connection.
-Do not guess billing, storage, permissions or Gemini as the cause.
-No local code-running service or browser control is currently available.
+Historical diagnostic for run 39484731640: it failed before its first step, so
+the newly saved code/tests did not run. The signed-in UI later identified the
+reported cause as recent failed account payments or a spending limit; which
+condition applies is not determined. Local Python execution is now available.
 Plugin discovery found the existing installed GitHub connection, not a
 different proved execution route. Do not ask Mike to reconnect this working
 file connection or click a button that the request route already replaces.

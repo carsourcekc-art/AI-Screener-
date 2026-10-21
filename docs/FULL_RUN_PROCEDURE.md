@@ -1,5 +1,41 @@
 ## Current source-quality and execution update
 
+## Current status and next action — 2026-10-21
+
+Run `39392576802` is `COMPLETE_WITH_GAPS`: 500 rows, 79 accepted additions,
+146 current-news rows, 429 earnings dates, 8 source-error fields and 146
+missing digests. Files were verified at commit
+`ef34716e66703a20b5b2fd26f224fcbc76a9846e`; historical certification is
+incomplete (314 observation times unknown). Daily schedules are paused. Current
+repairs are implemented and verified offline; no new live run is authorized. Use the saved
+queue and receipt to decide what remains; `continue`/`finish` never repeats
+stock collection. The state, latest receipt and committed outputs override
+older dated status claims below, which are historical context.
+
+For new runs, use the America/New_York cutoff and calendar-day buckets:
+News Title and News Date (MM/DD/YY) and News Days Old (Nd) for 0–7 days;
+News 2w, News 3w and News 4w for 8–14, 15–21 and 22–28 days, each with matching
+Date and Days Old columns. One genuine 28-day query may feed multiple buckets;
+classify by original publication date without duplicating stories or inventing
+calls. Keep source URLs in history. Do not change old saved four-day contracts.
+
+Actions run 39484731640 failed before its first step. The signed-in UI reported
+recent failed account payments or a spending limit; which applies is unknown.
+Do not repeat identical launches while unchanged or alter billing/payment
+settings automatically. Local finish/import and save through the working file
+connector remain available when saved inputs are present. Future 500-row
+Actions collection requires account resolution; offline checks are not live
+readiness.
+
+Digest options are `--digest-provider auto|gemini|chatgpt|skip`,
+`--digest-evidence PATH`, and `--digest-template PATH`. The template command
+prepares a run-bound artifact offline only. `auto` prefers reviewed ChatGPT
+evidence, then Gemini when available, otherwise records ChatGPT evidence needed.
+News/history, reviewed digests and finish selection passed 941 offline tests and
+125 subtests; eight frozen strategy prompts are unchanged. The current
+implementation report is NEWS_HISTORY_AND_FINISH_REPAIR_2026-10-21.md.
+Live provider/Actions/unattended execution remains unproved.
+
 Read RESEARCH_SOURCE_QUALITY.md. Its actual-receipt, broad-search, source-breaker and local-completion rules supersede older execution-unavailable and issuer-only interpretations below. New default contracts require policy2; existing legacy runs retain explicit uncertainty. Workers receive20-ticker chunks and the coordinator automatically continues their saved assignments.
 
 # Required combined screener run
@@ -34,8 +70,9 @@ as an optional afterthought. Start/resume with [RUN_FULL_SCREENER.txt](RUN_FULL_
    the real GitHub sources/APIs and preserves all useful returned basic records.
 2. This ChatGPT conversation researches the remaining news and important fields
    using previously tested websites and eligible connected plugins.
-3. A short completion workflow imports verified findings, runs Gemini only for
-   newly added news with missing digests, and saves new combined files.
+3. The finish step imports verified findings, fills eligible missing digests
+   with reviewed ChatGPT evidence or available Gemini, and saves both combined
+   files. It includes eligible original source news, not only new imports.
 4. ChatGPT fetches the committed files, checks their hashes and saves the final
    receipt. Only then is the combined run complete.
 
@@ -55,9 +92,11 @@ The source runner now creates, before its output manifest:
 - full_run_status.json: AWAITING_CHATGPT_RESEARCH, complete=false.
 - chatgpt_work_queue.json: every missing priority field across all selected
   tickers. Batch size 20 is a checkpoint size, with no five/twenty-stock pilot cap.
-- chatgpt_evidence_template.json: exact cutoff, four-day window and both source
-  file hashes. The older extras-stage handoff can be stale; this final queue
-  after all source work is the authority.
+- chatgpt_evidence_template.json: exact cutoff, legacy four-day window and both
+  source file hashes. Preserve this contract for its saved run. New runs use the
+  bucket rules above after the importer/schema migration is validated. The older
+  extras-stage handoff can be stale; the final queue after all source work is
+  the authority.
 
 Save cumulative evidence, research attempts and actual plugin usage under
 outputs/research/SESSION/RUN_ID/chatgpt/. Keep active_run, workflow IDs, next
@@ -170,7 +209,7 @@ After committing the evidence and log, dispatch Complete Research Run After
 ChatGPT with source_directory, evidence_path, research_log_path and a new
 output_directory under the same source run's chatgpt/reviewed-NNN.
 This calls finish_full_screener_run.py, which imports both copies and uses the
-existing Gemini key for new news only. Missing keys/failures stay visible;
+available Gemini key or the reviewed ChatGPT evidence path for eligible missing digests. Missing keys/failures stay visible;
 there is no claim a digest was generated unless text was actually returned.
 Full test checks occur in the source workflow; the finishing job runs its
 focused offline completion tests instead of another full collection.

@@ -32,6 +32,25 @@ class RequestContractTests(unittest.TestCase):
         self.assertEqual(result["action"], "finish")
         self.assertFalse(result["skip_gemini"])
 
+    def test_reviewed_chatgpt_digest_input_stays_under_the_same_source_run(self):
+        path = self.request()["source_directory"] + "/chatgpt/digest_evidence.json"
+        result = self.validate(self.request(digest_provider="chatgpt", digest_evidence_path=path))
+        self.assertEqual(result["digest_evidence_path"], path)
+        self.assertNotEqual(module.digest(result), module.digest(self.validate(self.request())))
+        for invalid in ("../other.json", path.replace("/chatgpt/", "/chatgpt/../../"), path + "\\bad"):
+            with self.subTest(path=invalid), self.assertRaises(ValueError):
+                self.validate(self.request(digest_evidence_path=invalid))
+        for provider in ("gemini", "skip", "bad", []):
+            with self.subTest(provider=provider), self.assertRaises(ValueError):
+                self.validate(self.request(digest_provider=provider, digest_evidence_path=path))
+        with self.assertRaisesRegex(ValueError, "requires saved evidence"):
+            self.validate(self.request(digest_provider="chatgpt"))
+
+    def test_old_request_does_not_gain_default_provider_keys_or_change_its_identity(self):
+        result = self.validate(self.request())
+        self.assertNotIn("digest_provider", result)
+        self.assertNotIn("digest_evidence_path", result)
+
     def test_requires_explicit_enablement(self):
         for enabled in (False, None, "true", 1):
             with self.subTest(enabled=enabled), self.assertRaises(ValueError):

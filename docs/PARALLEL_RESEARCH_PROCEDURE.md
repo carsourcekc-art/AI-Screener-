@@ -1,5 +1,34 @@
 ## Current source-quality and execution update
 
+## Current status and next action — 2026-10-21
+
+Saved run `39392576802` is `COMPLETE_WITH_GAPS` (500 rows; 79 additions; 146
+current-news rows; 429 earnings dates; 8 source errors; 146 missing digests),
+verified at `ef34716e66703a20b5b2fd26f224fcbc76a9846e`. Historical certification
+is incomplete (314 observation times unknown); daily schedules remain paused.
+Feature work is offline and no new live run is authorized. State, latest
+receipt and committed files override older dated statuses below. “Continue” or
+“finish” means resume the saved run's next incomplete step, never recollect.
+
+For new work use 0–7, 8–14, 15–21 and 22–28 calendar-day news buckets against
+the saved America/New_York cutoff. Keep each bucket's headline, date and age
+separate and do not repeat a story across buckets; preserve evidence URLs in
+history. Exact schema names are validated in the importer. Older four-day
+contracts stay intact. Exact bucket columns follow `News 2w`, `News 2w Date`,
+`News 2w Days Old`, and the analogous 3w/4w names. One actual 28-day query may
+cover multiple buckets; classify original dates without duplicated stories
+or fabricated query receipts.
+
+Actions run 39484731640 failed before its first step. The signed-in UI reported
+recent failed account payments or a spending limit; exact condition unknown.
+Do not repeat identical launches while unchanged or modify billing settings.
+Local finish/import with connector save works when inputs are present. A new
+Actions source run requires account resolution; offline passes do not establish
+live readiness. Digest interface options are `--digest-provider
+auto|gemini|chatgpt|skip`, `--digest-evidence PATH`, and `--digest-template
+PATH` (offline template preparation only). The reviewed ChatGPT fallback passed offline validation; see
+NEWS_HISTORY_AND_FINISH_REPAIR_2026-10-21.md. Live execution remains unproved.
+
 Read RESEARCH_SOURCE_QUALITY.md. Its receipt, broad-search, per-source recovery and local-completion rules supersede older execution-unavailable assumptions. Give Luna workers20-ticker chunks and automatically continue their saved ownership. New default contracts require coverage policy2.
 
 # Parallel research and recovery
