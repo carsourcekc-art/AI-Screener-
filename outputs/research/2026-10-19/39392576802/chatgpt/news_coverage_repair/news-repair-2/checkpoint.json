@@ -2,8 +2,8 @@
   "run_id": "39392576802",
   "shard_id": "news-repair-2",
   "model": "gpt-6-luna low",
-  "revision": "60 of 76 assigned rows checked; rows 40–59 appended after cumulative 0–39; 2 eligible items verified",
-  "checked_at_utc": "2026-10-21T04:36:36Z",
+  "revision": "76 of 76 assigned rows checked; rows 60–75 appended after cumulative 0–59; 3 eligible news items verified",
+  "checked_at_utc": "2026-10-21T04:39:00Z",
   "attempts": [
     {
       "ticker": "ABCL",
@@ -788,6 +788,228 @@
         "https://resoluteholdings.com/"
       ],
       "reason": "Company news/author archive and broad query surfaced latest earlier-period items, no in-window company-specific news."
+    },
+    {
+      "ticker": "RTSN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "Retension Pharmaceuticals, Inc. company news after:2026-10-15 before:2026-10-20",
+        "Retension Pharmaceuticals company news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.retensionpharmaceuticals.com/news",
+        "https://ir.retensionpharmaceuticals.com/news-releases/news-release-details/retension-pharmaceuticals-announces-pricing-initial-public"
+      ],
+      "reason": "Official company archive and issuer IPO release archive show Oct 8 as latest release, with prior news Sep 14; no eligible Oct 16–19 item surfaced."
+    },
+    {
+      "ticker": "RZAI",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "Roze AI Inc. company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/de/news-release/2026/10/19/3383433/0/en/roze-ai-signs-moa-targeting-approximately-us-111-8-million-in-ai-fire-safety-and-related-project-work.html"
+      ],
+      "reason": "GLOBE NEWSWIRE issuer release dated Oct 19, 2026 at 08:30 ET says wholly owned Korean subsidiary signed a nonbinding MOA Oct 16 to evaluate AI fire safety work; the US$111.8M preliminary target is not a confirmed order or revenue guidance."
+    },
+    {
+      "ticker": "SHAK",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "Shake Shack, Inc. company news after:2026-10-15 before:2026-10-20",
+        "Shake Shack October 16 2026 news"
+      ],
+      "sources_checked": [
+        "https://investor.shakeshack.com/overview/default.aspx",
+        "https://www.nasdaq.com/press-release/shake-shack-announce-third-quarter-2026-financial-results-november-5-2026-2026-10-15"
+      ],
+      "reason": "The Oct 15 earnings-date notice was published at 4:05 p.m. EDT, before the window opened at 11:59:59 p.m. EDT; other search routes surfaced no eligible Oct 16–19 item."
+    },
+    {
+      "ticker": "SNDR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "Schneider National, Inc. company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investors.schneider.com/investors/default.aspx"
+      ],
+      "reason": "Official company IR/news route and broad discovery surfaced the Oct 1 earnings-date announcement, outside window; no eligible in-window news."
+    },
+    {
+      "ticker": "SPTX",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "Seaport Therapeutics, Inc. company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investors.seaporttx.com/news-releases/news-release-details/seaport-therapeutics-reports-second-quarter-2026-financial"
+      ],
+      "reason": "Issuer IR query and release page show Aug 3 as latest surfaced company release; no eligible in-window news. One older Q1 page returned 403; Q2 original issuer page opened successfully."
+    },
+    {
+      "ticker": "STRD",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "Strategy Inc 10.00% Series A Perpetual Stride Preferred Stock news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investor.wedbush.com/wedbush/quote/news?Symbol=NQ%3ASTRD"
+      ],
+      "reason": "Distinct issuer/security-specific search and financial news route surfaced only earlier Strategy preferred-series filings, no in-window item."
+    },
+    {
+      "ticker": "SWRD",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "Stewards Inc. company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://stewards.com/news",
+        "https://stewards.com/news/stewards-partners-with-rain-to-develop-business-card-providing-small-businesses-recurring-access-to-capital"
+      ],
+      "reason": "Issuer news archive shows Oct 14 partnership release as latest, outside window; next listed release Oct 12."
+    },
+    {
+      "ticker": "TDAY",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "USA TODAY Co., Inc. company news after:2026-10-15 before:2026-10-20",
+        "USA TODAY Co. company news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.usatodayco.com/press-releases",
+        "https://www.usatodayco.com/media-room/"
+      ],
+      "reason": "Issuer investor relations press-release page exposed no recent entries; broader issuer media-room search surfaced Oct 7 portfolio realignment as latest, before window."
+    },
+    {
+      "ticker": "TIC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "TIC Solutions, Inc. company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://ir.ticsolutions.com/news/news-details/2026/TIC-Solutions-Reports-Results-for-the-Second-Quarter-2026/default.aspx",
+        "https://ir.ticsolutions.com/news/news-details/2026/TIC-Solutions-Completes-Three-Strategic-Acquisitions-Expanding-Its-Technical-Capabilities-and-Geographic-Reach/default.aspx"
+      ],
+      "reason": "Issuer releases surfaced Q2 results and acquisitions announced Aug 18; no eligible in-window company item surfaced."
+    },
+    {
+      "ticker": "TRTX",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "TPG RE Finance Trust, Inc. company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investors.tpgrefinance.com/investor-home/default.aspx",
+        "https://investors.tpgrefinance.com/news/news-details/2026/TPG-RE-Finance-Trust-Inc--Announces-Third-Quarter-2026-Earnings-Release-and-Conference-Call-Dates/default.aspx"
+      ],
+      "reason": "Issuer IR archive and opened Oct 14 results-date release show latest company item before window; no in-window news."
+    },
+    {
+      "ticker": "UNF",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "UNIFIRST CORP company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investors.unifirst.com/news-releases/news-release-details/unifirst-announces-financial-results-third-quarter-fiscal-2026"
+      ],
+      "reason": "Issuer news release archive/search surfaced July 1 results and June merger approval; no in-window release."
+    },
+    {
+      "ticker": "VCV",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "Invesco California Value Municipal Income Trust company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://www.invesco.com/us/en/financial-products/closed-end-funds/invesco-california-value-municipal-income-trust.html",
+        "https://finviz.com/news/397928/invesco-closed-end-funds-declare-dividends"
+      ],
+      "reason": "Fund-specific search surfaced Oct 1 CEF dividend announcement, outside window; Invesco page confirms fund identity."
+    },
+    {
+      "ticker": "VIAV",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "VIAVI SOLUTIONS INC. company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://www.viavisolutions.com/en-us/corporate/news-and-events/news-releases",
+        "https://investor.viavisolutions.com/news-events/news-releases/news-details/2026/VIAVI-Announces-Date-for-Fiscal-First-Quarter-2027-Financial-Results/default.aspx"
+      ],
+      "reason": "Issuer news archive latest results-date notice is Oct 14, outside window; no eligible Oct 16–19 company release."
+    },
+    {
+      "ticker": "VYGR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "Voyager Therapeutics, Inc. company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://voyagertherapeutic.gcs-web.com/press-releases",
+        "https://ir.voyagertherapeutics.com/node/13011/html"
+      ],
+      "reason": "Issuer release archive shows Sep 1 as newest release; prior SEC 8-K was May 7; no in-window item found."
+    },
+    {
+      "ticker": "WMK",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "WEIS MARKETS INC company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://www.weismarkets.com/news-releases"
+      ],
+      "reason": "Official news-release archive and broad search surfaced Aug 4 Q2 results as latest company-specific release; none in window."
+    },
+    {
+      "ticker": "XHR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "Xenia Hotels & Resorts, Inc. company news after:2026-10-15 before:2026-10-20",
+        "Xenia Hotels & Resorts October 2026 news October 16"
+      ],
+      "sources_checked": [
+        "https://investors.xeniareit.com/news/default.aspx",
+        "https://www.prnewswire.com/news/xenia-hotels-%26-resorts%2C-inc./"
+      ],
+      "reason": "Issuer news and PRNewswire archive surfaced May 15 dividend and Sept 21 dividend/earlier 2026 releases, no eligible window item."
     }
   ],
   "items": [
@@ -827,6 +1049,24 @@
       "refs": [
         "turn400view2",
         "turn402search31"
+      ]
+    },
+    {
+      "ticker": "RZAI",
+      "kind": "news",
+      "title": "Roze AI Signs MOA Targeting Approximately US$111.8 Million in AI Fire Safety and Related Project Work",
+      "url": "https://www.globenewswire.com/de/news-release/2026/10/19/3383433/0/en/roze-ai-signs-moa-targeting-approximately-us-111-8-million-in-ai-fire-safety-and-related-project-work.html",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "GLOBE NEWSWIRE release identifies Roze AI Inc. (Nasdaq: RZAI), attributes the release to Roze AI Inc., and says its wholly owned Korean subsidiary signed the MOA on Oct. 16.",
+      "publication_evidence": "GLOBE NEWSWIRE publication timestamp Oct. 19, 2026 08:30 ET.",
+      "summary": "Roze AI said its Korean subsidiary signed a nonbinding MOA to assess AI fire-safety technology for a proposed Seoul development. The preliminary US$111.8 million target is potential work only, not a confirmed order or revenue guidance.",
+      "published_at": "2026-10-19T08:30:00-04:00",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "reviewed": true,
+      "reviewed_by": "gpt-6-luna low",
+      "refs": [
+        "turn426view0",
+        "turn439view3"
       ]
     }
   ],
@@ -1562,6 +1802,306 @@
       ],
       "short_factual_response": "Company news/author archive and broad query surfaced latest earlier-period items, no in-window company-specific news.",
       "raw_error": null
+    },
+    {
+      "ticker": "RTSN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Retension Pharmaceuticals, Inc. company news after:2026-10-15 before:2026-10-20 | Retension Pharmaceuticals company news October 16 2026",
+      "url": "https://www.retensionpharmaceuticals.com/news",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn409search22",
+        "turn424search0",
+        "turn426view1",
+        "turn410view1"
+      ],
+      "short_factual_response": "Official company archive and issuer IPO release archive show Oct 8 as latest release, with prior news Sep 14; no eligible Oct 16–19 item surfaced.",
+      "raw_error": null
+    },
+    {
+      "ticker": "RZAI",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Roze AI Inc. company news after:2026-10-15 before:2026-10-20",
+      "url": "https://www.globenewswire.com/de/news-release/2026/10/19/3383433/0/en/roze-ai-signs-moa-targeting-approximately-us-111-8-million-in-ai-fire-safety-and-related-project-work.html",
+      "status": "opened; verified eligible in-window item",
+      "refs": [
+        "turn409search29",
+        "turn424search1",
+        "turn410view0",
+        "turn426view0",
+        "turn439view3"
+      ],
+      "short_factual_response": "GLOBE NEWSWIRE issuer release dated Oct 19, 2026 at 08:30 ET says wholly owned Korean subsidiary signed a nonbinding MOA Oct 16 to evaluate AI fire safety work; the US$111.8M preliminary target is not a confirmed order or revenue guidance.",
+      "raw_error": null
+    },
+    {
+      "ticker": "SHAK",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Shake Shack, Inc. company news after:2026-10-15 before:2026-10-20 | Shake Shack October 16 2026 news",
+      "url": "https://investor.shakeshack.com/overview/default.aspx",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn409search8",
+        "turn431search2",
+        "turn433view1",
+        "turn431search4"
+      ],
+      "short_factual_response": "The Oct 15 earnings-date notice was published at 4:05 p.m. EDT, before the window opened at 11:59:59 p.m. EDT; other search routes surfaced no eligible Oct 16–19 item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "SNDR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Schneider National, Inc. company news after:2026-10-15 before:2026-10-20",
+      "url": "https://investors.schneider.com/investors/default.aspx",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn409search0",
+        "turn431search28",
+        "turn410view2",
+        "turn433view0"
+      ],
+      "short_factual_response": "Official company IR/news route and broad discovery surfaced the Oct 1 earnings-date announcement, outside window; no eligible in-window news.",
+      "raw_error": null
+    },
+    {
+      "ticker": "SPTX",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Seaport Therapeutics, Inc. company news after:2026-10-15 before:2026-10-20",
+      "url": "https://investors.seaporttx.com/news-releases/news-release-details/seaport-therapeutics-reports-second-quarter-2026-financial",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn411search2",
+        "turn411search4",
+        "turn412view2",
+        "turn412view3"
+      ],
+      "short_factual_response": "Issuer IR query and release page show Aug 3 as latest surfaced company release; no eligible in-window news. One older Q1 page returned 403; Q2 original issuer page opened successfully.",
+      "raw_error": null
+    },
+    {
+      "ticker": "STRD",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Strategy Inc 10.00% Series A Perpetual Stride Preferred Stock news after:2026-10-15 before:2026-10-20",
+      "url": "https://investor.wedbush.com/wedbush/quote/news?Symbol=NQ%3ASTRD",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn411search22",
+        "turn411search5",
+        "turn411search6"
+      ],
+      "short_factual_response": "Distinct issuer/security-specific search and financial news route surfaced only earlier Strategy preferred-series filings, no in-window item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "SWRD",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Stewards Inc. company news after:2026-10-15 before:2026-10-20",
+      "url": "https://stewards.com/news",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn411search0",
+        "turn411search20",
+        "turn412view0",
+        "turn412view1"
+      ],
+      "short_factual_response": "Issuer news archive shows Oct 14 partnership release as latest, outside window; next listed release Oct 12.",
+      "raw_error": null
+    },
+    {
+      "ticker": "TDAY",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "USA TODAY Co., Inc. company news after:2026-10-15 before:2026-10-20 | USA TODAY Co. company news October 16 2026",
+      "url": "https://investors.usatodayco.com/press-releases",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn414search19",
+        "turn414search26",
+        "turn424search3",
+        "turn423view0",
+        "turn433view5"
+      ],
+      "short_factual_response": "Issuer investor relations press-release page exposed no recent entries; broader issuer media-room search surfaced Oct 7 portfolio realignment as latest, before window.",
+      "raw_error": null
+    },
+    {
+      "ticker": "TIC",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "TIC Solutions, Inc. company news after:2026-10-15 before:2026-10-20",
+      "url": "https://ir.ticsolutions.com/news/news-details/2026/TIC-Solutions-Reports-Results-for-the-Second-Quarter-2026/default.aspx",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn414search6",
+        "turn414search11",
+        "turn423view1",
+        "turn426view4"
+      ],
+      "short_factual_response": "Issuer releases surfaced Q2 results and acquisitions announced Aug 18; no eligible in-window company item surfaced.",
+      "raw_error": null
+    },
+    {
+      "ticker": "TRTX",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "TPG RE Finance Trust, Inc. company news after:2026-10-15 before:2026-10-20",
+      "url": "https://investors.tpgrefinance.com/investor-home/default.aspx",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn414search0",
+        "turn437search1",
+        "turn437search2",
+        "turn423view2",
+        "turn439view0"
+      ],
+      "short_factual_response": "Issuer IR archive and opened Oct 14 results-date release show latest company item before window; no in-window news.",
+      "raw_error": null
+    },
+    {
+      "ticker": "UNF",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "UNIFIRST CORP company news after:2026-10-15 before:2026-10-20",
+      "url": "https://investors.unifirst.com/news-releases/news-release-details/unifirst-announces-financial-results-third-quarter-fiscal-2026",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn414search1",
+        "turn414search3",
+        "turn426view3"
+      ],
+      "short_factual_response": "Issuer news release archive/search surfaced July 1 results and June merger approval; no in-window release.",
+      "raw_error": null
+    },
+    {
+      "ticker": "VCV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Invesco California Value Municipal Income Trust company news after:2026-10-15 before:2026-10-20",
+      "url": "https://www.invesco.com/us/en/financial-products/closed-end-funds/invesco-california-value-municipal-income-trust.html",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn421search13",
+        "turn421search30",
+        "turn426view5",
+        "turn433view4"
+      ],
+      "short_factual_response": "Fund-specific search surfaced Oct 1 CEF dividend announcement, outside window; Invesco page confirms fund identity.",
+      "raw_error": null
+    },
+    {
+      "ticker": "VIAV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "VIAVI SOLUTIONS INC. company news after:2026-10-15 before:2026-10-20",
+      "url": "https://www.viavisolutions.com/en-us/corporate/news-and-events/news-releases",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn418search0",
+        "turn437search0",
+        "turn423view4",
+        "turn439view1"
+      ],
+      "short_factual_response": "Issuer news archive latest results-date notice is Oct 14, outside window; no eligible Oct 16–19 company release.",
+      "raw_error": null
+    },
+    {
+      "ticker": "VYGR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Voyager Therapeutics, Inc. company news after:2026-10-15 before:2026-10-20",
+      "url": "https://voyagertherapeutic.gcs-web.com/press-releases",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn418search8",
+        "turn418search13",
+        "turn423view3",
+        "turn423view5"
+      ],
+      "short_factual_response": "Issuer release archive shows Sep 1 as newest release; prior SEC 8-K was May 7; no in-window item found.",
+      "raw_error": null
+    },
+    {
+      "ticker": "WMK",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "WEIS MARKETS INC company news after:2026-10-15 before:2026-10-20",
+      "url": "https://www.weismarkets.com/news-releases",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn418search2",
+        "turn418search9",
+        "turn423view6"
+      ],
+      "short_factual_response": "Official news-release archive and broad search surfaced Aug 4 Q2 results as latest company-specific release; none in window.",
+      "raw_error": null
+    },
+    {
+      "ticker": "XHR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Xenia Hotels & Resorts, Inc. company news after:2026-10-15 before:2026-10-20 | Xenia Hotels & Resorts October 2026 news October 16",
+      "url": "https://investors.xeniareit.com/news/default.aspx",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn421search0",
+        "turn424search13",
+        "turn424search31",
+        "turn423view7",
+        "turn433view3"
+      ],
+      "short_factual_response": "Issuer news and PRNewswire archive surfaced May 15 dividend and Sept 21 dividend/earlier 2026 releases, no eligible window item.",
+      "raw_error": null
+    }
+  ],
+  "additional_items": [
+    {
+      "ticker": "SNDR",
+      "field": "Earnings Date",
+      "kind": "field_value",
+      "value": "2026-10-29",
+      "confirmation": "issuer_confirmed",
+      "event_basis": "results_release",
+      "source_kind": "issuer_wire",
+      "url": "https://www.nasdaq.com/press-release/schneider-national-inc-report-third-quarter-2026-earnings-october-29-2026-2026-10-01",
+      "issuer_evidence": "Issuer-attributed Business Wire announcement identifies Schneider (NYSE: SNDR) and states it will report third-quarter 2026 results after market close on Oct. 29, 2026.",
+      "publication_evidence": "Nasdaq-hosted Business Wire source shows publication Oct. 1, 2026 at 5:03 p.m. EDT.",
+      "published_at": "2026-10-01T17:03:00-04:00",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "reviewed": true,
+      "reviewed_by": "gpt-6-luna low",
+      "refs": [
+        "turn433view0"
+      ]
+    },
+    {
+      "ticker": "TRTX",
+      "field": "Earnings Date",
+      "kind": "field_value",
+      "value": "2026-10-26",
+      "confirmation": "issuer_confirmed",
+      "event_basis": "results_release",
+      "source_kind": "issuer",
+      "url": "https://investors.tpgrefinance.com/news/news-details/2026/TPG-RE-Finance-Trust-Inc--Announces-Third-Quarter-2026-Earnings-Release-and-Conference-Call-Dates/default.aspx",
+      "issuer_evidence": "TPG RE Finance Trust, Inc. (NYSE: TRTX) says it will release third-quarter 2026 financial results after market close Monday, Oct. 26, 2026.",
+      "publication_evidence": "Issuer release dated Oct. 14, 2026.",
+      "published_date": "2026-10-14",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "reviewed": true,
+      "reviewed_by": "gpt-6-luna low",
+      "refs": [
+        "turn439view0"
+      ]
+    },
+    {
+      "ticker": "VIAV",
+      "field": "Earnings Date",
+      "kind": "field_value",
+      "value": "2026-11-04",
+      "confirmation": "issuer_confirmed",
+      "event_basis": "results_release",
+      "source_kind": "issuer_wire",
+      "url": "https://investor.viavisolutions.com/news-events/news-releases/news-details/2026/VIAVI-Announces-Date-for-Fiscal-First-Quarter-2027-Financial-Results/default.aspx",
+      "issuer_evidence": "VIAVI (NASDAQ: VIAV) states it will announce fiscal first-quarter 2027 financial results after market close on Nov. 4, 2026.",
+      "publication_evidence": "Issuer press release dated Oct. 14, 2026; originally distributed through PR Newswire.",
+      "published_date": "2026-10-14",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "reviewed": true,
+      "reviewed_by": "gpt-6-luna low",
+      "refs": [
+        "turn439view1"
+      ]
     }
   ]
 }
