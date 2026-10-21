@@ -2,8 +2,8 @@
   "run_id": "39392576802",
   "shard_id": "news-repair-5",
   "model": "gpt-6-luna low",
-  "revision": 2,
-  "checked_at_utc": "2026-10-21T04:34:15Z",
+  "revision": 3,
+  "checked_at_utc": "2026-10-21T04:38:08.100Z",
   "attempts": [
     {
       "ticker": "ABM",
@@ -264,6 +264,272 @@
         "https://investors.dreamfindershomes.com/news-events/press-releases/detail/69/beazer-homes-stockholders-overwhelmingly-vote-to-approve"
       ],
       "reason": "Issuer release confirms the Beazer vote item was released Oct. 15, 2026; discovery result lists time 4:05 PM EDT, before window start 11:59:59 PM EDT."
+    },
+    {
+      "ticker": "DMRA",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "Damora Therapeutics DMRA news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://ir.damoratx.com/news-and-events/news-releases/"
+      ],
+      "reason": "Issuer archive opened; latest displayed release was Oct. 2, 2026, before the requested window."
+    },
+    {
+      "ticker": "DXPE",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "DXP Enterprises DXPE news October 16 2026",
+        "DXP Enterprises DXPE October 16 2026 press release company news official"
+      ],
+      "sources_checked": [
+        "https://investor.dxpe.com/news-releases"
+      ],
+      "reason": "Initial issuer archive open returned blank content; second company-specific search surfaced official releases dated Aug. 5 and Aug. 4, with no in-window item in the bounded checks."
+    },
+    {
+      "ticker": "EFC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "Ellington Financial EFC news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.ellingtonfinancial.com/news"
+      ],
+      "reason": "Issuer archive opened; newest item shown was Oct. 7, 2026, before the window."
+    },
+    {
+      "ticker": "ELE",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "Elemental Royalty Corporation ELE news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.elementalroyalty.com/news/?query-3-page=159"
+      ],
+      "reason": "Issuer archive opened; latest visible items were Sept. 30 and Sept. 21, 2026."
+    },
+    {
+      "ticker": "ENS",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "EnerSys ENS company news October 16 2026",
+        "EnerSys ENS October 16 2026 company announcement news October 2026"
+      ],
+      "sources_checked": [
+        "https://investor.enersys.com/news/default.aspx",
+        "https://www.enersys.com/en-gb/about-us/news/"
+      ],
+      "reason": "Direct investor archive open errored, but official company news archive opened and lists Oct. 14 as newest, followed by Oct. 1 and Sept. 29; no eligible item found."
+    },
+    {
+      "ticker": "EVN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "Eaton Vance Municipal Income Trust EVN news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.businesswire.com/news/home/20261001110554/en/"
+      ],
+      "reason": "Opened Business Wire distribution notice for EVN dated Oct. 1, 2026, outside the window."
+    },
+    {
+      "ticker": "FBP",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "First BanCorp FBP company news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.firstbankpr.com/news-events/press-releases"
+      ],
+      "reason": "Issuer release says Q3 results will be reported Oct. 22; notice published Sept. 23, outside the window."
+    },
+    {
+      "ticker": "FG",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "F&G Annuities & Life FG company news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.fglife.com/news-releases"
+      ],
+      "reason": "Issuer earnings announcement was published Oct. 5, before the window."
+    },
+    {
+      "ticker": "FLOC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "Flowco Holdings FLOC company news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.flowco-inc.com/news-events/press-releases"
+      ],
+      "reason": "Issuer IR latest-news module did not render; search surfaced original issuer acquisition release dated Oct. 2, before the window."
+    },
+    {
+      "ticker": "FORR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "Forrester Research FORR news October 16 2026 company"
+      ],
+      "sources_checked": [
+        "https://www.forrester.com/press-newsroom/forrester-research-to-broadcast-its-2026-third-quarter-earnings-conference-call/"
+      ],
+      "reason": "Original Forrester release is date-only Oct. 15; no publication time establishes it appeared after window opened at 11:59:59 p.m. ET."
+    },
+    {
+      "ticker": "FRT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "Federal Realty Investment Trust FRT news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.federalrealty.com/news-releases"
+      ],
+      "reason": "Issuer search results show latest identified announcement Oct. 1 and Sept. 30 earnings notice; page open failed, and no in-window item surfaced."
+    },
+    {
+      "ticker": "FUL",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "H B Fuller FUL company news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://newsroom.hbfuller.com/press-releases/press-release-details/2026/H-B--Fuller-Board-Unanimously-Rejects-Second-Unsolicited-Non-Binding-Proposal-for-Building-Adhesive-Solutions-Segment/default.aspx"
+      ],
+      "reason": "Original issuer release dated Oct. 19: H.B. Fuller board rejected a second unsolicited proposal for its Building Adhesive Solutions segment and planned a market check."
+    },
+    {
+      "ticker": "GHRS",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "GH Research GHRS news October 16 2026 company press release"
+      ],
+      "sources_checked": [
+        "https://ir.ghres.com/news-releases"
+      ],
+      "reason": "Issuer archive opened; latest listed release was Aug. 6, 2026."
+    },
+    {
+      "ticker": "GNW",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "Genworth Financial GNW company news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investor.genworth.com/news-releases"
+      ],
+      "reason": "Issuer news archive opened; latest shown was Oct. 8, 2026, with previous item Sept. 22."
+    },
+    {
+      "ticker": "GRDN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "Guardian Pharmacy Services GRDN news October 16 2026",
+        "Guardian Pharmacy Services GRDN October 16 2026 company news press release"
+      ],
+      "sources_checked": [
+        "https://investors.guardianpharmacy.com/news/default.aspx"
+      ],
+      "reason": "Issuer archive page opened but release module was unavailable and displayed captcha error; alternate company-specific search surfaced Q2 results dated Aug. 6 and no in-window item. Bounded check only."
+    },
+    {
+      "ticker": "HDSN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "Hudson Technologies HDSN company news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.hudsontech.com/news/"
+      ],
+      "reason": "Original issuer earnings-call announcement was dated Oct. 14, outside the window; search indicated earlier latest item Sept. 17."
+    },
+    {
+      "ticker": "HLF",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "Herbalife Ltd HLF company news October 16 2026 press release"
+      ],
+      "sources_checked": [
+        "https://ir.herbalife.com/news-events/press-releases"
+      ],
+      "reason": "Issuer archive opened; latest listed release was Oct. 5, before the window."
+    },
+    {
+      "ticker": "HRB",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "H&R Block HRB company news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.hrblock.com/news-releases"
+      ],
+      "reason": "Issuer archive opened; latest item was an Oct. 14 partnership announcement, outside the window."
+    },
+    {
+      "ticker": "HYT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "Blackrock Corporate High Yield HYT fund news October 16 2026",
+        "BlackRock Corporate High Yield Fund HYT announcement October 16 2026 official"
+      ],
+      "sources_checked": [
+        "https://www.blackrock.com/us/individual/products/240182/blackrock-corporate-high-yield-fund-vi-inc-usd-fund",
+        "https://www.blackrock.com/us/financial-professionals/investments/products/closed-end-funds/press-releases"
+      ],
+      "reason": "BlackRock fund page and closed-end-fund press-release page opened; neither exposed an Oct. 15–19 announcement. Discovery results list monthly distribution notice as Sept. 9."
+    },
+    {
+      "ticker": "INMD",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "actualqueries": [
+        "InMode Ltd INMD company news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.inmodemd.com/news-releases"
+      ],
+      "reason": "Issuer archive opened; latest notice was preliminary Q3 results/earnings date dated Oct. 13, before the window."
     }
   ],
   "source_checks": [
@@ -507,6 +773,279 @@
         "turn326view0"
       ],
       "short_factual_response": "Original issuer release identifies CRSP and states Oct. 19, 2026; CFO transition announcement."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Damora Therapeutics DMRA news October 16 2026",
+      "status": "pageopened",
+      "url": "https://ir.damoratx.com/news-and-events/news-releases/",
+      "refs": [
+        "turn360view0"
+      ],
+      "short_factual_response": "Issuer archive opened; latest displayed release was Oct. 2, 2026, before the requested window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "DXP Enterprises DXPE news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investor.dxpe.com/news-releases",
+      "refs": [
+        "turn360view1",
+        "turn403search1",
+        "turn403search4"
+      ],
+      "short_factual_response": "Initial issuer archive open returned blank content; second company-specific search surfaced official releases dated Aug. 5 and Aug. 4, with no in-window item in the bounded checks."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Ellington Financial EFC news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.ellingtonfinancial.com/news",
+      "refs": [
+        "turn360view2"
+      ],
+      "short_factual_response": "Issuer archive opened; newest item shown was Oct. 7, 2026, before the window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Elemental Royalty Corporation ELE news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.elementalroyalty.com/news/?query-3-page=159",
+      "refs": [
+        "turn360view3"
+      ],
+      "short_factual_response": "Issuer archive opened; latest visible items were Sept. 30 and Sept. 21, 2026."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "EnerSys ENS company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investor.enersys.com/news/default.aspx",
+      "refs": [
+        "turn362view0",
+        "turn408view1",
+        "turn405search3"
+      ],
+      "short_factual_response": "Direct investor archive open errored, but official company news archive opened and lists Oct. 14 as newest, followed by Oct. 1 and Sept. 29; no eligible item found."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Eaton Vance Municipal Income Trust EVN news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.businesswire.com/news/home/20261001110554/en/",
+      "refs": [
+        "turn362view1"
+      ],
+      "short_factual_response": "Opened Business Wire distribution notice for EVN dated Oct. 1, 2026, outside the window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "First BanCorp FBP company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investors.firstbankpr.com/news-events/press-releases",
+      "refs": [
+        "turn362view2",
+        "turn355search21"
+      ],
+      "short_factual_response": "Issuer release says Q3 results will be reported Oct. 22; notice published Sept. 23, outside the window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "F&G Annuities & Life FG company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investors.fglife.com/news-releases",
+      "refs": [
+        "turn362view3",
+        "turn355search4"
+      ],
+      "short_factual_response": "Issuer earnings announcement was published Oct. 5, before the window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Flowco Holdings FLOC company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investors.flowco-inc.com/news-events/press-releases",
+      "refs": [
+        "turn397view0",
+        "turn365search23"
+      ],
+      "short_factual_response": "Issuer IR latest-news module did not render; search surfaced original issuer acquisition release dated Oct. 2, before the window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Forrester Research FORR news October 16 2026 company",
+      "status": "pageopened",
+      "url": "https://www.forrester.com/press-newsroom/forrester-research-to-broadcast-its-2026-third-quarter-earnings-conference-call/",
+      "refs": [
+        "turn397view1",
+        "turn365search1",
+        "turn365search2",
+        "turn365search3"
+      ],
+      "short_factual_response": "Original Forrester release is date-only Oct. 15; no publication time establishes it appeared after window opened at 11:59:59 p.m. ET."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Federal Realty Investment Trust FRT news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investors.federalrealty.com/news-releases",
+      "refs": [
+        "turn397view2",
+        "turn365search8",
+        "turn365search7",
+        "turn365search6",
+        "turn373search10",
+        "turn373search11",
+        "turn373search15"
+      ],
+      "short_factual_response": "Issuer search results show latest identified announcement Oct. 1 and Sept. 30 earnings notice; page open failed, and no in-window item surfaced."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "H B Fuller FUL company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://newsroom.hbfuller.com/press-releases/press-release-details/2026/H-B--Fuller-Board-Unanimously-Rejects-Second-Unsolicited-Non-Binding-Proposal-for-Building-Adhesive-Solutions-Segment/default.aspx",
+      "refs": [
+        "turn397view3",
+        "turn408view3"
+      ],
+      "short_factual_response": "Original issuer release dated Oct. 19: H.B. Fuller board rejected a second unsolicited proposal for its Building Adhesive Solutions segment and planned a market check."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "GH Research GHRS news October 16 2026 company press release",
+      "status": "pageopened",
+      "url": "https://ir.ghres.com/news-releases",
+      "refs": [
+        "turn371view0",
+        "turn367search5"
+      ],
+      "short_factual_response": "Issuer archive opened; latest listed release was Aug. 6, 2026."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Genworth Financial GNW company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investor.genworth.com/news-releases",
+      "refs": [
+        "turn371view1",
+        "turn367search1"
+      ],
+      "short_factual_response": "Issuer news archive opened; latest shown was Oct. 8, 2026, with previous item Sept. 22."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Guardian Pharmacy Services GRDN news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investors.guardianpharmacy.com/news/default.aspx",
+      "refs": [
+        "turn371view2",
+        "turn408view0",
+        "turn405search0",
+        "turn405search5"
+      ],
+      "short_factual_response": "Issuer archive page opened but release module was unavailable and displayed captcha error; alternate company-specific search surfaced Q2 results dated Aug. 6 and no in-window item. Bounded check only."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Hudson Technologies HDSN company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.hudsontech.com/news/",
+      "refs": [
+        "turn371view3",
+        "turn367search11",
+        "turn367search18"
+      ],
+      "short_factual_response": "Original issuer earnings-call announcement was dated Oct. 14, outside the window; search indicated earlier latest item Sept. 17."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Herbalife Ltd HLF company news October 16 2026 press release",
+      "status": "pageopened",
+      "url": "https://ir.herbalife.com/news-events/press-releases",
+      "refs": [
+        "turn383view0",
+        "turn381search3"
+      ],
+      "short_factual_response": "Issuer archive opened; latest listed release was Oct. 5, before the window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "H&R Block HRB company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investors.hrblock.com/news-releases",
+      "refs": [
+        "turn383view1",
+        "turn381search1"
+      ],
+      "short_factual_response": "Issuer archive opened; latest item was an Oct. 14 partnership announcement, outside the window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Blackrock Corporate High Yield HYT fund news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.blackrock.com/us/individual/products/240182/blackrock-corporate-high-yield-fund-vi-inc-usd-fund",
+      "refs": [
+        "turn383view2",
+        "turn408view2",
+        "turn405search11",
+        "turn405search22"
+      ],
+      "short_factual_response": "BlackRock fund page and closed-end-fund press-release page opened; neither exposed an Oct. 15–19 announcement. Discovery results list monthly distribution notice as Sept. 9."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "InMode Ltd INMD company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investors.inmodemd.com/news-releases",
+      "refs": [
+        "turn383view3",
+        "turn381search11"
+      ],
+      "short_factual_response": "Issuer archive opened; latest notice was preliminary Q3 results/earnings date dated Oct. 13, before the window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "DXP Enterprises DXPE October 16 2026 press release company news official",
+      "status": "searchresults",
+      "refs": [
+        "turn403search1",
+        "turn403search4"
+      ],
+      "short_factual_response": "Official DXP search results showed latest surfaced releases Aug. 5 and Aug. 4, 2026."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "EnerSys ENS October 16 2026 company announcement news October 2026",
+      "status": "pageopened",
+      "url": "https://www.enersys.com/en-gb/about-us/news/",
+      "refs": [
+        "turn405search1",
+        "turn408view1"
+      ],
+      "short_factual_response": "Opened official EnerSys archive; latest dated item was Oct. 14, 2026."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Guardian Pharmacy Services GRDN October 16 2026 company news press release",
+      "status": "pageopened",
+      "url": "https://investors.guardianpharmacy.com/news/default.aspx",
+      "refs": [
+        "turn405search5",
+        "turn408view0"
+      ],
+      "short_factual_response": "Official archive open showed news module unavailable/captcha; search result listed Q2 2026 results as latest."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "BlackRock Corporate High Yield Fund HYT October 16 2026 company announcement news",
+      "status": "pageopened",
+      "url": "https://www.blackrock.com/us/financial-professionals/investments/products/closed-end-funds/press-releases",
+      "refs": [
+        "turn405search22",
+        "turn408view2"
+      ],
+      "short_factual_response": "BlackRock closed-end-fund press-release page opened but did not expose an Oct. 15–19 item."
     }
   ],
   "items": [
@@ -535,6 +1074,19 @@
       "checked_at_utc": "2026-10-21T04:34:15Z",
       "reviewed": true,
       "reviewed_by": "This gpt-6-luna low research pass, verified against the original issuer release."
+    },
+    {
+      "ticker": "FUL",
+      "kind": "news",
+      "url": "https://newsroom.hbfuller.com/press-releases/press-release-details/2026/H-B--Fuller-Board-Unanimously-Rejects-Second-Unsolicited-Non-Binding-Proposal-for-Building-Adhesive-Solutions-Segment/default.aspx",
+      "source_kind": "issuer",
+      "issuer_evidence": "Original H.B. Fuller newsroom release identifies H.B. Fuller Company and concerns its Building Adhesive Solutions segment.",
+      "publication_evidence": "Original issuer page states October 19, 2026 (lines 78–85), inside the requested window.",
+      "summary": "H.B. Fuller said its board unanimously rejected Ancora’s second unsolicited, non-binding proposal for its Building Adhesive Solutions segment and planned a market check on selected segments.",
+      "published_date": "2026-10-19",
+      "checked_at_utc": "2026-10-21T04:38:08.100Z",
+      "reviewed": true,
+      "reviewed_by": "This gpt-6-luna low research pass, verified against the original issuer newsroom release."
     }
   ]
 }
