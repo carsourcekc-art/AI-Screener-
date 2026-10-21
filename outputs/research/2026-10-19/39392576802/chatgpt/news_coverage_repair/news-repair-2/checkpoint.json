@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 34722)
-Total output lines: 3128
-
 {
   "run_id": "39392576802",
   "shard_id": "news-repair-2",
@@ -1406,7 +1403,391 @@ Total output lines: 3128
       "sources_checked": [
         "https://investors.schneider.com/investors/default.aspx"
       ],
-  …4722 tokens truncated…": [
+      "reason": "Official company IR/news route and broad discovery surfaced the Oct 1 earnings-date announcement, outside window; no eligible in-window news."
+    },
+    {
+      "ticker": "SPTX",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "Seaport Therapeutics, Inc. company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investors.seaporttx.com/news-releases/news-release-details/seaport-therapeutics-reports-second-quarter-2026-financial"
+      ],
+      "reason": "Issuer IR query and release page show Aug 3 as latest surfaced company release; no eligible in-window news. One older Q1 page returned 403; Q2 original issuer page opened successfully."
+    },
+    {
+      "ticker": "STRD",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "Strategy Inc 10.00% Series A Perpetual Stride Preferred Stock news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investor.wedbush.com/wedbush/quote/news?Symbol=NQ%3ASTRD"
+      ],
+      "reason": "Distinct issuer/security-specific search and financial news route surfaced only earlier Strategy preferred-series filings, no in-window item."
+    },
+    {
+      "ticker": "SWRD",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "Stewards Inc. company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://stewards.com/news",
+        "https://stewards.com/news/stewards-partners-with-rain-to-develop-business-card-providing-small-businesses-recurring-access-to-capital"
+      ],
+      "reason": "Issuer news archive shows Oct 14 partnership release as latest, outside window; next listed release Oct 12."
+    },
+    {
+      "ticker": "TDAY",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "USA TODAY Co., Inc. company news after:2026-10-15 before:2026-10-20",
+        "USA TODAY Co. company news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.usatodayco.com/press-releases",
+        "https://www.usatodayco.com/media-room/"
+      ],
+      "reason": "Issuer investor relations press-release page exposed no recent entries; broader issuer media-room search surfaced Oct 7 portfolio realignment as latest, before window."
+    },
+    {
+      "ticker": "TIC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "TIC Solutions, Inc. company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://ir.ticsolutions.com/news/news-details/2026/TIC-Solutions-Reports-Results-for-the-Second-Quarter-2026/default.aspx",
+        "https://ir.ticsolutions.com/news/news-details/2026/TIC-Solutions-Completes-Three-Strategic-Acquisitions-Expanding-Its-Technical-Capabilities-and-Geographic-Reach/default.aspx"
+      ],
+      "reason": "Issuer releases surfaced Q2 results and acquisitions announced Aug 18; no eligible in-window company item surfaced."
+    },
+    {
+      "ticker": "TRTX",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "TPG RE Finance Trust, Inc. company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investors.tpgrefinance.com/investor-home/default.aspx",
+        "https://investors.tpgrefinance.com/news/news-details/2026/TPG-RE-Finance-Trust-Inc--Announces-Third-Quarter-2026-Earnings-Release-and-Conference-Call-Dates/default.aspx"
+      ],
+      "reason": "Issuer IR archive and opened Oct 14 results-date release show latest company item before window; no in-window news."
+    },
+    {
+      "ticker": "UNF",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "UNIFIRST CORP company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investors.unifirst.com/news-releases/news-release-details/unifirst-announces-financial-results-third-quarter-fiscal-2026"
+      ],
+      "reason": "Issuer news release archive/search surfaced July 1 results and June merger approval; no in-window release."
+    },
+    {
+      "ticker": "VCV",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "Invesco California Value Municipal Income Trust company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://www.invesco.com/us/en/financial-products/closed-end-funds/invesco-california-value-municipal-income-trust.html",
+        "https://finviz.com/news/397928/invesco-closed-end-funds-declare-dividends"
+      ],
+      "reason": "Fund-specific search surfaced Oct 1 CEF dividend announcement, outside window; Invesco page confirms fund identity."
+    },
+    {
+      "ticker": "VIAV",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "VIAVI SOLUTIONS INC. company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://www.viavisolutions.com/en-us/corporate/news-and-events/news-releases",
+        "https://investor.viavisolutions.com/news-events/news-releases/news-details/2026/VIAVI-Announces-Date-for-Fiscal-First-Quarter-2027-Financial-Results/default.aspx"
+      ],
+      "reason": "Issuer news archive latest results-date notice is Oct 14, outside window; no eligible Oct 16–19 company release."
+    },
+    {
+      "ticker": "VYGR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "Voyager Therapeutics, Inc. company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://voyagertherapeutic.gcs-web.com/press-releases",
+        "https://ir.voyagertherapeutics.com/node/13011/html"
+      ],
+      "reason": "Issuer release archive shows Sep 1 as newest release; prior SEC 8-K was May 7; no in-window item found."
+    },
+    {
+      "ticker": "WMK",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "WEIS MARKETS INC company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://www.weismarkets.com/news-releases"
+      ],
+      "reason": "Official news-release archive and broad search surfaced Aug 4 Q2 results as latest company-specific release; none in window."
+    },
+    {
+      "ticker": "XHR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "queries": [
+        "Xenia Hotels & Resorts, Inc. company news after:2026-10-15 before:2026-10-20",
+        "Xenia Hotels & Resorts October 2026 news October 16"
+      ],
+      "sources_checked": [
+        "https://investors.xeniareit.com/news/default.aspx",
+        "https://www.prnewswire.com/news/xenia-hotels-%26-resorts%2C-inc./"
+      ],
+      "reason": "Issuer news and PRNewswire archive surfaced May 15 dividend and Sept 21 dividend/earlier 2026 releases, no eligible window item."
+    }
+  ],
+  "items": [
+    {
+      "ticker": "MLYS",
+      "field": "News Title",
+      "title": "Mineralys Therapeutics Expands its Board of Directors with the Appointments of Kristine Peterson and Lonnel Coats",
+      "reviewed": true,
+      "actual_reviewer": "gpt-6-luna low",
+      "source_kind": "issuer_wire",
+      "url": "https://ir.mineralystx.com/news-events/press-releases/detail/122/mineralys-therapeutics-expands-its-board-of-directors-with",
+      "issuer_evidence": "The issuer release identifies Mineralys Therapeutics, Inc. (Nasdaq: MLYS) and states that Kristine Peterson and Lonnel Coats were appointed to the board. SEC 8-K independently confirms the board action and effective date.",
+      "publication_evidence": "Issuer release dateline: Oct. 19, 2026 (GLOBE NEWSWIRE).",
+      "summary": "Mineralys announced appointments of Kristine Peterson and Lonnel Coats to its board; SEC filing records the board action on Oct. 16, effective Oct. 19.",
+      "date_precision": "date",
+      "published_date": "2026-10-19",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "refs": [
+        "turn400view0",
+        "turn400view1"
+      ]
+    },
+    {
+      "ticker": "PLBL",
+      "field": "News Title",
+      "title": "Polibeli Group Ltd Signs Tencent Cloud Resale Integration and Distribution Agreements to Support Enterprise AI Expansion",
+      "reviewed": true,
+      "actual_reviewer": "gpt-6-luna low",
+      "source_kind": "sec",
+      "url": "https://www.sec.gov/Archives/edgar/data/2035697/000121390026110454/ea0308719-6k_polibeli.htm",
+      "issuer_evidence": "SEC 6-K identifies Polibeli Group Ltd (NASDAQ: PLBL) and announces effective cooperation agreements covering Tencent Cloud service resale, product integration and distribution.",
+      "publication_evidence": "SEC filing-date search result records Form 6-K filed Oct. 19, 2026; filing body dated Oct. 19, 2026.",
+      "summary": "Polibeli said it executed agreements covering resale, integration and distribution of Tencent Cloud services, establishing a commercial framework for its enterprise AI plans.",
+      "date_precision": "date",
+      "published_date": "2026-10-19",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "refs": [
+        "turn400view2",
+        "turn402search31"
+      ]
+    },
+    {
+      "ticker": "RZAI",
+      "kind": "news",
+      "title": "Roze AI Signs MOA Targeting Approximately US$111.8 Million in AI Fire Safety and Related Project Work",
+      "url": "https://www.globenewswire.com/de/news-release/2026/10/19/3383433/0/en/roze-ai-signs-moa-targeting-approximately-us-111-8-million-in-ai-fire-safety-and-related-project-work.html",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "GLOBE NEWSWIRE release identifies Roze AI Inc. (Nasdaq: RZAI), attributes the release to Roze AI Inc., and says its wholly owned Korean subsidiary signed the MOA on Oct. 16.",
+      "publication_evidence": "GLOBE NEWSWIRE publication timestamp Oct. 19, 2026 08:30 ET.",
+      "summary": "Roze AI said its Korean subsidiary signed a nonbinding MOA to assess AI fire-safety technology for a proposed Seoul development. The preliminary US$111.8 million target is potential work only, not a confirmed order or revenue guidance.",
+      "published_at": "2026-10-19T08:30:00-04:00",
+      "checked_at_utc": "2026-10-21T04:39:00Z",
+      "reviewed": true,
+      "reviewed_by": "gpt-6-luna low",
+      "refs": [
+        "turn426view0",
+        "turn439view3"
+      ]
+    },
+    {
+      "ticker": "ASTH",
+      "field": "News Title",
+      "title": "Alignment Health Plan and Astrana Health Partner to Expand Access to Trusted Local Care for California Seniors",
+      "reviewed": true,
+      "actual_reviewer": "gpt-6-luna low",
+      "source_kind": "issuer_wire",
+      "url": "https://ir.astranahealth.com/news-events/press-releases/detail/283/alignment-health-plan-and-astrana-health-partner-to-expand-access-to-trusted-local-care-for-california-seniors",
+      "issuer_evidence": "The original issuer-attributed release identifies Astrana Health and Alignment Health Plan and states they announced a provider arrangement expanding in-network access to primary and specialty care across seven California counties.",
+      "publication_evidence": "The original release dateline states Oct. 19, 2026 (GLOBE NEWSWIRE), and the page states Released October 19, 2026.",
+      "summary": "Alignment Health Plan and Astrana Health announced a provider arrangement expanding in-network primary and specialty-care access for Medicare Advantage beneficiaries across seven Northern and Southern California counties beginning Jan. 1, 2027.",
+      "date_precision": "date",
+      "published_date": "2026-10-19",
+      "checked_at_utc": "2026-10-21T04:43:22Z",
+      "refs": [
+        "turn506view0",
+        "turn498view1"
+      ]
+    }
+  ],
+  "source_checks": [
+    {
+      "ticker": "ABCL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "AbCellera Biologics Inc company news after:2026-10-15 before:2026-10-20",
+      "url": "https://investors.abcellera.com/news/news-releases/2026/AbCellera-Announces-Presentation-of-Phase-12-Data-for-ABCL635-at-TMS-2026-Annual-Meeting/default.aspx",
+      "status": "opened_original_outside_window",
+      "refs": [
+        "turn470search3",
+        "turn470search22",
+        "turn509search1",
+        "turn509search11",
+        "turn511view0"
+      ],
+      "short_factual_response": "Opened official release dated Oct 8, before the window; the issuer archive and broad discovery surfaced no Oct 16–19 report.",
+      "raw_errors": [],
+      "history": [
+        {
+          "receipt_status": "receipt_unavailable",
+          "prior_source_check": {
+            "ticker": "ABCL",
+            "tool": "mcp__codex_apps__search_service_web_run",
+            "query": "ABCL news October 16 2026",
+            "url": "https://investors.abcellera.com/news/2020/default.aspx",
+            "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
+            "refs": [],
+            "short_factual_response": "Issuer archive latest dated Oct 8; no eligible item surfaced. Raw receipt/ref unavailable; no references reconstructed.",
+            "raw_error": null
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "ACDC",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "ProFrac Holding Corp company news after:2026-10-15 before:2026-10-20",
+      "url": "https://ir.pfholdingscorp.com/news-events/press-releases",
+      "status": "opened_company_source_no_eligible_result",
+      "refs": [
+        "turn470search0",
+        "turn470search1",
+        "turn504search1",
+        "turn472view0"
+      ],
+      "short_factual_response": "Official press-release archive lists its latest release as Aug 6, 2026; no eligible in-window result surfaced in this bounded search.",
+      "raw_errors": [],
+      "history": [
+        {
+          "receipt_status": "receipt_unavailable",
+          "prior_source_check": {
+            "ticker": "ACDC",
+            "tool": "mcp__codex_apps__search_service_web_run",
+            "query": "ProFrac Holding Corp news October 16 2026",
+            "url": "https://ir.pfholdingscorp.com/news-events/press-releases",
+            "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
+            "refs": [],
+            "short_factual_response": "Issuer archive newest surfaced release Aug 6, before window. Raw receipt/ref unavailable; no references reconstructed.",
+            "raw_error": null
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "AKTS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Aktis Oncology Inc company news after:2026-10-15 before:2026-10-20",
+      "url": "https://investors.aktisoncology.com/news-releases/news-release-details/aktis-oncology-reports-financial-results-and-business-0",
+      "status": "opened_company_source_no_eligible_result",
+      "refs": [
+        "turn470search6",
+        "turn470search15",
+        "turn504search2",
+        "turn504search22",
+        "turn472view2"
+      ],
+      "short_factual_response": "Opened issuer release dated Aug 13, 2026; the company release feed and discovery results showed no eligible Oct 16–19 item.",
+      "raw_errors": [],
+      "history": [
+        {
+          "receipt_status": "receipt_unavailable",
+          "prior_source_check": {
+            "ticker": "AKTS",
+            "tool": "mcp__codex_apps__search_service_web_run",
+            "query": "Aktis Oncology news October 16 2026",
+            "url": "https://investors.aktisoncology.com/news-releases",
+            "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
+            "refs": [],
+            "short_factual_response": "Issuer archive latest release Aug 13; no eligible in-window release surfaced. Raw receipt/ref unavailable; no references reconstructed.",
+            "raw_error": null
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "ALTI",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "AlTi Global Inc company news after:2026-10-15 before:2026-10-20",
+      "url": "https://www.sec.gov/Archives/edgar/data/1838615/000162828026066398/alti-20261019.htm",
+      "status": "opened_original_outside_window",
+      "refs": [
+        "turn470search10",
+        "turn470search11",
+        "turn470search14",
+        "turn470search34",
+        "turn472view3"
+      ],
+      "short_factual_response": "SEC 8-K describes an agreement entered Oct 19 but is signed/filed Oct 20, after cutoff; opened filing confirms the distinction. No eligible publication in-window surfaced.",
+      "raw_errors": [],
+      "history": [
+        {
+          "receipt_status": "receipt_unavailable",
+          "prior_source_check": {
+            "ticker": "ALTI",
+            "tool": "mcp__codex_apps__search_service_web_run",
+            "query": "AlTi Global news October 16 2026",
+            "url": "https://www.sec.gov/Archives/edgar/data/1838615/000162828026066398/alti-20261019.htm",
+            "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
+            "refs": [],
+            "short_factual_response": "SEC 8-K surfaced for credit agreement dated Oct 19 but filed Oct 20, after cutoff; IR releases latest before window. Raw receipt/ref unavailable; no references reconstructed.",
+            "raw_error": null
+          }
+        }
+      ]
+    },
+    {
+      "ticker": "ARCB",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "ArcBest Corporation company news after:2026-10-15 before:2026-10-20",
+      "url": "https://6ix.com/news/arcbest-launches-new-capabilities-in-arcbest-view",
+      "status": "opened_original_outside_window",
+      "refs": [
+        "turn476search17",
+        "turn490view0",
+        "turn513view0",
+        "turn493view6"
+      ],
+      "short_factual_response": "Opened ArcBest-attributed Business Wire item dated Oct 13, before window; the issuer release list had no Oct 16–19 item.",
+      "raw_errors": [],
+      "history": [
         {
           "receipt_status": "receipt_unavailable",
           "prior_source_check": {
