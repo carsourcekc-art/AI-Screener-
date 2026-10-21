@@ -2,8 +2,8 @@
   "run_id": "39392576802",
   "shard_id": "news-repair-2",
   "model": "gpt-6-luna low",
-  "revision": "40 of 76 assigned rows checked; 20\u201339 cumulative appended after initial 0\u201319",
-  "checked_at_utc": "2026-10-21T04:32:43Z",
+  "revision": "60 of 76 assigned rows checked; rows 40–59 appended after cumulative 0–39; 2 eligible items verified",
+  "checked_at_utc": "2026-10-21T04:36:36Z",
   "attempts": [
     {
       "ticker": "ABCL",
@@ -68,7 +68,7 @@
       "sources_checked": [
         "https://6ix.com/news/arcbest-announces-third-quarter-2026-earnings-conference-call"
       ],
-      "reason": "Opened original company-issued wire item dated Oct 1 and recent news list item Oct 13; no Oct 16\u201319 eligible item surfaced."
+      "reason": "Opened original company-issued wire item dated Oct 1 and recent news list item Oct 13; no Oct 16–19 eligible item surfaced."
     },
     {
       "ticker": "ASTH",
@@ -146,7 +146,7 @@
       "sources_checked": [
         "https://www.sec.gov/Archives/edgar/data/1625414/000110465926116408/tm2627728d1_6k.htm"
       ],
-      "reason": "SEC 6-K dated Oct 16 consists of next-day disclosure returns dated Oct 12\u201316; issuer news archive newest substantive item Sep 24, so routine share transaction disclosure not counted as news."
+      "reason": "SEC 6-K dated Oct 16 consists of next-day disclosure returns dated Oct 12–16; issuer news archive newest substantive item Sep 24, so routine share transaction disclosure not counted as news."
     },
     {
       "ticker": "CHH",
@@ -524,18 +524,321 @@
         "https://www.kaziatx.com/media-center/news"
       ],
       "reason": "Issuer newsroom latest Sep 22; no eligible in-window item."
+    },
+    {
+      "ticker": "LGN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "Legence Corp company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investors.wearelegence.com/"
+      ],
+      "reason": "Issuer newsroom/archive surfaced Q2 results dated August 13; no eligible in-window item."
+    },
+    {
+      "ticker": "LTGO",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "Latigo Biotherapeutics company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investors.latigobio.com/news-releases/news-release-details/latigo-biotherapeutics-reports-second-quarter-2026-financial"
+      ],
+      "reason": "Issuer news archive and broad search surfaced September 3 Q2 update; no eligible in-window item."
+    },
+    {
+      "ticker": "M",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "Macy's Inc company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://www.macysinc.com/newsroom/default.aspx"
+      ],
+      "reason": "Issuer newsroom latest news showed no in-window release; surfaced Q2 results were dated September."
+    },
+    {
+      "ticker": "MCHB",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "Mechanics Bancorp news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://www.mechanicsbank.com/about-us/who-we-are/newsroom/",
+        "https://ir.mechanicsbank.com/news-events/news/news-details/2026/Mechanics-Bancorp-Announces-Date-of-Third-Quarter-2026-Earnings-Release-and-Conference-Call/default.aspx"
+      ],
+      "reason": "Official newsroom latest dated August 19; earnings date notice dated October 14, outside window."
+    },
+    {
+      "ticker": "MFP",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "Midera Food Processing Inc company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investors.midera.com/news-releases/news-release-details/midera-food-processing-reports-second-quarter-2026-results-0"
+      ],
+      "reason": "Issuer news archive surfaced August 13 Q2 report; no eligible in-window item."
+    },
+    {
+      "ticker": "MLYS",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "Mineralys Therapeutics company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://ir.mineralystx.com/news-events/press-releases/detail/122/mineralys-therapeutics-expands-its-board-of-directors-with",
+        "https://www.sec.gov/Archives/edgar/data/1933414/000193341426000125/mlys-20261016.htm"
+      ],
+      "reason": "Issuer GLOBE NEWSWIRE release dated Oct 19 confirms appointments of Kristine Peterson and Lonnel Coats; SEC 8-K confirms board action Oct 16, effective Oct 19."
+    },
+    {
+      "ticker": "NAC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "Nuveen California Quality Municipal Income Fund company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://www.nuveen.com/en-us/closed-end-funds/nac-nuveen-california-quality-municipal-income-fund"
+      ],
+      "reason": "Nuveen fund page and broad company/fund news search did not surface any in-window eligible company-specific item."
+    },
+    {
+      "ticker": "NFJ",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "AllianzGI NFJ Dividend Interest and Premium Strategy Fund news October 2026"
+      ],
+      "sources_checked": [
+        "https://investorshub.advfn.com/stock-market/NYSE/virtus-dividend-interest-NFJ/news"
+      ],
+      "reason": "Fund news search surfaced tender-offer items dated Oct 7 and earlier; no in-window item."
+    },
+    {
+      "ticker": "NPKI",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "NPK International Inc company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investors.npki.com/news/news-details/2026/NPK-Reports-Second-Quarter-2026-Results/default.aspx"
+      ],
+      "reason": "Issuer release archive and broader news search surfaced Q2 release and Sept appointment, not in window."
+    },
+    {
+      "ticker": "NVRI",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "Enviri Corporation news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://www.enviri.com/latest-news/"
+      ],
+      "reason": "Issuer latest-news archive shows latest releases Aug 11/Aug 10, no in-window item."
+    },
+    {
+      "ticker": "OIA",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "Invesco Municipal Income Opportunities Trust company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://www.invesco.com/us/en/financial-products/closed-end-funds.html"
+      ],
+      "reason": "Fund-specific broad search and Invesco CEF route did not surface eligible in-window item."
+    },
+    {
+      "ticker": "ORC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "Orchid Island Capital company news after:2026-10-15 before:2026-10-20",
+        "Orchid Island Capital October 16 2026 news OR release"
+      ],
+      "sources_checked": [
+        "https://www.orchidislandcapital.com/news"
+      ],
+      "reason": "Issuer archive lists latest Oct 14 release and preceding Oct 6 announcement; no in-window news."
+    },
+    {
+      "ticker": "PAGS",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "PagSeguro Digital Ltd company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investors.pagbank.com/"
+      ],
+      "reason": "Issuer investor-relations news surfaced latest Oct 7 release, outside window; no later item found."
+    },
+    {
+      "ticker": "PCN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "PIMCO Corporate & Income Strategy Fund news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://www.pimco.com/us/en/resources/cef-press-releases"
+      ],
+      "reason": "Official PIMCO CEF press-release archive latest displayed relevant items through Oct 1; none in window."
+    },
+    {
+      "ticker": "PFBC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "Preferred Bank company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://preferredbank.q4ir.com/investor-relations/default.aspx"
+      ],
+      "reason": "Issuer IR route and broad search surfaced Q3 earnings notice/release dated earlier than window; no eligible news."
+    },
+    {
+      "ticker": "PLBL",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "Polibeli Group Ltd news October 19 2026",
+        "Polibeli Group October 19 2026 Tencent Cloud filing date"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/2035697/000121390026110454/ea0308719-6k_polibeli.htm"
+      ],
+      "reason": "SEC 6-K announces Tencent Cloud resale, integration and distribution agreements; filed October 19 per filing-date search result, and body identifies NASDAQ: PLBL."
+    },
+    {
+      "ticker": "PRVA",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "Privia Health Group company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://priviahealth.gcs-web.com/news-and-events/news-releases"
+      ],
+      "reason": "Issuer release archive latest surfaced Oct 8 Q3 results-date notice; no news in window."
+    },
+    {
+      "ticker": "PURR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "Hyperliquid Strategies Inc news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://marketchameleon.com/Overview/PURR/PressReleases/"
+      ],
+      "reason": "Broad news and issuer-linked press releases surfaced FY results in August and filings in September; no in-window news."
+    },
+    {
+      "ticker": "QUBT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "Quantum Computing Inc company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://qci-us.com/news"
+      ],
+      "reason": "Issuer news page and second broad search route surfaced Dirac-3S announcement dated Oct 1, outside window; no eligible item."
+    },
+    {
+      "ticker": "RHLD",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "queries": [
+        "Resolute Holdings Management company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://resoluteholdings.com/"
+      ],
+      "reason": "Company news/author archive and broad query surfaced latest earlier-period items, no in-window company-specific news."
     }
   ],
-  "items": [],
+  "items": [
+    {
+      "ticker": "MLYS",
+      "field": "News Title",
+      "title": "Mineralys Therapeutics Expands its Board of Directors with the Appointments of Kristine Peterson and Lonnel Coats",
+      "reviewed": true,
+      "actual_reviewer": "gpt-6-luna low",
+      "source_kind": "issuer_wire",
+      "url": "https://ir.mineralystx.com/news-events/press-releases/detail/122/mineralys-therapeutics-expands-its-board-of-directors-with",
+      "issuer_evidence": "The issuer release identifies Mineralys Therapeutics, Inc. (Nasdaq: MLYS) and states that Kristine Peterson and Lonnel Coats were appointed to the board. SEC 8-K independently confirms the board action and effective date.",
+      "publication_evidence": "Issuer release dateline: Oct. 19, 2026 (GLOBE NEWSWIRE).",
+      "summary": "Mineralys announced appointments of Kristine Peterson and Lonnel Coats to its board; SEC filing records the board action on Oct. 16, effective Oct. 19.",
+      "date_precision": "date",
+      "published_date": "2026-10-19",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "refs": [
+        "turn400view0",
+        "turn400view1"
+      ]
+    },
+    {
+      "ticker": "PLBL",
+      "field": "News Title",
+      "title": "Polibeli Group Ltd Signs Tencent Cloud Resale Integration and Distribution Agreements to Support Enterprise AI Expansion",
+      "reviewed": true,
+      "actual_reviewer": "gpt-6-luna low",
+      "source_kind": "sec",
+      "url": "https://www.sec.gov/Archives/edgar/data/2035697/000121390026110454/ea0308719-6k_polibeli.htm",
+      "issuer_evidence": "SEC 6-K identifies Polibeli Group Ltd (NASDAQ: PLBL) and announces effective cooperation agreements covering Tencent Cloud service resale, product integration and distribution.",
+      "publication_evidence": "SEC filing-date search result records Form 6-K filed Oct. 19, 2026; filing body dated Oct. 19, 2026.",
+      "summary": "Polibeli said it executed agreements covering resale, integration and distribution of Tencent Cloud services, establishing a commercial framework for its enterprise AI plans.",
+      "date_precision": "date",
+      "published_date": "2026-10-19",
+      "checked_at_utc": "2026-10-21T04:36:36Z",
+      "refs": [
+        "turn400view2",
+        "turn402search31"
+      ]
+    }
+  ],
   "source_checks": [
     {
       "ticker": "ABCL",
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "ABCL news October 16 2026",
       "url": "https://investors.abcellera.com/news/2020/default.aspx",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Issuer archive latest dated Oct 8; no eligible item surfaced.",
+      "short_factual_response": "Issuer archive latest dated Oct 8; no eligible item surfaced. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -543,9 +846,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "ProFrac Holding Corp news October 16 2026",
       "url": "https://ir.pfholdingscorp.com/news-events/press-releases",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Issuer archive newest surfaced release Aug 6, before window.",
+      "short_factual_response": "Issuer archive newest surfaced release Aug 6, before window. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -553,9 +856,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "Aktis Oncology news October 16 2026",
       "url": "https://investors.aktisoncology.com/news-releases",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Issuer archive latest release Aug 13; no eligible in-window release surfaced.",
+      "short_factual_response": "Issuer archive latest release Aug 13; no eligible in-window release surfaced. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -563,9 +866,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "AlTi Global news October 16 2026",
       "url": "https://www.sec.gov/Archives/edgar/data/1838615/000162828026066398/alti-20261019.htm",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "SEC 8-K surfaced for credit agreement dated Oct 19 but filed Oct 20, after cutoff; IR releases latest before window.",
+      "short_factual_response": "SEC 8-K surfaced for credit agreement dated Oct 19 but filed Oct 20, after cutoff; IR releases latest before window. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -573,9 +876,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "ArcBest Corporation news October 16 2026",
       "url": "https://6ix.com/news/arcbest-announces-third-quarter-2026-earnings-conference-call",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Opened original company-issued wire item dated Oct 1 and recent news list item Oct 13; no Oct 16\u201319 eligible item surfaced.",
+      "short_factual_response": "Opened original company-issued wire item dated Oct 1 and recent news list item Oct 13; no Oct 16–19 eligible item surfaced. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -583,9 +886,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "Astrana Health Inc news October 16 2026",
       "url": "https://ir.astranahealth.com/",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Issuer IR archive latest dated Oct 9; no eligible window item.",
+      "short_factual_response": "Issuer IR archive latest dated Oct 9; no eligible window item. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -593,9 +896,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "Atlantic Union Bankshares news October 16 2026",
       "url": "https://investors.atlanticunionbank.com/news-events/press-releases",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Issuer archive latest results Oct 20 6:45am EDT, after cutoff; previous item Sep 29.",
+      "short_factual_response": "Issuer archive latest results Oct 20 6:45am EDT, after cutoff; previous item Sep 29. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -603,9 +906,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "Acuity Inc news October 16 2026",
       "url": "https://investors.acuityinc.com/news-releases?page=1",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Issuer release archive latest dated Sep 29, before window.",
+      "short_factual_response": "Issuer release archive latest dated Sep 29, before window. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -613,9 +916,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "Belden Inc company news October 16 2026",
       "url": "https://investor.belden.com/news/news-details/2026/Belden-to-Announce-Third-Quarter-2026-Results/default.aspx",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Opened issuer release dated Oct 15 without time; conservative date-only boundary cannot verify after 23:59:59 ET opening.",
+      "short_factual_response": "Opened issuer release dated Oct 15 without time; conservative date-only boundary cannot verify after 23:59:59 ET opening. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -623,9 +926,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "Bilibili Inc company news October 16 2026",
       "url": "https://www.sec.gov/Archives/edgar/data/1723690/000119312526401540/d172127dex992.htm",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Opened SEC exhibit: EGM circular publication Sep 25; no in-window item surfaced.",
+      "short_factual_response": "Opened SEC exhibit: EGM circular publication Sep 25; no in-window item surfaced. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -633,9 +936,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "Baozun Inc company news October 16 2026",
       "url": "https://www.sec.gov/Archives/edgar/data/1625414/000110465926116408/tm2627728d1_6k.htm",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "SEC 6-K dated Oct 16 consists of next-day disclosure returns dated Oct 12\u201316; issuer news archive newest substantive item Sep 24, so routine share transaction disclosure not counted as news.",
+      "short_factual_response": "SEC 6-K dated Oct 16 consists of next-day disclosure returns dated Oct 12–16; issuer news archive newest substantive item Sep 24, so routine share transaction disclosure not counted as news. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -643,9 +946,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "Choice Hotels International news October 16 2026",
       "url": "https://media.choicehotels.com/press-releases",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Issuer press-release archive latest Oct 7 earnings notice; other visible releases Oct 5 and earlier.",
+      "short_factual_response": "Issuer press-release archive latest Oct 7 earnings notice; other visible releases Oct 5 and earlier. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -653,9 +956,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "Clover Health Investments news October 16 2026",
       "url": "https://cloverhealth.gcs-web.com/news-and-events/financial-releases/",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Issuer financial release archive latest Oct 8; no eligible in-window release.",
+      "short_factual_response": "Issuer financial release archive latest Oct 8; no eligible in-window release. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -663,9 +966,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "PC Connection Inc news October 16 2026",
       "url": "https://pcconnectioninc.gcs-web.com/news-and-events/press-releases",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Issuer press releases latest Oct 14; no eligible in-window item.",
+      "short_factual_response": "Issuer press releases latest Oct 14; no eligible in-window item. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -673,9 +976,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "Corvus Pharmaceuticals news October 16 2026",
       "url": "https://corvuspharma.gcs-web.com/press-releases",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Issuer archive latest Sep 30 clinical-trial announcement; no eligible window item.",
+      "short_factual_response": "Issuer archive latest Sep 30 clinical-trial announcement; no eligible window item. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -683,9 +986,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "CVB Financial Corporation news October 16 2026",
       "url": "https://money.tmx.com/en/quote/CVBF:US/news",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Search lead was aggregator only; issuer/IR search did not surface in-window announcement, no qualifying primary item opened.",
+      "short_factual_response": "Search lead was aggregator only; issuer/IR search did not surface in-window announcement, no qualifying primary item opened. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -693,9 +996,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "Endava plc news October 16 2026",
       "url": "https://investors.endava.com/news-events",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Search found Oct 16 law-firm class-action solicitation, not independent original reporting or issuer news; issuer archive latest Sep 21.",
+      "short_factual_response": "Search found Oct 16 law-firm class-action solicitation, not independent original reporting or issuer news; issuer archive latest Sep 21. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -703,9 +1006,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "Dreyfus High Yield Strategies Fund news October 16 2026",
       "url": "https://www.dividend.com/funds/xdhfx-dreyfus-high-yield-strategies/",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Closed-end fund; search yielded fund/market pages and no issuer news item in the window.",
+      "short_factual_response": "Closed-end fund; search yielded fund/market pages and no issuer news item in the window. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -713,9 +1016,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "DPC Holdings PLC news October 16 2026",
       "url": "https://6ix.com/stock/nyse-dpc/dpc-holdings-plc",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Issuer/market news lead dated Oct 12, before window; no in-window item surfaced.",
+      "short_factual_response": "Issuer/market news lead dated Oct 12, before window; no in-window item surfaced. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -723,9 +1026,9 @@
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "Ennis Inc news October 16 2026",
       "url": "https://www.ennis.com/press-releases/",
-      "status": "opened; no eligible in-window company-news item verified",
+      "status": "receipt_unavailable; original tool refs not retained in saved checkpoint",
       "refs": [],
-      "short_factual_response": "Issuer archive latest results release dated Sep 21; no eligible window item.",
+      "short_factual_response": "Issuer archive latest results release dated Sep 21; no eligible window item. Raw receipt/ref unavailable; no references reconstructed.",
       "raw_error": null
     },
     {
@@ -987,6 +1290,277 @@
         "turn284view2"
       ],
       "short_factual_response": "Issuer newsroom latest Sep 22; no eligible in-window item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "LGN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Legence Corp company news after:2026-10-15 before:2026-10-20",
+      "url": "https://investors.wearelegence.com/",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn387search5",
+        "turn387search9",
+        "turn387search11",
+        "turn387search12"
+      ],
+      "short_factual_response": "Issuer newsroom/archive surfaced Q2 results dated August 13; no eligible in-window item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "LTGO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Latigo Biotherapeutics company news after:2026-10-15 before:2026-10-20",
+      "url": "https://investors.latigobio.com/news-releases/news-release-details/latigo-biotherapeutics-reports-second-quarter-2026-financial",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn393search11",
+        "turn393search13"
+      ],
+      "short_factual_response": "Issuer news archive and broad search surfaced September 3 Q2 update; no eligible in-window item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "M",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Macy's Inc company news after:2026-10-15 before:2026-10-20",
+      "url": "https://www.macysinc.com/newsroom/default.aspx",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn393search1",
+        "turn393search10"
+      ],
+      "short_factual_response": "Issuer newsroom latest news showed no in-window release; surfaced Q2 results were dated September.",
+      "raw_error": null
+    },
+    {
+      "ticker": "MCHB",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Mechanics Bancorp news after:2026-10-15 before:2026-10-20",
+      "url": "https://www.mechanicsbank.com/about-us/who-we-are/newsroom/",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn393search0",
+        "turn393search29",
+        "turn400view7"
+      ],
+      "short_factual_response": "Official newsroom latest dated August 19; earnings date notice dated October 14, outside window.",
+      "raw_error": null
+    },
+    {
+      "ticker": "MFP",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Midera Food Processing Inc company news after:2026-10-15 before:2026-10-20",
+      "url": "https://investors.midera.com/news-releases/news-release-details/midera-food-processing-reports-second-quarter-2026-results-0",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn393search2",
+        "turn393search19"
+      ],
+      "short_factual_response": "Issuer news archive surfaced August 13 Q2 report; no eligible in-window item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "MLYS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Mineralys Therapeutics company news after:2026-10-15 before:2026-10-20",
+      "url": "https://ir.mineralystx.com/news-events/press-releases/detail/122/mineralys-therapeutics-expands-its-board-of-directors-with",
+      "status": "opened; verified eligible in-window item",
+      "refs": [
+        "turn394search6",
+        "turn394search8",
+        "turn400view0",
+        "turn400view1"
+      ],
+      "short_factual_response": "Issuer GLOBE NEWSWIRE release dated Oct 19 confirms appointments of Kristine Peterson and Lonnel Coats; SEC 8-K confirms board action Oct 16, effective Oct 19.",
+      "raw_error": null
+    },
+    {
+      "ticker": "NAC",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Nuveen California Quality Municipal Income Fund company news after:2026-10-15 before:2026-10-20",
+      "url": "https://www.nuveen.com/en-us/closed-end-funds/nac-nuveen-california-quality-municipal-income-fund",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn394search17",
+        "turn394search34"
+      ],
+      "short_factual_response": "Nuveen fund page and broad company/fund news search did not surface any in-window eligible company-specific item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "NFJ",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "AllianzGI NFJ Dividend Interest and Premium Strategy Fund news October 2026",
+      "url": "https://investorshub.advfn.com/stock-market/NYSE/virtus-dividend-interest-NFJ/news",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn394search38",
+        "turn394search40"
+      ],
+      "short_factual_response": "Fund news search surfaced tender-offer items dated Oct 7 and earlier; no in-window item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "NPKI",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "NPK International Inc company news after:2026-10-15 before:2026-10-20",
+      "url": "https://investors.npki.com/news/news-details/2026/NPK-Reports-Second-Quarter-2026-Results/default.aspx",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn394search11",
+        "turn394search21"
+      ],
+      "short_factual_response": "Issuer release archive and broader news search surfaced Q2 release and Sept appointment, not in window.",
+      "raw_error": null
+    },
+    {
+      "ticker": "NVRI",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Enviri Corporation news after:2026-10-15 before:2026-10-20",
+      "url": "https://www.enviri.com/latest-news/",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn395search0",
+        "turn400view5"
+      ],
+      "short_factual_response": "Issuer latest-news archive shows latest releases Aug 11/Aug 10, no in-window item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "OIA",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Invesco Municipal Income Opportunities Trust company news after:2026-10-15 before:2026-10-20",
+      "url": "https://www.invesco.com/us/en/financial-products/closed-end-funds.html",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn395search22"
+      ],
+      "short_factual_response": "Fund-specific broad search and Invesco CEF route did not surface eligible in-window item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "ORC",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Orchid Island Capital company news after:2026-10-15 before:2026-10-20 | Orchid Island Capital October 16 2026 news OR release",
+      "url": "https://www.orchidislandcapital.com/news",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn387search4",
+        "turn387search8",
+        "turn387search22",
+        "turn400view4"
+      ],
+      "short_factual_response": "Issuer archive lists latest Oct 14 release and preceding Oct 6 announcement; no in-window news.",
+      "raw_error": null
+    },
+    {
+      "ticker": "PAGS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "PagSeguro Digital Ltd company news after:2026-10-15 before:2026-10-20",
+      "url": "https://investors.pagbank.com/",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn395search19",
+        "turn395search20"
+      ],
+      "short_factual_response": "Issuer investor-relations news surfaced latest Oct 7 release, outside window; no later item found.",
+      "raw_error": null
+    },
+    {
+      "ticker": "PCN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "PIMCO Corporate & Income Strategy Fund news after:2026-10-15 before:2026-10-20",
+      "url": "https://www.pimco.com/us/en/resources/cef-press-releases",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn399search8",
+        "turn400view3",
+        "turn399search32"
+      ],
+      "short_factual_response": "Official PIMCO CEF press-release archive latest displayed relevant items through Oct 1; none in window.",
+      "raw_error": null
+    },
+    {
+      "ticker": "PFBC",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Preferred Bank company news after:2026-10-15 before:2026-10-20",
+      "url": "https://preferredbank.q4ir.com/investor-relations/default.aspx",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn399search5",
+        "turn399search12",
+        "turn399search28"
+      ],
+      "short_factual_response": "Issuer IR route and broad search surfaced Q3 earnings notice/release dated earlier than window; no eligible news.",
+      "raw_error": null
+    },
+    {
+      "ticker": "PLBL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Polibeli Group Ltd news October 19 2026 | Polibeli Group October 19 2026 Tencent Cloud filing date",
+      "url": "https://www.sec.gov/Archives/edgar/data/2035697/000121390026110454/ea0308719-6k_polibeli.htm",
+      "status": "opened; verified eligible in-window item",
+      "refs": [
+        "turn387search0",
+        "turn399search25",
+        "turn400view2",
+        "turn402search31"
+      ],
+      "short_factual_response": "SEC 6-K announces Tencent Cloud resale, integration and distribution agreements; filed October 19 per filing-date search result, and body identifies NASDAQ: PLBL.",
+      "raw_error": null
+    },
+    {
+      "ticker": "PRVA",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Privia Health Group company news after:2026-10-15 before:2026-10-20",
+      "url": "https://priviahealth.gcs-web.com/news-and-events/news-releases",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn399search1",
+        "turn399search18"
+      ],
+      "short_factual_response": "Issuer release archive latest surfaced Oct 8 Q3 results-date notice; no news in window.",
+      "raw_error": null
+    },
+    {
+      "ticker": "PURR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Hyperliquid Strategies Inc news after:2026-10-15 before:2026-10-20",
+      "url": "https://marketchameleon.com/Overview/PURR/PressReleases/",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn402search6",
+        "turn402search15"
+      ],
+      "short_factual_response": "Broad news and issuer-linked press releases surfaced FY results in August and filings in September; no in-window news.",
+      "raw_error": null
+    },
+    {
+      "ticker": "QUBT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Quantum Computing Inc company news after:2026-10-15 before:2026-10-20",
+      "url": "https://qci-us.com/news",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn402search0",
+        "turn387search39",
+        "turn387search30"
+      ],
+      "short_factual_response": "Issuer news page and second broad search route surfaced Dirac-3S announcement dated Oct 1, outside window; no eligible item.",
+      "raw_error": null
+    },
+    {
+      "ticker": "RHLD",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Resolute Holdings Management company news after:2026-10-15 before:2026-10-20",
+      "url": "https://resoluteholdings.com/",
+      "status": "opened; no eligible in-window company-news item verified",
+      "refs": [
+        "turn402search3",
+        "turn402search32"
+      ],
+      "short_factual_response": "Company news/author archive and broad query surfaced latest earlier-period items, no in-window company-specific news.",
       "raw_error": null
     }
   ]
