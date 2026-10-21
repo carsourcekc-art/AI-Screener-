@@ -1,0 +1,23 @@
+{
+  "run_id": "39392576802",
+  "recorded_at_utc": "2026-10-21T04:42:49.314Z",
+  "tool_name": "mcp__codex_apps__alpha_vantage_news_sentiment",
+  "request": {
+    "tickers": "ACI",
+    "time_from": "20261015T0000",
+    "time_to": "20261020T2359",
+    "limit": 10,
+    "sort": "LATEST",
+    "return_full_data": true
+  },
+  "response": {
+    "error": {
+      "type": "rate_limit",
+      "message": "Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly unlock all premium endpoints",
+      "detail": "Alpha Vantage rate limit reached. Wait and retry, or use a premium API key for higher limits."
+    }
+  },
+  "interpretation": "Endpoint returned a rate_limit error whose message requires premium access. No articles returned or imported. Stop this plugin route for this run; public-web work continues.",
+  "actual_calls": 1,
+  "useful_additions": 0
+}
