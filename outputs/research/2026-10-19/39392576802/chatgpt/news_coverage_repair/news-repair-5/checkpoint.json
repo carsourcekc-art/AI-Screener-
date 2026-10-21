@@ -2,8 +2,8 @@
   "run_id": "39392576802",
   "shard_id": "news-repair-5",
   "model": "gpt-6-luna low",
-  "revision": 6,
-  "checked_at_utc": "2026-10-21T04:45:05.744Z",
+  "revision": 7,
+  "checked_at_utc": "2026-10-21T04:46:50.843Z",
   "attempts": [
     {
       "ticker": "ABM",
@@ -831,6 +831,215 @@
         "https://rdw.com/newsroom/redwire-secures-additional-orders-to-deliver-stalker-uas-to-u-s-national-guard-for-the-armys-next-generation-drone-operators/"
       ],
       "reason": "Official Redwire Stalker UAS release dated Oct. 15 is outside the window; company page shows date-only, while a secondary distribution result reports 7:00 a.m. EDT, well before 11:59:59 p.m. ET window start."
+    },
+    {
+      "ticker": "RWAY",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:46:50.843Z",
+      "actualqueries": [
+        "Runway Growth Finance RWAY company news October 16 2026",
+        "Runway Growth Finance RWAY company news October 17 2026"
+      ],
+      "sources_checked": [
+        "https://runwaygrowthfinance.gcs-web.com/news-releases/news-release-details/runway-growth-finance-corp-provides-third-quarter-2026-portfolio"
+      ],
+      "reason": "Issuer archive / original release checked; latest result was Oct 13, 2026, outside window."
+    },
+    {
+      "ticker": "SAIA",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:46:50.843Z",
+      "actualqueries": [
+        "Saia Inc SAIA company news October 16 2026 press release",
+        "Saia Inc news October 17 2026 Saia company"
+      ],
+      "sources_checked": [
+        "https://saia.gcs-web.com/news-releases"
+      ],
+      "reason": "Issuer archive checked; latest item listed Oct 13, 2026, outside window."
+    },
+    {
+      "ticker": "SLS",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:46:50.843Z",
+      "actualqueries": [
+        "SELLAS Life Sciences SLS company news October 16 2026",
+        "SELLAS Life Sciences Group SLS news October 17 2026"
+      ],
+      "sources_checked": [
+        "https://ir.sellaslifesciences.com/news/"
+      ],
+      "reason": "Issuer news archive opened but entries did not render; searches found only older March releases and no in-window result."
+    },
+    {
+      "ticker": "STDN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:46:50.843Z",
+      "actualqueries": [
+        "Standard Nuclear STDN company news October 16 2026",
+        "Standard Nuclear STDN news October 17 2026"
+      ],
+      "sources_checked": [
+        "https://ir.standardnuclear.com/news-events/press-releases"
+      ],
+      "reason": "Issuer archive opened; latest visible release was Aug 27, 2026, outside window."
+    },
+    {
+      "ticker": "TATT",
+      "field": "News Title",
+      "outcome": "source_error",
+      "checked_at_utc": "2026-10-21T04:46:50.843Z",
+      "actualqueries": [
+        "TAT Technologies TATT news October 16 2026 company",
+        "TAT Technologies Ltd October 16 17 18 19 2026 news"
+      ],
+      "sources_checked": [
+        "https://tat-technologies.com/investors/investors-news/"
+      ],
+      "reason": "Issuer newsroom page returned HTTP 403; search/archive results exposed no in-window candidate, so original-source verification unavailable."
+    },
+    {
+      "ticker": "THG",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:46:50.843Z",
+      "actualqueries": [
+        "The Hanover Insurance Group NYSE THG October 16 17 18 19 2026 news",
+        "Hanover Insurance THG news October 16 2026 company"
+      ],
+      "sources_checked": [
+        "https://www.prnewswire.com/news/the-hanover-insurance-group,-inc./"
+      ],
+      "reason": "Company press distribution archive opened; latest releases dated Sep 28 and Sep 23, outside window."
+    },
+    {
+      "ticker": "TNET",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:46:50.843Z",
+      "actualqueries": [
+        "TriNet Group Inc TNET company news October 16 2026",
+        "Runway Growth Finance RWAY October 17 2026 news"
+      ],
+      "sources_checked": [
+        "https://investor.trinet.com/news/news-details/2026/TriNet-to-Report-Third-Quarter-2026-Financial-Results-on-October-29/default.aspx"
+      ],
+      "reason": "Issuer earnings announcement is dated Oct 15, 2026 at 5:00 p.m. ET, before window start; other latest issuer news Oct 13."
+    },
+    {
+      "ticker": "TR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:46:50.843Z",
+      "actualqueries": [
+        "Tootsie Roll Industries TR news October 16 2026 company",
+        "Tootsie Roll Industries October 16 17 18 19 2026 news"
+      ],
+      "sources_checked": [
+        "https://www.marketbeat.com/stocks/NYSE/TR/"
+      ],
+      "reason": "Bounded issuer/company news searches surfaced Oct 12 and earlier; opened discovery archive for corroboration; no relevant in-window company news identified."
+    },
+    {
+      "ticker": "TWFG",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:46:50.843Z",
+      "actualqueries": [
+        "TWFG Inc TWFG company news October 16 2026",
+        "TWFG Inc October 16 17 18 19 2026 news press"
+      ],
+      "sources_checked": [
+        "https://investors.twfg.com/"
+      ],
+      "reason": "Issuer IR page opened; latest news Aug 13, 2026."
+    },
+    {
+      "ticker": "UFPT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:46:50.843Z",
+      "actualqueries": [
+        "UFP Technologies UFPT company news October 16 2026",
+        "UFP Technologies UFPT news October 16 2026 press release"
+      ],
+      "sources_checked": [
+        "https://ufpt.com/news/"
+      ],
+      "reason": "Issuer archive opened; visible news items are earlier than window."
+    },
+    {
+      "ticker": "VFS",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:46:50.843Z",
+      "actualqueries": [
+        "VinFast VFS company news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://vinfastauto.us/investor-relations/news/vinfast-reports-unaudited-second-quarter-2026-financial-results"
+      ],
+      "reason": "Original issuer release identifies VinFast Auto Ltd. (Nasdaq: VFS), dated Oct 19, 2026, announcing unaudited second-quarter 2026 financial results."
+    },
+    {
+      "ticker": "VITL",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:46:50.843Z",
+      "actualqueries": [
+        "Vital Farms VITL company news October 16 2026",
+        "VITL Vital Farms October 17 2026 news"
+      ],
+      "sources_checked": [
+        "https://investors.vitalfarms.com/news/"
+      ],
+      "reason": "Issuer archive listing shows Oct 14 release as latest, outside window; additional query route did not reveal later company news."
+    },
+    {
+      "ticker": "VSEC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:46:50.843Z",
+      "actualqueries": [
+        "VSE Corporation VSEC company news October 16 2026",
+        "VSEC VSE Corporation October 17 2026 news"
+      ],
+      "sources_checked": [
+        "https://ir.vsecorp.com/news/press-releases"
+      ],
+      "reason": "Issuer archive opened; Oct 13 latest release, followed by Sep and earlier items."
+    },
+    {
+      "ticker": "WEX",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:46:50.843Z",
+      "actualqueries": [
+        "WEX Inc WEX company news October 16 2026",
+        "WEX Inc October 17 2026 news"
+      ],
+      "sources_checked": [
+        "https://ir.wexinc.com/news/default.aspx"
+      ],
+      "reason": "Issuer archive and second query found Oct 14 results-date announcement as latest, outside window."
+    },
+    {
+      "ticker": "WW",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:46:50.843Z",
+      "actualqueries": [
+        "WW International WW company news October 16 2026",
+        "WW International Weight Watchers October 17 2026 news"
+      ],
+      "sources_checked": [
+        "https://markets.financialcontent.com/wss/quote/news?ChannelType=PRESSRELEASES&Symbol=nq:ww"
+      ],
+      "reason": "Issuer/press-release archives show latest company items before window; opened archive returned April items and no in-window item."
     }
   ],
   "source_checks": [
@@ -2308,6 +2517,381 @@
         "turn515view1"
       ],
       "short_factual_response": "Official page lists 2026 press releases through July 31; no in-window item."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Runway Growth Finance RWAY company news October 16 2026",
+      "status": "searchresults",
+      "short_factual_response": "Official issuer release result was dated Oct 13, outside window.",
+      "refs": [
+        "turn518search5"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Runway Growth Finance RWAY company news October 17 2026",
+      "status": "searchresults",
+      "short_factual_response": "Issuer archive alternate route also shows Oct 13 latest release.",
+      "refs": [
+        "turn528search4"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Saia Inc SAIA company news October 16 2026 press release",
+      "status": "searchresults",
+      "short_factual_response": "Issuer release archive results list Oct 13 then Sep 30; no Oct 16–19 release.",
+      "refs": [
+        "turn518search7"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Saia Inc news October 17 2026 Saia company",
+      "status": "searchresults",
+      "short_factual_response": "Alternate issuer archive route lists Sep 29 latest result, no in-window release.",
+      "refs": [
+        "turn527search1"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "SELLAS Life Sciences SLS company news October 16 2026",
+      "status": "searchresults",
+      "short_factual_response": "Issuer News search result is from March; no in-window result surfaced.",
+      "refs": [
+        "turn518search6"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "SELLAS Life Sciences Group SLS news October 17 2026",
+      "status": "searchresults",
+      "short_factual_response": "Issuer news archive alternate query surfaces March 2026 results, not in-window.",
+      "refs": [
+        "turn527search3"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Standard Nuclear STDN company news October 16 2026",
+      "status": "searchresults",
+      "short_factual_response": "Issuer press release search result lists Aug 2026 items; no in-window item surfaced.",
+      "refs": [
+        "turn518search1"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Standard Nuclear STDN news October 17 2026",
+      "status": "searchresults",
+      "short_factual_response": "Second issuer release archive query also surfaces Aug results, not in-window.",
+      "refs": [
+        "turn527search2"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "TAT Technologies TATT news October 16 2026 company",
+      "status": "searchresults",
+      "short_factual_response": "Issuer newsroom result surfaced older items; attempted original page open returned 403.",
+      "refs": [
+        "turn521search26"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "TAT Technologies Ltd October 16 17 18 19 2026 news",
+      "status": "searchresults",
+      "short_factual_response": "Second issuer archive result surfaced 2024 and earlier items; no in-window news found.",
+      "refs": [
+        "turn527search34"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "The Hanover Insurance Group NYSE THG October 16 17 18 19 2026 news",
+      "status": "searchresults",
+      "short_factual_response": "PR Newswire page lists latest issuer release Sep 28, outside window.",
+      "refs": [
+        "turn525search16"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Hanover Insurance THG news October 16 2026 company",
+      "status": "searchresults",
+      "short_factual_response": "Company PR distribution route also lists Sep 23 / Sep 28 as latest releases, outside window.",
+      "refs": [
+        "turn521search25"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Tootsie Roll Industries TR news October 16 2026 company",
+      "status": "searchresults",
+      "short_factual_response": "Discovery aggregation shows headlines through Oct 12 only; no in-window item.",
+      "refs": [
+        "turn521search18"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Tootsie Roll Industries October 16 17 18 19 2026 news",
+      "status": "searchresults",
+      "short_factual_response": "Second press/news aggregation query surfaced October 1 and earlier items, no in-window company news.",
+      "refs": [
+        "turn528search25"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "TWFG Inc TWFG company news October 16 2026",
+      "status": "searchresults",
+      "short_factual_response": "Official TWFG archive results show August 2026 and earlier items, no in-window release.",
+      "refs": [
+        "turn522search8"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "TWFG Inc October 16 17 18 19 2026 news press",
+      "status": "searchresults",
+      "short_factual_response": "Second issuer archive route surfaces August releases, outside window.",
+      "refs": [
+        "turn525search10"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "UFP Technologies UFPT company news October 16 2026",
+      "status": "searchresults",
+      "short_factual_response": "Issuer news archive search result surfaced older 2026 events; none in window.",
+      "refs": [
+        "turn522search3"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "UFP Technologies UFPT news October 16 2026 press release",
+      "status": "searchresults",
+      "short_factual_response": "Alternate issuer news archive result shows Q2 release and prior events; no in-window item.",
+      "refs": [
+        "turn524search3"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "VinFast VFS company news October 16 2026",
+      "status": "searchresults",
+      "short_factual_response": "Issuer search result identifies Oct 19 Q2 results release, in window.",
+      "refs": [
+        "turn522search7"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Vital Farms VITL company news October 16 2026",
+      "status": "searchresults",
+      "short_factual_response": "Issuer news results show Oct 14 as latest release, outside window.",
+      "refs": [
+        "turn522search0"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "VSE Corporation VSEC company news October 16 2026",
+      "status": "searchresults",
+      "short_factual_response": "Issuer archive result lists Oct 13 latest release, outside window.",
+      "refs": [
+        "turn524search0"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "VSEC VSE Corporation October 17 2026 news",
+      "status": "searchresults",
+      "short_factual_response": "Second issuer archive route likewise lists Oct 13 latest release.",
+      "refs": [
+        "turn529search0"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "WEX Inc WEX company news October 16 2026",
+      "status": "searchresults",
+      "short_factual_response": "Issuer News results identify Oct 14 upcoming results notice, outside window.",
+      "refs": [
+        "turn524search1"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "WEX Inc October 17 2026 news",
+      "status": "searchresults",
+      "short_factual_response": "Alternate issuer route has same October 14 latest relevant item, outside window.",
+      "refs": [
+        "turn529search2"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "WW International WW company news October 16 2026",
+      "status": "searchresults",
+      "short_factual_response": "News archive results only show earlier releases; no Oct 16–19 company release identified.",
+      "refs": [
+        "turn524search12"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "WW International Weight Watchers October 17 2026 news",
+      "status": "searchresults",
+      "short_factual_response": "Second newswire archive query surfaced historical issuer releases, none in window.",
+      "refs": [
+        "turn529search27"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "open https://runwaygrowthfinance.gcs-web.com/news-releases/news-release-details/runway-growth-finance-corp-provides-third-quarter-2026-portfolio",
+      "status": "pageopened",
+      "short_factual_response": "Opened original issuer release. Dated October 13, 2026; outside window.",
+      "url": "https://runwaygrowthfinance.gcs-web.com/news-releases/news-release-details/runway-growth-finance-corp-provides-third-quarter-2026-portfolio",
+      "refs": [
+        "turn519view0"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "open https://saia.gcs-web.com/news-releases",
+      "status": "pageopened",
+      "short_factual_response": "Opened issuer release archive. Listed latest release Oct 13, with Sep dates below.",
+      "url": "https://saia.gcs-web.com/news-releases",
+      "refs": [
+        "turn519view1"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "open https://ir.sellaslifesciences.com/news/",
+      "status": "pageopened",
+      "short_factual_response": "Opened issuer news archive; page content does not render archive items, while search result surfaced March items.",
+      "url": "https://ir.sellaslifesciences.com/news/",
+      "refs": [
+        "turn519view2"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "open https://ir.standardnuclear.com/news-events/press-releases",
+      "status": "pageopened",
+      "short_factual_response": "Opened issuer archive; latest visible release Aug 27, 2026.",
+      "url": "https://ir.standardnuclear.com/news-events/press-releases",
+      "refs": [
+        "turn519view3"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "open https://vinfastauto.us/investor-relations/news/vinfast-reports-unaudited-second-quarter-2026-financial-results",
+      "status": "pageopened",
+      "short_factual_response": "Original issuer release says VinFast (Nasdaq: VFS), October 19, 2026, reports unaudited Q2 results.",
+      "url": "https://vinfastauto.us/investor-relations/news/vinfast-reports-unaudited-second-quarter-2026-financial-results",
+      "refs": [
+        "turn526view0"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "open https://investors.vitalfarms.com/news/",
+      "status": "pageopened",
+      "short_factual_response": "Opened issuer archive; search listing previously surfaced latest October 14 release, outside window.",
+      "url": "https://investors.vitalfarms.com/news/",
+      "refs": [
+        "turn526view1"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "open https://ufpt.com/news/",
+      "status": "pageopened",
+      "short_factual_response": "Opened issuer news archive; visible headlines include Q2 results, older events, and current investor conference item, none dated in window.",
+      "url": "https://ufpt.com/news/",
+      "refs": [
+        "turn526view2"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "open https://investors.twfg.com/",
+      "status": "pageopened",
+      "short_factual_response": "Opened issuer IR homepage; latest news dates Aug 13, Aug 5, and Aug 4.",
+      "url": "https://investors.twfg.com/",
+      "refs": [
+        "turn526view3"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "open https://ir.vsecorp.com/news/press-releases",
+      "status": "pageopened",
+      "short_factual_response": "Opened issuer releases; latest release Oct 13, subsequent visible items September and earlier.",
+      "url": "https://ir.vsecorp.com/news/press-releases",
+      "refs": [
+        "turn526view4"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "open https://ir.wexinc.com/news/default.aspx",
+      "status": "pageopened",
+      "short_factual_response": "Opened issuer news page, annual archive control did not expose entries; search result found Oct 14 latest.",
+      "url": "https://ir.wexinc.com/news/default.aspx",
+      "refs": [
+        "turn526view5"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "open https://markets.financialcontent.com/wss/quote/news?ChannelType=PRESSRELEASES&Symbol=nq:ww",
+      "status": "pageopened",
+      "short_factual_response": "Opened WW press release aggregation; visible items dated April 2026, older than window.",
+      "url": "https://markets.financialcontent.com/wss/quote/news?ChannelType=PRESSRELEASES&Symbol=nq:ww",
+      "refs": [
+        "turn526view6"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "open https://www.prnewswire.com/news/the-hanover-insurance-group,-inc./",
+      "status": "pageopened",
+      "short_factual_response": "Opened company PR Newswire archive; latest dated Sep 28, 2026.",
+      "url": "https://www.prnewswire.com/news/the-hanover-insurance-group,-inc./",
+      "refs": [
+        "turn526view8"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "open https://www.marketbeat.com/stocks/NYSE/TR/",
+      "status": "pageopened",
+      "short_factual_response": "Opened discovery aggregation page; visible company-related headlines dated Oct 12 and earlier.",
+      "url": "https://www.marketbeat.com/stocks/NYSE/TR/",
+      "refs": [
+        "turn526view10"
+      ]
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "open https://tat-technologies.com/investors/investors-news/",
+      "status": "blocked",
+      "short_factual_response": "Original issuer newsroom page fetch failed with HTTP 403; separate PR Newswire/search archive route surfaced no in-window release.",
+      "url": "https://tat-technologies.com/investors/investors-news/",
+      "refs": [
+        "turn526view9"
+      ],
+      "raw_error": "403 Forbidden"
     }
   ],
   "items": [
@@ -2349,6 +2933,19 @@
       "checked_at_utc": "2026-10-21T04:38:08.100Z",
       "reviewed": true,
       "reviewed_by": "This gpt-6-luna low research pass, verified against the original issuer newsroom release."
+    },
+    {
+      "ticker": "VFS",
+      "kind": "news",
+      "url": "https://vinfastauto.us/investor-relations/news/vinfast-reports-unaudited-second-quarter-2026-financial-results",
+      "source_kind": "issuer",
+      "issuer_evidence": "Original VinFast investor-relations page identifies VinFast Auto Ltd. and Nasdaq: VFS (turn526view0, line 11).",
+      "publication_evidence": "Original issuer release is dated October 19, 2026 (turn526view0, lines 7–11), within the requested window.",
+      "summary": "VinFast announced unaudited second-quarter 2026 financial results; the company reported an 85.5% year-over-year increase in revenue.",
+      "published_date": "2026-10-19",
+      "checked_at_utc": "2026-10-21T04:46:50.843Z",
+      "reviewed": true,
+      "reviewed_by": "This gpt-6-luna low research pass, verified against original VinFast issuer release."
     }
   ],
   "additional_items": []
