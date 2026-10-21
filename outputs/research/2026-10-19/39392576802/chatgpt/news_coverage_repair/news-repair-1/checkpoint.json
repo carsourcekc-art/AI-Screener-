@@ -3,7 +3,7 @@
   "shard_id": "news-repair-1",
   "model": "gpt-6-luna low",
   "revision": 1,
-  "checked_at_utc": "2026-10-21T04:30:15Z",
+  "checked_at_utc": "2026-10-21T04:33:18Z",
   "attempts": [
     {
       "ticker": "ABVX",
@@ -286,6 +286,254 @@
         "https://ir.dycomind.com/news"
       ],
       "reason": "Issuer news archive and press-feed results show Aug 26 Q2 results and earlier; no in-window item surfaced."
+    },
+    {
+      "ticker": "EFOR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"Everforth, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"Everforth, Inc.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Issuer archive’s latest dated release was Oct 14; no later company-specific result surfaced in two broad searches."
+    },
+    {
+      "ticker": "ELMT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"The Elmet Group Co.\" news after:2026-10-15 before:2026-10-20",
+        "\"The Elmet Group Co.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Issuer materials/searches surfaced no qualifying in-window company news; an Oct 19 transcript lead was not an original company announcement."
+    },
+    {
+      "ticker": "ENVA",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"Enova International, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"Enova International, Inc.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1529864/000119312526424282/enva-20261016.htm"
+      ],
+      "reason": "SEC Form 8-K filed Oct 16 confirms Enova and Grasshopper mutually terminated their merger agreement; Enova paid $4 million."
+    },
+    {
+      "ticker": "EVTC",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"Evertec, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"Evertec, Inc.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://ir.evertecinc.com/news/news-details/2026/EVERTEC-to-Announce-Third-Quarter-2026-Financial-Results-on-November-3-2026/default.aspx"
+      ],
+      "reason": "Issuer release dated Oct 19 announced Q3 results will be reported Nov 3 after market close, with a 4:30 p.m. ET call/webcast."
+    },
+    {
+      "ticker": "FCEL",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"FuelCell Energy, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"FuelCell Energy, Inc.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Latest issuer releases found were dated Oct 12 or earlier; no in-window company news surfaced in broad searches."
+    },
+    {
+      "ticker": "FIBK",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"First Interstate BancSystem, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"First Interstate BancSystem, Inc.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Issuer newsroom and broad search surfaced no company-specific publication in the window; upcoming results notice was outside it."
+    },
+    {
+      "ticker": "FLWS",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"1-800-FLOWERS.COM, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"1-800-FLOWERS.COM, Inc.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://www.businesswire.com/news/home/20261019128824/en/"
+      ],
+      "reason": "Business Wire release published Oct 19 at 4:30 p.m. EDT says the company completed sale of PersonalizationMall.com and Things Remembered to PlanetArt."
+    },
+    {
+      "ticker": "FOSL",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"Fossil Group, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"Fossil Group, Inc.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Latest company-specific releases surfaced were from February or earlier; no in-window item found."
+    },
+    {
+      "ticker": "FSV",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"FirstService Corporation\" news after:2026-10-15 before:2026-10-20",
+        "\"FirstService Corporation\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Searches surfaced Oct 19 third-party item and Oct 16 subsidiary-related lead, but no original issuer/reporting page was verified; no item promoted."
+    },
+    {
+      "ticker": "FXHO",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"UTime Limited\" news after:2026-10-15 before:2026-10-20",
+        "\"UTime Limited\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Broad searches surfaced no qualifying in-window company-specific publication."
+    },
+    {
+      "ticker": "GHY",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"PGIM Global Short Duration High Yield Fund, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"PGIM Global Short Duration High Yield Fund, Inc.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Broad searches surfaced no qualifying in-window fund/company news."
+    },
+    {
+      "ticker": "GOLF",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"Acushnet Holdings Corp.\" news after:2026-10-15 before:2026-10-20",
+        "\"Acushnet Holdings Corp.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Only an Oct 16 insider transaction filing lead (transaction dated Oct 15) surfaced; excluded as a routine insider disclosure, with no broader company news found."
+    },
+    {
+      "ticker": "GTN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"Gray Media, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"Gray Media, Inc.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Official archive’s latest releases were Oct 12 and earlier; Oct 15 partnership lead is date-only and cannot establish publication after the cutoff start."
+    },
+    {
+      "ticker": "HE",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"Hawaiian Electric Industries, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"Hawaiian Electric Industries, Inc.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Issuer and utility newsroom materials/searches surfaced no qualifying item within the window."
+    },
+    {
+      "ticker": "HMN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"Horace Mann Educators Corporation\" news after:2026-10-15 before:2026-10-20",
+        "\"Horace Mann Educators Corporation\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Issuer’s latest release found was Oct 14 (earnings-date notice), before the window; no later company news surfaced."
+    },
+    {
+      "ticker": "HSHP",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"Himalaya Shipping Ltd.\" news after:2026-10-15 before:2026-10-20",
+        "\"Himalaya Shipping Ltd.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [
+        "https://himalaya-shipping.com/news/himalaya-shipping-ltd-hshp-ex-cash-distribution-us0-28-today-on-euronext/"
+      ],
+      "reason": "Issuer archive dates an Oct 16 08:00 Euronext ex-distribution notice; individual issuer page confirms $0.28 distribution ex-date for Oslo shares, while NYSE ex-date was Oct 19."
+    },
+    {
+      "ticker": "IMPP",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"Imperial Petroleum Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"Imperial Petroleum Inc.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Latest issuer release surfaced was Sept 10; no qualifying in-window company news found."
+    },
+    {
+      "ticker": "INN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"Summit Hotel Properties, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"Summit Hotel Properties, Inc.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Issuer materials/searches surfaced results-date notice from Sept 23 and earlier; no in-window company news found."
+    },
+    {
+      "ticker": "KFRC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"Kforce, Inc.\" news after:2026-10-15 before:2026-10-20",
+        "\"Kforce, Inc.\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Latest issuer release found was Oct 14 (earnings-date announcement), before the window; no qualifying later news surfaced."
+    },
+    {
+      "ticker": "KTF",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:18Z",
+      "queries": [
+        "\"DWS Municipal Income Trust\" news after:2026-10-15 before:2026-10-20",
+        "\"DWS Municipal Income Trust\" October 16 OR October 17 OR October 18 2026 news"
+      ],
+      "sources_checked": [],
+      "reason": "Issuer/distribution search surfaced Oct 9 monthly distribution announcement, before window; no later qualifying fund news surfaced."
     }
   ],
   "items": [
@@ -316,6 +564,62 @@
       "reviewed": true,
       "reviewed_by": "gpt-6-luna low; actual news discovery and source review in this pass",
       "checked_at_utc": "2026-10-21T04:30:15Z"
+    },
+    {
+      "ticker": "ENVA",
+      "kind": "news",
+      "title": "Enova International, Inc. Form 8-K: Termination of Merger Agreement",
+      "url": "https://www.sec.gov/Archives/edgar/data/1529864/000119312526424282/enva-20261016.htm",
+      "source_kind": "sec",
+      "issuer_evidence": "SEC-filed Form 8-K identifies Enova and describes its October 16 mutual termination agreement with Grasshopper; filing date and event date are October 16, 2026.",
+      "publication_evidence": "Form 8-K filed October 16, 2026; exact publication time not provided.",
+      "publication_date": "2026-10-16",
+      "summary": "Enova International and Grasshopper Bancorp mutually terminated their merger agreement effective October 16; Enova paid Grasshopper $4 million, with no other merger-related liabilities between the parties.",
+      "reviewed": true,
+      "reviewed_by": "gpt-6-luna low; actual news discovery and source review in this pass",
+      "checked_at_utc": "2026-10-21T04:33:18Z"
+    },
+    {
+      "ticker": "EVTC",
+      "kind": "news",
+      "title": "EVERTEC to Announce Third Quarter 2026 Financial Results on November 3, 2026",
+      "url": "https://ir.evertecinc.com/news/news-details/2026/EVERTEC-to-Announce-Third-Quarter-2026-Financial-Results-on-November-3-2026/default.aspx",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "Evertec investor-relations release identifies EVERTEC and states it will host a Q3 2026 results call/webcast.",
+      "publication_evidence": "Issuer page dates release October 19, 2026; date-only precision.",
+      "publication_date": "2026-10-19",
+      "summary": "Evertec said it would host its Q3 results call and webcast November 3, 2026 at 4:30 p.m. ET and issue results shortly after market close.",
+      "reviewed": true,
+      "reviewed_by": "gpt-6-luna low; actual news discovery and source review in this pass",
+      "checked_at_utc": "2026-10-21T04:33:18Z"
+    },
+    {
+      "ticker": "FLWS",
+      "kind": "news",
+      "title": "1-800-FLOWERS.COM, Inc. Completes Sale of PersonalizationMall.com and Things Remembered to PlanetArt",
+      "url": "https://www.businesswire.com/news/home/20261019128824/en/",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "Business Wire original release names 1-800-FLOWERS.COM (NASDAQ: FLWS) as the announcing company and describes completion of the transaction.",
+      "publication_evidence": "Business Wire publication time verified via opened syndicated copy: October 19, 2026, 4:30 p.m. EDT.",
+      "publication_date": "2026-10-19",
+      "summary": "1-800-FLOWERS.COM announced completion of the sale of PersonalizationMall.com and Things Remembered to PlanetArt; proceeds were expected to reduce debt and support strategic initiatives.",
+      "reviewed": true,
+      "reviewed_by": "gpt-6-luna low; actual news discovery and source review in this pass",
+      "checked_at_utc": "2026-10-21T04:33:18Z"
+    },
+    {
+      "ticker": "HSHP",
+      "kind": "news",
+      "title": "Himalaya Shipping Ltd. (HSHP) Ex cash distribution US0.28 today on Euronext",
+      "url": "https://himalaya-shipping.com/news/himalaya-shipping-ltd-hshp-ex-cash-distribution-us0-28-today-on-euronext/",
+      "source_kind": "issuer",
+      "issuer_evidence": "Himalaya Shipping’s issuer archive lists this release at 2026-10-16 08:00; page states the Euronext Oslo Børs shares trade ex the US$0.28 distribution from October 16.",
+      "publication_evidence": "Issuer archive timestamp 2026-10-16 08:00 (time zone not specified).",
+      "publication_date": "2026-10-16",
+      "summary": "Himalaya Shipping notified investors that Oslo Børs shares would trade ex a US$0.28 cash distribution from October 16; NYSE shares had an October 19 ex-date.",
+      "reviewed": true,
+      "reviewed_by": "gpt-6-luna low; actual news discovery and source review in this pass",
+      "checked_at_utc": "2026-10-21T04:33:18Z"
     }
   ],
   "source_checks": [
@@ -1165,6 +1469,531 @@
       ],
       "status": "returned",
       "response": "Issuer news archive and press-feed results show Aug 26 Q2 results and earlier; no in-window item surfaced."
+    },
+    {
+      "ticker": "EFOR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Everforth, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer archive’s latest dated release was Oct 14; no later company-specific result surfaced in two broad searches."
+    },
+    {
+      "ticker": "EFOR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Everforth, Inc.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer archive’s latest dated release was Oct 14; no later company-specific result surfaced in two broad searches."
+    },
+    {
+      "ticker": "ELMT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"The Elmet Group Co.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer materials/searches surfaced no qualifying in-window company news; an Oct 19 transcript lead was not an original company announcement."
+    },
+    {
+      "ticker": "ELMT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"The Elmet Group Co.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer materials/searches surfaced no qualifying in-window company news; an Oct 19 transcript lead was not an original company announcement."
+    },
+    {
+      "ticker": "ENVA",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Enova International, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "SEC Form 8-K filed Oct 16 confirms Enova and Grasshopper mutually terminated their merger agreement; Enova paid $4 million."
+    },
+    {
+      "ticker": "ENVA",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Enova International, Inc.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "SEC Form 8-K filed Oct 16 confirms Enova and Grasshopper mutually terminated their merger agreement; Enova paid $4 million."
+    },
+    {
+      "ticker": "EVTC",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Evertec, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer release dated Oct 19 announced Q3 results will be reported Nov 3 after market close, with a 4:30 p.m. ET call/webcast."
+    },
+    {
+      "ticker": "EVTC",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Evertec, Inc.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer release dated Oct 19 announced Q3 results will be reported Nov 3 after market close, with a 4:30 p.m. ET call/webcast."
+    },
+    {
+      "ticker": "FCEL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"FuelCell Energy, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Latest issuer releases found were dated Oct 12 or earlier; no in-window company news surfaced in broad searches."
+    },
+    {
+      "ticker": "FCEL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"FuelCell Energy, Inc.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Latest issuer releases found were dated Oct 12 or earlier; no in-window company news surfaced in broad searches."
+    },
+    {
+      "ticker": "FIBK",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"First Interstate BancSystem, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer newsroom and broad search surfaced no company-specific publication in the window; upcoming results notice was outside it."
+    },
+    {
+      "ticker": "FIBK",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"First Interstate BancSystem, Inc.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer newsroom and broad search surfaced no company-specific publication in the window; upcoming results notice was outside it."
+    },
+    {
+      "ticker": "FLWS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"1-800-FLOWERS.COM, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Business Wire release published Oct 19 at 4:30 p.m. EDT says the company completed sale of PersonalizationMall.com and Things Remembered to PlanetArt."
+    },
+    {
+      "ticker": "FLWS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"1-800-FLOWERS.COM, Inc.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Business Wire release published Oct 19 at 4:30 p.m. EDT says the company completed sale of PersonalizationMall.com and Things Remembered to PlanetArt."
+    },
+    {
+      "ticker": "FOSL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Fossil Group, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Latest company-specific releases surfaced were from February or earlier; no in-window item found."
+    },
+    {
+      "ticker": "FOSL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Fossil Group, Inc.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Latest company-specific releases surfaced were from February or earlier; no in-window item found."
+    },
+    {
+      "ticker": "FSV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"FirstService Corporation\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Searches surfaced Oct 19 third-party item and Oct 16 subsidiary-related lead, but no original issuer/reporting page was verified; no item promoted."
+    },
+    {
+      "ticker": "FSV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"FirstService Corporation\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Searches surfaced Oct 19 third-party item and Oct 16 subsidiary-related lead, but no original issuer/reporting page was verified; no item promoted."
+    },
+    {
+      "ticker": "FXHO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"UTime Limited\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Broad searches surfaced no qualifying in-window company-specific publication."
+    },
+    {
+      "ticker": "FXHO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"UTime Limited\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Broad searches surfaced no qualifying in-window company-specific publication."
+    },
+    {
+      "ticker": "GHY",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"PGIM Global Short Duration High Yield Fund, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Broad searches surfaced no qualifying in-window fund/company news."
+    },
+    {
+      "ticker": "GHY",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"PGIM Global Short Duration High Yield Fund, Inc.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Broad searches surfaced no qualifying in-window fund/company news."
+    },
+    {
+      "ticker": "GOLF",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Acushnet Holdings Corp.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Only an Oct 16 insider transaction filing lead (transaction dated Oct 15) surfaced; excluded as a routine insider disclosure, with no broader company news found."
+    },
+    {
+      "ticker": "GOLF",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Acushnet Holdings Corp.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Only an Oct 16 insider transaction filing lead (transaction dated Oct 15) surfaced; excluded as a routine insider disclosure, with no broader company news found."
+    },
+    {
+      "ticker": "GTN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Gray Media, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Official archive’s latest releases were Oct 12 and earlier; Oct 15 partnership lead is date-only and cannot establish publication after the cutoff start."
+    },
+    {
+      "ticker": "GTN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Gray Media, Inc.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Official archive’s latest releases were Oct 12 and earlier; Oct 15 partnership lead is date-only and cannot establish publication after the cutoff start."
+    },
+    {
+      "ticker": "HE",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Hawaiian Electric Industries, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer and utility newsroom materials/searches surfaced no qualifying item within the window."
+    },
+    {
+      "ticker": "HE",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Hawaiian Electric Industries, Inc.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer and utility newsroom materials/searches surfaced no qualifying item within the window."
+    },
+    {
+      "ticker": "HMN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Horace Mann Educators Corporation\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer’s latest release found was Oct 14 (earnings-date notice), before the window; no later company news surfaced."
+    },
+    {
+      "ticker": "HMN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Horace Mann Educators Corporation\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer’s latest release found was Oct 14 (earnings-date notice), before the window; no later company news surfaced."
+    },
+    {
+      "ticker": "HSHP",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Himalaya Shipping Ltd.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer archive dates an Oct 16 08:00 Euronext ex-distribution notice; individual issuer page confirms $0.28 distribution ex-date for Oslo shares, while NYSE ex-date was Oct 19."
+    },
+    {
+      "ticker": "HSHP",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Himalaya Shipping Ltd.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer archive dates an Oct 16 08:00 Euronext ex-distribution notice; individual issuer page confirms $0.28 distribution ex-date for Oslo shares, while NYSE ex-date was Oct 19."
+    },
+    {
+      "ticker": "IMPP",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Imperial Petroleum Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Latest issuer release surfaced was Sept 10; no qualifying in-window company news found."
+    },
+    {
+      "ticker": "IMPP",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Imperial Petroleum Inc.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Latest issuer release surfaced was Sept 10; no qualifying in-window company news found."
+    },
+    {
+      "ticker": "INN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Summit Hotel Properties, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer materials/searches surfaced results-date notice from Sept 23 and earlier; no in-window company news found."
+    },
+    {
+      "ticker": "INN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Summit Hotel Properties, Inc.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer materials/searches surfaced results-date notice from Sept 23 and earlier; no in-window company news found."
+    },
+    {
+      "ticker": "KFRC",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Kforce, Inc.\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Latest issuer release found was Oct 14 (earnings-date announcement), before the window; no qualifying later news surfaced."
+    },
+    {
+      "ticker": "KFRC",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"Kforce, Inc.\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Latest issuer release found was Oct 14 (earnings-date announcement), before the window; no qualifying later news surfaced."
+    },
+    {
+      "ticker": "KTF",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"DWS Municipal Income Trust\" news after:2026-10-15 before:2026-10-20",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer/distribution search surfaced Oct 9 monthly distribution announcement, before window; no later qualifying fund news surfaced."
+    },
+    {
+      "ticker": "KTF",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "\"DWS Municipal Income Trust\" October 16 OR October 17 OR October 18 2026 news",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Issuer/distribution search surfaced Oct 9 monthly distribution announcement, before window; no later qualifying fund news surfaced."
+    },
+    {
+      "ticker": "ENVA",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://www.sec.gov/Archives/edgar/data/1529864/000119312526424282/enva-20261016.htm",
+      "citation_refs": [
+        "turn319view0"
+      ],
+      "status": "eligible",
+      "response": "SEC Form 8-K dated October 16 states Enova and Grasshopper mutually terminated merger agreement effective that day and Enova paid $4 million."
+    },
+    {
+      "ticker": "EVTC",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://ir.evertecinc.com/news/news-details/2026/EVERTEC-to-Announce-Third-Quarter-2026-Financial-Results-on-November-3-2026/default.aspx",
+      "citation_refs": [
+        "turn319view1"
+      ],
+      "status": "eligible",
+      "response": "Issuer release dated October 19 schedules Q3 results announcement after market close and call/webcast at 4:30 p.m. ET November 3."
+    },
+    {
+      "ticker": "FLWS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://wpta21.marketminute.com/article/bizwire-2026-10-19-1-800-flowerscom-inc-completes-sale-of-personalizationmallcom-and-things-remembered-to-planetart",
+      "citation_refs": [
+        "turn319view2"
+      ],
+      "status": "eligible",
+      "response": "Opened syndicated copy attributes original release to Business Wire and gives publication time October 19, 2026 at 4:30 PM EDT; copy links to original Business Wire URL."
+    },
+    {
+      "ticker": "HSHP",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://himalaya-shipping.com/news/himalaya-shipping-ltd-hshp-ex-cash-distribution-us0-28-today-on-euronext/",
+      "citation_refs": [
+        "turn320view0"
+      ],
+      "status": "eligible",
+      "response": "Issuer page confirms the Euronext ex-distribution date of October 16, 2026 and distinguishes NYSE ex-date October 19."
+    },
+    {
+      "ticker": "GTN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://graymedia.com/investor-relations/press-releases/",
+      "citation_refs": [
+        "turn319view5"
+      ],
+      "status": "outside_window",
+      "response": "Issuer archive list places latest item October 12; October 15 secondary partnership result has no publication time, which cannot establish it was after the October 15 23:59:59 EDT opening cutoff."
+    },
+    {
+      "ticker": "HE",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://www.hei.com/investor-relations/news-and-events/default.aspx",
+      "citation_refs": [
+        "turn319view6"
+      ],
+      "status": "no_data",
+      "response": "Issuer IR page opened, but returned no readable news listing in this extraction; broad searches and utility newsroom results had no qualifying dated item."
+    },
+    {
+      "ticker": "EFOR",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://investors.everforth.com/news/default.aspx",
+      "citation_refs": [
+        "turn319view7"
+      ],
+      "status": "no_data",
+      "response": "Issuer archive opened with no readable listing; broad search indicated latest dated issuer release October 14."
+    },
+    {
+      "ticker": "KTF",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://www.nasdaq.com/press-release/dws-municipal-income-trust-declares-monthly-distribution-2026-10-09",
+      "citation_refs": [
+        "turn319view8"
+      ],
+      "status": "outside_window",
+      "response": "Opened distribution notice dated October 9, before window."
+    },
+    {
+      "ticker": "HSHP",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://himalaya-shipping.com/news/",
+      "citation_refs": [
+        "turn319view3"
+      ],
+      "status": "returned",
+      "response": "Issuer archive explicitly lists the ex-distribution notice at October 16 08:00 and September commercial update October 7."
+    },
+    {
+      "ticker": "HSHP",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "open",
+      "url": "https://himalaya-shipping.com/news/himalaya-shipping-ltd-hshp-commercial-update-and-key-information-relating-to-the-cash-distribution-for-september-2026/",
+      "citation_refs": [
+        "turn319view4"
+      ],
+      "status": "outside_window",
+      "response": "Separate commercial update is dated October 7; not treated as current-window news."
+    },
+    {
+      "ticker": "FLWS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "site:businesswire.com/news/home/20261019 \"1-800-FLOWERS.COM\" PlanetArt",
+      "citation_refs": [
+        "turn314search0",
+        "turn314search3"
+      ],
+      "status": "returned",
+      "response": "Search found the October 19 completed-sale release syndicated as Business Wire; opened syndicated copy identifies original Business Wire URL and publication time."
+    },
+    {
+      "ticker": "FLWS",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system1_search_query",
+      "query": "site:businesswire.com/news/home/20261019 \"Completes Sale\" \"PersonalizationMall.com\" PlanetArt",
+      "citation_refs": [
+        "turn316search0"
+      ],
+      "status": "returned",
+      "response": "Higher-coverage search did not return a direct Business Wire listing; follow-up open of syndicated copy revealed source version URL."
+    },
+    {
+      "ticker": "FSV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "site:firstservice.com \"Spire Midtown\" October 16 2026 FirstService Residential",
+      "citation_refs": [],
+      "status": "returned",
+      "response": "Targeted original-source search did not surface a verifiable issuer page; secondary Oct 16 listing remains unverified."
+    },
+    {
+      "ticker": "GTN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system2_search_query",
+      "query": "Gray Media October 16 2026 GlobeNewswire company announcement",
+      "citation_refs": [
+        "turn314search12",
+        "turn314search14"
+      ],
+      "status": "returned",
+      "response": "Gray official archive showed newest release October 12; OTC listing surfaced October 15 Joy 101 partnership, but opening-time evidence did not place it after the cutoff boundary."
+    },
+    {
+      "ticker": "GTN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "action": "system1_search_query",
+      "query": "\"Gray Media Partners With Hoda Kotb\" October 15 2026 GlobeNewswire",
+      "citation_refs": [
+        "turn316search5"
+      ],
+      "status": "returned",
+      "response": "Search surfaced local station coverage time-stamped October 15 8:04 AM; original Gray release timestamp was not independently established."
     }
   ],
   "raw_errors": [
@@ -1196,5 +2025,13 @@
       "error": "429 Too Many Requests",
       "checked_at_utc": "2026-10-21T04:30:15Z"
     }
-  ]
+  ],
+  "counts": {
+    "attempts": 40,
+    "items": 6,
+    "source_checks": 132,
+    "raw_errors": 4,
+    "verified_attempts": 6,
+    "checked_no_relevant_result": 34
+  }
 }
