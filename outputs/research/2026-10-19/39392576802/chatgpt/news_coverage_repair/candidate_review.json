@@ -2,7 +2,7 @@
   "run_id": "39392576802",
   "review_scope": "Recovered news and additional earnings candidates from shards 1,2,4,5; BORR and CALX excluded per parent instruction (already independently verified); own shard-3 items excluded.",
   "reviewer": "gpt-6-luna low",
-  "review_time_utc": "2026-10-21T04:42:37Z",
+  "review_time_utc": "2026-10-21T07:24:19Z",
   "items": [
     {
       "ticker": "ENVA",
@@ -373,6 +373,86 @@
       "review_time_utc": "2026-10-21T04:42:37Z",
       "evidence": "Original issuer release dated Oct. 13, before the news window.",
       "supported_schema_patch": null
+    },
+    {
+      "ticker": "ASTH",
+      "kind": "news",
+      "url": "https://www.alignmenthealth.com/newsroom/alignment-health-plan-and-astrana-health-partner-to-expand-access-to-care-in-california",
+      "result": "verified",
+      "actual_refs": [
+        "turn579view0"
+      ],
+      "review_time_utc": "2026-10-21T07:24:19Z",
+      "evidence": "Alignment Health issuer release dated Oct. 19 states a provider partnership with Astrana Health across seven California counties; company-specific event, within window.",
+      "supported_schema_patch": {
+        "source_kind": "issuer",
+        "date_precision": "date",
+        "published_date": "2026-10-19"
+      }
+    },
+    {
+      "ticker": "WEN",
+      "kind": "news",
+      "url": "https://www.irwendys.com/news-releases/news-release-details/fresh-beef-fresh-deal-wendys-introduces-new-799-daves-single",
+      "result": "verified",
+      "actual_refs": [
+        "turn577view1"
+      ],
+      "review_time_utc": "2026-10-21T07:24:19Z",
+      "evidence": "Wendy\u2019s issuer IR release dated Oct. 19 describes its $7.99 Dave\u2019s Single combo offer; page attributes release to PRNewswire.",
+      "supported_schema_patch": {
+        "source_kind": "issuer_wire",
+        "date_precision": "date",
+        "published_date": "2026-10-19"
+      }
+    },
+    {
+      "ticker": "WT",
+      "kind": "news",
+      "url": "https://ir.wisdomtree.com/news/news-details/2026/WisdomTree-to-Announce-Third-Quarter-2026-Results-on-October-30-2026/default.aspx",
+      "result": "verified",
+      "actual_refs": [
+        "turn577view2"
+      ],
+      "review_time_utc": "2026-10-21T07:24:19Z",
+      "evidence": "WisdomTree issuer IR page carries an Oct. 16 Business Wire release announcing Q3 results/call timing; within window.",
+      "supported_schema_patch": {
+        "source_kind": "issuer_wire",
+        "date_precision": "date",
+        "published_date": "2026-10-16"
+      }
+    },
+    {
+      "ticker": "WT",
+      "kind": "earnings_date",
+      "url": "https://ir.wisdomtree.com/news/news-details/2026/WisdomTree-to-Announce-Third-Quarter-2026-Results-on-October-30-2026/default.aspx",
+      "result": "verified",
+      "actual_refs": [
+        "turn577view2"
+      ],
+      "review_time_utc": "2026-10-21T07:24:19Z",
+      "evidence": "Issuer release announces Q3 2026 results call on Oct. 30, 2026; published Oct. 16.",
+      "supported_schema_patch": {
+        "source_kind": "issuer_wire",
+        "date_precision": "date",
+        "published_date": "2026-10-16"
+      }
+    },
+    {
+      "ticker": "VFS",
+      "kind": "news",
+      "url": "https://www.sec.gov/Archives/edgar/data/1913510/000118518526004821/vfsex99-1.htm",
+      "result": "verified",
+      "actual_refs": [
+        "turn579view1"
+      ],
+      "review_time_utc": "2026-10-21T07:24:19Z",
+      "evidence": "SEC exhibit identifies VinFast Auto Ltd. (NASDAQ: VFS) and reports Q2 financial results; release dated Oct. 19, within window.",
+      "supported_schema_patch": {
+        "source_kind": "sec",
+        "date_precision": "date",
+        "published_date": "2026-10-19"
+      }
     }
   ],
   "notes": [
