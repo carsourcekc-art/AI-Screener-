@@ -2,8 +2,8 @@
   "run_id": "39392576802",
   "shard_id": "news-repair-5",
   "model": "gpt-6-luna low",
-  "revision": 3,
-  "checked_at_utc": "2026-10-21T04:38:08.100Z",
+  "revision": 4,
+  "checked_at_utc": "2026-10-21T04:44:04.405Z",
   "attempts": [
     {
       "ticker": "ABM",
@@ -530,6 +530,307 @@
         "https://investors.inmodemd.com/news-releases"
       ],
       "reason": "Issuer archive opened; latest notice was preliminary Q3 results/earnings date dated Oct. 13, before the window."
+    },
+    {
+      "ticker": "ITG",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "ITG Inc ITG company news October 16 2026",
+        "ITG Inc ITG company news after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://ir.itgcomm.com/"
+      ],
+      "reason": "Issuer IR page opened: latest item was the Oct. 20 earnings-webcast notice, after the cutoff; preceding release Aug. 12. Bounded searches found no qualifying Oct. 16–19 item."
+    },
+    {
+      "ticker": "KRT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "Karat Packaging KRT company news October 16 2026",
+        "Karat Packaging KRT company news after:2026-10-15 before:2026-10-20",
+        "Karat Packaging Inc investor relations news releases official site"
+      ],
+      "sources_checked": [
+        "https://irkarat.com/",
+        "https://irkarat.com/press-releases/"
+      ],
+      "reason": "Official IR page confirms Karat Packaging (Nasdaq: KRT); its press-release archive opened without readable entries. Alternative search surfaced only older Aug. 2026 releases. Bounded check; archive rendering limited."
+    },
+    {
+      "ticker": "LCUT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "Lifetime Brands LCUT company news October 16 2026",
+        "Lifetime Brands LCUT company announcements press release after:2026-10-15 before:2026-10-20",
+        "site:lifetimebrands.gcs-web.com/news-releases Lifetime Brands LCUT October 2026 news"
+      ],
+      "sources_checked": [
+        "https://lifetimebrands.gcs-web.com/news-releases",
+        "https://lifetimebrands.gcs-web.com/news-releases/news/news-details/2026/Lifetime-Brands-Inc-Reports-Second-Quarter-2026-Financial-Results"
+      ],
+      "reason": "Issuer archive open returned an internal error; targeted search surfaced the original Q2 release dated Aug. 6, and no eligible item in bounded alternatives."
+    },
+    {
+      "ticker": "LOB",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "Live Oak Bancshares LOB company news October 16 2026",
+        "Live Oak Bancshares LOB company news after:2026-10-15 before:2026-10-20",
+        "Live Oak Bancshares third quarter 2026 financial results October 7 2026 official news release"
+      ],
+      "sources_checked": [
+        "https://investor.liveoak.bank/news/default.aspx",
+        "https://investor.liveoak.bank/news/news-details/2026/Live-Oak-Bancshares-Inc--Announces-Date-of-Third-Quarter-2026-Financial-Results/default.aspx"
+      ],
+      "reason": "Opened original issuer notice dated Oct. 7, 2026 announcing the Oct. 21 results date; outside window. News archive module was dynamic, but issuer release confirmed no eligible event."
+    },
+    {
+      "ticker": "LZ",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "LegalZoom LZ company news October 16 2026",
+        "LegalZoom LZ company announcements press release after:2026-10-15 before:2026-10-20",
+        "\"LegalZoom and USAA Join Forces\" Business Wire Oct 15 2026 time"
+      ],
+      "sources_checked": [
+        "https://www.legalzoom.com/press-releases/",
+        "https://legalzoom.gcs-web.com/news-releases/news/news-details/legalzoom-and-usaa-join-forces-deliver-legal-solutions-americas",
+        "https://www.businesswire.com/news/home/20261015558142/en/LegalZoom-and-USAA-Join-Forces-to-Deliver-Legal-Solutions-for-Americas-Service-Members-and-Their-Families"
+      ],
+      "reason": "Official LegalZoom and original Business Wire releases confirm a USAA alliance dated Oct. 15, 2026; the issuer page gives no time, while a separate discovery result lists 8:00 a.m. ET, before the 11:59:59 p.m. ET window start."
+    },
+    {
+      "ticker": "MBC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "MasterBrand MBC company news October 16 2026",
+        "MasterBrand MBC company announcements press release after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://masterbrand.com/investors/investor-news/default.aspx"
+      ],
+      "reason": "Official archive search result shows the latest item was the Oct. 6 third-quarter results notice; page open did not expose readable news entries. No in-window item surfaced via second route."
+    },
+    {
+      "ticker": "MED",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "Medifast MED company news October 16 2026",
+        "Medifast MED company announcements press release after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://ir.medifastinc.com/news/default.aspx",
+        "https://ir.medifastinc.com/news/news-details/2026/Medifast-to-Announce-Financial-Results-for-the-Third-Quarter-Ended-September-30-2026/default.aspx"
+      ],
+      "reason": "Original issuer release dated Oct. 14, 2026 (NYSE: MED) says Q3 results will be announced Oct. 26; both dates are outside the news window."
+    },
+    {
+      "ticker": "MIRM",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "Mirum Pharmaceuticals MIRM company news October 16 2026",
+        "Mirum Pharmaceuticals MIRM company announcements press release after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://ir.mirumpharma.com/news/news-details/2026/Mirum-Pharmaceuticals-Reports-Inducement-Grants-Under-Nasdaq-Listing-Rule-5635c4-a16db4973/default.aspx",
+        "https://www.sec.gov/Archives/edgar/data/1759425/000175942526000051/mirm-20261012.htm"
+      ],
+      "reason": "Original issuer inducement release concerns Oct. 9 grants; SEC 8-K describes study-results announcement on Oct. 12. Both precede the requested window."
+    },
+    {
+      "ticker": "MP",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "MP Materials MP company news October 16 2026",
+        "MP Materials MP company announcements press releases after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investors.mpmaterials.com/investor-news/",
+        "https://mpmaterials.com/news/"
+      ],
+      "reason": "Official search results identify an Oct. 8 earnings-date notice as latest IR news and an Aug. 6 results release; the investor news page was dynamic and the newsroom open errored. No eligible item found in bounded checks."
+    },
+    {
+      "ticker": "MTUS",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "Metallus MTUS company news October 16 2026",
+        "Metallus MTUS company announcements press releases after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investors.metallus.com/overview/",
+        "https://www.prnewswire.com/news/metallus-inc./"
+      ],
+      "reason": "Issuer and PR Newswire search results show the latest October item was the Oct. 13 third-quarter webcast notice (4:10 p.m. ET); earlier item Oct. 3. Outside window."
+    },
+    {
+      "ticker": "NEOV",
+      "field": "News Title",
+      "outcome": "source_error",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "NeoVolta NEOV company news October 16 2026",
+        "NeoVolta NEOV company announcements press releases after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://neovolta.com/news/"
+      ],
+      "reason": "Official newsroom page opened with zero readable lines; second route surfaced only older 2026 releases (latest visible Aug. 31 in an index). Original archive is not readable enough to establish absence; bounded check remains source_error."
+    },
+    {
+      "ticker": "NN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "NextNav NN company news October 16 2026",
+        "NextNav NN company announcements press releases after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://ir.nextnav.com/news/",
+        "https://nextnav.com/type/press-release/"
+      ],
+      "reason": "Issuer news archive and second search route surfaced July 29 partnership material and older releases; no eligible Oct. 16–19 item surfaced. Archive itself returned no readable listing."
+    },
+    {
+      "ticker": "ODC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "Oil-Dri Corporation of America ODC company news October 16 2026",
+        "Oil-Dri ODC company announcements press releases after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://oildri.gcs-web.com/news-events/company-news"
+      ],
+      "reason": "Issuer archive opened and lists Oct. 8 and Oct. 7 as newest, both before the window."
+    },
+    {
+      "ticker": "PACK",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "Ranpak Holdings PACK company news October 16 2026",
+        "Ranpak PACK company announcements press releases after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://ir.ranpak.com/news/"
+      ],
+      "reason": "Issuer news archive opened but its news list was blank; alternative company news searches surfaced Q2 results dated July 30 and no October item. Bounded check."
+    },
+    {
+      "ticker": "PAX",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "Patria Investments PAX company news October 16 2026",
+        "Patria Investments PAX company announcements press releases after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://ir.patria.com/news-events/news-releases",
+        "https://patria.gcs-web.com/"
+      ],
+      "reason": "Official investor release search shows the latest dated 2026 items in July; IR archive open errored, but the alternative issuer domain surfaced no in-window announcement."
+    },
+    {
+      "ticker": "PEB",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "Pebblebrook Hotel Trust PEB company news October 16 2026",
+        "Pebblebrook PEB company announcements press releases after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investor.pebblebrookhotels.com/overview/default.aspx",
+        "https://investor.pebblebrookhotels.com/news-1/news-releases/news-details/2026/Pebblebrook-Hotel-Trust-Declares-Dividends-for-Third-Quarter-2026/default.aspx"
+      ],
+      "reason": "Official overview lists latest sale announcement Oct. 9. Opened original dividend announcement from Sept. 15; no Oct. 15–19 eligible news surfaced."
+    },
+    {
+      "ticker": "PHI",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "PLDT PHI company news October 16 2026 investor news",
+        "PLDT PHI company announcements press releases after:2026-10-15 before:2026-10-20",
+        "PLDT Inc PHI October 16 2026 company news press release"
+      ],
+      "sources_checked": [
+        "https://edge.pse.com.ph/companyDisclosures/form.do?cmpy_id=6"
+      ],
+      "reason": "Exchange disclosure table open did not render filings; search surfaced an Oct. 16 shareholder-list filing, an administrative disclosure, and latest press release references from Sept. 23. No substantive qualifying news found in bounded routes."
+    },
+    {
+      "ticker": "PRGS",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "Progress Software PRGS company news October 16 2026",
+        "Progress Software PRGS company announcements press releases after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://investors.progress.com/press-releases?page=2",
+        "https://progresssoftwarecorporation.gcs-web.com/news-releases/news-release-details/progress-software-connects-enterprise-knowledge-across-business"
+      ],
+      "reason": "Official original Oct. 1 release is latest item shown by issuer search; page 2 lists older releases. No news in Oct. 16–19."
+    },
+    {
+      "ticker": "PSNY",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "Polestar PSNY company news October 16 2026",
+        "Polestar PSNY company announcements press releases after:2026-10-15 before:2026-10-20"
+      ],
+      "sources_checked": [
+        "https://polestar.gcs-web.com/news-events/press-releases"
+      ],
+      "reason": "Issuer archive opened; latest press release is Oct. 8, 2026, on nine-month retail sales; next item Sept. 3. No in-window release."
+    },
+    {
+      "ticker": "RDW",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:44:04.405Z",
+      "actualqueries": [
+        "Redwire RDW company news October 16 2026",
+        "Redwire RDW company announcements press releases after:2026-10-15 before:2026-10-20",
+        "Redwire Secures Additional Orders Deliver Stalker UAS Oct 15 2026 press release date time"
+      ],
+      "sources_checked": [
+        "https://ir.rdw.com/news-events",
+        "https://rdw.com/newsroom/",
+        "https://rdw.com/newsroom/redwire-secures-additional-orders-to-deliver-stalker-uas-to-u-s-national-guard-for-the-armys-next-generation-drone-operators/"
+      ],
+      "reason": "Official Redwire Stalker UAS release dated Oct. 15 is outside the window; company page shows date-only, while a secondary distribution result reports 7:00 a.m. EDT, well before 11:59:59 p.m. ET window start."
     }
   ],
   "source_checks": [
@@ -1046,6 +1347,910 @@
         "turn408view2"
       ],
       "short_factual_response": "BlackRock closed-end-fund press-release page opened but did not expose an Oct. 15–19 item."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "ITG Inc ITG company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn457search14",
+        "turn457search15"
+      ],
+      "short_factual_response": "Issuer IR page opened: latest item was the Oct. 20 earnings-webcast notice, after the cutoff; preceding release Aug. 12. Bounded searches found no qualifying Oct. 16–19 item."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "ITG Inc ITG company news after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn457search14",
+        "turn457search15",
+        "turn473search0"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "ITG Inc ITG company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://ir.itgcomm.com/",
+      "refs": [
+        "turn457search15",
+        "turn473search0",
+        "turn467view0"
+      ],
+      "short_factual_response": "Issuer IR page opened: latest item was the Oct. 20 earnings-webcast notice, after the cutoff; preceding release Aug. 12. Bounded searches found no qualifying Oct. 16–19 item."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Karat Packaging KRT company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn457search4",
+        "turn457search29"
+      ],
+      "short_factual_response": "Official IR page confirms Karat Packaging (Nasdaq: KRT); its press-release archive opened without readable entries. Alternative search surfaced only older Aug. 2026 releases. Bounded check; archive rendering limited."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Karat Packaging KRT company news after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn457search4",
+        "turn457search29",
+        "turn473search6"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Karat Packaging KRT company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://irkarat.com/",
+      "refs": [
+        "turn457search4",
+        "turn473search6",
+        "turn507search6",
+        "turn508view0",
+        "turn510view0"
+      ],
+      "short_factual_response": "Official IR page confirms Karat Packaging (Nasdaq: KRT); its press-release archive opened without readable entries. Alternative search surfaced only older Aug. 2026 releases. Bounded check; archive rendering limited."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Karat Packaging KRT company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://irkarat.com/press-releases/",
+      "refs": [
+        "turn457search4",
+        "turn473search6",
+        "turn507search6",
+        "turn508view0",
+        "turn510view0"
+      ],
+      "short_factual_response": "Official IR page confirms Karat Packaging (Nasdaq: KRT); its press-release archive opened without readable entries. Alternative search surfaced only older Aug. 2026 releases. Bounded check; archive rendering limited."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Lifetime Brands LCUT company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn457search2",
+        "turn457search20"
+      ],
+      "short_factual_response": "Issuer archive open returned an internal error; targeted search surfaced the original Q2 release dated Aug. 6, and no eligible item in bounded alternatives."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Lifetime Brands LCUT company announcements press release after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn457search2",
+        "turn457search20",
+        "turn473search2"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Lifetime Brands LCUT company news October 16 2026",
+      "status": "blocked",
+      "url": "https://lifetimebrands.gcs-web.com/news-releases",
+      "refs": [
+        "turn457search2",
+        "turn473search2",
+        "turn500search0",
+        "turn467view2",
+        "turn514view9"
+      ],
+      "short_factual_response": "Issuer archive open returned an internal error; targeted search surfaced the original Q2 release dated Aug. 6, and no eligible item in bounded alternatives.",
+      "raw_error": "Internal Error, dynamic module blank, or no readable listing on opened issuer page."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Lifetime Brands LCUT company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://lifetimebrands.gcs-web.com/news-releases/news/news-details/2026/Lifetime-Brands-Inc-Reports-Second-Quarter-2026-Financial-Results",
+      "refs": [
+        "turn457search2",
+        "turn473search2",
+        "turn500search0",
+        "turn467view2",
+        "turn514view9"
+      ],
+      "short_factual_response": "Issuer archive open returned an internal error; targeted search surfaced the original Q2 release dated Aug. 6, and no eligible item in bounded alternatives."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Live Oak Bancshares LOB company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn457search0",
+        "turn457search3"
+      ],
+      "short_factual_response": "Opened original issuer notice dated Oct. 7, 2026 announcing the Oct. 21 results date; outside window. News archive module was dynamic, but issuer release confirmed no eligible event."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Live Oak Bancshares LOB company news after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn457search0",
+        "turn457search3",
+        "turn473search35"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Live Oak Bancshares LOB company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investor.liveoak.bank/news/default.aspx",
+      "refs": [
+        "turn457search0",
+        "turn473search35",
+        "turn507search1",
+        "turn507search2",
+        "turn467view3",
+        "turn508view1"
+      ],
+      "short_factual_response": "Opened original issuer notice dated Oct. 7, 2026 announcing the Oct. 21 results date; outside window. News archive module was dynamic, but issuer release confirmed no eligible event."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Live Oak Bancshares LOB company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investor.liveoak.bank/news/news-details/2026/Live-Oak-Bancshares-Inc--Announces-Date-of-Third-Quarter-2026-Financial-Results/default.aspx",
+      "refs": [
+        "turn457search0",
+        "turn473search35",
+        "turn507search1",
+        "turn507search2",
+        "turn467view3",
+        "turn508view1"
+      ],
+      "short_factual_response": "Opened original issuer notice dated Oct. 7, 2026 announcing the Oct. 21 results date; outside window. News archive module was dynamic, but issuer release confirmed no eligible event."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "LegalZoom LZ company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn458search0",
+        "turn458search4"
+      ],
+      "short_factual_response": "Official LegalZoom and original Business Wire releases confirm a USAA alliance dated Oct. 15, 2026; the issuer page gives no time, while a separate discovery result lists 8:00 a.m. ET, before the 11:59:59 p.m. ET window start."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "LegalZoom LZ company announcements press release after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn458search0",
+        "turn458search4",
+        "turn478search14"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "LegalZoom LZ company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.legalzoom.com/press-releases/",
+      "refs": [
+        "turn458search0",
+        "turn478search14",
+        "turn512search10",
+        "turn467view4",
+        "turn496view3",
+        "turn508view4"
+      ],
+      "short_factual_response": "Official LegalZoom and original Business Wire releases confirm a USAA alliance dated Oct. 15, 2026; the issuer page gives no time, while a separate discovery result lists 8:00 a.m. ET, before the 11:59:59 p.m. ET window start."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "LegalZoom LZ company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://legalzoom.gcs-web.com/news-releases/news/news-details/legalzoom-and-usaa-join-forces-deliver-legal-solutions-americas",
+      "refs": [
+        "turn458search0",
+        "turn478search14",
+        "turn512search10",
+        "turn467view4",
+        "turn496view3",
+        "turn508view4"
+      ],
+      "short_factual_response": "Official LegalZoom and original Business Wire releases confirm a USAA alliance dated Oct. 15, 2026; the issuer page gives no time, while a separate discovery result lists 8:00 a.m. ET, before the 11:59:59 p.m. ET window start."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "LegalZoom LZ company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.businesswire.com/news/home/20261015558142/en/LegalZoom-and-USAA-Join-Forces-to-Deliver-Legal-Solutions-for-Americas-Service-Members-and-Their-Families",
+      "refs": [
+        "turn458search0",
+        "turn478search14",
+        "turn512search10",
+        "turn467view4",
+        "turn496view3",
+        "turn508view4"
+      ],
+      "short_factual_response": "Official LegalZoom and original Business Wire releases confirm a USAA alliance dated Oct. 15, 2026; the issuer page gives no time, while a separate discovery result lists 8:00 a.m. ET, before the 11:59:59 p.m. ET window start."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "MasterBrand MBC company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn458search2",
+        "turn458search12"
+      ],
+      "short_factual_response": "Official archive search result shows the latest item was the Oct. 6 third-quarter results notice; page open did not expose readable news entries. No in-window item surfaced via second route."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "MasterBrand MBC company announcements press release after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn458search2",
+        "turn458search12",
+        "turn478search1"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "MasterBrand MBC company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://masterbrand.com/investors/investor-news/default.aspx",
+      "refs": [
+        "turn458search2",
+        "turn478search1",
+        "turn467view5"
+      ],
+      "short_factual_response": "Official archive search result shows the latest item was the Oct. 6 third-quarter results notice; page open did not expose readable news entries. No in-window item surfaced via second route."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Medifast MED company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn458search1",
+        "turn458search10"
+      ],
+      "short_factual_response": "Original issuer release dated Oct. 14, 2026 (NYSE: MED) says Q3 results will be announced Oct. 26; both dates are outside the news window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Medifast MED company announcements press release after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn458search1",
+        "turn458search10",
+        "turn478search22"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Medifast MED company news October 16 2026",
+      "status": "blocked",
+      "url": "https://ir.medifastinc.com/news/default.aspx",
+      "refs": [
+        "turn458search9",
+        "turn458search10",
+        "turn478search22",
+        "turn467view6",
+        "turn514view0"
+      ],
+      "short_factual_response": "Original issuer release dated Oct. 14, 2026 (NYSE: MED) says Q3 results will be announced Oct. 26; both dates are outside the news window.",
+      "raw_error": "Internal Error, dynamic module blank, or no readable listing on opened issuer page."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Medifast MED company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://ir.medifastinc.com/news/news-details/2026/Medifast-to-Announce-Financial-Results-for-the-Third-Quarter-Ended-September-30-2026/default.aspx",
+      "refs": [
+        "turn458search9",
+        "turn458search10",
+        "turn478search22",
+        "turn467view6",
+        "turn514view0"
+      ],
+      "short_factual_response": "Original issuer release dated Oct. 14, 2026 (NYSE: MED) says Q3 results will be announced Oct. 26; both dates are outside the news window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Mirum Pharmaceuticals MIRM company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn458search3",
+        "turn458search5"
+      ],
+      "short_factual_response": "Original issuer inducement release concerns Oct. 9 grants; SEC 8-K describes study-results announcement on Oct. 12. Both precede the requested window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Mirum Pharmaceuticals MIRM company announcements press release after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn458search3",
+        "turn458search5",
+        "turn478search2"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Mirum Pharmaceuticals MIRM company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://ir.mirumpharma.com/news/news-details/2026/Mirum-Pharmaceuticals-Reports-Inducement-Grants-Under-Nasdaq-Listing-Rule-5635c4-a16db4973/default.aspx",
+      "refs": [
+        "turn458search5",
+        "turn458search3",
+        "turn478search2",
+        "turn467view7",
+        "turn514view1"
+      ],
+      "short_factual_response": "Original issuer inducement release concerns Oct. 9 grants; SEC 8-K describes study-results announcement on Oct. 12. Both precede the requested window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Mirum Pharmaceuticals MIRM company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.sec.gov/Archives/edgar/data/1759425/000175942526000051/mirm-20261012.htm",
+      "refs": [
+        "turn458search5",
+        "turn458search3",
+        "turn478search2",
+        "turn467view7",
+        "turn514view1"
+      ],
+      "short_factual_response": "Original issuer inducement release concerns Oct. 9 grants; SEC 8-K describes study-results announcement on Oct. 12. Both precede the requested window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "MP Materials MP company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn460search0",
+        "turn460search1"
+      ],
+      "short_factual_response": "Official search results identify an Oct. 8 earnings-date notice as latest IR news and an Aug. 6 results release; the investor news page was dynamic and the newsroom open errored. No eligible item found in bounded checks."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "MP Materials MP company announcements press releases after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn460search0",
+        "turn460search1",
+        "turn482search29"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "MP Materials MP company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investors.mpmaterials.com/investor-news/",
+      "refs": [
+        "turn460search0",
+        "turn460search1",
+        "turn482search29",
+        "turn467view8",
+        "turn514view2"
+      ],
+      "short_factual_response": "Official search results identify an Oct. 8 earnings-date notice as latest IR news and an Aug. 6 results release; the investor news page was dynamic and the newsroom open errored. No eligible item found in bounded checks."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "MP Materials MP company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://mpmaterials.com/news/",
+      "refs": [
+        "turn460search0",
+        "turn460search1",
+        "turn482search29",
+        "turn467view8",
+        "turn514view2"
+      ],
+      "short_factual_response": "Official search results identify an Oct. 8 earnings-date notice as latest IR news and an Aug. 6 results release; the investor news page was dynamic and the newsroom open errored. No eligible item found in bounded checks."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Metallus MTUS company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn460search3",
+        "turn460search15"
+      ],
+      "short_factual_response": "Issuer and PR Newswire search results show the latest October item was the Oct. 13 third-quarter webcast notice (4:10 p.m. ET); earlier item Oct. 3. Outside window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Metallus MTUS company announcements press releases after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn460search3",
+        "turn460search15",
+        "turn482search0"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Metallus MTUS company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investors.metallus.com/overview/",
+      "refs": [
+        "turn460search3",
+        "turn482search0",
+        "turn496view4",
+        "turn482search4"
+      ],
+      "short_factual_response": "Issuer and PR Newswire search results show the latest October item was the Oct. 13 third-quarter webcast notice (4:10 p.m. ET); earlier item Oct. 3. Outside window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Metallus MTUS company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.prnewswire.com/news/metallus-inc./",
+      "refs": [
+        "turn460search3",
+        "turn482search0",
+        "turn496view4",
+        "turn482search4"
+      ],
+      "short_factual_response": "Issuer and PR Newswire search results show the latest October item was the Oct. 13 third-quarter webcast notice (4:10 p.m. ET); earlier item Oct. 3. Outside window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "NeoVolta NEOV company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn460search14",
+        "turn482search5"
+      ],
+      "short_factual_response": "Official newsroom page opened with zero readable lines; second route surfaced only older 2026 releases (latest visible Aug. 31 in an index). Original archive is not readable enough to establish absence; bounded check remains source_error."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "NeoVolta NEOV company announcements press releases after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn460search14",
+        "turn482search5"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "NeoVolta NEOV company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://neovolta.com/news/",
+      "refs": [
+        "turn460search14",
+        "turn482search5",
+        "turn482search37",
+        "turn467view10"
+      ],
+      "short_factual_response": "Official newsroom page opened with zero readable lines; second route surfaced only older 2026 releases (latest visible Aug. 31 in an index). Original archive is not readable enough to establish absence; bounded check remains source_error."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "NextNav NN company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn460search4",
+        "turn482search2"
+      ],
+      "short_factual_response": "Issuer news archive and second search route surfaced July 29 partnership material and older releases; no eligible Oct. 16–19 item surfaced. Archive itself returned no readable listing."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "NextNav NN company announcements press releases after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn460search4",
+        "turn482search2"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "NextNav NN company news October 16 2026",
+      "status": "blocked",
+      "url": "https://ir.nextnav.com/news/",
+      "refs": [
+        "turn460search4",
+        "turn482search2",
+        "turn482search3",
+        "turn467view11",
+        "turn514view4",
+        "turn514view5"
+      ],
+      "short_factual_response": "Issuer news archive and second search route surfaced July 29 partnership material and older releases; no eligible Oct. 16–19 item surfaced. Archive itself returned no readable listing.",
+      "raw_error": "Internal Error, dynamic module blank, or no readable listing on opened issuer page."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "NextNav NN company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://nextnav.com/type/press-release/",
+      "refs": [
+        "turn460search4",
+        "turn482search2",
+        "turn482search3",
+        "turn467view11",
+        "turn514view4",
+        "turn514view5"
+      ],
+      "short_factual_response": "Issuer news archive and second search route surfaced July 29 partnership material and older releases; no eligible Oct. 16–19 item surfaced. Archive itself returned no readable listing."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Oil-Dri Corporation of America ODC company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn462search2",
+        "turn462search31"
+      ],
+      "short_factual_response": "Issuer archive opened and lists Oct. 8 and Oct. 7 as newest, both before the window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Oil-Dri ODC company announcements press releases after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn462search2",
+        "turn462search31",
+        "turn485search1"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Oil-Dri Corporation of America ODC company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://oildri.gcs-web.com/news-events/company-news",
+      "refs": [
+        "turn462search2",
+        "turn485search1",
+        "turn467view12"
+      ],
+      "short_factual_response": "Issuer archive opened and lists Oct. 8 and Oct. 7 as newest, both before the window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Ranpak Holdings PACK company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn462search5",
+        "turn462search16"
+      ],
+      "short_factual_response": "Issuer news archive opened but its news list was blank; alternative company news searches surfaced Q2 results dated July 30 and no October item. Bounded check."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Ranpak PACK company announcements press releases after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn462search5",
+        "turn462search16",
+        "turn485search17"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Ranpak Holdings PACK company news October 16 2026",
+      "status": "blocked",
+      "url": "https://ir.ranpak.com/news/",
+      "refs": [
+        "turn462search5",
+        "turn485search17",
+        "turn467view13"
+      ],
+      "short_factual_response": "Issuer news archive opened but its news list was blank; alternative company news searches surfaced Q2 results dated July 30 and no October item. Bounded check.",
+      "raw_error": "Internal Error, dynamic module blank, or no readable listing on opened issuer page."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Patria Investments PAX company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn462search4",
+        "turn462search6"
+      ],
+      "short_factual_response": "Official investor release search shows the latest dated 2026 items in July; IR archive open errored, but the alternative issuer domain surfaced no in-window announcement."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Patria Investments PAX company announcements press releases after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn462search4",
+        "turn462search6",
+        "turn485search0"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Patria Investments PAX company news October 16 2026",
+      "status": "blocked",
+      "url": "https://ir.patria.com/news-events/news-releases",
+      "refs": [
+        "turn462search6",
+        "turn485search0",
+        "turn485search4",
+        "turn467view14"
+      ],
+      "short_factual_response": "Official investor release search shows the latest dated 2026 items in July; IR archive open errored, but the alternative issuer domain surfaced no in-window announcement.",
+      "raw_error": "Internal Error, dynamic module blank, or no readable listing on opened issuer page."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Patria Investments PAX company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://patria.gcs-web.com/",
+      "refs": [
+        "turn462search6",
+        "turn485search0",
+        "turn485search4",
+        "turn467view14"
+      ],
+      "short_factual_response": "Official investor release search shows the latest dated 2026 items in July; IR archive open errored, but the alternative issuer domain surfaced no in-window announcement."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Pebblebrook Hotel Trust PEB company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn462search0",
+        "turn462search7"
+      ],
+      "short_factual_response": "Official overview lists latest sale announcement Oct. 9. Opened original dividend announcement from Sept. 15; no Oct. 15–19 eligible news surfaced."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Pebblebrook PEB company announcements press releases after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn462search0",
+        "turn462search7",
+        "turn485search11"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Pebblebrook Hotel Trust PEB company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investor.pebblebrookhotels.com/overview/default.aspx",
+      "refs": [
+        "turn462search0",
+        "turn485search11",
+        "turn467view15",
+        "turn514view6"
+      ],
+      "short_factual_response": "Official overview lists latest sale announcement Oct. 9. Opened original dividend announcement from Sept. 15; no Oct. 15–19 eligible news surfaced."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Pebblebrook Hotel Trust PEB company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investor.pebblebrookhotels.com/news-1/news-releases/news-details/2026/Pebblebrook-Hotel-Trust-Declares-Dividends-for-Third-Quarter-2026/default.aspx",
+      "refs": [
+        "turn462search0",
+        "turn485search11",
+        "turn467view15",
+        "turn514view6"
+      ],
+      "short_factual_response": "Official overview lists latest sale announcement Oct. 9. Opened original dividend announcement from Sept. 15; no Oct. 15–19 eligible news surfaced."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "PLDT PHI company news October 16 2026 investor news",
+      "status": "searchresults",
+      "refs": [
+        "turn464search6",
+        "turn464search28"
+      ],
+      "short_factual_response": "Exchange disclosure table open did not render filings; search surfaced an Oct. 16 shareholder-list filing, an administrative disclosure, and latest press release references from Sept. 23. No substantive qualifying news found in bounded routes."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "PLDT PHI company announcements press releases after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn464search6",
+        "turn464search28",
+        "turn488search39"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "PLDT PHI company news October 16 2026 investor news",
+      "status": "blocked",
+      "url": "https://edge.pse.com.ph/companyDisclosures/form.do?cmpy_id=6",
+      "refs": [
+        "turn464search6",
+        "turn464search28",
+        "turn464search33",
+        "turn488search39",
+        "turn467view16",
+        "turn496view2"
+      ],
+      "short_factual_response": "Exchange disclosure table open did not render filings; search surfaced an Oct. 16 shareholder-list filing, an administrative disclosure, and latest press release references from Sept. 23. No substantive qualifying news found in bounded routes.",
+      "raw_error": "Internal Error, dynamic module blank, or no readable listing on opened issuer page."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Progress Software PRGS company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn464search8",
+        "turn488search15"
+      ],
+      "short_factual_response": "Official original Oct. 1 release is latest item shown by issuer search; page 2 lists older releases. No news in Oct. 16–19."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Progress Software PRGS company announcements press releases after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn464search8",
+        "turn488search15"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Progress Software PRGS company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investors.progress.com/press-releases?page=2",
+      "refs": [
+        "turn464search18",
+        "turn488search15",
+        "turn467view17",
+        "turn514view7"
+      ],
+      "short_factual_response": "Official original Oct. 1 release is latest item shown by issuer search; page 2 lists older releases. No news in Oct. 16–19."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Progress Software PRGS company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://progresssoftwarecorporation.gcs-web.com/news-releases/news-release-details/progress-software-connects-enterprise-knowledge-across-business",
+      "refs": [
+        "turn464search18",
+        "turn488search15",
+        "turn467view17",
+        "turn514view7"
+      ],
+      "short_factual_response": "Official original Oct. 1 release is latest item shown by issuer search; page 2 lists older releases. No news in Oct. 16–19."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Polestar PSNY company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn464search25",
+        "turn464search27"
+      ],
+      "short_factual_response": "Issuer archive opened; latest press release is Oct. 8, 2026, on nine-month retail sales; next item Sept. 3. No in-window release."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Polestar PSNY company announcements press releases after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn464search25",
+        "turn464search27",
+        "turn488search8"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Polestar PSNY company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://polestar.gcs-web.com/news-events/press-releases",
+      "refs": [
+        "turn464search27",
+        "turn488search8",
+        "turn467view18"
+      ],
+      "short_factual_response": "Issuer archive opened; latest press release is Oct. 8, 2026, on nine-month retail sales; next item Sept. 3. No in-window release."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Redwire RDW company news October 16 2026",
+      "status": "searchresults",
+      "refs": [
+        "turn464search2",
+        "turn507search0"
+      ],
+      "short_factual_response": "Official Redwire Stalker UAS release dated Oct. 15 is outside the window; company page shows date-only, while a secondary distribution result reports 7:00 a.m. EDT, well before 11:59:59 p.m. ET window start."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Redwire RDW company announcements press releases after:2026-10-15 before:2026-10-20",
+      "status": "searchresults",
+      "refs": [
+        "turn464search2",
+        "turn507search0"
+      ],
+      "short_factual_response": "Alternative company-specific/date-bounded search route run; no qualifying Oct. 16–19 item surfaced in the results, with any nearby dates recorded in the attempt reason."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Redwire RDW company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://ir.rdw.com/news-events",
+      "refs": [
+        "turn464search4",
+        "turn464search0",
+        "turn507search0",
+        "turn496view0",
+        "turn496view1",
+        "turn508view2"
+      ],
+      "short_factual_response": "Official Redwire Stalker UAS release dated Oct. 15 is outside the window; company page shows date-only, while a secondary distribution result reports 7:00 a.m. EDT, well before 11:59:59 p.m. ET window start."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Redwire RDW company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://rdw.com/newsroom/",
+      "refs": [
+        "turn464search4",
+        "turn464search0",
+        "turn507search0",
+        "turn496view0",
+        "turn496view1",
+        "turn508view2"
+      ],
+      "short_factual_response": "Official Redwire Stalker UAS release dated Oct. 15 is outside the window; company page shows date-only, while a secondary distribution result reports 7:00 a.m. EDT, well before 11:59:59 p.m. ET window start."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Redwire RDW company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://rdw.com/newsroom/redwire-secures-additional-orders-to-deliver-stalker-uas-to-u-s-national-guard-for-the-armys-next-generation-drone-operators/",
+      "refs": [
+        "turn464search4",
+        "turn464search0",
+        "turn507search0",
+        "turn496view0",
+        "turn496view1",
+        "turn508view2"
+      ],
+      "short_factual_response": "Official Redwire Stalker UAS release dated Oct. 15 is outside the window; company page shows date-only, while a secondary distribution result reports 7:00 a.m. EDT, well before 11:59:59 p.m. ET window start."
     }
   ],
   "items": [
@@ -1088,5 +2293,6 @@
       "reviewed": true,
       "reviewed_by": "This gpt-6-luna low research pass, verified against the original issuer newsroom release."
     }
-  ]
+  ],
+  "additional_items": []
 }
