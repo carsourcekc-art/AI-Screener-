@@ -3,7 +3,7 @@
   "shard_id": "news-repair-5",
   "model": "gpt-6-luna low",
   "revision": 2,
-  "checked_at_utc": "2026-10-21T04:33:28Z",
+  "checked_at_utc": "2026-10-21T04:34:15Z",
   "attempts": [
     {
       "ticker": "ABM",
@@ -125,15 +125,15 @@
     {
       "ticker": "BGC",
       "field": "News Title",
-      "outcome": "checked_no_relevant_result",
-      "checked_at_utc": "2026-10-21T04:33:28Z",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:34:15Z",
       "actualqueries": [
         "BGC Group Inc BGC news release October 16 2026"
       ],
       "sources_checked": [
         "https://www.bgcg.com/category/bgc-releases/2026/"
       ],
-      "reason": "Issuer press-release archive opened; latest items are Oct. 19 and Oct. 14 at 4:05 PM ET, latter before window."
+      "reason": "Verified in-window company news: issuer IR archive shows Oct. 19 release; original Business Wire announcement confirms BGC identity and Q3-results notice."
     },
     {
       "ticker": "BLSM",
@@ -216,15 +216,15 @@
     {
       "ticker": "CRSP",
       "field": "News Title",
-      "outcome": "checked_no_relevant_result",
-      "checked_at_utc": "2026-10-21T04:33:28Z",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:34:15Z",
       "actualqueries": [
         "CRISPR Therapeutics CRSP company news October 16 2026"
       ],
       "sources_checked": [
         "https://ir.crisprtx.com/news-releases"
       ],
-      "reason": "Issuer archive shows Oct. 19 as later/outside window; previous latest Oct. 8, then Oct. 2."
+      "reason": "Verified in-window company news: Original issuer release says Oct. 19, 2026 and identifies CRISPR Therapeutics (Nasdaq: CRSP); company announced CFO transition."
     },
     {
       "ticker": "CUBE",
@@ -484,7 +484,57 @@
         "turn309view3"
       ],
       "short_factual_response": "Issuer release confirms the Beazer vote item was released Oct. 15, 2026; discovery result lists time 4:05 PM EDT, before window start 11:59:59 PM EDT."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "BGC Group to Report Third Quarter 2026 Financial Results November 5 Business Wire Oct 19 2026",
+      "status": "pageopened",
+      "url": "https://www.businesswire.com/news/home/20261019113826/en/BGC-Group-to-Report-Third-Quarter-2026-Financial-Results-on-November-5-2026",
+      "refs": [
+        "turn330search0",
+        "turn331view0",
+        "turn328view0"
+      ],
+      "short_factual_response": "Business Wire original confirms BGC Group Nasdaq identity and Q3 results announcement; issuer IR archive dates it Oct. 19."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "CRISPR Therapeutics Announces Chief Financial Officer Transition October 19 2026",
+      "status": "pageopened",
+      "url": "https://crisprtx.gcs-web.com/news-releases/news-release-details/crispr-therapeutics-announces-chief-financial-officer-transition",
+      "refs": [
+        "turn324search1",
+        "turn326view0"
+      ],
+      "short_factual_response": "Original issuer release identifies CRSP and states Oct. 19, 2026; CFO transition announcement."
     }
   ],
-  "items": []
+  "items": [
+    {
+      "ticker": "BGC",
+      "kind": "news",
+      "url": "https://www.businesswire.com/news/home/20261019113826/en/BGC-Group-to-Report-Third-Quarter-2026-Financial-Results-on-November-5-2026",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "Original Business Wire release identifies BGC Group, Inc. (Nasdaq: BGC), lines 30, 34, 78-80; BGC IR archive lists this release under Oct. 19, 2026 (turn328view0 lines 71-75).",
+      "publication_evidence": "BGC issuer IR archive dates the release Oct. 19, 2026; within requested window.",
+      "summary": "BGC Group announced it will report third-quarter 2026 financial results on Nov. 5, 2026, with an investor conference call afterward.",
+      "published_date": "2026-10-19",
+      "checked_at_utc": "2026-10-21T04:34:15Z",
+      "reviewed": true,
+      "reviewed_by": "This gpt-6-luna low research pass, verified against original Business Wire release and issuer IR archive."
+    },
+    {
+      "ticker": "CRSP",
+      "kind": "news",
+      "url": "https://crisprtx.gcs-web.com/news-releases/news-release-details/crispr-therapeutics-announces-chief-financial-officer-transition",
+      "source_kind": "issuer",
+      "issuer_evidence": "Original issuer release identifies CRISPR Therapeutics (Nasdaq: CRSP), line 43.",
+      "publication_evidence": "Original release text states Oct. 19, 2026 (GLOBE NEWSWIRE), line 43; within requested window.",
+      "summary": "CRISPR Therapeutics announced CFO Raju Prasad would step down and SVP of Finance A.J. Silver would succeed him, effective Oct. 19.",
+      "published_date": "2026-10-19",
+      "checked_at_utc": "2026-10-21T04:34:15Z",
+      "reviewed": true,
+      "reviewed_by": "This gpt-6-luna low research pass, verified against the original issuer release."
+    }
+  ]
 }
