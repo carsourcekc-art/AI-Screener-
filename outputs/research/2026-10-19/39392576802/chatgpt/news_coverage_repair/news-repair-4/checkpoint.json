@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 36486)
-Total output lines: 2750
-
 {
   "run_id": "39392576802",
   "shard_id": "news-repair-4",
@@ -1172,7 +1169,359 @@ Total output lines: 2750
       "tool": "mcp__codex_apps__search_service_web_run",
       "query": "\"Commerce Bancshares, Inc.\" CBSH news October 15 2026 OR October 16 OR October 17 OR October 18 OR October 19",
       "url": null,
-      "status": "searchresults; bounded company-specific route, no eligible…4486 tokens truncated… "refs": [],
+      "status": "searchresults; bounded company-specific route, no eligible result independently verified in this search call",
+      "refs": [],
+      "short_factual_response": "Opened issuer financial news archive; latest surfaced release was October 1, before window.",
+      "raw_error": null
+    },
+    {
+      "ticker": "CMRC",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Commerce.com, Inc.\" CMRC news October 15 2026 OR October 16 OR October 17 OR October 18 OR October 19",
+      "url": null,
+      "status": "searchresults; bounded company-specific route, no eligible result independently verified in this search call",
+      "refs": [],
+      "short_factual_response": "Opened original company-issued GlobeNewswire notice dated October 15, 2026 at 16:30 ET, before the window opens at 23:59:59 ET. October 20 product item is after cutoff.",
+      "raw_error": null
+    },
+    {
+      "ticker": "CRNT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Ceragon Networks Ltd.\" CRNT news October 15 2026 OR October 16 OR October 17 OR October 18 OR October 19",
+      "url": null,
+      "status": "searchresults; bounded company-specific route, no eligible result independently verified in this search call",
+      "refs": [],
+      "short_factual_response": "Opened Ceragon's press-release distribution page; surfaced releases were outside the requested window.",
+      "raw_error": null
+    },
+    {
+      "ticker": "CTY",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"City Therapeutics, Inc.\" CTY news October 15 2026 OR October 16 OR October 17 OR October 18 OR October 19",
+      "url": null,
+      "status": "searchresults; bounded company-specific route, no eligible result independently verified in this search call",
+      "refs": [],
+      "short_factual_response": "Opened issuer IPO pricing release; dated October 15 at 22:37 ET, before the window opens at 23:59:59 ET. October 19 SEC filing search did not verify a substantive news announcement.",
+      "raw_error": null
+    },
+    {
+      "ticker": "CVI",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"CVR Energy Inc.\" CVI news October 15 2026 OR October 16 OR October 17 OR October 18 OR October 19",
+      "url": null,
+      "status": "searchresults; bounded company-specific route, no eligible result independently verified in this search call",
+      "refs": [],
+      "short_factual_response": "Opened issuer news archive; surfaced 2026 releases preceded the window. No eligible item verified.",
+      "raw_error": null
+    },
+    {
+      "ticker": "DCTH",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Delcath Systems, Inc.\" DCTH news October 15 2026 OR October 16 OR October 17 OR October 18 OR October 19",
+      "url": null,
+      "status": "searchresults; bounded company-specific route, no eligible result independently verified in this search call",
+      "refs": [],
+      "short_factual_response": "Search surfaced a third-party report of a Schedule 13D/A accepted October 19, but the original SEC filing was not located/opened for verification in this bounded pass; no item imported.",
+      "raw_error": null
+    },
+    {
+      "ticker": "DK",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Delek US Holdings, Inc.\" DK news October 15 2026 OR October 16 OR October 17 OR October 18 OR October 19",
+      "url": null,
+      "status": "searchresults; bounded company-specific route, no eligible result independently verified in this search call",
+      "refs": [],
+      "short_factual_response": "Issuer overview lists October 16 notice for a November 6 conference call; no other eligible in-window news verified.",
+      "raw_error": null
+    },
+    {
+      "ticker": "DTIL",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Precision BioSciences, Inc.\" DTIL news October 15 2026 OR October 16 OR October 17 OR October 18 OR October 19",
+      "url": null,
+      "status": "searchresults; bounded company-specific route, no eligible result independently verified in this search call",
+      "refs": [],
+      "short_factual_response": "Opened issuer press-release archive; latest surfaced release was October 8, before the window.",
+      "raw_error": null
+    },
+    {
+      "ticker": "EDIT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Editas Medicine\" EDIT news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://www.editasmedicine.com/newsroom/",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [
+        "turn295search0",
+        "turn321view0"
+      ],
+      "short_factual_response": "Issuer newsroom lists Oct 14 as latest item, before the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EDIT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Editas Medicine, Inc.\" EDIT press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer newsroom lists Oct 14 as latest item, before the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EDIT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Editas Medicine, Inc.\" EDIT news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer newsroom lists Oct 14 as latest item, before the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EIG",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Employers Holdings Inc\" EIG news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://investor.eig.com/press-releases",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [],
+      "short_factual_response": "Searches and issuer archive surfaced Sept 29 earnings notice and no eligible Oct 15–19 item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EIG",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Employers Holdings Inc\" EIG press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Searches and issuer archive surfaced Sept 29 earnings notice and no eligible Oct 15–19 item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EIG",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Employers Holdings Inc\" EIG news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Searches and issuer archive surfaced Sept 29 earnings notice and no eligible Oct 15–19 item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EVLV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Evolv Technologies Holdings\" EVLV news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://ir.evolvtechnology.com/news/press-releases",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [
+        "turn295search10",
+        "turn321view2"
+      ],
+      "short_factual_response": "Issuer archive latest visible items Oct 7, Oct 6 and Oct 5, before the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EVLV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Evolv Technologies Holdings, Inc.\" EVLV press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer archive latest visible items Oct 7, Oct 6 and Oct 5, before the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EVLV",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Evolv Technologies Holdings, Inc.\" EVLV news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer archive latest visible items Oct 7, Oct 6 and Oct 5, before the window.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EXPO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Exponent Inc\" EXPO news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://investors.exponent.com/investors/news-events/default.aspx",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [
+        "turn295search13",
+        "turn321view3"
+      ],
+      "short_factual_response": "Issuer archive surfaced Oct 8 earnings-date notice and no qualifying in-window release.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EXPO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Exponent, Inc.\" EXPO press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer archive surfaced Oct 8 earnings-date notice and no qualifying in-window release.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "EXPO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Exponent, Inc.\" EXPO news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer archive surfaced Oct 8 earnings-date notice and no qualifying in-window release.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FFIN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"First Financial Bankshares\" FFIN news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://www.prnewswire.com/news-releases/first-financial-bankshares-announces-third-quarter-2026-earnings-302910462.html",
+      "status": "pageopened; outside_window",
+      "refs": [
+        "turn298search1",
+        "turn311view1"
+      ],
+      "short_factual_response": "Original company-issued earnings release published Oct 15, 2026 at 16:05 ET, before the window start at 23:59:59 ET.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FFIN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"First Financial Bankshares, Inc.\" FFIN press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Original company-issued earnings release published Oct 15, 2026 at 16:05 ET, before the window start at 23:59:59 ET.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FFIN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"First Financial Bankshares, Inc.\" FFIN news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Original company-issued earnings release published Oct 15, 2026 at 16:05 ET, before the window start at 23:59:59 ET.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FLO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Flowers Foods\" FLO news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://flowersfoods.com/news/news-releases/",
+      "status": "pageopened; source_error",
+      "refs": [],
+      "short_factual_response": "The official site URL was inaccessible to the web open tool; search did not return a clearly qualifying original item.",
+      "raw_error": "URL not accessible via open tool",
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FLO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Flowers Foods, Inc.\" FLO press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "The official site URL was inaccessible to the web open tool; search did not return a clearly qualifying original item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FLO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Flowers Foods, Inc.\" FLO news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "The official site URL was inaccessible to the web open tool; search did not return a clearly qualifying original item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FORM",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"FormFactor Inc\" FORM news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://www.formfactor.com/company/news-events/press-releases/",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [
+        "turn298search2",
+        "turn321view6"
+      ],
+      "short_factual_response": "Issuer archive surfaced Oct 7 earnings-date notice and earlier releases; no in-window item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FORM",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"FormFactor, Inc.\" FORM press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer archive surfaced Oct 7 earnings-date notice and earlier releases; no in-window item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FORM",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"FormFactor, Inc.\" FORM news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer archive surfaced Oct 7 earnings-date notice and earlier releases; no in-window item.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FRSH",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Freshworks Inc\" FRSH news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026",
+      "url": "https://www.freshworks.com/company/newsroom/",
+      "status": "pageopened; archive checked; no eligible item verified",
+      "refs": [
+        "turn298search7",
+        "turn311view6"
+      ],
+      "short_factual_response": "Issuer newsroom lists Oct 12 as latest company update before the window; no eligible item found.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FRSH",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "site:investors OR site:ir \"Freshworks Inc.\" FRSH press release October 2026",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
+      "short_factual_response": "Issuer newsroom lists Oct 12 as latest company update before the window; no eligible item found.",
+      "raw_error": null,
+      "checked_at_utc": "2026-10-21T04:34:19Z"
+    },
+    {
+      "ticker": "FRSH",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "\"Freshworks Inc.\" FRSH news October 15 2026 OR October 16 2026 OR October 17 2026 OR October 18 2026 OR October 19 2026 -stock price -analysis",
+      "url": null,
+      "status": "searchresults; no independently verified eligible news item",
+      "refs": [],
       "short_factual_response": "Issuer newsroom lists Oct 12 as latest company update before the window; no eligible item found.",
       "raw_error": null,
       "checked_at_utc": "2026-10-21T04:34:19Z"
