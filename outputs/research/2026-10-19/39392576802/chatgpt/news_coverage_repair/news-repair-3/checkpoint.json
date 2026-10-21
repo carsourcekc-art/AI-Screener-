@@ -1,0 +1,404 @@
+{
+  "run_id": "39392576802",
+  "shard_id": "news-repair-3",
+  "model": "gpt-6-luna low",
+  "revision": 1,
+  "checked_at_utc": "2026-10-21T04:29:46Z",
+  "attempts": [
+    {
+      "ticker": "ABEO",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"Abeona Therapeutics\" news October 16 2026 OR October 17 OR October 18 OR October 19"
+      ],
+      "sources_checked": [
+        "https://investors.abeonatherapeutics.com/news-events/press-releases"
+      ],
+      "reason": "Issuer press-release page surfaced Sep 16 and Oct 2 releases; no in-window candidate in returned results."
+    },
+    {
+      "ticker": "ACI",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"Albertsons Companies\" news October 16 2026 OR October 17 OR October 18 OR October 19"
+      ],
+      "sources_checked": [
+        "https://www.reuters.com/legal/litigation/albertsons-begins-its-8-billion-trial-against-kroger-over-failed-merger-2026-10-19/"
+      ],
+      "reason": "Reuters original reporting published Oct 19 at 10:04 UTC says Albertsons began its court trial seeking over $8 billion in damages from Kroger over the failed merger."
+    },
+    {
+      "ticker": "AFYA",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"Afya Limited\" news October 16 2026 OR October 17 OR October 18 OR October 19"
+      ],
+      "sources_checked": [
+        "https://ir.afya.com.br/news-events/"
+      ],
+      "reason": "Search results surfaced Oct 1 Afya Day notice and prior September/August releases, no in-window candidate."
+    },
+    {
+      "ticker": "ALLT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"Allot Ltd\" news October 16 2026 OR October 17 OR October 18 OR October 19"
+      ],
+      "sources_checked": [
+        "https://www.allot.com/corporate/media-center/press-releases/"
+      ],
+      "reason": "Issuer press release search result lists Aug 12 latest; no in-window candidate."
+    },
+    {
+      "ticker": "AMC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"AMC Entertainment Holdings\" October 16 2026 news"
+      ],
+      "sources_checked": [
+        "https://investor.amctheatres.com/news-events/press-releases"
+      ],
+      "reason": "Search results surfaced market recaps and latest issuer filing dated Oct 5; no eligible in-window item found in bounded results."
+    },
+    {
+      "ticker": "ARE",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"Alexandria Real Estate Equities\" October 16 2026 news"
+      ],
+      "sources_checked": [
+        "https://investor.are.com/news-events-and-webcasts/news/"
+      ],
+      "reason": "Issuer news results show next Q3 call notice and no in-window company announcement; surfaced market recap excluded."
+    },
+    {
+      "ticker": "ATEX",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"Anterix\" October 16 2026 news"
+      ],
+      "sources_checked": [
+        "https://anterix.gcs-web.com/"
+      ],
+      "reason": "Issuer archive search result lists Sep 21 as latest release; no eligible in-window item surfaced."
+    },
+    {
+      "ticker": "AUNA",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"Auna\" October 16 2026 news"
+      ],
+      "sources_checked": [
+        "https://www.marketbeat.com/earnings/reports/2026-8-14-auna-sa-stock/"
+      ],
+      "reason": "Search results did not surface a dated in-window company-specific release; prior Oct 15 operating update was pre-window per plan."
+    },
+    {
+      "ticker": "AZZ",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"AZZ Inc\" news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.marketscreener.com/quote/stock/AZZ-INC-11748/news/"
+      ],
+      "reason": "MarketScreener results show Oct 16 amendment to quarterly report filing and Oct 14 earnings release; the amendment is a filing notice, no eligible company news item verified in original source."
+    },
+    {
+      "ticker": "BIO",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"Bio-Rad Laboratories\" news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.bio-rad.com/press-releases/"
+      ],
+      "reason": "Issuer pages show Q2 results and a November 4 Q3 results notice, no in-window release."
+    },
+    {
+      "ticker": "BRSP",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"BrightSpire Capital\" news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://brightspire.gcs-web.com/news-releases?page=1"
+      ],
+      "reason": "Issuer results show Oct 1 Q3 date notice and September financing/dividend items; no in-window candidate."
+    },
+    {
+      "ticker": "CBRL",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"Cracker Barrel\" news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.crackerbarrel.com/newsroom/news-releases"
+      ],
+      "reason": "Search results include lifestyle articles and company releases dated Aug/Sep; Oct 20 holiday announcement is after cutoff."
+    },
+    {
+      "ticker": "CHY",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"Calamos Convertible and High Income\" news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.calamos.com/about/news/"
+      ],
+      "reason": "Monthly distribution notice dated Oct 1; no in-window fund-specific release surfaced."
+    },
+    {
+      "ticker": "CMP",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"Compass Minerals\" news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.compassminerals.com/news"
+      ],
+      "reason": "SEC filing accepted Oct 15 at 4:36 PM ET, before window; issuer news result dated Oct 13. No later eligible item."
+    },
+    {
+      "ticker": "CRML",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"Critical Metals Corp\" news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.criticalmetalscorp.com/news-events/"
+      ],
+      "reason": "Issuer archive results show Oct 5 latest release; market result excerpts ambiguous / outside window; no in-window item verified."
+    },
+    {
+      "ticker": "CTVA",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"Corteva\" news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://cortevaagriscience.gcs-web.com/news-events/news-releases"
+      ],
+      "reason": "Search results surfaced market recap and a UK agronomy update dated Oct 19; no qualifying company-specific news item confirmed in original issuer press release results."
+    },
+    {
+      "ticker": "CVEO",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"Civeo Corporation\" news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://ir.civeo.com/communications/media-releases"
+      ],
+      "reason": "Issuer release archive search result shows July 30 latest results; Oct 15 blog item is not clear company news; no qualifying release verified."
+    },
+    {
+      "ticker": "DIBS",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"1stdibs.com\" news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.1stdibs.com/overview/default.aspx"
+      ],
+      "reason": "Issuer investor page lists Oct 13 earnings-date notice and Oct 6 conference; no in-window candidate surfaced."
+    },
+    {
+      "ticker": "ECVT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"Ecovyst Inc\" news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.prnewswire.com/news/ecovyst-inc./?page=1&pagesize=25"
+      ],
+      "reason": "Search results show Aug 5 Q2 release and prior CFO transition; no eligible news surfaced in window."
+    },
+    {
+      "ticker": "EIC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "queries": [
+        "\"Eagle Point Income Company\" news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1754836/000110465926115751/tm2617192d2_8k.htm"
+      ],
+      "reason": "SEC filing/event and original Business Wire item were dated Oct 14, before window; no in-window item surfaced."
+    }
+  ],
+  "items": [
+    {
+      "ticker": "ACI",
+      "kind": "news",
+      "url": "https://www.reuters.com/legal/litigation/albertsons-begins-its-8-billion-trial-against-kroger-over-failed-merger-2026-10-19/",
+      "source_kind": "original_reporting",
+      "issuer_evidence": "Reuters identifies Albertsons Companies (ACI.N) as the grocery company pursuing damages against Kroger in litigation over the terminated $24.6 billion merger.",
+      "publication_evidence": "Reuters by Tom Hals, published October 19, 2026 at 10:04 AM UTC; article states the trial was beginning that Monday.",
+      "summary": "Albertsons began a two-week Delaware Court of Chancery trial seeking more than $8 billion in damages from Kroger over the failed merger; Kroger disputes the claims.",
+      "date_precision": "timestamp",
+      "published_at": "2026-10-19T10:04:13Z",
+      "checked_at_utc": "2026-10-21T04:29:46Z",
+      "reviewed": true,
+      "reviewed_by": "gpt-6-luna low; this conversation opened and reviewed the Reuters original report"
+    }
+  ],
+  "source_checks": [
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "system2_search_query",
+      "queries": [
+        "\"Abeona Therapeutics\" news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "\"Albertsons Companies\" news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "\"Afya Limited\" news October 16 2026 OR October 17 OR October 18 OR October 19",
+        "\"Allot Ltd\" news October 16 2026 OR October 17 OR October 18 OR October 19"
+      ],
+      "status": "success",
+      "refs": [
+        "turn204news48",
+        "turn204search0",
+        "turn204search1",
+        "turn204search4"
+      ],
+      "response": "Returned a qualifying Reuters Oct 19 story for ACI; issuer archive results for ABEO, AFYA, ALLT showed only older releases."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "system2_search_query",
+      "queries": [
+        "\"AMC Entertainment Holdings\" October 16 2026 news",
+        "\"Alexandria Real Estate Equities\" October 16 2026 news",
+        "\"Anterix\" October 16 2026 news",
+        "\"Auna\" October 16 2026 news"
+      ],
+      "status": "success",
+      "refs": [
+        "turn206search2",
+        "turn206search4",
+        "turn206search12",
+        "turn206search19"
+      ],
+      "response": "No eligible in-window company-specific news identified for AMC, ARE, ATEX, AUNA in returned results."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "system2_search_query",
+      "queries": [
+        "\"AZZ Inc\" news October 16 2026",
+        "\"Bio-Rad Laboratories\" news October 16 2026",
+        "\"BrightSpire Capital\" news October 16 2026",
+        "\"Cracker Barrel\" news October 16 2026"
+      ],
+      "status": "success",
+      "refs": [
+        "turn209search1",
+        "turn209search2",
+        "turn209search6",
+        "turn209search19"
+      ],
+      "response": "No eligible news surfaced for AZZ, BIO, BRSP, CBRL; issuer archives/third-party results pointed to older releases."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "system2_search_query",
+      "queries": [
+        "\"Calamos Convertible and High Income\" news October 16 2026",
+        "\"Compass Minerals\" news October 16 2026",
+        "\"Critical Metals Corp\" news October 16 2026",
+        "\"Corteva\" news October 16 2026"
+      ],
+      "status": "success",
+      "refs": [
+        "turn211search0",
+        "turn211search3",
+        "turn211search17",
+        "turn211search22"
+      ],
+      "response": "No eligible in-window company item verified for CHY, CMP, CRML, CTVA; surfaced items were pre-window, market recap, or an agronomy update."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "system2_search_query",
+      "queries": [
+        "\"Civeo Corporation\" news October 16 2026",
+        "\"1stdibs.com\" news October 16 2026",
+        "\"Ecovyst Inc\" news October 16 2026",
+        "\"Eagle Point Income Company\" news October 16 2026"
+      ],
+      "status": "success",
+      "refs": [
+        "turn212search0",
+        "turn212search1",
+        "turn212search4",
+        "turn212search32"
+      ],
+      "response": "No eligible in-window news found for CVEO, DIBS, ECVT, EIC; EIC original filing was Oct 14."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "operation": "open",
+      "queries": [],
+      "urls": [
+        "https://www.reuters.com/legal/litigation/albertsons-begins-its-8-billion-trial-against-kroger-over-failed-merger-2026-10-19/",
+        "https://www.marketscreener.com/quote/stock/AZZ-INC-11748/news/",
+        "https://www.otcmarkets.com/stock/ENGS/news/Energys-Group-Announces-Receipt-of-Determination-Letter-from-Nasdaq-Capital-Market?e=&id=3383078",
+        "https://www.sec.gov/Archives/edgar/data/1754836/000110465926115751/tm2617192d2_8k.htm"
+      ],
+      "status": "success",
+      "refs": [
+        "turn217view0",
+        "turn217view1",
+        "turn217view2",
+        "turn217view3"
+      ],
+      "response": "Opened Reuters original with publication time and factual details; AZZ result listing confirms Oct 16 filing; OTC Markets page was blocked/empty; SEC filing confirms EIC Oct 14."
+    }
+  ],
+  "raw_errors": [
+    {
+      "ref": "turn217view2",
+      "url": "https://www.otcmarkets.com/stock/ENGS/news/Energys-Group-Announces-Receipt-of-Determination-Letter-from-Nasdaq-Capital-Market?e=&id=3383078",
+      "status": "page_empty_after_open",
+      "detail": "Opened OTC Markets search lead; response returned one line with no page content. This was an incidental extra query outside the 20-ticker saved subset, not included in attempt counts."
+    }
+  ]
+}
