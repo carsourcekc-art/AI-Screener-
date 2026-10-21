@@ -59,3 +59,16 @@ Already present in pinned collectors/news_sources.py: PRNewswire/GlobeNewswire p
 
 ## Resume message
 Use thedukeryan/AI-Screener-. Read AGENTS.md, docs/SCREENER_STATE.json and docs/SCREENER_REVIEW_TRACKER_2026-10-21.md plus linked reports. Continue only the task I request. Preserve run39392576802 and its verified outputs; do not repeat collection, research or digest generation merely to recover context. Keep daily schedules paused. Clearly distinguish proposed, implemented and tested work.
+
+
+## Grouped repair plan and bounded field trials — COMPLETE
+
+The GPT-6.1 Sol high repair worklist is saved at `docs/SCREENER_REPAIR_WORKLIST_2026-10-21.md`. It groups recommended work into (1) prompt/resume/GitHub start reliability, (2) field-specific repairs, (3) source measurement and recovery, and (4) optional indicators and backtesting. Recommendations only; no production edits or full run were made.
+
+Small tests used four explicitly selected GPT-6-Luna low agents and one GPT-6.1 Sol high agent. No CSV/imports, full run, dependency install, Gemini call, workflow launch or schedule change. Reports:
+- News: `docs/tool_review_2026-10-21/news_sample_test.md` — one eligible DOLE item; AGO/DCTH/FLO did not meet the window/evidence checks.
+- Earnings: `docs/tool_review_2026-10-21/earnings_sample_test.md` — 0/3 accepted; ambiguous, stale or after-cutoff evidence.
+- Insider: `docs/tool_review_2026-10-21/insider_sample_test.md` — 0/3 provider responses; balance was $0.00, so coverage was not tested.
+- Institutional: `docs/tool_review_2026-10-21/institutional_sample_test.md` — AAL unauthorized; ABCL/ABEO balance $0.00. Coverage remains unknown.
+
+Interpretation: the public web sample found a single supported addition in a four-company sample. The connected financial-data plugin could not return the insider/institutional data because access/balance errors blocked the calls; those failures do not establish that records are absent.
