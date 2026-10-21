@@ -2,8 +2,8 @@
   "run_id": "39392576802",
   "shard_id": "news-repair-5",
   "model": "gpt-6-luna low",
-  "revision": "news coverage recovery checkpoint",
-  "checked_at_utc": "2026-10-21T04:32:26.452Z",
+  "revision": 2,
+  "checked_at_utc": "2026-10-21T04:33:28Z",
   "attempts": [
     {
       "ticker": "ABM",
@@ -108,6 +108,162 @@
         "https://www.avient.com/investors/investor-news"
       ],
       "reason": "Issuer investor news archive opened; latest item Oct. 14; preceding entries Oct. 9 and Oct. 6, all before window."
+    },
+    {
+      "ticker": "BBCP",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:28Z",
+      "actualqueries": [
+        "Concrete Pumping Holdings BBCP company news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.concretepumpingholdings.com/news-events/press-releases"
+      ],
+      "reason": "Opened issuer archive; latest press release Sep. 3, 2026, with preceding releases earlier."
+    },
+    {
+      "ticker": "BGC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:28Z",
+      "actualqueries": [
+        "BGC Group Inc BGC news release October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.bgcg.com/category/bgc-releases/2026/"
+      ],
+      "reason": "Issuer press-release archive opened; latest items are Oct. 19 and Oct. 14 at 4:05 PM ET, latter before window."
+    },
+    {
+      "ticker": "BLSM",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:28Z",
+      "actualqueries": [
+        "BlossomHill Therapeutics BLSM news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://ir.bhtherapeutics.com/press-releases"
+      ],
+      "reason": "Issuer archive opened; newest release Sep. 28, 2026, earlier entries Sep. 18 and Sep. 15."
+    },
+    {
+      "ticker": "BTQ",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:28Z",
+      "actualqueries": [
+        "BTQ Technologies Corp BTQ news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.btq.com/news"
+      ],
+      "reason": "Issuer newsroom opened; latest release Sep. 30, 2026, older releases follow."
+    },
+    {
+      "ticker": "CAMP",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:28Z",
+      "actualqueries": [
+        "CAMP4 Therapeutics CAMP company news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/10/14/3380635/0/en/camp4-to-participate-in-chardan-s-10th-annual-healthcare-conference.html"
+      ],
+      "reason": "Issuer-sourced GlobeNewswire release verifies Oct. 14, 2026 at 08:00 ET; outside window."
+    },
+    {
+      "ticker": "CDZI",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:28Z",
+      "actualqueries": [
+        "Cadiz Inc CDZI news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.cadizinc.com/"
+      ],
+      "reason": "Issuer investor page identifies Nasdaq CDZI; archive/search shows latest company release Sep. 25, 2026."
+    },
+    {
+      "ticker": "CLMB",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:28Z",
+      "actualqueries": [
+        "Climb Global Solutions CLMB news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.climbglobalsolutions.com/investors/news-events"
+      ],
+      "reason": "Issuer page lists latest news Oct. 15 at 8:30 AM EDT, before 11:59 PM window start."
+    },
+    {
+      "ticker": "CNMD",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:28Z",
+      "actualqueries": [
+        "CONMED Corporation CNMD news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://conmed.gcs-web.com/news-releases/current"
+      ],
+      "reason": "Issuer archive shows latest item Oct. 1, 2026; next Aug. 26."
+    },
+    {
+      "ticker": "CRSP",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:28Z",
+      "actualqueries": [
+        "CRISPR Therapeutics CRSP company news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://ir.crisprtx.com/news-releases"
+      ],
+      "reason": "Issuer archive shows Oct. 19 as later/outside window; previous latest Oct. 8, then Oct. 2."
+    },
+    {
+      "ticker": "CUBE",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:28Z",
+      "actualqueries": [
+        "CubeSmart CUBE news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://investors.cubesmart.com/news/news-details/2026/CubeSmart-Announces-the-Date-of-Its-Third-Quarter-2026-Earnings-Release-and-Conference-Call/default.aspx"
+      ],
+      "reason": "Issuer release page verifies Oct. 6 earnings-date announcement, outside window."
+    },
+    {
+      "ticker": "CWBC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:28Z",
+      "actualqueries": [
+        "Community West Bancshares CWBC news October 16 2026"
+      ],
+      "sources_checked": [
+        "https://www.communitywestbank.com/about/newsroom"
+      ],
+      "reason": "Issuer newsroom lists Q2 2026 results Jul. 23 and other releases earlier; none in window."
+    },
+    {
+      "ticker": "DFH",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T04:33:28Z",
+      "actualqueries": [
+        "Dream Finders Homes DFH Beazer shareholder vote October 15 2026 press release"
+      ],
+      "sources_checked": [
+        "https://investors.dreamfindershomes.com/news-events/press-releases/detail/69/beazer-homes-stockholders-overwhelmingly-vote-to-approve"
+      ],
+      "reason": "Issuer release confirms the Beazer vote item was released Oct. 15, 2026; discovery result lists time 4:05 PM EDT, before window start 11:59:59 PM EDT."
     }
   ],
   "source_checks": [
@@ -196,6 +352,139 @@
         "turn269view3"
       ],
       "short_factual_response": "Official investor archive shows Oct. 14, Oct. 9 and Oct. 6 entries as newest."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Concrete Pumping Holdings BBCP company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.concretepumpingholdings.com/news-events/press-releases",
+      "refs": [
+        "turn292search2",
+        "turn302view0"
+      ],
+      "short_factual_response": "Opened issuer archive; latest press release Sep. 3, 2026, with preceding releases earlier."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "BGC Group Inc BGC news release October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.bgcg.com/category/bgc-releases/2026/",
+      "refs": [
+        "turn292search0",
+        "turn302view1"
+      ],
+      "short_factual_response": "Issuer press-release archive opened; latest items are Oct. 19 and Oct. 14 at 4:05 PM ET, latter before window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "BlossomHill Therapeutics BLSM news October 16 2026",
+      "status": "pageopened",
+      "url": "https://ir.bhtherapeutics.com/press-releases",
+      "refs": [
+        "turn292search9",
+        "turn302view2"
+      ],
+      "short_factual_response": "Issuer archive opened; newest release Sep. 28, 2026, earlier entries Sep. 18 and Sep. 15."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "BTQ Technologies Corp BTQ news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.btq.com/news",
+      "refs": [
+        "turn292search1",
+        "turn302view3"
+      ],
+      "short_factual_response": "Issuer newsroom opened; latest release Sep. 30, 2026, older releases follow."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "CAMP4 Therapeutics CAMP company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.globenewswire.com/news-release/2026/10/14/3380635/0/en/camp4-to-participate-in-chardan-s-10th-annual-healthcare-conference.html",
+      "refs": [
+        "turn294search16",
+        "turn310view0"
+      ],
+      "short_factual_response": "Issuer-sourced GlobeNewswire release verifies Oct. 14, 2026 at 08:00 ET; outside window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Cadiz Inc CDZI news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investors.cadizinc.com/",
+      "refs": [
+        "turn294search5",
+        "turn303view1"
+      ],
+      "short_factual_response": "Issuer investor page identifies Nasdaq CDZI; archive/search shows latest company release Sep. 25, 2026."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Climb Global Solutions CLMB news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.climbglobalsolutions.com/investors/news-events",
+      "refs": [
+        "turn294search1",
+        "turn303view2"
+      ],
+      "short_factual_response": "Issuer page lists latest news Oct. 15 at 8:30 AM EDT, before 11:59 PM window start."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "CONMED Corporation CNMD news October 16 2026",
+      "status": "pageopened",
+      "url": "https://conmed.gcs-web.com/news-releases/current",
+      "refs": [
+        "turn294search26",
+        "turn303view3"
+      ],
+      "short_factual_response": "Issuer archive shows latest item Oct. 1, 2026; next Aug. 26."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "CRISPR Therapeutics CRSP company news October 16 2026",
+      "status": "pageopened",
+      "url": "https://ir.crisprtx.com/news-releases",
+      "refs": [
+        "turn296search12",
+        "turn309view0"
+      ],
+      "short_factual_response": "Issuer archive shows Oct. 19 as later/outside window; previous latest Oct. 8, then Oct. 2."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "CubeSmart CUBE news October 16 2026",
+      "status": "pageopened",
+      "url": "https://investors.cubesmart.com/news/news-details/2026/CubeSmart-Announces-the-Date-of-Its-Third-Quarter-2026-Earnings-Release-and-Conference-Call/default.aspx",
+      "refs": [
+        "turn296search17",
+        "turn310view1"
+      ],
+      "short_factual_response": "Issuer release page verifies Oct. 6 earnings-date announcement, outside window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Community West Bancshares CWBC news October 16 2026",
+      "status": "pageopened",
+      "url": "https://www.communitywestbank.com/about/newsroom",
+      "refs": [
+        "turn296search6",
+        "turn310view2"
+      ],
+      "short_factual_response": "Issuer newsroom lists Q2 2026 results Jul. 23 and other releases earlier; none in window."
+    },
+    {
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "Dream Finders Homes DFH Beazer shareholder vote October 15 2026 press release",
+      "status": "pageopened",
+      "url": "https://investors.dreamfindershomes.com/news-events/press-releases/detail/69/beazer-homes-stockholders-overwhelmingly-vote-to-approve",
+      "refs": [
+        "turn296search2",
+        "turn309view3"
+      ],
+      "short_factual_response": "Issuer release confirms the Beazer vote item was released Oct. 15, 2026; discovery result lists time 4:05 PM EDT, before window start 11:59:59 PM EDT."
     }
-  ]
+  ],
+  "items": []
 }
