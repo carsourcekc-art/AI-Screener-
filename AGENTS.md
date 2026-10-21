@@ -1,5 +1,12 @@
 # Screener operating instructions
 
+Read docs/RESEARCH_SOURCE_QUALITY.md for current source receipts, safe schema
+repairs, required version2 research checks and local completion fallback.
+The coordinator supplies workers the exact assigned rows, source window,
+schema and available file/tool paths. Specialists need the relevant procedure
+and assignment; do not reread unrelated full-run history in every20-row turn.
+Automatically continue the next saved chunk without asking the user.
+
 For any full screener run, start or resume docs/RUN_FULL_SCREENER.txt and read
 docs/FULL_RUN_PROCEDURE.md, docs/SCREENER_GOALS.md and docs/SCREENER_STATE.json.
 
@@ -39,3 +46,4 @@ research and valid CSVs when optional Gemini or artifacts fail. Do not hide
 execution failures, claim unexecuted tests passed, or recollect an existing run.
 Keep daily schedules paused. Read current recovery diagnostics before claiming
 unattended operation is ready.
+

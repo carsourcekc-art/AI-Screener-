@@ -1,3 +1,7 @@
+## Current source-quality and execution update
+
+Read RESEARCH_SOURCE_QUALITY.md. Its actual-receipt, broad-search, source-breaker and local-completion rules supersede older execution-unavailable and issuer-only interpretations below. New default contracts require policy2; existing legacy runs retain explicit uncertainty. Workers receive20-ticker chunks and the coordinator automatically continues their saved assignments.
+
 # Required combined screener run
 
 ## Current parallel continuation update — 2026-10-20

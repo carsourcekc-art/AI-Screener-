@@ -3,6 +3,7 @@ import unittest
 
 from screener.parallel_research import (canonical_hash, make_plan, merge_shards,
                                         repaired_retry_plan)
+from test_research_quality import check, opened
 
 
 class ParallelResearchTests(unittest.TestCase):
@@ -192,6 +193,86 @@ class ParallelResearchTests(unittest.TestCase):
         self.assertEqual(len(repaired_retry_plan(report, [pair])), 1)
         self.assertEqual(repaired_retry_plan(report, [pair], [pair]), [])
 
+    def test_strict_plan_policy_is_immutable_and_survives_legacy_worker(self):
+        self.queue["coverage_policy"] = {"version": 2}
+        self.plan = make_plan(self.queue, self.template, "123")
+        checkpoints = self.completed_checkpoints()
+        checkpoints[0]["coverage_policy"] = {"version": 1}
+        result = merge_shards(self.plan, self.template, checkpoints)
+        self.assertEqual(result["research_log"]["coverage_policy"], {"version": 2})
+        self.assertEqual(len(result["report"]["research_quality_pending_fields"]), 13)
+        self.assertFalse(result["report"]["ready_for_import"])
+
+    def test_required_queue_policy_protects_plan_when_log_policy_was_omitted(self):
+        self.queue["required_research_coverage_policy"] = 2
+        self.plan = make_plan(self.queue, self.template, "123")
+        result = merge_shards(self.plan, self.template, self.completed_checkpoints())
+        self.assertEqual(self.plan["required_research_coverage_policy"], 2)
+        self.assertEqual(result["report"]["coverage_policy_version"], 2)
+        self.assertEqual(len(result["report"]["research_quality_pending_fields"]), 13)
+        self.assertFalse(result["report"]["ready_for_import"])
+
+    def test_actual_receipts_survive_merge_and_only_resolve_their_owned_ticker(self):
+        checkpoints = self.completed_checkpoints()
+        cp = checkpoints[0]
+        cp["coverage_policy"] = {"version": 2}
+        cp["source_checks"] = [check(ticker="T0"), opened(ticker="T0")]
+        cp["attempts"][0]["source_check_ids"] = ["broad", "issuer"]
+        result = merge_shards(self.plan, self.template, checkpoints)
+        log = result["research_log"]
+        self.assertEqual(log["source_checks"][0]["receipt_ref"], "actual-tool-result-1")
+        self.assertEqual(log["source_checks"][0]["shard_id"], "batch-01")
+        self.assertEqual(result["report"]["measured_source_checks"], 2)
+        self.assertEqual(len(result["report"]["research_quality_pending_fields"]), 12)
+        self.assertNotIn({"ticker": "T0", "field": "News Title", "shard_id": "batch-01"},
+                         result["report"]["pending_fields"])
+        self.assertTrue(any(item["reason"] == "research_quality_insufficient"
+                            for item in result["report"]["retry_candidates"]))
+
+    def test_malformed_receipts_are_kept_without_erasing_other_worker_progress(self):
+        cp = self.checkpoint()
+        cp["attempts"] = [self.attempt()]
+        cp["source_checks"] = {"actual_unusable_response": "partial notes"}
+        result = merge_shards(self.plan, self.template, [cp])
+        self.assertEqual(len(result["research_log"]["attempts"]), 1)
+        self.assertEqual(result["report"]["malformed_source_checks"], 1)
+        self.assertEqual(result["research_log"]["source_checks"][0]["raw_source_checks"],
+                         cp["source_checks"])
+
+    def test_receipt_cannot_cross_assignment_boundary(self):
+        cp = self.checkpoint()
+        cp["source_checks"] = [check(ticker="T1")]
+        with self.assertRaisesRegex(ValueError, "Foreign source receipt"):
+            merge_shards(self.plan, self.template, [cp])
+
+    def test_merge_repairs_real_earnings_kind_and_publication_aliases(self):
+        cp = self.checkpoint()
+        cp["attempts"] = [self.attempt(field="Earnings Date", outcome="verified")]
+        cp["items"] = [{"ticker": "T0", "kind": "field_value", "field": "Earnings Date",
+                        "value": "2026-11-01", "confirmation": "issuer_confirmed",
+                        "event_basis": "results_release", "reviewed": True,
+                        "reviewed_by": "actual worker source check", "source_kind": "issuer",
+                        "url": "https://example.com/issuer-release", "issuer_evidence": "Issuer T0",
+                        "publication_evidence": "Original release date October 17",
+                        "publication_date": "2026-10-17", "date_precision": "date",
+                        "checked_at_utc": "2026-10-20T12:00:00Z"}]
+        result = merge_shards(self.plan, self.template, [cp])
+        self.assertEqual(result["evidence"]["items"][0]["kind"], "earnings_date")
+        self.assertEqual(result["research_log"]["attempts"][0]["outcome"], "verified")
+        self.assertTrue(result["report"]["schema_repairs"])
+        self.assertEqual(cp["items"][0]["kind"], "field_value")
+
+    def test_merge_rejects_conflicting_schema_alias_as_individual_candidate(self):
+        cp = self.checkpoint()
+        cp["attempts"] = [self.attempt()]
+        cp["items"] = [{"ticker": "T0", "kind": "news", "publication_date": "2026-10-17",
+                        "published_date": "2026-10-18", "publication_precision": "date"}]
+        result = merge_shards(self.plan, self.template, [cp])
+        self.assertEqual(len(result["report"]["rejected_evidence"]), 1)
+        self.assertEqual(result["evidence"]["items"], [])
+        self.assertEqual(len(result["research_log"]["attempts"]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -9,7 +9,8 @@ from datetime import timedelta
 import hashlib
 import json
 
-from .chatgpt_supplement import reviewed_item, timestamp
+from .chatgpt_supplement import normalize_evidence_schema, reviewed_item, timestamp
+from .research_quality import assess_research_quality
 
 TERMINAL = {"verified", "checked_no_relevant_result", "source_error",
             "unsupported_definition", "not_applicable"}
@@ -62,6 +63,11 @@ def make_plan(queue, template, run_id, workers=5):
     core = {"version": 1, "run_id": str(run_id), "queue_digest": canonical_hash(queue),
             "evidence_metadata": {name: template[name] for name in META},
             "checkpoint_tickers": 20, "shards": shards}
+    if queue.get("coverage_policy") is not None or queue.get("required_research_coverage_policy") is not None:
+        required = queue.get("required_research_coverage_policy", 1)
+        quality = assess_research_quality({"coverage_policy": queue.get("coverage_policy")}, required)
+        core["coverage_policy"] = {"version": quality["policy_version"]}
+        core["required_research_coverage_policy"] = required
     return dict(core, plan_digest=canonical_hash(core))
 
 
@@ -95,7 +101,11 @@ def merge_shards(plan, template, checkpoints):
     if {name: template.get(name) for name in META} != plan["evidence_metadata"]:
         raise ValueError("Evidence metadata changed")
     merged, items, plugin_checks, models = {}, [], [], {}
-    rejected, seen_shards = [], set()
+    source_checks, policies = [], []
+    if plan.get("coverage_policy") is not None:
+        assess_research_quality({"coverage_policy": plan["coverage_policy"]})
+        policies.append(plan["coverage_policy"])
+    rejected, seen_shards, schema_repairs = [], set(), []
     cutoff = timestamp(template["cutoff"])
     start = timestamp(template["news_window_start"])
     for checkpoint in checkpoints:
@@ -109,6 +119,22 @@ def merge_shards(plan, template, checkpoints):
         if type(checkpoint.get("revision")) is not int or checkpoint["revision"] < 1:
             raise ValueError("Checkpoint needs a positive revision")
         models[sid] = checkpoint.get("model") or "unknown"
+        if checkpoint.get("coverage_policy") is not None:
+            assess_research_quality({"coverage_policy": checkpoint["coverage_policy"]})
+            policies.append(checkpoint["coverage_policy"])
+        receipts = checkpoint.get("source_checks", [])
+        if not isinstance(receipts, list):
+            # Keep the malformed raw value visible; never invent receipt fields.
+            receipts = [{"raw_source_checks": deepcopy(receipts),
+                         "validation_issue": "source_checks must be a list"}]
+        for check in receipts:
+            if isinstance(check, dict):
+                ticker, field = check.get("ticker"), check.get("field")
+                if isinstance(ticker, str) and isinstance(field, str) and owners.get((ticker, field)) != sid:
+                    raise ValueError("Foreign source receipt ticker/field")
+                source_checks.append(dict(deepcopy(check), shard_id=sid))
+            else:
+                source_checks.append(deepcopy(check))
         for entry in checkpoint.get("attempts", []):
             pair = entry.get("ticker"), entry.get("field")
             if owners.get(pair) != sid or pair in merged:
@@ -142,6 +168,10 @@ def merge_shards(plan, template, checkpoints):
             if not any(pair[0] == ticker and owner == sid for pair, owner in owners.items()):
                 raise ValueError("Foreign evidence ticker")
             try:
+                item, repairs = normalize_evidence_schema(item)
+                if repairs:
+                    schema_repairs.append({"ticker": ticker, "field": item.get("field"),
+                                           "shard_id": sid, "repairs": repairs})
                 pair = evidence_pair(item)
             except ValueError as exc:
                 if item.get("field") is not None and owners.get((ticker, item["field"])) != sid:
@@ -180,11 +210,20 @@ def merge_shards(plan, template, checkpoints):
                 entry["retry_required"] = True
             retry.append({"ticker": pair[0], "field": pair[1],
                           "shard_id": owners[pair], "reason": "evidence_not_accepted"})
+    log = {"run_id": plan["run_id"], "baseline_sha256": template["baseline_sha256"],
+           "model": models, "attempts": [merged[k] for k in sorted(merged)],
+           "plugin_checks": plugin_checks, "source_checks": source_checks}
+    if policies:
+        # A strict shard or plan cannot be downgraded by a legacy checkpoint.
+        log["coverage_policy"] = deepcopy(max(policies, key=lambda value: value["version"]))
+    quality = assess_research_quality(log, plan.get("required_research_coverage_policy"))
+    quality_pending = {(item["ticker"], item["field"]) for item in quality["pending_fields"]}
     pending = [{"ticker": pair[0], "field": pair[1], "shard_id": owner}
                for pair, owner in sorted(owners.items())
                if pair not in merged or merged[pair]["outcome"] not in TERMINAL
                or merged[pair].get("audit_requires_retry") is True
-               or merged[pair].get("retry_required") is True]
+               or merged[pair].get("retry_required") is True
+               or pair in quality_pending]
     errors = [{"ticker": pair[0], "field": pair[1], "shard_id": owners[pair],
                "reason": "source_error"}
               for pair, entry in sorted(merged.items())
@@ -195,17 +234,26 @@ def merge_shards(plan, template, checkpoints):
     report = {"run_id": plan["run_id"], "plan_digest": plan["plan_digest"],
               "expected_tickers": sum(len(s["rows"]) for s in plan["shards"]),
               "expected_fields": len(owners), "logged_fields": len(merged),
+              "schema_repairs": schema_repairs,
               "pending_fields": pending, "rejected_evidence": rejected,
               "retry_candidates": retry + [x for x in errors
                   if (x["ticker"], x["field"]) not in {(r["ticker"], r["field"]) for r in retry}],
               "missing_shards": [s["shard_id"] for s in plan["shards"]
                                  if s["shard_id"] not in seen_shards],
               "plugin_calls": sum(x["calls"] for x in plugin_checks),
+              "plugin_calls_basis": "recorded claims; actual receipts measured separately",
+              "coverage_policy_version": quality["policy_version"],
+              "measured_source_checks": len(quality["checks"]),
+              "malformed_source_checks": len(quality["invalid_checks"]),
+              "research_quality_pending_fields": quality["pending_fields"],
+              "warnings": quality["warnings"],
               "ready_for_import": not pending,
               "verified_import": False, "complete": False}
-    log = {"run_id": plan["run_id"], "baseline_sha256": template["baseline_sha256"],
-           "model": models, "attempts": [merged[k] for k in sorted(merged)],
-           "plugin_checks": plugin_checks}
+    already_queued = {(item["ticker"], item["field"]) for item in report["retry_candidates"]}
+    report["retry_candidates"].extend({"ticker": ticker, "field": field,
+                                       "shard_id": owners[(ticker, field)],
+                                       "reason": "research_quality_insufficient"}
+                                      for ticker, field in sorted(quality_pending - already_queued))
     evidence = dict(deepcopy(template), items=items)
     return {"research_log": log, "evidence": evidence, "report": report}
 
@@ -217,3 +265,4 @@ def repaired_retry_plan(report, repaired_pairs, already_retried=()):
     return [deepcopy(item) for item in report["retry_candidates"]
             if (item["ticker"], item["field"]) in repaired
             and (item["ticker"], item["field"]) not in retried]
+

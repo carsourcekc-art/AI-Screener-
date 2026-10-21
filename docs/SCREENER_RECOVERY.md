@@ -1,5 +1,22 @@
 # Screener recovery and access
 
+## Current update — October21
+
+Read RESEARCH_SOURCE_QUALITY.md. Local Python execution is now available;
+139 focused tests passed. All378 remaining news entries were actually rechecked
+by five explicit Luna low workers, and80 wrongly unsupported earnings entries
+were also rechecked. The coordinator can import locally and publish/verify the
+saved CSVs through the working connector. Older execution-unavailable notes
+below are historical. GitHub's job-start failure itself remains unexplained;
+it no longer needs to block researched CSV delivery. Gemini's key is unavailable
+locally; missing summaries are an explicit optional gap.
+
+For a contents read returning empty content on a large file, fetch its exact blob
+SHA through github_fetch_blob and verify source hashes before importing.
+Latest authoritative merge: chatgpt/news_coverage_repair/merged_evidence.json
+and merged_research_log.json under the saved source directory. New reviewed
+files are saved under chatgpt/reviewed-001/. Consult actual state and receipt.
+
 Updated 2026-10-20. Read with AGENTS.md, FULL_RUN_PROCEDURE.md,
 PARALLEL_RESEARCH_PROCEDURE.md and the current SCREENER_STATE.json.
 This replaces older recovery notes; original audit history remains saved.
@@ -134,3 +151,4 @@ candidate/date/summary/artifact problems.
 A prompt cannot grant account execution access or force the availability/model
 of future agents. If platform execution still fails, preserve every result and
 the exact blocker. Do not claim the complete unattended process is ready.
+

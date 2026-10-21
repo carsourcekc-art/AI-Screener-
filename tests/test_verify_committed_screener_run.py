@@ -40,6 +40,7 @@ class PublishedOutputVerificationTests(unittest.TestCase):
                   "extended_chatgpt_reviewed.csv": b"Ticker\nABC\n",
                   "screener_chatgpt_reviewed.csv": b"Ticker\nABC\n",
                   "field_coverage.csv": b"Export\n",
+                  "source_health.json": b'{"version":1}',
                   "extended_chatgpt_reviewed.report.json": b'{"applied":[]}'}
         self.files = {self.output + "/" + name: value for name, value in bodies.items()}
         self.files[self.output + "/manifest.json"] = encode({
@@ -87,6 +88,59 @@ class PublishedOutputVerificationTests(unittest.TestCase):
         self.log["plugin_checks"][0]["calls"] = 0
         self.make_remote()
         with self.assertRaisesRegex(ValueError, "Claimed completion"):
+            self.verify()
+
+    def strict_receipts(self):
+        self.log["coverage_policy"] = {"version": 2}
+        self.log["attempts"][0].update(retry_after_repair_completed=True,
+                                      source_check_ids=["retry"])
+        self.log["source_checks"] = [
+            {"check_id": "retry", "ticker": "ABC", "field": "News Title",
+             "tool_name": "web", "action": "open", "route": "issuer",
+             "url": "https://issuer.example/news", "checked_at_utc": "2026-10-20T19:00:00Z",
+             "status": "error", "error": "HTTP 403", "phase": "retry_after_repair",
+             "receipt_ref": "actual-retry-result"},
+            {"check_id": "plugin", "tool_name": "Zacks", "action": "plugin", "route": "plugin",
+             "checked_at_utc": "2026-10-20T19:01:00Z", "status": "restricted",
+             "receipt_ref": "actual-plugin-result"}]
+
+    def test_strict_actual_plugin_receipt_can_complete_without_legacy_call_totals(self):
+        self.strict_receipts()
+        self.log["plugin_checks"] = []
+        self.make_remote()
+        result = self.verify()
+        self.assertTrue(result["complete"])
+        self.assertTrue(result["plugin_stage_tested"])
+
+    def test_strict_legacy_totals_cannot_replace_actual_plugin_receipt(self):
+        self.strict_receipts()
+        self.log["source_checks"].pop()
+        self.make_remote()
+        with self.assertRaisesRegex(ValueError, "actual plugin receipt"):
+            self.verify()
+
+    def test_strict_malformed_plugin_receipt_cannot_replace_actual_call(self):
+        self.strict_receipts()
+        self.log["source_checks"][-1].pop("receipt_ref")
+        self.make_remote()
+        with self.assertRaisesRegex(ValueError, "actual plugin receipt"):
+            self.verify()
+
+    def test_partial_strict_receipt_counts_quality_failures_as_pending(self):
+        self.status["research_complete"] = False
+        self.log["coverage_policy"] = {"version": 2}
+        self.log["attempts"][0]["outcome"] = "checked_no_relevant_result"
+        self.make_remote()
+        result = self.verify()
+        self.assertFalse(result["complete"])
+        self.assertEqual(result["queued_fields_pending"], 1)
+        self.assertEqual(result["queued_fields_terminal"], 0)
+
+    def test_pinned_source_contract_requires_v2_despite_legacy_output_log(self):
+        self.make_remote()
+        self.files[self.source + "/full_run_status.json"] = json.dumps({
+            "baseline_hashes": self.hashes, "required_research_coverage_policy": 2}).encode()
+        with self.assertRaisesRegex(ValueError, "research quality"):
             self.verify()
 
     def test_audit_retry_marker_blocks_claimed_completion(self):
@@ -137,3 +191,4 @@ class PublishedOutputVerificationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

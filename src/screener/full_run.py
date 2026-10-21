@@ -14,6 +14,7 @@ import re
 import tempfile
 
 from .chatgpt_supplement import apply_file, timestamp
+from .research_quality import assess_research_quality, plugin_tested, source_health
 
 FIELDS = ("News Title", "Earnings Date", "Revenue Surprise %",
           "EPS Growth This Year", "LT Debt/Equity")
@@ -43,9 +44,11 @@ def write_json(path, value):
     Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
 
 
-def prepare(run_directory, cutoff):
+def prepare(run_directory, cutoff, *, coverage_policy_version=2):
     """Save the entire missing-field queue after the immutable source CSVs exist."""
     root = Path(run_directory)
+    if type(coverage_policy_version) is not int or coverage_policy_version not in {1, 2}:
+        raise ValueError("Unsupported required research coverage policy")
     end = timestamp(cutoff)
     hashes = {name: digest(root / name) for name in ("extended.csv", "screener.csv")}
     marker = root / "full_run_status.json"
@@ -73,11 +76,13 @@ def prepare(run_directory, cutoff):
                 "compatibility_baseline_sha256": hashes["screener.csv"], "items": []}
     write_json(root / "chatgpt_work_queue.json",
                {"baseline_hashes": hashes, "cutoff": cutoff, "rows": queue,
+                "required_research_coverage_policy": coverage_policy_version,
                 "field_counts_after_sources": counts(columns, rows),
                 "batch_size": 20, "pilot_limit": None})
     write_json(root / "chatgpt_evidence_template.json", evidence)
     result = {"version": 1, "run_id": root.name, "status": "AWAITING_CHATGPT_RESEARCH",
               "complete": False, "cutoff": cutoff, "baseline_hashes": hashes,
+              "required_research_coverage_policy": coverage_policy_version,
               "rows": len(rows), "queued_tickers": len(queue),
               "queued_fields": sum(len(row["missing_fields"]) for row in queue),
               "required_phases": ["github_sources_and_apis", "chatgpt_web_and_plugins",
@@ -152,17 +157,22 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
         if entry["outcome"] in TERMINAL and not (entry.get("sources_checked") or entry.get("queries") or entry.get("reason")):
             raise ValueError("Research attempt needs an audit trail")
         attempts[pair] = entry
+    required_policy = max(contract.get("required_research_coverage_policy", 1),
+                          queue.get("required_research_coverage_policy", 1))
+    quality = assess_research_quality(log, required_policy)
+    quality_pending = {(item["ticker"], item["field"]) for item in quality["pending_fields"]}
     def pending_work():
         return sorted(pair for pair in required if pair not in attempts
                       or attempts[pair]["outcome"] not in TERMINAL
                       or attempts[pair].get("audit_requires_retry") is True
-                      or attempts[pair].get("retry_required") is True)
+                      or attempts[pair].get("retry_required") is True
+                      or pair in quality_pending)
     pending = pending_work()
     plugins = log.get("plugin_checks", [])
     for check in plugins:
         if type(check.get("calls")) is not int or check["calls"] < 0 or not check.get("name") or not check.get("status"):
             raise ValueError("Plugin check needs a name, status and actual call count")
-    plugins_tested = any(check["calls"] > 0 for check in plugins)
+    plugins_tested = plugin_tested(log, quality)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent) as work:
         stage = Path(work) / "reviewed"
@@ -214,6 +224,9 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
                     writer.writerow([original, name, a.get(name, 0), b[name], len(after)])
         write_json(stage / "approved_evidence.json", evidence)
         write_json(stage / "research_log.json", log)
+        health = source_health(log, full["applied"], evidence.get("items", []),
+                               required_policy_version=required_policy)
+        write_json(stage / "source_health.json", health)
         pending = pending_work()
         research_complete = not pending and plugins_tested and (continue_on_rejected or not full["rejected"])
         historical_unknown = sum(entry.get("observation_time_status") == "unknown_historical"
@@ -226,8 +239,15 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
                   "pending_fields": pending, "plugin_stage_tested": plugins_tested,
                   "plugin_checks": plugins, "rejected_evidence": full["rejected"],
                   "warnings": (([str(len(full["rejected"])) + " evidence item(s) rejected and flagged; valid rows retained"] if full["rejected"] else [])
-                               + ([str(historical_unknown) + " historical attempts have unknown observation times; saved times are not check times and per-call receipts were unavailable"] if historical_unknown else [])),
+                               + ([str(historical_unknown) + " historical attempts have unknown observation times; saved times are not check times and per-call receipts were unavailable"] if historical_unknown else [])
+                               + health["warnings"]),
                   "historical_observation_times_unknown": historical_unknown,
+                  "coverage_policy_version": quality["policy_version"],
+                  "required_research_coverage_policy": quality["policy_version"],
+                  "research_quality_pending_fields": quality["pending_fields"],
+                  "source_health": {name: health[name] for name in (
+                      "measured_source_checks", "malformed_source_checks", "accepted_field_additions",
+                      "accepted_news_additions", "actions", "statuses")},
                   "digest_followup": digest_result,
                   "remaining_priority_gaps": sum(blank(row.get(field)) for row in read_csv(stage / "extended_chatgpt_reviewed.csv")[1] for field in FIELDS),
                   "remaining_gaps": sum(blank(row.get(field)) for row in read_csv(stage / "extended_chatgpt_reviewed.csv")[1] for field in read_csv(root / "extended.csv")[0]),
@@ -243,7 +263,7 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
     return result
 
 
-def verify_saved(downloaded_directory, commit):
+def verify_saved(downloaded_directory, commit, *, required_policy_version=None):
     """Verify a folder fetched at a pinned GitHub commit before making a receipt.
 
     The caller must actually fetch the files from GitHub. This function performs
@@ -262,7 +282,22 @@ def verify_saved(downloaded_directory, commit):
         if Path(name).name != name or digest(root / name) != expected:
             raise ValueError("Saved output manifest mismatch")
     status = json.loads((root / "full_run_status.json").read_text())
+    log = json.loads((root / "research_log.json").read_text())
+    required_policy = max(required_policy_version or 1,
+                          status.get("required_research_coverage_policy", 1),
+                          status.get("coverage_policy_version", 1))
+    quality = assess_research_quality(log, required_policy)
+    if quality["strict"]:
+        if "source_health.json" not in manifest:
+            raise ValueError("Version-two research needs a saved source health report")
+        if status["research_complete"] and quality["pending_fields"]:
+            raise ValueError("Claimed completion does not pass research quality checks")
+        if status["research_complete"] and not plugin_tested(log, quality):
+            raise ValueError("Claimed completion needs an actual plugin receipt")
     complete = status["research_complete"]
     return dict(status, complete=complete,
+                required_research_coverage_policy=quality["policy_version"],
+                plugin_stage_tested=plugin_tested(log, quality),
                 status=("COMPLETE_WITH_GAPS" if status["remaining_gaps"] else "COMPLETE") if complete else "PARTIAL_CHATGPT_RESEARCH",
                 saved_commit=commit, remotely_fetched_files_verified=True)
+

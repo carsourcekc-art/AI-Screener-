@@ -20,6 +20,7 @@ import urllib.request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from screener.full_run import TERMINAL, verify_saved
+from screener.research_quality import assess_research_quality, plugin_tested
 
 RECEIPT_ROOT = Path("outputs/research/full_runs")
 
@@ -77,12 +78,14 @@ def download_and_verify(repository, output_directory, commit, run_id, fetch=None
                 raise ValueError("Unsafe or invalid output manifest entry")
             (root / name).write_bytes(fetch(base + output_directory + "/" + name))
         (root / "manifest.json").write_bytes(manifest_bytes)
-        receipt = verify_saved(root, commit)
-        if receipt.get("run_id") != run_id:
-            raise ValueError("Output status belongs to a different run")
         source = match.group(1)
         queue = remote_json(source + "/chatgpt_work_queue.json")
         contract = remote_json(source + "/full_run_status.json")
+        required_policy = max(queue.get("required_research_coverage_policy", 1),
+                              contract.get("required_research_coverage_policy", 1))
+        receipt = verify_saved(root, commit, required_policy_version=required_policy)
+        if receipt.get("run_id") != run_id:
+            raise ValueError("Output status belongs to a different run")
         if (queue.get("baseline_hashes") != receipt.get("baseline_hashes") or
                 contract.get("baseline_hashes") != receipt.get("baseline_hashes")):
             raise ValueError("Pinned source contract and combined output disagree")
@@ -102,8 +105,9 @@ def download_and_verify(repository, output_directory, commit, run_id, fetch=None
                    attempts[pair].get("outcome") not in TERMINAL or
                    attempts[pair].get("audit_requires_retry") is True or
                    attempts[pair].get("retry_required") is True}
-        called = any(type(check.get("calls")) is int and check["calls"] > 0
-                     for check in log.get("plugin_checks", []))
+        quality = assess_research_quality(log, receipt["required_research_coverage_policy"])
+        pending.update((item["ticker"], item["field"]) for item in quality["pending_fields"])
+        called = plugin_tested(log, quality)
         report_path = root / "extended_chatgpt_reviewed.report.json"
         if not report_path.exists():
             raise ValueError("Reviewed import report is missing")
@@ -173,3 +177,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

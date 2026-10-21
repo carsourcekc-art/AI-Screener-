@@ -1,0 +1,96 @@
+{
+  "repository": "thedukeryan/AI-Screener-",
+  "source_run_id": "39392576802",
+  "local_directory": "/workspace/scratch/737b7ae8597c/screener",
+  "bootstrap": "51 connector-downloaded files: all 30 src files, 6 completion/request scripts, 8 focused test files, project requirements and 5 current procedure/state docs; AGENTS was already present",
+  "test_command": "PYTHONPATH=src python -m unittest discover -s tests -p 'test_*.py'",
+  "tests_run": 139,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds": 1.915,
+  "result": "PASS",
+  "suites": [
+    "test_full_run_contract.py",
+    "test_evidence_dates.py",
+    "test_gemini_resume.py",
+    "test_parallel_research.py",
+    "test_verify_committed_screener_run.py",
+    "test_full_run_audit.py",
+    "test_screener_request.py",
+    "test_source_screener_request.py"
+  ],
+  "warnings": [
+    "Pandas NumPy-reload warnings in synthetic adapter tests; no failed assertions"
+  ],
+  "python": "3.12.14",
+  "pandas": "2.2.3",
+  "pytest_available": false,
+  "requests_available": false,
+  "gemini_key_present": false,
+  "github_token_present": false,
+  "new_source_runs": 0,
+  "new_gemini_calls": 0,
+  "production_code_changes": [
+    "src/screener/chatgpt_supplement.py",
+    "src/screener/research_quality.py",
+    "src/screener/full_run.py",
+    "src/screener/parallel_research.py",
+    "scripts/verify_committed_screener_run.py"
+  ],
+  "finalize_executed": false,
+  "github_job_failure_resolved": false,
+  "local_import_route_available": true,
+  "local_import_scope": "Stdlib importer and optional-no-key Gemini path can run from exact connector-downloaded source files. GitHub token is unnecessary for connector reads/writes. This does not restore the unavailable GitHub runner or expose its secret Gemini key.",
+  "required_source_files": [
+    "extended.csv",
+    "screener.csv",
+    "full_run_status.json",
+    "chatgpt_work_queue.json"
+  ],
+  "required_research_files": [
+    "chatgpt/approved_evidence.json",
+    "chatgpt/research_log.json"
+  ],
+  "safe_finish_command_after_parent_reconciliation": "PYTHONPATH=src python scripts/finish_full_screener_run.py --run-directory outputs/research/2026-10-19/39392576802 --evidence outputs/research/2026-10-19/39392576802/chatgpt/approved_evidence.json --research-log outputs/research/2026-10-19/39392576802/chatgpt/research_log.json --output outputs/research/2026-10-19/39392576802/chatgpt/reviewed-001",
+  "finish_expected_without_gemini_key": "Valid researched CSVs save, summaries are explicitly marked GEMINI_API_KEY_MISSING. Parent must retain honest pending research and save/read back pinned files through connector before any completion claim.",
+  "research_quality_tests": 29,
+  "parallel_tests": 23,
+  "test_changes": [
+    "tests/test_schema_normalization.py",
+    "tests/test_research_quality.py",
+    "tests/test_parallel_research.py",
+    "tests/test_full_run_contract.py",
+    "tests/test_verify_committed_screener_run.py"
+  ],
+  "committed_to_github": false,
+  "syntax_compilation": "PASS",
+  "quality_policy": {
+    "strict_opt_in": {
+      "coverage_policy": {
+        "version": 2
+      }
+    },
+    "gates": [
+      "Individual broad discovery, second distinct route, opened source/date findings for news no-result",
+      "Actual receipt references required; malformed receipts remain visible",
+      "Financial unsupported/not-applicable does not complete News Title",
+      "Source errors may remain terminal after a genuine bounded repair retry",
+      "Historical verified evidence remains importable",
+      "Unknown genuine fetch clocks explicitly preserve uncertainty without forced repeat",
+      "Pinned verification rechecks strict quality before certifying completion"
+    ],
+    "source_health_output": "source_health.json, included in final manifest",
+    "source_controls": "One web403 stops the exact URL only. Provider-wide restriction, web429/quota or multiple distinct forbidden URLs may stop the domain. Plugin auth/premium/quota stops its tool route. Other sources continue.",
+    "legacy_plugin_claims": "Historical recorded totals only, excluded from measured receipt counts and useful-import attribution",
+    "useful_addition_counts": "Only actual accepted importer report; tool linkage requires matching evidence source_check_ids",
+    "parallel_merge": "Preserves source_checks and strongest explicit coverage policy, applies quality pending/retry gates",
+    "strict_plugin_stage": "Version2 requires an actual valid action=plugin receipt. Genuine restricted, quota, authentication, error, no_data and success responses all count as a test; useful accepted additions remain separate. Finalization, local pinned verification and committed remote verification share the same helper. Version1 retains legacy compatibility warnings.",
+    "pinned_pending_counts": "Strict quality failures are counted as pending in pinned partial receipts, even when the raw outcome was terminal.",
+    "new_contract_default": "prepare defaults to required_research_coverage_policy=2 in contract and queue. Plans retain this immutable requirement. Finalize and pinned verification enforce it even when the log omits/downgrades policy. Existing saved legacy contracts are unchanged; old synthetic fixtures explicitly use version1.",
+    "safe_schema_repair": "normalize_evidence_schema returns deepcopied item plus repair notes. Exact confirmed Earnings Date kind alias, publication_date/date_precision/actual_reviewer aliases, missing precision from exactly one valid explicit publication field, and missing news kind from exact News Title plus explicit summary are safely repaired. Conflicts/unsupported aliases are per-item rejections. Normal source/cutoff/eligibility validators still run; no dates/times/facts are invented."
+  },
+  "pinned_verifier_tests": 15,
+  "schema_normalization_tests": 10,
+  "frozen_for_parent_publication": true
+}

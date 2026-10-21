@@ -1,0 +1,104 @@
+{
+  "run_id": "39392576802",
+  "recorded_at_utc": "2026-10-21T07:31:08.385302+00:00",
+  "baseline_news": 115,
+  "combined_news": 146,
+  "baseline_earnings": 387,
+  "combined_earnings": 429,
+  "rows": 500,
+  "news_added": 31,
+  "earnings_dates_added": 42,
+  "financial_fields_added": {
+    "Revenue Surprise %": 1,
+    "LT Debt/Equity": 5
+  },
+  "fields_added_total": 79,
+  "pending_fields": 0,
+  "research_outcomes": {
+    "unsupported_definition": 182,
+    "checked_no_relevant_result": 407,
+    "verified": 79,
+    "source_error": 8,
+    "not_applicable": 137
+  },
+  "source_errors": [
+    {
+      "ticker": "AGO",
+      "field": "News Title",
+      "reason": "Issuer pressroom page opened but returned no readable release listing; bounded check cannot establish absence."
+    },
+    {
+      "ticker": "DCTH",
+      "field": "News Title",
+      "reason": "Search surfaced a third-party report of a Schedule 13D/A accepted October 19, but the original SEC filing was not located/opened for verification in this bounded pass; no item imported."
+    },
+    {
+      "ticker": "DOLE",
+      "field": "News Title",
+      "reason": "Search snippet identified an Oct 19 Business Wire release, but the Business Wire original was not verified; direct open returned inaccessible. Candidate deferred pending original source verification."
+    },
+    {
+      "ticker": "FLO",
+      "field": "News Title",
+      "reason": "The official site URL was inaccessible to the web open tool; search did not return a clearly qualifying original item."
+    },
+    {
+      "ticker": "NEOV",
+      "field": "News Title",
+      "reason": "Official newsroom page opened with zero readable lines; second route surfaced only older 2026 releases (latest visible Aug. 31 in an index). Original archive is not readable enough to establish absence; bounded check remains source_error."
+    },
+    {
+      "ticker": "PWP",
+      "field": "News Title",
+      "reason": "FT showed an Oct 18 company-specific feature headline but blocked facts behind subscription; Reuters report on merger collapse was dated Oct 14, outside window. Issuer release archive showed no in-window release."
+    },
+    {
+      "ticker": "TATT",
+      "field": "Earnings Date",
+      "reason": "The original issuer newsroom could not be opened (403, then timeout). SEC and issuer search results confirm the prior Aug. 5 Q2 release; the surfaced Nov. 11 date is explicitly an unconfirmed estimate. No issuer-confirmed next date could be verified."
+    },
+    {
+      "ticker": "TATT",
+      "field": "News Title",
+      "reason": "Issuer newsroom page returned HTTP 403; search/archive results exposed no in-window candidate, so original-source verification unavailable."
+    }
+  ],
+  "research_recovery": {
+    "news_rechecked": 378,
+    "news_plan_expected": 378,
+    "earnings_rechecked": 80,
+    "independent_whole_queue_certification": false,
+    "historical_financial_receipts": "Unavailable; preserved claims are not fresh verification.",
+    "remaining_wrongly_undefined_earnings": 0
+  },
+  "source_health": {
+    "measured_source_checks": 620,
+    "malformed_source_checks": 0,
+    "accepted_field_additions": 79,
+    "accepted_news_additions": 31,
+    "actions": {
+      "search": 396,
+      "open": 223,
+      "plugin": 1
+    },
+    "statuses": {
+      "success": 613,
+      "restricted": 6,
+      "error": 1
+    }
+  },
+  "historical_observation_times_unknown": 314,
+  "warnings": [
+    "314 historical attempts have unknown observation times; saved times are not check times and per-call receipts were unavailable",
+    "Legacy outcomes are recorded claims; source receipts do not certify search depth.",
+    "619 genuine receipt(s) lack a retained fetch time; review times are not fetch times.",
+    "Legacy plugin call totals are historical claims, excluded from measured source checks."
+  ],
+  "gemini_status": "GEMINI_API_KEY_MISSING",
+  "gemini_missing_digests": 146,
+  "new_gemini_calls": 0,
+  "new_source_runs": 0,
+  "daily_schedules": "paused",
+  "output_directory": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002",
+  "remote_verification": "PENDING"
+}

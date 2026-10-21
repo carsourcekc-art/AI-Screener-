@@ -57,7 +57,7 @@ class FullRunTests(unittest.TestCase):
         write_csv(self.root / "extended.csv", self.rows)
         short = [dict(row, **{"Revenue Surprise": row["Revenue Surprise %"] + "%"}) for row in self.rows]
         write_csv(self.root / "screener.csv", short)
-        self.contract = prepare(self.root, CUTOFF)
+        self.contract = prepare(self.root, CUTOFF, coverage_policy_version=1)
         self.evidence = json.loads((self.root / "chatgpt_evidence_template.json").read_text())
         self.evidence["items"] = [story(), story("earnings_date")]
         self.log = {"run_id": self.root.name,
@@ -210,7 +210,7 @@ class FullRunTests(unittest.TestCase):
         write_csv(self.root / "extended.csv", self.rows)
         write_csv(self.root / "screener.csv", self.rows)
         (self.root / "full_run_status.json").unlink()
-        self.contract = prepare(self.root, CUTOFF)
+        self.contract = prepare(self.root, CUTOFF, coverage_policy_version=1)
         self.evidence = json.loads((self.root / "chatgpt_evidence_template.json").read_text())
         self.evidence["items"] = [story(), story("earnings_date")]
         self.log["baseline_sha256"] = self.contract["baseline_hashes"]["extended.csv"]
@@ -332,3 +332,4 @@ class DigestFollowupTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

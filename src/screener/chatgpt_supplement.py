@@ -6,6 +6,7 @@ original publisher page and verify issuer, publication date and each fact.
 from __future__ import annotations
 
 import csv
+from copy import deepcopy
 from datetime import date, datetime, time, timedelta, timezone
 import hashlib
 import ipaddress
@@ -110,6 +111,81 @@ def public_source(value):
     return value
 
 
+def normalize_evidence_schema(item):
+    """Repair exact, unambiguous schema aliases without inventing source facts.
+
+    Return a copy and repair notes. Conflicting aliases remain an individual
+    rejected candidate; the original object and every source value are retained.
+    The ordinary evidence validators still decide eligibility after this step.
+    """
+    if not isinstance(item, dict):
+        raise ValueError("Evidence must be an object")
+    result, notes = deepcopy(item), []
+
+    if "actual_reviewer" in result:
+        alias = result["actual_reviewer"]
+        if not isinstance(alias, str) or not alias.strip():
+            raise ValueError("actual_reviewer alias must identify the actual reviewer")
+        canonical = result.get("reviewed_by")
+        if canonical not in (None, "") and canonical != alias:
+            raise ValueError("Conflicting actual_reviewer and reviewed_by")
+        if canonical in (None, ""):
+            result["reviewed_by"] = alias
+            notes.append("Copied explicit actual_reviewer to reviewed_by")
+    if (result.get("kind") in (None, "") and result.get("field") == "News Title"
+            and isinstance(result.get("summary"), str) and result["summary"].strip()):
+        result["kind"] = "news"
+        notes.append("Identified news from exact News Title field and explicit summary")
+
+    def iso_date(value):
+        return (isinstance(value, str) and len(value) == 10
+                and date.fromisoformat(value).isoformat() == value)
+
+    if "publication_date" in result:
+        alias = result["publication_date"]
+        if not iso_date(alias):
+            raise ValueError("publication_date alias must be an explicit ISO date")
+        canonical = result.get("published_date")
+        if canonical not in (None, "") and canonical != alias:
+            raise ValueError("Conflicting publication_date and published_date")
+        if canonical in (None, ""):
+            result["published_date"] = alias
+            notes.append("Copied explicit publication_date to published_date")
+    if "date_precision" in result:
+        alias = result["date_precision"]
+        if alias not in ("date", "timestamp"):
+            raise ValueError("date_precision alias must be date or timestamp")
+        canonical = result.get("publication_precision")
+        if canonical not in (None, "") and canonical != alias:
+            raise ValueError("Conflicting date_precision and publication_precision")
+        if canonical in (None, ""):
+            result["publication_precision"] = alias
+            notes.append("Copied date_precision to publication_precision")
+    if result.get("publication_precision") in (None, ""):
+        valid_date = valid_timestamp = False
+        try:
+            valid_date = iso_date(result.get("published_date"))
+        except (ValueError, TypeError):
+            pass
+        try:
+            timestamp(result.get("published_at"))
+            valid_timestamp = True
+        except (ValueError, TypeError):
+            pass
+        if valid_date == valid_timestamp:
+            raise ValueError("Cannot infer publication precision without exactly one valid publication field")
+        result["publication_precision"] = "date" if valid_date else "timestamp"
+        notes.append("Inferred publication precision from the sole explicit valid publication field")
+    if result.get("kind") == "field_value" and result.get("field") == "Earnings Date":
+        if (result.get("confirmation") != "issuer_confirmed"
+                or result.get("event_basis") not in ("results_release", "earnings_call")
+                or not iso_date(result.get("value"))):
+            raise ValueError("Earnings Date alias needs an explicit issuer-confirmed event and ISO date")
+        result["kind"] = "earnings_date"
+        notes.append("Reclassified exact issuer-confirmed Earnings Date field_value as earnings_date")
+    return result, notes
+
+
 def reviewed_item(item, cutoff, window_start):
     if item.get("reviewed") is not True or not item.get("reviewed_by"):
         raise ValueError("Candidate is missing independent review")
@@ -161,13 +237,23 @@ def apply_reviewed(frame, evidence, *, compatibility=False):
         raise ValueError("Invalid news window")
     report = {"rows_before": len(rows), "news_added": 0, "earnings_dates_added": 0,
               "fields_added": {}, "rejected": [], "kept_existing": [], "applied": [],
+              "schema_repairs": [],
               "scope": "Reviewed source supplement; no claim of complete news coverage"}
-    for item_index, item in enumerate(evidence.get("items", [])):
+    for item_index, raw_item in enumerate(evidence.get("items", [])):
+        item = raw_item if isinstance(raw_item, dict) else {}
         symbol = str(item.get("ticker", ""))
         context = {"ticker": symbol, "field": item.get("field") or (
             "News Title" if item.get("kind") == "news" else "Earnings Date"),
             "kind": item.get("kind"), "item_index": item_index,
             "evidence_id": item.get("evidence_id", item.get("url"))}
+        try:
+            item, repairs = normalize_evidence_schema(raw_item)
+        except (KeyError, TypeError, ValueError, OverflowError) as exc:
+            report["rejected"].append({**context, "reason": str(exc)})
+            continue
+        if repairs:
+            report["schema_repairs"].append({**context, "normalized_kind": item.get("kind"),
+                                             "repairs": repairs})
         if symbol not in by_ticker:
             report["rejected"].append({**context, "reason": "Ticker absent from baseline"})
             continue
@@ -271,3 +357,4 @@ def apply_file(input_path, evidence_path, output_path, *, compatibility=False):
                   output_sha256=hashlib.sha256(destination.read_bytes()).hexdigest())
     destination.with_suffix(".report.json").write_text(json.dumps(report, indent=2)+"\n")
     return report
+

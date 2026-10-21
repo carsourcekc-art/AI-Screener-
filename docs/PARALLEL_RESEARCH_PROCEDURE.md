@@ -1,3 +1,7 @@
+## Current source-quality and execution update
+
+Read RESEARCH_SOURCE_QUALITY.md. Its receipt, broad-search, per-source recovery and local-completion rules supersede older execution-unavailable assumptions. Give Luna workers20-ticker chunks and automatically continue their saved ownership. New default contracts require coverage policy2.
+
 # Parallel research and recovery
 
 Updated 2026-10-20. This extends FULL_RUN_PROCEDURE.md. It does not enable daily
