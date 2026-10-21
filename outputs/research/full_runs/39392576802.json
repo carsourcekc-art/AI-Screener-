@@ -1,0 +1,528 @@
+{
+  "version": 1,
+  "run_id": "39392576802",
+  "complete": true,
+  "status": "COMPLETE_WITH_GAPS",
+  "research_complete": true,
+  "baseline_hashes": {
+    "extended.csv": "53d91b50c9b235c54852368cce4123b0f89b93d2b3cca103efb1cbdf1c63e854",
+    "screener.csv": "e60f8ce0cd1aaa47e2caf3873685c26d8be2713ee8963df33599ad8d57cb7dec"
+  },
+  "rows": 500,
+  "news_added": 31,
+  "earnings_dates_added": 42,
+  "fields_added": {
+    "Revenue Surprise %": 1,
+    "LT Debt/Equity": 5
+  },
+  "pending_fields": [],
+  "plugin_stage_tested": true,
+  "plugin_checks": [
+    {
+      "name": "Zacks Financial Data — get_real_time_news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 7,
+      "status": "success",
+      "reason": "Seven actual calls in this run. Calls for the first five queue symbols returned results outside cutoff or no data. Four subsequent calls covered queue tickers 21–40; returned post-cutoff items were not imported. Date-eligible content must be traced to original sources."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 2,
+      "status": "restricted",
+      "reason": "An earlier single-symbol discovery call and a 20-symbol Oct 15+ batch call both returned restricted access. The batch surfaced only older or pre-window items for ARCB, ARRY, ANGO, ARE and an Oct 15 ASAN item before the cutoff; no restricted content was imported."
+    },
+    {
+      "name": "Zacks real-time news",
+      "calls": 1,
+      "status": "success",
+      "reason": "Actual five-ticker call returned article for ATLC (Oct 7, outside cutoff window), no_data for ASAN, ATLQ, AUNA and AVIR."
+    },
+    {
+      "name": "Zacks real-time news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Actual batched calls covered 20 tickers. Returned mostly no_data or generic market commentary; no Zacks item imported as company news."
+    },
+    {
+      "name": "The Fly Market Intelligence",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual 20-ticker query returned restricted access; its only ticker-specific result was an AZZ price-target note dated Oct 15 05:28 ET, before the news window. No restricted content used."
+    },
+    {
+      "name": "Zacks real-time news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Actual four batch calls covered all 20 tickers. Returned articles were generic stock/earnings previews or after the cutoff; no Zacks article was imported as company news."
+    },
+    {
+      "name": "The Fly Market Intelligence",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual 20-ticker query returned restricted access; it surfaced pre-window CBIO and CAMP items. No restricted content used."
+    },
+    {
+      "name": "Zacks real-time news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Actual four batch calls covered all 20 tickers. Returned market commentary/earnings previews only; no result was imported as company news."
+    },
+    {
+      "name": "The Fly Market Intelligence",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual 20-ticker query returned restricted access and a CNS market-wrap item dated Oct 15 19:24 ET, before the saved window start; no restricted content used."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers. Returned older generic commentary for DK (Oct 15 11:43 ET), DOLE (Oct 12), DY (Oct 20 after cutoff), EDIT (Oct 9 before window); none qualified as eligible company news."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual 20-symbol call returned accessType=restricted. No restricted article content was used."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers. No eligible issuer announcement was confirmed from returned items; only returned eligible-ticker dates were cross-checked against issuer material."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual 20-symbol call returned accessType=restricted; restricted article text was not used."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers. Returned articles were checked against issuer publication dates; no eligible Zacks item was imported as company news."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual 20-symbol call returned restricted access; restricted content was not used."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers; returned material was used only for discovery and checked against original issuer publication dates."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual batch call returned restricted access; no restricted content was used."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers; news leads were cross-checked against issuer release pages where available."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual call returned restricted access; no restricted content was used."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers; returned discovery items were checked against issuer sources."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual 20-symbol call returned restricted access; no restricted content was imported."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers; discovery leads were checked against issuer sources and the fixed news window."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual 20-symbol call returned restricted access; no restricted content was used."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers; results were checked against original issuer sources and fixed window."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual call returned restricted access; no restricted text or facts were imported."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers; leads were checked against issuer sources and window boundaries."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual call returned restricted access; no restricted content used."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers; surfaced leads were checked against issuer sources and the fixed window."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual call returned restricted access; no restricted content was used."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers; discovery results checked against issuers and the saved time window."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual call returned restricted access; no restricted content was imported."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers; returned leads were checked against issuer pages and dates."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual call returned restricted access; no restricted content was imported."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers; candidate headlines were checked against issuer pages and the saved date window."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual 20-symbol call returned restricted access; no restricted content was used."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers; dates and potential leads checked against issuer releases."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual batch call returned restricted access; no restricted content was used."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers; potential release leads were checked against issuer sources and date cutoff."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual call returned restricted access; no restricted content was used."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 4,
+      "status": "success",
+      "reason": "Four actual calls covered all 20 tickers; dates and leads were cross-checked against issuer sources."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual 20-symbol call returned restricted access; no restricted content was imported."
+    },
+    {
+      "name": "Zacks real-time news",
+      "tool_name": "mcp__codex_apps__zacks_financial_data_get_real_time_news",
+      "calls": 2,
+      "status": "success",
+      "reason": "Two actual calls covered all 10 remaining tickers; no eligible company-news item was imported from those calls."
+    },
+    {
+      "name": "The Fly Market Intelligence — search_news_articles",
+      "tool_name": "mcp__codex_apps__the_fly_market_intelligence_search_news_articles",
+      "calls": 1,
+      "status": "restricted",
+      "reason": "Actual 10-symbol call returned restricted access; no restricted content was used."
+    }
+  ],
+  "rejected_evidence": [],
+  "warnings": [
+    "314 historical attempts have unknown observation times; saved times are not check times and per-call receipts were unavailable",
+    "Legacy outcomes are recorded claims; source receipts do not certify search depth.",
+    "619 genuine receipt(s) lack a retained fetch time; review times are not fetch times.",
+    "Legacy plugin call totals are historical claims, excluded from measured source checks."
+  ],
+  "historical_observation_times_unknown": 314,
+  "coverage_policy_version": 1,
+  "required_research_coverage_policy": 1,
+  "research_quality_pending_fields": [],
+  "source_health": {
+    "measured_source_checks": 620,
+    "malformed_source_checks": 0,
+    "accepted_field_additions": 79,
+    "accepted_news_additions": 31,
+    "actions": {
+      "search": 396,
+      "open": 223,
+      "plugin": 1
+    },
+    "statuses": {
+      "success": 613,
+      "restricted": 6,
+      "error": 1
+    }
+  },
+  "digest_followup": {
+    "status": "GEMINI_API_KEY_MISSING",
+    "eligible": 146,
+    "retried_existing": 115,
+    "new_digests": 0,
+    "newly_generated_digests": 0,
+    "reused_checkpoint_digests": 0,
+    "remaining_digests": 146,
+    "batch_invocations": 0,
+    "retried_after_error": 0,
+    "updated_tickers": [
+      "AAL",
+      "ACAD",
+      "ACI",
+      "ACRS",
+      "ADAG",
+      "ADT",
+      "AEIS",
+      "AERO",
+      "AI",
+      "ALV",
+      "ANIK",
+      "APPS",
+      "ASTH",
+      "AUGO",
+      "BBDC",
+      "BEAM",
+      "BELFB",
+      "BGC",
+      "BILL",
+      "BIOA",
+      "BLBD",
+      "BLSH",
+      "BOOM",
+      "BORR",
+      "BOW",
+      "BRBR",
+      "BRVE",
+      "BTU",
+      "BUSE",
+      "CADL",
+      "CALX",
+      "CBIO",
+      "CBZ",
+      "CGEM",
+      "CHDN",
+      "CIGI",
+      "CLAR",
+      "CRSP",
+      "DCOM",
+      "DLO",
+      "DOCS",
+      "DRUG",
+      "ENLT",
+      "ENVA",
+      "EVTC",
+      "FLWS",
+      "FND",
+      "FUL",
+      "FVRR",
+      "HLI",
+      "HLIO",
+      "HLMN",
+      "HQY",
+      "HSDT",
+      "HSHP",
+      "HTFL",
+      "HY",
+      "IBP",
+      "IMNM",
+      "INGM",
+      "IRWD",
+      "ITRI",
+      "JAKK",
+      "KIDS",
+      "KWR",
+      "LAND",
+      "LCII",
+      "LFCR",
+      "LIFE",
+      "LOAR",
+      "LPG",
+      "LUNR",
+      "MBIN",
+      "MEOH",
+      "MH",
+      "MITK",
+      "MLYS",
+      "MNRO",
+      "MOS",
+      "MPLT",
+      "MTRX",
+      "MUX",
+      "MWA",
+      "NAVI",
+      "NCNO",
+      "NGVT",
+      "NNI",
+      "NSLR",
+      "NUTX",
+      "NVAX",
+      "NVCR",
+      "NXDR",
+      "ONDS",
+      "OPTX",
+      "OPY",
+      "ORIC",
+      "ORMP",
+      "OSUR",
+      "PBF",
+      "PDS",
+      "PHAT",
+      "PHR",
+      "PL",
+      "PLBL",
+      "PRI",
+      "QMCO",
+      "RLI",
+      "ROAD",
+      "RXO",
+      "RZAI",
+      "SANM",
+      "SATL",
+      "SB",
+      "SECZ",
+      "SFBS",
+      "SHLS",
+      "SIMO",
+      "SITC",
+      "SKE",
+      "SPB",
+      "SPT",
+      "SRI",
+      "SVC",
+      "TBBK",
+      "TLSI",
+      "TNL",
+      "TOP",
+      "TPB",
+      "TUSK",
+      "UA",
+      "ULCC",
+      "UPST",
+      "URGN",
+      "VCTR",
+      "VFS",
+      "VOYA",
+      "VREX",
+      "VVX",
+      "WABC",
+      "WEN",
+      "WK",
+      "WLDN",
+      "WLK",
+      "WT",
+      "YSS",
+      "ZYME"
+    ],
+    "statuses": {
+      "GEMINI_API_KEY_MISSING": 146
+    },
+    "batches": [],
+    "checkpoint_path": "outputs/research/2026-10-19/39392576802/chatgpt/gemini_checkpoint.json"
+  },
+  "remaining_priority_gaps": 734,
+  "remaining_gaps": 65147,
+  "publication": "Commit all these files, fetch them at that commit, verify the manifest, then save the completion receipt.",
+  "saved_commit": "ef34716e66703a20b5b2fd26f224fcbc76a9846e",
+  "remotely_fetched_files_verified": true,
+  "repository": "thedukeryan/AI-Screener-",
+  "output_directory": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002",
+  "readback_method": "Pinned GitHub connector blobs; all manifest bytes and pinned source contract verified",
+  "queued_fields_total": 813,
+  "queued_fields_terminal": 813,
+  "queued_fields_pending": 0,
+  "verified_import_mismatches": 0,
+  "verified_at_utc": "2026-10-21T08:35:04.500634+00:00",
+  "independent_whole_queue_certification": false,
+  "gemini_missing_digests": 146,
+  "gemini_status": "GEMINI_API_KEY_MISSING",
+  "source_error_fields": 8,
+  "new_source_runs": 0,
+  "daily_schedules": "paused",
+  "unattended_daily_live_validation": "NOT_PROVEN",
+  "request_id": "recovery-20261021-reviewed-002"
+}

@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Parallel Luna workflow and concrete repairs saved; existing run39392576802 research audited/reconciled. No stock recollection. GitHub execution failed before code, so focused tests and final import/Gemini/CSV verification remain pending. Daily schedules paused.",
+  "current_task": "Saved and remotely verified 500-row combined CSV for39392576802, complete with explicit gaps. Added31news,42earnings dates and6financial values. Gemini unavailable;8source-error fields remain. Daily schedules paused.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -21,14 +21,12 @@
     "T5_news_budget_test_clock_fix": "e3823fd9703d0168132cfe4fd1e49c3c5fcb86b3",
     "T5_deadline_test_expectations": "2bdc6b6bba70cb8982916e72077f7dd6c0f3bdff"
   },
-  "latest_output": "outputs/research/2026-10-16/39106662123/screener.csv",
+  "latest_output": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002/screener_chatgpt_reviewed.csv",
   "running_job": null,
-  "last_real_progress_utc": "2026-10-20T19:47:00.861Z",
-  "blocked": [
-    "Actual synthetic GitHub run39484731640 failed before first step. File connection and request trigger work; detailed failure annotations not exposed, cause unknown. No local code service. Runtime tests, live Gemini retry and combined output verification remain unexecuted."
-  ],
-  "next_command": "One-time recovery check: inspect current execution/error details. If available run focused tests, fix real failures, then completion-only request for39392576802 using audited evidence/log and reviewed-001. Never recollect stocks or enable daily schedules.",
-  "status": "REPAIRS_SAVED_EXECUTION_BLOCKED",
+  "last_real_progress_utc": "2026-10-21T08:35:04.500634+00:00",
+  "blocked": [],
+  "next_command": "Deliver verified combined CSV and honest gaps. No stock recollection or daily schedule activation. Gemini and fresh unattended daily execution still require working authenticated execution; do not claim them proven.",
+  "status": "COMPLETE_WITH_GAPS",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -55,6 +53,20 @@
       "data_invariants": "500 rows/order and unrelated original values retained",
       "gemini_live": "Pending; no Gemini API call made",
       "full_github_suite": "Not rerun to conserve minutes"
+    },
+    "october21_recovery": {
+      "focused_tests_passed": 139,
+      "compilation": "PASS",
+      "source_rows_preserved": 500,
+      "new_source_runs": 0,
+      "pinned_remote_verification": "PASS",
+      "output_commit": "ef34716e66703a20b5b2fd26f224fcbc76a9846e",
+      "limitations": [
+        "146 Gemini digests missing; no available GEMINI_API_KEY and no new Gemini calls.",
+        "8 source-error fields retained after bounded retries.",
+        "Historical financial search receipts are incomplete; whole-queue independent certification false;314 historical observation clocks unknown.",
+        "Fresh unattended daily collection/Gemini workflow remains unproven; daily schedules remain paused."
+      ]
     }
   },
   "attempted_tasks": [
@@ -229,7 +241,7 @@
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-10-20T19:47:00.861Z",
+  "updated_utc": "2026-10-21T08:35:04.500634+00:00",
   "latest_test_output": {
     "run_id": "38701607876",
     "rows": 22,
@@ -413,7 +425,7 @@
       "alpaca": 16
     },
     "bigdata": "EXCLUDED_NONRESETTING_CREDITS",
-    "gemini": "CONNECTED_RESEARCH_PATH_NOT_YET_LIVE_VERIFIED",
+    "gemini": "146_DIGEST_GAPS; LIVE_RETRY_UNAVAILABLE",
     "market_report": "CONNECTED_DAILY_AND_FIVE_SESSION_MOVES",
     "new_full_live_run": false,
     "web_mode": "CHATGPT_HANDOFF_AND_REVIEWED_IMPORT",
@@ -511,7 +523,7 @@
     "model_policy": "Cheaper Luna/lower reasoning when equally effective; stronger models or reasoning when justified.",
     "api_path_status": "DISABLED_BY_DEFAULT: environment OPENAI_API_KEY ignored and removed from research workflow; no production caller injects a key.",
     "bigdata": "EXCLUDED",
-    "implementation_status": "REQUIRED_FULL_RUN_PHASE_WITH_DURABLE_QUEUE_AND_COMPLETION_GATE; first combined live validation pending",
+    "implementation_status": "EXISTING_RUN_COMBINED_CSV_REMOTELY_VERIFIED_WITH_GAPS; FRESH_DAILY_UNATTENDED_NOT_PROVEN",
     "report": "docs/CHATGPT_SUPPLEMENT_TEST_2026-10-17.md",
     "start_prompt": "docs/RUN_FULL_SCREENER.txt",
     "procedure": "docs/FULL_RUN_PROCEDURE.md",
@@ -574,7 +586,7 @@
       "workflow": "Research Screener Validation #16",
       "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/39392576802",
       "target": 500,
-      "phase": "research audit saved; focused runtime validation and final completion pending",
+      "phase": "COMPLETE_WITH_GAPS",
       "started_local": "2026-10-20T03:19 America/Chicago",
       "daily_schedule": "off",
       "prior_preflight_run": "39392270873",
@@ -586,12 +598,12 @@
         "total_queued_tickers": 430,
         "next_batch_start": null,
         "batch_size": 20,
-        "evidence_path": "outputs/research/2026-10-19/39392576802/chatgpt/approved_evidence.json",
-        "research_log_path": "outputs/research/2026-10-19/39392576802/chatgpt/research_log.json",
-        "research_commit": "f3848e7333ccba09e031f9571091729bb3504627",
-        "gemini_retry_status": "Code repaired, live untested; no new calls.",
+        "evidence_path": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002/approved_evidence.json",
+        "research_log_path": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002/research_log.json",
+        "research_commit": "ef34716e66703a20b5b2fd26f224fcbc76a9846e",
+        "gemini_retry_status": "Unavailable; no key locally and GitHub job failed before code.146 digests remain missing.",
         "daily_schedule": "off",
-        "checkpoint_validation": "813 exact unique queue keys recorded;18 malformed news entries genuinely retried;29rechecked candidates;716historical check times unknown with preserved claims.",
+        "checkpoint_validation": "813 unique terminal queue keys;79 verified imports;378 news and80 earnings rechecks;314 unknown historical observation clocks.",
         "plugin_calls_logged": {
           "zacks": 86,
           "the_fly": 22,
@@ -599,24 +611,59 @@
         },
         "recorded_terminal_fields": 813,
         "independent_whole_queue_certification": false,
-        "evidence_commit": "460acb04d3633f07df1fcbdcba29c08a77f7224d"
+        "evidence_commit": "460acb04d3633f07df1fcbdcba29c08a77f7224d",
+        "final_output_directory": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002"
       },
       "source_collection_status": "SAVED_500_ROWS",
       "user_hold": null,
       "recovery_checkpoint": {
-        "recorded_utc": "2026-10-20T19:47:00.861Z",
+        "recorded_utc": "2026-10-21T08:35:04.500634+00:00",
         "source_run_id": "39392576802",
         "completed_queue_tickers": 430,
         "total_queue_tickers": 430,
         "next_ticker": null,
-        "research_commit": "f3848e7333ccba09e031f9571091729bb3504627",
+        "research_commit": "ef34716e66703a20b5b2fd26f224fcbc76a9846e",
         "new_source_runs": 0,
         "new_gemini_calls": 0,
         "daily_schedules": "off",
-        "next_action": "One-time recovery check: inspect current execution/error details. If available run focused tests, fix real failures, then completion-only request for39392576802 using audited evidence/log and reviewed-001. Never recollect stocks or enable daily schedules."
-      }
+        "next_action": "Report verified CSV and explicit limitations."
+      },
+      "completion_receipt": "outputs/research/full_runs/39392576802.json",
+      "output_directory": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002",
+      "saved_commit": "ef34716e66703a20b5b2fd26f224fcbc76a9846e",
+      "complete": true,
+      "rows": 500,
+      "news_added": 31,
+      "news_total": 146,
+      "earnings_dates_added": 42,
+      "earnings_dates_total": 429,
+      "financial_fields_added": 6,
+      "fields_added_total": 79,
+      "queued_fields": 813,
+      "recorded_terminal_fields": 813,
+      "pending_fields": 0,
+      "source_error_fields": 8,
+      "gemini_missing_digests": 146,
+      "status": "COMPLETE_WITH_GAPS",
+      "coverage_basis": "Legacy queue terminal outcomes reconciled with accepted imports;378 missing-news records and80 wrongly undefined earnings records rechecked; independent whole-queue certification remains false",
+      "historical_observation_times_unknown": 314,
+      "source_runs_started": 0,
+      "gemini_calls": 0,
+      "remaining_limitations": [
+        "146 Gemini digests missing; no available GEMINI_API_KEY and no new Gemini calls.",
+        "8 source-error fields retained after bounded retries.",
+        "Historical financial search receipts are incomplete; whole-queue independent certification false;314 historical observation clocks unknown.",
+        "Fresh unattended daily collection/Gemini workflow remains unproven; daily schedules remain paused."
+      ]
     },
-    "latest_combined_output": null,
+    "latest_combined_output": {
+      "run_id": "39392576802",
+      "path": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002",
+      "saved_commit": "ef34716e66703a20b5b2fd26f224fcbc76a9846e",
+      "completion_receipt": "outputs/research/full_runs/39392576802.json",
+      "verified_at_utc": "2026-10-21T08:35:04.500634+00:00",
+      "status": "COMPLETE_WITH_GAPS"
+    },
     "stages": [
       "GitHub sources and APIs",
       "ChatGPT web and installed plugins",
@@ -635,44 +682,45 @@
       "LT Debt/Equity"
     ],
     "completion_receipt": "outputs/research/full_runs/RUN_ID.json",
-    "live_validation": "Source500rows already saved. Audited813queuedfield records,18genuine Luna repairs and29candidates. Final importer/Gemini/receipt still pending.",
-    "validation": "Repairs and focused tests SAVED; synthetic job failed before code execution. JSON structural invariants checked in conversation; Python/runtime tests NOT_RUN.",
+    "live_validation": "Existing saved500-row source imported with79 additions and pinned GitHub read-back passed; Gemini and fresh unattended daily run not proven.",
+    "validation": "139 focused tests passed; compilation passed; local import passed; pinned remote manifests, source contracts and813 queue/import pairs verified.",
     "evidence": "docs/diagnostics/FULL_RUN_SETUP_2026-10-20.json",
     "source_step_timeout_minutes": 145,
     "source_job_timeout_minutes": 160,
     "manual_only_workflows": 13,
     "recovery_document": "docs/SCREENER_RECOVERY.md",
     "access_assessment": {
-      "checked_utc": "2026-10-20T19:47:00.861Z",
-      "github_connection": "CONNECTED_FILE_READ_AND_WRITE_VERIFIED",
+      "checked_utc": "2026-10-21T08:35:04.500634+00:00",
+      "github_connection": "CONNECTED_FILE_AND_GIT_OBJECT_READ_WRITE_VERIFIED",
       "request_file_trigger": "ACTUAL_JOB_CREATED",
       "latest_test_run": "39484731640",
       "latest_test_result": "FAILED_BEFORE_FIRST_STEP",
-      "execution_error_cause": "UNKNOWN",
+      "execution_error_cause": "Prior GitHub job pre-step failure still unknown; local completion bypass succeeded",
       "annotations_access": "NOT_EXPOSED",
-      "local_code_service": "UNAVAILABLE",
+      "local_code_service": "AVAILABLE_PYTHON_LOCAL_IMPORT_AND_139_FOCUSED_TESTS_PASSED",
       "browser_control": "NOT_EXPOSED",
       "new_source_runs": 0,
-      "new_gemini_calls": 0
+      "new_gemini_calls": 0,
+      "output_publication": "PINNED_REMOTE_READBACK_PASSED"
     },
     "recovery_checkpoint": {
-      "recorded_utc": "2026-10-20T19:47:00.861Z",
+      "recorded_utc": "2026-10-21T08:35:04.500634+00:00",
       "source_run_id": "39392576802",
       "completed_queue_tickers": 430,
       "total_queue_tickers": 430,
       "next_ticker": null,
-      "research_commit": "f3848e7333ccba09e031f9571091729bb3504627",
+      "research_commit": "ef34716e66703a20b5b2fd26f224fcbc76a9846e",
       "new_source_runs": 0,
       "new_gemini_calls": 0,
       "daily_schedules": "off",
-      "next_action": "One-time recovery check: inspect current execution/error details. If available run focused tests, fix real failures, then completion-only request for39392576802 using audited evidence/log and reviewed-001. Never recollect stocks or enable daily schedules."
+      "next_action": "Report verified CSV and explicit limitations."
     },
     "parallel_procedure": "docs/PARALLEL_RESEARCH_PROCEDURE.md",
     "parallel_system_repair": "docs/diagnostics/PARALLEL_SYSTEM_REPAIR_2026-10-20.json"
   },
   "active_run": {
     "run_id": "39392576802",
-    "phase": "research audit saved; focused runtime validation and final completion pending",
+    "phase": "COMPLETE_WITH_GAPS",
     "completed_tickers": 430,
     "total_tickers": 430,
     "research_log_commit": "f3848e7333ccba09e031f9571091729bb3504627",
@@ -683,10 +731,57 @@
     "gemini_calls": 0,
     "queued_fields": 813,
     "recorded_terminal_fields": 813,
-    "coverage_basis": "Recorded terminal outcomes;18 malformed news entries actually retried; historical whole-queue execution not independently certified",
+    "coverage_basis": "Legacy queue terminal outcomes reconciled with accepted imports;378 missing-news records and80 wrongly undefined earnings records rechecked; independent whole-queue certification remains false",
     "candidate_items": 29,
     "queued_verified_candidates": 26,
-    "historical_observation_times_unknown": 716
+    "historical_observation_times_unknown": 314,
+    "completion_receipt": "outputs/research/full_runs/39392576802.json",
+    "output_directory": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002",
+    "saved_commit": "ef34716e66703a20b5b2fd26f224fcbc76a9846e",
+    "complete": true,
+    "rows": 500,
+    "news_added": 31,
+    "news_total": 146,
+    "earnings_dates_added": 42,
+    "earnings_dates_total": 429,
+    "financial_fields_added": 6,
+    "fields_added_total": 79,
+    "pending_fields": 0,
+    "source_error_fields": 8,
+    "gemini_missing_digests": 146,
+    "status": "COMPLETE_WITH_GAPS",
+    "remaining_limitations": [
+      "146 Gemini digests missing; no available GEMINI_API_KEY and no new Gemini calls.",
+      "8 source-error fields retained after bounded retries.",
+      "Historical financial search receipts are incomplete; whole-queue independent certification false;314 historical observation clocks unknown.",
+      "Fresh unattended daily collection/Gemini workflow remains unproven; daily schedules remain paused."
+    ],
+    "chatgpt": {
+      "completed_ticker_count": 430,
+      "total_queued_tickers": 430,
+      "next_batch_start": null,
+      "batch_size": 20,
+      "final_output_directory": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002",
+      "evidence_path": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002/approved_evidence.json",
+      "research_log_path": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002/research_log.json",
+      "research_commit": "ef34716e66703a20b5b2fd26f224fcbc76a9846e",
+      "gemini_retry_status": "Unavailable; no key locally and GitHub job failed before code.146 digests remain missing.",
+      "checkpoint_validation": "813 unique terminal queue keys;79 verified imports;378 news and80 earnings rechecks;314 unknown historical observation clocks.",
+      "independent_whole_queue_certification": false,
+      "daily_schedule": "off"
+    },
+    "recovery_checkpoint": {
+      "recorded_utc": "2026-10-21T08:35:04.500634+00:00",
+      "source_run_id": "39392576802",
+      "completed_queue_tickers": 430,
+      "total_queue_tickers": 430,
+      "next_ticker": null,
+      "research_commit": "ef34716e66703a20b5b2fd26f224fcbc76a9846e",
+      "new_source_runs": 0,
+      "new_gemini_calls": 0,
+      "daily_schedules": "off",
+      "next_action": "Report verified CSV and explicit limitations."
+    }
   },
   "historical_blocked_notes": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
@@ -700,6 +795,20 @@
     "coordinator": 1,
     "repair_engineer": 1,
     "checkpoint_tickers": 20,
-    "readiness": "SAVED_RUNTIME_VALIDATION_BLOCKED"
-  }
+    "readiness": "FIVE_LUNA_LOW_RECOVERY_WORKERS_COMPLETED; STRICT_V2_OFFLINE_TESTED; FRESH_DAILY_LIVE_UNPROVEN"
+  },
+  "last_verified_combined_run": {
+    "phase": "COMPLETE_WITH_GAPS",
+    "completion_receipt": "outputs/research/full_runs/39392576802.json",
+    "output_directory": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002",
+    "saved_commit": "ef34716e66703a20b5b2fd26f224fcbc76a9846e",
+    "complete": true,
+    "run_id": "39392576802"
+  },
+  "remaining_limitations": [
+    "146 Gemini digests missing; no available GEMINI_API_KEY and no new Gemini calls.",
+    "8 source-error fields retained after bounded retries.",
+    "Historical financial search receipts are incomplete; whole-queue independent certification false;314 historical observation clocks unknown.",
+    "Fresh unattended daily collection/Gemini workflow remains unproven; daily schedules remain paused."
+  ]
 }
