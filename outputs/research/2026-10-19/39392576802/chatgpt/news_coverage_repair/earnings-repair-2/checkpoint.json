@@ -1,0 +1,579 @@
+{
+  "run_id": "39392576802",
+  "shard_id": "earnings-repair-2",
+  "model": "gpt-6-luna low",
+  "revision": "bounded issuer earnings-date repair",
+  "checked_at_utc": "2026-10-21T07:19:26Z",
+  "attempts": [
+    {
+      "ticker": "FXHO",
+      "company": "UTime Limited",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "queries": [
+        "FXHO UTime Limited upcoming 2026 earnings results release call date issuer investor relations"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/en/search/organization/UTime%2520Limited?page=1"
+      ],
+      "reason": "UTime company announcement route surfaced ticker/news items but no issuer-confirmed next results/call date."
+    },
+    {
+      "ticker": "QFIN",
+      "company": "Qfin Holdings, Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "queries": [
+        "QFIN Qfin Holdings, Inc. upcoming 2026 earnings results release call date issuer investor relations"
+      ],
+      "sources_checked": [
+        "https://ir.qfin.com/news-events/investor-news"
+      ],
+      "reason": "Issuer news archive listed Sept 20 management update and Aug 25 Q2 results; no next earnings schedule."
+    },
+    {
+      "ticker": "ROAD",
+      "company": "Construction Partners, Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "queries": [
+        "ROAD Construction Partners, Inc. upcoming 2026 earnings results release call date issuer investor relations"
+      ],
+      "sources_checked": [
+        "https://ir.constructionpartners.net/news/press-releases/detail/162/construction-partners-inc-announces-schedule-for-fiscal-2026-third-quarter-earnings-release-and-conference-call"
+      ],
+      "reason": "Issuer schedule confirms past Aug 7 Q3 results/call only; no upcoming schedule located."
+    },
+    {
+      "ticker": "RZAI",
+      "company": "Roze AI Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "queries": [
+        "RZAI Roze AI Inc. upcoming 2026 earnings results release call date issuer investor relations"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/2075335/000121390026081788/ea0298482-f1a1_roze.htm"
+      ],
+      "reason": "Reviewed SEC issuer registration filing and issuer news route; no scheduled results/call date located."
+    },
+    {
+      "ticker": "SKT",
+      "company": "TANGER INC.",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "queries": [
+        "SKT TANGER INC. upcoming 2026 earnings results release call date issuer investor relations"
+      ],
+      "sources_checked": [
+        "https://investors.tanger.inc/press-releases/detail/649/tanger-schedules-third-quarter-2026-earnings-release-and-conference-call"
+      ],
+      "reason": "Issuer-confirmed 2026-11-04 results release date; release published 2026-09-09."
+    },
+    {
+      "ticker": "SPT",
+      "company": "Sprout Social, Inc.",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "queries": [
+        "SPT Sprout Social, Inc. upcoming 2026 earnings results release call date issuer investor relations"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/10/05/3374992/0/en/sprout-social-to-announce-third-quarter-2026-financial-results-on-november-3-2026.html"
+      ],
+      "reason": "Issuer-confirmed 2026-11-03 results release date; release published 2026-10-05."
+    },
+    {
+      "ticker": "STRD",
+      "company": "Strategy Inc - 10.00% Series A ",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "queries": [
+        "STRD Strategy Inc - 10.00% Series A  upcoming 2026 earnings results release call date issuer investor relations"
+      ],
+      "sources_checked": [
+        "https://www.strategy.com/press/strategy-announces-earnings-release-date-and-live-video-webinar-for-third-quarter-2026-financial-results_10-08-2026"
+      ],
+      "reason": "Issuer-confirmed 2026-10-29 results release date; release published 2026-10-08."
+    },
+    {
+      "ticker": "SWRD",
+      "company": "Stewards Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "queries": [
+        "SWRD Stewards Inc. upcoming 2026 earnings results release call date issuer investor relations"
+      ],
+      "sources_checked": [
+        "https://stewards.com/investors-relations"
+      ],
+      "reason": "Issuer IR and SEC route reviewed; no issuer-confirmed future results/call date located."
+    },
+    {
+      "ticker": "THG",
+      "company": "HANOVER INSURANCE GROUP, INC.",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "queries": [
+        "THG HANOVER INSURANCE GROUP, INC. upcoming 2026 earnings results release call date issuer investor relations"
+      ],
+      "sources_checked": [
+        "https://www.prnewswire.com/news/the-hanover-insurance-group,-inc./"
+      ],
+      "reason": "Issuer-confirmed 2026-10-28 results release date; release published 2026-09-23."
+    },
+    {
+      "ticker": "TPB",
+      "company": "Turning Point Brands, Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "queries": [
+        "TPB Turning Point Brands, Inc. upcoming 2026 earnings results release call date issuer investor relations"
+      ],
+      "sources_checked": [
+        "https://www.turningpointbrands.com/investor-relations/events-and-presentations/default.aspx"
+      ],
+      "reason": "Issuer events archive contains Q2 call only; no Q3 schedule announced. Excluded third-party estimate."
+    },
+    {
+      "ticker": "TYRA",
+      "company": "Tyra Biosciences, Inc.",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "queries": [
+        "TYRA Tyra Biosciences, Inc. upcoming 2026 earnings results release call date issuer investor relations"
+      ],
+      "sources_checked": [
+        "https://ir.tyra.bio/news-events/news-releases"
+      ],
+      "reason": "Issuer news archive through Sep 14 showed no upcoming financial-results date; clinical events excluded."
+    },
+    {
+      "ticker": "UPST",
+      "company": "Upstart Holdings, Inc.",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "queries": [
+        "UPST Upstart Holdings, Inc. upcoming 2026 earnings results release call date issuer investor relations"
+      ],
+      "sources_checked": [
+        "https://ir.upstart.com/news-releases/news-release-details/upstart-announce-third-quarter-2026-results-november-3-2026"
+      ],
+      "reason": "Issuer-confirmed 2026-11-03 results release date; release published 2026-10-06."
+    },
+    {
+      "ticker": "VGM",
+      "company": "Invesco Trust for Investment Grade Municipals",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "queries": [
+        "VGM Invesco Trust for Investment Grade Municipals upcoming 2026 earnings results release call date issuer investor relations"
+      ],
+      "sources_checked": [
+        "https://www.invesco.com/us/en/financial-products/closed-end-funds/invesco-trust-for-investment-grade-municipals.html"
+      ],
+      "reason": "Issuer fund page reviewed; no issuer-confirmed earnings release/call date located."
+    },
+    {
+      "ticker": "VREX",
+      "company": "Varex Imaging Corp",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "queries": [
+        "VREX Varex Imaging Corp upcoming 2026 earnings results release call date issuer investor relations"
+      ],
+      "sources_checked": [
+        "https://www.vareximaging.com/news/"
+      ],
+      "reason": "Issuer news archive latest financial result was Q3 FY26 Aug 10; no Q4/FY26 date located."
+    },
+    {
+      "ticker": "WEN",
+      "company": "Wendy's Co",
+      "field": "Earnings Date",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "queries": [
+        "WEN Wendy's Co upcoming 2026 earnings results release call date issuer investor relations"
+      ],
+      "sources_checked": [
+        "https://www.irwendys.com/news/news-details/2026/The-Wendys-Company-to-Report-Third-Quarter-2026-Results-on-November-5/default.aspx"
+      ],
+      "reason": "Issuer-confirmed 2026-11-05 results release date; release published 2026-10-08."
+    },
+    {
+      "ticker": "WMK",
+      "company": "WEIS MARKETS INC",
+      "field": "Earnings Date",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "queries": [
+        "WMK WEIS MARKETS INC upcoming 2026 earnings results release call date issuer investor relations"
+      ],
+      "sources_checked": [
+        "https://www.weismarkets.com/weis-markets-reports-second-quarter-2026-results"
+      ],
+      "reason": "Issuer Q2 2026 results and prior Q3 2025 results pages checked; neither announced next date."
+    }
+  ],
+  "items": [
+    {
+      "ticker": "SKT",
+      "field": "Earnings Date",
+      "kind": "earnings_date",
+      "value": "2026-11-04",
+      "confirmation": "issuer_confirmed",
+      "event_basis": "results_release",
+      "source_kind": "issuer",
+      "url": "https://investors.tanger.inc/press-releases/detail/649/tanger-schedules-third-quarter-2026-earnings-release-and-conference-call",
+      "issuer_evidence": "Issuer-confirmed 2026-11-04 results release date; release published 2026-09-09.",
+      "publication_evidence": "Issuer-originated announcement on issuer investor-relations/news page.",
+      "publication_precision": "date",
+      "published_date": "2026-09-09",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "reviewed": true,
+      "actual_reviewer": "gpt-6-luna low",
+      "refs": [
+        "turn570search0",
+        "turn573view0"
+      ]
+    },
+    {
+      "ticker": "SPT",
+      "field": "Earnings Date",
+      "kind": "earnings_date",
+      "value": "2026-11-03",
+      "confirmation": "issuer_confirmed",
+      "event_basis": "results_release",
+      "source_kind": "issuer_wire",
+      "url": "https://www.globenewswire.com/news-release/2026/10/05/3374992/0/en/sprout-social-to-announce-third-quarter-2026-financial-results-on-november-3-2026.html",
+      "issuer_evidence": "Issuer-confirmed 2026-11-03 results release date; release published 2026-10-05.",
+      "publication_evidence": "Issuer-originated announcement on issuer investor-relations/news page.",
+      "publication_precision": "date",
+      "published_date": "2026-10-05",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "reviewed": true,
+      "actual_reviewer": "gpt-6-luna low",
+      "refs": [
+        "turn570search16",
+        "turn573view1"
+      ]
+    },
+    {
+      "ticker": "STRD",
+      "field": "Earnings Date",
+      "kind": "earnings_date",
+      "value": "2026-10-29",
+      "confirmation": "issuer_confirmed",
+      "event_basis": "results_release",
+      "source_kind": "issuer",
+      "url": "https://www.strategy.com/press/strategy-announces-earnings-release-date-and-live-video-webinar-for-third-quarter-2026-financial-results_10-08-2026",
+      "issuer_evidence": "Issuer-confirmed 2026-10-29 results release date; release published 2026-10-08.",
+      "publication_evidence": "Issuer-originated announcement on issuer investor-relations/news page.",
+      "publication_precision": "date",
+      "published_date": "2026-10-08",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "reviewed": true,
+      "actual_reviewer": "gpt-6-luna low",
+      "refs": [
+        "turn570search4",
+        "turn573view2"
+      ]
+    },
+    {
+      "ticker": "THG",
+      "field": "Earnings Date",
+      "kind": "earnings_date",
+      "value": "2026-10-28",
+      "confirmation": "issuer_confirmed",
+      "event_basis": "results_release",
+      "source_kind": "issuer_wire",
+      "url": "https://www.prnewswire.com/news/the-hanover-insurance-group,-inc./",
+      "issuer_evidence": "Issuer-confirmed 2026-10-28 results release date; release published 2026-09-23.",
+      "publication_evidence": "Issuer-originated announcement on issuer investor-relations/news page.",
+      "publication_precision": "date",
+      "published_date": "2026-09-23",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "reviewed": true,
+      "actual_reviewer": "gpt-6-luna low",
+      "refs": [
+        "turn557search43",
+        "turn573view3",
+        "turn573view7"
+      ]
+    },
+    {
+      "ticker": "UPST",
+      "field": "Earnings Date",
+      "kind": "earnings_date",
+      "value": "2026-11-03",
+      "confirmation": "issuer_confirmed",
+      "event_basis": "results_release",
+      "source_kind": "issuer",
+      "url": "https://ir.upstart.com/news-releases/news-release-details/upstart-announce-third-quarter-2026-results-november-3-2026",
+      "issuer_evidence": "Issuer-confirmed 2026-11-03 results release date; release published 2026-10-06.",
+      "publication_evidence": "Issuer-originated announcement on issuer investor-relations/news page.",
+      "publication_precision": "date",
+      "published_date": "2026-10-06",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "reviewed": true,
+      "actual_reviewer": "gpt-6-luna low",
+      "refs": [
+        "turn557search0",
+        "turn561view0",
+        "turn576view5"
+      ]
+    },
+    {
+      "ticker": "WEN",
+      "field": "Earnings Date",
+      "kind": "earnings_date",
+      "value": "2026-11-05",
+      "confirmation": "issuer_confirmed",
+      "event_basis": "results_release",
+      "source_kind": "issuer_wire",
+      "url": "https://www.irwendys.com/news/news-details/2026/The-Wendys-Company-to-Report-Third-Quarter-2026-Results-on-November-5/default.aspx",
+      "issuer_evidence": "Issuer-confirmed 2026-11-05 results release date; release published 2026-10-08.",
+      "publication_evidence": "Issuer-originated announcement on issuer investor-relations/news page.",
+      "publication_precision": "date",
+      "published_date": "2026-10-08",
+      "checked_at_utc": "2026-10-21T07:19:26Z",
+      "reviewed": true,
+      "actual_reviewer": "gpt-6-luna low",
+      "refs": [
+        "turn562search1",
+        "turn565view0"
+      ]
+    }
+  ],
+  "source_checks": [
+    {
+      "ticker": "FXHO",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "FXHO UTime Limited upcoming 2026 earnings results release call date issuer investor relations",
+      "url": "https://www.globenewswire.com/en/search/organization/UTime%2520Limited?page=1",
+      "status": "opened_source",
+      "refs": [
+        "turn568search14",
+        "turn568search25"
+      ],
+      "short_factual_response": "UTime company announcement route surfaced ticker/news items but no issuer-confirmed next results/call date.",
+      "raw_errors": []
+    },
+    {
+      "ticker": "QFIN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "QFIN Qfin Holdings, Inc. upcoming 2026 earnings results release call date issuer investor relations",
+      "url": "https://ir.qfin.com/news-events/investor-news",
+      "status": "opened_source",
+      "refs": [
+        "turn568search0",
+        "turn576view0"
+      ],
+      "short_factual_response": "Issuer news archive listed Sept 20 management update and Aug 25 Q2 results; no next earnings schedule.",
+      "raw_errors": []
+    },
+    {
+      "ticker": "ROAD",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "ROAD Construction Partners, Inc. upcoming 2026 earnings results release call date issuer investor relations",
+      "url": "https://ir.constructionpartners.net/news/press-releases/detail/162/construction-partners-inc-announces-schedule-for-fiscal-2026-third-quarter-earnings-release-and-conference-call",
+      "status": "opened_source",
+      "refs": [
+        "turn568search4",
+        "turn576view1"
+      ],
+      "short_factual_response": "Issuer schedule confirms past Aug 7 Q3 results/call only; no upcoming schedule located.",
+      "raw_errors": []
+    },
+    {
+      "ticker": "RZAI",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "RZAI Roze AI Inc. upcoming 2026 earnings results release call date issuer investor relations",
+      "url": "https://www.sec.gov/Archives/edgar/data/2075335/000121390026081788/ea0298482-f1a1_roze.htm",
+      "status": "opened_source",
+      "refs": [
+        "turn568search13",
+        "turn576view2"
+      ],
+      "short_factual_response": "Reviewed SEC issuer registration filing and issuer news route; no scheduled results/call date located.",
+      "raw_errors": []
+    },
+    {
+      "ticker": "SKT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "SKT TANGER INC. upcoming 2026 earnings results release call date issuer investor relations",
+      "url": "https://investors.tanger.inc/press-releases/detail/649/tanger-schedules-third-quarter-2026-earnings-release-and-conference-call",
+      "status": "opened_source",
+      "refs": [
+        "turn570search0",
+        "turn573view0"
+      ],
+      "short_factual_response": "Issuer-confirmed 2026-11-04 results release date; release published 2026-09-09.",
+      "raw_errors": []
+    },
+    {
+      "ticker": "SPT",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "SPT Sprout Social, Inc. upcoming 2026 earnings results release call date issuer investor relations",
+      "url": "https://www.globenewswire.com/news-release/2026/10/05/3374992/0/en/sprout-social-to-announce-third-quarter-2026-financial-results-on-november-3-2026.html",
+      "status": "opened_source",
+      "refs": [
+        "turn570search16",
+        "turn573view1"
+      ],
+      "short_factual_response": "Issuer-confirmed 2026-11-03 results release date; release published 2026-10-05.",
+      "raw_errors": []
+    },
+    {
+      "ticker": "STRD",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "STRD Strategy Inc - 10.00% Series A  upcoming 2026 earnings results release call date issuer investor relations",
+      "url": "https://www.strategy.com/press/strategy-announces-earnings-release-date-and-live-video-webinar-for-third-quarter-2026-financial-results_10-08-2026",
+      "status": "opened_source",
+      "refs": [
+        "turn570search4",
+        "turn573view2"
+      ],
+      "short_factual_response": "Issuer-confirmed 2026-10-29 results release date; release published 2026-10-08.",
+      "raw_errors": []
+    },
+    {
+      "ticker": "SWRD",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "SWRD Stewards Inc. upcoming 2026 earnings results release call date issuer investor relations",
+      "url": "https://stewards.com/investors-relations",
+      "status": "opened_source",
+      "refs": [
+        "turn570search20",
+        "turn576view3"
+      ],
+      "short_factual_response": "Issuer IR and SEC route reviewed; no issuer-confirmed future results/call date located.",
+      "raw_errors": []
+    },
+    {
+      "ticker": "THG",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "THG HANOVER INSURANCE GROUP, INC. upcoming 2026 earnings results release call date issuer investor relations",
+      "url": "https://www.prnewswire.com/news/the-hanover-insurance-group,-inc./",
+      "status": "source_error",
+      "refs": [
+        "turn557search43",
+        "turn573view3",
+        "turn573view7"
+      ],
+      "short_factual_response": "Issuer-confirmed 2026-10-28 results release date; release published 2026-09-23.",
+      "raw_errors": [
+        "Article-level fetch 403; opened issuer release index listing original announcement."
+      ]
+    },
+    {
+      "ticker": "TPB",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "TPB Turning Point Brands, Inc. upcoming 2026 earnings results release call date issuer investor relations",
+      "url": "https://www.turningpointbrands.com/investor-relations/events-and-presentations/default.aspx",
+      "status": "opened_source",
+      "refs": [
+        "turn557search5",
+        "turn561view2",
+        "turn557search31"
+      ],
+      "short_factual_response": "Issuer events archive contains Q2 call only; no Q3 schedule announced. Excluded third-party estimate.",
+      "raw_errors": []
+    },
+    {
+      "ticker": "TYRA",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "TYRA Tyra Biosciences, Inc. upcoming 2026 earnings results release call date issuer investor relations",
+      "url": "https://ir.tyra.bio/news-events/news-releases",
+      "status": "opened_source",
+      "refs": [
+        "turn557search26",
+        "turn561view3"
+      ],
+      "short_factual_response": "Issuer news archive through Sep 14 showed no upcoming financial-results date; clinical events excluded.",
+      "raw_errors": []
+    },
+    {
+      "ticker": "UPST",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "UPST Upstart Holdings, Inc. upcoming 2026 earnings results release call date issuer investor relations",
+      "url": "https://ir.upstart.com/news-releases/news-release-details/upstart-announce-third-quarter-2026-results-november-3-2026",
+      "status": "opened_source",
+      "refs": [
+        "turn557search0",
+        "turn561view0",
+        "turn576view5"
+      ],
+      "short_factual_response": "Issuer-confirmed 2026-11-03 results release date; release published 2026-10-06.",
+      "raw_errors": []
+    },
+    {
+      "ticker": "VGM",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "VGM Invesco Trust for Investment Grade Municipals upcoming 2026 earnings results release call date issuer investor relations",
+      "url": "https://www.invesco.com/us/en/financial-products/closed-end-funds/invesco-trust-for-investment-grade-municipals.html",
+      "status": "opened_source",
+      "refs": [
+        "turn562search13",
+        "turn565view2"
+      ],
+      "short_factual_response": "Issuer fund page reviewed; no issuer-confirmed earnings release/call date located.",
+      "raw_errors": []
+    },
+    {
+      "ticker": "VREX",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "VREX Varex Imaging Corp upcoming 2026 earnings results release call date issuer investor relations",
+      "url": "https://www.vareximaging.com/news/",
+      "status": "opened_source",
+      "refs": [
+        "turn562search26",
+        "turn576view6"
+      ],
+      "short_factual_response": "Issuer news archive latest financial result was Q3 FY26 Aug 10; no Q4/FY26 date located.",
+      "raw_errors": []
+    },
+    {
+      "ticker": "WEN",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "WEN Wendy's Co upcoming 2026 earnings results release call date issuer investor relations",
+      "url": "https://www.irwendys.com/news/news-details/2026/The-Wendys-Company-to-Report-Third-Quarter-2026-Results-on-November-5/default.aspx",
+      "status": "opened_source",
+      "refs": [
+        "turn562search1",
+        "turn565view0"
+      ],
+      "short_factual_response": "Issuer-confirmed 2026-11-05 results release date; release published 2026-10-08.",
+      "raw_errors": []
+    },
+    {
+      "ticker": "WMK",
+      "tool": "mcp__codex_apps__search_service_web_run",
+      "query": "WMK WEIS MARKETS INC upcoming 2026 earnings results release call date issuer investor relations",
+      "url": "https://www.weismarkets.com/weis-markets-reports-second-quarter-2026-results",
+      "status": "opened_source",
+      "refs": [
+        "turn562search37",
+        "turn565view3",
+        "turn576view7"
+      ],
+      "short_factual_response": "Issuer Q2 2026 results and prior Q3 2025 results pages checked; neither announced next date.",
+      "raw_errors": []
+    }
+  ]
+}
