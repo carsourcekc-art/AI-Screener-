@@ -31,7 +31,7 @@ Digest options are `--digest-provider auto|gemini|chatgpt|skip`,
 `--digest-evidence PATH`, and `--digest-template PATH`. The template command
 prepares a run-bound artifact offline only. `auto` prefers reviewed ChatGPT
 evidence, then Gemini when available, otherwise records ChatGPT evidence needed.
-News/history, reviewed digests and finish selection passed 941 offline tests and
+News/history, reviewed digests and finish selection passed 943 offline tests and
 125 subtests; eight frozen strategy prompts are unchanged. The current
 implementation report is NEWS_HISTORY_AND_FINISH_REPAIR_2026-10-21.md.
 Live provider/Actions/unattended execution remains unproved.

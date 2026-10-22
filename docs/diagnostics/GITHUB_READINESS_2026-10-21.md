@@ -102,6 +102,38 @@ original job-start failure.
    completing already collected research. Its success does not certify Actions
    or unattended operation. Keep automatic schedules paused.
 
-No workflow/script changes were justified by this evidence, and none were made
-for this diagnostic. No market or Gemini provider was called. No new request
-file, workflow dispatch, rerun, schedule, or trigger change was created.
+No workflow/script changes were justified by the run `39484731640` evidence.
+No market or Gemini provider was called. No new request file, workflow dispatch,
+rerun, schedule, or trigger change was created.
+
+## Separate workflow syntax failure and repair
+
+Repair review clock: `2026-10-21T20:00:11Z`.
+
+At the later code-save commit `25873ca`, GitHub created validation entry
+`39666197256` with zero jobs. The coordinator inspected its signed-in UI and
+reported this exact annotation:
+
+> (Line: 2, Col: 11): The expression is not closed. An unescaped ${{ sequence was found, but the closing }} sequence was not found.
+
+This is a concrete repository defect, distinct from the account blocker above.
+Line 2 of `.github/workflows/research-screener.yml` used an unquoted YAML plain
+scalar for `run-name`. The space followed by `#` in the fallback title
+`Research Screener Validation #{0}` starts a YAML comment; the expression's
+inner single quotes do not quote the surrounding YAML scalar. YAML therefore
+removed the expression ending before GitHub validated it.
+
+The local repair makes `run-name` a folded `>-` scalar. The actual expression is
+unchanged: request runs still have the exact title `Screener request {ID}` used
+by source-launch recovery, and the manual fallback retains the run number.
+No inputs, jobs, permissions, or manual-only triggers changed.
+
+Focused offline validation: both new regression tests passed, including parsing
+the complete workflow with locally installed `yaml.BaseLoader`, checking the
+complete balanced expression and manual-only trigger. The 10 existing source
+request tests also passed. A `python -S` check confirmed that the standard-library
+guard passes without site packages while only the optional parser check skips.
+The always-running standard-library guard enforces
+the safe scalar and exact expression; the parser test is optional when PyYAML
+is absent. No new repository dependency was added. These checks do not prove
+GitHub execution readiness or resolve the account billing/spending blocker.

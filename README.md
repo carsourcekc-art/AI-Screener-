@@ -16,7 +16,7 @@ State, latest receipt and committed files override older status statements
 below, which are retained as historical notes.
 
 The reviewed ChatGPT digest fallback and new news buckets passed offline
-validation (941 tests, 125 subtests); live execution remains unproved. New news uses News Title for 0–7 calendar days, then News 2w 8–14,
+validation (943 tests, 125 subtests); live execution remains unproved. New news uses News Title for 0–7 calendar days, then News 2w 8–14,
 News 3w 15–21 and News 4w 22–28. Exact columns include `News 2w`, `News 2w
 Date`, `News 2w Days Old`, and analogous 3w/4w columns. Each bucket keeps its
 own headline, date and age; one genuine 28-day query may serve multiple buckets

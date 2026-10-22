@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Weekly news/history, reviewed ChatGPT digest fallback, and prompt/finish repairs implemented;941 offline tests+125subtests passed. GitHub Actions blocked by account payment/spending condition. No full run started.",
+  "current_task": "Weekly news/history, reviewed ChatGPT digest fallback, and prompt/finish repairs implemented;943 offline tests+125subtests passed. GitHub Actions blocked by account payment/spending condition. No full run started.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -24,7 +24,9 @@
   "latest_output": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002/screener_chatgpt_reviewed.csv",
   "running_job": null,
   "last_real_progress_utc": "2026-10-21T19:56:30Z",
-  "blocked": [],
+  "blocked": [
+    "Future GitHub-hosted execution: prior job-start error reports account payment/spending condition; account settings were not changed. Local finishing and file saving are available."
+  ],
   "next_command": "Read docs/NEWS_HISTORY_AND_FINISH_REPAIR_2026-10-21.md. Complete pinned publication readback, report the new fields and account blocker. No large/live screener run until explicitly requested; keep schedules paused and run39392576802 immutable.",
   "status": "COMPLETE_WITH_GAPS",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
@@ -263,8 +265,8 @@
     "finviz_subscription_dependency": "excluded; purpose is cancellation",
     "old_finviz_filters": "Historical file-size constraints; not mandatory exact new universe rules",
     "research_horizons": {
-      "short_term": "1–7 days",
-      "long_term": "3–12 months"
+      "short_term": "1\u20137 days",
+      "long_term": "3\u201312 months"
     },
     "universe_focus": "micro/small/some mid caps, including momentum, rebound and longer-term possibilities",
     "automatic_source_tests": "Real GitHub trials completed: Yahoo selected; TradingView scanner returned 500, Nasdaq directories worked, FMP key absent. See decisions/review.",
@@ -933,9 +935,9 @@
       "News 4w Days Old"
     ],
     "offline_tests": {
-      "passed": 941,
+      "passed": 943,
       "subtests_passed": 125,
-      "seconds": 38.97,
+      "seconds": 39.53,
       "warnings": 6,
       "frozen_prompt_hashes_verified": 8,
       "compilation": "PASS",
@@ -951,7 +953,17 @@
       "GitHub job-start error is account payment or spending limit; no billing/payment change made. File saving/local finish remain available.",
       "Live provider/Gemini/full-session/unattended behavior unproven. Daily schedules paused.",
       "Other missing financial/transaction provider/definition work and optional backtesting remain proposed."
-    ]
+    ],
+    "automatic_validation_only_entries": 1,
+    "manual_workflow_dispatches": 0,
+    "workflow_title_fix": {
+      "path": ".github/workflows/research-screener.yml",
+      "observed_run": "39666197256",
+      "jobs_executed": 0,
+      "cause": "Unquoted YAML run-name space# truncated expression",
+      "repair": "Folded scalar preserves exact request-ID/run-number title;2newtests and full943test suite pass",
+      "status": "OFFLINE_VERIFIED_AWAITING_SAVE"
+    }
   },
   "github_execution_blocker": {
     "run_id": "39484731640",

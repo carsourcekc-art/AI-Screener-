@@ -55,18 +55,7 @@ Already present in pinned collectors/news_sources.py: PRNewswire/GlobeNewswire p
 - Tracking: run IDs, saved evidence, original sources, accepted/rejected imports, changes and test reports are retained. Not every past chat idea can be certified. This current request and all nine tool categories are now explicitly indexed here. New conversations must read the records; they do not automatically inherit all chat text.
 - Daily Digest: YES ChatGPT can write it from available verified source facts and import into the CSV through a proposed dedicated validation route. Current code does NOT yet support that offline digest input. Headline-only summaries must be labeled headline-only; article verification cannot be claimed when text was not read. No146-digest generation started.
 - First versus second: same saved stock universe and cutoff;115 source news,7 initially reported GPT additions,31 cumulative accepted GPT additions in reviewed result. Difference24 is arithmetic, not a second batch of31. Source checks and earnings definitions improved; old incomplete receipts prevent a universal accuracy or model-quality conclusion. Original LTGO News reason included irrelevant product-revenue-definition language after issuer-archive-only check.87 original Earnings Date outcomes were marked unsupported;80 were specifically rechecked in recovery. Optional source failures must remain separate from no-result.
-- Resource scope this review: five actual agents (four Luna low, one Sol high), official documentation browsing, read-only repository/source inspections and documentation/checkpoint GitHub writes. Zero fresh screener runs, zero market-provider API calls, zero Gemini/OpenAI API calls, zero new dependency installs. No production integration, no schedule activation. No new backtest or candidate-package runtime benchmark executed.
-
-## Resume message
-Use thedukeryan/AI-Screener-. Read AGENTS.md, docs/SCREENER_STATE.json and docs/SCREENER_REVIEW_TRACKER_2026-10-21.md plus linked reports. Continue only the task I request. Preserve run39392576802 and its verified outputs; do not repeat collection, research or digest generation merely to recover context. Keep daily schedules paused. Clearly distinguish proposed, implemented and tested work.
-
-
-## Grouped repair plan and bounded field trials — COMPLETE
-
-The GPT-6.1 Sol high repair worklist is saved at `docs/SCREENER_REPAIR_WORKLIST_2026-10-21.md`. It groups recommended work into (1) prompt/resume/GitHub start reliability, (2) field-specific repairs, (3) source measurement and recovery, and (4) optional indicators and backtesting. Recommendations only; no production edits or full run were made.
-
-Small tests used four explicitly selected GPT-6-Luna low agents and one GPT-6.1 Sol high agent. No CSV/imports, full run, dependency install, Gemini call, workflow launch or schedule change. Reports:
-- News: `docs/tool_review_2026-10-21/news_sample_test.md` — one eligible DOLE item; AGO/DCTH/FLO did not meet the window/evidence checks.
+- Resource scope this review: five actual agents (four Luna low, one Sol high), official documentation browsing, read-only repository/source inspections and documentation/checkpoint GitHub…335 tokens truncated…` — one eligible DOLE item; AGO/DCTH/FLO did not meet the window/evidence checks.
 - Earnings: `docs/tool_review_2026-10-21/earnings_sample_test.md` — 0/3 accepted; ambiguous, stale or after-cutoff evidence.
 - Insider: `docs/tool_review_2026-10-21/insider_sample_test.md` — 0/3 provider responses; balance was $0.00, so coverage was not tested.
 - Institutional: `docs/tool_review_2026-10-21/institutional_sample_test.md` — AAL unauthorized; ABCL/ABEO balance $0.00. Coverage remains unknown.
@@ -76,6 +65,6 @@ Interpretation: the public web sample found a single supported addition in a fou
 
 ## News/history and finishing implementation — 2026-10-21
 
-User-authorized implementation complete and checked offline. See `docs/NEWS_HISTORY_AND_FINISH_REPAIR_2026-10-21.md` for exact columns, code behavior, review-template workflow and941tests/125subtests passed. Current news0–7days; separate2w8–14,3w15–21,4w22–28; each headline/date/age exported. Historical run39392576802 is unchanged. ChatGPT digest import is now IMPLEMENTED and OFFLINE TESTED (this supersedes earlier proposed-only statements). Four Sol high engineering agents and one Luna low prompt agent were used; no full run, market-provider/Gemini call or workflow launch. Daily schedules paused.
+User-authorized implementation complete and checked offline. See `docs/NEWS_HISTORY_AND_FINISH_REPAIR_2026-10-21.md` for exact columns, code behavior, review-template workflow and943tests/125subtests passed. Current news0–7days; separate2w8–14,3w15–21,4w22–28; each headline/date/age exported. Historical run39392576802 is unchanged. ChatGPT digest import is now IMPLEMENTED and OFFLINE TESTED (this supersedes earlier proposed-only statements). Four Sol high engineering agents and one Luna low prompt agent were used; no full run, market-provider/Gemini call or workflow launch. Daily schedules paused.
 
 The GitHub job-start failure is now DIAGNOSED: signed-in run UI explicitly reported failed recent account payments or spending limit. Exact condition remains unknown; account resolution is still required. See `docs/diagnostics/GITHUB_READINESS_2026-10-21.md`. File saving and local finish are available. Other financial/provider field repairs and optional backtesting proposals remain pending. Offline success does not certify new full live runs or unattended scheduling.

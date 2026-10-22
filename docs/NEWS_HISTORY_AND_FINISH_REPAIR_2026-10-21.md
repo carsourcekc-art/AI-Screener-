@@ -2,7 +2,7 @@
 
 ## Delivered and checked offline
 
-The user authorized production repairs and small checks while reserving credits for a later large run. Four GPT-6.1 Sol high agents handled collection, import/contracts, reviewed digests and GitHub diagnostics; one GPT-6 Luna low agent updated operating prompts. The GPT-6.1 Sol coordinator integrated the work and saved it. No new stock collection, full/live screener run, ticker research, Gemini/market-provider call, workflow launch, payment change or schedule activation occurred. Local test dependencies were installed from the project's declared requirements; no repository dependency was added.
+The user authorized production repairs and small checks while reserving credits for a later large run. Four GPT-6.1 Sol high agents handled collection, import/contracts, reviewed digests and GitHub diagnostics; one GPT-6 Luna low agent updated operating prompts. The GPT-6.1 Sol coordinator integrated the work and saved it. No new stock collection, full/live screener run, ticker research, Gemini/market-provider call, manual workflow dispatch, payment change or schedule activation occurred. Local test dependencies were installed from the project's declared requirements; no repository dependency was added.
 
 | Period | Headline | Date | Age | Calendar age at saved New York cutoff |
 |---|---|---|---|---|
@@ -64,9 +64,13 @@ The existing run39484731640 summary explicitly says its job was not started beca
 
 File connector access and local finishing work. Future GitHub-hosted source collection still requires resolving the account condition. No code repair can change it; no payment or spending limit was changed. Do not repeat identical job probes while this condition is unchanged. See [exact diagnostic](diagnostics/GITHUB_READINESS_2026-10-21.md). Gemini key/provider readiness is separate and remains unproved live.
 
+## Additional workflow syntax repair
+
+Saving the code exposed an existing invalid `run-name` in research-screener.yml. GitHub automatically created validation-only failure39666197256 with zero jobs; it did not execute collection or use a runner. Its exact error was an unclosed expression on line2. The unquoted YAML title contained a space followed by `#`, which truncated the expression as a comment. The title now uses a folded scalar, preserving both request-ID and run-number names. Two added offline checks cover the parsed title and manual-only trigger. The943-test pass below includes them. No workflow was manually dispatched.
+
 ## Actual verification
 
-- Final offline suite: **941 tests passed, 125 subtests passed**, 38.97 seconds, six non-failing warnings.
+- Final offline suite: **943 tests passed, 125 subtests passed**, 39.53 seconds, six non-failing warnings.
 - Command: `PYTHONPATH=src python -m pytest -o addopts='' -q --junitxml=...`.
 - Eight frozen strategy prompt hashes verified unchanged.
 - Changed Python modules compile; `git diff --check` passes.

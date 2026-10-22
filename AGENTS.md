@@ -23,7 +23,7 @@ routine continuation.
 
 The reviewed ChatGPT digest fallback and revised news schema passed offline
 validation. See docs/NEWS_HISTORY_AND_FINISH_REPAIR_2026-10-21.md for the
-941-test/125-subtest receipt. Live providers and unattended execution remain unproved. New news uses 0–7 days for News Title, then separate
+943-test/125-subtest receipt. Live providers and unattended execution remain unproved. New news uses 0–7 days for News Title, then separate
 8–14/15–21/22–28 day buckets: `News 2w`, `News 3w`, `News 4w`, each with
 matching `Date` and `Days Old` columns (`News 2w Date`, `News 2w Days Old`,
 etc.). Dates are MM/DD/YY, ages Nd. Use the saved New York cutoff and keep
