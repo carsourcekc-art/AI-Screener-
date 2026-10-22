@@ -1,11 +1,7 @@
 name: Resume Saved Screener Run
 
 on:
-  # Only a dedicated enabled request can start completion. Collection is absent.
-  push:
-    branches: [main]
-    paths:
-      - 'outputs/research/requests/*.json'
+  # Automatic push runs are disabled; manual dispatch remains available.
   workflow_dispatch:
     inputs:
       request_path:
