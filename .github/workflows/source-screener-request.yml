@@ -1,10 +1,7 @@
 name: Start Authorized Screener Request
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'outputs/research/source_requests/*.json'
+  # Automatic push runs are disabled; manual dispatch remains available.
   workflow_dispatch:
     inputs:
       request_path:
