@@ -10,20 +10,20 @@ For an actual run, use its saved receipt and output files. The top-level reposit
 
 ## Read this much
 1. Read this page.
-2. Find the matching entry in catalog.csv.
+2. Find the matching entry in [catalog.csv](catalog.csv).
 3. Read only the note for the category and date you need.
 4. For a specific run, verify the original receipt, state file, and saved output.
 
 Do not load every conversation note or copy large CSVs into this folder. Link to the evidence in the repository.
 
 ## Where things go
-- suggestions/ — ideas to consider, with status and reason.
-- sources/ — provider coverage, limits, freshness, and tested fields.
-- tests/ — dated test and trial results, with evidence.
-- decisions/ — accepted, rejected, or deferred choices and why.
-- conversations/ — short checkpoints by conversation, not full transcripts.
-- templates/ — the small form to reuse for new notes.
-- MODEL_GUIDE.md — starting model choice for low-cost updates and harder review.
+- [suggestions/](suggestions/README.md) — ideas to consider, with status and reason.
+- [sources/](sources/README.md) — provider coverage, limits, freshness, and tested fields.
+- [tests/](tests/README.md) — dated test and trial results, with evidence.
+- [decisions/](decisions/README.md) — accepted, rejected, or deferred choices and why.
+- [conversations/](conversations/README.md) — short checkpoints by conversation, not full transcripts.
+- [templates/](templates/NOTE_TEMPLATE.md) — the small form to reuse for new notes.
+- [MODEL_GUIDE.md](MODEL_GUIDE.md) — starting model choice for low-cost updates and harder review.
 
 ## Record a useful update
 After a meaningful test, decision, source check, or handoff:
