@@ -14,7 +14,7 @@ For an actual run, use its saved receipt and output files. The top-level reposit
 3. Read only the note for the category and date you need.
 4. For a specific run, verify the original receipt, state file, and saved output.
 
-Do not load every conversation note or copy large CSVs into this folder. Link to the evidence in the repository.
+Do not load every conversation note or copy large CSVs into this folder. Link to the evidence in the repository. Paths in catalog.csv are relative to the repository root.
 
 ## Where things go
 - [suggestions/](suggestions/README.md) — ideas to consider, with status and reason.
