@@ -1,5 +1,10 @@
 # Automated Screener Conversation Setup
 
+## Shared notes used across chats — 2026-10-23
+
+Read docs/shared/START_HERE.md first. Use docs/shared/catalog.csv to find the one dated note you need; do not load every note. After a meaningful test, source check, decision, or handoff, save a dated note in its category and update the catalog. Record the conversation title/date, model, status, evidence path, and next step. This record is documentation and does not authorize a live run, schedule change, or screener change.
+
+
 ## Current status and entry flow — 2026-10-21
 
 Saved run `39392576802` is `COMPLETE_WITH_GAPS`: 500 rows, 79 additions, 146
