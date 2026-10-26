@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Weekly news/history, reviewed ChatGPT digest fallback, and prompt/finish repairs implemented;943 offline tests+125subtests passed. GitHub Actions blocked by account payment/spending condition. No full run started.",
+  "current_task": "Authorized October25 source backup, bounded source pilots, narrow request launch repair, Gemini-first checkpoint-preserving fallback and explicit research outcome reporting implemented and focused offline verified; no full screener run or schedule started.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,9 +25,9 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-21T19:56:30Z",
   "blocked": [
-    "Future GitHub-hosted execution: prior job-start error reports account payment/spending condition; account settings were not changed. Local finishing and file saving are available."
+    "Current-owner Actions execution and secret-backed Gemini/provider availability are unverified. Former-owner job39484731640 is a historical pre-step payment/spending-limit failure, not proof the current owner is blocked."
   ],
-  "next_command": "Read docs/NEWS_HISTORY_AND_FINISH_REPAIR_2026-10-21.md. Complete pinned publication readback, report the new fields and account blocker. No large/live screener run until explicitly requested; keep schedules paused and run39392576802 immutable.",
+  "next_command": "Read docs/RUN_FULL_SCREENER.txt and the October25 setup report. Do not launch a full run from setup authorization. On an explicit future run request, inspect live state and use the narrow new-request route or resume the first unfinished saved phase.",
   "status": "COMPLETE_WITH_GAPS",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -667,11 +667,12 @@
       "status": "COMPLETE_WITH_GAPS"
     },
     "stages": [
-      "GitHub sources and APIs",
-      "ChatGPT web and installed plugins",
-      "Reviewed import",
-      "Gemini for new news",
-      "GitHub save and pinned read-back"
+      "GitHub free sources and APIs",
+      "Explicit Luna low web/eligible free plugins",
+      "Reviewed immutable evidence import",
+      "Gemini supplied-evidence digests for all missing news, then reviewed Luna fallback",
+      "GitHub save and pinned read-back",
+      "Chat CSV download and coverage/gap counts"
     ],
     "source_only_is_complete": false,
     "checkpoint_batch_size": 20,
@@ -689,7 +690,6 @@
     "evidence": "docs/diagnostics/FULL_RUN_SETUP_2026-10-20.json",
     "source_step_timeout_minutes": 145,
     "source_job_timeout_minutes": 160,
-    "manual_only_workflows": 13,
     "recovery_document": "docs/SCREENER_RECOVERY.md",
     "access_assessment": {
       "checked_utc": "2026-10-21T08:35:04.500634+00:00",
@@ -970,11 +970,58 @@
     "confirmed_error": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
     "source": "authenticated existing GitHub run summary observed via cloud browser",
     "diagnostic": "docs/diagnostics/GITHUB_READINESS_2026-10-21.md",
-    "status": "ACCOUNT_RESOLUTION_REQUIRED",
+    "status": "HISTORICAL_FORMER_OWNER_CURRENT_UNVERIFIED",
     "account_changed": false,
     "repeated_probes_allowed": false,
     "file_connector_working": true,
     "local_finish_available": true,
-    "gemini_cause_not_inferred": true
+    "gemini_cause_not_inferred": true,
+    "current_owner_execution_verified": false,
+    "historical_owner_scope": "Former-owner run39484731640 only; current owner not tested in this setup."
+  },
+  "setup_update_2026_10_25": {
+    "status": "IMPLEMENTED_OFFLINE_VERIFIED",
+    "scope": [
+      "verified source backup",
+      "bounded source samples",
+      "code and prompt repairs",
+      "offline regression checks"
+    ],
+    "full_run_authorized": false,
+    "schedules_enabled": false,
+    "paid_api_authorized": false,
+    "openai_api_used": false,
+    "new_credentials_requested": false,
+    "historical_run_modified": false,
+    "source_pilot_policy": "Rank only specific field routes supported by actual receipts; verify issuer identity and dates; no broad source reliability or recall claim.",
+    "backup": {
+      "branch": "backup/pre-edit-main-37d8732",
+      "commit": "37d87326c424a535c8098f7c5980d8f91cf30399",
+      "tree": "22cef5e526ddff02ed73f0d7340a65021095e6ef",
+      "verification": "Root and supervisor independently read branch list; backup and main point to same pre-edit commit. Git commit read verifies source tree.",
+      "scope": "Git tracked files and reachable history; not secrets, settings or external artifacts."
+    },
+    "report": "docs/SCREENER_SETUP_UPDATE_2026-10-25.md",
+    "recorded_utc": "2026-10-26T02:45:47.998243+00:00",
+    "offline_tests": {
+      "passed": 86,
+      "request_validators": 24,
+      "parallel_research": 23,
+      "full_run_contract": 24,
+      "gemini_resume": 7,
+      "digest_selection": 8,
+      "compilation": "PASS",
+      "provider_calls": 0,
+      "workflow_yaml": "PASS; two narrow request paths, main only; no cron",
+      "limitation": "Partial local checkout. Digest-choice tests used an import-only requests stub that raises on network calls; no live provider or full repository suite."
+    },
+    "source_pilots": [
+      "docs/NEWS_SOURCE_PILOT_2026-10-25.md",
+      "docs/FIELD_SOURCE_PILOT_2026-10-25.md"
+    ],
+    "new_source_runs": 0,
+    "new_gemini_calls": 0,
+    "workflow_launches": 0,
+    "saved_historical_run_unchanged": true
   }
 }

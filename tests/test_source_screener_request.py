@@ -34,6 +34,21 @@ class SourceLaunchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             module.validate_request("../source-test-001.json", self.request())
 
+    def test_push_requires_one_new_request_file_only(self):
+        sha = "a" * 40
+        path = "outputs/research/source_requests/source-test-001.json"
+        for change, allowed in (("A\t" + path, True), ("M\t" + path, False),
+                                ("A\t" + path + "\nM\tREADME.md", False),
+                                ("A\toutputs/research/source_requests/results/result.json", False),
+                                ("M\tREADME.md", False)):
+            with self.subTest(change=change), mock.patch.object(
+                module, "run", return_value=SimpleNamespace(stdout=change)):
+                if allowed:
+                    self.assertEqual(module.push_request_path(sha), path)
+                else:
+                    with self.assertRaises(ValueError):
+                        module.push_request_path(sha)
+
     def test_incomplete_source_run_blocks_recollection(self):
         for state in ({"active_run": {"run_id": "39392576802", "complete": False}},
                       {"full_run_process": {"active_run": {"run_id": "39392576802"}}},

@@ -1,7 +1,11 @@
 name: Resume Saved Screener Run
 
 on:
-  # Automatic push runs are disabled; manual dispatch remains available.
+  push:
+    branches: [main]
+    paths:
+      - 'outputs/research/requests/*.json'
+      - '!outputs/research/requests/results/**'
   workflow_dispatch:
     inputs:
       request_path:

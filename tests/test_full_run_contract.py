@@ -120,6 +120,18 @@ class FullRunTests(unittest.TestCase):
         result = self.finish()
         self.assertFalse(result["research_complete"])
         self.assertEqual(result["pending_fields"], [("AAA", "Earnings Date")])
+        self.assertEqual(result["not_researched_fields"], [("AAA", "Earnings Date")])
+        self.assertEqual(result["research_outcome_counts"],
+                         {"not_researched": 1, "verified": 1})
+
+    def test_first_source_error_requires_bounded_repair_retry(self):
+        self.evidence["items"] = self.evidence["items"][:1]
+        attempt = self.log["attempts"][1]
+        attempt.update(outcome="source_error", reason="Source access failed")
+        result = self.finish()
+        self.assertFalse(result["research_complete"])
+        self.assertEqual(result["pending_fields"], [("AAA", "Earnings Date")])
+        self.assertEqual(result["research_outcome_counts"]["pending_review_or_retry"], 1)
 
     def test_plugin_skipped_is_visible_even_after_web_research(self):
         self.log["plugin_checks"] = [{"name": "Zacks", "status": "unavailable", "calls": 0}]

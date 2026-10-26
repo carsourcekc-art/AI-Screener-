@@ -227,9 +227,32 @@ def merge_shards(plan, template, checkpoints):
     pending = [{"ticker": pair[0], "field": pair[1], "shard_id": owner}
                for pair, owner in sorted(owners.items())
                if pair not in merged or merged[pair]["outcome"] not in TERMINAL
+               or (merged[pair]["outcome"] == "source_error"
+                   and merged[pair].get("retry_after_repair_completed") is not True)
                or merged[pair].get("audit_requires_retry") is True
                or merged[pair].get("retry_required") is True
                or pair in quality_pending]
+    # A missing attempt is unfinished work. A no-result is a researched outcome
+    # only after the saved quality checks and retry flags permit it to be final.
+    not_researched = [{"ticker": pair[0], "field": pair[1], "shard_id": owner}
+                      for pair, owner in sorted(owners.items()) if pair not in merged]
+    pending_pairs = {(item["ticker"], item["field"]) for item in pending}
+    searched_no_result = [{"ticker": pair[0], "field": pair[1], "shard_id": owners[pair]}
+                          for pair, entry in sorted(merged.items())
+                          if entry["outcome"] == "checked_no_relevant_result" and pair not in pending_pairs]
+    outcome_counts, outcome_counts_by_field = {}, {}
+    for pair in owners:
+        if pair not in merged:
+            label = "not_researched"
+        elif pair in pending_pairs:
+            label = "pending_review_or_retry"
+        elif merged[pair]["outcome"] == "checked_no_relevant_result":
+            label = "searched_no_result"
+        else:
+            label = merged[pair]["outcome"]
+        outcome_counts[label] = outcome_counts.get(label, 0) + 1
+        field_counts = outcome_counts_by_field.setdefault(pair[1], {})
+        field_counts[label] = field_counts.get(label, 0) + 1
     errors = [{"ticker": pair[0], "field": pair[1], "shard_id": owners[pair],
                "reason": "source_error"}
               for pair, entry in sorted(merged.items())
@@ -242,6 +265,10 @@ def merge_shards(plan, template, checkpoints):
               "expected_fields": len(owners), "logged_fields": len(merged),
               "schema_repairs": schema_repairs,
               "pending_fields": pending, "rejected_evidence": rejected,
+              "not_researched_fields": not_researched,
+              "searched_no_result_fields": searched_no_result,
+              "research_outcome_counts": outcome_counts,
+              "research_outcome_counts_by_field": outcome_counts_by_field,
               "retry_candidates": retry + [x for x in errors
                   if (x["ticker"], x["field"]) not in {(r["ticker"], r["field"]) for r in retry}],
               "missing_shards": [s["shard_id"] for s in plan["shards"]

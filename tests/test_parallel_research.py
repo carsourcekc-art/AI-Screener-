@@ -61,7 +61,15 @@ class ParallelResearchTests(unittest.TestCase):
         cp["attempts"] = [self.attempt(), self.attempt(field="Earnings Date", outcome="source_error")]
         result = merge_shards(self.plan, self.template, [cp])
         self.assertEqual(len(result["research_log"]["attempts"]), 2)
-        self.assertEqual(len(result["report"]["pending_fields"]), 24)
+        self.assertEqual(len(result["report"]["pending_fields"]), 25)
+        self.assertEqual(len(result["report"]["not_researched_fields"]), 24)
+        self.assertEqual(result["report"]["searched_no_result_fields"],
+                         [{"ticker": "T0", "field": "News Title", "shard_id": "batch-01"}])
+        self.assertEqual(result["report"]["research_outcome_counts"],
+                         {"not_researched": 24, "searched_no_result": 1,
+                          "pending_review_or_retry": 1})
+        self.assertEqual(result["report"]["research_outcome_counts_by_field"]["News Title"],
+                         {"searched_no_result": 1, "not_researched": 12})
         self.assertFalse(result["report"]["complete"])
         self.assertFalse(result["report"]["ready_for_import"])
 

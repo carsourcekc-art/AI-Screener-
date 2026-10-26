@@ -32,6 +32,21 @@ class RequestContractTests(unittest.TestCase):
         self.assertEqual(result["action"], "finish")
         self.assertFalse(result["skip_gemini"])
 
+    def test_push_requires_one_new_request_file_only(self):
+        sha = "a" * 40
+        path = "outputs/research/requests/finish-test-001.json"
+        for change, allowed in (("A\t" + path, True), ("M\t" + path, False),
+                                ("A\t" + path + "\nA\tREADME.md", False),
+                                ("A\toutputs/research/requests/results/result.json", False),
+                                ("M\tREADME.md", False)):
+            with self.subTest(change=change), mock.patch.object(
+                module, "run", return_value=SimpleNamespace(stdout=change)):
+                if allowed:
+                    self.assertEqual(module.push_request_path(sha), path)
+                else:
+                    with self.assertRaises(ValueError):
+                        module.push_request_path(sha)
+
     def test_reviewed_chatgpt_digest_input_stays_under_the_same_source_run(self):
         path = self.request()["source_directory"] + "/chatgpt/digest_evidence.json"
         result = self.validate(self.request(digest_provider="chatgpt", digest_evidence_path=path))

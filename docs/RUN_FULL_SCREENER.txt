@@ -1,78 +1,127 @@
 GITHUB SCREENER — START, CONTINUE OR FINISH
+Current coordination procedure: 2026-10-25
 
 Read AGENTS.md, docs/SCREENER_STATE.json, docs/SCREENER_RECOVERY.md and the
-saved run's queue/log before acting. The state file and committed run files are
-the authority; this prompt explains how to choose the next action.
+exact saved run's queue/log/receipt before acting. Trust live state and pinned
+files over historical prose. Read docs/RESEARCH_SOURCE_QUALITY.md for the
+tested source order and docs/PARALLEL_RESEARCH_PROCEDURE.md for worker schemas.
 
-CURRENT STATUS (2026-10-21)
-Run 39392576802 is saved COMPLETE_WITH_GAPS: 500 rows, 79 accepted field
-additions, 146 current-news rows, 429 earnings dates, 8 source-error fields and
-146 missing historical digests. Outputs were verified at commit
-ef34716e66703a20b5b2fd26f224fcbc76a9846e. Historical certification remains
-incomplete (314 old observation times unknown). Daily schedules are paused.
-No new collection or live run is authorized by setup/repair work. News/history and reviewed ChatGPT digest code passed 943 offline tests and
-125 subtests. Eight frozen strategy prompts were verified unchanged. These
-checks do not prove live provider access or unattended operation.
+AUTHORIZATION AND START SELECTION
+- "Run my github screener" authorizes one new 500-row source run only when
+  state confirms no unfinished run or user hold. A request must have a unique
+  ID and the source validator's explicit authorization flags.
+- "Continue" or "finish" resumes the saved run's next incomplete phase. Never
+  recollect stocks to finish research, digests, imports or publication.
+- Setup, backup, source-sample or code-repair permission alone does not
+  authorize a full run. No paid/OpenAI API, new credentials or billing changes.
+- COMPLETE_WITH_GAPS with a verified receipt is finished. Optional blanks
+  neither authorize old work nor automatically block a newly authorized run.
+- Keep all daily schedules off unless separately authorized.
 
-GitHub Actions run 39484731640 failed before its first step. The signed-in UI
-reported recent failed account payments or a spending limit; the exact cause
-is not determined. Do not repeat identical launches while this is unchanged,
-and do not change billing/payment settings automatically. Local finish/import
-and publication through the working GitHub file connector remain available
-when saved inputs are present. A future GitHub 500-row collection requires
-resolving the account issue; offline checks do not prove live readiness.
+ONE ACTIVE COORDINATOR, ONE START
+The active ChatGPT turn supervises the full sequence automatically. GitHub does
+not need to call an OpenAI API. Use actual tool/model capabilities and record
+limitations; never claim a prompt changed the model or a job executed.
 
-CHOOSE ONE ACTION
-- “run my github screener” means start one new 500-row source run only if the
-  saved state has no unfinished run or hold. This phrase authorizes that run.
-- “continue” or “finish” means resume the existing saved run at its next
-  incomplete step. Never collect stocks again just to finish research, imports,
-  digests or verification. Do not ask again for permission already given by
-  the user's start instruction.
-- If no new-run instruction is present, setup, code repair and documentation
-  work stay offline. Never infer a run request from this prompt alone.
+1. INSPECT: Resolve the exact run ID, source cutoff/timezone, saved source hash,
+   completion receipt, checkpoint and user hold. Choose new collection or the
+   first incomplete saved phase. Check for an existing matching job.
+2. SOURCE: On an authorized new run, submit only the narrow dedicated
+   source-request route (or available workflow dispatch). Observe its actual
+   Actions run ID/status; a committed request alone is not execution proof.
+   Poll within the stage budget and save partial outputs on bounded failure.
+   Code-only commits must not create source jobs. Never resubmit a used ID or
+   an unchanged failed launch. Request-file resume runs saved finishing only.
+3. RESEARCH: Use up to five explicit gpt-6-luna low workers within actual slots.
+   Each owns an immutable shard and at most20 tickers per child turn. Supply
+   exact company/ticker, missing fields, date window, schema and accessible
+   paths. Automatically assign its next saved chunk after verified checkpoint.
+   Search each company independently using public web and eligible free
+   connected tools. News and other missing high-value fields share a company
+   visit but retain separate outcomes, dates, units and evidence.
+4. REVIEW/MERGE: Validate each <=20-ticker checkpoint and merge as coordinator.
+   Preserve raw receipts and immutable baseline. Independently sample
+   no-result findings; a missed eligible story requires affected-batch review.
+   Do not turn unresearched, blocked or unresolved fields into no-result.
+   Preserve accepted useful values when another field/worker fails.
+5. DIGEST: After evidence import, summarize ALL supplied verified news,
+   including source-collected and Luna-added items, through available Gemini.
+   Gemini has no assumed web search. Preserve valid existing digests. If
+   Gemini is unavailable or fails within its bounded budget, use reviewed
+   Luna digest evidence, or save a useful CSV with an explicit missing count.
+6. PUBLISH: Save revised CSVs, manifests, source/evidence receipts and completion
+   receipt to the same run in GitHub. Read exact committed bytes back and
+   verify hashes and counts. Never overwrite the original source snapshot.
+7. DELIVER: Provide a downloadable final CSV in chat and a short measured
+   report: rows, source baseline versus accepted additions, coverage for each
+   priority field, digest coverage, remaining gap categories, errors and
+   verified commit/path. File creation is not proof of remote publication.
 
-When the user requests continue/finish, resolve the saved run first: (1) finish missing research from
-its saved queue, (2) import/retry only eligible saved work, (3) generate missing
-digests through the available reviewed provider option, then (4) verify the
-saved commit and receipt. If all are complete, report that and start nothing.
-Do not re-open complete fields or start an overlapping source job.
-A verified COMPLETE_WITH_GAPS run is a finished run. Its optional missing values
-do not automatically block a newly authorized run or authorize retrying old work.
+CHECKPOINTS AND RECOVERY
+After each phase and each <=20-ticker chunk, persist run ID, fixed cutoff,
+baseline/output hashes, phase started/completed/partial/failed, last real
+progress clock, attempt count, worker ownership, accepted evidence, pending
+fields, failed/cooling sources and exact next action. Check actual per-phase
+progress; an agent saying it is working is not progress. Recover saved worker
+files and reassign only the remaining rows after interruption.
 
-RESEARCH AND RECOVERY
-Use five Luna low workers when actually available, five separate ownership
-shards, a shared source budget, and checkpoints of at most 20 tickers per
-worker. Continue each saved assignment automatically. Record the actual model;
-a prompt cannot switch it. A failed worker/source does not cancel other work.
-Repair a field and retry it once; retain unresolved optional failures as gaps.
-Preserve useful rows and values, source snapshots, frozen strategy prompts and
-config hashes. Never fabricate sources, dates, clocks, model identity or data.
+Use shared per-run provider/call budgets and cooldowns. A restricted or premium/auth response stops that plugin route for this run;
+use an approved free alternative. For transient errors or quota limits, honor
+the actual cooldown and bounded retry budget, or switch to a free alternative. A failed URL does not establish a whole-domain
+ban. Retain useful partial data if no free route remains.
 
-Current news rules use the saved cutoff in America/New_York. News Title holds
-only items published 0–7 calendar days before cutoff, with News Date as MM/DD/YY
-and News Days Old as Nd. Separate News 2w, News 3w and News 4w buckets cover
-8–14, 15–21 and 22–28 days; each has matching `Date` and `Days Old` columns
-(for example, News 2w Date and News 2w Days Old). One genuine 28-day query may
-cover multiple buckets. Classify findings by original date and never fabricate
-or duplicate a story/call. Keep evidence URLs in history. Do not alter saved
-four-day run contracts.
+Use Sol high for a concrete code failure or ambiguous evidence, not routine
+bulk research. Save working evidence before repair, isolate the failing
+stage, test the actual defect and retry that field once after repair. Stop
+after bounded failed repairs; report honest optional gaps. Never restart a
+whole source run to recover a later phase. Preserve frozen strategy prompts,
+config hashes, selected rows and field definitions.
 
-DAILY DIGEST
-Use the finish/import options `--digest-provider auto|gemini|chatgpt|skip` and
-`--digest-evidence PATH` when the evidence artifact is available. `auto` prefers
-reviewed ChatGPT evidence and otherwise uses Gemini if a key is available;
-otherwise record that ChatGPT evidence is needed. `--digest-template PATH`
-prepares a run-bound template from staged news offline; it does not create or
-review digests. Keep provider identity and provenance accurate. These paths passed offline tests; live provider access remains unproved.
-Missing digests do not invalidate useful CSVs. Read
-docs/NEWS_HISTORY_AND_FINISH_REPAIR_2026-10-21.md for exact finishing steps.
+PRIORITY AND PROOF
+Research only missing useful fields: weekly news and confirmed upcoming
+Earnings Date first; then existing strategy inputs Revenue Surprise %, EPS
+Growth This Year and LT Debt/Equity when exact definitions match. Fill other
+float/ownership/technical gaps only when needed by existing strategies.
+Prefer deterministic calculation from matching price/financial inputs.
+Never replace missing with zero or substitute estimates for confirmation.
 
-WORKFLOW RULES
-GitHub file access is separate from Actions execution. Prefer the documented
-finish route for an existing run; confirm actual run IDs or local execution,
-then read back exact committed bytes and verify hashes. A request file is not
-proof a job ran. Do not repeat an identical failed launch without new evidence,
-especially while the current account payment/spending-limit blocker is unchanged.
-Daily schedules stay paused unless the user explicitly enables them. Keep the
-report brief: run/phase, useful additions, remaining gaps, verified file paths.
+For news: broad individual company search across the saved28-day window,
+then verify the original company/date/source. Before no qualifying news, use
+a distinct route and inspect a relevant dated source. Preserve actual
+query/open/plugin receipts, individual:true, actual observation clocks and
+per-field attempt IDs. Financial-definition failure is never a news outcome.
+Pending research remains partial. Completion counters do not prove coverage.
+
+NEWS WINDOW
+Use saved America/New_York cutoff. News Title:0–7 calendar days; News 2w:8–14;
+News 3w:15–21; News 4w:22–28. Each has Date(MM/DD/YY) and Days Old(Nd).
+Classify by original publication date without duplication and retain evidence
+URLs in history. Preserve historical four-day contracts and frozen strategies.
+
+DIGEST OPTIONS
+Finish/import options: --digest-provider auto|gemini|chatgpt|skip,
+--digest-evidence PATH, --digest-template PATH. Auto prefers available Gemini
+for missing supplied-news digests and then reviewed ChatGPT evidence. Restore
+valid same-run Gemini success checkpoints before preparing a new fallback
+template and before importing it; never bind fallback evidence to unrelated
+or changed staged bytes. Explicit
+chatgpt uses reviewed evidence; a template is preparation, not a valid digest.
+Keep run/signature/provider provenance and both exports consistent. Missing
+digests must not discard useful CSVs. No key inspection or quota assumption.
+
+HISTORICAL BASELINE AND CURRENT LIMITS
+Run39392576802 is saved COMPLETE_WITH_GAPS at
+ef34716e66703a20b5b2fd26f224fcbc76a9846e:500 rows;79 accepted field additions
+(31 news,42 earnings,6 financial);146 news;429 earnings;8 source errors;
+146 missing historical digests.314 old observation clocks remain unknown.
+Its historical artifacts stay immutable.
+
+Old-owner run39484731640 failed before its first step with an account payment
+or spending-limit message. This does not establish today's current-owner
+blocker, key availability or free quota. Current provider/Actions/Gemini live
+execution remains unverified; offline checks do not prove a full live run.
+If one execution route fails, use exact saved inputs plus local finishing and
+working file tools when available. Do not alter billing or repeatedly launch
+an unchanged failure. A saved checkpoint supports another conversation;
+a prompt cannot prevent chat/tool limits or guarantee unattended execution.
+

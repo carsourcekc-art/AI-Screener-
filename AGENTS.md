@@ -1,5 +1,33 @@
 # Screener operating instructions
 
+## Current setup authorization and execution scope — 2026-10-25
+
+The user authorized a verified source backup, bounded source samples and code
+repairs. This does not authorize a new full 500-row run, a paid API, a new
+credential or any schedule. Use the current dated setup report and
+docs/RUN_FULL_SCREENER.txt for the repaired launch and completion procedure.
+
+The old account pre-step error in run 39484731640 is historical evidence from
+the former owner. It does not establish that the current owner's Actions
+execution is blocked. Current Actions, provider and secret-backed Gemini
+execution remain unverified until an authorized bounded test proves them.
+Never retrieve or print secret values. Code backups contain Git history and
+files, not account settings or GitHub secrets.
+
+The active ChatGPT coordinator owns the whole authorized run: inspect state,
+start or resume one source job, supervise separate Luna low research chunks,
+merge verified evidence, request Gemini summaries of all supplied verified
+news, publish and read back both CSVs, then deliver a download and measured
+counts. Do not require routine user continuation between chunks. Persist each
+phase and each <=20-ticker chunk. A saved prompt cannot guarantee a replacement
+conversation after a chat limit; saved checkpoints define the next action.
+
+Gemini summarizes supplied evidence only. Preserve valid existing summaries;
+for missing summaries, auto prefers available Gemini and then verified
+ChatGPT/Luna evidence bound after restoring valid same-run digest checkpoints. Neither Gemini nor a fallback may invent a source or
+perform unrecorded research. Research/source failure, not researched,
+no qualifying result and unresolved candidate remain distinct.
+
 ## Current status and precedence — 2026-10-21
 
 For status and next action, trust `docs/SCREENER_STATE.json`, the latest saved
@@ -37,9 +65,9 @@ reported recent failed account payments or a spending limit; which one is not
 established. Do not repeat an identical Actions launch while this blocker is
 unchanged, and do not alter billing/payment settings automatically. Local
 finish/import plus the working GitHub file connector remains the recovery path
-when saved inputs are present. A future 500-row Actions collection requires
-the account issue to be resolved; offline passes do not establish live or
-unattended readiness.
+when saved inputs are present. This is a historical failure under the former owner; current account execution
+must be checked separately when a run is authorized. Offline passes do not
+establish live or unattended readiness.
 
 Read docs/RESEARCH_SOURCE_QUALITY.md for current source receipts, safe schema
 repairs, required version2 research checks and local completion fallback.
@@ -87,4 +115,5 @@ research and valid CSVs when optional Gemini or artifacts fail. Do not hide
 execution failures, claim unexecuted tests passed, or recollect an existing run.
 Keep daily schedules paused. Read current recovery diagnostics before claiming
 unattended operation is ready.
+
 

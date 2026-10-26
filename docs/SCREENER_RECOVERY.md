@@ -1,5 +1,35 @@
 # Screener recovery and access
 
+## Launch and digest recovery — 2026-10-25 (America/Chicago)
+
+The request workflows accept a single newly added JSON request file on main:
+`outputs/research/source_requests/REQUEST_ID.json` for a new collection, or
+`outputs/research/requests/REQUEST_ID.json` for completing an existing run.
+The commit must add only that one request file. Existing dispatch inputs remain
+available. The validators require the exact filename, enabled flag, action,
+run binding and authorization, check prior results and refuse a duplicate
+collection when state or active jobs show an unfinished run. A code edit,
+result-file save or modified old request cannot start a run. Confirm the
+resulting Actions run ID; a successful file write alone is not execution.
+Keep daily schedules paused and never add a live request for setup/testing.
+
+For missing current-news digests, `auto` prefers Gemini when a usable key is
+available in the actual finish runtime. It sees verified saved headlines from
+both the source stage and ChatGPT research. Existing valid digests are kept.
+If Gemini leaves gaps, save its CSV/checkpoint. The template command restages
+the same source plus approved research, restores matching successful Gemini
+digests from the checkpoint, then binds a **new** review artifact for the
+remaining headlines. Have Luna review those records and import the artifact
+with `--digest-provider chatgpt`; the finisher restores the same successes
+before validation, preserving them in both final CSVs. A ChatGPT artifact
+bound before the checkpoint successes were restored must not be reused.
+If the key is unavailable, `auto` can use a supplied reviewed artifact whose
+source hashes still match. Missing summaries do not invalidate the CSVs.
+
+The October 20 Actions billing/spending message and local key availability
+below describe that historical run. Check current Actions status and runtime
+access before claiming a current account blocker or key state.
+
 ## Current status and next action — 2026-10-21
 
 Run `39392576802` is saved `COMPLETE_WITH_GAPS`: 500 rows, 79 additions, 146
@@ -21,19 +51,21 @@ calendar days; News 2w is 8–14, News 3w is 15–21, News 4w is 22–28. Keep e
 bucket's headline, MM/DD/YY date and Nd age separate, do not duplicate a story,
 and retain evidence URLs in history. Exact schema names follow the importer
 contract under validation. Existing four-day run contracts remain unchanged.
-The reviewed ChatGPT digest fallback is intended but unvalidated; do not call
-it tested until a current test is recorded. Exact columns are `News 2w`,
+The reviewed ChatGPT digest fallback passed later offline tests; live provider
+access remains unproved. Exact columns are `News 2w`,
 `News 2w Date`, `News 2w Days Old`, and corresponding `News 3w`/`News 4w`
 headline, Date and Days Old columns. A single genuine 28-day query can feed
 several weekly buckets; classify by original publication date without
 duplicating stories or fabricating calls. Existing four-day contracts remain.
 
-Actions run `39484731640` failed before its first step. The signed-in UI
+Historical Actions run `39484731640` failed before its first step under the
+former account. The signed-in UI
 reported recent failed account payments or a spending limit; the exact cause
 is not determined. Do not repeat identical launches while unchanged or change
 billing/payment settings automatically. Local finish/import and saving through
 the working file connector remain available when inputs are present. Future
-500-row Actions collection requires resolving the account issue; offline checks
+500-row Actions collection required resolving that former-account issue at the
+time; its status under the current owner needs a fresh check. Offline checks
 do not prove live or unattended readiness.
 
 ## Current execution and research update — October 21
@@ -51,7 +83,8 @@ For a contents read returning empty content on a large file, fetch its exact blo
 SHA through github_fetch_blob and verify source hashes before importing.
 Latest authoritative merge: chatgpt/news_coverage_repair/merged_evidence.json
 and merged_research_log.json under the saved source directory. New reviewed
-files are saved under chatgpt/reviewed-001/. Consult actual state and receipt.
+files from that historical update were under chatgpt/reviewed-001/. The later
+verified saved result is chatgpt/reviewed-002/. Consult actual state and receipt.
 
 Historical update, 2026-10-20. Read with AGENTS.md, FULL_RUN_PROCEDURE.md,
 PARALLEL_RESEARCH_PROCEDURE.md and the current SCREENER_STATE.json.
@@ -68,7 +101,8 @@ coordinate while bulk research uses explicitly selected Luna low workers.
 
 ## What is actually working
 
-GitHub reads and file writes work. Request-file commits create Actions runs.
+GitHub reads and file writes work. The narrow request-file push triggers above
+create Actions runs only for a single newly added, validated request.
 Historical diagnostic for run 39484731640: it failed before its first step, so
 the newly saved code/tests did not run. The signed-in UI later identified the
 reported cause as recent failed account payments or a spending limit; which
@@ -135,7 +169,7 @@ outputs/research/source_requests/REQUEST_ID.json
 }
 ```
 
-This is a separate implemented but UNEXECUTED route. It commits dispatch intent
+This is a separate implemented route not established by a fresh live run. It commits dispatch intent
 before one source-workflow dispatch and matches the exact request title to its
 real run ID. It rejects arbitrary flags, duplicate/ambiguous requests, existing
 unfinished runs and holds. It does not enable daily schedules. Do not use it to

@@ -178,6 +178,8 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
     def pending_work():
         return sorted(pair for pair in required if pair not in attempts
                       or attempts[pair]["outcome"] not in TERMINAL
+                      or (attempts[pair]["outcome"] == "source_error"
+                          and attempts[pair].get("retry_after_repair_completed") is not True)
                       or attempts[pair].get("audit_requires_retry") is True
                       or attempts[pair].get("retry_required") is True
                       or pair in quality_pending)
@@ -242,6 +244,24 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
                                required_policy_version=required_policy)
         write_json(stage / "source_health.json", health)
         pending = pending_work()
+        pending_pairs = set(pending)
+        not_researched = sorted(required - attempts.keys())
+        searched_no_result = sorted(pair for pair, entry in attempts.items()
+                                    if entry["outcome"] == "checked_no_relevant_result"
+                                    and pair not in pending_pairs)
+        outcome_counts, outcome_counts_by_field = {}, {}
+        for pair in sorted(required):
+            if pair not in attempts:
+                label = "not_researched"
+            elif pair in pending_pairs:
+                label = "pending_review_or_retry"
+            elif attempts[pair]["outcome"] == "checked_no_relevant_result":
+                label = "searched_no_result"
+            else:
+                label = attempts[pair]["outcome"]
+            outcome_counts[label] = outcome_counts.get(label, 0) + 1
+            field_counts = outcome_counts_by_field.setdefault(pair[1], {})
+            field_counts[label] = field_counts.get(label, 0) + 1
         research_complete = not pending and plugins_tested and (continue_on_rejected or not full["rejected"])
         historical_unknown = sum(entry.get("observation_time_status") == "unknown_historical"
                                  for entry in attempts.values())
@@ -255,6 +275,10 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
                   "news_added_by_period": full["news_added_by_period"],
                   "earnings_dates_added": full["earnings_dates_added"], "fields_added": full["fields_added"],
                   "pending_fields": pending, "plugin_stage_tested": plugins_tested,
+                  "not_researched_fields": not_researched,
+                  "searched_no_result_fields": searched_no_result,
+                  "research_outcome_counts": outcome_counts,
+                  "research_outcome_counts_by_field": outcome_counts_by_field,
                   "plugin_checks": plugins, "rejected_evidence": full["rejected"],
                   "warnings": (([str(len(full["rejected"])) + " evidence item(s) rejected and flagged; valid rows retained"] if full["rejected"] else [])
                                + ([str(historical_unknown) + " historical attempts have unknown observation times; saved times are not check times and per-call receipts were unavailable"] if historical_unknown else [])

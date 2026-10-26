@@ -3,6 +3,47 @@
 This procedure restores the October17 matched-20 method. It supplements
 FULL_RUN_PROCEDURE.md and PARALLEL_RESEARCH_PROCEDURE.md.
 
+## Preferred missing-field research routes — bounded October25/26 pilot
+
+These are coordinator research choices, not a replacement of working GitHub
+collector adapters. The fresh public-page pilots used five news tickers
+(GRC, NGVT, JOE, VIR, STGW) and a separate five field tickers
+(GHM, NGVT, JOE, VIR, STGW). GRC/Gorman-Rupp and GHM/Graham are different
+issuers. Reject a wrong-company result. The pilots imported no CSV values and
+do not certify API/scraper reliability, exhaustive recall or all future dates.
+The news comparison fixed an October25 cutoff; later field page snapshots are
+current observations, not historical values at that cutoff.
+
+| Need | First choice | Second choice | Verification / final fallback |
+|---|---|---|---|
+| Company news discovery | Individual broad web search plus Finviz ticker news | MarketBeat with strict issuer/name filtering | Original issuer IR/newsroom, SEC exhibit or original wire/reporting; verify title and original date before import |
+| RSI and float gaps | Existing deterministic price-history calculation; Finviz for visible missing values | TradingView float cross-check | Existing bar history/provider with matching period and timestamp; otherwise leave the numeric field missing |
+| EPS growth / LT Debt/Equity | Finviz as a compact candidate page | Issuer filings/releases with matched definitions and units | Exact filed components for deterministic calculation; do not force a vendor label into the frozen schema |
+| Revenue Surprise % | Issuer reported actual plus evidence of pre-release consensus for the same fiscal period/basis | TradingView as a lead for matched actual/estimate inputs | Eligible free existing source with period/timing proof; otherwise retain missing |
+| Confirmed upcoming Earnings Date | Issuer earnings announcement/calendar | TradingView/Finviz as discovery leads | Original issuer confirmation; distinguish release from call and reject dates before the saved cutoff |
+
+Finviz exposed RSI and float on all five field pages, LT Debt/Equity on five,
+and EPS this Y on four. TradingView float matched on five; reproducible next
+earnings appeared on four, while JOE was inconsistent across captures.
+TradingView revenue/estimate inputs on four and Finviz surprise labels lacked
+sufficient visible fiscal-period/estimate-timing proof for approved revenue
+surprise imports. Vendor labels require definition checks. A past Finviz
+earnings date is not upcoming; a blank or conflicting date is unconfirmed.
+
+Finviz and MarketBeat both surfaced dated news leads; page captures differed,
+one Finviz page throttled, and MarketBeat had JOE name collisions. Yahoo news
+direct opens failed for four intended tickers; a wrong-issuer fifth open was
+discarded. Do not count failure as no news or repeat a restricted route for
+every ticker. The dated reports NEWS_SOURCE_PILOT_2026-10-25.md and
+FIELD_SOURCE_PILOT_2026-10-25.md retain item-level observations without a
+recall claim. News original-source verification remains mandatory.
+
+Prefer one company visit for multiple missing priority fields, recording a
+separate outcome/date/unit/receipt for each. Financial Datasets or other
+connected tools are eligible only when actually free and their returned field
+semantics match; a tool name, marketing surprise label or readable page is not
+proof of pre-release consensus. Never enable a paid fallback.
+
 ## Research that must actually happen
 
 Use broad, individual company news searches across the entire saved date window.
@@ -103,3 +144,4 @@ Only verify-saved and the pinned receipt certify saved outputs. Pending research
 stays partial. Complete-with-gaps does not claim every optional field filled,
 exhaustive news coverage, independent certification of historical missing
 receipts, or proved unattended daily operation. Daily schedules remain paused.
+

@@ -51,6 +51,44 @@ def _signature(row, cutoff):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
+def restore_digest_successes(stage, cutoff, checkpoint_path):
+    """Restore only exact-evidence successful Gemini digests, without a model call."""
+    if checkpoint_path is None:
+        return {}, None
+    checkpoint_path = Path(checkpoint_path)
+    if not checkpoint_path.exists():
+        return {}, None
+    try:
+        saved = json.loads(checkpoint_path.read_text())
+        if (not isinstance(saved, dict) or saved.get("cutoff") != cutoff
+                or not isinstance(saved.get("successes"), dict)):
+            return {}, "STALE_OR_INVALID_CHECKPOINT"
+    except (OSError, ValueError, TypeError):
+        return {}, "UNREADABLE_CHECKPOINT"
+    _, rows = read_csv(Path(stage) / "extended_chatgpt_reviewed.csv")
+    updates = {}
+    for row in rows:
+        if not blank(row.get("Daily Digest")):
+            continue
+        entry = saved["successes"].get(row["Ticker"], {})
+        entry = entry if isinstance(entry, dict) else {}
+        fields = entry.get("fields", {})
+        fields = fields if isinstance(fields, dict) else {}
+        if (entry.get("signature") == _signature(row, cutoff)
+                and isinstance(fields.get("Daily Digest"), str)
+                and not blank(fields.get("Daily Digest"))
+                and ("News Evidence JSON" not in fields
+                     or isinstance(fields["News Evidence JSON"], str))
+                and fields.get("Daily Digest AI Status") == "OK"):
+            updates[row["Ticker"]] = {
+                name: fields[name] for name in
+                ("Daily Digest", "Daily Digest AI Status", "News Evidence JSON")
+                if name in fields}
+    if updates:
+        _write_digest_updates(Path(stage), updates)
+    return updates, None
+
+
 def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_days=4):
     """Retry missing summaries independently; failures cannot discard good batches.
 
@@ -70,30 +108,13 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_da
         return {"status": "NO_MISSING_DIGESTS", "new_digests": 0,
                 "eligible": 0, "retried_existing": 0}
 
-    updates, cached = {}, {}
+    updates = {}
     checkpoint_error = None
     checkpoint_path = Path(checkpoint_path) if checkpoint_path else None
-    if checkpoint_path and checkpoint_path.exists():
-        try:
-            saved = json.loads(checkpoint_path.read_text())
-            if saved.get("cutoff") == cutoff:
-                cached = saved.get("successes", {})
-                if not isinstance(cached, dict):
-                    cached = {}
-        except (OSError, ValueError, TypeError):
-            checkpoint_error = "UNREADABLE_CHECKPOINT"
-    for row in selected:
-        entry = cached.get(row["Ticker"], {})
-        entry = entry if isinstance(entry, dict) else {}
-        fields = entry.get("fields", {})
-        fields = fields if isinstance(fields, dict) else {}
-        if (entry.get("signature") == _signature(row, cutoff)
-                and not blank(fields.get("Daily Digest"))
-                and fields.get("Daily Digest AI Status") == "OK"):
-            updates[row["Ticker"]] = {
-                name: fields[name] for name in
-                ("Daily Digest", "Daily Digest AI Status", "News Evidence JSON")
-                if name in fields}
+    if checkpoint_path:
+        updates, checkpoint_error = restore_digest_successes(stage, cutoff, checkpoint_path)
+        updates = {row["Ticker"]: updates[row["Ticker"]] for row in selected
+                   if row["Ticker"] in updates}
     reused = len(updates)
 
     def save_successes():
@@ -221,11 +242,23 @@ def choose_digest_followup(provider, evidence_path, contract, checkpoint):
     if provider == "chatgpt" and not evidence_path:
         raise ValueError("ChatGPT digests require a reviewed --digest-evidence file")
     lookback = 7 if contract.get("news_contract_version") == 2 else 4
-    if evidence_path:
+    gemini_available = bool(os.getenv("GEMINI_API_KEY")) and os.getenv(
+        "SCREENER_SKIP_GEMINI", "").lower() not in {"1", "true", "yes"}
+    if evidence_path and (provider == "chatgpt" or provider == "auto" and not gemini_available):
         from screener.reviewed_digest import reviewed_digest_followup
-        return reviewed_digest_followup(evidence_path, run_id=contract["run_id"],
-                                        baseline_hashes=contract["baseline_hashes"],
-                                        lookback_days=lookback)
+        reviewed = reviewed_digest_followup(evidence_path, run_id=contract["run_id"],
+                                            baseline_hashes=contract["baseline_hashes"],
+                                            lookback_days=lookback)
+        def restored_review(stage, cutoff, symbols):
+            restored, warning = restore_digest_successes(stage, cutoff, checkpoint)
+            result = reviewed(stage, cutoff, symbols)
+            result["updated_tickers"] = list(dict.fromkeys(
+                [*restored, *result.get("updated_tickers", [])]))
+            result["reused_checkpoint_digests"] = len(restored)
+            if warning:
+                result["checkpoint_warning"] = warning
+            return result
+        return restored_review
     if provider == "skip":
         return lambda stage, cutoff, symbols: {"status": "SKIPPED_BY_REQUEST", "provider": "skip",
                                               "new_digests": 0, "updated_tickers": []}
@@ -235,8 +268,10 @@ def choose_digest_followup(provider, evidence_path, contract, checkpoint):
                                  lookback_days=lookback)
         result["provider"] = "gemini"
         if result.get("remaining_digests", 0):
-            result["next_action"] = ("Prepare a digest template and use ChatGPT to review the saved "
-                                     "headline evidence; import it with --digest-evidence. Do not recollect stocks.")
+            result["next_action"] = ("Save the Gemini checkpoint, prepare a new digest template "
+                                     "from the original source plus matching checkpoint successes, review the "
+                                     "remaining headline evidence in ChatGPT, then import that bound artifact "
+                                     "with --digest-provider chatgpt. Do not recollect stocks.")
             if provider == "auto" and result["status"] == "GEMINI_API_KEY_MISSING":
                 result["status"] = "CHATGPT_DIGEST_EVIDENCE_REQUIRED"
         return result
@@ -248,7 +283,7 @@ def main():
     for name in ("run-directory", "evidence", "research-log", "output"):
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--digest-provider", choices=("auto", "gemini", "chatgpt", "skip"), default="auto",
-                        help="auto prefers reviewed ChatGPT evidence; otherwise uses available Gemini")
+                        help="auto prefers available Gemini for all missing current-news digests; uses reviewed ChatGPT evidence when unavailable")
     parser.add_argument("--digest-evidence", help="Reviewed ChatGPT digest JSON; no OpenAI API is called")
     parser.add_argument("--digest-template", help="Write a bound review template only, without finalizing or model calls")
     args = parser.parse_args()
@@ -271,6 +306,8 @@ def main():
                                                    ("screener.csv", "screener_chatgpt_reviewed.csv", True)):
                 apply_file(Path(args.run_directory) / source, args.evidence, stage / output,
                            compatibility=compatibility)
+            restore_digest_successes(stage, contract["cutoff"],
+                                     Path(args.run_directory) / "chatgpt/gemini_checkpoint.json")
             template = build_reviewed_digest_template(
                 stage, run_id=contract["run_id"], cutoff=contract["cutoff"],
                 baseline_hashes=contract["baseline_hashes"],

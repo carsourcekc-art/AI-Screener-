@@ -58,6 +58,29 @@ class ResumableGeminiTests(unittest.TestCase):
     def run_followup(self, symbols=frozenset()):
         return self.module.gemini_followup(self.stage, CUTOFF, symbols, self.checkpoint)
 
+    def test_auto_prefers_gemini_then_requires_fresh_review_binding_for_gaps(self):
+        contract = {"run_id": "123", "baseline_hashes": {"extended.csv": "a" * 64,
+                                                       "screener.csv": "b" * 64},
+                    "news_contract_version": 2}
+        with patch.object(self.module, "gemini_followup", return_value={
+                "status": "PARTIAL", "remaining_digests": 2}) as gemini:
+            followup = self.module.choose_digest_followup(
+                "auto", self.stage / "pre-gemini-review.json", contract, self.checkpoint)
+            result = followup(self.stage, CUTOFF, {"T0"})
+        gemini.assert_called_once()
+        self.assertEqual(result["provider"], "gemini")
+        self.assertIn("new digest template", result["next_action"])
+
+        reviewed = types.ModuleType("screener.reviewed_digest")
+        reviewed.reviewed_digest_followup = lambda *args, **kwargs: (
+            lambda stage, cutoff, symbols: {"updated_tickers": ["T1"], "new_digests": 1})
+        with patch.dict(os.environ, {"GEMINI_API_KEY": ""}), \
+             patch.dict(sys.modules, {"screener.reviewed_digest": reviewed}), \
+             patch.object(self.module, "restore_digest_successes", return_value=({}, None)):
+            callback = self.module.choose_digest_followup(
+                "auto", self.stage / "review.json", contract, self.checkpoint)
+            self.assertEqual(callback(self.stage, CUTOFF, set())["updated_tickers"], ["T1"])
+
     def test_failed_existing_unattempted_and_new_news_all_get_small_batches(self):
         rows = self.rows(12)
         rows[1]["Daily Digest AI Status"] = "PENDING"

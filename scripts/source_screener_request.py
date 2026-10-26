@@ -121,19 +121,24 @@ def write_result(request, status, **extra):
     path.write_text(json.dumps(value, indent=2) + "\n")
 
 
+def push_request_path(sha):
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise ValueError("Missing event commit")
+    changed = run("git", "diff-tree", "--root", "--no-commit-id", "--name-status", "-r", sha,
+                  capture_output=True).stdout.splitlines()
+    expected = re.escape(PREFIX) + r"[^/]+\.json"
+    if len(changed) != 1 or not re.fullmatch(r"A\t" + expected, changed[0]):
+        raise ValueError("Push must add exactly one new source request and change no other files")
+    return changed[0].split("\t", 1)[1]
+
+
 def prepare():
     if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
         path = os.environ.get("REQUEST_PATH_INPUT", "")
+    elif os.environ.get("GITHUB_EVENT_NAME") == "push":
+        path = push_request_path(os.environ.get("GITHUB_SHA", ""))
     else:
-        sha = os.environ.get("GITHUB_SHA", "")
-        if not re.fullmatch(r"[0-9a-f]{40}", sha):
-            raise ValueError("Missing event commit")
-        paths = run("git", "diff-tree", "--no-commit-id", "--name-only", "-r", sha,
-                    capture_output=True).stdout.splitlines()
-        paths = [p for p in paths if re.fullmatch(re.escape(PREFIX) + r"[^/]+\.json", p)]
-        if len(paths) != 1:
-            raise ValueError("Exactly one source request must change")
-        path = paths[0]
+        raise ValueError("Unsupported request event")
     request = validate_request(path, json.loads(Path(path).read_text()))
     run("git", "fetch", "--quiet", "origin", "main")
     previous = subprocess.run(["git", "show", "origin/main:" + result_path(request)],
