@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Resolve checkpoint blockers, continue each shard from its last saved index in <=20-company chunks, audit/merge only structurally valid evidence, then summaries and final publication.",
+  "current_task": "Resolve current shard audit/receipt blockers and research-quality pending fields; continue each shard in <=20-company chunks; do not publish until merge/import/summaries and readback pass.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,7 +25,7 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Resolve checkpoint blockers, continue each shard from its last saved index in <=20-company chunks, audit/merge only structurally valid evidence, then summaries and final publication.",
+  "next_command": "Resolve current shard audit/receipt blockers and research-quality pending fields; continue each shard in <=20-company chunks; do not publish until merge/import/summaries and readback pass.",
   "status": "CHATGPT_RESEARCH",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -738,7 +738,7 @@
     "daily_schedule": "off",
     "research_worker_model": "gpt-6-luna low",
     "last_observed_utc": "2026-10-26T09:19:20.559Z",
-    "next_action": "Resolve checkpoint blockers, continue each shard from its last saved index in <=20-company chunks, audit/merge only structurally valid evidence, then summaries and final publication.",
+    "next_action": "Resolve current shard audit/receipt blockers and research-quality pending fields; continue each shard in <=20-company chunks; do not publish until merge/import/summaries and readback pass.",
     "source_checks": {
       "passed": 949,
       "skipped": 1,
@@ -810,17 +810,17 @@
       "source_saved_commit": "789afd29541d2c87c3060599646502512378f258",
       "schedule": "off",
       "checkpoint_dir": "outputs/research/2026-10-23/40284287479/chatgpt/progress-003",
-      "latest_checkpoint_commit": "304398b04196f6262b1a25de9b5e18e7de782ecc",
+      "latest_checkpoint_commit": "33293a8f271e38adaf2e77dfc7e50fd358bd0798",
       "shards": {
         "batch-01": "indices 0-39 saved; 7 rejected evidence items and 57 retry candidates; not import-ready",
         "batch-02": "indices 0-39 saved; 14 malformed retry source checks because raw receipts were not recovered; leave affected fields pending",
         "batch-03": "indices 0-39 saved; ATLQ/Earnings Date no-result missing scoped query/source trail; leave pending until repaired",
         "batch-04": "indices 0-39 saved and structurally validated: 153 attempts, 180 checks, 0 rejected evidence, 0 malformed checks",
-        "batch-05": "indices 28-47 archive saved; structurally blocked by foreign HDSN/News 2w evidence; exclude from merge until corrected"
+        "batch-05": "indices 0-47 checkpoint revision 4 saved and structurally validated; 0 malformed checks/rejected evidence; 8 GGT/ISD news fields pending; HDSN/News 2w preserved as unassigned."
       },
       "complete": false,
       "final_csv_published": false,
-      "next": "Resolve checkpoint blockers, continue each shard from its last saved index in <=20-company chunks, audit/merge only structurally valid evidence, then summaries and final publication."
+      "next": "Resolve current shard audit/receipt blockers and research-quality pending fields; continue each shard in <=20-company chunks; do not publish until merge/import/summaries and readback pass."
     },
     "final_csv_published": false
   },
@@ -1168,16 +1168,16 @@
     "source_saved_commit": "789afd29541d2c87c3060599646502512378f258",
     "schedule": "off",
     "checkpoint_dir": "outputs/research/2026-10-23/40284287479/chatgpt/progress-003",
-    "latest_checkpoint_commit": "304398b04196f6262b1a25de9b5e18e7de782ecc",
+    "latest_checkpoint_commit": "33293a8f271e38adaf2e77dfc7e50fd358bd0798",
     "shards": {
       "batch-01": "indices 0-39 saved; 7 rejected evidence items and 57 retry candidates; not import-ready",
       "batch-02": "indices 0-39 saved; 14 malformed retry source checks because raw receipts were not recovered; leave affected fields pending",
       "batch-03": "indices 0-39 saved; ATLQ/Earnings Date no-result missing scoped query/source trail; leave pending until repaired",
       "batch-04": "indices 0-39 saved and structurally validated: 153 attempts, 180 checks, 0 rejected evidence, 0 malformed checks",
-      "batch-05": "indices 28-47 archive saved; structurally blocked by foreign HDSN/News 2w evidence; exclude from merge until corrected"
+      "batch-05": "indices 0-47 checkpoint revision 4 saved and structurally validated; 0 malformed checks/rejected evidence; 8 GGT/ISD news fields pending; HDSN/News 2w preserved as unassigned."
     },
     "complete": false,
     "final_csv_published": false,
-    "next": "Resolve checkpoint blockers, continue each shard from its last saved index in <=20-company chunks, audit/merge only structurally valid evidence, then summaries and final publication."
+    "next": "Resolve current shard audit/receipt blockers and research-quality pending fields; continue each shard in <=20-company chunks; do not publish until merge/import/summaries and readback pass."
   }
 }
