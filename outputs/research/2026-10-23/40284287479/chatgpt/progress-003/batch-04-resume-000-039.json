@@ -1,0 +1,37 @@
+{
+  "run_id": "40284287479",
+  "shard_id": "batch-04",
+  "status": "SAVED_AND_STRUCTURALLY_VALIDATED_PARTIAL",
+  "model": "gpt-6-luna low",
+  "source_collection_repeated": false,
+  "scheduled_runs": "off",
+  "processed_assignment_indices": {
+    "start": 0,
+    "end": 39,
+    "count": 40
+  },
+  "checkpoint_revision": 10,
+  "checkpoint_counts": {
+    "field_attempts": 153,
+    "evidence_items": 55,
+    "source_checks": 180
+  },
+  "structural_validation": {
+    "merge_command": "scripts/parallel_research.py merge with batch-04 checkpoint only",
+    "rejected_evidence": 0,
+    "malformed_source_checks": 0,
+    "schema_repairs": 0,
+    "retry_candidates": 0,
+    "ready_for_import": false,
+    "complete": false,
+    "reason": "Other shards and most assigned fields remain pending; this validates batch-04’s saved work only."
+  },
+  "archive": {
+    "path": "outputs/research/2026-10-23/40284287479/chatgpt/progress-003/batch-04-resume-000-039.tar.gz",
+    "sha256": "786783d9acb2069ab38b913d48297b5d1ca3496ee33e2aadf2da2bc705da5aa5",
+    "bytes": 520276,
+    "contains": "Batch-04 checkpoint revision 10, both 20-company chunk snapshots and raw source receipts."
+  },
+  "checkpoint_sha256": "5b4ac0af60048fc546ad2deb7a4b3cdb7c322ddda52038501ed081df8e5b757a",
+  "next": "Continue batch-04 at index 40 only after coordinator validates and saves this checkpoint."
+}
