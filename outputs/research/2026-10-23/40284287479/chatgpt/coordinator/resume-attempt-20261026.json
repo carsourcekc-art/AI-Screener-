@@ -1,0 +1,28 @@
+{
+  "run_id": "40284287479",
+  "source_saved_commit": "789afd29541d2c87c3060599646502512378f258",
+  "last_coordinator_commit": "e60cece1cb4f4105eb55229d3802266a15d2a7c7",
+  "status": "RESUMED_RESEARCH_CHECKPOINT_SAVE_PENDING",
+  "source_collection_repeated": false,
+  "schedules": "off",
+  "resume_authorization": {
+    "user_request": "Resume 40284287479",
+    "recorded": true
+  },
+  "last_durable_research_checkpoint": "outputs/research/2026-10-23/40284287479/chatgpt/progress-002",
+  "notes": [
+    "Workers were assigned one <=20-company chunk each from saved checkpoints.",
+    "Some workers reported newer local-only checkpoint activity, but no corresponding research checkpoint has been verified on GitHub.",
+    "Do not count or import local-only findings until raw receipts and checkpoint bytes are saved and validated."
+  ],
+  "exact_next_steps": [
+    "Recover each worker's local checkpoint and raw receipts if available, otherwise continue from progress-002 without recollecting the source dataset.",
+    "Save each <=20-company checkpoint and raw receipts to progress-003; verify GitHub readback.",
+    "Run structural/quality audit; resolve exact audit misses and pending scopes.",
+    "Merge only verified evidence, prepare summaries, publish final CSVs and receipt, and verify committed hashes."
+  ],
+  "verification": {
+    "main_head_at_last_check": "e60cece1cb4f4105eb55229d3802266a15d2a7c7",
+    "progress_003_committed": false
+  }
+}
