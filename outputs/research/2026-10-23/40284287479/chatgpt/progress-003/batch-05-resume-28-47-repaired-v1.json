@@ -1,0 +1,63 @@
+{
+  "run_id": "40284287479",
+  "shard_id": "batch-05",
+  "status": "SAVED_STRUCTURALLY_VALIDATED_PARTIAL",
+  "model": "gpt-6-luna low",
+  "checkpoint_revision": 4,
+  "processed_assignment_indices": {
+    "start": 0,
+    "end": 47,
+    "count": 48
+  },
+  "new_chunk_indices": {
+    "start": 28,
+    "end": 47,
+    "count": 20
+  },
+  "checkpoint_counts": {
+    "field_attempts": 193,
+    "evidence_items": 60,
+    "source_checks": 196
+  },
+  "unassigned_candidate": {
+    "ticker": "HDSN",
+    "field": "News 2w",
+    "preserved_separately": true,
+    "source_receipts": "rawnotes-resume-03 lines 37-39"
+  },
+  "validation": {
+    "merge_exit_code": 0,
+    "rejected_evidence": 0,
+    "malformed_source_checks": 0,
+    "measured_source_checks": 196,
+    "quality_pending": 8,
+    "ready_for_import": false,
+    "complete": false,
+    "pending_fields": [
+      {
+        "ticker": "GGT",
+        "fields": [
+          "News Title",
+          "News 2w",
+          "News 3w",
+          "News 4w"
+        ]
+      },
+      {
+        "ticker": "ISD",
+        "fields": [
+          "News Title",
+          "News 2w",
+          "News 3w",
+          "News 4w"
+        ]
+      }
+    ]
+  },
+  "archive": {
+    "path": "outputs/research/2026-10-23/40284287479/chatgpt/progress-003/batch-05-resume-28-47-repaired-v1.tar.gz",
+    "sha256": "aa3aa74d2a9a2778a87a456b1028c5a5aed3fcb2290418f0e7eadf1b8f0482cb",
+    "bytes": 285043
+  },
+  "next": "Resolve eight GGT/ISD research-quality pending news fields; continue from assignment index 48 after chunk review."
+}
