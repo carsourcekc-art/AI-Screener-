@@ -1,0 +1,149 @@
+{
+  "run_id": "40284287479",
+  "plan_digest": "e6f5f8b1c8598374c53c0d0aef89cd93e5929e7a548fd9166df7af70e6cb54c8",
+  "shard_id": "batch-05",
+  "revision": 7,
+  "worker_model": "gpt-6-luna low",
+  "indices": [
+    88,
+    98
+  ],
+  "tickers": [
+    "TNL",
+    "TREX",
+    "UA",
+    "ULCC",
+    "VAC",
+    "VFS",
+    "VITL",
+    "VSEC",
+    "WHWK",
+    "WLTH",
+    "XHR"
+  ],
+  "plan_rows_in_range": 11,
+  "requested_index_99_exists": false,
+  "attempts_added": 43,
+  "attempt_outcomes_added": {
+    "verified": 14,
+    "checked_no_relevant_result": 23,
+    "candidate_unresolved": 6
+  },
+  "evidence_items_added": 15,
+  "news_items_added": 10,
+  "earnings_date_items_added": 4,
+  "financial_items_added": 1,
+  "source_checks_added": 42,
+  "raw_receipt_lines": 42,
+  "attempts_total": 406,
+  "items_total": 120,
+  "source_checks_total": 346,
+  "resolved_candidate": {
+    "ticker": "SJT",
+    "field": "News 4w",
+    "primary_source": "SEC EX-99.1",
+    "published_date": "2026-09-28",
+    "search_receipt": "turn756search0",
+    "open_receipt": "turn757view0"
+  },
+  "unresolved_candidates": [
+    {
+      "ticker": "TNL",
+      "field": "LT Debt/Equity",
+      "status": "candidate_unresolved",
+      "reason": "SEC balance sheet shows negative equity and does not label the visible Debt line as non-current."
+    }
+  ],
+  "unassigned_candidates": [
+    {
+      "ticker": "SJT",
+      "observed_field": "News 2w",
+      "published_date": "2026-10-18",
+      "url": "https://www.sjbrt.com/news-releases/",
+      "status": "out_of_shard_bucket",
+      "reason": "Date falls in News Title window (0–7 days before cutoff), not assigned News 2w field; preserve unassigned."
+    },
+    {
+      "ticker": "SB",
+      "observed_field": "News 4w",
+      "published_date": "2026-10-02",
+      "url": "https://rss.globenewswire.com/news-release/2026/10/02/3374019/0/en/safe-bulkers-inc-declares-quarterly-dividend-on-its-8-00-series-c-cumulative-redeemable-perpetual-preferred-shares-8-00-series-d-cumulative-redeemable-perpetual-preferred-shares.html",
+      "status": "out_of_shard_bucket",
+      "reason": "Date falls in News 3w window (15–21 days before cutoff), which is not assigned to batch-05 for SB; preserve unassigned."
+    }
+  ],
+  "generated_at_utc": "2026-10-26T19:40:34Z",
+  "checkpoint_sha256": "003af03a2f864ad672e514e4635d4d6e739193dac3f638e9fb6e8d233b37f8d3",
+  "raw_receipts_sha256": "70b8e4b7bd705ec051eec9632890d9f2415cc96cbd26a466df8aa90427a1f7bb",
+  "merge_validation": {
+    "logged_fields": 406,
+    "measured_source_checks": 346,
+    "malformed_source_checks": 0,
+    "rejected_evidence": 0,
+    "research_quality_pending_fields": 8,
+    "quality_pending_field_keys": [
+      [
+        "GGT",
+        "News 2w"
+      ],
+      [
+        "GGT",
+        "News 3w"
+      ],
+      [
+        "GGT",
+        "News 4w"
+      ],
+      [
+        "GGT",
+        "News Title"
+      ],
+      [
+        "ISD",
+        "News 2w"
+      ],
+      [
+        "ISD",
+        "News 3w"
+      ],
+      [
+        "ISD",
+        "News 4w"
+      ],
+      [
+        "ISD",
+        "News Title"
+      ]
+    ],
+    "run_pending_fields": 1770,
+    "new_chunk_pending_fields": [
+      [
+        "TNL",
+        "LT Debt/Equity"
+      ],
+      [
+        "ULCC",
+        "News 2w"
+      ],
+      [
+        "ULCC",
+        "News 3w"
+      ],
+      [
+        "ULCC",
+        "News 4w"
+      ],
+      [
+        "VITL",
+        "News 3w"
+      ],
+      [
+        "VITL",
+        "News 4w"
+      ]
+    ],
+    "ready_for_import": false,
+    "complete": false
+  },
+  "index_99_note": "No index 99 exists in immutable batch-05 plan; rows end at index 98."
+}
