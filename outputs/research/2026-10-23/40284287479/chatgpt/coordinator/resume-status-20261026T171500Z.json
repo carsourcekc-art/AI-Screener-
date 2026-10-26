@@ -1,0 +1,49 @@
+{
+  "run_id": "40284287479",
+  "recorded_at_utc": "2026-10-26T17:15:00Z",
+  "source_collection_repeated": false,
+  "schedules": "off",
+  "status": "PARTIAL_RESEARCH_BLOCKED",
+  "checkpoint": "outputs/research/2026-10-23/40284287479/chatgpt/progress-006",
+  "completed_source_rows": 500,
+  "unfinished": [
+    {
+      "shard": "batch-01",
+      "saved_remote_checkpoint": "outputs/research/2026-10-23/40284287479/chatgpt/progress-002/workers/batch-01/checkpoint.json",
+      "revision": 2,
+      "done_indices": "1-20",
+      "unfinished_indices": "21-100",
+      "blocker": "7 rejected items and 57 retry candidates unresolved. Local revision-5 draft is unsafe: grouped receipts misassigned and synthetic observation timestamps; no new commit."
+    },
+    {
+      "shard": "batch-02",
+      "local_checkpoint": "outputs/research/2026-10-23/40284287479/chatgpt/workers/batch-02/checkpoint.json",
+      "revision": 4,
+      "done_indices": "0-39",
+      "unfinished_indices": "40-99",
+      "blocker": "14 audit retry checks lack recoverable raw receipts; progress-003 source bundle path returned 404. DAN News3w URL corrected; audit clearance remains blocked."
+    },
+    {
+      "shard": "batch-03",
+      "local_checkpoint": "outputs/research/2026-10-23/40284287479/chatgpt/workers/batch-03/checkpoint.json",
+      "revision": 5,
+      "done_indices": "0-39",
+      "unfinished_indices": "40-99",
+      "blocker": "ATLQ/Earnings Date has checked_no_relevant_result but no scoped query/source trail. 42 raw JSON receipts locally; no validated remote write/readback."
+    },
+    {
+      "shard": "batch-04",
+      "done_indices": "0-39",
+      "unfinished_indices": "40-59",
+      "blocker": "0 of 75 field pairs reconciled. Rev11 local draft; raw-stage archive with 26 receipts is saved/readback at 69793a6984dc4a8a34b4681f7072d52a5d14abd1. Next index 40."
+    },
+    {
+      "shard": "batch-05",
+      "done_indices": "0-98",
+      "unfinished_indices": "none assigned",
+      "blocker": "14 fields remain pending: TNL LT Debt/Equity; ULCC News 2w/3w/4w; VITL News 3w/4w; GGT and ISD all four news periods quality-pending."
+    }
+  ],
+  "final_csv_published": false,
+  "next_action": "Recover or correct exact receipts for batch-01; keep batch-02 audit fields pending until genuine raw receipts exist; correct ATLQ Earnings Date outcome to pending unless a scoped source trail exists; reconcile batch-04 from index 40; resolve batch-05 pending fields where possible; then continue remaining assigned rows, audit, merge/import, summarize, publish and verify."
+}
