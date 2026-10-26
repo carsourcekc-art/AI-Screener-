@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Continue run 40284287479 from saved research checkpoints; verify worker checkpoints, finish remaining assigned research, audit, merge, summaries and final publication.",
+  "current_task": "Resolve checkpoint blockers, continue each shard from its last saved index in <=20-company chunks, audit/merge only structurally valid evidence, then summaries and final publication.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,7 +25,7 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Continue run 40284287479 from saved research checkpoints; verify worker checkpoints, finish remaining assigned research, audit, merge, summaries and final publication.",
+  "next_command": "Resolve checkpoint blockers, continue each shard from its last saved index in <=20-company chunks, audit/merge only structurally valid evidence, then summaries and final publication.",
   "status": "CHATGPT_RESEARCH",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -738,7 +738,7 @@
     "daily_schedule": "off",
     "research_worker_model": "gpt-6-luna low",
     "last_observed_utc": "2026-10-26T09:19:20.559Z",
-    "next_action": "Continue run 40284287479 from saved research checkpoints; verify worker checkpoints, finish remaining assigned research, audit, merge, summaries and final publication.",
+    "next_action": "Resolve checkpoint blockers, continue each shard from its last saved index in <=20-company chunks, audit/merge only structurally valid evidence, then summaries and final publication.",
     "source_checks": {
       "passed": 949,
       "skipped": 1,
@@ -770,7 +770,7 @@
     "plan_path": "outputs/research/2026-10-23/40284287479/chatgpt/parallel_plan.json",
     "plan_digest": "e6f5f8b1c8598374c53c0d0aef89cd93e5929e7a548fd9166df7af70e6cb54c8",
     "completed_research_tickers": 0,
-    "last_research_checkpoint": "outputs/research/2026-10-23/40284287479/chatgpt/progress-002",
+    "last_research_checkpoint": "outputs/research/2026-10-23/40284287479/chatgpt/progress-003",
     "research_status": "PARTIAL_RESEARCH_AND_QUALITY_REVIEW",
     "first_100_company_searches": "performed; source review/financial fields and audit repairs still in progress",
     "source_receipt_checks": 351,
@@ -803,7 +803,26 @@
       "user_request": "Resume 40284287479",
       "source_collection_repeated": false,
       "daily_schedule": "off"
-    }
+    },
+    "resume_progress_2026_10_26": {
+      "status": "PARTIAL_CHECKPOINTS_SAVED",
+      "source_recollection": false,
+      "source_saved_commit": "789afd29541d2c87c3060599646502512378f258",
+      "schedule": "off",
+      "checkpoint_dir": "outputs/research/2026-10-23/40284287479/chatgpt/progress-003",
+      "latest_checkpoint_commit": "304398b04196f6262b1a25de9b5e18e7de782ecc",
+      "shards": {
+        "batch-01": "indices 0-39 saved; 7 rejected evidence items and 57 retry candidates; not import-ready",
+        "batch-02": "indices 0-39 saved; 14 malformed retry source checks because raw receipts were not recovered; leave affected fields pending",
+        "batch-03": "indices 0-39 saved; ATLQ/Earnings Date no-result missing scoped query/source trail; leave pending until repaired",
+        "batch-04": "indices 0-39 saved and structurally validated: 153 attempts, 180 checks, 0 rejected evidence, 0 malformed checks",
+        "batch-05": "indices 28-47 archive saved; structurally blocked by foreign HDSN/News 2w evidence; exclude from merge until corrected"
+      },
+      "complete": false,
+      "final_csv_published": false,
+      "next": "Resolve checkpoint blockers, continue each shard from its last saved index in <=20-company chunks, audit/merge only structurally valid evidence, then summaries and final publication."
+    },
+    "final_csv_published": false
   },
   "historical_blocked_notes": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
@@ -1142,5 +1161,23 @@
     "automatic_restart": false,
     "automatic_resume": false,
     "recorded_utc": "2026-10-26T06:44:35.583Z"
+  },
+  "research_checkpoint": {
+    "status": "PARTIAL_CHECKPOINTS_SAVED",
+    "source_recollection": false,
+    "source_saved_commit": "789afd29541d2c87c3060599646502512378f258",
+    "schedule": "off",
+    "checkpoint_dir": "outputs/research/2026-10-23/40284287479/chatgpt/progress-003",
+    "latest_checkpoint_commit": "304398b04196f6262b1a25de9b5e18e7de782ecc",
+    "shards": {
+      "batch-01": "indices 0-39 saved; 7 rejected evidence items and 57 retry candidates; not import-ready",
+      "batch-02": "indices 0-39 saved; 14 malformed retry source checks because raw receipts were not recovered; leave affected fields pending",
+      "batch-03": "indices 0-39 saved; ATLQ/Earnings Date no-result missing scoped query/source trail; leave pending until repaired",
+      "batch-04": "indices 0-39 saved and structurally validated: 153 attempts, 180 checks, 0 rejected evidence, 0 malformed checks",
+      "batch-05": "indices 28-47 archive saved; structurally blocked by foreign HDSN/News 2w evidence; exclude from merge until corrected"
+    },
+    "complete": false,
+    "final_csv_published": false,
+    "next": "Resolve checkpoint blockers, continue each shard from its last saved index in <=20-company chunks, audit/merge only structurally valid evidence, then summaries and final publication."
   }
 }
