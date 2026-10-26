@@ -1,0 +1,25 @@
+{
+  "run_id": "40284287479",
+  "shard_id": "batch-04",
+  "status": "RAW_RECEIPTS_SAVED_RECONCILIATION_PENDING",
+  "model": "gpt-6-luna low",
+  "chunk_indices": {
+    "start": 40,
+    "end": 59,
+    "count": 20
+  },
+  "assigned_field_pairs": 75,
+  "new_attempts": 0,
+  "new_source_checks": 93,
+  "raw_search_open_receipts": 26,
+  "pending_field_pairs": 75,
+  "checkpoint_revision": 11,
+  "checkpoint_sha256": "069c63a320fe528bfd9d1bb2787060f09628a547ae1ab8b63b9195fed36c6690",
+  "archive": {
+    "path": "outputs/research/2026-10-23/40284287479/chatgpt/progress-004/batch-04-raw-stage.tar.gz",
+    "sha256": "860b7dc3b8886dd0ecd87168a4724bae7b5aa184fc7ccdf68c40b0a65c524504",
+    "bytes": 215596
+  },
+  "note": "Twenty-company chunk has raw search/open responses preserved, but no field attempts are yet reconciled. Keep all 75 pairs pending; this is not a completed chunk.",
+  "next": "Map actual receipts to the 75 assigned field pairs, save verified outcomes and validate before advancing."
+}
