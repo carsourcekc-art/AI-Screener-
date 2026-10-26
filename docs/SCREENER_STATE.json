@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Resolve pending source/audit blockers, complete remaining company chunks, then audit/merge/import, summaries, final CSV publication and readback.",
+  "current_task": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,7 +25,7 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Resolve pending source/audit blockers, complete remaining company chunks, then audit/merge/import, summaries, final CSV publication and readback.",
+  "next_command": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV.",
   "status": "CHATGPT_RESEARCH",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -738,7 +738,7 @@
     "daily_schedule": "off",
     "research_worker_model": "gpt-6-luna low",
     "last_observed_utc": "2026-10-26T09:19:20.559Z",
-    "next_action": "Resolve pending source/audit blockers, complete remaining company chunks, then audit/merge/import, summaries, final CSV publication and readback.",
+    "next_action": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV.",
     "source_checks": {
       "passed": 949,
       "skipped": 1,
@@ -770,7 +770,7 @@
     "plan_path": "outputs/research/2026-10-23/40284287479/chatgpt/parallel_plan.json",
     "plan_digest": "e6f5f8b1c8598374c53c0d0aef89cd93e5929e7a548fd9166df7af70e6cb54c8",
     "completed_research_tickers": 0,
-    "last_research_checkpoint": "outputs/research/2026-10-23/40284287479/chatgpt/progress-005",
+    "last_research_checkpoint": "outputs/research/2026-10-23/40284287479/chatgpt/progress-006",
     "research_status": "PARTIAL_RESEARCH_AND_QUALITY_REVIEW",
     "first_100_company_searches": "performed; source review/financial fields and audit repairs still in progress",
     "source_receipt_checks": 351,
@@ -809,18 +809,18 @@
       "source_recollection": false,
       "source_saved_commit": "789afd29541d2c87c3060599646502512378f258",
       "schedule": "off",
-      "checkpoint_dir": "outputs/research/2026-10-23/40284287479/chatgpt/progress-005",
-      "latest_checkpoint_commit": "26f97eeb3ef7dda6e9228a2a443255a379af6ddd",
+      "checkpoint_dir": "outputs/research/2026-10-23/40284287479/chatgpt/progress-006",
+      "latest_checkpoint_commit": "cef6973780e28e3c98db046fe6b76fc9ff9db326",
       "shards": {
         "batch-01": "indices 0-39 saved; 7 rejected evidence items and 57 retries; not import-ready",
         "batch-02": "indices 0-39 saved; 14 malformed audit-retry checks due unrecovered raw receipts; affected fields pending",
         "batch-03": "indices 0-39 saved; ATLQ/Earnings Date lacks scoped query/source trail; remains pending until corrected",
         "batch-04": "indices 0-39 validated; indices 40-59 raw-only archive saved (26 receipts, 75 field pairs still pending reconciliation)",
-        "batch-05": "indices 0-87 saved; chunk 68-87 has 0 rejected/0 malformed; SJT/News 4w candidate unresolved pending original-source review; eight earlier GGT/ISD fields remain quality-pending; next index 88"
+        "batch-05": "all 99 assigned rows (indices 0-98) saved; 0 malformed/0 rejected; 8 GGT/ISD quality-pending fields, plus six pending fields in indices 88-98; no rows at index 99"
       },
       "complete": false,
       "final_csv_published": false,
-      "next": "Resolve pending source/audit blockers, complete remaining company chunks, then audit/merge/import, summaries, final CSV publication and readback."
+      "next": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
     },
     "final_csv_published": false
   },
@@ -1167,17 +1167,17 @@
     "source_recollection": false,
     "source_saved_commit": "789afd29541d2c87c3060599646502512378f258",
     "schedule": "off",
-    "checkpoint_dir": "outputs/research/2026-10-23/40284287479/chatgpt/progress-005",
-    "latest_checkpoint_commit": "26f97eeb3ef7dda6e9228a2a443255a379af6ddd",
+    "checkpoint_dir": "outputs/research/2026-10-23/40284287479/chatgpt/progress-006",
+    "latest_checkpoint_commit": "cef6973780e28e3c98db046fe6b76fc9ff9db326",
     "shards": {
       "batch-01": "indices 0-39 saved; 7 rejected evidence items and 57 retries; not import-ready",
       "batch-02": "indices 0-39 saved; 14 malformed audit-retry checks due unrecovered raw receipts; affected fields pending",
       "batch-03": "indices 0-39 saved; ATLQ/Earnings Date lacks scoped query/source trail; remains pending until corrected",
       "batch-04": "indices 0-39 validated; indices 40-59 raw-only archive saved (26 receipts, 75 field pairs still pending reconciliation)",
-      "batch-05": "indices 0-87 saved; chunk 68-87 has 0 rejected/0 malformed; SJT/News 4w candidate unresolved pending original-source review; eight earlier GGT/ISD fields remain quality-pending; next index 88"
+      "batch-05": "all 99 assigned rows (indices 0-98) saved; 0 malformed/0 rejected; 8 GGT/ISD quality-pending fields, plus six pending fields in indices 88-98; no rows at index 99"
     },
     "complete": false,
     "final_csv_published": false,
-    "next": "Resolve pending source/audit blockers, complete remaining company chunks, then audit/merge/import, summaries, final CSV publication and readback."
+    "next": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
   }
 }
