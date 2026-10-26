@@ -1,0 +1,28 @@
+{
+  "run_id": "40284287479",
+  "shard_id": "batch-02",
+  "status": "SAVED_PARTIAL_RAW_RECEIPT_BLOCKERS",
+  "processed_indices": {
+    "start": 0,
+    "end": 39,
+    "count": 40
+  },
+  "checkpoint_revision": 4,
+  "counts": {
+    "attempts": 171,
+    "evidence_items": 42,
+    "source_checks": 199
+  },
+  "validation": {
+    "merge_parsed": true,
+    "rejected_evidence": 0,
+    "retry_candidates": 0,
+    "malformed_source_checks": 14,
+    "ready_for_import": false,
+    "complete": false
+  },
+  "checkpoint_sha256": "0ee3d6d21d43197f0dba2455cd4293abf8986f9cb9dbe7183a462ff763861930",
+  "archive_sha256": "b415d88ffccfb704c9957daa2eead5eb85353739fa39e2f4488e8900e19f3d59",
+  "next": "Keep audit retry entries pending because raw call receipts are not recovered; save exact gaps and continue.",
+  "archive_path": "outputs/research/2026-10-23/40284287479/chatgpt/progress-003/batch-02-resume-000-039.tar.gz"
+}

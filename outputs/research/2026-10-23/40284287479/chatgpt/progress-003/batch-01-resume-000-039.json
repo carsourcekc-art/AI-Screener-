@@ -1,0 +1,28 @@
+{
+  "run_id": "40284287479",
+  "shard_id": "batch-01",
+  "status": "SAVED_PARTIAL_VALIDATION_BLOCKERS",
+  "processed_indices": {
+    "start": 0,
+    "end": 39,
+    "count": 40
+  },
+  "checkpoint_revision": 5,
+  "counts": {
+    "attempts": 158,
+    "evidence_items": 54,
+    "source_checks": 132
+  },
+  "validation": {
+    "merge_parsed": true,
+    "rejected_evidence": 7,
+    "retry_candidates": 57,
+    "malformed_source_checks": 0,
+    "ready_for_import": false,
+    "complete": false
+  },
+  "checkpoint_sha256": "aed4f9286d47434b1e5a82e2c0c5d3aca03ea66fc8a8e72ef7ffb9f069c66a39",
+  "archive_sha256": "36272905fc06bf6cdce5788332cf1454f5343a1d98fccf3e2e5751c758a9295f",
+  "next": "Review the seven rejected evidence items and 57 retries; do not import until resolved.",
+  "archive_path": "outputs/research/2026-10-23/40284287479/chatgpt/progress-003/batch-01-resume-000-039.tar.gz"
+}

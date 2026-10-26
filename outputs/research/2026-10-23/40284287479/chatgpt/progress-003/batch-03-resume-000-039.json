@@ -1,0 +1,26 @@
+{
+  "run_id": "40284287479",
+  "shard_id": "batch-03",
+  "status": "SAVED_PARTIAL_MERGE_BLOCKER",
+  "processed_indices": {
+    "start": 0,
+    "end": 39,
+    "count": 40
+  },
+  "checkpoint_revision": 5,
+  "counts": {
+    "attempts": 177,
+    "evidence_items": 39,
+    "source_checks": 204
+  },
+  "validation": {
+    "merge_parsed": false,
+    "error": "ATLQ/Earnings Date is checked_no_relevant_result with empty queries and sources_checked",
+    "ready_for_import": false,
+    "complete": false
+  },
+  "checkpoint_sha256": "ad666387adc46c361f214f97d6768701dd577291c8cfb15e4b92fa6b8ce5b2fa",
+  "archive_sha256": "1788719765ebe25a9c2f91defee81a1fc4b5849230de5fe52583dee7dd2608fa",
+  "next": "Add a genuine scoped ATLQ Earnings Date search or leave the field pending; do not reuse out-of-scope receipts.",
+  "archive_path": "outputs/research/2026-10-23/40284287479/chatgpt/progress-003/batch-03-resume-000-039.tar.gz"
+}
