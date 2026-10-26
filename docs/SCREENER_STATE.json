@@ -244,7 +244,7 @@
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-10-26T07:12:07.616Z",
+  "updated_utc": "2026-10-26T07:44:39.970Z",
   "latest_test_output": {
     "run_id": "38701607876",
     "rows": 22,
@@ -600,8 +600,23 @@
       "resume_requires_explicit_run_id": true,
       "daily_schedule": "off",
       "research_worker_model": "gpt-6-luna low",
-      "last_observed_utc": "2026-10-26T07:12:07.616Z",
-      "next_action": "Monitor this new source run only; after source save, research new queue with Luna low workers, import, summarize and verify publication. If stopped, save exact unfinished steps; no automatic restart/resume."
+      "last_observed_utc": "2026-10-26T07:44:39.970Z",
+      "next_action": "Monitor this new source run only; after source save, research new queue with Luna low workers, import, summarize and verify publication. If stopped, save exact unfinished steps; no automatic restart/resume.",
+      "source_checks": "PASS",
+      "source_collection_status": "in_progress",
+      "source_collection_step": "Collect and preserve useful research records",
+      "source_job_id": 121444568206,
+      "last_monitor_result": "No final source files published yet; live job logs unavailable until saved.",
+      "unfinished_steps": [
+        "Wait for source collection and durable output save from run40284287479",
+        "Fetch and hash-check this run's final source files, queue and evidence template",
+        "Plan immutable research shards; perform and save Luna low research in chunks of at most20 tickers",
+        "Validate and merge research; import accepted evidence while preserving source snapshots",
+        "Generate missing summaries through available Gemini, then reviewed Luna fallback",
+        "Publish final CSVs, manifests and receipt; read committed bytes back and verify hashes/counts",
+        "Deliver final CSV download and measured short summary"
+      ],
+      "schedule_verification": "All15 repository workflows read; no active cron schedule found"
     },
     "latest_combined_output": {
       "run_id": "39392576802",
@@ -681,8 +696,23 @@
     "resume_requires_explicit_run_id": true,
     "daily_schedule": "off",
     "research_worker_model": "gpt-6-luna low",
-    "last_observed_utc": "2026-10-26T07:12:07.616Z",
-    "next_action": "Monitor this new source run only; after source save, research new queue with Luna low workers, import, summarize and verify publication. If stopped, save exact unfinished steps; no automatic restart/resume."
+    "last_observed_utc": "2026-10-26T07:44:39.970Z",
+    "next_action": "Monitor this new source run only; after source save, research new queue with Luna low workers, import, summarize and verify publication. If stopped, save exact unfinished steps; no automatic restart/resume.",
+    "source_checks": "PASS",
+    "source_collection_status": "in_progress",
+    "source_collection_step": "Collect and preserve useful research records",
+    "source_job_id": 121444568206,
+    "last_monitor_result": "No final source files published yet; live job logs unavailable until saved.",
+    "unfinished_steps": [
+      "Wait for source collection and durable output save from run40284287479",
+      "Fetch and hash-check this run's final source files, queue and evidence template",
+      "Plan immutable research shards; perform and save Luna low research in chunks of at most20 tickers",
+      "Validate and merge research; import accepted evidence while preserving source snapshots",
+      "Generate missing summaries through available Gemini, then reviewed Luna fallback",
+      "Publish final CSVs, manifests and receipt; read committed bytes back and verify hashes/counts",
+      "Deliver final CSV download and measured short summary"
+    ],
+    "schedule_verification": "All15 repository workflows read; no active cron schedule found"
   },
   "historical_blocked_notes": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
