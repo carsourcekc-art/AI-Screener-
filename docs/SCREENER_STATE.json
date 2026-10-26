@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Continue same new run: finish financial/source checks, correct audit misses and article URLs, validate each <=20-company chunk and automatically assign next remaining chunk. Remaining queue, summaries, final GitHub publication and verified CSV delivery unfinished.",
+  "current_task": "Continue run 40284287479 from saved research checkpoints; verify worker checkpoints, finish remaining assigned research, audit, merge, summaries and final publication.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,7 +25,7 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Continue same new run: finish financial/source checks, correct audit misses and article URLs, validate each <=20-company chunk and automatically assign next remaining chunk. Remaining queue, summaries, final GitHub publication and verified CSV delivery unfinished.",
+  "next_command": "Continue run 40284287479 from saved research checkpoints; verify worker checkpoints, finish remaining assigned research, audit, merge, summaries and final publication.",
   "status": "CHATGPT_RESEARCH",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -738,15 +738,15 @@
     "daily_schedule": "off",
     "research_worker_model": "gpt-6-luna low",
     "last_observed_utc": "2026-10-26T09:19:20.559Z",
-    "next_action": "Continue same new run: finish financial/source checks, correct audit misses and article URLs, validate each <=20-company chunk and automatically assign next remaining chunk. Remaining queue, summaries, final GitHub publication and verified CSV delivery unfinished.",
+    "next_action": "Continue run 40284287479 from saved research checkpoints; verify worker checkpoints, finish remaining assigned research, audit, merge, summaries and final publication.",
     "source_checks": {
       "passed": 949,
       "skipped": 1,
       "subtests_passed": 139,
       "frozen_prompts_verified": 8
     },
-    "source_collection_status": "in_progress",
-    "source_collection_step": "Collect and preserve useful research records",
+    "source_collection_status": "completed",
+    "source_collection_step": "Completed; preserve the 500-row source snapshot and continue research only.",
     "source_job_id": 121444568206,
     "last_monitor_result": "No final source files published yet; live job logs unavailable until saved.",
     "unfinished_steps": [
@@ -797,6 +797,12 @@
     "repair": {
       "source_receipt_ownership": "Sol diagnosed; latest merge passed without weakening validation",
       "article_url_rejections": "Workers resolving5 generic archive URLs to verified individual story URLs"
+    },
+    "resume_authorization": {
+      "run_id": "40284287479",
+      "user_request": "Resume 40284287479",
+      "source_collection_repeated": false,
+      "daily_schedule": "off"
     }
   },
   "historical_blocked_notes": [
