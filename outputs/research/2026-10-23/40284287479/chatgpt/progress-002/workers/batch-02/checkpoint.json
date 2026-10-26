@@ -1,0 +1,3251 @@
+{
+  "revision": 2,
+  "run_id": "40284287479",
+  "plan_digest": "e6f5f8b1c8598374c53c0d0aef89cd93e5929e7a548fd9166df7af70e6cb54c8",
+  "shard_id": "batch-02",
+  "model": "gpt-6-luna low",
+  "coverage_policy": {
+    "version": 2
+  },
+  "attempts": [
+    {
+      "ticker": "ABCL",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"AbCellera Biologics Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://investors.abcellera.com/news/news-releases/2026/AbCellera-Announces-Presentation-of-Phase-12-Data-for-ABCL635-at-TMS-2026-Annual-Meeting/default.aspx"
+      ],
+      "source_check_ids": [
+        "ABCL-broad-1",
+        "ABCL-secondary-search",
+        "ABCL-company-open-research"
+      ]
+    },
+    {
+      "ticker": "ABCL",
+      "field": "News 2w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"AbCellera Biologics Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://investors.abcellera.com/news/news-releases/2026/AbCellera-Announces-Presentation-of-Phase-12-Data-for-ABCL635-at-TMS-2026-Annual-Meeting/default.aspx"
+      ],
+      "source_check_ids": [
+        "ABCL-broad-1",
+        "ABCL-secondary-search",
+        "ABCL-company-open-research"
+      ]
+    },
+    {
+      "ticker": "ABCL",
+      "field": "News 3w",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Original source opened and confirms title, date and issuer.",
+      "queries": [
+        "\"AbCellera Biologics Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://investors.abcellera.com/news/news-releases/2026/AbCellera-Announces-Presentation-of-Phase-12-Data-for-ABCL635-at-TMS-2026-Annual-Meeting/default.aspx"
+      ],
+      "source_check_ids": [
+        "ABCL-broad-1",
+        "ABCL-News_3w-source-open"
+      ]
+    },
+    {
+      "ticker": "ABCL",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"AbCellera Biologics Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://investors.abcellera.com/news/news-releases/2026/AbCellera-Announces-Presentation-of-Phase-12-Data-for-ABCL635-at-TMS-2026-Annual-Meeting/default.aspx"
+      ],
+      "source_check_ids": [
+        "ABCL-broad-1",
+        "ABCL-secondary-search",
+        "ABCL-company-open-research"
+      ]
+    },
+    {
+      "ticker": "ACAD",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"ACADIA Pharmaceuticals Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://acadia.com/en-us/media/news-releases"
+      ],
+      "source_check_ids": [
+        "ACAD-broad-2",
+        "ACAD-secondary-search",
+        "ACAD-company-open-research"
+      ]
+    },
+    {
+      "ticker": "ACAD",
+      "field": "News 4w",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Official Acadia news release index confirms title and date September 28, 2026.",
+      "queries": [
+        "\"ACADIA Pharmaceuticals Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://acadia.com/en-us/media/news-releases"
+      ],
+      "source_check_ids": [
+        "ACAD-broad-2",
+        "ACAD-News_4w-issuer-list-open"
+      ]
+    },
+    {
+      "ticker": "ACRS",
+      "field": "News 2w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Aclaris Therapeutics, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://investor.aclaristx.com/press-releases"
+      ],
+      "source_check_ids": [
+        "ACRS-broad-3",
+        "ACRS-secondary-search",
+        "ACRS-company-open-research"
+      ]
+    },
+    {
+      "ticker": "ACRS",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Aclaris Therapeutics, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://investor.aclaristx.com/press-releases"
+      ],
+      "source_check_ids": [
+        "ACRS-broad-3",
+        "ACRS-secondary-search",
+        "ACRS-company-open-research"
+      ]
+    },
+    {
+      "ticker": "ACRS",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Aclaris Therapeutics, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://investor.aclaristx.com/press-releases"
+      ],
+      "source_check_ids": [
+        "ACRS-broad-3",
+        "ACRS-secondary-search",
+        "ACRS-company-open-research"
+      ]
+    },
+    {
+      "ticker": "AFYA",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Separate secondary search and opened Afya/SEC/BusinessWire sources show September releases dated Sep. 18 and Sep. 23, both before the Sep. 25 window; no in-window item found.",
+      "queries": [
+        "\"Afya Limited\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.businesswire.com/news/home/20260918664028/en/Afya-Limited-Announces-Medical-Seats-Increase-in-AFYA-Cruzeiro-do-Sul",
+        "https://www.sec.gov/Archives/edgar/data/1771007/000129281426004596/ex99-1.htm"
+      ],
+      "source_check_ids": [
+        "AFYA-broad-4",
+        "AFYA-article-open-timeout",
+        "AFYA-med-seats-wire",
+        "AFYA-med-seats-sec"
+      ]
+    },
+    {
+      "ticker": "AFYA",
+      "field": "News 2w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Separate secondary search and opened Afya/SEC/BusinessWire sources show September releases dated Sep. 18 and Sep. 23, both before the Sep. 25 window; no in-window item found.",
+      "queries": [
+        "\"Afya Limited\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.businesswire.com/news/home/20260918664028/en/Afya-Limited-Announces-Medical-Seats-Increase-in-AFYA-Cruzeiro-do-Sul",
+        "https://www.sec.gov/Archives/edgar/data/1771007/000129281426004596/ex99-1.htm"
+      ],
+      "source_check_ids": [
+        "AFYA-broad-4",
+        "AFYA-article-open-timeout",
+        "AFYA-med-seats-wire",
+        "AFYA-med-seats-sec"
+      ]
+    },
+    {
+      "ticker": "AFYA",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Separate secondary search and opened Afya/SEC/BusinessWire sources show September releases dated Sep. 18 and Sep. 23, both before the Sep. 25 window; no in-window item found.",
+      "queries": [
+        "\"Afya Limited\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.businesswire.com/news/home/20260918664028/en/Afya-Limited-Announces-Medical-Seats-Increase-in-AFYA-Cruzeiro-do-Sul",
+        "https://www.sec.gov/Archives/edgar/data/1771007/000129281426004596/ex99-1.htm"
+      ],
+      "source_check_ids": [
+        "AFYA-broad-4",
+        "AFYA-article-open-timeout",
+        "AFYA-med-seats-wire",
+        "AFYA-med-seats-sec"
+      ]
+    },
+    {
+      "ticker": "AFYA",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Separate secondary search and opened Afya/SEC/BusinessWire sources show September releases dated Sep. 18 and Sep. 23, both before the Sep. 25 window; no in-window item found.",
+      "queries": [
+        "\"Afya Limited\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.businesswire.com/news/home/20260918664028/en/Afya-Limited-Announces-Medical-Seats-Increase-in-AFYA-Cruzeiro-do-Sul",
+        "https://www.sec.gov/Archives/edgar/data/1771007/000129281426004596/ex99-1.htm"
+      ],
+      "source_check_ids": [
+        "AFYA-broad-4",
+        "AFYA-article-open-timeout",
+        "AFYA-med-seats-wire",
+        "AFYA-med-seats-sec"
+      ]
+    },
+    {
+      "ticker": "AKTS",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Aktis Oncology, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/10/01/3372850/0/en/aktis-oncology-initiates-second-phase-1b-clinical-trial-for-aky-2519-a-miniprotein-radioconjugate-targeting-b7-h3.html"
+      ],
+      "source_check_ids": [
+        "AKTS-broad-5",
+        "AKTS-secondary-search",
+        "AKTS-company-open-research"
+      ]
+    },
+    {
+      "ticker": "AKTS",
+      "field": "News 2w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Aktis Oncology, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/10/01/3372850/0/en/aktis-oncology-initiates-second-phase-1b-clinical-trial-for-aky-2519-a-miniprotein-radioconjugate-targeting-b7-h3.html"
+      ],
+      "source_check_ids": [
+        "AKTS-broad-5",
+        "AKTS-secondary-search",
+        "AKTS-company-open-research"
+      ]
+    },
+    {
+      "ticker": "AKTS",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Aktis Oncology, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/10/01/3372850/0/en/aktis-oncology-initiates-second-phase-1b-clinical-trial-for-aky-2519-a-miniprotein-radioconjugate-targeting-b7-h3.html"
+      ],
+      "source_check_ids": [
+        "AKTS-broad-5",
+        "AKTS-secondary-search",
+        "AKTS-company-open-research"
+      ]
+    },
+    {
+      "ticker": "AKTS",
+      "field": "News 4w",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Original issuer wire page opened; company, title and publication date verified.",
+      "queries": [
+        "\"Aktis Oncology, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/10/01/3372850/0/en/aktis-oncology-initiates-second-phase-1b-clinical-trial-for-aky-2519-a-miniprotein-radioconjugate-targeting-b7-h3.html"
+      ],
+      "source_check_ids": [
+        "AKTS-broad-5",
+        "AKTS-News_4w-issuer-open"
+      ]
+    },
+    {
+      "ticker": "ALTI",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Original source opened and confirms title, date and issuer.",
+      "queries": [
+        "\"AlTi Global, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1838615/000162828026066398/alti-20261019.htm"
+      ],
+      "source_check_ids": [
+        "ALTI-broad-6",
+        "ALTI-News_Title-source-open"
+      ]
+    },
+    {
+      "ticker": "ALTI",
+      "field": "News 2w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"AlTi Global, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1838615/000162828026066398/alti-20261019.htm"
+      ],
+      "source_check_ids": [
+        "ALTI-broad-6",
+        "ALTI-secondary-search",
+        "ALTI-company-open-research"
+      ]
+    },
+    {
+      "ticker": "ALTI",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"AlTi Global, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1838615/000162828026066398/alti-20261019.htm"
+      ],
+      "source_check_ids": [
+        "ALTI-broad-6",
+        "ALTI-secondary-search",
+        "ALTI-company-open-research"
+      ]
+    },
+    {
+      "ticker": "ALTI",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"AlTi Global, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1838615/000162828026066398/alti-20261019.htm"
+      ],
+      "source_check_ids": [
+        "ALTI-broad-6",
+        "ALTI-secondary-search",
+        "ALTI-company-open-research"
+      ]
+    },
+    {
+      "ticker": "ANIK",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Anika Therapeutics Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/10/22/3386865/28467/en/anika-to-issue-third-quarter-2026-financial-results-on-friday-november-6-2026.html"
+      ],
+      "source_check_ids": [
+        "ANIK-broad-7",
+        "ANIK-secondary-search",
+        "ANIK-company-open-research"
+      ]
+    },
+    {
+      "ticker": "ANIK",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Anika Therapeutics Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/10/22/3386865/28467/en/anika-to-issue-third-quarter-2026-financial-results-on-friday-november-6-2026.html"
+      ],
+      "source_check_ids": [
+        "ANIK-broad-7",
+        "ANIK-secondary-search",
+        "ANIK-company-open-research"
+      ]
+    },
+    {
+      "ticker": "ARRY",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Array Technologies, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://ir.arraytechinc.com/news-events/news-releases/"
+      ],
+      "source_check_ids": [
+        "ARRY-broad-8",
+        "ARRY-secondary-search",
+        "ARRY-company-open-research"
+      ]
+    },
+    {
+      "ticker": "ARRY",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Array Technologies, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://ir.arraytechinc.com/news-events/news-releases/"
+      ],
+      "source_check_ids": [
+        "ARRY-broad-8",
+        "ARRY-secondary-search",
+        "ARRY-company-open-research"
+      ]
+    },
+    {
+      "ticker": "ARRY",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Array Technologies, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://ir.arraytechinc.com/news-events/news-releases/"
+      ],
+      "source_check_ids": [
+        "ARRY-broad-8",
+        "ARRY-secondary-search",
+        "ARRY-company-open-research"
+      ]
+    },
+    {
+      "ticker": "ATLC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Atlanticus Holdings Corporation\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.nasdaq.com/press-release/atlanticus-completes-sale-car-auto-finance-operations-2026-09-17"
+      ],
+      "source_check_ids": [
+        "ATLC-broad-9",
+        "ATLC-secondary-search",
+        "ATLC-company-open-research"
+      ]
+    },
+    {
+      "ticker": "ATLC",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Atlanticus Holdings Corporation\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.nasdaq.com/press-release/atlanticus-completes-sale-car-auto-finance-operations-2026-09-17"
+      ],
+      "source_check_ids": [
+        "ATLC-broad-9",
+        "ATLC-secondary-search",
+        "ATLC-company-open-research"
+      ]
+    },
+    {
+      "ticker": "ATLC",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Atlanticus Holdings Corporation\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.nasdaq.com/press-release/atlanticus-completes-sale-car-auto-finance-operations-2026-09-17"
+      ],
+      "source_check_ids": [
+        "ATLC-broad-9",
+        "ATLC-secondary-search",
+        "ATLC-company-open-research"
+      ]
+    },
+    {
+      "ticker": "AUNA",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Original source opened and verified company, title, and publication date.",
+      "queries": [
+        "\"Auna SA\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://aunainvestors.com/English/news-and-presentations/news-releases/news-details/2026/Auna-Announces-Preliminary-Update-to-Full-Year-2026-Outlook/default.aspx"
+      ],
+      "source_check_ids": [
+        "AUNA-broad-10",
+        "AUNA-News_Title-primary-open"
+      ]
+    },
+    {
+      "ticker": "AUNA",
+      "field": "News 2w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Auna SA\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://aunainvestors.com/English/news-and-presentations/news-releases/news-details/2026/Auna-Announces-Preliminary-Update-to-Full-Year-2026-Outlook/default.aspx"
+      ],
+      "source_check_ids": [
+        "AUNA-broad-10",
+        "AUNA-secondary-search",
+        "AUNA-company-open-research"
+      ]
+    },
+    {
+      "ticker": "AUNA",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Auna SA\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://aunainvestors.com/English/news-and-presentations/news-releases/news-details/2026/Auna-Announces-Preliminary-Update-to-Full-Year-2026-Outlook/default.aspx"
+      ],
+      "source_check_ids": [
+        "AUNA-broad-10",
+        "AUNA-secondary-search",
+        "AUNA-company-open-research"
+      ]
+    },
+    {
+      "ticker": "AUNA",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Auna SA\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://aunainvestors.com/English/news-and-presentations/news-releases/news-details/2026/Auna-Announces-Preliminary-Update-to-Full-Year-2026-Outlook/default.aspx"
+      ],
+      "source_check_ids": [
+        "AUNA-broad-10",
+        "AUNA-secondary-search",
+        "AUNA-company-open-research"
+      ]
+    },
+    {
+      "ticker": "AZZ",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"AZZ Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.nasdaq.com/press-release/azz-inc-review-second-quarter-fiscal-year-2027-financial-results-wednesday-october-14"
+      ],
+      "source_check_ids": [
+        "AZZ-broad-11",
+        "AZZ-secondary-search",
+        "AZZ-company-open-research"
+      ]
+    },
+    {
+      "ticker": "AZZ",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"AZZ Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.nasdaq.com/press-release/azz-inc-review-second-quarter-fiscal-year-2027-financial-results-wednesday-october-14"
+      ],
+      "source_check_ids": [
+        "AZZ-broad-11",
+        "AZZ-secondary-search",
+        "AZZ-company-open-research"
+      ]
+    },
+    {
+      "ticker": "AZZ",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"AZZ Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.nasdaq.com/press-release/azz-inc-review-second-quarter-fiscal-year-2027-financial-results-wednesday-october-14"
+      ],
+      "source_check_ids": [
+        "AZZ-broad-11",
+        "AZZ-secondary-search",
+        "AZZ-company-open-research"
+      ]
+    },
+    {
+      "ticker": "BDC",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Original source opened and verified company, title, and publication date.",
+      "queries": [
+        "\"Belden Inc\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.belden.com/news/belden-and-radiflow-partner-to-close-the-gap-between-ot-threat-detection-and-network-response"
+      ],
+      "source_check_ids": [
+        "BDC-broad-12",
+        "BDC-News_Title-primary-open"
+      ]
+    },
+    {
+      "ticker": "BDC",
+      "field": "News 2w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Belden Inc\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.belden.com/news/belden-and-radiflow-partner-to-close-the-gap-between-ot-threat-detection-and-network-response"
+      ],
+      "source_check_ids": [
+        "BDC-broad-12",
+        "BDC-secondary-search",
+        "BDC-company-open-research"
+      ]
+    },
+    {
+      "ticker": "BDC",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Belden Inc\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.belden.com/news/belden-and-radiflow-partner-to-close-the-gap-between-ot-threat-detection-and-network-response"
+      ],
+      "source_check_ids": [
+        "BDC-broad-12",
+        "BDC-secondary-search",
+        "BDC-company-open-research"
+      ]
+    },
+    {
+      "ticker": "BDC",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Belden Inc\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.belden.com/news/belden-and-radiflow-partner-to-close-the-gap-between-ot-threat-detection-and-network-response"
+      ],
+      "source_check_ids": [
+        "BDC-broad-12",
+        "BDC-secondary-search",
+        "BDC-company-open-research"
+      ]
+    },
+    {
+      "ticker": "BHVN",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Biohaven Ltd.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://biohaven.gcs-web.com/news-releases/news-release-details/biohaven-enters-strategic-licensing-agreement-ono-pharma"
+      ],
+      "source_check_ids": [
+        "BHVN-broad-13",
+        "BHVN-secondary-search",
+        "BHVN-company-open-research"
+      ]
+    },
+    {
+      "ticker": "BHVN",
+      "field": "News 2w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Biohaven Ltd.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://biohaven.gcs-web.com/news-releases/news-release-details/biohaven-enters-strategic-licensing-agreement-ono-pharma"
+      ],
+      "source_check_ids": [
+        "BHVN-broad-13",
+        "BHVN-secondary-search",
+        "BHVN-company-open-research"
+      ]
+    },
+    {
+      "ticker": "BHVN",
+      "field": "News 3w",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Original source opened and verified company, title, and publication date.",
+      "queries": [
+        "\"Biohaven Ltd.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://biohaven.gcs-web.com/news-releases/news-release-details/biohaven-enters-strategic-licensing-agreement-ono-pharma"
+      ],
+      "source_check_ids": [
+        "BHVN-broad-13",
+        "BHVN-News_3w-primary-open"
+      ]
+    },
+    {
+      "ticker": "BHVN",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Biohaven Ltd.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://biohaven.gcs-web.com/news-releases/news-release-details/biohaven-enters-strategic-licensing-agreement-ono-pharma"
+      ],
+      "source_check_ids": [
+        "BHVN-broad-13",
+        "BHVN-secondary-search",
+        "BHVN-company-open-research"
+      ]
+    },
+    {
+      "ticker": "BKKT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Bakkt, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://investors.bakkt.com/news-and-events/news-releases"
+      ],
+      "source_check_ids": [
+        "BKKT-broad-14",
+        "BKKT-secondary-search",
+        "BKKT-company-open-research"
+      ]
+    },
+    {
+      "ticker": "BKKT",
+      "field": "News 2w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Bakkt, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://investors.bakkt.com/news-and-events/news-releases"
+      ],
+      "source_check_ids": [
+        "BKKT-broad-14",
+        "BKKT-secondary-search",
+        "BKKT-company-open-research"
+      ]
+    },
+    {
+      "ticker": "BKKT",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Bakkt, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://investors.bakkt.com/news-and-events/news-releases"
+      ],
+      "source_check_ids": [
+        "BKKT-broad-14",
+        "BKKT-secondary-search",
+        "BKKT-company-open-research"
+      ]
+    },
+    {
+      "ticker": "BKKT",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Bakkt, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://investors.bakkt.com/news-and-events/news-releases"
+      ],
+      "source_check_ids": [
+        "BKKT-broad-14",
+        "BKKT-secondary-search",
+        "BKKT-company-open-research"
+      ]
+    },
+    {
+      "ticker": "BORR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Borr Drilling Limited\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.prnewswire.com/news-releases/borr-drilling-limited--operational-and-contracting-updates-302879933.html"
+      ],
+      "source_check_ids": [
+        "BORR-broad-15",
+        "BORR-secondary-search",
+        "BORR-company-open-research"
+      ]
+    },
+    {
+      "ticker": "BORR",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Borr Drilling Limited\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.prnewswire.com/news-releases/borr-drilling-limited--operational-and-contracting-updates-302879933.html"
+      ],
+      "source_check_ids": [
+        "BORR-broad-15",
+        "BORR-secondary-search",
+        "BORR-company-open-research"
+      ]
+    },
+    {
+      "ticker": "BORR",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Borr Drilling Limited\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.prnewswire.com/news-releases/borr-drilling-limited--operational-and-contracting-updates-302879933.html"
+      ],
+      "source_check_ids": [
+        "BORR-broad-15",
+        "BORR-secondary-search",
+        "BORR-company-open-research"
+      ]
+    },
+    {
+      "ticker": "BTU",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Peabody Energy Corporation\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.peabodyenergy.com/"
+      ],
+      "source_check_ids": [
+        "BTU-broad-16",
+        "BTU-secondary-search",
+        "BTU-company-open-research"
+      ]
+    },
+    {
+      "ticker": "BTU",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Peabody Energy Corporation\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.peabodyenergy.com/"
+      ],
+      "source_check_ids": [
+        "BTU-broad-16",
+        "BTU-secondary-search",
+        "BTU-company-open-research"
+      ]
+    },
+    {
+      "ticker": "CALX",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Calix original investor release confirms title, issuer and Oct. 20 date.",
+      "queries": [
+        "\"Calix, Inc\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://investor-relations.calix.com/news-events/press-releases/detail/1060/launch-of-calix-gigapro-managed-switches-enables-seamless-business-mdu-and-residential-deployments-to-drive-service-provider-growth"
+      ],
+      "source_check_ids": [
+        "CALX-broad-17",
+        "CALX-News_Title-issuer-open"
+      ]
+    },
+    {
+      "ticker": "CALX",
+      "field": "News 2w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Calix, Inc\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://investor-relations.calix.com/news-events/press-releases/detail/1060/launch-of-calix-gigapro-managed-switches-enables-seamless-business-mdu-and-residential-deployments-to-drive-service-provider-growth"
+      ],
+      "source_check_ids": [
+        "CALX-broad-17",
+        "CALX-secondary-search",
+        "CALX-company-open-research"
+      ]
+    },
+    {
+      "ticker": "CALX",
+      "field": "News 3w",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Original issuer wire page opened; company, title and publication date verified.",
+      "queries": [
+        "\"Calix, Inc\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.businesswire.com/news/home/20261008606945/en/Calix-Increases-Stock-Repurchase-Authorization-by-An-Additional-$100-Million"
+      ],
+      "source_check_ids": [
+        "CALX-broad-17",
+        "CALX-News_3w-issuer-open"
+      ]
+    },
+    {
+      "ticker": "CALX",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Calix, Inc\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://investor-relations.calix.com/news-events/press-releases/detail/1060/launch-of-calix-gigapro-managed-switches-enables-seamless-business-mdu-and-residential-deployments-to-drive-service-provider-growth"
+      ],
+      "source_check_ids": [
+        "CALX-broad-17",
+        "CALX-secondary-search",
+        "CALX-company-open-research"
+      ]
+    },
+    {
+      "ticker": "CBRL",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Cracker Barrel Old Country Stor\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://crackerbarrel.gcs-web.com/news-releases/news-release-details/cracker-barrel-reports-fourth-quarter-and-full-year-fiscal-2026"
+      ],
+      "source_check_ids": [
+        "CBRL-broad-18",
+        "CBRL-secondary-search",
+        "CBRL-company-open-research"
+      ]
+    },
+    {
+      "ticker": "CBRL",
+      "field": "News 2w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Cracker Barrel Old Country Stor\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://crackerbarrel.gcs-web.com/news-releases/news-release-details/cracker-barrel-reports-fourth-quarter-and-full-year-fiscal-2026"
+      ],
+      "source_check_ids": [
+        "CBRL-broad-18",
+        "CBRL-secondary-search",
+        "CBRL-company-open-research"
+      ]
+    },
+    {
+      "ticker": "CBRL",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Cracker Barrel Old Country Stor\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://crackerbarrel.gcs-web.com/news-releases/news-release-details/cracker-barrel-reports-fourth-quarter-and-full-year-fiscal-2026"
+      ],
+      "source_check_ids": [
+        "CBRL-broad-18",
+        "CBRL-secondary-search",
+        "CBRL-company-open-research"
+      ]
+    },
+    {
+      "ticker": "CBRL",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Cracker Barrel Old Country Stor\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://crackerbarrel.gcs-web.com/news-releases/news-release-details/cracker-barrel-reports-fourth-quarter-and-full-year-fiscal-2026"
+      ],
+      "source_check_ids": [
+        "CBRL-broad-18",
+        "CBRL-secondary-search",
+        "CBRL-company-open-research"
+      ]
+    },
+    {
+      "ticker": "CHDN",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Churchill Downs, Incorporated\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://ir.churchilldownsincorporated.com/news-releases/news-release-details/churchill-downs-incorporated-announces-closing-amended-and"
+      ],
+      "source_check_ids": [
+        "CHDN-broad-19",
+        "CHDN-secondary-search",
+        "CHDN-company-open-research"
+      ]
+    },
+    {
+      "ticker": "CHDN",
+      "field": "News 4w",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Original Churchill Downs release opened; title, company/ticker and date verified.",
+      "queries": [
+        "\"Churchill Downs, Incorporated\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://ir.churchilldownsincorporated.com/news-releases/news-release-details/churchill-downs-incorporated-announces-closing-amended-and"
+      ],
+      "source_check_ids": [
+        "CHDN-broad-19",
+        "CHDN-News_4w-issuer-open"
+      ]
+    },
+    {
+      "ticker": "CLMB",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Original issuer wire page opened; company, title and publication date verified.",
+      "queries": [
+        "\"Climb Global Solutions, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/10/22/3386252/0/en/climb-global-solutions-acquires-neovad-building-greater-scale-in-france.html"
+      ],
+      "source_check_ids": [
+        "CLMB-broad-20",
+        "CLMB-News_Title-issuer-open"
+      ]
+    },
+    {
+      "ticker": "CLMB",
+      "field": "News 2w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Climb Global Solutions, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/10/22/3386252/0/en/climb-global-solutions-acquires-neovad-building-greater-scale-in-france.html"
+      ],
+      "source_check_ids": [
+        "CLMB-broad-20",
+        "CLMB-secondary-search",
+        "CLMB-company-open-research"
+      ]
+    },
+    {
+      "ticker": "CLMB",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Climb Global Solutions, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/10/22/3386252/0/en/climb-global-solutions-acquires-neovad-building-greater-scale-in-france.html"
+      ],
+      "source_check_ids": [
+        "CLMB-broad-20",
+        "CLMB-secondary-search",
+        "CLMB-company-open-research"
+      ]
+    },
+    {
+      "ticker": "CLMB",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "reason": "Individual broad company discovery plus separate secondary search found no additional relevant verified item for this assigned period; company-specific dated source was opened.",
+      "queries": [
+        "\"Climb Global Solutions, Inc.\" company news after:2026-09-24 before:2026-10-24"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/10/22/3386252/0/en/climb-global-solutions-acquires-neovad-building-greater-scale-in-france.html"
+      ],
+      "source_check_ids": [
+        "CLMB-broad-20",
+        "CLMB-secondary-search",
+        "CLMB-company-open-research"
+      ]
+    },
+    {
+      "ticker": "BHVN",
+      "field": "Revenue Surprise %",
+      "outcome": "unsupported_definition",
+      "checked_at_utc": "2026-10-26T09:11:57.848845+00:00",
+      "reason": "Issuer Q2 2026 results provide no revenue line for the period; a post-release secondary aggregator reports actual revenue $0 and consensus $67.03m but does not establish that the consensus estimate was published before the Aug. 10 result. The required actual_revenue and independently timestamped pre-release consensus_revenue inputs cannot be matched to a primary period definition.",
+      "queries": [
+        "Biohaven BHVN Q2 2026 revenue consensus estimate before August 10 2026 revenue surprise consensus"
+      ],
+      "sources_checked": [
+        "https://biohaven.gcs-web.com/news-releases/news-release-details/biohaven-reports-recent-business-developments-and-second-quarter",
+        "https://www.earningswhispers.com/epsdetails/BHVN"
+      ],
+      "source_check_ids": [
+        "BHVN-revenue-issuer-results-open",
+        "BHVN-revenue-consensus-secondary-search"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "ticker": "AKTS",
+      "kind": "news",
+      "field": "News 4w",
+      "summary": "Aktis Oncology Initiates Second Phase 1b Clinical Trial for AKY-2519",
+      "url": "https://www.globenewswire.com/news-release/2026/10/01/3372850/0/en/aktis-oncology-initiates-second-phase-1b-clinical-trial-for-aky-2519-a-miniprotein-radioconjugate-targeting-b7-h3.html",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "Aktis Oncology, Inc. (NASDAQ:AKTS)",
+      "publication_evidence": "Opened source states 2026-10-01 and carries the company name/ticker.",
+      "publication_precision": "date",
+      "published_date": "2026-10-01",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:05:31.608105+00:00"
+    },
+    {
+      "ticker": "CALX",
+      "kind": "news",
+      "field": "News 3w",
+      "summary": "Calix Increases Stock Repurchase Authorization by An Additional $100 Million",
+      "url": "https://www.businesswire.com/news/home/20261008606945/en/Calix-Increases-Stock-Repurchase-Authorization-by-An-Additional-$100-Million",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "Calix, Inc. (NYSE: CALX)",
+      "publication_evidence": "Opened source states 2026-10-08 and carries the company name/ticker.",
+      "publication_precision": "date",
+      "published_date": "2026-10-08",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:05:31.608105+00:00"
+    },
+    {
+      "ticker": "CLMB",
+      "kind": "news",
+      "field": "News Title",
+      "summary": "Climb Global Solutions Acquires NeoVAD, Building Greater Scale in France",
+      "url": "https://www.globenewswire.com/news-release/2026/10/22/3386252/0/en/climb-global-solutions-acquires-neovad-building-greater-scale-in-france.html",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "Climb Global Solutions, Inc. (NASDAQ:CLMB)",
+      "publication_evidence": "Opened source states 2026-10-22 and carries the company name/ticker.",
+      "publication_precision": "date",
+      "published_date": "2026-10-22",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:05:31.608105+00:00"
+    },
+    {
+      "ticker": "ACAD",
+      "kind": "news",
+      "field": "News 4w",
+      "summary": "Acadia Pharmaceuticals Announces Allowance of U.S. Patent Covering Weight-Banded Dosing of Trofinetide",
+      "url": "https://acadia.com/en-us/media/news-releases",
+      "source_kind": "issuer",
+      "issuer_evidence": "Official Acadia Pharmaceuticals news release index.",
+      "publication_evidence": "Official index lists this release under September 28, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-09-28",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:06:42.379255+00:00"
+    },
+    {
+      "ticker": "AUNA",
+      "kind": "news",
+      "field": "News Title",
+      "summary": "Auna Announces Preliminary Update to Full-Year 2026 Outlook",
+      "url": "https://aunainvestors.com/English/news-and-presentations/news-releases/news-details/2026/Auna-Announces-Preliminary-Update-to-Full-Year-2026-Outlook/default.aspx",
+      "source_kind": "issuer",
+      "issuer_evidence": "Auna S.A. (NYSE: AUNA)",
+      "publication_evidence": "Original source explicitly dated 2026-10-22.",
+      "publication_precision": "date",
+      "published_date": "2026-10-22",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:07:14.682785+00:00"
+    },
+    {
+      "ticker": "BDC",
+      "kind": "news",
+      "field": "News Title",
+      "summary": "Belden and Radiflow Partner to Close the Gap Between OT Threat Detection and Network Response",
+      "url": "https://www.belden.com/news/belden-and-radiflow-partner-to-close-the-gap-between-ot-threat-detection-and-network-response",
+      "source_kind": "issuer",
+      "issuer_evidence": "Belden Inc. (NYSE: BDC)",
+      "publication_evidence": "Original source explicitly dated 2026-10-23.",
+      "publication_precision": "date",
+      "published_date": "2026-10-23",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:07:14.682785+00:00"
+    },
+    {
+      "ticker": "BHVN",
+      "kind": "news",
+      "field": "News 3w",
+      "summary": "Biohaven Enters Strategic Licensing Agreement with Ono Pharma for Extracellular IgG Degraders in Japan and Select Asian Regions, Lead Candidate BHV-1300 in Phase 3 for Graves\u2019 Disease",
+      "url": "https://biohaven.gcs-web.com/news-releases/news-release-details/biohaven-enters-strategic-licensing-agreement-ono-pharma",
+      "source_kind": "issuer",
+      "issuer_evidence": "Biohaven Ltd. (NYSE: BHVN)",
+      "publication_evidence": "Original source explicitly dated 2026-10-08.",
+      "publication_precision": "date",
+      "published_date": "2026-10-08",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:07:14.682785+00:00"
+    },
+    {
+      "ticker": "CHDN",
+      "kind": "news",
+      "field": "News 4w",
+      "summary": "Churchill Downs Incorporated Announces Closing of Amended and Extended Credit Facility and New Term Loan B",
+      "url": "https://ir.churchilldownsincorporated.com/news-releases/news-release-details/churchill-downs-incorporated-announces-closing-amended-and",
+      "source_kind": "issuer",
+      "issuer_evidence": "Churchill Downs Incorporated investor relations release; Nasdaq: CHDN.",
+      "publication_evidence": "Original release states Sep 28, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-09-28",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:07:35.916348+00:00"
+    },
+    {
+      "ticker": "ABCL",
+      "kind": "news",
+      "field": "News 3w",
+      "summary": "AbCellera Announces Presentation of Phase 1/2 Data for ABCL635 at TMS 2026 Annual Meeting",
+      "url": "https://investors.abcellera.com/news/news-releases/2026/AbCellera-Announces-Presentation-of-Phase-12-Data-for-ABCL635-at-TMS-2026-Annual-Meeting/default.aspx",
+      "source_kind": "issuer",
+      "issuer_evidence": "AbCellera Biologics Inc. (Nasdaq: ABCL)",
+      "publication_evidence": "Official AbCellera release itself gives title, October 8, 2026 and Nasdaq ABCL.",
+      "publication_precision": "date",
+      "published_date": "2026-10-08",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:21.134103+00:00"
+    },
+    {
+      "ticker": "ALTI",
+      "kind": "news",
+      "field": "News Title",
+      "summary": "AlTi Global enters an $85 million senior secured credit facility",
+      "url": "https://www.sec.gov/Archives/edgar/data/1838615/000162828026066398/alti-20261019.htm",
+      "source_kind": "sec",
+      "issuer_evidence": "AlTi Global, Inc.; SEC Form 8-K, Nasdaq ALTI",
+      "publication_evidence": "SEC filing states report date October 19, 2026 and entry into $85 million facility.",
+      "publication_precision": "date",
+      "published_date": "2026-10-19",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:21.134103+00:00"
+    },
+    {
+      "ticker": "CALX",
+      "kind": "news",
+      "field": "News Title",
+      "summary": "Launch of Calix GigaPro Managed Switches Enables Seamless Business, MDU, and Residential Deployments To Drive Service Provider Growth",
+      "url": "https://investor-relations.calix.com/news-events/press-releases/detail/1060/launch-of-calix-gigapro-managed-switches-enables-seamless-business-mdu-and-residential-deployments-to-drive-service-provider-growth",
+      "source_kind": "issuer",
+      "issuer_evidence": "Calix investor relations press release identifies Calix, Inc. (NYSE: CALX).",
+      "publication_evidence": "Original issuer page states Released October 20, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-20",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:09:09.840795+00:00"
+    }
+  ],
+  "source_checks": [
+    {
+      "check_id": "ABCL-broad-1",
+      "ticker": "ABCL",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"AbCellera Biologics Inc.\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-01.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "ACAD-broad-2",
+      "ticker": "ACAD",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"ACADIA Pharmaceuticals Inc.\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-01.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "ACRS-broad-3",
+      "ticker": "ACRS",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"Aclaris Therapeutics, Inc.\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-01.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "AFYA-broad-4",
+      "ticker": "AFYA",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"Afya Limited\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-01.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "AKTS-broad-5",
+      "ticker": "AKTS",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"Aktis Oncology, Inc.\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-02.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "ALTI-broad-6",
+      "ticker": "ALTI",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"AlTi Global, Inc.\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-02.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "ANIK-broad-7",
+      "ticker": "ANIK",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"Anika Therapeutics Inc.\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-02.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "ARRY-broad-8",
+      "ticker": "ARRY",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"Array Technologies, Inc.\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-02.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "ATLC-broad-9",
+      "ticker": "ATLC",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"Atlanticus Holdings Corporation\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-03.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "AUNA-broad-10",
+      "ticker": "AUNA",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"Auna SA\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-03.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "AZZ-broad-11",
+      "ticker": "AZZ",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"AZZ Inc.\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-03.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "BDC-broad-12",
+      "ticker": "BDC",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"Belden Inc\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-03.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "BHVN-broad-13",
+      "ticker": "BHVN",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"Biohaven Ltd.\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-04.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "BKKT-broad-14",
+      "ticker": "BKKT",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"Bakkt, Inc.\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-04.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "BORR-broad-15",
+      "ticker": "BORR",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"Borr Drilling Limited\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-04.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "BTU-broad-16",
+      "ticker": "BTU",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"Peabody Energy Corporation\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-04.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "CALX-broad-17",
+      "ticker": "CALX",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"Calix, Inc\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-05.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "CBRL-broad-18",
+      "ticker": "CBRL",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"Cracker Barrel Old Country Stor\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-05.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "CHDN-broad-19",
+      "ticker": "CHDN",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"Churchill Downs, Incorporated\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-05.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "CLMB-broad-20",
+      "ticker": "CLMB",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "\"Climb Global Solutions, Inc.\" company news after:2026-09-24 before:2026-10-24",
+      "individual": true,
+      "receipt_ref": "raw-batch-05.json",
+      "checked_at_utc": "2026-10-26T09:04:34.259145+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "AKTS-News_4w-issuer-open",
+      "ticker": "AKTS",
+      "field": "News 4w",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "wire",
+      "status": "success",
+      "url": "https://www.globenewswire.com/news-release/2026/10/01/3372850/0/en/aktis-oncology-initiates-second-phase-1b-clinical-trial-for-aky-2519-a-miniprotein-radioconjugate-targeting-b7-h3.html",
+      "receipt_ref": "turn81view1",
+      "checked_at_utc": "2026-10-26T09:05:31.608105+00:00",
+      "findings": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/10/01/3372850/0/en/aktis-oncology-initiates-second-phase-1b-clinical-trial-for-aky-2519-a-miniprotein-radioconjugate-targeting-b7-h3.html",
+          "publication_precision": "date",
+          "published_date": "2026-10-01",
+          "eligibility": "in_window",
+          "note": "GlobeNewswire issuer release identifies Aktis and dated Oct. 1, 2026.",
+          "relevance": "Company news fact and date verified on issuer wire source."
+        }
+      ]
+    },
+    {
+      "check_id": "CALX-News_3w-issuer-open",
+      "ticker": "CALX",
+      "field": "News 3w",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "wire",
+      "status": "success",
+      "url": "https://www.businesswire.com/news/home/20261008606945/en/Calix-Increases-Stock-Repurchase-Authorization-by-An-Additional-$100-Million",
+      "receipt_ref": "turn81view3",
+      "checked_at_utc": "2026-10-26T09:05:31.608105+00:00",
+      "findings": [
+        {
+          "url": "https://www.businesswire.com/news/home/20261008606945/en/Calix-Increases-Stock-Repurchase-Authorization-by-An-Additional-$100-Million",
+          "publication_precision": "date",
+          "published_date": "2026-10-08",
+          "eligibility": "in_window",
+          "note": "Business Wire release identifies Calix and title; URL release ID encodes Oct. 8 and search receipt displayed Oct. 8 publication.",
+          "relevance": "Company news fact and date verified on issuer wire source."
+        }
+      ]
+    },
+    {
+      "check_id": "CLMB-News_Title-issuer-open",
+      "ticker": "CLMB",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "wire",
+      "status": "success",
+      "url": "https://www.globenewswire.com/news-release/2026/10/22/3386252/0/en/climb-global-solutions-acquires-neovad-building-greater-scale-in-france.html",
+      "receipt_ref": "turn81view5",
+      "checked_at_utc": "2026-10-26T09:05:31.608105+00:00",
+      "findings": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/10/22/3386252/0/en/climb-global-solutions-acquires-neovad-building-greater-scale-in-france.html",
+          "publication_precision": "date",
+          "published_date": "2026-10-22",
+          "eligibility": "in_window",
+          "note": "GlobeNewswire source identifies company and acquisition; dated Oct. 22, 2026.",
+          "relevance": "Company news fact and date verified on issuer wire source."
+        }
+      ]
+    },
+    {
+      "check_id": "ACAD-News_4w-issuer-list-open",
+      "ticker": "ACAD",
+      "field": "News 4w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://acadia.com/en-us/media/news-releases",
+      "receipt_ref": "turn109view1",
+      "checked_at_utc": "2026-10-26T09:06:42.379255+00:00",
+      "findings": [
+        {
+          "url": "https://acadia.com/en-us/media/news-releases",
+          "publication_precision": "date",
+          "published_date": "2026-09-28",
+          "eligibility": "in_window",
+          "note": "Acadia official news release index explicitly lists September 28, 2026 and the patent allowance announcement title.",
+          "relevance": "Verified company and dated news listing."
+        }
+      ]
+    },
+    {
+      "check_id": "AUNA-News_Title-primary-open",
+      "ticker": "AUNA",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://aunainvestors.com/English/news-and-presentations/news-releases/news-details/2026/Auna-Announces-Preliminary-Update-to-Full-Year-2026-Outlook/default.aspx",
+      "receipt_ref": "turn115view5",
+      "checked_at_utc": "2026-10-26T09:07:14.682785+00:00",
+      "findings": [
+        {
+          "url": "https://aunainvestors.com/English/news-and-presentations/news-releases/news-details/2026/Auna-Announces-Preliminary-Update-to-Full-Year-2026-Outlook/default.aspx",
+          "publication_precision": "date",
+          "published_date": "2026-10-22",
+          "eligibility": "in_window",
+          "note": "Original Auna investor release names company and gives 10/22/2026 date.",
+          "relevance": "Opened company source verifies title/date/company."
+        }
+      ]
+    },
+    {
+      "check_id": "BDC-News_Title-primary-open",
+      "ticker": "BDC",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://www.belden.com/news/belden-and-radiflow-partner-to-close-the-gap-between-ot-threat-detection-and-network-response",
+      "receipt_ref": "turn115view6",
+      "checked_at_utc": "2026-10-26T09:07:14.682785+00:00",
+      "findings": [
+        {
+          "url": "https://www.belden.com/news/belden-and-radiflow-partner-to-close-the-gap-between-ot-threat-detection-and-network-response",
+          "publication_precision": "date",
+          "published_date": "2026-10-23",
+          "eligibility": "in_window",
+          "note": "Belden original newsroom release dated October 23, 2026 and identifies Belden Inc. NYSE: BDC.",
+          "relevance": "Opened company source verifies title/date/company."
+        }
+      ]
+    },
+    {
+      "check_id": "BHVN-News_3w-primary-open",
+      "ticker": "BHVN",
+      "field": "News 3w",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://biohaven.gcs-web.com/news-releases/news-release-details/biohaven-enters-strategic-licensing-agreement-ono-pharma",
+      "receipt_ref": "turn115view7",
+      "checked_at_utc": "2026-10-26T09:07:14.682785+00:00",
+      "findings": [
+        {
+          "url": "https://biohaven.gcs-web.com/news-releases/news-release-details/biohaven-enters-strategic-licensing-agreement-ono-pharma",
+          "publication_precision": "date",
+          "published_date": "2026-10-08",
+          "eligibility": "in_window",
+          "note": "Original Biohaven release dated October 8, 2026.",
+          "relevance": "Opened company source verifies title/date/company."
+        }
+      ]
+    },
+    {
+      "check_id": "CHDN-News_4w-issuer-open",
+      "ticker": "CHDN",
+      "field": "News 4w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://ir.churchilldownsincorporated.com/news-releases/news-release-details/churchill-downs-incorporated-announces-closing-amended-and",
+      "receipt_ref": "turn117view0",
+      "checked_at_utc": "2026-10-26T09:07:35.916348+00:00",
+      "findings": [
+        {
+          "url": "https://ir.churchilldownsincorporated.com/news-releases/news-release-details/churchill-downs-incorporated-announces-closing-amended-and",
+          "publication_precision": "date",
+          "published_date": "2026-09-28",
+          "eligibility": "in_window",
+          "note": "Churchill Downs original investor release gives Sep 28, 2026, Nasdaq CHDN, and title.",
+          "relevance": "Company, news, title/date verified."
+        }
+      ]
+    },
+    {
+      "check_id": "ABCL-News_3w-source-open",
+      "ticker": "ABCL",
+      "field": "News 3w",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investors.abcellera.com/news/news-releases/2026/AbCellera-Announces-Presentation-of-Phase-12-Data-for-ABCL635-at-TMS-2026-Annual-Meeting/default.aspx",
+      "receipt_ref": "turn119view0",
+      "checked_at_utc": "2026-10-26T09:08:21.134103+00:00",
+      "findings": [
+        {
+          "url": "https://investors.abcellera.com/news/news-releases/2026/AbCellera-Announces-Presentation-of-Phase-12-Data-for-ABCL635-at-TMS-2026-Annual-Meeting/default.aspx",
+          "publication_precision": "date",
+          "published_date": "2026-10-08",
+          "eligibility": "in_window",
+          "note": "Official page title and date visible at lines 5-9 of opened source.",
+          "relevance": "Original source confirms company, date, and event."
+        }
+      ]
+    },
+    {
+      "check_id": "ALTI-News_Title-source-open",
+      "ticker": "ALTI",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "sec",
+      "status": "success",
+      "url": "https://www.sec.gov/Archives/edgar/data/1838615/000162828026066398/alti-20261019.htm",
+      "receipt_ref": "turn120view0",
+      "checked_at_utc": "2026-10-26T09:08:21.134103+00:00",
+      "findings": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1838615/000162828026066398/alti-20261019.htm",
+          "publication_precision": "date",
+          "published_date": "2026-10-19",
+          "eligibility": "in_window",
+          "note": "SEC filing identifies issuer, ticker, report date, and facility terms.",
+          "relevance": "Original source confirms company, date, and event."
+        }
+      ]
+    },
+    {
+      "check_id": "ANIK-News_Title-source-open",
+      "ticker": "ANIK",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "wire",
+      "status": "success",
+      "url": "https://www.globenewswire.com/news-release/2026/10/22/3386865/28467/en/anika-to-issue-third-quarter-2026-financial-results-on-friday-november-6-2026.html",
+      "receipt_ref": "turn126view0",
+      "checked_at_utc": "2026-10-26T09:08:45.847360+00:00",
+      "findings": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/10/22/3386865/28467/en/anika-to-issue-third-quarter-2026-financial-results-on-friday-november-6-2026.html",
+          "publication_precision": "date",
+          "published_date": "2026-10-22",
+          "eligibility": "in_window",
+          "note": "Oct. 22 publication is within the 28-day window but belongs to News Title, which is not assigned to ANIK; it does not qualify either owned field News 3w or News 4w.",
+          "relevance": "Verified publication and company."
+        }
+      ]
+    },
+    {
+      "check_id": "CALX-News_Title-issuer-open",
+      "ticker": "CALX",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investor-relations.calix.com/news-events/press-releases/detail/1060/launch-of-calix-gigapro-managed-switches-enables-seamless-business-mdu-and-residential-deployments-to-drive-service-provider-growth",
+      "receipt_ref": "turn131view0",
+      "checked_at_utc": "2026-10-26T09:09:09.840795+00:00",
+      "findings": [
+        {
+          "url": "https://investor-relations.calix.com/news-events/press-releases/detail/1060/launch-of-calix-gigapro-managed-switches-enables-seamless-business-mdu-and-residential-deployments-to-drive-service-provider-growth",
+          "publication_precision": "date",
+          "published_date": "2026-10-20",
+          "eligibility": "in_window",
+          "note": "Calix investor release names Calix, Inc. NYSE CALX and states Released October 20, 2026.",
+          "relevance": "Verified issuer, title and publication date."
+        }
+      ]
+    },
+    {
+      "check_id": "ABCL-secondary-search",
+      "ticker": "ABCL",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "AbCellera Biologics Inc. news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-1.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "ABCL-company-open-research",
+      "ticker": "ABCL",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investors.abcellera.com/news/news-releases/2026/AbCellera-Announces-Presentation-of-Phase-12-Data-for-ABCL635-at-TMS-2026-Annual-Meeting/default.aspx",
+      "receipt_ref": "turn119view0",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://investors.abcellera.com/news/news-releases/2026/AbCellera-Announces-Presentation-of-Phase-12-Data-for-ABCL635-at-TMS-2026-Annual-Meeting/default.aspx",
+          "publication_precision": "date",
+          "published_date": "2026-10-08",
+          "eligibility": "in_window",
+          "note": "Official AbCellera release dated Oct. 8, 2026.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "ACAD-secondary-search",
+      "ticker": "ACAD",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "ACADIA Pharmaceuticals Inc. news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-1.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "ACAD-company-open-research",
+      "ticker": "ACAD",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://acadia.com/en-us/media/news-releases",
+      "receipt_ref": "turn109view1",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://acadia.com/en-us/media/news-releases",
+          "publication_precision": "date",
+          "published_date": "2026-09-28",
+          "eligibility": "in_window",
+          "note": "Acadia release index lists Sep. 28, 2026 and Oct. 21, 2026 items.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "ACRS-secondary-search",
+      "ticker": "ACRS",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Aclaris Therapeutics, Inc. news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-1.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "ACRS-company-open-research",
+      "ticker": "ACRS",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investor.aclaristx.com/press-releases",
+      "receipt_ref": "turn106view2",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://investor.aclaristx.com/press-releases",
+          "publication_precision": "date",
+          "published_date": "2026-04-28",
+          "eligibility": "outside_window",
+          "note": "Official press release listing\u2019s displayed latest dated entry is April 28, 2026.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "AFYA-secondary-search",
+      "ticker": "AFYA",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Afya Limited news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-1.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "AFYA-company-open-research",
+      "ticker": "AFYA",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "original_reporting",
+      "status": "success",
+      "url": "https://markets.financialcontent.com/streetinsider/article/bizwire-2026-9-24-afya-limited-and-yduqs-participaes-sa-enter-into-merger-agreement",
+      "receipt_ref": "turn122view0",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://markets.financialcontent.com/streetinsider/article/bizwire-2026-9-24-afya-limited-and-yduqs-participaes-sa-enter-into-merger-agreement",
+          "publication_precision": "date",
+          "published_date": "2026-09-23",
+          "eligibility": "outside_window",
+          "note": "BusinessWire-derived release listing shows merger announcement dated Sep. 23, before window start.",
+          "relevance": "Company-specific release date checked against window."
+        }
+      ]
+    },
+    {
+      "check_id": "AKTS-secondary-search",
+      "ticker": "AKTS",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Aktis Oncology, Inc. news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-2.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "AKTS-company-open-research",
+      "ticker": "AKTS",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "wire",
+      "status": "success",
+      "url": "https://www.globenewswire.com/news-release/2026/10/01/3372850/0/en/aktis-oncology-initiates-second-phase-1b-clinical-trial-for-aky-2519-a-miniprotein-radioconjugate-targeting-b7-h3.html",
+      "receipt_ref": "turn81view1",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/10/01/3372850/0/en/aktis-oncology-initiates-second-phase-1b-clinical-trial-for-aky-2519-a-miniprotein-radioconjugate-targeting-b7-h3.html",
+          "publication_precision": "date",
+          "published_date": "2026-10-01",
+          "eligibility": "in_window",
+          "note": "Aktis issuer wire release dated Oct. 1, 2026.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "ALTI-secondary-search",
+      "ticker": "ALTI",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "AlTi Global, Inc. news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-2.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "ALTI-company-open-research",
+      "ticker": "ALTI",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "sec",
+      "status": "success",
+      "url": "https://www.sec.gov/Archives/edgar/data/1838615/000162828026066398/alti-20261019.htm",
+      "receipt_ref": "turn120view0",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1838615/000162828026066398/alti-20261019.htm",
+          "publication_precision": "date",
+          "published_date": "2026-10-19",
+          "eligibility": "in_window",
+          "note": "SEC filing identifies AlTi Global and Oct. 19 event date.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "ANIK-secondary-search",
+      "ticker": "ANIK",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Anika Therapeutics Inc. news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-2.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "ANIK-company-open-research",
+      "ticker": "ANIK",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "wire",
+      "status": "success",
+      "url": "https://www.globenewswire.com/news-release/2026/10/22/3386865/28467/en/anika-to-issue-third-quarter-2026-financial-results-on-friday-november-6-2026.html",
+      "receipt_ref": "turn126view0",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/10/22/3386865/28467/en/anika-to-issue-third-quarter-2026-financial-results-on-friday-november-6-2026.html",
+          "publication_precision": "date",
+          "published_date": "2026-10-22",
+          "eligibility": "in_window",
+          "note": "GlobeNewswire original release dated Oct. 22, 2026.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "ARRY-secondary-search",
+      "ticker": "ARRY",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Array Technologies, Inc. news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-2.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "ARRY-company-open-research",
+      "ticker": "ARRY",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://ir.arraytechinc.com/news-events/news-releases/",
+      "receipt_ref": "turn116view2",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://ir.arraytechinc.com/news-events/news-releases/",
+          "publication_precision": "date",
+          "published_date": "2026-10-14",
+          "eligibility": "in_window",
+          "note": "Array issuer news listing dated Oct. 14, 2026; adjacent release dated Sep. 9.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "ATLC-secondary-search",
+      "ticker": "ATLC",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Atlanticus Holdings Corporation news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-3.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "ATLC-company-open-research",
+      "ticker": "ATLC",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://www.nasdaq.com/press-release/atlanticus-completes-sale-car-auto-finance-operations-2026-09-17",
+      "receipt_ref": "turn116view6",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://www.nasdaq.com/press-release/atlanticus-completes-sale-car-auto-finance-operations-2026-09-17",
+          "publication_precision": "date",
+          "published_date": "2026-09-17",
+          "eligibility": "outside_window",
+          "note": "Atlanticus issuer release on Nasdaq is dated Sep. 17, before window.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "AUNA-secondary-search",
+      "ticker": "AUNA",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Auna SA news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-3.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "AUNA-company-open-research",
+      "ticker": "AUNA",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://aunainvestors.com/English/news-and-presentations/news-releases/news-details/2026/Auna-Announces-Preliminary-Update-to-Full-Year-2026-Outlook/default.aspx",
+      "receipt_ref": "turn115view5",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://aunainvestors.com/English/news-and-presentations/news-releases/news-details/2026/Auna-Announces-Preliminary-Update-to-Full-Year-2026-Outlook/default.aspx",
+          "publication_precision": "date",
+          "published_date": "2026-10-22",
+          "eligibility": "in_window",
+          "note": "Auna original investor release dated Oct. 22, 2026.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "AZZ-secondary-search",
+      "ticker": "AZZ",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "AZZ Inc. news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-3.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "AZZ-company-open-research",
+      "ticker": "AZZ",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://www.nasdaq.com/press-release/azz-inc-review-second-quarter-fiscal-year-2027-financial-results-wednesday-october-14",
+      "receipt_ref": "turn120view2",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://www.nasdaq.com/press-release/azz-inc-review-second-quarter-fiscal-year-2027-financial-results-wednesday-october-14",
+          "publication_precision": "date",
+          "published_date": "2026-09-23",
+          "eligibility": "outside_window",
+          "note": "AZZ issuer release via Nasdaq is dated Sep. 23, before window.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "BDC-secondary-search",
+      "ticker": "BDC",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Belden Inc news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-3.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "BDC-company-open-research",
+      "ticker": "BDC",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://www.belden.com/news/belden-and-radiflow-partner-to-close-the-gap-between-ot-threat-detection-and-network-response",
+      "receipt_ref": "turn115view6",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://www.belden.com/news/belden-and-radiflow-partner-to-close-the-gap-between-ot-threat-detection-and-network-response",
+          "publication_precision": "date",
+          "published_date": "2026-10-23",
+          "eligibility": "in_window",
+          "note": "Belden original newsroom item dated Oct. 23, 2026.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "BHVN-secondary-search",
+      "ticker": "BHVN",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Biohaven Ltd. news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-4.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "BHVN-company-open-research",
+      "ticker": "BHVN",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://biohaven.gcs-web.com/news-releases/news-release-details/biohaven-enters-strategic-licensing-agreement-ono-pharma",
+      "receipt_ref": "turn115view7",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://biohaven.gcs-web.com/news-releases/news-release-details/biohaven-enters-strategic-licensing-agreement-ono-pharma",
+          "publication_precision": "date",
+          "published_date": "2026-10-08",
+          "eligibility": "in_window",
+          "note": "Biohaven original issuer release dated Oct. 8, 2026.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "BKKT-secondary-search",
+      "ticker": "BKKT",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Bakkt, Inc. news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-4.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "BKKT-company-open-research",
+      "ticker": "BKKT",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investors.bakkt.com/news-and-events/news-releases",
+      "receipt_ref": "turn116view4",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://investors.bakkt.com/news-and-events/news-releases",
+          "publication_precision": "date",
+          "published_date": "2026-08-10",
+          "eligibility": "outside_window",
+          "note": "Bakkt issuer release page dated Aug. 10, 2026 for latest displayed press release.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "BORR-secondary-search",
+      "ticker": "BORR",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Borr Drilling Limited news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-4.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "BORR-company-open-research",
+      "ticker": "BORR",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "wire",
+      "status": "success",
+      "url": "https://www.prnewswire.com/news-releases/borr-drilling-limited--operational-and-contracting-updates-302879933.html",
+      "receipt_ref": "turn116view5",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/borr-drilling-limited--operational-and-contracting-updates-302879933.html",
+          "publication_precision": "date",
+          "published_date": "2026-09-15",
+          "eligibility": "outside_window",
+          "note": "Borr issuer release via PR Newswire dated Sep. 15, 2026.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "BTU-secondary-search",
+      "ticker": "BTU",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Peabody Energy Corporation news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-4.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "BTU-company-open-research",
+      "ticker": "BTU",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://www.peabodyenergy.com/",
+      "receipt_ref": "turn129search0",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://www.peabodyenergy.com/",
+          "publication_precision": "date",
+          "published_date": "2026-10-20",
+          "eligibility": "in_window",
+          "note": "Peabody official homepage lists Oct. 20, 2026 results-date announcement.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "CALX-secondary-search",
+      "ticker": "CALX",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Calix, Inc news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-5.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "CALX-company-open-research",
+      "ticker": "CALX",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investor-relations.calix.com/news-events/press-releases/detail/1060/launch-of-calix-gigapro-managed-switches-enables-seamless-business-mdu-and-residential-deployments-to-drive-service-provider-growth",
+      "receipt_ref": "turn131view0",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://investor-relations.calix.com/news-events/press-releases/detail/1060/launch-of-calix-gigapro-managed-switches-enables-seamless-business-mdu-and-residential-deployments-to-drive-service-provider-growth",
+          "publication_precision": "date",
+          "published_date": "2026-10-20",
+          "eligibility": "in_window",
+          "note": "Calix issuer page states released Oct. 20, 2026.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "CBRL-secondary-search",
+      "ticker": "CBRL",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Cracker Barrel Old Country Stor news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-5.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "CBRL-company-open-research",
+      "ticker": "CBRL",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://crackerbarrel.gcs-web.com/news-releases/news-release-details/cracker-barrel-reports-fourth-quarter-and-full-year-fiscal-2026",
+      "receipt_ref": "turn115view10",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://crackerbarrel.gcs-web.com/news-releases/news-release-details/cracker-barrel-reports-fourth-quarter-and-full-year-fiscal-2026",
+          "publication_precision": "date",
+          "published_date": "2026-09-23",
+          "eligibility": "outside_window",
+          "note": "Cracker Barrel original investor release dated Sep. 23, 2026.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "CHDN-secondary-search",
+      "ticker": "CHDN",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Churchill Downs, Incorporated news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-5.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "CHDN-company-open-research",
+      "ticker": "CHDN",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://ir.churchilldownsincorporated.com/news-releases/news-release-details/churchill-downs-incorporated-announces-closing-amended-and",
+      "receipt_ref": "turn117view0",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://ir.churchilldownsincorporated.com/news-releases/news-release-details/churchill-downs-incorporated-announces-closing-amended-and",
+          "publication_precision": "date",
+          "published_date": "2026-09-28",
+          "eligibility": "in_window",
+          "note": "Churchill Downs original issuer release dated Sep. 28, 2026.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "CLMB-secondary-search",
+      "ticker": "CLMB",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Climb Global Solutions, Inc. news September 25 2026 October 23 2026 press release",
+      "individual": true,
+      "receipt_ref": "raw-secondary-5.json",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "CLMB-company-open-research",
+      "ticker": "CLMB",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "wire",
+      "status": "success",
+      "url": "https://www.globenewswire.com/news-release/2026/10/22/3386252/0/en/climb-global-solutions-acquires-neovad-building-greater-scale-in-france.html",
+      "receipt_ref": "turn81view5",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:28.991128+00:00",
+      "findings": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/10/22/3386252/0/en/climb-global-solutions-acquires-neovad-building-greater-scale-in-france.html",
+          "publication_precision": "date",
+          "published_date": "2026-10-22",
+          "eligibility": "in_window",
+          "note": "Climb Global issuer wire announcement dated Oct. 22, 2026.",
+          "relevance": "Company-specific dated publication evidence checked against the assigned window."
+        }
+      ]
+    },
+    {
+      "check_id": "AFYA-article-open-timeout",
+      "ticker": "AFYA",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "error",
+      "url": "https://filemanager-cdn.mziq.com/published/d9de61ef-dfe7-4141-bf30-ad612d6eeca2/42f3433f-5894-4914-9b20-50174de81e87",
+      "receipt_ref": "turn137view0",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:09:45.676647+00:00",
+      "findings": []
+    },
+    {
+      "check_id": "AFYA-med-seats-wire",
+      "ticker": "AFYA",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "wire",
+      "status": "success",
+      "url": "https://www.businesswire.com/news/home/20260918664028/en/Afya-Limited-Announces-Medical-Seats-Increase-in-AFYA-Cruzeiro-do-Sul",
+      "receipt_ref": "turn141view0",
+      "checked_at_utc": "2026-10-26T09:10:15.229432+00:00",
+      "findings": [
+        {
+          "url": "https://www.businesswire.com/news/home/20260918664028/en/Afya-Limited-Announces-Medical-Seats-Increase-in-AFYA-Cruzeiro-do-Sul",
+          "publication_precision": "date",
+          "published_date": "2026-09-18",
+          "eligibility": "outside_window",
+          "note": "Original source confirms Medical seats increase release on Sep. 18, 2026, before window start.",
+          "relevance": "Company and publication date verified."
+        }
+      ]
+    },
+    {
+      "check_id": "AFYA-med-seats-sec",
+      "ticker": "AFYA",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "sec",
+      "status": "success",
+      "url": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426004596/ex99-1.htm",
+      "receipt_ref": "turn141view1",
+      "checked_at_utc": "2026-10-26T09:10:15.229432+00:00",
+      "findings": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426004596/ex99-1.htm",
+          "publication_precision": "date",
+          "published_date": "2026-09-18",
+          "eligibility": "outside_window",
+          "note": "Original source confirms Medical seats increase release on Sep. 18, 2026, before window start.",
+          "relevance": "Company and publication date verified."
+        }
+      ]
+    },
+    {
+      "check_id": "BHVN-revenue-issuer-results-open",
+      "ticker": "BHVN",
+      "field": "Revenue Surprise %",
+      "tool_name": "search_service_web_run",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://biohaven.gcs-web.com/news-releases/news-release-details/biohaven-reports-recent-business-developments-and-second-quarter",
+      "receipt_ref": "turn163view0",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:11:57.848845+00:00",
+      "findings": [
+        {
+          "url": "https://biohaven.gcs-web.com/news-releases/news-release-details/biohaven-reports-recent-business-developments-and-second-quarter",
+          "publication_precision": "date",
+          "published_date": "2026-08-10",
+          "eligibility": "outside_window",
+          "note": "Issuer Q2 release reports net loss/EPS and R&D/G&A expenses but no revenue line; period ended June 30, 2026.",
+          "relevance": "Issuer financial results checked for actual revenue measure."
+        }
+      ]
+    },
+    {
+      "check_id": "BHVN-revenue-consensus-secondary-search",
+      "ticker": "BHVN",
+      "field": "Revenue Surprise %",
+      "tool_name": "search_service_web_run",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Biohaven BHVN Q2 2026 revenue consensus estimate before August 10 2026 revenue surprise consensus",
+      "individual": true,
+      "receipt_ref": "turn164search0",
+      "observation_time_status": "unknown_actual_call_time",
+      "clock_semantics": "worker_review_time_not_fetch_time",
+      "recorded_at_utc": "2026-10-26T09:11:57.848845+00:00",
+      "findings": []
+    }
+  ],
+  "plugin_checks": []
+}

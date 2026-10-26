@@ -1,0 +1,65 @@
+{
+  "run_id": "40284287479",
+  "source_saved_commit": "789afd29541d2c87c3060599646502512378f258",
+  "status": "PARTIAL_RESEARCH",
+  "complete": false,
+  "expected_tickers": 499,
+  "expected_fields": 2160,
+  "logged_fields": 382,
+  "pending_fields": 1882,
+  "tickers_with_all_fields_terminal": 62,
+  "candidate_items": 91,
+  "preview_import_news_additions": 86,
+  "preview_import_rejections": [
+    {
+      "ticker": "BGC",
+      "field": "News 2w",
+      "kind": "news",
+      "item_index": 16,
+      "evidence_id": "https://www.bgcg.com/category/news/",
+      "reason": "Same source story already saved in News Title"
+    },
+    {
+      "ticker": "AMC",
+      "field": "News 2w",
+      "kind": "news",
+      "item_index": 58,
+      "evidence_id": "https://investor.amctheatres.com/",
+      "reason": "Same source story already saved in News Title"
+    },
+    {
+      "ticker": "AMC",
+      "field": "News 4w",
+      "kind": "news",
+      "item_index": 60,
+      "evidence_id": "https://investor.amctheatres.com/",
+      "reason": "Same source story already saved in News Title"
+    },
+    {
+      "ticker": "CLOV",
+      "field": "News 4w",
+      "kind": "news",
+      "item_index": 70,
+      "evidence_id": "https://investors.cloverhealth.com/news-and-events/financial-releases",
+      "reason": "Same source story already saved in News 3w"
+    },
+    {
+      "ticker": "AERO",
+      "field": "News 4w",
+      "kind": "news",
+      "item_index": 5,
+      "evidence_id": "https://ir.aeromexico.com/news-events/news-releases",
+      "reason": "Same source story already saved in News Title"
+    }
+  ],
+  "measured_source_checks": 351,
+  "malformed_source_checks": 0,
+  "warnings": [
+    "179 genuine receipt(s) lack a retained fetch time; review times are not fetch times."
+  ],
+  "plugin": "one restricted Fly call; stopped; no restricted content saved",
+  "final_csv_published": false,
+  "automatic_restart": false,
+  "automatic_resume": false,
+  "daily_schedules": "off"
+}

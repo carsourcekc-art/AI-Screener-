@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Research only this new run's immutable queue with five Luna low workers in <=20-ticker chunks; save every chunk, merge verified evidence, summarize missing digests, publish and verify final CSVs.",
+  "current_task": "Continue same new run: finish financial/source checks, correct audit misses and article URLs, validate each <=20-company chunk and automatically assign next remaining chunk. Remaining queue, summaries, final GitHub publication and verified CSV delivery unfinished.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -23,9 +23,9 @@
   },
   "latest_output": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002/screener_chatgpt_reviewed.csv",
   "running_job": null,
-  "last_real_progress_utc": "2026-10-26T09:00:35.180Z",
+  "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Research only this new run's immutable queue with five Luna low workers in <=20-ticker chunks; save every chunk, merge verified evidence, summarize missing digests, publish and verify final CSVs.",
+  "next_command": "Continue same new run: finish financial/source checks, correct audit misses and article URLs, validate each <=20-company chunk and automatically assign next remaining chunk. Remaining queue, summaries, final GitHub publication and verified CSV delivery unfinished.",
   "status": "CHATGPT_RESEARCH",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -241,7 +241,7 @@
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-10-26T09:00:35.180Z",
+  "updated_utc": "2026-10-26T09:19:20.559Z",
   "latest_test_output": {
     "run_id": "38701607876",
     "rows": 22,
@@ -597,8 +597,8 @@
       "resume_requires_explicit_run_id": true,
       "daily_schedule": "off",
       "research_worker_model": "gpt-6-luna low",
-      "last_observed_utc": "2026-10-26T09:00:35.180Z",
-      "next_action": "Research only this new run's immutable queue with five Luna low workers in <=20-ticker chunks; save every chunk, merge verified evidence, summarize missing digests, publish and verify final CSVs.",
+      "last_observed_utc": "2026-10-26T09:19:20.559Z",
+      "next_action": "Continue same new run: finish financial/source checks, correct audit misses and article URLs, validate each <=20-company chunk and automatically assign next remaining chunk. Remaining queue, summaries, final GitHub publication and verified CSV delivery unfinished.",
       "source_checks": {
         "passed": 949,
         "skipped": 1,
@@ -629,7 +629,35 @@
       "queued_fields": 2160,
       "plan_path": "outputs/research/2026-10-23/40284287479/chatgpt/parallel_plan.json",
       "plan_digest": "e6f5f8b1c8598374c53c0d0aef89cd93e5929e7a548fd9166df7af70e6cb54c8",
-      "completed_research_tickers": 0
+      "completed_research_tickers": 0,
+      "last_research_checkpoint": "outputs/research/2026-10-23/40284287479/chatgpt/progress-002",
+      "research_status": "PARTIAL_RESEARCH_AND_QUALITY_REVIEW",
+      "first_100_company_searches": "performed; source review/financial fields and audit repairs still in progress",
+      "source_receipt_checks": 351,
+      "malformed_receipts": 0,
+      "provisional_terminal_tickers": 62,
+      "published_import_additions": 0,
+      "preview_import_additions": 86,
+      "preview_rejections": 5,
+      "audit": {
+        "status": "REQUIRES_AFFECTED_BATCH_REVIEW",
+        "affected_shard": "batch-02",
+        "affected_assignment_indices": [
+          0,
+          19
+        ],
+        "report": "outputs/research/2026-10-23/40284287479/chatgpt/audits/audit-001.json",
+        "missed_tickers": [
+          "ABCL",
+          "AFYA",
+          "AUNA"
+        ],
+        "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20–39"
+      },
+      "repair": {
+        "source_receipt_ownership": "Sol diagnosed; latest merge passed without weakening validation",
+        "article_url_rejections": "Workers resolving5 generic archive URLs to verified individual story URLs"
+      }
     },
     "latest_combined_output": {
       "run_id": "39392576802",
@@ -709,8 +737,8 @@
     "resume_requires_explicit_run_id": true,
     "daily_schedule": "off",
     "research_worker_model": "gpt-6-luna low",
-    "last_observed_utc": "2026-10-26T09:00:35.180Z",
-    "next_action": "Research only this new run's immutable queue with five Luna low workers in <=20-ticker chunks; save every chunk, merge verified evidence, summarize missing digests, publish and verify final CSVs.",
+    "last_observed_utc": "2026-10-26T09:19:20.559Z",
+    "next_action": "Continue same new run: finish financial/source checks, correct audit misses and article URLs, validate each <=20-company chunk and automatically assign next remaining chunk. Remaining queue, summaries, final GitHub publication and verified CSV delivery unfinished.",
     "source_checks": {
       "passed": 949,
       "skipped": 1,
@@ -741,7 +769,35 @@
     "queued_fields": 2160,
     "plan_path": "outputs/research/2026-10-23/40284287479/chatgpt/parallel_plan.json",
     "plan_digest": "e6f5f8b1c8598374c53c0d0aef89cd93e5929e7a548fd9166df7af70e6cb54c8",
-    "completed_research_tickers": 0
+    "completed_research_tickers": 0,
+    "last_research_checkpoint": "outputs/research/2026-10-23/40284287479/chatgpt/progress-002",
+    "research_status": "PARTIAL_RESEARCH_AND_QUALITY_REVIEW",
+    "first_100_company_searches": "performed; source review/financial fields and audit repairs still in progress",
+    "source_receipt_checks": 351,
+    "malformed_receipts": 0,
+    "provisional_terminal_tickers": 62,
+    "published_import_additions": 0,
+    "preview_import_additions": 86,
+    "preview_rejections": 5,
+    "audit": {
+      "status": "REQUIRES_AFFECTED_BATCH_REVIEW",
+      "affected_shard": "batch-02",
+      "affected_assignment_indices": [
+        0,
+        19
+      ],
+      "report": "outputs/research/2026-10-23/40284287479/chatgpt/audits/audit-001.json",
+      "missed_tickers": [
+        "ABCL",
+        "AFYA",
+        "AUNA"
+      ],
+      "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20–39"
+    },
+    "repair": {
+      "source_receipt_ownership": "Sol diagnosed; latest merge passed without weakening validation",
+      "article_url_rejections": "Workers resolving5 generic archive URLs to verified individual story URLs"
+    }
   },
   "historical_blocked_notes": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",

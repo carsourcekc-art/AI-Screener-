@@ -1,0 +1,44 @@
+Independent audit raw notes — run 40284287479, batch-02
+Clock captured from environment: 2026-10-26T09:15:25Z (audit in progress); final artifact timestamp captured: 2026-10-26T09:16:35Z.
+Cutoff 2026-10-23T23:59:59-04:00; window 2026-09-25 through 2026-10-23. Fields audited are exact worker checked_no_relevant_result attempts for ABCL, ACRS, AFYA, ANIK, AUNA. Assignment read from workers/batch-02/assignment.json. Worker checked_at_utc values in checkpoint were 2026-10-26T09:04:34.259145+00:00.
+
+Independent broad queries (web search tool receipts):
+1. "AbCellera ABCL news September October 2026 October 2026 press release"
+2. "Aclaris Therapeutics ACRS news September October 2026 press release"
+3. "Afya Limited AFYA news September October 2026 press release"
+4. "Anika Therapeutics ANIK news September October 2026 press release"
+Receipt: turn229search0–turn229search47. Official listings show ABCL Oct 1/Oct 22; ACRS Sep 3 latest; Afya Oct 1; Anika Oct 22.
+
+Follow-up independent broad queries:
+1. "Auna SA AUNA news September October 2026 press release investor relations October 2026"
+2. "site:businesswire.com/news/home/2026 Afya Limited October 1 2026 merger agreement"
+3. "site:investors.abcellera.com/news/news-releases/2026 AbCellera October 1 2026 third quarter results November 9"
+Opened the issuer/associated pages for ABCL News & Events, ABCL news releases, Afya News & Events, Anika investor releases. Receipts: turn231search0–turn231search23; opens turn231view0–turn231view3.
+
+Follow-up broad queries:
+1. "site:businesswire.com/news/home/202609 Afya and Yduqs merger agreement October 1 2026"
+2. "site:aunainvestors.com/English/news-and-presentations/news-releases/news-details/2026 Auna October 13 2026 reporting dates"
+3. "site:aunainvestors.com/English/news-and-presentations/news-releases/news-details/2026 Auna October 15 2026 preliminary key performance indicators"
+Opened AUNA issuer announcement and SEC 6-K; opened a release mirror pointing to BW original for Afya Day; original BW open returned an explicit tool error (URL inaccessible through search tool). Receipts: turn234search0–turn234search3 and turn234view0–turn234view3.
+
+Additional individual searches:
+1. "Auna SA news October 1 2026 Auna investor relations press release"
+2. "Afya Limited October 1 2026 Yduqs merger agreement BusinessWire October 2026 original release"
+3. "Anika Therapeutics October 2026 news October 2026 press release October 22 issuer"
+4. "Aclaris Therapeutics October 2026 news October press release 2026"
+Receipts: turn236search0–turn236search27; Anika original GlobeNewswire open turn236view1; Aclaris issuer index open turn236view2. AFYA Day original link direct open failure is turn236view0; secondary mirror turn234view2 lines 8–9 links that exact BusinessWire URL. AFYA merger announcement dated Sep. 23 was recognized as pre-window and not included.
+
+Last independent search set:
+1. "site:aunainvestors.com/English/news-and-presentations/news-releases/news-details/2026 Auna 2026 \"September\""
+2. "site:businesswire.com/news/home/2026 Auna S.A. September 2026 Auna news September 25 October 1"
+3. "Aclaris Therapeutics company news September 25 October 23 2026 press releases"
+4. "Anika Therapeutics company news September 25 October 8 2026 press releases"
+Receipt turn241search0–turn241search17. This corroborates AUNA Oct. 15 issuer release, ACRS latest Aug/Sep index, and ANIK Oct. 22 item outside its audited 3w/4w fields.
+
+Miss evidence:
+- ABCL News Title: issuer's official news index dates the Phase 1/2/TMS announcement Oct. 22 (turn231view0 lines 31–37).
+- ABCL News 4w: official index dates Q3 results-date announcement Oct. 1 (turn231view0 lines 37–45); exact issuer item URL captured in audit JSON.
+- AFYA News 4w: Afya Day release dated Oct. 1; the listed event date Oct. 20 is not used as publication date. Release mirror explicitly links BW source (turn234view2 lines 8–9). Search result receipt turn229search35 and issuer news index turn229search12. BW direct access error is retained, not represented as an open.
+- AUNA News 2w: issuer original release dated Oct. 13 (turn234search0) and another dated Oct. 15 (turn234search1 / turn241search0); Oct. 15 refers to the quarter ended Sep. 30, but its publication is Oct. 15.
+
+No eligible item found for ACRS 2w/3w/4w, ANIK 3w/4w, ABCL 2w, AFYA Title/2w/3w, AUNA 3w/4w. These are search-based audit findings, not claims that no other source in existence could contain news. No future or pre-window items were counted.
