@@ -6,7 +6,7 @@
     "end": 47,
     "count": 20
   },
-  "status": "LOCAL_CHUNK_SAVED_AND_REMOTE_ARCHIVE_VERIFIED",
+  "status": "SAVED_BUT_STRUCTURALLY_BLOCKED",
   "source_collection_repeated": false,
   "model": "gpt-6-luna low",
   "checkpoint": {
@@ -37,5 +37,15 @@
     "commit": "ff62c110b31a913cb65e9008c82a8146b69747c6"
   },
   "final_csv_published": false,
-  "next": "Reconcile remaining non-news fields and validate this chunk before merge."
+  "next": "Preserve original archive; create corrected checkpoint with HDSN candidate separated as unassigned, rerun shard merge validation, and save a new archive/summary.",
+  "structural_validation": {
+    "passed": false,
+    "error": "Foreign evidence ticker/field",
+    "foreign_pair": {
+      "ticker": "HDSN",
+      "field": "News 2w"
+    },
+    "detail": "HDSN is not owned by batch-05 in the immutable plan. Original archive preserves the candidate; it must be moved to an unassigned-candidates record before a corrected shard checkpoint can merge.",
+    "ready_for_import": false
+  }
 }
