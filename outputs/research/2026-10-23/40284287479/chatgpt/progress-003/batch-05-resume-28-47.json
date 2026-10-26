@@ -1,0 +1,41 @@
+{
+  "run_id": "40284287479",
+  "shard_id": "batch-05",
+  "assignment_indices": {
+    "start": 28,
+    "end": 47,
+    "count": 20
+  },
+  "status": "LOCAL_CHUNK_SAVED_AND_REMOTE_ARCHIVE_VERIFIED",
+  "source_collection_repeated": false,
+  "model": "gpt-6-luna low",
+  "checkpoint": {
+    "revision": 3,
+    "attempts_total": 193,
+    "items_total": 61,
+    "source_checks_total": 196,
+    "local_path": "outputs/research/2026-10-23/40284287479/chatgpt/workers/batch-05/checkpoint.json",
+    "sha256": "f405f9686ba75ef9ede43d81be16b7bbbb7264b742ac13a157e5501322ec3e8f"
+  },
+  "chunk": {
+    "new_attempts": 74,
+    "findings_added": 30,
+    "pending": "Some non-news fields remain pending; do not mark this chunk fully terminal until reconciled."
+  },
+  "raw_receipts": {
+    "count": 61,
+    "format": "JSONL",
+    "local_path": "outputs/research/2026-10-23/40284287479/chatgpt/workers/batch-05/rawnotes-resume-03.jsonl",
+    "sha256": "afbd7c73e7d615903d380ba5fbdcc6300e87afcd2f7c4fdccadd99cf76d251c1"
+  },
+  "archive": {
+    "path": "outputs/research/2026-10-23/40284287479/chatgpt/progress-003/batch-05-resume-28-47.tar.gz",
+    "sha256": "33b10a550c9dfe9c167da7ee24313195406b735a2f2853999da722c7dd9600e5",
+    "bytes": 35837,
+    "github_blob_sha": "cca85932c873a3f6c4f05eea67bb429b3456f03d",
+    "readback_verified": true,
+    "commit": "ff62c110b31a913cb65e9008c82a8146b69747c6"
+  },
+  "final_csv_published": false,
+  "next": "Reconcile remaining non-news fields and validate this chunk before merge."
+}
