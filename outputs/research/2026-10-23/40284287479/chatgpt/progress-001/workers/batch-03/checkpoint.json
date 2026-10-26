@@ -1,0 +1,4200 @@
+{
+  "revision": 2,
+  "run_id": "40284287479",
+  "plan_digest": "e6f5f8b1c8598374c53c0d0aef89cd93e5929e7a548fd9166df7af70e6cb54c8",
+  "shard_id": "batch-03",
+  "model": "gpt-6-luna low",
+  "coverage_policy": {
+    "version": 2
+  },
+  "attempts": [
+    {
+      "ticker": "ABEO",
+      "field": "News Title",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Abeona Therapeutics news September October 2026"
+      ],
+      "sources_checked": [
+        "Abeona Therapeutics news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-abeo-broad-1"
+      ]
+    },
+    {
+      "ticker": "ABEO",
+      "field": "News 2w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Abeona Therapeutics news September October 2026"
+      ],
+      "sources_checked": [
+        "Abeona Therapeutics news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-abeo-broad-1"
+      ]
+    },
+    {
+      "ticker": "ABEO",
+      "field": "News 3w",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Original issuer/SEC/issuer-wire page opened; issuer identity, publication date, and factual summary were checked.",
+      "queries": [
+        "Abeona Therapeutics news September October 2026",
+        "Abeona Therapeutics October 2026 press release October 2 2026"
+      ],
+      "sources_checked": [
+        "https://investors.abeonatherapeutics.com/news-events/press-releases/detail/357/abeona-therapeutics-announces-new-employee-inducement-grants-under-nasdaq-listing-rule-5635c4",
+        "Abeona Therapeutics October 2026 press release October 2 2026"
+      ],
+      "source_check_ids": [
+        "b03-abeo-broad-1",
+        "b03-abeo-secondary-1",
+        "b03-abeo-open-main"
+      ]
+    },
+    {
+      "ticker": "ABEO",
+      "field": "News 4w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Abeona Therapeutics news September October 2026"
+      ],
+      "sources_checked": [
+        "Abeona Therapeutics news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-abeo-broad-1"
+      ]
+    },
+    {
+      "ticker": "ACDC",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "ProFrac Holding Corp news September October 2026",
+        "ProFrac Holding Corp ACDC September October 2026 press releases"
+      ],
+      "sources_checked": [
+        "https://ir.pfholdingscorp.com/news-events/press-releases",
+        "ProFrac Holding Corp ACDC September October 2026 press releases"
+      ],
+      "source_check_ids": [
+        "b03-acdc-broad-1",
+        "b03-acdc-secondary-1",
+        "b03-acdc-open-main"
+      ]
+    },
+    {
+      "ticker": "ACDC",
+      "field": "News 2w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "ProFrac Holding Corp news September October 2026",
+        "ProFrac Holding Corp ACDC September October 2026 press releases"
+      ],
+      "sources_checked": [
+        "https://ir.pfholdingscorp.com/news-events/press-releases",
+        "ProFrac Holding Corp ACDC September October 2026 press releases"
+      ],
+      "source_check_ids": [
+        "b03-acdc-broad-1",
+        "b03-acdc-secondary-1",
+        "b03-acdc-open-main"
+      ]
+    },
+    {
+      "ticker": "ACDC",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "ProFrac Holding Corp news September October 2026",
+        "ProFrac Holding Corp ACDC September October 2026 press releases"
+      ],
+      "sources_checked": [
+        "https://ir.pfholdingscorp.com/news-events/press-releases",
+        "ProFrac Holding Corp ACDC September October 2026 press releases"
+      ],
+      "source_check_ids": [
+        "b03-acdc-broad-1",
+        "b03-acdc-secondary-1",
+        "b03-acdc-open-main"
+      ]
+    },
+    {
+      "ticker": "ACDC",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "ProFrac Holding Corp news September October 2026",
+        "ProFrac Holding Corp ACDC September October 2026 press releases"
+      ],
+      "sources_checked": [
+        "https://ir.pfholdingscorp.com/news-events/press-releases",
+        "ProFrac Holding Corp ACDC September October 2026 press releases"
+      ],
+      "source_check_ids": [
+        "b03-acdc-broad-1",
+        "b03-acdc-secondary-1",
+        "b03-acdc-open-main"
+      ]
+    },
+    {
+      "ticker": "ADAG",
+      "field": "News 2w",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Original issuer/SEC/issuer-wire page opened; issuer identity, publication date, and factual summary were checked.",
+      "queries": [
+        "Adagene Inc news September October 2026",
+        "Adagene Inc news October 2026 September 2026"
+      ],
+      "sources_checked": [
+        "https://investor.adagene.com/news-releases/news-release-details/adagene-participate-hc-wainwright-4th-annual-immune-cell-engager",
+        "Adagene Inc news October 2026 September 2026"
+      ],
+      "source_check_ids": [
+        "b03-adag-broad-1",
+        "b03-adag-secondary-1",
+        "b03-adag-open-main"
+      ]
+    },
+    {
+      "ticker": "ADAG",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "Adagene Inc news September October 2026",
+        "Adagene Inc news October 2026 September 2026"
+      ],
+      "sources_checked": [
+        "https://investor.adagene.com/news-releases/news-release-details/adagene-participate-hc-wainwright-4th-annual-immune-cell-engager",
+        "Adagene Inc news October 2026 September 2026"
+      ],
+      "source_check_ids": [
+        "b03-adag-broad-1",
+        "b03-adag-secondary-1",
+        "b03-adag-open-main"
+      ]
+    },
+    {
+      "ticker": "ADAG",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "Adagene Inc news September October 2026",
+        "Adagene Inc news October 2026 September 2026"
+      ],
+      "sources_checked": [
+        "https://investor.adagene.com/news-releases/news-release-details/adagene-participate-hc-wainwright-4th-annual-immune-cell-engager",
+        "Adagene Inc news October 2026 September 2026"
+      ],
+      "source_check_ids": [
+        "b03-adag-broad-1",
+        "b03-adag-secondary-1",
+        "b03-adag-open-main"
+      ]
+    },
+    {
+      "ticker": "ADAG",
+      "field": "Revenue Surprise %",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [],
+      "sources_checked": [],
+      "source_check_ids": []
+    },
+    {
+      "ticker": "AGCO",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Original issuer/SEC/issuer-wire page opened; issuer identity, publication date, and factual summary were checked.",
+      "queries": [
+        "AGCO Corporation news September October 2026",
+        "AGCO Corporation October 16 2026 news release"
+      ],
+      "sources_checked": [
+        "https://investors.agcocorp.com/news-releases/news-release-details/agco-announces-quarterly-dividend-44",
+        "AGCO Corporation October 16 2026 news release"
+      ],
+      "source_check_ids": [
+        "b03-agco-broad-1",
+        "b03-agco-secondary-1",
+        "b03-agco-open-main"
+      ]
+    },
+    {
+      "ticker": "AGCO",
+      "field": "News 2w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "AGCO Corporation news September October 2026"
+      ],
+      "sources_checked": [
+        "AGCO Corporation news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-agco-broad-1"
+      ]
+    },
+    {
+      "ticker": "AGCO",
+      "field": "News 3w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "AGCO Corporation news September October 2026"
+      ],
+      "sources_checked": [
+        "AGCO Corporation news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-agco-broad-1"
+      ]
+    },
+    {
+      "ticker": "AGCO",
+      "field": "News 4w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "AGCO Corporation news September October 2026"
+      ],
+      "sources_checked": [
+        "AGCO Corporation news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-agco-broad-1"
+      ]
+    },
+    {
+      "ticker": "ALLT",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "Allot Ltd ALLT company news September 25 October 23 2026",
+        "Allot Ltd October 2026 press release October 14 September 2026"
+      ],
+      "sources_checked": [
+        "https://investors.allot.com/investor-relations",
+        "Allot Ltd October 2026 press release October 14 September 2026"
+      ],
+      "source_check_ids": [
+        "b03-allt-broad-1",
+        "b03-allt-secondary-1",
+        "b03-allt-open-main"
+      ]
+    },
+    {
+      "ticker": "ALLT",
+      "field": "News 2w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "Allot Ltd ALLT company news September 25 October 23 2026",
+        "Allot Ltd October 2026 press release October 14 September 2026"
+      ],
+      "sources_checked": [
+        "https://investors.allot.com/investor-relations",
+        "Allot Ltd October 2026 press release October 14 September 2026"
+      ],
+      "source_check_ids": [
+        "b03-allt-broad-1",
+        "b03-allt-secondary-1",
+        "b03-allt-open-main"
+      ]
+    },
+    {
+      "ticker": "ALLT",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "Allot Ltd ALLT company news September 25 October 23 2026",
+        "Allot Ltd October 2026 press release October 14 September 2026"
+      ],
+      "sources_checked": [
+        "https://investors.allot.com/investor-relations",
+        "Allot Ltd October 2026 press release October 14 September 2026"
+      ],
+      "source_check_ids": [
+        "b03-allt-broad-1",
+        "b03-allt-secondary-1",
+        "b03-allt-open-main"
+      ]
+    },
+    {
+      "ticker": "ALLT",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "Allot Ltd ALLT company news September 25 October 23 2026",
+        "Allot Ltd October 2026 press release October 14 September 2026"
+      ],
+      "sources_checked": [
+        "https://investors.allot.com/investor-relations",
+        "Allot Ltd October 2026 press release October 14 September 2026"
+      ],
+      "source_check_ids": [
+        "b03-allt-broad-1",
+        "b03-allt-secondary-1",
+        "b03-allt-open-main"
+      ]
+    },
+    {
+      "ticker": "ALV",
+      "field": "News 2w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Autoliv ALV company news September October 2026"
+      ],
+      "sources_checked": [
+        "Autoliv ALV company news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-alv-broad-1"
+      ]
+    },
+    {
+      "ticker": "ALV",
+      "field": "News 3w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Autoliv ALV company news September October 2026"
+      ],
+      "sources_checked": [
+        "Autoliv ALV company news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-alv-broad-1"
+      ]
+    },
+    {
+      "ticker": "ALV",
+      "field": "News 4w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Autoliv ALV company news September October 2026"
+      ],
+      "sources_checked": [
+        "Autoliv ALV company news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-alv-broad-1"
+      ]
+    },
+    {
+      "ticker": "ANRO",
+      "field": "News 2w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Alto Neuroscience ANRO news September October 2026"
+      ],
+      "sources_checked": [
+        "Alto Neuroscience ANRO news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-anro-broad-1"
+      ]
+    },
+    {
+      "ticker": "ANRO",
+      "field": "News 3w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Alto Neuroscience ANRO news September October 2026"
+      ],
+      "sources_checked": [
+        "Alto Neuroscience ANRO news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-anro-broad-1"
+      ]
+    },
+    {
+      "ticker": "ANRO",
+      "field": "News 4w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Alto Neuroscience ANRO news September October 2026"
+      ],
+      "sources_checked": [
+        "Alto Neuroscience ANRO news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-anro-broad-1"
+      ]
+    },
+    {
+      "ticker": "ANRO",
+      "field": "Revenue Surprise %",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [],
+      "sources_checked": [],
+      "source_check_ids": []
+    },
+    {
+      "ticker": "ARTV",
+      "field": "News Title",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Artiva Biotherapeutics ARTV news September October 2026"
+      ],
+      "sources_checked": [
+        "Artiva Biotherapeutics ARTV news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-artv-broad-1"
+      ]
+    },
+    {
+      "ticker": "ARTV",
+      "field": "News 2w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Artiva Biotherapeutics ARTV news September October 2026"
+      ],
+      "sources_checked": [
+        "Artiva Biotherapeutics ARTV news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-artv-broad-1"
+      ]
+    },
+    {
+      "ticker": "ARTV",
+      "field": "News 3w",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Original issuer/SEC/issuer-wire page opened; issuer identity, publication date, and factual summary were checked.",
+      "queries": [
+        "Artiva Biotherapeutics ARTV news September October 2026",
+        "Artiva Biotherapeutics October 2026 September 2026 news"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/10/02/3373834/0/en/artiva-biotherapeutics-announces-multiple-allonk-data-presentations-at-the-american-college-of-rheumatology-acr-convergence-2026.html",
+        "Artiva Biotherapeutics October 2026 September 2026 news"
+      ],
+      "source_check_ids": [
+        "b03-artv-broad-1",
+        "b03-artv-secondary-1",
+        "b03-artv-open-main"
+      ]
+    },
+    {
+      "ticker": "ARTV",
+      "field": "News 4w",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Original issuer/SEC/issuer-wire page opened; issuer identity, publication date, and factual summary were checked.",
+      "queries": [
+        "Artiva Biotherapeutics ARTV news September October 2026",
+        "Artiva Biotherapeutics October 2026 September 2026 news"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/10/02/3373834/0/en/artiva-biotherapeutics-announces-multiple-allonk-data-presentations-at-the-american-college-of-rheumatology-acr-convergence-2026.html",
+        "Artiva Biotherapeutics October 2026 September 2026 news"
+      ],
+      "source_check_ids": [
+        "b03-artv-broad-1",
+        "b03-artv-secondary-1",
+        "b03-artv-open-main"
+      ]
+    },
+    {
+      "ticker": "ARTV",
+      "field": "Revenue Surprise %",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [],
+      "sources_checked": [],
+      "source_check_ids": []
+    },
+    {
+      "ticker": "ATLQ",
+      "field": "News Title",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "JAB Acquisition Corp I ATLQ news September October 2026"
+      ],
+      "sources_checked": [
+        "JAB Acquisition Corp I ATLQ news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-atlq-broad-1"
+      ]
+    },
+    {
+      "ticker": "ATLQ",
+      "field": "News 2w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "JAB Acquisition Corp I ATLQ news September October 2026"
+      ],
+      "sources_checked": [
+        "JAB Acquisition Corp I ATLQ news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-atlq-broad-1"
+      ]
+    },
+    {
+      "ticker": "ATLQ",
+      "field": "News 3w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "JAB Acquisition Corp I ATLQ news September October 2026"
+      ],
+      "sources_checked": [
+        "JAB Acquisition Corp I ATLQ news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-atlq-broad-1"
+      ]
+    },
+    {
+      "ticker": "ATLQ",
+      "field": "News 4w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "JAB Acquisition Corp I ATLQ news September October 2026"
+      ],
+      "sources_checked": [
+        "JAB Acquisition Corp I ATLQ news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-atlq-broad-1"
+      ]
+    },
+    {
+      "ticker": "ATLQ",
+      "field": "Earnings Date",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [],
+      "sources_checked": [],
+      "source_check_ids": []
+    },
+    {
+      "ticker": "ATLQ",
+      "field": "Revenue Surprise %",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [],
+      "sources_checked": [],
+      "source_check_ids": []
+    },
+    {
+      "ticker": "ATLQ",
+      "field": "EPS Growth This Year",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [],
+      "sources_checked": [],
+      "source_check_ids": []
+    },
+    {
+      "ticker": "ATLQ",
+      "field": "LT Debt/Equity",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [],
+      "sources_checked": [],
+      "source_check_ids": []
+    },
+    {
+      "ticker": "AVIR",
+      "field": "News Title",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "Atea Pharmaceuticals AVIR news September October 2026",
+        "Atea Pharmaceuticals AVIR October 2026 September news"
+      ],
+      "sources_checked": [
+        "https://ir.ateapharma.com/news-and-events/news-releases",
+        "Atea Pharmaceuticals AVIR October 2026 September news"
+      ],
+      "source_check_ids": [
+        "b03-avir-broad-1",
+        "b03-avir-secondary-1",
+        "b03-avir-open-main"
+      ]
+    },
+    {
+      "ticker": "AVIR",
+      "field": "News 2w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "Atea Pharmaceuticals AVIR news September October 2026",
+        "Atea Pharmaceuticals AVIR October 2026 September news"
+      ],
+      "sources_checked": [
+        "https://ir.ateapharma.com/news-and-events/news-releases",
+        "Atea Pharmaceuticals AVIR October 2026 September news"
+      ],
+      "source_check_ids": [
+        "b03-avir-broad-1",
+        "b03-avir-secondary-1",
+        "b03-avir-open-main"
+      ]
+    },
+    {
+      "ticker": "AVIR",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "Atea Pharmaceuticals AVIR news September October 2026",
+        "Atea Pharmaceuticals AVIR October 2026 September news"
+      ],
+      "sources_checked": [
+        "https://ir.ateapharma.com/news-and-events/news-releases",
+        "Atea Pharmaceuticals AVIR October 2026 September news"
+      ],
+      "source_check_ids": [
+        "b03-avir-broad-1",
+        "b03-avir-secondary-1",
+        "b03-avir-open-main"
+      ]
+    },
+    {
+      "ticker": "AVIR",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "Atea Pharmaceuticals AVIR news September October 2026",
+        "Atea Pharmaceuticals AVIR October 2026 September news"
+      ],
+      "sources_checked": [
+        "https://ir.ateapharma.com/news-and-events/news-releases",
+        "Atea Pharmaceuticals AVIR October 2026 September news"
+      ],
+      "source_check_ids": [
+        "b03-avir-broad-1",
+        "b03-avir-secondary-1",
+        "b03-avir-open-main"
+      ]
+    },
+    {
+      "ticker": "AVIR",
+      "field": "Revenue Surprise %",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [],
+      "sources_checked": [],
+      "source_check_ids": []
+    },
+    {
+      "ticker": "BANR",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Original issuer/SEC/issuer-wire page opened; issuer identity, publication date, and factual summary were checked.",
+      "queries": [
+        "Banner Corporation BANR news September October 2026",
+        "Banner Corporation BANR October 2026 September news release"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/946673/000094667326000196/banr-20261021.htm",
+        "Banner Corporation BANR October 2026 September news release"
+      ],
+      "source_check_ids": [
+        "b03-banr-broad-1",
+        "b03-banr-secondary-1",
+        "b03-banr-open-main"
+      ]
+    },
+    {
+      "ticker": "BANR",
+      "field": "News 2w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Banner Corporation BANR news September October 2026"
+      ],
+      "sources_checked": [
+        "Banner Corporation BANR news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-banr-broad-1"
+      ]
+    },
+    {
+      "ticker": "BANR",
+      "field": "News 3w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Banner Corporation BANR news September October 2026"
+      ],
+      "sources_checked": [
+        "Banner Corporation BANR news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-banr-broad-1"
+      ]
+    },
+    {
+      "ticker": "BANR",
+      "field": "News 4w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Banner Corporation BANR news September October 2026"
+      ],
+      "sources_checked": [
+        "Banner Corporation BANR news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-banr-broad-1"
+      ]
+    },
+    {
+      "ticker": "BEAM",
+      "field": "News 3w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Beam Therapeutics BEAM news September October 2026"
+      ],
+      "sources_checked": [
+        "Beam Therapeutics BEAM news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-beam-broad-1"
+      ]
+    },
+    {
+      "ticker": "BEAM",
+      "field": "News 4w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Beam Therapeutics BEAM news September October 2026"
+      ],
+      "sources_checked": [
+        "Beam Therapeutics BEAM news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-beam-broad-1"
+      ]
+    },
+    {
+      "ticker": "BILI",
+      "field": "News Title",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Bilibili BILI company news September October 2026"
+      ],
+      "sources_checked": [
+        "Bilibili BILI company news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-bili-broad-1"
+      ]
+    },
+    {
+      "ticker": "BILI",
+      "field": "News 3w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Bilibili BILI company news September October 2026"
+      ],
+      "sources_checked": [
+        "Bilibili BILI company news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-bili-broad-1"
+      ]
+    },
+    {
+      "ticker": "BILI",
+      "field": "News 4w",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Original issuer/SEC/issuer-wire page opened; issuer identity, publication date, and factual summary were checked.",
+      "queries": [
+        "Bilibili BILI company news September October 2026",
+        "Bilibili September 25 October 23 2026 official announcements"
+      ],
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/09/25/3369003/0/en/bilibili-inc-to-hold-extraordinary-general-meeting-on-october-28-2026.html",
+        "Bilibili September 25 October 23 2026 official announcements"
+      ],
+      "source_check_ids": [
+        "b03-bili-broad-1",
+        "b03-bili-secondary-1",
+        "b03-bili-open-main"
+      ]
+    },
+    {
+      "ticker": "BLBD",
+      "field": "News 2w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Blue Bird BLBD news September October 2026"
+      ],
+      "sources_checked": [
+        "Blue Bird BLBD news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-blbd-broad-1"
+      ]
+    },
+    {
+      "ticker": "BLBD",
+      "field": "News 3w",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Original issuer/SEC/issuer-wire page opened; issuer identity, publication date, and factual summary were checked.",
+      "queries": [
+        "Blue Bird BLBD news September October 2026",
+        "Blue Bird Corporation October 2026 news release"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1589526/000158952626000053/ex991-secondagreementtocre.htm",
+        "Blue Bird Corporation October 2026 news release"
+      ],
+      "source_check_ids": [
+        "b03-blbd-broad-1",
+        "b03-blbd-secondary-1",
+        "b03-blbd-open-main"
+      ]
+    },
+    {
+      "ticker": "BLBD",
+      "field": "News 4w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Blue Bird BLBD news September October 2026"
+      ],
+      "sources_checked": [
+        "Blue Bird BLBD news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-blbd-broad-1"
+      ]
+    },
+    {
+      "ticker": "BOW",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "Bowhead Specialty BOW news September October 2026",
+        "Bowhead Specialty September October 2026 news release"
+      ],
+      "sources_checked": [
+        "https://ir.bowheadspecialty.com/news-events/press-releases",
+        "Bowhead Specialty September October 2026 news release"
+      ],
+      "source_check_ids": [
+        "b03-bow-broad-1",
+        "b03-bow-secondary-1",
+        "b03-bow-open-main"
+      ]
+    },
+    {
+      "ticker": "BOW",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "Bowhead Specialty BOW news September October 2026",
+        "Bowhead Specialty September October 2026 news release"
+      ],
+      "sources_checked": [
+        "https://ir.bowheadspecialty.com/news-events/press-releases",
+        "Bowhead Specialty September October 2026 news release"
+      ],
+      "source_check_ids": [
+        "b03-bow-broad-1",
+        "b03-bow-secondary-1",
+        "b03-bow-open-main"
+      ]
+    },
+    {
+      "ticker": "BUSE",
+      "field": "News 2w",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Original issuer/SEC/issuer-wire page opened; issuer identity, publication date, and factual summary were checked.",
+      "queries": [
+        "First Busey BUSE news September October 2026",
+        "First Busey September October 2026 official news"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/314489/000031448926000063/buse-20261013.htm",
+        "First Busey September October 2026 official news"
+      ],
+      "source_check_ids": [
+        "b03-buse-broad-1",
+        "b03-buse-secondary-1",
+        "b03-buse-open-main"
+      ]
+    },
+    {
+      "ticker": "BUSE",
+      "field": "News 3w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "First Busey BUSE news September October 2026"
+      ],
+      "sources_checked": [
+        "First Busey BUSE news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-buse-broad-1"
+      ]
+    },
+    {
+      "ticker": "BUSE",
+      "field": "News 4w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "First Busey BUSE news September October 2026"
+      ],
+      "sources_checked": [
+        "First Busey BUSE news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-buse-broad-1"
+      ]
+    },
+    {
+      "ticker": "CAMP",
+      "field": "News Title",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "CAMP4 Therapeutics CAMP news September October 2026"
+      ],
+      "sources_checked": [
+        "CAMP4 Therapeutics CAMP news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-camp-broad-1"
+      ]
+    },
+    {
+      "ticker": "CAMP",
+      "field": "News 2w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "CAMP4 Therapeutics CAMP news September October 2026"
+      ],
+      "sources_checked": [
+        "CAMP4 Therapeutics CAMP news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-camp-broad-1"
+      ]
+    },
+    {
+      "ticker": "CAMP",
+      "field": "News 3w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "CAMP4 Therapeutics CAMP news September October 2026"
+      ],
+      "sources_checked": [
+        "CAMP4 Therapeutics CAMP news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-camp-broad-1"
+      ]
+    },
+    {
+      "ticker": "CAMP",
+      "field": "News 4w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "CAMP4 Therapeutics CAMP news September October 2026"
+      ],
+      "sources_checked": [
+        "CAMP4 Therapeutics CAMP news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-camp-broad-1"
+      ]
+    },
+    {
+      "ticker": "CAMP",
+      "field": "LT Debt/Equity",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [],
+      "sources_checked": [],
+      "source_check_ids": []
+    },
+    {
+      "ticker": "CBSH",
+      "field": "News Title",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Original issuer/SEC/issuer-wire page opened; issuer identity, publication date, and factual summary were checked.",
+      "queries": [
+        "Commerce Bancshares CBSH news September October 2026",
+        "Commerce Bancshares October 2026 September 2026 press release"
+      ],
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/22356/000002235626000209/cbsh-20261020.htm",
+        "Commerce Bancshares October 2026 September 2026 press release"
+      ],
+      "source_check_ids": [
+        "b03-cbsh-broad-1",
+        "b03-cbsh-secondary-1",
+        "b03-cbsh-open-main"
+      ]
+    },
+    {
+      "ticker": "CBSH",
+      "field": "News 2w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Commerce Bancshares CBSH news September October 2026"
+      ],
+      "sources_checked": [
+        "Commerce Bancshares CBSH news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-cbsh-broad-1"
+      ]
+    },
+    {
+      "ticker": "CBSH",
+      "field": "News 3w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Commerce Bancshares CBSH news September October 2026"
+      ],
+      "sources_checked": [
+        "Commerce Bancshares CBSH news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-cbsh-broad-1"
+      ]
+    },
+    {
+      "ticker": "CBSH",
+      "field": "News 4w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Commerce Bancshares CBSH news September October 2026"
+      ],
+      "sources_checked": [
+        "Commerce Bancshares CBSH news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-cbsh-broad-1"
+      ]
+    },
+    {
+      "ticker": "CHH",
+      "field": "News Title",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Choice Hotels CHH news September October 2026"
+      ],
+      "sources_checked": [
+        "Choice Hotels CHH news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-chh-broad-1"
+      ]
+    },
+    {
+      "ticker": "CHH",
+      "field": "News 2w",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [
+        "Choice Hotels CHH news September October 2026"
+      ],
+      "sources_checked": [
+        "Choice Hotels CHH news September October 2026"
+      ],
+      "source_check_ids": [
+        "b03-chh-broad-1"
+      ]
+    },
+    {
+      "ticker": "CHH",
+      "field": "News 3w",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Original issuer/SEC/issuer-wire page opened; issuer identity, publication date, and factual summary were checked.",
+      "queries": [
+        "Choice Hotels CHH news September October 2026",
+        "Choice Hotels October 2026 September 2026 news release"
+      ],
+      "sources_checked": [
+        "https://media.choicehotels.com/2026-10-05-Choice-Hotels-International-Opens-600th-Extended-Stay-Property,-Reinforcing-Its-Segment-Leadership",
+        "Choice Hotels October 2026 September 2026 news release"
+      ],
+      "source_check_ids": [
+        "b03-chh-broad-1",
+        "b03-chh-secondary-1",
+        "b03-chh-open-main"
+      ]
+    },
+    {
+      "ticker": "CHH",
+      "field": "News 4w",
+      "outcome": "verified",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Original issuer/SEC/issuer-wire page opened; issuer identity, publication date, and factual summary were checked.",
+      "queries": [
+        "Choice Hotels CHH news September October 2026",
+        "Choice Hotels October 2026 September 2026 news release"
+      ],
+      "sources_checked": [
+        "https://media.choicehotels.com/2026-10-05-Choice-Hotels-International-Opens-600th-Extended-Stay-Property,-Reinforcing-Its-Segment-Leadership",
+        "Choice Hotels October 2026 September 2026 news release"
+      ],
+      "source_check_ids": [
+        "b03-chh-broad-1",
+        "b03-chh-secondary-1",
+        "b03-chh-open-main"
+      ]
+    },
+    {
+      "ticker": "CLMT",
+      "field": "News 3w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "Calumet CLMT news September October 2026",
+        "Calumet September 2026 October 2026 press release"
+      ],
+      "sources_checked": [
+        "https://calumet.investorroom.com/News-Releases",
+        "Calumet September 2026 October 2026 press release"
+      ],
+      "source_check_ids": [
+        "b03-clmt-broad-1",
+        "b03-clmt-secondary-1",
+        "b03-clmt-open-main"
+      ]
+    },
+    {
+      "ticker": "CLMT",
+      "field": "News 4w",
+      "outcome": "checked_no_relevant_result",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "reason": "Broad and distinct secondary search plus opened issuer/source date listings found no relevant publication in this assigned calendar-age bucket.",
+      "queries": [
+        "Calumet CLMT news September October 2026",
+        "Calumet September 2026 October 2026 press release"
+      ],
+      "sources_checked": [
+        "https://calumet.investorroom.com/News-Releases",
+        "Calumet September 2026 October 2026 press release"
+      ],
+      "source_check_ids": [
+        "b03-clmt-broad-1",
+        "b03-clmt-secondary-1",
+        "b03-clmt-open-main"
+      ]
+    },
+    {
+      "ticker": "CLMT",
+      "field": "LT Debt/Equity",
+      "outcome": "pending",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "reason": "Initial broad company search completed; source opening, secondary route and field-specific verification remain unfinished.",
+      "queries": [],
+      "sources_checked": [],
+      "source_check_ids": []
+    }
+  ],
+  "items": [
+    {
+      "ticker": "ABEO",
+      "kind": "news",
+      "field": "News 3w",
+      "summary": "Abeona granted restricted stock awards to two newly hired non-executive employees.",
+      "url": "https://investors.abeonatherapeutics.com/news-events/press-releases/detail/357/abeona-therapeutics-announces-new-employee-inducement-grants-under-nasdaq-listing-rule-5635c4",
+      "source_kind": "issuer",
+      "issuer_evidence": "The release identifies Abeona Therapeutics Inc. (Nasdaq: ABEO).",
+      "publication_evidence": "The issuer page states Oct. 2, 2026 and “Released October 2, 2026.”",
+      "publication_precision": "date",
+      "published_date": "2026-10-02",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:00Z"
+    },
+    {
+      "ticker": "ADAG",
+      "kind": "news",
+      "field": "News 2w",
+      "summary": "Adagene announced that its CEO would join an Oct. 15 H.C. Wainwright virtual conference fireside chat.",
+      "url": "https://investor.adagene.com/news-releases/news-release-details/adagene-participate-hc-wainwright-4th-annual-immune-cell-engager",
+      "source_kind": "issuer",
+      "issuer_evidence": "The release identifies Adagene Inc. (Nasdaq: ADAG).",
+      "publication_evidence": "The issuer release is dated Oct. 14, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-14",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:00Z"
+    },
+    {
+      "ticker": "AGCO",
+      "kind": "news",
+      "field": "News Title",
+      "summary": "AGCO declared a regular quarterly dividend of $0.30 per common share, payable Dec. 15, 2026.",
+      "url": "https://investors.agcocorp.com/news-releases/news-release-details/agco-announces-quarterly-dividend-44",
+      "source_kind": "issuer",
+      "issuer_evidence": "The issuer release identifies AGCO (NYSE: AGCO).",
+      "publication_evidence": "The page and release text are dated Oct. 22, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-22",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:00Z"
+    },
+    {
+      "ticker": "ARTV",
+      "kind": "news",
+      "field": "News 3w",
+      "summary": "Artiva announced planned AlloNK data presentations at the American College of Rheumatology Convergence 2026.",
+      "url": "https://www.globenewswire.com/news-release/2026/10/02/3373834/0/en/artiva-biotherapeutics-announces-multiple-allonk-data-presentations-at-the-american-college-of-rheumatology-acr-convergence-2026.html",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "The release identifies Artiva Biotherapeutics, Inc. (Nasdaq: ARTV) as source.",
+      "publication_evidence": "GlobeNewswire page states Oct. 2, 2026, 09:05 ET.",
+      "publication_precision": "date",
+      "published_date": "2026-10-02",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:00Z"
+    },
+    {
+      "ticker": "ARTV",
+      "kind": "news",
+      "field": "News 4w",
+      "summary": "Artiva highlighted updated clinical and safety data for AlloNK presented at the International Symposium on Sjögren’s Disease.",
+      "url": "https://www.globenewswire.com/news-release/2026/10/01/3372771/0/en/artiva-biotherapeutics-highlights-updated-allonk-data-in-sj%C3%B6gren-disease-presented-at-the-17th-international-symposium-on-sj%C3%B6gren-s-disease-issjd-2026.html",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "The release identifies Artiva Biotherapeutics, Inc. (Nasdaq: ARTV) as source.",
+      "publication_evidence": "GlobeNewswire page states Oct. 1, 2026, 07:30 ET.",
+      "publication_precision": "date",
+      "published_date": "2026-10-01",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:00Z"
+    },
+    {
+      "ticker": "BANR",
+      "kind": "news",
+      "field": "News Title",
+      "summary": "Banner reported third-quarter net income of $47.7 million, or $1.36 per diluted share, and declared a quarterly dividend.",
+      "url": "https://www.sec.gov/Archives/edgar/data/946673/000094667326000196/banr-20261021.htm",
+      "source_kind": "sec",
+      "issuer_evidence": "SEC filing identifies Banner Corporation and trading symbol BANR.",
+      "publication_evidence": "Form 8-K says Banner issued the earnings release Oct. 21, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-21",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:00Z"
+    },
+    {
+      "ticker": "BILI",
+      "kind": "news",
+      "field": "News 4w",
+      "summary": "Bilibili scheduled an Oct. 28 extraordinary general meeting to consider approval of a Tencent share subscription and repurchase proposal.",
+      "url": "https://www.globenewswire.com/news-release/2026/09/25/3369003/0/en/bilibili-inc-to-hold-extraordinary-general-meeting-on-october-28-2026.html",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "The release identifies Bilibili Inc. (Nasdaq: BILI; HKEX: 9626).",
+      "publication_evidence": "GlobeNewswire publication line states Sep. 25, 2026, 06:20 ET.",
+      "publication_precision": "date",
+      "published_date": "2026-09-25",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:00Z"
+    },
+    {
+      "ticker": "BLBD",
+      "kind": "news",
+      "field": "News 3w",
+      "summary": "Blue Bird announced closing a $600 million senior secured credit facility, replacing its prior facilities and extending maturity to 2031.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1589526/000158952626000053/ex991-secondagreementtocre.htm",
+      "source_kind": "sec",
+      "issuer_evidence": "SEC exhibit identifies Blue Bird Corporation (Nasdaq: BLBD).",
+      "publication_evidence": "SEC exhibit release text is dated Oct. 6, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-06",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:00Z"
+    },
+    {
+      "ticker": "BUSE",
+      "kind": "news",
+      "field": "News 2w",
+      "summary": "First Busey declared a quarterly cash dividend of $0.26 per common share, payable Oct. 30, 2026.",
+      "url": "https://www.sec.gov/Archives/edgar/data/314489/000031448926000063/buse-20261013.htm",
+      "source_kind": "sec",
+      "issuer_evidence": "SEC filing identifies First Busey Corporation and symbol BUSE.",
+      "publication_evidence": "Form 8-K states the dividend was declared Oct. 13, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-13",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:00Z"
+    },
+    {
+      "ticker": "CBSH",
+      "kind": "news",
+      "field": "News Title",
+      "summary": "Commerce Bancshares reported third-quarter earnings of $1.08 per share and net income of $155 million.",
+      "url": "https://www.sec.gov/Archives/edgar/data/22356/000002235626000209/cbsh-20261020.htm",
+      "source_kind": "sec",
+      "issuer_evidence": "SEC filing identifies Commerce Bancshares, Inc. (Nasdaq: CBSH).",
+      "publication_evidence": "Form 8-K and attached release are dated Oct. 20, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-20",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:00Z"
+    },
+    {
+      "ticker": "CHH",
+      "kind": "news",
+      "field": "News 3w",
+      "summary": "Choice Hotels announced it would report third-quarter 2026 earnings on Nov. 2, 2026.",
+      "url": "https://media.choicehotels.com/press-releases",
+      "source_kind": "issuer",
+      "issuer_evidence": "Choice Hotels International official Media Center release listing.",
+      "publication_evidence": "Issuer media page lists the earnings announcement dated Oct. 7, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-07",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:00Z"
+    },
+    {
+      "ticker": "CHH",
+      "kind": "news",
+      "field": "News 4w",
+      "summary": "Choice Hotels announced that chief human resources officer Patrick Cimerola would retire at year-end 2026.",
+      "url": "https://media.choicehotels.com/2026-10-01-Choice-Hotels-International-Announces-Retirement-of-Chief-Human-Resources-Officer-Patrick-Cimerola",
+      "source_kind": "issuer",
+      "issuer_evidence": "Choice Hotels International official newsroom release.",
+      "publication_evidence": "Issuer title and release URL state Oct. 1, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-01",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:00Z"
+    },
+    {
+      "ticker": "ABEO",
+      "kind": "news",
+      "field": "News 3w",
+      "summary": "Abeona granted restricted stock awards to two newly hired non-executive employees.",
+      "url": "https://investors.abeonatherapeutics.com/news-events/press-releases/detail/357/abeona-therapeutics-announces-new-employee-inducement-grants-under-nasdaq-listing-rule-5635c4",
+      "source_kind": "issuer",
+      "issuer_evidence": "The release identifies Abeona Therapeutics Inc. (Nasdaq: ABEO).",
+      "publication_evidence": "The issuer page states Oct. 2, 2026 and “Released October 2, 2026.”",
+      "publication_precision": "date",
+      "published_date": "2026-10-02",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:10Z"
+    },
+    {
+      "ticker": "ADAG",
+      "kind": "news",
+      "field": "News 2w",
+      "summary": "Adagene announced that its CEO would join an Oct. 15 H.C. Wainwright virtual conference fireside chat.",
+      "url": "https://investor.adagene.com/news-releases/news-release-details/adagene-participate-hc-wainwright-4th-annual-immune-cell-engager",
+      "source_kind": "issuer",
+      "issuer_evidence": "The release identifies Adagene Inc. (Nasdaq: ADAG).",
+      "publication_evidence": "The issuer release is dated Oct. 14, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-14",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:10Z"
+    },
+    {
+      "ticker": "AGCO",
+      "kind": "news",
+      "field": "News Title",
+      "summary": "AGCO declared a regular quarterly dividend of $0.30 per common share, payable Dec. 15, 2026.",
+      "url": "https://investors.agcocorp.com/news-releases/news-release-details/agco-announces-quarterly-dividend-44",
+      "source_kind": "issuer",
+      "issuer_evidence": "The issuer release identifies AGCO (NYSE: AGCO).",
+      "publication_evidence": "The page and release text are dated Oct. 22, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-22",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:10Z"
+    },
+    {
+      "ticker": "ARTV",
+      "kind": "news",
+      "field": "News 3w",
+      "summary": "Artiva announced planned AlloNK data presentations at the American College of Rheumatology Convergence 2026.",
+      "url": "https://www.globenewswire.com/news-release/2026/10/02/3373834/0/en/artiva-biotherapeutics-announces-multiple-allonk-data-presentations-at-the-american-college-of-rheumatology-acr-convergence-2026.html",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "The release identifies Artiva Biotherapeutics, Inc. (Nasdaq: ARTV) as source.",
+      "publication_evidence": "GlobeNewswire page states Oct. 2, 2026, 09:05 ET.",
+      "publication_precision": "date",
+      "published_date": "2026-10-02",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:10Z"
+    },
+    {
+      "ticker": "ARTV",
+      "kind": "news",
+      "field": "News 4w",
+      "summary": "Artiva highlighted updated clinical and safety data for AlloNK presented at the International Symposium on Sjögren’s Disease.",
+      "url": "https://www.globenewswire.com/news-release/2026/10/01/3372771/0/en/artiva-biotherapeutics-highlights-updated-allonk-data-in-sj%C3%B6gren-disease-presented-at-the-17th-international-symposium-on-sj%C3%B6gren-s-disease-issjd-2026.html",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "The release identifies Artiva Biotherapeutics, Inc. (Nasdaq: ARTV) as source.",
+      "publication_evidence": "GlobeNewswire page states Oct. 1, 2026, 07:30 ET.",
+      "publication_precision": "date",
+      "published_date": "2026-10-01",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:10Z"
+    },
+    {
+      "ticker": "BANR",
+      "kind": "news",
+      "field": "News Title",
+      "summary": "Banner reported third-quarter net income of $47.7 million, or $1.36 per diluted share, and declared a quarterly dividend.",
+      "url": "https://www.sec.gov/Archives/edgar/data/946673/000094667326000196/banr-20261021.htm",
+      "source_kind": "sec",
+      "issuer_evidence": "SEC filing identifies Banner Corporation and trading symbol BANR.",
+      "publication_evidence": "Form 8-K says Banner issued the earnings release Oct. 21, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-21",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:10Z"
+    },
+    {
+      "ticker": "BILI",
+      "kind": "news",
+      "field": "News 4w",
+      "summary": "Bilibili scheduled an Oct. 28 extraordinary general meeting to consider approval of a Tencent share subscription and repurchase proposal.",
+      "url": "https://www.globenewswire.com/news-release/2026/09/25/3369003/0/en/bilibili-inc-to-hold-extraordinary-general-meeting-on-october-28-2026.html",
+      "source_kind": "issuer_wire",
+      "issuer_evidence": "The release identifies Bilibili Inc. (Nasdaq: BILI; HKEX: 9626).",
+      "publication_evidence": "GlobeNewswire publication line states Sep. 25, 2026, 06:20 ET.",
+      "publication_precision": "date",
+      "published_date": "2026-09-25",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:10Z"
+    },
+    {
+      "ticker": "BLBD",
+      "kind": "news",
+      "field": "News 3w",
+      "summary": "Blue Bird announced closing a $600 million senior secured credit facility, replacing its prior facilities and extending maturity to 2031.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1589526/000158952626000053/ex991-secondagreementtocre.htm",
+      "source_kind": "sec",
+      "issuer_evidence": "SEC exhibit identifies Blue Bird Corporation (Nasdaq: BLBD).",
+      "publication_evidence": "SEC exhibit release text is dated Oct. 6, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-06",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:10Z"
+    },
+    {
+      "ticker": "BUSE",
+      "kind": "news",
+      "field": "News 2w",
+      "summary": "First Busey declared a quarterly cash dividend of $0.26 per common share, payable Oct. 30, 2026.",
+      "url": "https://www.sec.gov/Archives/edgar/data/314489/000031448926000063/buse-20261013.htm",
+      "source_kind": "sec",
+      "issuer_evidence": "SEC filing identifies First Busey Corporation and symbol BUSE.",
+      "publication_evidence": "Form 8-K states the dividend was declared Oct. 13, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-13",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:10Z"
+    },
+    {
+      "ticker": "CBSH",
+      "kind": "news",
+      "field": "News Title",
+      "summary": "Commerce Bancshares reported third-quarter earnings of $1.08 per share and net income of $155 million.",
+      "url": "https://www.sec.gov/Archives/edgar/data/22356/000002235626000209/cbsh-20261020.htm",
+      "source_kind": "sec",
+      "issuer_evidence": "SEC filing identifies Commerce Bancshares, Inc. (Nasdaq: CBSH).",
+      "publication_evidence": "Form 8-K and attached release are dated Oct. 20, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-20",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:10Z"
+    },
+    {
+      "ticker": "CHH",
+      "kind": "news",
+      "field": "News 3w",
+      "summary": "Choice Hotels announced it would report third-quarter 2026 earnings on Nov. 2, 2026.",
+      "url": "https://media.choicehotels.com/press-releases",
+      "source_kind": "issuer",
+      "issuer_evidence": "Choice Hotels International official Media Center release listing.",
+      "publication_evidence": "Issuer media page lists the earnings announcement dated Oct. 7, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-07",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:10Z"
+    },
+    {
+      "ticker": "CHH",
+      "kind": "news",
+      "field": "News 4w",
+      "summary": "Choice Hotels announced that chief human resources officer Patrick Cimerola would retire at year-end 2026.",
+      "url": "https://media.choicehotels.com/2026-10-01-Choice-Hotels-International-Announces-Retirement-of-Chief-Human-Resources-Officer-Patrick-Cimerola",
+      "source_kind": "issuer",
+      "issuer_evidence": "Choice Hotels International official newsroom release.",
+      "publication_evidence": "Issuer title and release URL state Oct. 1, 2026.",
+      "publication_precision": "date",
+      "published_date": "2026-10-01",
+      "reviewed": true,
+      "reviewed_by": "Luna low worker source/date verification",
+      "checked_at_utc": "2026-10-26T09:08:10Z"
+    }
+  ],
+  "source_checks": [
+    {
+      "check_id": "b03-abeo-broad-1",
+      "ticker": "ABEO",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "Abeona Therapeutics news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn16search1",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News Title"
+    },
+    {
+      "check_id": "b03-acdc-broad-1",
+      "ticker": "ACDC",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "ProFrac Holding Corp news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn16search16",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News Title"
+    },
+    {
+      "check_id": "b03-adag-broad-1",
+      "ticker": "ADAG",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "Adagene Inc news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn16search0",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News 2w"
+    },
+    {
+      "check_id": "b03-agco-broad-1",
+      "ticker": "AGCO",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "AGCO Corporation news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn16search3",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News Title"
+    },
+    {
+      "check_id": "b03-allt-broad-1",
+      "ticker": "ALLT",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "Allot Ltd ALLT company news September 25 October 23 2026",
+      "individual": true,
+      "receipt_ref": "turn17search15",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News Title"
+    },
+    {
+      "check_id": "b03-alv-broad-1",
+      "ticker": "ALV",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "Autoliv ALV company news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn17search0",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News 2w"
+    },
+    {
+      "check_id": "b03-anro-broad-1",
+      "ticker": "ANRO",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "Alto Neuroscience ANRO news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn17search1",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News 2w"
+    },
+    {
+      "check_id": "b03-artv-broad-1",
+      "ticker": "ARTV",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "Artiva Biotherapeutics ARTV news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn17search2",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News Title"
+    },
+    {
+      "check_id": "b03-atlq-broad-1",
+      "ticker": "ATLQ",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "JAB Acquisition Corp I ATLQ news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn18search6",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News Title"
+    },
+    {
+      "check_id": "b03-avir-broad-1",
+      "ticker": "AVIR",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "Atea Pharmaceuticals AVIR news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn18search1",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News Title"
+    },
+    {
+      "check_id": "b03-banr-broad-1",
+      "ticker": "BANR",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "Banner Corporation BANR news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn18search11",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News Title"
+    },
+    {
+      "check_id": "b03-beam-broad-1",
+      "ticker": "BEAM",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "Beam Therapeutics BEAM news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn18search0",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News 3w"
+    },
+    {
+      "check_id": "b03-bili-broad-1",
+      "ticker": "BILI",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "Bilibili BILI company news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn19search2",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News Title"
+    },
+    {
+      "check_id": "b03-blbd-broad-1",
+      "ticker": "BLBD",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "Blue Bird BLBD news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn19search4",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News 2w"
+    },
+    {
+      "check_id": "b03-bow-broad-1",
+      "ticker": "BOW",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "Bowhead Specialty BOW news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn19search1",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News 3w"
+    },
+    {
+      "check_id": "b03-buse-broad-1",
+      "ticker": "BUSE",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "First Busey BUSE news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn19search0",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News 2w"
+    },
+    {
+      "check_id": "b03-camp-broad-1",
+      "ticker": "CAMP",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "CAMP4 Therapeutics CAMP news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn20search0",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News Title"
+    },
+    {
+      "check_id": "b03-cbsh-broad-1",
+      "ticker": "CBSH",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "Commerce Bancshares CBSH news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn20search18",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News Title"
+    },
+    {
+      "check_id": "b03-chh-broad-1",
+      "ticker": "CHH",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "Choice Hotels CHH news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn20search10",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News Title"
+    },
+    {
+      "check_id": "b03-clmt-broad-1",
+      "ticker": "CLMT",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "broad_web",
+      "status": "success",
+      "query": "Calumet CLMT news September October 2026",
+      "individual": true,
+      "receipt_ref": "turn20search3",
+      "checked_at_utc": "2026-10-26T09:03:01Z",
+      "findings": [],
+      "field": "News 3w"
+    },
+    {
+      "check_id": "b03-abeo-secondary-1",
+      "ticker": "ABEO",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Abeona Therapeutics October 2026 press release October 2 2026",
+      "individual": true,
+      "receipt_ref": "turn41search16",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-acdc-secondary-1",
+      "ticker": "ACDC",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "ProFrac Holding Corp ACDC September October 2026 press releases",
+      "individual": true,
+      "receipt_ref": "turn41search13",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-adag-secondary-1",
+      "ticker": "ADAG",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Adagene Inc news October 2026 September 2026",
+      "individual": true,
+      "receipt_ref": "turn41search10",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-agco-secondary-1",
+      "ticker": "AGCO",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "AGCO Corporation October 16 2026 news release",
+      "individual": true,
+      "receipt_ref": "turn41search3",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-allt-secondary-1",
+      "ticker": "ALLT",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Allot Ltd October 2026 press release October 14 September 2026",
+      "individual": true,
+      "receipt_ref": "turn45search8",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-alv-secondary-1",
+      "ticker": "ALV",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Autoliv October 2026 company news October 2026",
+      "individual": true,
+      "receipt_ref": "turn45search10",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-anro-secondary-1",
+      "ticker": "ANRO",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Alto Neuroscience September 2026 October 2026 news",
+      "individual": true,
+      "receipt_ref": "turn45search14",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-artv-secondary-1",
+      "ticker": "ARTV",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Artiva Biotherapeutics October 2026 September 2026 news",
+      "individual": true,
+      "receipt_ref": "turn45search19",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-atlq-secondary-1",
+      "ticker": "ATLQ",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "JAB Acquisition Corp I ATLQ October 2026 SEC news September 2026",
+      "individual": true,
+      "receipt_ref": "turn47search8",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-avir-secondary-1",
+      "ticker": "AVIR",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Atea Pharmaceuticals AVIR October 2026 September news",
+      "individual": true,
+      "receipt_ref": "turn47search5",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-banr-secondary-1",
+      "ticker": "BANR",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Banner Corporation BANR October 2026 September news release",
+      "individual": true,
+      "receipt_ref": "turn47search6",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-beam-secondary-1",
+      "ticker": "BEAM",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Beam Therapeutics BEAM October 2026 news October 2026",
+      "individual": true,
+      "receipt_ref": "turn47search15",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-bili-secondary-1",
+      "ticker": "BILI",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Bilibili September 25 October 23 2026 official announcements",
+      "individual": true,
+      "receipt_ref": "turn51search0",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-blbd-secondary-1",
+      "ticker": "BLBD",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Blue Bird Corporation October 2026 news release",
+      "individual": true,
+      "receipt_ref": "turn51search1",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-bow-secondary-1",
+      "ticker": "BOW",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Bowhead Specialty September October 2026 news release",
+      "individual": true,
+      "receipt_ref": "turn51search6",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-buse-secondary-1",
+      "ticker": "BUSE",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "First Busey September October 2026 official news",
+      "individual": true,
+      "receipt_ref": "turn51search15",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-camp-secondary-1",
+      "ticker": "CAMP",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "CAMP4 Therapeutics Chardan October 20 2026 participate",
+      "individual": true,
+      "receipt_ref": "turn95search2",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-cbsh-secondary-1",
+      "ticker": "CBSH",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Commerce Bancshares October 2026 September 2026 press release",
+      "individual": true,
+      "receipt_ref": "turn57search9",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-chh-secondary-1",
+      "ticker": "CHH",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Choice Hotels October 2026 September 2026 news release",
+      "individual": true,
+      "receipt_ref": "turn57search22",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-clmt-secondary-1",
+      "ticker": "CLMT",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Calumet September 2026 October 2026 press release",
+      "individual": true,
+      "receipt_ref": "turn20search4",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-abeo-open-main",
+      "ticker": "ABEO",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investors.abeonatherapeutics.com/news-events/press-releases/detail/357/abeona-therapeutics-announces-new-employee-inducement-grants-under-nasdaq-listing-rule-5635c4",
+      "receipt_ref": "turn79view0",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://investors.abeonatherapeutics.com/news-events/press-releases/detail/357/abeona-therapeutics-announces-new-employee-inducement-grants-under-nasdaq-listing-rule-5635c4",
+          "publication_precision": "date",
+          "published_date": "2026-10-02",
+          "eligibility": "in_window",
+          "note": "Abeona announced inducement equity grants to two new employees.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-acdc-open-main",
+      "ticker": "ACDC",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://ir.pfholdingscorp.com/news-events/press-releases",
+      "receipt_ref": "turn105view3",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://ir.pfholdingscorp.com/news-events/press-releases",
+          "publication_precision": "date",
+          "published_date": "2026-08-06",
+          "eligibility": "outside_window",
+          "note": "Issuer release list shows Q2 results as latest release; this date precedes the 28-day window.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-adag-open-main",
+      "ticker": "ADAG",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investor.adagene.com/news-releases/news-release-details/adagene-participate-hc-wainwright-4th-annual-immune-cell-engager",
+      "receipt_ref": "turn105view5",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://investor.adagene.com/news-releases/news-release-details/adagene-participate-hc-wainwright-4th-annual-immune-cell-engager",
+          "publication_precision": "date",
+          "published_date": "2026-10-14",
+          "eligibility": "in_window",
+          "note": "Adagene announced conference participation.",
+          "relevance": "relevant"
+        },
+        {
+          "url": "https://investor.adagene.com/news-releases/news-release-details/adagene-participate-hc-wainwright-4th-annual-immune-cell-engager",
+          "publication_precision": "date",
+          "published_date": "2026-09-22",
+          "eligibility": "outside_window",
+          "note": "ADG138 NMPA clearance release appears on the issuer release list, before the window.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-agco-open-main",
+      "ticker": "AGCO",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investors.agcocorp.com/news-releases/news-release-details/agco-announces-quarterly-dividend-44",
+      "receipt_ref": "turn79view1",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://investors.agcocorp.com/news-releases/news-release-details/agco-announces-quarterly-dividend-44",
+          "publication_precision": "date",
+          "published_date": "2026-10-22",
+          "eligibility": "in_window",
+          "note": "AGCO declared a quarterly dividend of $0.30 per common share.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-allt-open-main",
+      "ticker": "ALLT",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investors.allot.com/investor-relations",
+      "receipt_ref": "turn105view6",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://investors.allot.com/investor-relations",
+          "publication_precision": "date",
+          "published_date": "2026-08-18",
+          "eligibility": "outside_window",
+          "note": "Latest issuer press release listed is dated Aug. 18, before the window.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-alv-open-main",
+      "ticker": "ALV",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://www.autoliv.com/press/financial-report-july-september-2026-2491834",
+      "receipt_ref": "turn92view1",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://www.autoliv.com/press/financial-report-july-september-2026-2491834",
+          "publication_precision": "date",
+          "published_date": "2026-10-23",
+          "eligibility": "in_window",
+          "note": "Autoliv published its Q3 2026 financial report.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-anro-open-main",
+      "ticker": "ANRO",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "wire",
+      "status": "success",
+      "url": "https://www.nasdaq.com/press-release/alto-neuroscience-announces-participation-upcoming-investor-conferences-2026-09-09",
+      "receipt_ref": "turn75view4",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://www.nasdaq.com/press-release/alto-neuroscience-announces-participation-upcoming-investor-conferences-2026-09-09",
+          "publication_precision": "date",
+          "published_date": "2026-09-09",
+          "eligibility": "outside_window",
+          "note": "Conference participation announcement dated Sep. 9, before the window.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-artv-open-main",
+      "ticker": "ARTV",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "wire",
+      "status": "success",
+      "url": "https://www.globenewswire.com/news-release/2026/10/02/3373834/0/en/artiva-biotherapeutics-announces-multiple-allonk-data-presentations-at-the-american-college-of-rheumatology-acr-convergence-2026.html",
+      "receipt_ref": "turn92view2",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/10/02/3373834/0/en/artiva-biotherapeutics-announces-multiple-allonk-data-presentations-at-the-american-college-of-rheumatology-acr-convergence-2026.html",
+          "publication_precision": "date",
+          "published_date": "2026-10-02",
+          "eligibility": "in_window",
+          "note": "Artiva announced multiple AlloNK data presentations at ACR Convergence.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-atlq-open-main",
+      "ticker": "ATLQ",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "sec",
+      "status": "success",
+      "url": "https://www.sec.gov/Archives/edgar/data/2128739/000121390026098424/ea0304590-pre14a_jabacq1.htm",
+      "receipt_ref": "turn66view8",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2128739/000121390026098424/ea0304590-pre14a_jabacq1.htm",
+          "publication_precision": "date",
+          "published_date": "2026-09-10",
+          "eligibility": "unresolved",
+          "note": "SEC proxy references an Oct. 30 extraordinary meeting; filing publication date is not established from opened lines.",
+          "relevance": "potential"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-avir-open-main",
+      "ticker": "AVIR",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://ir.ateapharma.com/news-and-events/news-releases",
+      "receipt_ref": "turn92view9",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://ir.ateapharma.com/news-and-events/news-releases",
+          "publication_precision": "date",
+          "published_date": "2026-09-08",
+          "eligibility": "outside_window",
+          "note": "Latest release shown is a conference participation notice dated Sep. 8, before the window.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-banr-open-main",
+      "ticker": "BANR",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "sec",
+      "status": "success",
+      "url": "https://www.sec.gov/Archives/edgar/data/946673/000094667326000196/banr-20261021.htm",
+      "receipt_ref": "turn66view9",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/946673/000094667326000196/banr-20261021.htm",
+          "publication_precision": "date",
+          "published_date": "2026-10-21",
+          "eligibility": "in_window",
+          "note": "Banner issued Q3 earnings release and declared a quarterly dividend.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-beam-open-main",
+      "ticker": "BEAM",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investors.beamtx.com/press-releases",
+      "receipt_ref": "turn92view13",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://investors.beamtx.com/press-releases",
+          "publication_precision": "date",
+          "published_date": "2026-07-23",
+          "eligibility": "outside_window",
+          "note": "Dated press release list entries precede the 28-day window.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-bili-open-main",
+      "ticker": "BILI",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer_wire",
+      "status": "success",
+      "url": "https://www.globenewswire.com/news-release/2026/09/25/3369003/0/en/bilibili-inc-to-hold-extraordinary-general-meeting-on-october-28-2026.html",
+      "receipt_ref": "turn92view0",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/09/25/3369003/0/en/bilibili-inc-to-hold-extraordinary-general-meeting-on-october-28-2026.html",
+          "publication_precision": "date",
+          "published_date": "2026-09-25",
+          "eligibility": "in_window",
+          "note": "Bilibili announced an extraordinary meeting to consider Tencent share repurchase proposals.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-blbd-open-main",
+      "ticker": "BLBD",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "sec",
+      "status": "success",
+      "url": "https://www.sec.gov/Archives/edgar/data/1589526/000158952626000053/ex991-secondagreementtocre.htm",
+      "receipt_ref": "turn92view3",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1589526/000158952626000053/ex991-secondagreementtocre.htm",
+          "publication_precision": "date",
+          "published_date": "2026-10-06",
+          "eligibility": "in_window",
+          "note": "Blue Bird announced a new $600 million senior secured credit facility.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-bow-open-main",
+      "ticker": "BOW",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://ir.bowheadspecialty.com/news-events/press-releases",
+      "receipt_ref": "turn92view12",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://ir.bowheadspecialty.com/news-events/press-releases",
+          "publication_precision": "date",
+          "published_date": "2026-10-13",
+          "eligibility": "outside_window",
+          "note": "Issuer release list shows next earnings announcement dated Oct. 13; other displayed 2026 releases are Aug. 3 or earlier.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-buse-open-main",
+      "ticker": "BUSE",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "sec",
+      "status": "success",
+      "url": "https://www.sec.gov/Archives/edgar/data/314489/000031448926000063/buse-20261013.htm",
+      "receipt_ref": "turn66view14",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/314489/000031448926000063/buse-20261013.htm",
+          "publication_precision": "date",
+          "published_date": "2026-10-13",
+          "eligibility": "in_window",
+          "note": "First Busey declared a $0.26 quarterly common dividend.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-camp-open-main",
+      "ticker": "CAMP",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investors.camp4tx.com/news-events/news-releases",
+      "receipt_ref": "turn92view5",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://investors.camp4tx.com/news-events/news-releases",
+          "publication_precision": "date",
+          "published_date": "2026-09-10",
+          "eligibility": "outside_window",
+          "note": "Latest release index entries shown are Sep. 10, Sep. 8 and Sep. 1, all before the window.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-cbsh-open-main",
+      "ticker": "CBSH",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "sec",
+      "status": "success",
+      "url": "https://www.sec.gov/Archives/edgar/data/22356/000002235626000209/cbsh-20261020.htm",
+      "receipt_ref": "turn66view16",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/22356/000002235626000209/cbsh-20261020.htm",
+          "publication_precision": "date",
+          "published_date": "2026-10-20",
+          "eligibility": "in_window",
+          "note": "Commerce Bancshares issued Q3 earnings release.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-chh-open-main",
+      "ticker": "CHH",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://media.choicehotels.com/2026-10-05-Choice-Hotels-International-Opens-600th-Extended-Stay-Property,-Reinforcing-Its-Segment-Leadership",
+      "receipt_ref": "turn79view2",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://media.choicehotels.com/2026-10-05-Choice-Hotels-International-Opens-600th-Extended-Stay-Property,-Reinforcing-Its-Segment-Leadership",
+          "publication_precision": "date",
+          "published_date": "2026-10-05",
+          "eligibility": "in_window",
+          "note": "Choice Hotels announced the opening of its 600th extended-stay property.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-clmt-open-main",
+      "ticker": "CLMT",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://calumet.investorroom.com/News-Releases",
+      "receipt_ref": "turn66view18",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://calumet.investorroom.com/News-Releases",
+          "publication_precision": "date",
+          "published_date": "2026-10-15",
+          "eligibility": "in_window",
+          "note": "Senior notes redemption notice dated Oct. 15; falls in News 2w, which is not assigned for this row.",
+          "relevance": "relevant"
+        },
+        {
+          "url": "https://calumet.investorroom.com/News-Releases",
+          "publication_precision": "date",
+          "published_date": "2026-10-06",
+          "eligibility": "in_window",
+          "note": "Q3 earnings date notice dated Oct. 6; falls in News 3w, assigned for this row, but the event is a scheduled earnings date and not a news fact?",
+          "relevance": "relevant"
+        },
+        {
+          "url": "https://calumet.investorroom.com/News-Releases",
+          "publication_precision": "date",
+          "published_date": "2026-09-17",
+          "eligibility": "outside_window",
+          "note": "Conference attendance release dated Sep. 17, before the window.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-artv-open-extra-3",
+      "ticker": "ARTV",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer_wire",
+      "status": "success",
+      "url": "https://www.globenewswire.com/news-release/2026/10/01/3372771/0/en/artiva-biotherapeutics-highlights-updated-allonk-data-in-sj%C3%B6gren-disease-presented-at-the-17th-international-symposium-on-sj%C3%B6gren-s-disease-issjd-2026.html",
+      "receipt_ref": "turn105view0",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/10/01/3372771/0/en/artiva-biotherapeutics-highlights-updated-allonk-data-in-sj%C3%B6gren-disease-presented-at-the-17th-international-symposium-on-sj%C3%B6gren-s-disease-issjd-2026.html",
+          "publication_precision": "date",
+          "published_date": "2026-10-01",
+          "eligibility": "in_window",
+          "note": "Artiva highlighted updated AlloNK data presented at an Sjögren disease symposium.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-chh-open-extra-3",
+      "ticker": "CHH",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://media.choicehotels.com/2026-10-01-Choice-Hotels-International-Announces-Retirement-of-Chief-Human-Resources-Officer-Patrick-Cimerola",
+      "receipt_ref": "turn79view3",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://media.choicehotels.com/2026-10-01-Choice-Hotels-International-Announces-Retirement-of-Chief-Human-Resources-Officer-Patrick-Cimerola",
+          "publication_precision": "date",
+          "published_date": "2026-10-01",
+          "eligibility": "in_window",
+          "note": "Choice Hotels announced the CHRO retirement.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-chh-open-extra-4",
+      "ticker": "CHH",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://media.choicehotels.com/2026-10-01-Choice-Privileges-R-Introduces-Points-Sharing,-Making-It-Easier-for-Members-to-Travel-Together",
+      "receipt_ref": "turn79view4",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": [
+        {
+          "url": "https://media.choicehotels.com/2026-10-01-Choice-Privileges-R-Introduces-Points-Sharing,-Making-It-Easier-for-Members-to-Travel-Together",
+          "publication_precision": "date",
+          "published_date": "2026-10-01",
+          "eligibility": "in_window",
+          "note": "Choice Privileges introduced points sharing.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-camp-open-extra-3",
+      "ticker": "CAMP",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "error",
+      "url": "https://investors.camp4tx.com/news-releases/news-release-details/camp4-participate-chardans-10th-annual-healthcare-conference",
+      "receipt_ref": "turn105view1",
+      "checked_at_utc": "2026-10-26T09:08:00Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-abeo-secondary-1",
+      "ticker": "ABEO",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Abeona Therapeutics October 2026 press release October 2 2026",
+      "individual": true,
+      "receipt_ref": "turn41search16",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-acdc-secondary-1",
+      "ticker": "ACDC",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "ProFrac Holding Corp ACDC September October 2026 press releases",
+      "individual": true,
+      "receipt_ref": "turn41search13",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-adag-secondary-1",
+      "ticker": "ADAG",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Adagene Inc news October 2026 September 2026",
+      "individual": true,
+      "receipt_ref": "turn41search10",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-agco-secondary-1",
+      "ticker": "AGCO",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "AGCO Corporation October 16 2026 news release",
+      "individual": true,
+      "receipt_ref": "turn41search3",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-allt-secondary-1",
+      "ticker": "ALLT",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Allot Ltd October 2026 press release October 14 September 2026",
+      "individual": true,
+      "receipt_ref": "turn45search8",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-alv-secondary-1",
+      "ticker": "ALV",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Autoliv October 2026 company news October 2026",
+      "individual": true,
+      "receipt_ref": "turn45search10",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-anro-secondary-1",
+      "ticker": "ANRO",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Alto Neuroscience September 2026 October 2026 news",
+      "individual": true,
+      "receipt_ref": "turn45search14",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-artv-secondary-1",
+      "ticker": "ARTV",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Artiva Biotherapeutics October 2026 September 2026 news",
+      "individual": true,
+      "receipt_ref": "turn45search19",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-atlq-secondary-1",
+      "ticker": "ATLQ",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "JAB Acquisition Corp I ATLQ October 2026 SEC news September 2026",
+      "individual": true,
+      "receipt_ref": "turn47search8",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-avir-secondary-1",
+      "ticker": "AVIR",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Atea Pharmaceuticals AVIR October 2026 September news",
+      "individual": true,
+      "receipt_ref": "turn47search5",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-banr-secondary-1",
+      "ticker": "BANR",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Banner Corporation BANR October 2026 September news release",
+      "individual": true,
+      "receipt_ref": "turn47search6",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-beam-secondary-1",
+      "ticker": "BEAM",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Beam Therapeutics BEAM October 2026 news October 2026",
+      "individual": true,
+      "receipt_ref": "turn47search15",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-bili-secondary-1",
+      "ticker": "BILI",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Bilibili September 25 October 23 2026 official announcements",
+      "individual": true,
+      "receipt_ref": "turn51search0",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-blbd-secondary-1",
+      "ticker": "BLBD",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Blue Bird Corporation October 2026 news release",
+      "individual": true,
+      "receipt_ref": "turn51search1",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-bow-secondary-1",
+      "ticker": "BOW",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Bowhead Specialty September October 2026 news release",
+      "individual": true,
+      "receipt_ref": "turn51search6",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-buse-secondary-1",
+      "ticker": "BUSE",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "First Busey September October 2026 official news",
+      "individual": true,
+      "receipt_ref": "turn51search15",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-camp-secondary-1",
+      "ticker": "CAMP",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "CAMP4 Therapeutics Chardan October 20 2026 participate",
+      "individual": true,
+      "receipt_ref": "turn95search2",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-cbsh-secondary-1",
+      "ticker": "CBSH",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Commerce Bancshares October 2026 September 2026 press release",
+      "individual": true,
+      "receipt_ref": "turn57search9",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-chh-secondary-1",
+      "ticker": "CHH",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Choice Hotels October 2026 September 2026 news release",
+      "individual": true,
+      "receipt_ref": "turn57search22",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-clmt-secondary-1",
+      "ticker": "CLMT",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "search",
+      "route": "secondary_web",
+      "status": "success",
+      "query": "Calumet September 2026 October 2026 press release",
+      "individual": true,
+      "receipt_ref": "turn20search4",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    },
+    {
+      "check_id": "b03-abeo-open-main",
+      "ticker": "ABEO",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investors.abeonatherapeutics.com/news-events/press-releases/detail/357/abeona-therapeutics-announces-new-employee-inducement-grants-under-nasdaq-listing-rule-5635c4",
+      "receipt_ref": "turn79view0",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://investors.abeonatherapeutics.com/news-events/press-releases/detail/357/abeona-therapeutics-announces-new-employee-inducement-grants-under-nasdaq-listing-rule-5635c4",
+          "publication_precision": "date",
+          "published_date": "2026-10-02",
+          "eligibility": "in_window",
+          "note": "Abeona announced inducement equity grants to two new employees.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-acdc-open-main",
+      "ticker": "ACDC",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://ir.pfholdingscorp.com/news-events/press-releases",
+      "receipt_ref": "turn105view3",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://ir.pfholdingscorp.com/news-events/press-releases",
+          "publication_precision": "date",
+          "published_date": "2026-08-06",
+          "eligibility": "outside_window",
+          "note": "Issuer release list shows Q2 results as latest release; this date precedes the 28-day window.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-adag-open-main",
+      "ticker": "ADAG",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investor.adagene.com/news-releases/news-release-details/adagene-participate-hc-wainwright-4th-annual-immune-cell-engager",
+      "receipt_ref": "turn105view5",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://investor.adagene.com/news-releases/news-release-details/adagene-participate-hc-wainwright-4th-annual-immune-cell-engager",
+          "publication_precision": "date",
+          "published_date": "2026-10-14",
+          "eligibility": "in_window",
+          "note": "Adagene announced conference participation.",
+          "relevance": "relevant"
+        },
+        {
+          "url": "https://investor.adagene.com/news-releases/news-release-details/adagene-participate-hc-wainwright-4th-annual-immune-cell-engager",
+          "publication_precision": "date",
+          "published_date": "2026-09-22",
+          "eligibility": "outside_window",
+          "note": "ADG138 NMPA clearance release appears on the issuer release list, before the window.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-agco-open-main",
+      "ticker": "AGCO",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investors.agcocorp.com/news-releases/news-release-details/agco-announces-quarterly-dividend-44",
+      "receipt_ref": "turn79view1",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://investors.agcocorp.com/news-releases/news-release-details/agco-announces-quarterly-dividend-44",
+          "publication_precision": "date",
+          "published_date": "2026-10-22",
+          "eligibility": "in_window",
+          "note": "AGCO declared a quarterly dividend of $0.30 per common share.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-allt-open-main",
+      "ticker": "ALLT",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investors.allot.com/investor-relations",
+      "receipt_ref": "turn105view6",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://investors.allot.com/investor-relations",
+          "publication_precision": "date",
+          "published_date": "2026-08-18",
+          "eligibility": "outside_window",
+          "note": "Latest issuer press release listed is dated Aug. 18, before the window.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-alv-open-main",
+      "ticker": "ALV",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://www.autoliv.com/press/financial-report-july-september-2026-2491834",
+      "receipt_ref": "turn92view1",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://www.autoliv.com/press/financial-report-july-september-2026-2491834",
+          "publication_precision": "date",
+          "published_date": "2026-10-23",
+          "eligibility": "in_window",
+          "note": "Autoliv published its Q3 2026 financial report.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-anro-open-main",
+      "ticker": "ANRO",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "wire",
+      "status": "success",
+      "url": "https://www.nasdaq.com/press-release/alto-neuroscience-announces-participation-upcoming-investor-conferences-2026-09-09",
+      "receipt_ref": "turn75view4",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://www.nasdaq.com/press-release/alto-neuroscience-announces-participation-upcoming-investor-conferences-2026-09-09",
+          "publication_precision": "date",
+          "published_date": "2026-09-09",
+          "eligibility": "outside_window",
+          "note": "Conference participation announcement dated Sep. 9, before the window.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-artv-open-main",
+      "ticker": "ARTV",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "wire",
+      "status": "success",
+      "url": "https://www.globenewswire.com/news-release/2026/10/02/3373834/0/en/artiva-biotherapeutics-announces-multiple-allonk-data-presentations-at-the-american-college-of-rheumatology-acr-convergence-2026.html",
+      "receipt_ref": "turn92view2",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/10/02/3373834/0/en/artiva-biotherapeutics-announces-multiple-allonk-data-presentations-at-the-american-college-of-rheumatology-acr-convergence-2026.html",
+          "publication_precision": "date",
+          "published_date": "2026-10-02",
+          "eligibility": "in_window",
+          "note": "Artiva announced multiple AlloNK data presentations at ACR Convergence.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-atlq-open-main",
+      "ticker": "ATLQ",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "sec",
+      "status": "success",
+      "url": "https://www.sec.gov/Archives/edgar/data/2128739/000121390026098424/ea0304590-pre14a_jabacq1.htm",
+      "receipt_ref": "turn66view8",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2128739/000121390026098424/ea0304590-pre14a_jabacq1.htm",
+          "publication_precision": "date",
+          "published_date": "2026-09-10",
+          "eligibility": "unresolved",
+          "note": "SEC proxy references an Oct. 30 extraordinary meeting; filing publication date is not established from opened lines.",
+          "relevance": "potential"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-avir-open-main",
+      "ticker": "AVIR",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://ir.ateapharma.com/news-and-events/news-releases",
+      "receipt_ref": "turn92view9",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://ir.ateapharma.com/news-and-events/news-releases",
+          "publication_precision": "date",
+          "published_date": "2026-09-08",
+          "eligibility": "outside_window",
+          "note": "Latest release shown is a conference participation notice dated Sep. 8, before the window.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-banr-open-main",
+      "ticker": "BANR",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "sec",
+      "status": "success",
+      "url": "https://www.sec.gov/Archives/edgar/data/946673/000094667326000196/banr-20261021.htm",
+      "receipt_ref": "turn66view9",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/946673/000094667326000196/banr-20261021.htm",
+          "publication_precision": "date",
+          "published_date": "2026-10-21",
+          "eligibility": "in_window",
+          "note": "Banner issued Q3 earnings release and declared a quarterly dividend.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-beam-open-main",
+      "ticker": "BEAM",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investors.beamtx.com/press-releases",
+      "receipt_ref": "turn92view13",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://investors.beamtx.com/press-releases",
+          "publication_precision": "date",
+          "published_date": "2026-07-23",
+          "eligibility": "outside_window",
+          "note": "Dated press release list entries precede the 28-day window.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-bili-open-main",
+      "ticker": "BILI",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer_wire",
+      "status": "success",
+      "url": "https://www.globenewswire.com/news-release/2026/09/25/3369003/0/en/bilibili-inc-to-hold-extraordinary-general-meeting-on-october-28-2026.html",
+      "receipt_ref": "turn92view0",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/09/25/3369003/0/en/bilibili-inc-to-hold-extraordinary-general-meeting-on-october-28-2026.html",
+          "publication_precision": "date",
+          "published_date": "2026-09-25",
+          "eligibility": "in_window",
+          "note": "Bilibili announced an extraordinary meeting to consider Tencent share repurchase proposals.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-blbd-open-main",
+      "ticker": "BLBD",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "sec",
+      "status": "success",
+      "url": "https://www.sec.gov/Archives/edgar/data/1589526/000158952626000053/ex991-secondagreementtocre.htm",
+      "receipt_ref": "turn92view3",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1589526/000158952626000053/ex991-secondagreementtocre.htm",
+          "publication_precision": "date",
+          "published_date": "2026-10-06",
+          "eligibility": "in_window",
+          "note": "Blue Bird announced a new $600 million senior secured credit facility.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-bow-open-main",
+      "ticker": "BOW",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://ir.bowheadspecialty.com/news-events/press-releases",
+      "receipt_ref": "turn92view12",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://ir.bowheadspecialty.com/news-events/press-releases",
+          "publication_precision": "date",
+          "published_date": "2026-10-13",
+          "eligibility": "outside_window",
+          "note": "Issuer release list shows next earnings announcement dated Oct. 13; other displayed 2026 releases are Aug. 3 or earlier.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-buse-open-main",
+      "ticker": "BUSE",
+      "field": "News 2w",
+      "fields": [
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "sec",
+      "status": "success",
+      "url": "https://www.sec.gov/Archives/edgar/data/314489/000031448926000063/buse-20261013.htm",
+      "receipt_ref": "turn66view14",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/314489/000031448926000063/buse-20261013.htm",
+          "publication_precision": "date",
+          "published_date": "2026-10-13",
+          "eligibility": "in_window",
+          "note": "First Busey declared a $0.26 quarterly common dividend.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-camp-open-main",
+      "ticker": "CAMP",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://investors.camp4tx.com/news-events/news-releases",
+      "receipt_ref": "turn92view5",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://investors.camp4tx.com/news-events/news-releases",
+          "publication_precision": "date",
+          "published_date": "2026-09-10",
+          "eligibility": "outside_window",
+          "note": "Latest release index entries shown are Sep. 10, Sep. 8 and Sep. 1, all before the window.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-cbsh-open-main",
+      "ticker": "CBSH",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "sec",
+      "status": "success",
+      "url": "https://www.sec.gov/Archives/edgar/data/22356/000002235626000209/cbsh-20261020.htm",
+      "receipt_ref": "turn66view16",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/22356/000002235626000209/cbsh-20261020.htm",
+          "publication_precision": "date",
+          "published_date": "2026-10-20",
+          "eligibility": "in_window",
+          "note": "Commerce Bancshares issued Q3 earnings release.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-chh-open-main",
+      "ticker": "CHH",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://media.choicehotels.com/2026-10-05-Choice-Hotels-International-Opens-600th-Extended-Stay-Property,-Reinforcing-Its-Segment-Leadership",
+      "receipt_ref": "turn79view2",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://media.choicehotels.com/2026-10-05-Choice-Hotels-International-Opens-600th-Extended-Stay-Property,-Reinforcing-Its-Segment-Leadership",
+          "publication_precision": "date",
+          "published_date": "2026-10-05",
+          "eligibility": "in_window",
+          "note": "Choice Hotels announced the opening of its 600th extended-stay property.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-clmt-open-main",
+      "ticker": "CLMT",
+      "field": "News 3w",
+      "fields": [
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://calumet.investorroom.com/News-Releases",
+      "receipt_ref": "turn66view18",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://calumet.investorroom.com/News-Releases",
+          "publication_precision": "date",
+          "published_date": "2026-10-15",
+          "eligibility": "in_window",
+          "note": "Senior notes redemption notice dated Oct. 15; falls in News 2w, which is not assigned for this row.",
+          "relevance": "relevant"
+        },
+        {
+          "url": "https://calumet.investorroom.com/News-Releases",
+          "publication_precision": "date",
+          "published_date": "2026-10-06",
+          "eligibility": "in_window",
+          "note": "Q3 earnings date notice dated Oct. 6; falls in News 3w, assigned for this row, but the event is a scheduled earnings date and not a news fact?",
+          "relevance": "relevant"
+        },
+        {
+          "url": "https://calumet.investorroom.com/News-Releases",
+          "publication_precision": "date",
+          "published_date": "2026-09-17",
+          "eligibility": "outside_window",
+          "note": "Conference attendance release dated Sep. 17, before the window.",
+          "relevance": "irrelevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-artv-open-extra-6",
+      "ticker": "ARTV",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer_wire",
+      "status": "success",
+      "url": "https://www.globenewswire.com/news-release/2026/10/01/3372771/0/en/artiva-biotherapeutics-highlights-updated-allonk-data-in-sj%C3%B6gren-disease-presented-at-the-17th-international-symposium-on-sj%C3%B6gren-s-disease-issjd-2026.html",
+      "receipt_ref": "turn105view0",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/10/01/3372771/0/en/artiva-biotherapeutics-highlights-updated-allonk-data-in-sj%C3%B6gren-disease-presented-at-the-17th-international-symposium-on-sj%C3%B6gren-s-disease-issjd-2026.html",
+          "publication_precision": "date",
+          "published_date": "2026-10-01",
+          "eligibility": "in_window",
+          "note": "Artiva highlighted updated AlloNK data presented at an Sjögren disease symposium.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-chh-open-extra-7",
+      "ticker": "CHH",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://media.choicehotels.com/2026-10-01-Choice-Hotels-International-Announces-Retirement-of-Chief-Human-Resources-Officer-Patrick-Cimerola",
+      "receipt_ref": "turn79view3",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://media.choicehotels.com/2026-10-01-Choice-Hotels-International-Announces-Retirement-of-Chief-Human-Resources-Officer-Patrick-Cimerola",
+          "publication_precision": "date",
+          "published_date": "2026-10-01",
+          "eligibility": "in_window",
+          "note": "Choice Hotels announced the CHRO retirement.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-chh-open-extra-8",
+      "ticker": "CHH",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "success",
+      "url": "https://media.choicehotels.com/2026-10-01-Choice-Privileges-R-Introduces-Points-Sharing,-Making-It-Easier-for-Members-to-Travel-Together",
+      "receipt_ref": "turn79view4",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": [
+        {
+          "url": "https://media.choicehotels.com/2026-10-01-Choice-Privileges-R-Introduces-Points-Sharing,-Making-It-Easier-for-Members-to-Travel-Together",
+          "publication_precision": "date",
+          "published_date": "2026-10-01",
+          "eligibility": "in_window",
+          "note": "Choice Privileges introduced points sharing.",
+          "relevance": "relevant"
+        }
+      ]
+    },
+    {
+      "check_id": "b03-camp-open-extra-6",
+      "ticker": "CAMP",
+      "field": "News Title",
+      "fields": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w"
+      ],
+      "tool_name": "web_search",
+      "action": "open",
+      "route": "issuer",
+      "status": "error",
+      "url": "https://investors.camp4tx.com/news-releases/news-release-details/camp4-participate-chardans-10th-annual-healthcare-conference",
+      "receipt_ref": "turn105view1",
+      "checked_at_utc": "2026-10-26T09:08:10Z",
+      "findings": []
+    }
+  ],
+  "plugin_checks": [],
+  "checked_at_utc": "2026-10-26T09:08:10Z"
+}
