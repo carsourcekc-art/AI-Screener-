@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Execute one authorized full 500-ticker combined screener test; source collection started; schedules remain off.",
+  "current_task": "Start one separate new full 500-ticker run; preserve suspended run40263970762 without resuming it.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -22,14 +22,11 @@
     "T5_deadline_test_expectations": "2bdc6b6bba70cb8982916e72077f7dd6c0f3bdff"
   },
   "latest_output": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002/screener_chatgpt_reviewed.csv",
-  "running_job": {
-    "run_id": "40263970762",
-    "phase": "SOURCE_IN_PROGRESS"
-  },
-  "last_real_progress_utc": "2026-10-26T03:25:54.706Z",
+  "running_job": null,
+  "last_real_progress_utc": "2026-10-26T06:44:35.583Z",
   "blocked": [],
-  "next_command": "Wait for the one source job; fetch final committed source snapshot and queue, then run Luna research, summaries, verified publication and CSV delivery.",
-  "status": "SOURCE_IN_PROGRESS",
+  "next_command": "Submit one unique authorized source request; observe resulting source run ID. Keep schedules off.",
+  "status": "NEW_RUN_AUTHORIZED",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -244,7 +241,7 @@
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-10-21T10:02:06Z",
+  "updated_utc": "2026-10-26T06:44:35.583Z",
   "latest_test_output": {
     "run_id": "38701607876",
     "rows": 22,
@@ -584,25 +581,7 @@
     "procedure": "docs/FULL_RUN_PROCEDURE.md",
     "source_workflow": ".github/workflows/research-screener.yml",
     "completion_workflow": ".github/workflows/complete-research-run.yml",
-    "active_run": {
-      "run_id": "40263970762",
-      "phase": "SOURCE_IN_PROGRESS",
-      "status": "SOURCE_IN_PROGRESS",
-      "complete": false,
-      "target": 500,
-      "request_id": "full-test-20261026T031928Z",
-      "launcher_run_id": "40263956569",
-      "source_run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/40263970762",
-      "source_directory": null,
-      "source_request_commit": "d10394d042148f7fb6cdd04897d79c4222f449c3",
-      "code_commit": "3eccebdbff3d4b43ec3c1177195a76f9c591524b",
-      "user_hold": null,
-      "daily_schedule": "off",
-      "coordinator": "gpt-6.1-sol",
-      "research_worker_model": "gpt-6-luna low",
-      "last_observed_utc": "2026-10-26T03:25:54.706Z",
-      "next_action": "Wait for the one source job; fetch final committed source snapshot and queue, then run Luna research, summaries, verified publication and CSV delivery."
-    },
+    "active_run": null,
     "latest_combined_output": {
       "run_id": "39392576802",
       "path": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002",
@@ -665,25 +644,7 @@
     "parallel_procedure": "docs/PARALLEL_RESEARCH_PROCEDURE.md",
     "parallel_system_repair": "docs/diagnostics/PARALLEL_SYSTEM_REPAIR_2026-10-20.json"
   },
-  "active_run": {
-    "run_id": "40263970762",
-    "phase": "SOURCE_IN_PROGRESS",
-    "status": "SOURCE_IN_PROGRESS",
-    "complete": false,
-    "target": 500,
-    "request_id": "full-test-20261026T031928Z",
-    "launcher_run_id": "40263956569",
-    "source_run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/40263970762",
-    "source_directory": null,
-    "source_request_commit": "d10394d042148f7fb6cdd04897d79c4222f449c3",
-    "code_commit": "3eccebdbff3d4b43ec3c1177195a76f9c591524b",
-    "user_hold": null,
-    "daily_schedule": "off",
-    "coordinator": "gpt-6.1-sol",
-    "research_worker_model": "gpt-6-luna low",
-    "last_observed_utc": "2026-10-26T03:25:54.706Z",
-    "next_action": "Wait for the one source job; fetch final committed source snapshot and queue, then run Luna research, summaries, verified publication and CSV delivery."
-  },
+  "active_run": null,
   "historical_blocked_notes": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
     "Two weekday full runs at the measured 58m54s runtime would use about 2,600 Actions minutes per month before overhead; morning/evening caching and refresh separation need testing before schedules are enabled.",
@@ -987,5 +948,39 @@
       "daily_schedules": "off",
       "next_action": "Report verified CSV and explicit limitations."
     }
+  },
+  "suspended_runs": [
+    {
+      "run_id": "40263970762",
+      "phase": "AWAITING_CHATGPT_RESEARCH",
+      "status": "SUSPENDED_BY_EXPLICIT_NEW_RUN_REQUEST",
+      "complete": false,
+      "target": 500,
+      "request_id": "full-test-20261026T031928Z",
+      "launcher_run_id": "40263956569",
+      "source_run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/40263970762",
+      "source_directory": "outputs/research/2026-10-23/40263970762",
+      "source_request_commit": "d10394d042148f7fb6cdd04897d79c4222f449c3",
+      "code_commit": "3eccebdbff3d4b43ec3c1177195a76f9c591524b",
+      "user_hold": null,
+      "daily_schedule": "off",
+      "coordinator": "gpt-6.1-sol",
+      "research_worker_model": "gpt-6-luna low",
+      "last_observed_utc": "2026-10-26T03:25:54.706Z",
+      "next_action": "Wait for the one source job; fetch final committed source snapshot and queue, then run Luna research, summaries, verified publication and CSV delivery.",
+      "source_status": "completed",
+      "source_conclusion": "success",
+      "automatic_resume": false,
+      "resume_requires_explicit_run_id": true,
+      "reason": "User explicitly requested a separate new run and prohibited resuming older runs.",
+      "recorded_utc": "2026-10-26T06:44:35.583Z"
+    }
+  ],
+  "run_selection_policy": {
+    "new_run_only_when_explicitly_requested": true,
+    "resume_requires_explicit_request_and_run_id": true,
+    "automatic_restart": false,
+    "automatic_resume": false,
+    "recorded_utc": "2026-10-26T06:44:35.583Z"
   }
 }
