@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Start one separate new full 500-ticker run; preserve suspended run40263970762 without resuming it.",
+  "current_task": "Execute one new full500-ticker run40284287479; previous run40263970762 remains suspended.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -22,11 +22,14 @@
     "T5_deadline_test_expectations": "2bdc6b6bba70cb8982916e72077f7dd6c0f3bdff"
   },
   "latest_output": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002/screener_chatgpt_reviewed.csv",
-  "running_job": null,
-  "last_real_progress_utc": "2026-10-26T06:44:35.583Z",
+  "running_job": {
+    "run_id": "40284287479",
+    "phase": "SOURCE_IN_PROGRESS"
+  },
+  "last_real_progress_utc": "2026-10-26T07:12:07.616Z",
   "blocked": [],
-  "next_command": "Submit one unique authorized source request; observe resulting source run ID. Keep schedules off.",
-  "status": "NEW_RUN_AUTHORIZED",
+  "next_command": "Monitor this new source run only; after source save, research new queue with Luna low workers, import, summarize and verify publication. If stopped, save exact unfinished steps; no automatic restart/resume.",
+  "status": "SOURCE_IN_PROGRESS",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -241,7 +244,7 @@
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-10-26T06:44:35.583Z",
+  "updated_utc": "2026-10-26T07:12:07.616Z",
   "latest_test_output": {
     "run_id": "38701607876",
     "rows": 22,
@@ -581,7 +584,25 @@
     "procedure": "docs/FULL_RUN_PROCEDURE.md",
     "source_workflow": ".github/workflows/research-screener.yml",
     "completion_workflow": ".github/workflows/complete-research-run.yml",
-    "active_run": null,
+    "active_run": {
+      "run_id": "40284287479",
+      "phase": "SOURCE_IN_PROGRESS",
+      "status": "SOURCE_IN_PROGRESS",
+      "complete": false,
+      "target": 500,
+      "request_id": "full-new-20261026T064422Z",
+      "launcher_run_id": "40284265571",
+      "source_run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/40284287479",
+      "source_directory": null,
+      "source_request_commit": "b7074cb261b3e22d51d427e9a690789cd07d1649",
+      "automatic_restart": false,
+      "automatic_resume": false,
+      "resume_requires_explicit_run_id": true,
+      "daily_schedule": "off",
+      "research_worker_model": "gpt-6-luna low",
+      "last_observed_utc": "2026-10-26T07:12:07.616Z",
+      "next_action": "Monitor this new source run only; after source save, research new queue with Luna low workers, import, summarize and verify publication. If stopped, save exact unfinished steps; no automatic restart/resume."
+    },
     "latest_combined_output": {
       "run_id": "39392576802",
       "path": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002",
@@ -644,7 +665,25 @@
     "parallel_procedure": "docs/PARALLEL_RESEARCH_PROCEDURE.md",
     "parallel_system_repair": "docs/diagnostics/PARALLEL_SYSTEM_REPAIR_2026-10-20.json"
   },
-  "active_run": null,
+  "active_run": {
+    "run_id": "40284287479",
+    "phase": "SOURCE_IN_PROGRESS",
+    "status": "SOURCE_IN_PROGRESS",
+    "complete": false,
+    "target": 500,
+    "request_id": "full-new-20261026T064422Z",
+    "launcher_run_id": "40284265571",
+    "source_run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/40284287479",
+    "source_directory": null,
+    "source_request_commit": "b7074cb261b3e22d51d427e9a690789cd07d1649",
+    "automatic_restart": false,
+    "automatic_resume": false,
+    "resume_requires_explicit_run_id": true,
+    "daily_schedule": "off",
+    "research_worker_model": "gpt-6-luna low",
+    "last_observed_utc": "2026-10-26T07:12:07.616Z",
+    "next_action": "Monitor this new source run only; after source save, research new queue with Luna low workers, import, summarize and verify publication. If stopped, save exact unfinished steps; no automatic restart/resume."
+  },
   "historical_blocked_notes": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
     "Two weekday full runs at the measured 58m54s runtime would use about 2,600 Actions minutes per month before overhead; morning/evening caching and refresh separation need testing before schedules are enabled.",
