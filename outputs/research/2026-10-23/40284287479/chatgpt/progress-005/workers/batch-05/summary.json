@@ -1,0 +1,103 @@
+{
+  "run_id": "40284287479",
+  "plan_digest": "e6f5f8b1c8598374c53c0d0aef89cd93e5929e7a548fd9166df7af70e6cb54c8",
+  "shard_id": "batch-05",
+  "revision": 8,
+  "worker_model": "gpt-6-luna low",
+  "indices": [
+    68,
+    87
+  ],
+  "tickers": [
+    "PARR",
+    "PD",
+    "PFN",
+    "PL",
+    "PRI",
+    "PTON",
+    "QS",
+    "RES",
+    "ROAD",
+    "RWAY",
+    "SAFE",
+    "SB",
+    "SHAK",
+    "SJT",
+    "SND",
+    "SPT",
+    "STRA",
+    "SWMR",
+    "TBBK",
+    "THO"
+  ],
+  "attempts_added": 83,
+  "evidence_items_added": 22,
+  "source_checks_added": 52,
+  "attempts_total": 363,
+  "items_total": 105,
+  "source_checks_total": 304,
+  "news_items_added": 15,
+  "field_value_items_added": 9,
+  "raw_receipt_lines": 52,
+  "generated_at_utc": "2026-10-26T19:16:59Z",
+  "unresolved_candidates": [
+    {
+      "ticker": "SJT",
+      "field": "News 4w",
+      "published_date": "2026-09-28",
+      "url": "https://www.stocktitan.net/news/SJT/san-juan-basin-royalty-trust-declares-no-cash-distribution-for-g9ll506kqz9t.html",
+      "status": "primary_source_not_yet_inspected",
+      "reason": "Secondary page identifies an in-window operations/liquidity update; do not classify no-result until original issuer source is checked."
+    }
+  ],
+  "earnings_date_items_added": 5,
+  "financial_items_added": 2,
+  "unassigned_candidates": [
+    {
+      "ticker": "SJT",
+      "observed_field": "News 2w",
+      "published_date": "2026-10-18",
+      "url": "https://www.sjbrt.com/news-releases/",
+      "status": "out_of_shard_bucket",
+      "reason": "Date falls in News Title window (0–7 days before cutoff), not assigned News 2w field; preserve unassigned."
+    },
+    {
+      "ticker": "SB",
+      "observed_field": "News 4w",
+      "published_date": "2026-10-02",
+      "url": "https://rss.globenewswire.com/news-release/2026/10/02/3374019/0/en/safe-bulkers-inc-declares-quarterly-dividend-on-its-8-00-series-c-cumulative-redeemable-perpetual-preferred-shares-8-00-series-d-cumulative-redeemable-perpetual-preferred-shares.html",
+      "status": "out_of_shard_bucket",
+      "reason": "Date falls in News 3w window (15–21 days before cutoff), which is not assigned to batch-05 for SB; preserve unassigned."
+    }
+  ],
+  "checkpoint_sha256": "015cfcac704f6520ead692905466c8cbc8643f55a14d475da3b9c92c0b8aeab6",
+  "raw_receipts_sha256": "a89c36c06a5bb338257714c48f09023a9be110a52cc6aae01f001ceeeea2d6a3",
+  "merge_validation": {
+    "logged_fields": 363,
+    "measured_source_checks": 304,
+    "malformed_source_checks": 0,
+    "rejected_evidence": 0,
+    "research_quality_pending_fields": 8,
+    "complete": false,
+    "ready_for_import": false
+  },
+  "checkpoint_revision": 6,
+  "validation": {
+    "merge_exit_code": 0,
+    "logged_fields": 363,
+    "measured_source_checks": 304,
+    "malformed_source_checks": 0,
+    "rejected_evidence": 0,
+    "quality_retry_candidates": 8,
+    "quality_pending_fields": 8,
+    "ready_for_import": false,
+    "complete": false,
+    "chunk_pending": [
+      {
+        "ticker": "SJT",
+        "field": "News 4w",
+        "reason": "In-window secondary candidate found; original issuer source not yet inspected."
+      }
+    ]
+  }
+}
