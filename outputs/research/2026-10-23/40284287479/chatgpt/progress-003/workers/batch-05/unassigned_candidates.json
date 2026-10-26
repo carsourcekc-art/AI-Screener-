@@ -1,0 +1,36 @@
+{
+  "run_id": "40284287479",
+  "shard_id": "batch-05",
+  "plan_digest": "e6f5f8b1c8598374c53c0d0aef89cd93e5929e7a548fd9166df7af70e6cb54c8",
+  "reason": "Evidence pair is absent from immutable batch-05 assignment; retain candidate without importing or reassigning it.",
+  "original_checkpoint_sha256": "f405f9686ba75ef9ede43d81be16b7bbbb7264b742ac13a157e5501322ec3e8f",
+  "original_item_index": 47,
+  "candidate": {
+    "ticker": "HDSN",
+    "kind": "news",
+    "field": "News 2w",
+    "summary": "Hudson Technologies to Host Conference Call to Discuss Third Quarter 2026 Results",
+    "url": "https://www.hudsontech.com/company-news-and-financial-results/hudson-technologies-to-host-conference-call-to-discuss-third-quarter-2026-results/",
+    "source_kind": "issuer",
+    "issuer_evidence": "The original release identifies Hudson Technologies, Inc. (NASDAQ: HDSN).",
+    "publication_evidence": "The original issuer release displays October 14, 2026.",
+    "publication_precision": "date",
+    "published_date": "2026-10-14",
+    "reviewed": true,
+    "reviewed_by": "gpt-6-luna low issuer/date verification",
+    "checked_at_utc": "2026-10-26T11:26:37Z"
+  },
+  "raw_provenance": {
+    "file": "rawnotes-resume-03.jsonl",
+    "lines": [
+      37,
+      38,
+      39
+    ]
+  },
+  "receipt_refs": [
+    "turn548search9",
+    "turn622view9",
+    "turn587search11"
+  ]
+}
