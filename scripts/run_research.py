@@ -60,6 +60,8 @@ def main():
     health["local_runtime_budgets"] = runtime
     discovery_path = work / "discovery.json"
     env = os.environ.copy()
+    env["SCREENER_PROVIDER_USAGE_PATH"] = str(ROOT / "state/news_api_usage.json")
+    env["SCREENER_NEWS_LEDGER_PATH"] = str(ROOT / "state/rolling_news_v1.json")
     env.update(SCREENER_COLLECTION_MODE="compact", SCREENER_RESEARCH_MODE="1",
         SCREENER_SETTINGS_FILE=str(settings_path), SCREENER_CACHE_DIR=str(cache),
         SCREENER_RESULTS_DIR=str(results), SCREENER_EVIDENCE_DIR=str(work / "evidence"),
@@ -228,3 +230,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

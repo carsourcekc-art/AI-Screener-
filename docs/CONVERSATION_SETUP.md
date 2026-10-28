@@ -1,5 +1,22 @@
 # Automated Screener Conversation Setup
 
+## Current execution rule — 2026-10-27
+
+The current authorization is code and documentation revisions only; do not
+run the screener, call APIs, dispatch workflows or change schedules. For a
+future authorized run, send user-facing updates no more than once every 30
+minutes, plus immediate handoff, completion or action-required blocker updates.
+Keep deterministic logs/checkpoints frequent. Wait for actual agent completion
+events rather than polling. For Actions, use completion events when possible;
+otherwise read status no more than once every 30 minutes and avoid repeated log
+reads. Use available actual model controls: up to five Luna low research
+workers and request Luna medium coordinator. Record actual models, worker IDs
+and attempts; prompts cannot force absent controls. Research only unresolved
+fields, source data first; batch evidence with at most 300 words of article
+text, preserving title, URL and original date. Never auto-resume an ended run;
+resume requires an explicit run ID. Pending is never NOT_FOUND or complete.
+Frozen strategy prompts, definitions and history remain unchanged.
+
 ## Shared notes used across chats — 2026-10-23
 
 Read docs/shared/START_HERE.md first. Use docs/shared/catalog.csv to find the one dated note you need; do not load every note. After a meaningful test, source check, decision, or handoff, save a dated note in its category and update the catalog. Record the conversation title/date, model, status, evidence path, and next step. This record is documentation and does not authorize a live run, schedule change, or screener change.
@@ -17,8 +34,9 @@ notes below, which remain historical.
 
 Use `RUN_FULL_SCREENER.txt`: “run my github screener” authorizes one new
 collection only when state has no unfinished run or hold. “Continue” or
-“finish” resumes the saved run at its next incomplete step and never repeats
-stock collection. Do not ask the user to repeat authorization already given.
+“finish” resumes the saved run at its next incomplete step only when the exact
+run ID is provided; it never repeats stock collection or auto-resumes an ended
+run. Do not ask the user to repeat authorization already given.
 
 New news uses the saved America/New_York cutoff: News Title, News Date (MM/DD/YY)
 and News Days Old (Nd) cover 0–7 days; News 2w/3w/4w cover 8–14, 15–21 and
@@ -51,7 +69,7 @@ missing-field import, Gemini follow-up, and verified final files in GitHub.
 A successful source workflow is only the first phase. Do not call it the
 finished test or start another source run to finish the ChatGPT phase.
 The saved queue covers all selected stocks; batches of 20 are checkpoints.
-The completion workflow finishes the SAME run without repeating collection.
+The completion workflow finishes the same explicitly identified active run without repeating collection.
 Current state and per-run completion receipts are authoritative over older
 optional-handoff, source-only or pilot descriptions below.
 Do not repeat old source/model pilots or reopen completed field reviews before
@@ -89,13 +107,13 @@ challenger passes backtest, holdback, and forward-validation gates.
 
 | Conversation | Recommended model | Role |
 |---|---|---|
-| System Build | GPT-6 Sol High | Architecture, automation, fixes, and master status |
+| System Build | Luna Medium requested | Coordination and status; use the actual available model and report it |
 | Daily Evening Screener | GPT-6 Luna Medium | Evening picks and short run summary |
 | Daily Morning Screener | GPT-6 Luna Medium | Morning picks and short run summary |
-| Daily Performance | GPT-6 Sol Medium | Score completed runs and compare with QQQ |
-| Alpha Lab | GPT-6 Sol High | Weekly challenger research; never edit production directly |
-| Backtest Audit | GPT-6 Sol High | Leakage checks, holdbacks, and consistency metrics |
-| Weekly System Review | GPT-6 Astra High | Review the complete system and propose prioritized improvements |
+| Daily Performance | Actual available model | Score completed runs and compare with QQQ |
+| Alpha Lab | Actual available model | Weekly challenger research; never edit production directly |
+| Backtest Audit | Actual available model | Leakage checks, holdbacks, and consistency metrics |
+| Weekly System Review | Actual available model | Review the complete system and propose prioritized improvements |
 
 ## Automation ownership
 
@@ -115,3 +133,4 @@ challenger passes backtest, holdback, and forward-validation gates.
   into an older date.
 - Keep Finviz and GitHub source results separate during the transition.
 - Report missing fields and failed runs instead of silently filling values.
+

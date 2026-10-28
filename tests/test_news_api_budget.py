@@ -1,0 +1,82 @@
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+import json
+
+import pytest
+
+from collectors.news_api_budget import NewsApiBudget
+
+
+class Clock:
+    def __init__(self, value):
+        self.value = value
+
+    def __call__(self):
+        return self.value
+
+
+def test_reservations_are_persistent_and_enforce_both_caps(tmp_path):
+    clock = Clock(datetime(2026, 10, 28, 23, 59, tzinfo=timezone.utc))
+    path = tmp_path / "budget.json"
+    first = NewsApiBudget(path, clock)
+    assert first.allowance("provider-a", day_limit=2, month_limit=3) == 2
+    assert first.reserve("provider-a", day_limit=2, month_limit=3)
+    assert NewsApiBudget(path, clock).reserve("provider-a", day_limit=2, month_limit=3)
+    assert not first.reserve("provider-a", day_limit=2, month_limit=3)
+    assert first.allowance("provider-a", day_limit=2, month_limit=3) == 0
+    clock.value = datetime(2026, 10, 29, 0, 1, tzinfo=timezone.utc)
+    assert first.allowance("provider-a", day_limit=2, month_limit=3) == 1
+    assert first.reserve("provider-a", day_limit=2, month_limit=3)
+    assert not first.reserve("provider-a", month_limit=3)
+    clock.value = datetime(2026, 11, 1, tzinfo=timezone.utc)
+    assert first.allowance("provider-a", day_limit=2, month_limit=3) == 2
+
+
+def test_provider_budgets_share_state_without_cross_charging(tmp_path):
+    budget = NewsApiBudget(tmp_path / "shared.json", Clock(datetime(2026, 1, 1, tzinfo=timezone.utc)))
+    assert budget.reserve("one", month_limit=1)
+    assert budget.reserve("two", month_limit=1)
+    state = json.loads((tmp_path / "shared.json").read_text())
+    assert set(state["months"]["2026-01"]) == {"one", "two"}
+    assert "key" not in (tmp_path / "shared.json").read_text().lower()
+
+
+def test_allocation_spreads_remaining_monthly_quota_over_days_left(tmp_path):
+    clock = Clock(datetime(2026, 2, 26, tzinfo=timezone.utc))
+    budget = NewsApiBudget(tmp_path / "budget.json", clock)
+    assert budget.allocation("p", 10) == 4  # 10 requests across Feb 26-28
+    assert budget.reserve("p", month_limit=10)
+    assert budget.allocation("p", 10) == 4  # Today's total cap remains stable.
+    clock.value = datetime(2026, 2, 28, tzinfo=timezone.utc)
+    assert budget.allocation("p", 10) == 9
+
+
+def test_concurrent_reservations_never_exceed_limit(tmp_path):
+    budget = NewsApiBudget(tmp_path / "budget.json", Clock(datetime(2026, 3, 4, tzinfo=timezone.utc)))
+    def attempt(_):
+        return budget.reserve("shared", day_limit=7, month_limit=20)
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        results = list(pool.map(attempt, range(40)))
+    assert sum(results) == 7
+    assert budget.allowance("shared", day_limit=7, month_limit=20) == 0
+
+
+def test_malformed_state_fails_closed(tmp_path):
+    path = tmp_path / "budget.json"
+    path.write_text('{"version": 1, "days": [], "months": {}}')
+    budget = NewsApiBudget(path, Clock(datetime(2026, 1, 1, tzinfo=timezone.utc)))
+    with pytest.raises(ValueError):
+        budget.reserve("provider", month_limit=5)
+
+
+@pytest.mark.parametrize("bad", [-1, True, 1.5, "3"])
+def test_caps_must_be_nonnegative_integers(tmp_path, bad):
+    budget = NewsApiBudget(tmp_path / "budget.json", Clock(datetime(2026, 1, 1, tzinfo=timezone.utc)))
+    with pytest.raises(ValueError):
+        budget.reserve("provider", day_limit=bad)
+
+
+def test_naive_clock_is_rejected(tmp_path):
+    budget = NewsApiBudget(tmp_path / "budget.json", Clock(datetime(2026, 1, 1)))
+    with pytest.raises(ValueError):
+        budget.allowance("provider", month_limit=2)

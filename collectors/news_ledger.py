@@ -178,6 +178,8 @@ class RollingNewsSources:
         self.deadline = time.monotonic() + max(0, float(deadline))
         self.issuer_request_limit = max(1, int(issuer_request_limit))
         self.path = Path(cache_dir) / 'rolling_news_v1.json'
+        durable = os.environ.get('SCREENER_NEWS_LEDGER_PATH')
+        self.durable_path = Path(durable) if durable else None
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = RLock(); self._loaded = False; self._shared = []
         self._shared_successes = []; self._shared_failures = []; self._shared_pending = 0
@@ -185,13 +187,24 @@ class RollingNewsSources:
         self.state = self._read()
 
     def _read(self):
+        seed = {'version': 1, 'stories': {}, 'endpoints': {}, 'observed': {}}
+        if self.durable_path and self.durable_path != self.path and self.durable_path.exists():
+            try:
+                durable = json.loads(self.durable_path.read_text())
+                if durable.get('version') == 1:
+                    for key in ('stories', 'endpoints', 'observed'):
+                        if isinstance(durable.get(key), dict): seed[key].update(durable[key])
+            except (OSError, ValueError, AttributeError):
+                pass
         try:
             data = json.loads(self.path.read_text())
             if data.get('version') == 1 and isinstance(data.get('stories'), dict):
                 data.setdefault('endpoints', {}); data.setdefault('observed', {})
-                return data
+                for key in ('stories', 'endpoints', 'observed'):
+                    seed[key].update(data[key])
+                return seed
         except (OSError, ValueError, AttributeError): pass
-        return {'version': 1, 'stories': {}, 'endpoints': {}, 'observed': {}}
+        return seed
 
     def _save(self):
         # Cross-process merge avoids losing a parallel stage's newly verified work.
@@ -213,6 +226,16 @@ class RollingNewsSources:
                 with os.fdopen(fd, 'w') as file:
                     json.dump(self.state, file, ensure_ascii=False, sort_keys=True); file.flush(); os.fsync(file.fileno())
                 os.replace(temp, self.path)
+                if self.durable_path and self.durable_path != self.path:
+                    self.durable_path.parent.mkdir(parents=True, exist_ok=True)
+                    durable_fd, durable_temp = tempfile.mkstemp(dir=self.durable_path.parent, prefix='.news-')
+                    try:
+                        with os.fdopen(durable_fd, 'w') as stream:
+                            json.dump(self.state, stream, ensure_ascii=False, sort_keys=True)
+                            stream.flush(); os.fsync(stream.fileno())
+                        os.replace(durable_temp, self.durable_path)
+                    finally:
+                        if os.path.exists(durable_temp): os.unlink(durable_temp)
             finally:
                 if os.path.exists(temp): os.unlink(temp)
             fcntl.flock(lock, fcntl.LOCK_UN)
@@ -298,6 +321,19 @@ class RollingNewsSources:
         unique = list(dict.fromkeys(candidates))
         return unique, successes, failures, len(pages)
 
+    def add_candidates(self, items, symbol, company_name):
+        """Add search candidates without treating snippets/dates as verification."""
+        with self._lock:
+            known = {row['content']['canonicalUrl']['url'] for row in self._shared}
+            for row in items:
+                url = row.get('content', {}).get('canonicalUrl', {}).get('url')
+                if _public_url(url) and url not in known:
+                    self._shared.insert(0, row)
+                    known.add(url)
+            for key in list(self._results):
+                if key[:2] == (str(symbol), str(company_name)):
+                    del self._results[key]
+
     def items_for(self, symbol, company_name, website_url=''):
         key = (str(symbol), str(company_name), str(website_url))
         with self._lock:
@@ -359,4 +395,5 @@ class RollingNewsSources:
                 tuple(dict.fromkeys(failures)), status, pending, datetime.now(timezone.utc).isoformat())
             self._results[key] = result
             return result
+
 

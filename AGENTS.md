@@ -1,5 +1,38 @@
 # Screener operating instructions
 
+## Current execution policy — 2026-10-27
+
+The current user authorized code and documentation revisions only. Do not run
+the screener, call its APIs, dispatch workflows, or create/change schedules.
+This dated rule overrides older run authorization prose below for this task.
+For any later live run, act only on a new explicit user request and follow the
+current source, run-state and handoff rules.
+
+During an authorized future run, send user-facing progress at most once every
+30 minutes, plus an immediate handoff, completion, or action-required blocker
+update. Keep deterministic logs and checkpoints frequent. Use actual
+event-driven agent completion/wait events; do not poll agents. For GitHub
+Actions, use a completion event when available; otherwise read status no more
+than once per 30 minutes and do not repeatedly fetch logs.
+
+Use actual model controls only. When available, use up to five Luna low
+research workers and request Luna medium for the coordinator; record actual
+model, worker IDs and attempts. Call agent controls directly when exposed; they may be outside the plugin registry.
+Prompts cannot create missing controls or
+change the current model. Fall back to the default model only when permitted,
+and report what actually ran. Make at most three launch attempts for transient
+launch errors; do not repeat unsupported controls unchanged. For worker
+failures, restart/reassign only pending fields in the same active run, at most
+twice, and validate the checkpoint. Never turn PENDING into NOT_FOUND or claim
+completion while pending work remains. After bounded worker retries, the
+coordinator may finish serially if tools permit. Never auto-restart or resume
+an ended run; resuming requires an explicit run ID.
+
+Use source data first. Research only unresolved fields, batch clean evidence
+with no more than 300 words of article text, and retain title, URL and original
+publication date. Do not repeat searches redundantly by weekly bucket. Frozen
+strategy prompts, definitions and history remain unchanged.
+
 ## Current setup authorization and execution scope — 2026-10-25
 
 The user authorized a verified source backup, bounded source samples and code
@@ -95,14 +128,11 @@ Keep automatic schedules disabled unless the user explicitly re-enables them.
 Use offline checks for setup changes; distinguish them from a completed live
 end-to-end test. Keep user-facing updates short and in plain language.
 
-## Parallel run and recovery rules — 2026-10-20
+## Parallel run and recovery rules — 2026-10-27
 
-Read docs/PARALLEL_RESEARCH_PROCEDURE.md for full runs. When agent tools support
-explicit model selection, use five gpt-6-luna low research workers, one repair
-engineer and a coordinator within the actual slot limit. The parent may remain
-on a stronger model for coordination and coding; bulk research goes to the
-explicit Luna workers. If unavailable, use fewer workers or the actual Luna
-conversation and record the limitation. Never pretend model switching occurred.
+Read docs/PARALLEL_RESEARCH_PROCEDURE.md for full runs. When available, use up to five Luna low research workers and request Luna
+medium for the coordinator within actual slots. Follow the current execution
+policy above for unavailable controls and truthful reporting.
 Each worker owns separate checkpoint files; only the coordinator writes shared
 evidence/log/state. No failure cancels independent work. Use shared source
 budgets, genuine per-company searches and actual observation times.
@@ -115,5 +145,6 @@ research and valid CSVs when optional Gemini or artifacts fail. Do not hide
 execution failures, claim unexecuted tests passed, or recollect an existing run.
 Keep daily schedules paused. Read current recovery diagnostics before claiming
 unattended operation is ready.
+
 
 

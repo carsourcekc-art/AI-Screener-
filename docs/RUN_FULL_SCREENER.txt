@@ -1,5 +1,13 @@
 GITHUB SCREENER — START, CONTINUE OR FINISH
-Current coordination procedure: 2026-10-25
+Current coordination procedure: 2026-10-27
+
+This revision task authorizes documentation/code changes only: do not run the
+screener, call APIs, dispatch workflows or change schedules. For an authorized
+future run, user-facing updates are limited to one per 30 minutes, plus an
+immediate handoff, completion or action-required blocker notice. Logs and
+checkpoints remain frequent. Wait for agent completion events; never poll
+agents. For Actions, use completion events where available; otherwise inspect
+status once per 30 minutes maximum and do not repeatedly fetch logs.
 
 Read AGENTS.md, docs/SCREENER_STATE.json, docs/SCREENER_RECOVERY.md and the
 exact saved run's queue/log/receipt before acting. Trust live state and pinned
@@ -10,8 +18,8 @@ AUTHORIZATION AND START SELECTION
 - "Run my github screener" authorizes one new 500-row source run only when
   state confirms no unfinished run or user hold. A request must have a unique
   ID and the source validator's explicit authorization flags.
-- "Continue" or "finish" resumes the saved run's next incomplete phase. Never
-  recollect stocks to finish research, digests, imports or publication.
+- "Continue" or "finish" resumes only when the user provides the exact saved run
+  ID; never auto-resume or recollect stocks to finish later phases.
 - Setup, backup, source-sample or code-repair permission alone does not
   authorize a full run. No paid/OpenAI API, new credentials or billing changes.
 - COMPLETE_WITH_GAPS with a verified receipt is finished. Optional blanks
@@ -29,16 +37,21 @@ limitations; never claim a prompt changed the model or a job executed.
 2. SOURCE: On an authorized new run, submit only the narrow dedicated
    source-request route (or available workflow dispatch). Observe its actual
    Actions run ID/status; a committed request alone is not execution proof.
-   Poll within the stage budget and save partial outputs on bounded failure.
+   Wait on a completion event where available; otherwise check status once per
+   30 minutes maximum. Save partial outputs on bounded failure.
    Code-only commits must not create source jobs. Never resubmit a used ID or
    an unchanged failed launch. Request-file resume runs saved finishing only.
-3. RESEARCH: Use up to five explicit gpt-6-luna low workers within actual slots.
+3. RESEARCH: When available, use up to five actual Luna low workers; request
+   Luna medium for the coordinator. Record worker IDs, actual models and attempts.
+   Prompts cannot supply missing controls or change models. Use a default model
+   only when permitted, and report it accurately.
    Each owns an immutable shard and at most20 tickers per child turn. Supply
    exact company/ticker, missing fields, date window, schema and accessible
    paths. Automatically assign its next saved chunk after verified checkpoint.
-   Search each company independently using public web and eligible free
-   connected tools. News and other missing high-value fields share a company
-   visit but retain separate outcomes, dates, units and evidence.
+   Search only unresolved fields, starting from source data. Batch clean
+   evidence with at most 300 words of article text; retain title, URL and original
+   publication date. Avoid redundant searches by weekly bucket. Keep fields and
+   outcomes separate.
 4. REVIEW/MERGE: Validate each <=20-ticker checkpoint and merge as coordinator.
    Preserve raw receipts and immutable baseline. Independently sample
    no-result findings; a missed eligible story requires affected-batch review.
@@ -58,6 +71,11 @@ limitations; never claim a prompt changed the model or a job executed.
    verified commit/path. File creation is not proof of remote publication.
 
 CHECKPOINTS AND RECOVERY
+For transient launch errors, make at most three launch attempts. Do not retry
+unsupported model/effort controls unchanged. On worker failure, restart or
+reassign only pending fields in the same active run, at most twice, then
+validate the checkpoint. The coordinator may finish serially if tools permit.
+Never convert PENDING to NOT_FOUND or claim completion with pending fields.
 After each phase and each <=20-ticker chunk, persist run ID, fixed cutoff,
 baseline/output hashes, phase started/completed/partial/failed, last real
 progress clock, attempt count, worker ownership, accepted evidence, pending
@@ -70,8 +88,7 @@ use an approved free alternative. For transient errors or quota limits, honor
 the actual cooldown and bounded retry budget, or switch to a free alternative. A failed URL does not establish a whole-domain
 ban. Retain useful partial data if no free route remains.
 
-Use Sol high for a concrete code failure or ambiguous evidence, not routine
-bulk research. Save working evidence before repair, isolate the failing
+Use Sol max only for a concrete major failure; do not use Sol routinely. Save working evidence before repair, isolate the failing
 stage, test the actual defect and retry that field once after repair. Stop
 after bounded failed repairs; report honest optional gaps. Never restart a
 whole source run to recover a later phase. Preserve frozen strategy prompts,
@@ -125,3 +142,25 @@ working file tools when available. Do not alter billing or repeatedly launch
 an unchanged failure. A saved checkpoint supports another conversation;
 a prompt cannot prevent chat/tool limits or guarantee unattended execution.
 
+
+
+DETERMINISTIC RECOVERY AND QUIET STATUS
+- New worker plans carry execution_policy (Luna medium coordinator, Luna low
+  research, Luna max major repair, 1800-second user status interval).
+- Persist worker_control_state.json beside the active run's checkpoints with
+  run_id, plan_digest, run_active, agent_controls_available and workers keyed
+  by shard_id. Each worker records actual agent_id/status/model,
+  launch_attempts and worker_failures. Increment counters before a retry;
+  do not manufacture successful control calls or clear counters.
+- After merge, run scripts/parallel_research.py recover --plan PLAN --report
+  MERGE_REPORT --state WORKER_STATE --output NEW_RECOVERY_FILE. It rejects
+  foreign plans, preserves completed fields, caps chunks at20, waits for live
+  workers and selects bounded pending-only replacement or coordinator fallback.
+  This helper generates instructions; the conversation must execute its actual
+  agent controls. It cannot provision controls or change the parent model.
+- Before ending any active run with PENDING work, execute available recovery
+  or serial fallback within the remaining budget. If a session/tool limit ends
+  it, set run_active=false and report exact unfinished steps and run ID.
+- Frequent machine heartbeats/checkpoints protect process watchdogs and do not
+  invoke GPT. Do not poll/read/relay them through GPT between scheduled status
+  checks. Higher-priority platform communication requirements still apply.

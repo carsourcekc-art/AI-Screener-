@@ -150,6 +150,7 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
     client = client or BoundedHttpClient(request_limit=request_limit, deadline_seconds=remaining_budget,
                                         min_interval_seconds=min_interval_seconds, max_body_bytes=2_000_000)
     discovery = None
+    provider = None
     if source is None and os.environ.get('SCREENER_KEYED_NEWS', '0') == '1':
         from .news_provider_discovery import KeyedNewsDiscovery
         candidates = [{'Ticker': _text(result.loc[i].get('Yahoo Ticker')) or _text(result.loc[i].get('Ticker')),
@@ -159,7 +160,9 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
             checkpoint(cache_dir / 'keyed_news_discovery_partial.json', partial)
         provider = KeyedNewsDiscovery(candidates, cutoff, client,
                                       progress=progress, checkpoint=save_discovery,
-                                      request_caps=provider_request_caps)
+                                      request_caps=provider_request_caps,
+                                      budget_path=os.environ.get('SCREENER_PROVIDER_USAGE_PATH',
+                                                                 'state/news_api_usage.json'))
         def discovery():
             discovered = provider.load()
             checkpoint(cache_dir / 'keyed_news_discovery_report.json', provider.report)
@@ -204,6 +207,19 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
             from .news_ledger import RollingFeedResult
             observed = RollingFeedResult(failures=("Keyless source processing",), status="failed", pending=1)
         fields = merge_verified_news_fields(row, observed, cutoff, keyword_groups)
+        if provider is not None and isinstance(source, RollingNewsSources):
+            # Cheap feeds/IR and previously verified cached stories get first use.
+            # Each fallback query covers all missing weekly buckets for one issuer.
+            for route in ('parallel', 'tavily', 'linkup'):
+                if all(_text(fields.get(b['title'])) for b in NEWS_BUCKETS):
+                    break
+                if time.monotonic() - started + 20 >= max_elapsed_seconds:
+                    break
+                candidates = provider.search(route, {'Ticker': symbol, 'Company': company})
+                if candidates:
+                    source.add_candidates(candidates, symbol, company)
+                    observed = source.items_for(symbol, company)
+                    fields = merge_verified_news_fields(row, observed, cutoff, keyword_groups)
         for column, value in fields.items():
             if column not in result:
                 result[column] = None
@@ -224,6 +240,8 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
                   "companies_with_headlines": with_news, "limited_or_failed": limited,
                   "snapshot_cutoff": cutoff.isoformat(), "http": client.report()}
         checkpoint(cache_dir / "news_stage_progress.json", record)
+        # Machine heartbeat preserves watchdog health; coordinators must not
+        # reread these logs or relay every heartbeat to the user.
         if checked == total or time.monotonic()-last_log >= 30:
             if progress:
                 progress(f"News: {checked}/{total} visited; {with_news} with headlines; {limited} limited/failed", flush=True)
@@ -235,4 +253,5 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
                     "visited": checked, "total": total, "pending": pending,
                     "companies_with_headlines": with_news,
                     "limited_or_failed": limited, "http": client.report()}
+
 

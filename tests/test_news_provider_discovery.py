@@ -115,3 +115,67 @@ def test_newsdata_spacing_cannot_be_lowered_below_free_tier_limit():
     cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
     with pytest.raises(ValueError, match='at least 30.1 seconds'):
         KeyedNewsDiscovery([], cutoff, Client({}), env={}, newsdata_interval_seconds=30.0)
+
+
+class PostClient(Client):
+    def post(self, url, **kwargs):
+        return self.get(url, **kwargs)
+
+
+def test_marketaux_and_gnews_are_actually_called_with_full_window():
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    client = Client({'data': [], 'articles': []})
+    provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}], cutoff, client,
+        env={'MARKETAUX_API_TOKEN': 'PRIVATE_M', 'GNEWS_API_KEY': 'PRIVATE_G'})
+    provider.load()
+    assert len(client.calls) == 2
+    assert client.calls[0][1]['params']['published_after'] < '2026-09-17'
+    assert client.calls[1][1]['params']['from'] < '2026-09-17'
+    assert not any(k in json.dumps(provider.report) for k in ('PRIVATE_M', 'PRIVATE_G'))
+
+
+def test_alpaca_reads_next_page_without_refetching_first():
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    class Pages(Client):
+        def get(self, url, **kwargs):
+            self.payload = {'news': [], 'next_page_token': 'page-2' if not self.calls else None}
+            return super().get(url, **kwargs)
+    client = Pages({})
+    provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}], cutoff, client,
+        env={'ALPACA_API_KEY': 'K', 'ALPACA_SECRET_KEY': 'S'})
+    provider.load()
+    assert len(client.calls) == 2
+    assert 'page_token' not in client.calls[0][1]['params']
+    assert client.calls[1][1]['params']['page_token'] == 'page-2'
+
+
+def test_monthly_fallback_is_basic_and_not_publication_verified(tmp_path):
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    client = PostClient({'results': [{'title': 'Gorman Rupp announces results',
+                                    'url': 'https://publisher.example/results'}]})
+    provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}], cutoff, client,
+        env={'PARALLEL_API_KEY': 'PRIVATE'}, budget_path=tmp_path / 'usage.json')
+    items = provider.search('parallel', provider.rows[0])
+    assert len(items) == 1 and not items[0].get('publication_verified')
+    assert client.calls[0][1]['json']['mode'] == 'fast'
+    assert len(client.calls[0][1]['json']['search_queries']) == 1
+    assert 'PRIVATE' not in (tmp_path / 'usage.json').read_text()
+
+
+def test_http_failure_stops_retries_and_counts_the_attempt(tmp_path):
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    client = PostClient({}, status=429)
+    provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}], cutoff, client,
+        env={'TAVILY_API_KEY': 'PRIVATE'}, budget_path=tmp_path / 'usage.json')
+    assert provider.search('tavily', provider.rows[0]) == []
+    assert provider.search('tavily', provider.rows[0]) == []
+    assert len(client.calls) == 1
+    assert provider.budget.allowance('tavily', month_limit=1000) == 999
+
+
+def test_empty_search_counts_against_durable_budget(tmp_path):
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}], cutoff, PostClient({'results': []}),
+        env={'TAVILY_API_KEY': 'PRIVATE'}, budget_path=tmp_path / 'usage.json')
+    assert provider.search('tavily', provider.rows[0]) == []
+    assert provider.budget.allowance('tavily', month_limit=1000) == 999

@@ -1,13 +1,32 @@
-"""Bounded vendor discovery; every story still requires publisher verification."""
-from datetime import timedelta
-from screener.news_history import history_start
+"""Free-tier discovery with durable request accounting; publisher checks are mandatory."""
+from datetime import datetime, timezone
+from pathlib import Path
 import math
 import os
 import re
 import time
 from urllib.parse import urlparse
 
+from screener.news_history import history_start
+from .news_api_budget import NewsApiBudget
 from .news_sources import _alias, _public_url, direct_issuer_title, publication_time
+
+
+# Local ceilings, not a claim about the account's remaining provider quota.
+CAPS = {'alpaca': 50, 'marketaux': 100, 'gnews': 100, 'newsdata': 200,
+        'parallel': 500, 'tavily': 100, 'linkup': 200}
+MONTHLY = {'parallel': 5000, 'tavily': 1000, 'linkup': 4000}
+DAILY = {'marketaux': 100, 'gnews': 100, 'newsdata': 200}
+KEYS = {'alpaca': ('ALPACA_API_KEY',), 'newsdata': ('NEWSDATA_API_KEY', 'newsdataio'),
+        'marketaux': ('MARKETAUX_API_TOKEN', 'marketauxcom'),
+        'gnews': ('GNEWS_API_KEY', 'gnewsio'), 'parallel': ('PARALLEL_API_KEY',),
+        'tavily': ('TAVILY_API_KEY',), 'linkup': ('LINKUP_API_KEY',)}
+
+
+def company_query(rows):
+    def name(row):
+        return re.sub(r'\s+(?:inco|incorpor|corpora)$', '', _alias(row['Company']))
+    return ' OR '.join('"' + name(row) + '"' for row in rows)
 
 
 def company_groups(rows, limit=100):
@@ -22,125 +41,213 @@ def company_groups(rows, limit=100):
         yield group
 
 
-def company_query(rows):
-    def name(row):
-        # Some exchange names end in a truncated legal suffix.
-        return re.sub(r'\s+(?:inco|incorpor|corpora)$', '', _alias(row['Company']))
-    return ' OR '.join('"' + name(row) + '"' for row in rows)
-
-
 class KeyedNewsDiscovery:
     def __init__(self, rows, cutoff, client, *, env=None, request_caps=None,
                  progress=None, checkpoint=None, newsdata_interval_seconds=30.1,
-                 monotonic=None, sleep=None):
+                 monotonic=None, sleep=None, budget_path=None):
         self.rows, self.cutoff, self.client = rows, cutoff, client
         self.env = os.environ if env is None else env
-        self.caps = request_caps or {'newsdata': 20, 'alpaca': 8}
+        self.caps = dict(CAPS, **(request_caps or {}))
         interval = float(newsdata_interval_seconds)
         if isinstance(newsdata_interval_seconds, bool) or not math.isfinite(interval) or interval < 30.1:
             raise ValueError('NewsData spacing must be at least 30.1 seconds')
         self.newsdata_interval_seconds = interval
         self._monotonic = monotonic or time.monotonic
         self._sleep = sleep or time.sleep
-        self._last_newsdata_request_at = None
+        self._last = {}
         self.progress, self.checkpoint = progress, checkpoint
-        self.report = {'scope': 'provider discovery only; original publisher verification required', 'providers': {}}
+        # Tests without a durable path can inject their own environment/client.
+        self.budget = NewsApiBudget(budget_path) if budget_path is not None else None
+        self.report = {'scope': 'discovery only; publisher verification required', 'providers': {}}
+        self.partial = {'items': [], 'successes': [], 'failures': [], 'pending': 0}
+        self.low = history_start(cutoff)
+        self.discovery_deadline = None
+        if getattr(client, 'deadline', None) is not None:
+            now = self._monotonic()
+            self.discovery_deadline = now + max(0, client.deadline - now) * .45
+
+    def _record(self, provider):
+        return self.report['providers'].setdefault(provider, {
+            'status': 'credentials_missing', 'requests': 0, 'raw_records': 0,
+            'eligible_records': 0, 'http_statuses': [], 'rate_limit_wait_seconds': 0.0})
+
+    def _key(self, provider):
+        return next((str(self.env.get(k) or '').strip() for k in KEYS[provider]
+                     if str(self.env.get(k) or '').strip()), '')
+
+    def _request(self, provider, url, *, params=None, headers=None, body=None):
+        record = self._record(provider)
+        if record['requests'] >= self.caps[provider]:
+            record['status'] = 'request_budget'
+            return None
+        if record['status'] in {'provider_stopped', 'quota_budget', 'time_budget'}:
+            return None
+        now = self._monotonic()
+        interval = self.newsdata_interval_seconds if provider == 'newsdata' else (1.05 if provider in DAILY else .35)
+        wait = max(0, self._last.get(provider, now - interval) + interval - now)
+        deadline = self.discovery_deadline if provider not in MONTHLY else getattr(self.client, 'deadline', None)
+        if deadline is not None and now + wait + 8 >= deadline:
+            record['status'] = 'time_budget'
+            return None
+        if self.budget:
+            try:
+                monthly = MONTHLY.get(provider)
+                day = DAILY.get(provider)
+                if monthly:
+                    day = self.budget.allocation(provider, monthly)
+                allowed = self.budget.reserve(provider, day_limit=day, month_limit=monthly)
+            except (ValueError, OSError):
+                # Fail closed for this API, preserving public feeds/cached news.
+                allowed = False
+            if not allowed:
+                record['status'] = 'quota_budget'
+                return None
+        if wait:
+            self._sleep(wait)
+            record['rate_limit_wait_seconds'] += wait
+        self._last[provider] = self._monotonic()
+        record['requests'] += 1
+        try:
+            if body is None:
+                response = self.client.get(url, params=params, headers=headers or {}, timeout=8, allow_redirects=False)
+            else:
+                response = self.client.post(url, json=body, headers=headers or {}, timeout=8, allow_redirects=False)
+            record['http_statuses'].append(response.status_code)
+            response.raise_for_status()
+            payload = response.json()
+            if not isinstance(payload, dict) or payload.get('status') == 'error' or payload.get('error') or payload.get('errors'):
+                raise ValueError('invalid provider response')
+            record['status'] = 'observed_pages_only'
+            return payload
+        except Exception:
+            # Error strings/URLs can contain credentials. Only safe outcomes are saved.
+            record['status'] = 'provider_stopped'
+            return None
+
+    def _items(self, provider, payload, key):
+        record = self._record(provider)
+        rows = payload.get(key, [])
+        if not isinstance(rows, list):
+            record['status'] = 'provider_stopped'
+            return []
+        output = []
+        for item in rows:
+            record['raw_records'] += 1
+            if not isinstance(item, dict):
+                continue
+            title = item.get('title') or item.get('headline') or item.get('name')
+            link = item.get('link') or item.get('url')
+            stamp = item.get('pubDate') or item.get('created_at') or item.get('published_at') or item.get('publishedAt') or item.get('publish_date')
+            if provider == 'newsdata' and item.get('pubDateTZ') in ('UTC', 'Etc/UTC') and stamp and publication_time(stamp) is None:
+                stamp = str(stamp) + '+00:00'
+            date = publication_time(stamp)
+            if not title or not _public_url(link) or (date and not self.low <= date <= self.cutoff):
+                continue
+            if urlparse(link).hostname in ('news.google.com', 'www.bing.com'):
+                continue
+            if not any(direct_issuer_title(title, r['Ticker'], r['Company']) for r in self.rows):
+                continue
+            # Missing search-result dates are allowed as candidates only: original
+            # article metadata must establish the date before any CSV field is filled.
+            output.append({'content': {'title': title, 'canonicalUrl': {'url': link},
+                                       'pubDate': date.isoformat() if date else None},
+                           'discovery_provider': provider})
+            record['eligible_records'] += 1
+        return output
+
+    def _checkpoint(self, output):
+        if self.checkpoint:
+            self.checkpoint(self.report, output)
+        if self.progress:
+            # Machine-only heartbeat; no model invocation or user notification.
+            count = sum(r['requests'] for r in self.report['providers'].values())
+            self.progress(f'News: discovery checkpoint; {count} API requests; {len(output["items"])} candidate links')
 
     def load(self):
-        output = {'items': [], 'successes': [], 'failures': [], 'pending': 0}
-        low = history_start(self.cutoff)
-        for provider in ('alpaca', 'newsdata'):
-            record = self.report['providers'][provider] = {'status': 'credentials_missing', 'requests': 0, 'raw_records': 0, 'eligible_records': 0, 'http_statuses': [], 'rate_limit_wait_seconds': 0.0}
-            if provider == 'newsdata':
-                key = self.env.get('NEWSDATA_API_KEY') or self.env.get('newsdataio')
-            else:
-                key = self.env.get('ALPACA_API_KEY')
-            key = str(key or '').strip()
-            secret = self.env.get('ALPACA_SECRET_KEY') if provider == 'alpaca' else None
-            if not key or provider == 'alpaca' and not secret:
+        output = self.partial
+        symbols = [r['Ticker'] for r in self.rows if r.get('Ticker')]
+        for provider in ('alpaca', 'marketaux', 'gnews', 'newsdata'):
+            record = self._record(provider)
+            key = self._key(provider)
+            secret = self.env.get('ALPACA_SECRET_KEY')
+            if not key or (provider == 'alpaca' and not secret):
                 output['pending'] += 1
                 continue
-            symbols = [r['Ticker'] for r in self.rows if r.get('Ticker')]
-            if provider == 'newsdata':
-                jobs = list(company_groups([r for r in self.rows if r.get('Company')]))
-            else:
-                jobs = [symbols[i:i+50] for i in range(0, len(symbols), 50)]
-            for index, group in enumerate(jobs):
-                if record['requests'] >= self.caps[provider]:
-                    record['status'] = 'request_budget'
-                    output['pending'] += len(jobs) - index
-                    break
-                if provider == 'newsdata':
-                    url = 'https://newsdata.io/api/1/market'
-                    params = {'apikey': key, 'q': company_query(group), 'language': 'en', 'removeduplicate': 1}
-                    if len(params['q']) > 100:
-                        output['pending'] += 1
-                        output['failures'].append('newsdata company name exceeds query limit')
-                        continue
+            groups = ([symbols[i:i+50] for i in range(0, len(symbols), 50)] if provider == 'alpaca'
+                      else [symbols[i:i+5] for i in range(0, len(symbols), 5)] if provider == 'marketaux'
+                      else [[r] for r in self.rows] if provider == 'gnews'
+                      else list(company_groups([r for r in self.rows if r.get('Company')])))
+            for index, group in enumerate(groups):
+                page = None
+                while True:
                     headers = {}
-                    result_key = 'results'
-                else:
-                    url = 'https://data.alpaca.markets/v1beta1/news'
-                    params = {'symbols': ','.join(group), 'start': low.isoformat(), 'end': self.cutoff.isoformat(), 'limit': 50, 'include_content': 'false'}
-                    headers = {'APCA-API-KEY-ID': key, 'APCA-API-SECRET-KEY': secret}
-                    result_key = 'news'
-                if provider == 'newsdata':
-                    now = self._monotonic()
-                    wait = 0.0 if self._last_newsdata_request_at is None else max(
-                        0.0, self._last_newsdata_request_at + self.newsdata_interval_seconds - now
-                    )
-                    deadline = getattr(self.client, 'deadline', None)
-                    reserve = min(8.0, float(getattr(self.client, 'timeout', 8.0)))
-                    if deadline is not None and now + wait + reserve >= deadline:
-                        record['status'] = 'time_budget'
-                        output['pending'] += len(jobs) - index
+                    if provider == 'alpaca':
+                        url, result_key = 'https://data.alpaca.markets/v1beta1/news', 'news'
+                        params = {'symbols': ','.join(group), 'start': self.low.isoformat(), 'end': self.cutoff.isoformat(), 'limit': 50, 'include_content': 'false'}
+                        if page: params['page_token'] = page
+                        headers = {'APCA-API-KEY-ID': key, 'APCA-API-SECRET-KEY': secret}
+                    elif provider == 'marketaux':
+                        url, result_key = 'https://api.marketaux.com/v1/news/all', 'data'
+                        params = {'api_token': key, 'symbols': ','.join(group), 'language': 'en', 'limit': 3,
+                                  'published_after': self.low.isoformat(), 'published_before': self.cutoff.isoformat(), 'page': page or 1}
+                    elif provider == 'gnews':
+                        url, result_key = 'https://gnews.io/api/v4/search', 'articles'
+                        params = {'apikey': key, 'q': company_query(group), 'lang': 'en', 'max': 10,
+                                  'from': self.low.isoformat(), 'to': self.cutoff.isoformat(), 'sortby': 'publishedAt'}
+                    else:
+                        url, result_key = 'https://newsdata.io/api/1/market', 'results'
+                        params = {'apikey': key, 'q': company_query(group), 'language': 'en', 'removeduplicate': 1}
+                        if len(params['q']) > 100:
+                            output['pending'] += 1
+                            break
+                        if page: params['page'] = page
+                    payload = self._request(provider, url, params=params, headers=headers)
+                    if payload is None:
+                        output['pending'] += len(groups) - index
+                        if record['status'] == 'provider_stopped': output['failures'].append(provider + ' discovery failed')
                         break
-                    if wait:
-                        self._sleep(wait)
-                        record['rate_limit_wait_seconds'] += wait
-                    self._last_newsdata_request_at = self._monotonic()
-                record['requests'] += 1
-                try:
-                    response = self.client.get(url, params=params, headers=headers, timeout=8, allow_redirects=False)
-                    record['http_statuses'].append(response.status_code)
-                    response.raise_for_status()
-                    payload = response.json()
-                    if not isinstance(payload, dict) or payload.get('status') == 'error':
-                        raise ValueError('invalid provider response')
-                    items = payload.get(result_key, [])
-                    if not isinstance(items, list):
-                        raise ValueError('invalid articles list')
-                    record['status'] = 'observed_first_pages_only'
+                    output['items'].extend(self._items(provider, payload, result_key))
                     output['successes'].append(provider + ' bounded discovery')
-                    # Even a successful empty first page is not complete news coverage.
-                    output['pending'] += 1
-                    for item in items:
-                        record['raw_records'] += 1
-                        if not isinstance(item, dict):
-                            continue
-                        title = item.get('title') or item.get('headline')
-                        link = item.get('link') or item.get('url')
-                        stamp = item.get('pubDate') or item.get('created_at')
-                        if provider == 'newsdata' and item.get('pubDateTZ') in ('UTC', 'Etc/UTC') and publication_time(stamp) is None and stamp:
-                            stamp = str(stamp) + '+00:00'
-                        date = publication_time(stamp)
-                        if not title or not _public_url(link) or not date or not low <= date <= self.cutoff:
-                            continue
-                        if urlparse(link).hostname in ('news.google.com', 'www.bing.com'):
-                            continue
-                        if not any(direct_issuer_title(title, row['Ticker'], row['Company']) for row in self.rows):
-                            continue
-                        output['items'].append({'content': {'title': title, 'canonicalUrl': {'url': link}, 'pubDate': date.isoformat()}, 'discovery_provider': provider})
-                        record['eligible_records'] += 1
-                except Exception as exc:
-                    # Never record request URLs or exception text containing keys.
-                    record['status'] = type(exc).__name__
-                    output['failures'].append(provider + ' discovery failed')
-                    output['pending'] += len(jobs) - index
+                    output['pending'] += 1  # Observed pages never prove exhaustive coverage.
+                    self._checkpoint(output)
+                    # Fair first pass across all symbols before paging prevents one
+                    # active issuer consuming a whole day's credits. Alpaca batch
+                    # pages are cheap and cover 50 companies together.
+                    next_page = payload.get('next_page_token') if provider == 'alpaca' else None
+                    if not next_page or next_page == page:
+                        break
+                    page = next_page
+                if record['status'] in {'provider_stopped', 'quota_budget', 'time_budget', 'request_budget'}:
                     break
-                finally:
-                    if self.checkpoint:
-                        self.checkpoint(self.report, output)
-                    if self.progress:
-                        self.progress(f'News: {provider} discovery completed request {record["requests"]}; {record["eligible_records"]} candidate links')
+            self._checkpoint(output)
         return output
+
+    def search(self, provider, row):
+        """One company query across the whole window, only when buckets are missing."""
+        key = self._key(provider)
+        if not key:
+            self._record(provider)
+            return []
+        query = f'"{row["Company"]}" {row["Ticker"]} company news {self.low.date()} to {self.cutoff.date()}'
+        if provider == 'parallel':
+            url = 'https://api.parallel.ai/v1/search'
+            headers = {'x-api-key': key}
+            body = {'objective': query,
+                    'search_queries': [f'{row["Company"]} company news'],
+                    'mode': 'fast', 'max_chars_total': 3000}
+        elif provider == 'tavily':
+            url = 'https://api.tavily.com/search'
+            headers = {'Authorization': 'Bearer ' + key}
+            body = {'query': query, 'search_depth': 'basic', 'topic': 'news', 'max_results': 10,
+                    'start_date': self.low.date().isoformat(), 'end_date': self.cutoff.date().isoformat(),
+                    'include_answer': False, 'include_raw_content': False, 'auto_parameters': False}
+        else:
+            url = 'https://api.linkup.so/v1/search'
+            headers = {'Authorization': 'Bearer ' + key}
+            body = {'q': query, 'depth': 'standard', 'outputType': 'searchResults'}
+        payload = self._request(provider, url, headers=headers, body=body)
+        items = self._items(provider, payload, 'results') if payload else []
+        self.partial['items'].extend(items)
+        self.partial['pending'] += 1
+        self._checkpoint(self.partial)
+        return items

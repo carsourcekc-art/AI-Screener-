@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-automated-screener
+  group: compact-daily-screener
   cancel-in-progress: false
 
 jobs:
@@ -27,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - name: Refresh latest saved code and immutable outputs
         id: refresh
@@ -83,6 +84,11 @@ jobs:
           NEWSDATA_API_KEY: ${{ secrets.newsdataio || secrets.NEWSDATA_API_KEY }}
           MARKETAUX_API_TOKEN: ${{ secrets.marketauxcom || secrets.MARKETAUX_API_TOKEN }}
           GNEWS_API_KEY: ${{ secrets.gnewsio || secrets.GNEWS_API_KEY }}
+          PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          LINKUP_API_KEY: ${{ secrets.LINKUP_API_KEY }}
+          SCREENER_PROVIDER_USAGE_PATH: ${{ github.workspace }}/state/news_api_usage.json
+          SCREENER_NEWS_LEDGER_PATH: ${{ github.workspace }}/state/rolling_news_v1.json
           SCREENER_KEYED_NEWS: '1'
           PYTHONUNBUFFERED: "1"
           SCREENER_SCHEDULE: ${{ github.event.schedule }}
@@ -153,3 +159,23 @@ jobs:
           fi
 
 
+
+
+      - name: Save reusable news and API usage after every attempt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          for path in state/news_api_usage.json state/rolling_news_v1.json; do
+            if [ -f "$path" ]; then git add -f -- "$path"; fi
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Save reusable news and API usage [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          exit 1

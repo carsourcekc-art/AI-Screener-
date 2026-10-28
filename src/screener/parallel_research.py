@@ -63,7 +63,14 @@ def make_plan(queue, template, run_id, workers=5):
               for index in range(workers)]
     core = {"version": 1, "run_id": str(run_id), "queue_digest": canonical_hash(queue),
             "evidence_metadata": {name: template[name] for name in (*META, *NEWS_CONTRACT_KEYS) if name in template},
-            "checkpoint_tickers": 20, "shards": shards}
+            "checkpoint_tickers": 20, "shards": shards,
+            "execution_policy": {
+                "coordinator": {"model": "gpt-6-luna", "reasoning": "medium"},
+                "research": {"model": "gpt-6-luna", "reasoning": "low"},
+                "major_repair": {"model": "gpt-6-luna", "reasoning": "max"},
+                "progress_interval_seconds": 1800, "max_launch_attempts": 3,
+                "max_worker_restarts": 2, "automatic_resume_ended_run": False,
+                "record_actual_agent_ids_and_models": True}}
     if queue.get("coverage_policy") is not None or queue.get("required_research_coverage_policy") is not None:
         required = queue.get("required_research_coverage_policy", 1)
         quality = assess_research_quality({"coverage_policy": queue.get("coverage_policy")}, required)
@@ -298,4 +305,44 @@ def repaired_retry_plan(report, repaired_pairs, already_retried=()):
     return [deepcopy(item) for item in report["retry_candidates"]
             if (item["ticker"], item["field"]) in repaired
             and (item["ticker"], item["field"]) not in retried]
+
+
+def worker_recovery_actions(plan, report, state):
+    """Produce bounded pending-only work for the coordinator's actual agent tools.
+
+    This never launches a model. The coordinator persists actual control results
+    in state and calls this again after a worker completion/failure event.
+    """
+    owners = _owners(plan)
+    if any(value.get('run_id') != plan['run_id'] or
+           value.get('plan_digest') != plan['plan_digest'] for value in (report, state)):
+        raise ValueError('Recovery state belongs to another run/plan')
+    if state.get('run_active') is not True:
+        return [{'action': 'stop', 'reason': 'explicit run-ID authorization required to resume'}]
+    pending = {}
+    for item in report['pending_fields']:
+        pair = item['ticker'], item['field']
+        if owners.get(pair) != item['shard_id']:
+            raise ValueError('Foreign pending field')
+        pending.setdefault(item['shard_id'], {}).setdefault(pair[0], []).append(pair[1])
+    actions = []
+    for sid, tickers in pending.items():
+        worker = state.get('workers', {}).get(sid, {})
+        launches = worker.get('launch_attempts', 0)
+        failures = worker.get('worker_failures', 0)
+        if any(type(count) is not int or count < 0 for count in (launches, failures)):
+            raise ValueError('Invalid worker attempt counters')
+        if worker.get('status') == 'running' and worker.get('agent_id'):
+            action = 'wait_for_event'
+        elif state.get('agent_controls_available') is False or launches >= 3 or failures >= 3:
+            action = 'coordinator_fallback'
+        else:
+            action = 'restart_pending' if launches or failures else 'launch'
+        actions.append({'shard_id': sid, 'action': action,
+                        'agent_id': worker.get('agent_id'),
+                        'rows': [{'ticker': ticker, 'missing_fields': fields}
+                                 for ticker, fields in list(tickers.items())[:20]],
+                        'remaining_tickers': max(0, len(tickers) - 20)})
+    return actions
+
 

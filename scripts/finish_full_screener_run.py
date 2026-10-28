@@ -12,6 +12,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
 from screener.chatgpt_supplement import timestamp
 from screener.full_run import finalize, read_csv, blank
 from screener.chatgpt_supplement import apply_file
@@ -150,7 +151,18 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_da
             updates[row["Ticker"]] = {"Daily Digest AI Status": status}
     elif pending_rows:
         import pandas as pd
-        from screener.news_digest import enrich_news_frame
+        from importlib import import_module
+        news_digest = import_module('screener.news_digest')
+        enrich_news_frame = news_digest.enrich_news_frame
+        # Keep wrapper batches aligned with the adapter's documented limit.
+        # The hard cap protects this orchestration boundary if an adapter
+        # configuration is raised accidentally. Test doubles without the
+        # exported setting retain the conservative legacy batch size.
+        adapter_limit = getattr(news_digest, "MAX_GEMINI_TICKERS", 5)
+        try:
+            batch_size = min(40, max(1, int(adapter_limit)))
+        except (TypeError, ValueError):
+            batch_size = 5
 
         try:
             budget = min(900.0, max(0.0, float(os.getenv("SCREENER_GEMINI_SECONDS", "480"))))
@@ -158,8 +170,8 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_da
             budget = 480.0
         deadline = time.monotonic() + budget
         permanent_failure = None
-        for start in range(0, len(pending_rows), 5):
-            batch = pending_rows[start:start + 5]
+        for start in range(0, len(pending_rows), batch_size):
+            batch = pending_rows[start:start + batch_size]
             pending = batch
             for attempt in range(2):
                 if not pending:
@@ -278,6 +290,39 @@ def choose_digest_followup(provider, evidence_path, contract, checkpoint):
     return followup
 
 
+def cache_accepted_news(stage, cutoff, *, cache_dir=None):
+    """Carry accepted, reviewed news forward without caching rejected candidates."""
+    from collectors.news_ledger import RollingNewsSources, canonical_url
+    from screener.news_history import NEWS_BUCKETS, publication_value
+    stage = Path(stage)
+    report = json.loads((stage / 'extended_chatgpt_reviewed.report.json').read_text())
+    accepted = {(item['ticker'], item['field'], item['source'])
+                for item in report.get('applied', [])}
+    ledger = RollingNewsSources(cache_dir=cache_dir or ROOT / '.cache/compact',
+                                cutoff=timestamp(cutoff), feeds=())
+    count = 0
+    for row in read_csv(stage / 'extended_chatgpt_reviewed.csv')[1]:
+        for bucket in NEWS_BUCKETS:
+            url = row.get(bucket['url'])
+            if (row['Ticker'], bucket['title'], url) not in accepted:
+                continue
+            published = publication_value(row.get(bucket['published']) or
+                (row.get('News Published Date') if bucket['title'] == 'News Title' else None))
+            if published is None:
+                continue
+            ledger.state['stories'][canonical_url(url)] = {
+                'publication_verified': True, 'symbols': [row['Ticker']],
+                'publication_precision': 'timestamp' if hasattr(published, 'hour') else 'date',
+                'first_observed': row.get('News Enriched At UTC', ''),
+                'source_scope': 'accepted reviewed publisher evidence',
+                'content': {'title': row[bucket['title']], 'pubDate': published.isoformat(),
+                            'canonicalUrl': {'url': url}}}
+            count += 1
+    if count:
+        ledger._save()
+    return count
+
+
 def main():
     parser = argparse.ArgumentParser()
     for name in ("run-directory", "evidence", "research-log", "output"):
@@ -325,8 +370,13 @@ def main():
 
     result = finalize(args.run_directory, args.evidence, args.research_log, args.output,
                       digest_enricher=followup, continue_on_rejected=True)
+    try:
+        result['news_cached_for_future_runs'] = cache_accepted_news(args.output, contract['cutoff'])
+    except (OSError, ValueError, KeyError):
+        result['news_cache_status'] = 'CACHE_SAVE_FAILED; completed CSVs preserved'
     print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
     main()
+

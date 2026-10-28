@@ -1,5 +1,35 @@
 # Current compact screener checkpoint — October 14, 2026
 
+## Current execution policy — 2026-10-27
+
+The current authorization is limited to code and documentation revisions. Do
+not run the screener, call APIs, dispatch workflows or change schedules. For a
+future explicitly authorized run, user-facing progress is at most once every
+30 minutes, plus immediate handoff, completion or action-required blocker
+updates; deterministic logs and checkpoints remain frequent. Wait on actual
+agent completion events instead of polling. For Actions, use completion events
+when available; otherwise check status no more than once per 30 minutes and
+avoid repeated log reads.
+
+Use available actual model controls: up to five Luna low research workers and
+request Luna medium for the coordinator. Record actual worker IDs, models and
+attempts. Prompts cannot force unavailable model or effort controls. Use a
+default model only when permitted and report it accurately. Allow at most
+three launch attempts for transient errors; do not retry unsupported controls
+unchanged. On worker failure, restart/reassign only pending fields within the
+same active run, at most twice, validating checkpoints. The coordinator may
+finish serially if tools permit. Never auto-restart or resume an ended run;
+resumption requires an explicit run ID. Never mark pending work NOT_FOUND or
+claim completion while pending remains.
+
+Start from available source data and research only unresolved fields. Batch
+clean evidence with at most 300 words of article text; retain title, URL and
+original publication date. Avoid redundant per-weekly-bucket searches. Frozen
+strategy prompts, definitions and history stay unchanged.
+
+This current policy supersedes older run-model and progress guidance below;
+the remaining dated run notes are historical records.
+
 No valid new CSV yet. Run [38547268268](https://github.com/thedukeryan/AI-Screener-/actions/runs/38547268268) confirmed the graceful news cutoff works: it visited 132 of 338 candidates, marked 206 for the next pass, and continued through insider collection (47 filings saved). It later stopped in advanced fundamentals after 166 seconds with no progress, before CSV creation. Run [38548113200](https://github.com/thedukeryan/AI-Screener-/actions/runs/38548113200) stopped at required tests: 695 passed, but two new timing tests failed. Their clocks are fixed in commit e3823fd. The next compact run [38615561743](https://github.com/thedukeryan/AI-Screener-/actions/runs/38615561743) is queued. Validate its tests, collection, and CSV before enabling any schedule.
 
 Authoritative status: [SCREENER_STATE.json](SCREENER_STATE.json); goal: [SCREENER_GOAL.md](SCREENER_GOAL.md). Preserve reference bytes, accepted calculations, frozen prompts and historical snapshots.
@@ -113,7 +143,7 @@ This section and docs/LOCKED_FIELDS_2026-10-04.md supersede older unresolved-fie
 - Use GPT-6.1 Sol for ambiguous definitions, prioritization and final review.
 - Two independent Luna workers initially; do not give both workers the same task or file edits.
 - Short task briefs and compact results; do not copy complete chat history or print full API/log payloads.
-- Give progress updates during active work, about every minute when possible.
+- Historical progress guidance is superseded by the current policy at the top of this file.
 - Save each finished task's code, validation and next step to GitHub before moving on.
 - One diagnosed retry per failed operation. Record persistent blockers and continue independent work.
 - Do not repeat passed checks unless code changed, a check failed, or a new concern warrants it.
@@ -233,7 +263,7 @@ Audit found older ticker-specific handling: WTTR/CRCT share-class policies in co
 
 Batch 1 is applied on main, not merely prepared: acceptance register commits plus production five-year/save fixes at 1535886fdceaf7bbd4d5107b607036968b36753b. Five accepted fields required status locks, not new code. Group related fields by shared source/process, aiming around five per progress report, rather than forcing separate fixes/tests/downloads per field. Save each completed independent change promptly.
 
-Main-chat recommendation: remain GPT-6.1 Sol Medium for coordination. The coordinator may spawn new bounded workers with explicitly chosen model/effort (Luna for routine work, Sol High for difficult review); existing workers are not reconfigured in place and the main-chat setting remains user-controlled.
+Historical model recommendation, superseded by the current model policy at the top of this file: use actual available controls and report the model that ran.
 
 ## New full-snapshot verification — October 7 batch 2
 
@@ -361,5 +391,6 @@ Next additions: Maximum Drawdown (20D), (63D), (126D) using existing daily close
 
 
 Post-save verification: implementation fd219ee30328cbbcaba7c31b74adc3844c6f7cd3 is applied on main. Daily Automated Screener [37775072767](https://github.com/thedukeryan/AI-Screener-/actions/runs/37775072767) and Quick Enrichment Verification [37775072660](https://github.com/thedukeryan/AI-Screener-/actions/runs/37775072660) both succeeded. Daily logs confirm 210 tests and 22 subtests passed in 8.88 seconds, eight frozen prompts verified, and immutable Oct7 evening snapshot skipped. Eight changed/new files read back exactly. These checks establish code/integration, not next-session live population or broad numeric acceptance.
+
 
 

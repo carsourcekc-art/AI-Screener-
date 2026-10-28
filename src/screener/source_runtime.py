@@ -201,14 +201,25 @@ class BoundedHttpClient:
                 self._stopped.add(source)
         self._notify()
 
-    def get(self, url, *, timeout=None, headers=None, allow_redirects=False, **kwargs):
+    def get(self, url, **kwargs):
+        return self.request('GET', url, **kwargs)
+
+    def post(self, url, *, json=None, **kwargs):
+        return self.request('POST', url, json_body=json, **kwargs)
+
+    def request(self, method, url, *, timeout=None, headers=None,
+                allow_redirects=False, json_body=None, **kwargs):
+        if method not in {'GET', 'POST'}:
+            raise ValueError('Unsupported HTTP method')
+        if method == 'POST' and allow_redirects:
+            raise ValueError('Authenticated POST redirects are not supported')
         parsed = _public_url(url)
         # Full buffering is intentional and bounded; stream=False compatibility
         # does not permit callers to hold an unbounded live socket.
         kwargs.pop('stream', None)
         params = kwargs.pop('params', None)
         if params:
-            url = requests.Request('GET', url, params=params).prepare().url
+            url = requests.Request(method, url, params=params).prepare().url
         if kwargs:
             raise ValueError('Unsupported HTTP options: ' + ', '.join(sorted(kwargs)))
         seconds = self.timeout if timeout is None else min(self.timeout, _positive(timeout, 'timeout'))
@@ -223,6 +234,8 @@ class BoundedHttpClient:
                 raise SourceWallTimeout('Source wall deadline exhausted')
             payload = {'url': url, 'headers': dict(headers or {}), 'timeout': remaining,
                        'max_body_bytes': self.max_body_bytes}
+            if method == 'POST':
+                payload.update(method=method, json=json_body)
             try:
                 guarded_command = [sys.executable, str(Path(__file__).resolve()),
                                    '--guarded-worker', str(os.getpid()), *self._command]
@@ -298,7 +311,9 @@ def _worker():
                                              type=socket.SOCK_STREAM):
                 if not ipaddress.ip_address(address[4][0]).is_global:
                     raise ValueError('Public source resolved to a private address')
-        with requests.get(payload['url'], headers=payload['headers'],
+        send = requests.post if payload.get('method') == 'POST' else requests.get
+        options = {'json': payload.get('json')} if payload.get('method') == 'POST' else {}
+        with send(payload['url'], headers=payload['headers'], **options,
                           timeout=payload['timeout'], stream=True, allow_redirects=False) as response:
             pieces, size = [], 0
             for piece in response.iter_content(chunk_size=65536):
@@ -324,3 +339,4 @@ if __name__ == '__main__':
     if sys.argv[1:] == ['--http-worker']:
         raise SystemExit(_worker())
     raise SystemExit('Use the bounded HTTP client through the collector')
+

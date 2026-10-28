@@ -4,7 +4,7 @@ import math
 DEFAULTS = {
     "collector_seconds": 6600, "extras_seconds": 900, "news_seconds": 2700,
     "news_request_limit": 3000, "news_min_interval_seconds": .5,
-    "newsdata_request_cap": 20, "alpaca_news_request_cap": 8,
+    "newsdata_request_cap": 200, "alpaca_news_request_cap": 50,
     "web_max_tickers": 5, "web_model": "gpt-6-luna", "web_reasoning": "low",
 }
 
@@ -26,3 +26,4 @@ def runtime_settings(raw):
     if values["web_reasoning"] != "low":
         raise ValueError("This bounded web pilot uses low reasoning")
     return values
+

@@ -64,7 +64,7 @@ def assert_process_terminated(identity, wait_seconds=1):
     while status.exists():
         try:
             fields = status.read_text().split()
-        except FileNotFoundError:
+        except (FileNotFoundError, ProcessLookupError):
             return
         if fields[21] != identity['start_ticks'] or fields[2] == 'Z':
             return
@@ -339,3 +339,16 @@ def test_cleanup_assertion_detects_a_genuinely_live_process(tmp_path):
         process.kill()
         process.wait(timeout=2)
     assert_process_terminated(identity)
+
+
+
+def test_authenticated_post_uses_same_bounded_worker_without_network(tmp_path):
+    command = response_worker(tmp_path, extra="assert data['method']=='POST'\nassert data['json']=={'query':'issuer news'}")
+    http = client(tmp_path, _worker_command=command)
+    response = http.post('https://example.com/search', json={'query': 'issuer news'},
+                         headers={'Authorization': 'Bearer secret'})
+    assert response.json() == {'value': 4}
+    assert http.report()['requests'] == 1
+    assert 'secret' not in json.dumps(http.report())
+    with pytest.raises(ValueError, match='redirects'):
+        http.post('https://example.com/search', json={}, allow_redirects=True)
