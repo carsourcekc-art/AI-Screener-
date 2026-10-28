@@ -186,6 +186,13 @@ def test_five_year_bootstrap_is_enabled_for_research_compact_mode():
 def test_local_budgets_distinguish_public_requests_from_keyed_provider_limits():
     settings = runtime_settings({})
     assert settings["news_seconds"] == 2700
-    assert settings["newsdata_request_cap"] == 20
+    assert settings["newsdata_request_cap"] == 200
+    assert settings["news_request_limit"] == 3000
+    # A lower per-run cap remains independent of the public HTTP budget.
+    limited = runtime_settings({"research_runtime": {"newsdata_request_cap": 20}})
+    assert limited["newsdata_request_cap"] == 20
+    assert limited["news_request_limit"] == settings["news_request_limit"]
+    with pytest.raises(ValueError):
+        runtime_settings({"research_runtime": {"newsdata_request_cap": 201}})
     with pytest.raises(ValueError):
         runtime_settings({"research_runtime": {"news_min_interval_seconds": 0}})
