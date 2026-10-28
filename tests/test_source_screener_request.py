@@ -21,11 +21,14 @@ class SourceLaunchTests(unittest.TestCase):
         return module.validate_request("outputs/research/source_requests/source-test-001.json", value)
 
     def test_explicit_source_request_allowed(self):
-        self.assertEqual(self.validate(self.request())["target"], 500)
+        for target in (50, 100, 200, 500):
+            with self.subTest(target=target):
+                self.assertEqual(self.validate(self.request(target=target))["target"], target)
 
     def test_implicit_or_wrong_targets_rejected(self):
         for changes in ({"enabled": 1}, {"enabled": False}, {"authorization": ""},
-                        {"target": "500"}, {"target": 100}, {"action": "finish"},
+                        {"target": "500"}, {"target": 20}, {"target": True},
+                        {"target": 50.0}, {"target": 501}, {"action": "finish"},
                         {"unknown_flag": True}):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 self.validate(self.request(**changes))
@@ -72,6 +75,21 @@ class SourceLaunchTests(unittest.TestCase):
                 module.dispatch()
             self.assertEqual(api.call_count, 1)
             self.assertEqual(api.call_args.args[0], "POST")
+
+    def test_dispatch_preserves_authorized_target(self):
+        for target in (50, 100, 200, 500):
+            value = dict(self.request(target=target), _new=True)
+            existing = dict(id=123456789, html_url="https://github.com/example/run")
+            with self.subTest(target=target), \
+                 mock.patch.object(module, "PREPARED", SimpleNamespace(read_text=lambda: json.dumps(value))), \
+                 mock.patch.object(module, "find_run", side_effect=[None, existing]), \
+                 mock.patch.object(module, "read_current_state", return_value={}), \
+                 mock.patch.object(module, "api") as api, \
+                 mock.patch.object(module, "write_result"):
+                module.dispatch()
+                api.assert_called_once_with(
+                    "POST", "actions/workflows/research-screener.yml/dispatches",
+                    {"ref": "main", "inputs": {"target": str(target), "request_id": value["request_id"]}})
 
     def test_existing_run_is_recovered_without_new_dispatch(self):
         value = dict(self.request(), _new=False)
