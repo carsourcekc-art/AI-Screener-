@@ -1,3 +1,15 @@
+CURRENT LAUNCH REPAIR — 2026-10-28
+The dedicated source-request route accepts integer targets 50, 100, 200 and
+500 and dispatches exactly the requested target. Use one fresh request ID.
+An unfinished stopped run belongs in suspended_runs with its exact checkpoint
+and complete=false; do not mark it complete or resume it to start a fresh test.
+Keep both active_run slots consistent. Never archive a running source job.
+A user hold blocks collection. A later explicit start request authorizes the
+coordinator to clear that hold and create the requested new run. Preserve all
+prior snapshots/checkpoints and require an explicit run ID to resume them.
+The user currently requested repairs only: DO NOT START THE TEST.
+No live request file was created for this repair; schedules remain off.
+
 GITHUB SCREENER — START, CONTINUE OR FINISH
 Current coordination procedure: 2026-10-27
 
