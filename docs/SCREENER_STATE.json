@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Launch repair saved. Await a new explicit start request for the 50-ticker test; do not launch or resume automatically.",
+  "current_task": "Fresh 50-ticker test authorized; source request pending launcher confirmation.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,8 +25,8 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Launch repair saved. Await a new explicit start request for the 50-ticker test; do not launch or resume automatically.",
-  "status": "PAUSED_AWAITING_EXPLICIT_TEST_START",
+  "next_command": "Fresh 50-ticker test authorized; source request pending launcher confirmation.",
+  "status": "SOURCE_LAUNCH_PENDING",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -241,7 +241,7 @@
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-10-28T04:01:31.705Z",
+  "updated_utc": "2026-10-28T04:05:13.872Z",
   "latest_test_output": {
     "run_id": "38701607876",
     "rows": 22,
@@ -1288,7 +1288,7 @@
     "final_csv_published": false,
     "next": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
   },
-  "user_hold": "User instruction: Fix it. Don't start the test. Clear only on an explicit later start request.",
+  "user_hold": null,
   "launch_repair": {
     "date": "2026-10-28T04:01:31.705Z",
     "status": "OFFLINE_VERIFIED",
@@ -1301,9 +1301,10 @@
     "target_propagation": "Uses authorized request target, never hardcodes 500",
     "old_run_saved": "40284287479",
     "tests_passed": 12,
-    "live_run_started": false,
+    "live_run_started": "request-file trigger pending",
     "request_file_created": false,
     "schedules": "off",
-    "actual_repair_model": "gpt-6.1-sol-wm"
+    "actual_repair_model": "gpt-6.1-sol-wm",
+    "test_authorization": "User said Continue with the test"
   }
 }
