@@ -16,6 +16,7 @@ import urllib.request
 PREFIX = "outputs/research/source_requests/"
 PREPARED = Path(".screener-source-request.json")
 WORKFLOW = "research-screener.yml"
+ALLOWED_TARGETS = (50, 100, 200, 500)
 
 
 def run(*args, **kwargs):
@@ -32,8 +33,8 @@ def validate_request(path, data):
         raise ValueError("Source collection requires enabled=true and action=collect")
     if data.get("authorization") != "new_collection":
         raise ValueError("Explicit new_collection authorization is required")
-    if type(data.get("target")) is not int or data["target"] != 500:
-        raise ValueError("Only normal 500-ticker collection is allowed")
+    if type(data.get("target")) is not int or data["target"] not in ALLOWED_TARGETS:
+        raise ValueError("Collection target must be 50, 100, 200 or 500 tickers")
     allowed = {"enabled", "action", "authorization", "request_id", "target"}
     if set(data) != allowed:
         raise ValueError("Unknown flags are not allowed in source requests")
@@ -169,7 +170,7 @@ def dispatch():
             ensure_no_unfinished_run(read_current_state())
             # One POST only. Ambiguous delivery is never retried blindly.
             api("POST", "actions/workflows/" + WORKFLOW + "/dispatches",
-                {"ref": "main", "inputs": {"target": "500", "request_id": request["request_id"]}})
+                {"ref": "main", "inputs": {"target": str(request["target"]), "request_id": request["request_id"]}})
             for attempt in range(6):
                 existing = find_run(request)
                 if existing:
