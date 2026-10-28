@@ -1,0 +1,32 @@
+BUILD COMPLETE; WAIT FOR A NEW EXPLICIT RUN REQUEST.
+
+Use carsourcekc-art/AI-Screener-, branch fix/durable-missing-field-controller-20261028.
+Read AGENTS.md and docs/MISSING_FIELD_RUNNER.md on that exact branch.
+Do not start collection, research, API calls, workflows or schedules merely by
+reading this file. Do not resume any previous unfinished run automatically.
+
+When the user explicitly starts a test after switching models:
+- Use only the original input attached to that request or explicitly named
+  immutable source snapshot. Take the cutoff from the new request. Never infer
+  current data from an older result or hardcode example dates/ticker counts.
+- Download the three new controller code/test files from this branch if needed.
+  Prepare a unique session before researching; use manifest assignments.
+- Coordinate using the currently selected model. Use actual agent/model controls
+  when available; request Luna low workers and record actual IDs/model settings,
+  launch errors and followups. A script or role description is not an agent.
+- Feed source/API results first when already supplied. Research remaining fields
+  by company/ticker, multiple fields per search. Keep cumulative ticker budgets.
+- Use one receipt/checkpoint per completed ticker, with exact source receipts,
+  direct news URL, original publication date and separate date/age columns.
+  Use no more than 300 words of article body when needed.
+- Submit receipts with record, inspect rejected fields, and use next to identify
+  exact unfinished fields. Continue remaining recovery automatically within the
+  same active session: up to two pending-only worker reassignments, then actual
+  coordinator fallback using available tools and remaining source budgets.
+- Require a successful normal export to label research COMPLETE. An execution
+  limit may produce a clearly INCOMPLETE partial export and explicit stop;
+  never call unsearched fields NOT_FOUND or pretend a pending run is complete.
+- Return the updated CSV plus found/unresolved/pending counts, actual agent count
+  and retries. Report research completion separately from delegation success.
+- Keep GitHub schedules off. Do not use paid APIs or new credentials implicitly.
+  No live adapter or autonomous daily reliability is assumed from offline tests.
