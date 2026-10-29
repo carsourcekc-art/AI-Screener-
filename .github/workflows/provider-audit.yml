@@ -1,0 +1,31 @@
+name: Configured Provider Audit
+run-name: Configured provider inventory and capability audit
+on:
+  push:
+    branches: ['probe/direct-fields-*']
+    paths: ['diagnostics/provider_audit.py', '.github/workflows/provider-audit.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inventory credential presence and test configured providers
+        env:
+          AUDIT_SECRETS_JSON: ${{ toJSON(secrets) }}
+        run: timeout 230s python -u diagnostics/provider_audit.py
+      - name: Preserve report
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -f outputs/provider-audit
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Save configured provider audit results [skip ci]'
+          git push origin "HEAD:$GITHUB_REF_NAME"
