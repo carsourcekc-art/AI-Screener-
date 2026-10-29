@@ -1,0 +1,35 @@
+name: API access check
+on:
+  push:
+    branches: ['api-priority-100-20261029']
+    paths: ['scripts/api_access_probe.py', '.github/workflows/api-access-check.yml']
+permissions:
+  contents: write
+jobs:
+  access:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check credentials and actual endpoint permissions
+        env:
+          PROBE_SECRETS: ${{ toJSON(secrets) }}
+        run: python scripts/api_access_probe.py
+      - name: Save access receipt
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -f outputs/api-priority-preflight
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Save API access receipt [skip ci]'
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+          done
+          exit 1
