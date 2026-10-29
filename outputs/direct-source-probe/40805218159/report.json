@@ -1,0 +1,271 @@
+{
+  "started_at": "2026-10-29T02:15:04.933437+00:00",
+  "run_id": "40805218159",
+  "baseline": "outputs/research/2026-10-27/40642732263/screener.csv",
+  "baseline_sha256": "29a7984f6cc92701eb1d3ba481ef38c725e2e4a33d867f84abaf749871ab2933",
+  "source_session": "2026-10-27",
+  "sample": {
+    "Trades": [
+      "AMC",
+      "DOCS",
+      "SND",
+      "UGP",
+      "AWF"
+    ],
+    "EPS Next Q": [
+      "HSHP",
+      "SND",
+      "AWF"
+    ],
+    "Analyst Recom": [
+      "HSHP",
+      "SND",
+      "AWF"
+    ],
+    "EPS Surprise": [
+      "HSHP",
+      "PDS",
+      "AWF"
+    ],
+    "Revenue Surprise": [
+      "HSHP",
+      "PDS",
+      "AWF"
+    ]
+  },
+  "requests": [
+    {
+      "provider": "Alpaca",
+      "endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+      "requested_at": "2026-10-29T02:15:04.933536+00:00",
+      "http_status": 200,
+      "status": "HTTP_OK"
+    },
+    {
+      "provider": "Alpha Vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "requested_at": "2026-10-29T02:15:05.209113+00:00",
+      "http_status": 200,
+      "status": "HTTP_OK"
+    },
+    {
+      "provider": "Alpha Vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "requested_at": "2026-10-29T02:15:05.379392+00:00",
+      "http_status": 200,
+      "status": "PROVIDER_ERROR",
+      "error_fields": [
+        "Information"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "field": "Trades",
+      "ticker": "AMC",
+      "provider": "Alpaca",
+      "status": "RETURNED_VALUE",
+      "values": [
+        {
+          "value": 78818,
+          "period": "2026-10-27",
+          "feed": "sip",
+          "unit": "eligible_trades",
+          "session": "Alpaca daily bar; regular/extended-hours benchmark equivalence not certified"
+        }
+      ]
+    },
+    {
+      "field": "Trades",
+      "ticker": "DOCS",
+      "provider": "Alpaca",
+      "status": "RETURNED_VALUE",
+      "values": [
+        {
+          "value": 25871,
+          "period": "2026-10-27",
+          "feed": "sip",
+          "unit": "eligible_trades",
+          "session": "Alpaca daily bar; regular/extended-hours benchmark equivalence not certified"
+        }
+      ]
+    },
+    {
+      "field": "Trades",
+      "ticker": "SND",
+      "provider": "Alpaca",
+      "status": "RETURNED_VALUE",
+      "values": [
+        {
+          "value": 2188,
+          "period": "2026-10-27",
+          "feed": "sip",
+          "unit": "eligible_trades",
+          "session": "Alpaca daily bar; regular/extended-hours benchmark equivalence not certified"
+        }
+      ]
+    },
+    {
+      "field": "Trades",
+      "ticker": "UGP",
+      "provider": "Alpaca",
+      "status": "RETURNED_VALUE",
+      "values": [
+        {
+          "value": 12253,
+          "period": "2026-10-27",
+          "feed": "sip",
+          "unit": "eligible_trades",
+          "session": "Alpaca daily bar; regular/extended-hours benchmark equivalence not certified"
+        }
+      ]
+    },
+    {
+      "field": "Trades",
+      "ticker": "AWF",
+      "provider": "Alpaca",
+      "status": "RETURNED_VALUE",
+      "values": [
+        {
+          "value": 3430,
+          "period": "2026-10-27",
+          "feed": "sip",
+          "unit": "eligible_trades",
+          "session": "Alpaca daily bar; regular/extended-hours benchmark equivalence not certified"
+        }
+      ]
+    },
+    {
+      "field": "EPS Next Q",
+      "ticker": "HSHP",
+      "provider": "FMP",
+      "status": "NO_CONFIGURED_KEY"
+    },
+    {
+      "field": "EPS Next Q",
+      "ticker": "SND",
+      "provider": "FMP",
+      "status": "NO_CONFIGURED_KEY"
+    },
+    {
+      "field": "EPS Next Q",
+      "ticker": "AWF",
+      "provider": "FMP",
+      "status": "NO_CONFIGURED_KEY"
+    },
+    {
+      "field": "Analyst Recom",
+      "ticker": "HSHP",
+      "provider": "FMP",
+      "status": "NO_CONFIGURED_KEY"
+    },
+    {
+      "field": "Analyst Recom",
+      "ticker": "SND",
+      "provider": "FMP",
+      "status": "NO_CONFIGURED_KEY"
+    },
+    {
+      "field": "Analyst Recom",
+      "ticker": "AWF",
+      "provider": "FMP",
+      "status": "NO_CONFIGURED_KEY"
+    },
+    {
+      "field": "Analyst Recom",
+      "ticker": "HSHP",
+      "provider": "Finnhub",
+      "status": "NO_CONFIGURED_KEY"
+    },
+    {
+      "field": "Analyst Recom",
+      "ticker": "SND",
+      "provider": "Finnhub",
+      "status": "NO_CONFIGURED_KEY"
+    },
+    {
+      "field": "Analyst Recom",
+      "ticker": "AWF",
+      "provider": "Finnhub",
+      "status": "NO_CONFIGURED_KEY"
+    },
+    {
+      "field": "EPS Surprise",
+      "ticker": "HSHP",
+      "provider": "Alpha Vantage",
+      "status": "RETURNED_CANDIDATE",
+      "values": [
+        {
+          "fiscalDateEnding": "2026-06-30",
+          "reportedDate": "2026-08-11",
+          "reportedEPS": "0.52",
+          "estimatedEPS": "0.47",
+          "surprisePercentage": "10.6383"
+        }
+      ]
+    },
+    {
+      "field": "EPS Surprise",
+      "ticker": "PDS",
+      "provider": "Alpha Vantage",
+      "status": "PROVIDER_ERROR"
+    },
+    {
+      "field": "EPS Surprise",
+      "ticker": "AWF",
+      "provider": "Alpha Vantage",
+      "status": "NOT_TESTED_AFTER_SOURCE_ERROR",
+      "reason": "PROVIDER_ERROR"
+    },
+    {
+      "field": "Revenue Surprise",
+      "ticker": "HSHP",
+      "provider": "FMP",
+      "status": "NO_CONFIGURED_KEY"
+    },
+    {
+      "field": "Revenue Surprise",
+      "ticker": "PDS",
+      "provider": "FMP",
+      "status": "NO_CONFIGURED_KEY"
+    },
+    {
+      "field": "Revenue Surprise",
+      "ticker": "AWF",
+      "provider": "FMP",
+      "status": "NO_CONFIGURED_KEY"
+    }
+  ],
+  "limits": {
+    "max_requests": 16,
+    "global_seconds": 150,
+    "request_timeout_seconds": 8
+  },
+  "scope": "Direct provider return test only. No screener import. Current estimates/ratings are not historical snapshots.",
+  "cost": "Existing credentials only; no purchase, upgrade, GPT or Gemini calls. Remaining provider quotas unknown.",
+  "updated_at": "2026-10-29T02:15:05.477303+00:00",
+  "ended_at": "2026-10-29T02:15:05.477246+00:00",
+  "summary": {
+    "Trades": {
+      "sample_tickers": 5,
+      "returned_values": 5
+    },
+    "EPS Next Q": {
+      "sample_tickers": 3,
+      "returned_values": 0
+    },
+    "Analyst Recom": {
+      "sample_tickers": 3,
+      "returned_values": 0
+    },
+    "EPS Surprise": {
+      "sample_tickers": 3,
+      "returned_values": 1
+    },
+    "Revenue Surprise": {
+      "sample_tickers": 3,
+      "returned_values": 0
+    }
+  },
+  "actual_requests": 3
+}
