@@ -35,10 +35,12 @@ def main():
             outcomes.append({'Ticker':row['Ticker'],'Field':field,'Outcome':status,'Reason':reason})
     pd.DataFrame(rows).to_csv(out/'field_coverage.csv',index=False)
     pd.DataFrame(outcomes).to_csv(out/'field_outcomes.csv',index=False)
-    report={'run_id':run,'rows':len(frame),'fields':len(rows),'populated_cells':sum(r['After all sources'] for r in rows),'unpopulated_cells':sum(r['Missing'] for r in rows),
+    native_news=json.loads((out/'keyed_news_discovery_report.json').read_text()) if (out/'keyed_news_discovery_report.json').exists() else {}
+    bulk=json.loads((out/'bulk_prices.json').read_text()) if (out/'bulk_prices.json').exists() else {}
+    report={'native_news_provider_results':native_news,'bulk_price_results':bulk,'run_id':run,'rows':len(frame),'fields':len(rows),'populated_cells':sum(r['After all sources'] for r in rows),'unpopulated_cells':sum(r['Missing'] for r in rows),
             'priority_api_added_values':len(api.get('fills',[])),'priority_api_requests':len(api.get('requests',[])),
             'selected_order_preserved':frame.Ticker.tolist()==selected.Ticker.tolist(),'selected_tickers_preserved':set(frame.Ticker)==set(selected.Ticker),
-            'scope':'API source collection test only. GPT research and model summaries excluded. Unresolved fields are not certified unavailable.',
+            'core_schema_fields':len([f for f in ref['columns'] if f!='No.']), 'core_populated_cells':sum(sum(not missing(v) for v in frame[f]) for f in ref['columns'] if f!='No.' and f in frame),'scope':'API source collection test only. GPT research and model summaries excluded. Unresolved fields are not certified unavailable.',
             'per_provider':{},'source_health':json.loads((out/'health.json').read_text())}
     for r in api.get('requests',[]):
         p=report['per_provider'].setdefault(r['provider'],{'requests':0,'errors':0,'gap_fills':0});p['requests']+=1;p['errors']+=r.get('status')!='OK'

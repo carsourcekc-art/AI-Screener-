@@ -229,6 +229,9 @@ def main():
              end_to_end_status="API_SOURCE_TEST_ONLY", gpt_research_calls=0, model_digest_calls=0)
     else:
         prepare_full_run(output, cutoff.isoformat())
+    if os.environ.get("SCREENER_API_PRIORITY") == "1":
+        evidence = work / "evidence"
+        if evidence.exists(): shutil.copytree(evidence, output / "source_evidence", dirs_exist_ok=True)
     manifest = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                 for p in output.iterdir() if p.is_file() and p.name != "manifest.json"}
     atomic_json(output / "manifest.json", manifest)

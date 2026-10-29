@@ -113,13 +113,16 @@ class PriorityFinancials:
                 self.put(result,index,'Company',profile.get('name'),'Finnhub','profile2.name')
                 self.put(result,index,'Company Website',profile.get('weburl'),'Finnhub','profile2.weburl')
                 if usd:
-                    v=numeric(profile.get('marketCapitalization'));self.put(result,index,'Market Cap',v*1e6 if v is not None else None,'Finnhub','profile2.marketCapitalization',definition='USD millions converted to USD')
-                    v=numeric(profile.get('shareOutstanding'));self.put(result,index,'Shares Outstanding',v*1e6 if v is not None else None,'Finnhub','profile2.shareOutstanding',definition='millions converted to shares')
+                    v=numeric(profile.get('marketCapitalization'));self.put(result,index,'Market Cap',v*1e6 if v is not None and v>0 else None,'Finnhub','profile2.marketCapitalization',definition='USD millions converted to USD')
+                    v=numeric(profile.get('shareOutstanding'));self.put(result,index,'Shares Outstanding',v*1e6 if v is not None and v>0 else None,'Finnhub','profile2.shareOutstanding',definition='millions converted to shares')
             if usd and any(need(f) for f in METRICS):
                 data=self.get('finnhub',base+'stock/metric',{'symbol':ticker,'metric':'all'},ticker=ticker)
                 if isinstance(data,dict) and data.get('symbol')==ticker:
                     m=data.get('metric',{})
                     for field,key in METRICS.items():
+                        industry=str(row.get('Industry','')).lower()
+                        if field=='EV/EBITDA' and any(x in industry for x in ('bank','insurance')):continue
+                        if field=='Operating Margin' and 'bank' in industry:continue
                         v=numeric(m.get(key))
                         if field=='EV/EBITDA' and v is not None and v<=0:continue
                         self.put(result,index,field,v,'Finnhub',key,definition='provider TTM metric' if key.endswith('TTM') else 'provider latest quarterly ratio' if key.endswith('Quarterly') else 'provider beta; lookback not specified')
