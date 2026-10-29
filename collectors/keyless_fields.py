@@ -210,7 +210,7 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
         if provider is not None and isinstance(source, RollingNewsSources):
             # Cheap feeds/IR and previously verified cached stories get first use.
             # Each fallback query covers all missing weekly buckets for one issuer.
-            for route in ('parallel', 'tavily', 'linkup'):
+            for route in ('tavily', 'parallel', 'linkup'):
                 if all(_text(fields.get(b['title'])) for b in NEWS_BUCKETS):
                     break
                 if time.monotonic() - started + 20 >= max_elapsed_seconds:
@@ -253,5 +253,6 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
                     "visited": checked, "total": total, "pending": pending,
                     "companies_with_headlines": with_news,
                     "limited_or_failed": limited, "http": client.report()}
+
 
 

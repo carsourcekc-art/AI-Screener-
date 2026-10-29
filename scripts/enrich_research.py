@@ -43,6 +43,8 @@ def enrich(frame, *, session, cutoff, destination, cache_dir, settings,
         report["stages"]["market"] = type(exc).__name__
         log("market data unavailable; keeping screener rows")
     try:
+        if os.environ.get("SCREENER_API_ONLY") == "1":
+            raise RuntimeError("GPT_SUPPLEMENT_DISABLED_FOR_API_TEST")
         frame, web = (web_enricher or supplement)(
             frame, cutoff, destination, cache_dir,
             max_tickers=settings["web_max_tickers"], model=settings["web_model"],
@@ -57,6 +59,8 @@ def enrich(frame, *, session, cutoff, destination, cache_dir, settings,
         report["stages"]["web_supplement"] = type(exc).__name__
         log("web supplement unavailable; continuing to Gemini")
     try:
+        if os.environ.get("SCREENER_API_ONLY") == "1":
+            raise RuntimeError("MODEL_DIGEST_DISABLED_FOR_API_TEST")
         frame = (digest_enricher or enrich_news_frame)(
             frame, gemini_key=os.getenv("GEMINI_API_KEY"), now=cutoff)
         report["stages"]["gemini"] = frame["Daily Digest AI Status"].value_counts(dropna=False).to_dict()
@@ -90,3 +94,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

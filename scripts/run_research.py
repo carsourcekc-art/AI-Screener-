@@ -17,6 +17,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
 from screener.calendar import latest_completed_session
 from screener.collection_supervisor import run_supervised
 from screener.compact import atomic_json, coverage, deterministic_candidate_sample, export_frame, immutable_csv
@@ -55,13 +56,13 @@ def main():
         atomic_json(output / "health.json", health)
     if (output / "screener.csv").exists():
         raise RuntimeError("This run already has a saved dataset; refusing to overwrite it")
-    settings_path = ROOT / "config/research.json"
+    settings_path = Path(os.environ.get("SCREENER_RESEARCH_SETTINGS", str(ROOT / "config/research.json"))).resolve()
     runtime = runtime_settings(json.loads(settings_path.read_text()))
     health["local_runtime_budgets"] = runtime
     discovery_path = work / "discovery.json"
     env = os.environ.copy()
     env["SCREENER_PROVIDER_USAGE_PATH"] = str(ROOT / "state/news_api_usage.json")
-    env["SCREENER_NEWS_LEDGER_PATH"] = str(ROOT / "state/rolling_news_v1.json")
+    env["SCREENER_NEWS_LEDGER_PATH"] = os.environ.get("SCREENER_NEWS_LEDGER_PATH", str(ROOT / "state/rolling_news_v1.json"))
     env.update(SCREENER_COLLECTION_MODE="compact", SCREENER_RESEARCH_MODE="1",
         SCREENER_SETTINGS_FILE=str(settings_path), SCREENER_CACHE_DIR=str(cache),
         SCREENER_RESULTS_DIR=str(results), SCREENER_EVIDENCE_DIR=str(work / "evidence"),
@@ -153,6 +154,15 @@ def main():
         retained, output / "source_current_bars.json.gz",
         accepted_vwap_tickers, session,
     )
+    if os.environ.get("SCREENER_API_PRIORITY") == "1":
+        from collectors.priority_financials import PriorityFinancials
+        immutable_csv(output / "before_priority_apis.csv", retained)
+        api_env = os.environ.copy()
+        api_env["SCREENER_PROVIDER_USAGE_PATH"] = env["SCREENER_PROVIDER_USAGE_PATH"]
+        retained, api_report = PriorityFinancials(output / "priority_apis", env=api_env).apply(
+            retained, session, output / "source_current_bars.json.gz")
+        health["priority_api_fills"] = api_report.get("filled_fields", 0)
+        health["priority_api_requests"] = len(api_report["requests"])
     # Optional web, market and Gemini work runs under its own watchdog. Every
     # completed phase saves a working copy; old immutable runs are never edited.
     extras_input, extras_output = results / "extras_input.csv", results / "enhanced.csv"
@@ -192,6 +202,11 @@ def main():
     reference = json.loads((ROOT / "docs/reference/research_export_schema.json").read_text())
     exported = export_frame(retained, reference)
     immutable_csv(output / "extended.csv", retained)
+    if os.environ.get("SCREENER_API_PRIORITY") == "1":
+        from screener.news_history import NEWS_BUCKETS
+        for bucket in NEWS_BUCKETS:
+            for name in (bucket["url"], bucket["published"], bucket["status"]):
+                if name in retained: exported[name] = retained[name].values
     immutable_csv(output / "screener.csv", exported)
     for filename in ("research_checkpoint.json", "compact_collection_report.json", "compact_preselection_exclusions.json"):
         if (results / filename).exists():
@@ -209,7 +224,11 @@ def main():
                 "Stable sample of a provider-filtered universe; not every listed stock",
                 "Source coverage, repeated-session reliability and all-field accuracy remain unproven",
                 "Long-horizon backtests require dated records and later outcomes that do not exist yet"])
-    prepare_full_run(output, cutoff.isoformat())
+    if os.environ.get("SCREENER_API_ONLY") == "1":
+        save("COMPLETE_SOURCE_TEST_WITH_GAPS" if health["collector_completed"] else "PARTIAL_SOURCE_TEST",
+             end_to_end_status="API_SOURCE_TEST_ONLY", gpt_research_calls=0, model_digest_calls=0)
+    else:
+        prepare_full_run(output, cutoff.isoformat())
     manifest = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                 for p in output.iterdir() if p.is_file() and p.name != "manifest.json"}
     atomic_json(output / "manifest.json", manifest)
@@ -230,4 +249,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
