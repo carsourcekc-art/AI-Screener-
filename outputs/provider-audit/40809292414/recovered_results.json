@@ -1,0 +1,29 @@
+{
+  "run_id": "40809292414",
+  "results": [
+    {
+      "provider": "linkup",
+      "test": "Single company controlled relevance test",
+      "status": "RETURNED_DATA",
+      "record_count": 20,
+      "error_messages": null,
+      "quota_headers": {}
+    },
+    {
+      "provider": "gemini",
+      "test": "Supplied text summary using provider recommended available model",
+      "status": "RETURNED_DATA",
+      "record_count": 1,
+      "error_messages": null,
+      "quota_headers": {}
+    }
+  ],
+  "report_recovery": {
+    "reason": "Provider tests completed; report push failed because branch advanced. Compact results recovered from job logs without repeating API calls.",
+    "job_id": 123235531399,
+    "workflow_conclusion": "failure",
+    "provider_test_step": "success",
+    "missing_details": "Full response samples and summary text were not present in the compact log; relevance and exact summary text remain unverified.",
+    "log_time_utc": "2026-10-29T02:56:43.2161269Z"
+  }
+}
