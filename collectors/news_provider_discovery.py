@@ -18,9 +18,9 @@ CAPS = {'alpaca': 50, 'marketaux': 100, 'gnews': 100, 'newsdata': 200,
 MONTHLY = {'parallel': 5000, 'tavily': 1000, 'linkup': 4000}
 DAILY = {'marketaux': 100, 'gnews': 100, 'newsdata': 200}
 KEYS = {'alpaca': ('ALPACA_API_KEY',), 'newsdata': ('NEWSDATA_API_KEY', 'newsdataio'),
-        'marketaux': ('MARKETAUX_API_TOKEN', 'marketauxcom'),
+        'marketaux': ('MARKETAUX_API_TOKEN', 'marketauxcom', 'MARKETAUX'),
         'gnews': ('GNEWS_API_KEY', 'gnewsio'), 'parallel': ('PARALLEL_API_KEY',),
-        'tavily': ('TAVILY_API_KEY',), 'linkup': ('LINKUP_API_KEY',)}
+        'tavily': ('TAVILY_API_KEY',), 'linkup': ('LINKUP_API_KEY', 'LINK_UP_API_KEY')}
 
 
 def company_query(rows):
@@ -189,7 +189,8 @@ class KeyedNewsDiscovery:
                     elif provider == 'marketaux':
                         url, result_key = 'https://api.marketaux.com/v1/news/all', 'data'
                         params = {'api_token': key, 'symbols': ','.join(group), 'language': 'en', 'limit': 3,
-                                  'published_after': self.low.isoformat(), 'published_before': self.cutoff.isoformat(), 'page': page or 1}
+                                  'published_after': self.low.strftime('%Y-%m-%dT%H:%M:%S'),
+                                  'published_before': self.cutoff.strftime('%Y-%m-%dT%H:%M:%S'), 'page': page or 1}
                     elif provider == 'gnews':
                         url, result_key = 'https://gnews.io/api/v4/search', 'articles'
                         params = {'apikey': key, 'q': company_query(group), 'lang': 'en', 'max': 10,
