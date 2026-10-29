@@ -7,7 +7,7 @@ import urllib.request,urllib.parse,urllib.error
 def main():
     raw=json.loads(os.environ.pop('PROBE_SECRETS','{}'))
     secrets={k.upper():v for k,v in raw.items() if v}
-    groups={'fmp':['FMP_API_KEY','FMP'],'finnhub':['FINNHUB_API_KEY','FINNHUB'],'tavily':['TAVILY_API_KEY','TAVILY']}
+    groups={'fmp':['FMP_API_KEY','FMP_API','FMP'],'finnhub':['FINNHUB_API_KEY','FINNHUB_API','FINNHUB'],'tavily':['TAVILY_API_KEY','TAVILY_API','TAVILY']}
     keys={p:next((secrets[n] for n in names if n in secrets),'') for p,names in groups.items()}
     report={'started_at':datetime.now(timezone.utc).isoformat(),'configured':{p:bool(k) for p,k in keys.items()},'secret_names':sorted(k for k in secrets if k!='GITHUB_TOKEN'),'requests':[]}
     out=Path('outputs/api-priority-preflight')/os.environ['GITHUB_RUN_ID'];out.mkdir(parents=True,exist_ok=True)
