@@ -1,0 +1,585 @@
+{
+  "run_id": "40808937515",
+  "started_at": "2026-10-29T02:52:52.789125+00:00",
+  "secret_names": [
+    "ALPACA_API_KEY",
+    "ALPACA_SECRET_KEY",
+    "ALPHAVANTAGE",
+    "ALPHA_VANTAGE",
+    "GEMINI_API_KEY",
+    "GNEWSIO",
+    "LINK_UP_API_KEY",
+    "MARKETAUX",
+    "MARKETAUXCOM",
+    "MARKETAUX_API_TOKEN",
+    "NEWSDATAIO",
+    "PARALLEL_API_KEY"
+  ],
+  "providers": {
+    "alpaca": {
+      "configured": true,
+      "key_names": [
+        "ALPACA_API_KEY"
+      ],
+      "unique_keys": 1
+    },
+    "alpha_vantage": {
+      "configured": true,
+      "key_names": [
+        "ALPHAVANTAGE",
+        "ALPHA_VANTAGE"
+      ],
+      "unique_keys": 1
+    },
+    "newsdata": {
+      "configured": true,
+      "key_names": [
+        "NEWSDATAIO"
+      ],
+      "unique_keys": 1
+    },
+    "marketaux": {
+      "configured": true,
+      "key_names": [
+        "MARKETAUXCOM",
+        "MARKETAUX_API_TOKEN"
+      ],
+      "unique_keys": 1
+    },
+    "gnews": {
+      "configured": true,
+      "key_names": [
+        "GNEWSIO"
+      ],
+      "unique_keys": 1
+    },
+    "parallel": {
+      "configured": true,
+      "key_names": [
+        "PARALLEL_API_KEY"
+      ],
+      "unique_keys": 1
+    },
+    "tavily": {
+      "configured": false,
+      "key_names": [],
+      "unique_keys": 0
+    },
+    "linkup": {
+      "configured": false,
+      "key_names": [],
+      "unique_keys": 0
+    },
+    "gemini": {
+      "configured": true,
+      "key_names": [
+        "GEMINI_API_KEY"
+      ],
+      "unique_keys": 1
+    },
+    "fmp": {
+      "configured": false,
+      "key_names": [],
+      "unique_keys": 0
+    },
+    "finnhub": {
+      "configured": false,
+      "key_names": [],
+      "unique_keys": 0
+    }
+  },
+  "tests": [
+    {
+      "provider": "alpaca",
+      "test": "SIP daily OHLCV and trade counts for five baseline tickers",
+      "endpoint": "https://data.alpaca.markets/v2/stocks/bars",
+      "started_at": "2026-10-29T02:52:52.789676+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "200",
+        "X-Ratelimit-Remaining": "199",
+        "X-Ratelimit-Reset": "1793242373"
+      },
+      "status": "RETURNED_DATA",
+      "record_count": 5,
+      "response_keys": [
+        "bars",
+        "next_page_token"
+      ],
+      "values": {
+        "AMC": [
+          {
+            "c": 2.99,
+            "h": 3.01,
+            "l": 2.87,
+            "n": 78818,
+            "o": 2.92,
+            "t": "2026-10-27T04:00:00Z",
+            "v": 23524958,
+            "vw": 2.965311
+          }
+        ],
+        "AWF": [
+          {
+            "c": 9.57,
+            "h": 9.57,
+            "l": 9.475,
+            "n": 3430,
+            "o": 9.52,
+            "t": "2026-10-27T04:00:00Z",
+            "v": 806061,
+            "vw": 9.50777
+          }
+        ],
+        "DOCS": [
+          {
+            "c": 33.24,
+            "h": 33.25,
+            "l": 32.44,
+            "n": 25871,
+            "o": 33,
+            "t": "2026-10-27T04:00:00Z",
+            "v": 2005915,
+            "vw": 33.007421
+          }
+        ],
+        "SND": [
+          {
+            "c": 4.97,
+            "h": 5,
+            "l": 4.84,
+            "n": 2188,
+            "o": 4.84,
+            "t": "2026-10-27T04:00:00Z",
+            "v": 154612,
+            "vw": 4.963664
+          }
+        ],
+        "UGP": [
+          {
+            "c": 6.4,
+            "h": 6.61,
+            "l": 6.39,
+            "n": 12253,
+            "o": 6.6,
+            "t": "2026-10-27T04:00:00Z",
+            "v": 4327337,
+            "vw": 6.481317
+          }
+        ]
+      }
+    },
+    {
+      "provider": "alpaca",
+      "test": "28 day news for five baseline tickers",
+      "endpoint": "https://data.alpaca.markets/v1beta1/news",
+      "started_at": "2026-10-29T02:52:53.163975+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "200",
+        "X-Ratelimit-Remaining": "199",
+        "X-Ratelimit-Reset": "1793242373"
+      },
+      "status": "RETURNED_DATA",
+      "record_count": 14,
+      "sample": [
+        {
+          "headline": "AMC Entertainment Q3 Earnings Nov. 4: Can Record Run Continue?",
+          "url": "https://www.benzinga.com/trading-ideas/movers/26/10/62658408/amc-entertainment-q3-earnings-nov-4-can-record-run-continue",
+          "created_at": "2026-10-28T14:24:50Z"
+        },
+        {
+          "headline": "Robinhood Earnings Prediction Market Preview: What Will Vlad Tenev Say?",
+          "url": "https://www.benzinga.com/markets/prediction-markets/26/10/62619379/robinhood-earnings-preview",
+          "created_at": "2026-10-27T13:31:58Z"
+        },
+        {
+          "headline": "JPMorgan Downgrades Ultrapar Participa\u00e7\u00f5es to Neutral",
+          "url": "https://www.marketscreener.com/news/jpmorgan-downgrades-ultrapar-participacoes-to-neutral-ce785cded88ef521",
+          "created_at": "2026-10-22T17:01:54Z"
+        },
+        {
+          "headline": "Regal Announces Theatrical Release of 'Heated Rivalry' at AMC and Other Chains",
+          "url": "https://www.prnewswire.com/news-releases/regal-turns-up-the-heat-bringing-heated-rivalry-to-theatres-nationwide-this-november-302916954.html",
+          "created_at": "2026-10-22T13:32:59Z"
+        },
+        {
+          "headline": "Doximity and Wolters Kluwer Announce Partnership for Doximity Ask",
+          "url": "https://www.streetinsider.com/Press+Releases?before_id=27208135",
+          "created_at": "2026-10-20T22:02:19Z"
+        },
+        {
+          "headline": "Health Care Stocks Hit Record Highs, GM Drops Nearly 8%: Stock Market Today",
+          "url": "https://www.benzinga.com/markets/equities/26/10/62475717/health-care-stocks-hit-record-highs-gm-drops-nearly-8-stock-market-today",
+          "created_at": "2026-10-20T16:58:54Z"
+        },
+        {
+          "headline": "BofA Securities Adjusts Price Target on Doximity to $23 From $20",
+          "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-price-target-on-doximity-to-23-from-20-maintains-underperform-rating-ce785cd8d88cf323",
+          "created_at": "2026-10-20T13:33:35Z"
+        },
+        {
+          "headline": "Doximity Reports Q1 2027 Results: Full Earnings Call Transcript",
+          "url": "https://www.benzinga.com/news/26/10/62315483/doximity-reports-q1-2027-results-full-earnings-call-transcript",
+          "created_at": "2026-10-13T08:49:19Z"
+        },
+        {
+          "headline": "Doximity Extends 13-Year Partnership With US News & World Report To Power Doctor Finder, Patient Connect And Best Hospitals Rankings Data",
+          "url": "https://www.benzinga.com/quote/DOCS",
+          "created_at": "2026-10-13T06:04:01Z"
+        },
+        {
+          "headline": "AMC Completes $3.97B Debt Refinancing, Extends Maturities To 2031, 2033",
+          "url": "https://www.benzinga.com/quote/AMC",
+          "created_at": "2026-10-06T10:09:05Z"
+        }
+      ],
+      "response_keys": [
+        "news",
+        "next_page_token"
+      ]
+    },
+    {
+      "provider": "marketaux",
+      "test": "28 day ticker tagged financial news",
+      "endpoint": "https://api.marketaux.com/v1/news/all",
+      "started_at": "2026-10-29T02:52:53.502849+00:00",
+      "http_status": 400,
+      "quota_headers": {
+        "x-ratelimit-limit": "30",
+        "x-ratelimit-remaining": "29"
+      },
+      "error_messages": [
+        "{\"code\": \"malformed_parameters\", \"message\": \"The published_before, published_after parameter(s) are incorrectly formatted.\"}"
+      ],
+      "status": "ACCESS_OR_REQUEST_ERROR"
+    },
+    {
+      "provider": "gnews",
+      "test": "28 day company news",
+      "endpoint": "https://gnews.io/api/v4/search",
+      "started_at": "2026-10-29T02:52:53.630300+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "RETURNED_DATA",
+      "record_count": 4,
+      "sample": [
+        {
+          "title": "Doximity Extends Partnership With US News & World Report",
+          "url": "https://www.marketscreener.com/news/doximity-extends-partnership-with-us-news-world-report-ce785ddddc8cff2c",
+          "publishedAt": "2026-10-13T09:41:34Z"
+        },
+        {
+          "title": "RBC Capital Reaffirms Their Buy Rating on Doximity (DOCS)",
+          "url": "https://markets.businessinsider.com/news/stocks/rbc-capital-reaffirms-their-buy-rating-on-doximity-docs-1036603978",
+          "publishedAt": "2026-10-07T03:49:09Z"
+        },
+        {
+          "title": "Amc Entertainment Holdings, Inc. Announces Results of Tender Offer, Closing of First Lien Notes Offering and New Term Loan Facilities Totaling A $3.97 Billion Refinancing of Existing Debt",
+          "url": "https://www.marketscreener.com/news/amc-entertainment-holdings-inc-announces-results-of-tender-offer-closing-of-first-lien-notes-offe-ce785dd8dc88f123",
+          "publishedAt": "2026-10-06T02:35:25Z"
+        },
+        {
+          "title": "ROSEN, TRUSTED INVESTOR COUNSEL, Encourages Doximity, Inc. Investors to Secure Counsel Before Important Deadline in Securities Class Action - DOCS",
+          "url": "https://www.wallstreet-online.de/nachricht/21472311-rosen-trusted-investor-counsel-encourages-doximity-inc-investors-to-secure-counsel-before-deadline-securities-class-action-docs",
+          "publishedAt": "2026-10-03T23:16:06Z"
+        }
+      ],
+      "response_keys": [
+        "information",
+        "totalArticles",
+        "articles"
+      ]
+    },
+    {
+      "provider": "newsdata",
+      "test": "Recent market news company query",
+      "endpoint": "https://newsdata.io/api/1/market",
+      "started_at": "2026-10-29T02:52:53.848568+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "59",
+        "X-RateLimit-Reset": "1793243275",
+        "Retry-After": "900"
+      },
+      "status": "RETURNED_DATA",
+      "record_count": 10,
+      "sample": [
+        {
+          "symbol": [
+            "4650"
+          ],
+          "title": "AMC stock may move 11% on Nov. 4 earnings, options show",
+          "link": "https://uk.investing.com/news/stock-market-news/amc-stock-may-move-11-on-nov-4-earnings-options-show-93CH-4938335",
+          "pubDate": "2026-10-28 14:44:15"
+        },
+        {
+          "symbol": [
+            "4650"
+          ],
+          "title": "AMC stock may move 11% on Nov. 4 earnings, options show",
+          "link": "https://za.investing.com/news/stock-market-news/amc-stock-may-move-11-on-nov-4-earnings-options-show-93CH-4532133",
+          "pubDate": "2026-10-28 14:44:15"
+        },
+        {
+          "symbol": [
+            "4650"
+          ],
+          "title": "AMC stock may move 11% on Nov. 4 earnings, options show",
+          "link": "https://www.investing.com/news/stock-market-news/amc-stock-may-move-11-on-nov-4-earnings-options-show-93CH-4979880",
+          "pubDate": "2026-10-28 14:43:54"
+        },
+        {
+          "symbol": [
+            "AMCE"
+          ],
+          "title": "AMC Entertainment Q3 Earnings Nov. 4: Can Record Run Continue?",
+          "link": "https://www.benzinga.com/trading-ideas/movers/26/10/62658408/amc-entertainment-q3-earnings-nov-4-can-record-run-continue",
+          "pubDate": "2026-10-28 14:24:50"
+        },
+        {
+          "symbol": [
+            "DOCS1*"
+          ],
+          "title": "DOXIMITY, INC. INVESTORS WITH LOSSES HAVE UNTIL NOVEMBER 16, 2026 TO JOIN SECURITIES CLASS ACTION \u2013 Bernstein Liebhard LLP Announces Deadline",
+          "link": "https://www.globenewswire.com/fr/news-release/2026/10/28/3390322/0/en/doximity-inc-investors-with-losses-have-until-november-16-2026-to-join-securities-class-action-bernstein-liebhard-llp-announces-deadline.html",
+          "pubDate": "2026-10-28 13:48:00"
+        },
+        {
+          "symbol": [
+            "MLAHCEUR"
+          ],
+          "title": "Two sons of doctors built Vera Health, a free medical AI tool; a year after reaching just a few thousand users, their 12-person startup says it serves 800,000 clinicians in 190 countries and has raised $32 million",
+          "link": "https://timesofindia.indiatimes.com/technology/tech-news/two-sons-of-doctors-built-vera-health-a-free-medical-ai-tool-a-year-after-reaching-just-a-few-thousand-users-their-12-person-startup-says-it-serves-800000-clinicians-in-190-countries-and-has-raised-32-million/articleshow/135263716.cms",
+          "pubDate": "2026-10-28 11:37:58"
+        },
+        {
+          "symbol": [
+            "AMCE"
+          ],
+          "title": "AMC Entertainment (AMC) Expected to Release Quarterly Earnings on Wednesday",
+          "link": "https://www.themarketsdaily.com/2026/10/28/amc-entertainment-amc-expected-to-release-quarterly-earnings-on-wednesday.html",
+          "pubDate": "2026-10-28 11:15:34"
+        },
+        {
+          "symbol": [
+            "SND",
+            "NDAQ"
+          ],
+          "title": "Smart Sand (NASDAQ:SND) Stock Crosses Above 200-Day Moving Average \u2013 Time to Sell?",
+          "link": "https://www.americanbankingnews.com/2026/10/28/smart-sand-nasdaqsnd-stock-crosses-above-200-day-moving-average-time-to-sell.html",
+          "pubDate": "2026-10-28 07:41:05"
+        },
+        {
+          "symbol": [
+            "MLAHCEUR"
+          ],
+          "title": "Vera Health Raises $28.5M for Clinical AI Search Engine: Surpasses 800,000 Global Physician Users",
+          "link": "https://hitconsultant.net/2026/10/27/vera-health-raises-28m-series-a-threshold-ventures-evidence-graded-clinical-ai/",
+          "pubDate": "2026-10-27 19:49:55"
+        },
+        {
+          "symbol": [
+            "AMC"
+          ],
+          "title": "Why Is AMC Stock Rising, and Is It a Buying Opportunity?",
+          "link": "https://www.bundle.app/en/finance/why-is-amc-stock-rising-and-is-it-a-buying-opportunity-B2911628-7738-546C-A4DF-2720FD3CDE56",
+          "pubDate": "2026-10-27 16:25:01"
+        }
+      ],
+      "response_keys": [
+        "status",
+        "totalResults",
+        "results",
+        "nextPage"
+      ]
+    },
+    {
+      "provider": "parallel",
+      "test": "Company news web search",
+      "endpoint": "https://api.parallel.ai/v1/search",
+      "started_at": "2026-10-29T02:52:54.231309+00:00",
+      "http_status": 422,
+      "quota_headers": {},
+      "error_messages": [
+        "{\"ref_id\": \"9e9410f5d5bf899d389d06c904c1322f\", \"message\": \"Request validation error.\", \"detail\": {\"errors\": [{\"type\": \"extra_forbidden\", \"loc\": [\"body\", \"max_results\"], \"msg\": \"Extra inputs are not permitted\", \"input\": 5}]}}"
+      ],
+      "status": "ACCESS_OR_REQUEST_ERROR"
+    },
+    {
+      "provider": "tavily",
+      "test": "Company news search",
+      "endpoint": "https://api.tavily.com/search",
+      "started_at": "2026-10-29T02:52:54.356245+00:00",
+      "status": "SKIPPED_NO_CREDENTIAL"
+    },
+    {
+      "provider": "linkup",
+      "test": "Company news search",
+      "endpoint": "https://api.linkup.so/v1/search",
+      "started_at": "2026-10-29T02:52:54.357414+00:00",
+      "status": "SKIPPED_NO_CREDENTIAL"
+    },
+    {
+      "provider": "alpha_vantage",
+      "test": "EPS surprise and quarterly actual versus estimate",
+      "endpoint": "https://www.alphavantage.co/query",
+      "started_at": "2026-10-29T02:52:54.358605+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "RETURNED_DATA",
+      "record_count": 21,
+      "sample": [
+        {
+          "fiscalDateEnding": "2026-06-30",
+          "reportedDate": "2026-08-11",
+          "reportedEPS": "0.52",
+          "estimatedEPS": "0.47",
+          "surprisePercentage": "10.6383"
+        },
+        {
+          "fiscalDateEnding": "2026-03-31",
+          "reportedDate": "2026-05-21",
+          "reportedEPS": "0.1064",
+          "estimatedEPS": "0.13",
+          "surprisePercentage": "-18.1538"
+        },
+        {
+          "fiscalDateEnding": "2025-12-31",
+          "reportedDate": "2026-02-10",
+          "reportedEPS": "0.2892",
+          "estimatedEPS": "0.3",
+          "surprisePercentage": "-3.6"
+        },
+        {
+          "fiscalDateEnding": "2025-09-30",
+          "reportedDate": "2025-11-06",
+          "reportedEPS": "0.204",
+          "estimatedEPS": "0.22",
+          "surprisePercentage": "-7.2727"
+        },
+        {
+          "fiscalDateEnding": "2025-06-30",
+          "reportedDate": "2025-08-08",
+          "reportedEPS": "0.0236",
+          "estimatedEPS": "0.14",
+          "surprisePercentage": "-83.1429"
+        },
+        {
+          "fiscalDateEnding": "2025-03-31",
+          "reportedDate": "2025-05-22",
+          "reportedEPS": "-0.1441",
+          "estimatedEPS": "-0.1116",
+          "surprisePercentage": "-29.1219"
+        },
+        {
+          "fiscalDateEnding": "2024-12-31",
+          "reportedDate": "2025-02-20",
+          "reportedEPS": "0.0232",
+          "estimatedEPS": "0.1679",
+          "surprisePercentage": "-86.1823"
+        },
+        {
+          "fiscalDateEnding": "2024-09-30",
+          "reportedDate": "2024-11-07",
+          "reportedEPS": "0.24",
+          "estimatedEPS": "0.2905",
+          "surprisePercentage": "-17.3838"
+        },
+        {
+          "fiscalDateEnding": "2024-06-30",
+          "reportedDate": "2024-08-16",
+          "reportedEPS": "0.1563",
+          "estimatedEPS": "0.17",
+          "surprisePercentage": "-8.0588"
+        },
+        {
+          "fiscalDateEnding": "2024-03-31",
+          "reportedDate": "2024-05-23",
+          "reportedEPS": "0.06",
+          "estimatedEPS": "0.06",
+          "surprisePercentage": "0"
+        }
+      ],
+      "response_keys": [
+        "symbol",
+        "annualEarnings",
+        "quarterlyEarnings"
+      ]
+    },
+    {
+      "provider": "alpha_vantage",
+      "test": "Fundamental field coverage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "started_at": "2026-10-29T02:53:07.481334+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "error_messages": [
+        "\"Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly unlock all premium endpoints\""
+      ],
+      "status": "ACCESS_OR_REQUEST_ERROR"
+    },
+    {
+      "provider": "alpha_vantage",
+      "test": "News availability",
+      "endpoint": "https://www.alphavantage.co/query",
+      "started_at": "2026-10-29T02:53:20.532786+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "error_messages": [
+        "\"Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly unlock all premium endpoints\""
+      ],
+      "status": "ACCESS_OR_REQUEST_ERROR"
+    },
+    {
+      "provider": "gemini",
+      "test": "List accessible summarization models without generating text",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models",
+      "started_at": "2026-10-29T02:53:20.580614+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "RETURNED_DATA",
+      "record_count": 50,
+      "sample": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "response_keys": [
+        "models",
+        "nextPageToken"
+      ]
+    },
+    {
+      "provider": "fmp",
+      "test": "Quarterly EPS estimates",
+      "endpoint": "https://financialmodelingprep.com/stable/analyst-estimates",
+      "started_at": "2026-10-29T02:53:20.698867+00:00",
+      "status": "SKIPPED_NO_CREDENTIAL"
+    },
+    {
+      "provider": "finnhub",
+      "test": "Analyst rating counts",
+      "endpoint": "https://finnhub.io/api/v1/stock/recommendation",
+      "started_at": "2026-10-29T02:53:20.700279+00:00",
+      "status": "SKIPPED_NO_CREDENTIAL"
+    }
+  ],
+  "scope": "Bounded provider capability test. News results are candidates, not imported or publisher verified. Counts measure returned records, not filled screener fields. Never saved secret values.",
+  "unmapped_secret_names": [
+    "LINK_UP_API_KEY",
+    "MARKETAUX"
+  ],
+  "configured_provider_count": 7,
+  "credential_secret_count": 12,
+  "ended_at": "2026-10-29T02:53:20.701691+00:00",
+  "actual_requests": 10
+}
