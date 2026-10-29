@@ -1,0 +1,274 @@
+{
+  "run_id": "40809132113",
+  "started_at": "2026-10-29T02:54:57.415568+00:00",
+  "secret_names": [
+    "ALPACA_API_KEY",
+    "ALPACA_SECRET_KEY",
+    "ALPHAVANTAGE",
+    "ALPHA_VANTAGE",
+    "GEMINI_API_KEY",
+    "GNEWSIO",
+    "LINK_UP_API_KEY",
+    "MARKETAUX",
+    "MARKETAUXCOM",
+    "MARKETAUX_API_TOKEN",
+    "NEWSDATAIO",
+    "PARALLEL_API_KEY"
+  ],
+  "providers": {
+    "alpaca": {
+      "configured": true,
+      "key_names": [
+        "ALPACA_API_KEY"
+      ],
+      "unique_keys": 1
+    },
+    "alpha_vantage": {
+      "configured": true,
+      "key_names": [
+        "ALPHAVANTAGE",
+        "ALPHA_VANTAGE"
+      ],
+      "unique_keys": 1
+    },
+    "newsdata": {
+      "configured": true,
+      "key_names": [
+        "NEWSDATAIO"
+      ],
+      "unique_keys": 1
+    },
+    "marketaux": {
+      "configured": true,
+      "key_names": [
+        "MARKETAUXCOM",
+        "MARKETAUX_API_TOKEN",
+        "MARKETAUX"
+      ],
+      "unique_keys": 1,
+      "tested_key_names": [
+        "MARKETAUXCOM"
+      ]
+    },
+    "gnews": {
+      "configured": true,
+      "key_names": [
+        "GNEWSIO"
+      ],
+      "unique_keys": 1
+    },
+    "parallel": {
+      "configured": true,
+      "key_names": [
+        "PARALLEL_API_KEY"
+      ],
+      "unique_keys": 1
+    },
+    "tavily": {
+      "configured": false,
+      "key_names": [],
+      "unique_keys": 0
+    },
+    "linkup": {
+      "configured": true,
+      "key_names": [
+        "LINK_UP_API_KEY"
+      ],
+      "unique_keys": 1
+    },
+    "gemini": {
+      "configured": true,
+      "key_names": [
+        "GEMINI_API_KEY"
+      ],
+      "unique_keys": 1
+    },
+    "fmp": {
+      "configured": false,
+      "key_names": [],
+      "unique_keys": 0
+    },
+    "finnhub": {
+      "configured": false,
+      "key_names": [],
+      "unique_keys": 0
+    }
+  },
+  "tests": [
+    {
+      "provider": "marketaux",
+      "test": "Corrected 28 day news dates; credential MARKETAUXCOM",
+      "endpoint": "https://api.marketaux.com/v1/news/all",
+      "started_at": "2026-10-29T02:54:57.416100+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "x-ratelimit-limit": "30",
+        "x-ratelimit-remaining": "29"
+      },
+      "status": "RETURNED_DATA",
+      "record_count": 3,
+      "sample": [
+        {
+          "title": "Is Trending Stock AMC Entertainment Holdings, Inc. (AMC) a Buy Now?",
+          "url": "https://www.zacks.com/stock/news/3014645/is-trending-stock-amc-entertainment-holdings-inc-amc-a-buy-now?cid=CS-ZC-FT-fundamental_analysis|most_searched_stocks-3014645",
+          "published_at": "2026-10-26T12:00:03.000000Z"
+        },
+        {
+          "title": "Doximity: Demand For AI-Driven Platforms In Medical Sector Drives Longer-Term Buy (DOCS)",
+          "url": "https://seekingalpha.com/article/4955901-doximity-demand-for-ai-driven-platforms-in-medical-sector-drives-longer-term-buy",
+          "published_at": "2026-10-21T14:27:38.000000Z"
+        },
+        {
+          "title": "Doximity Inc (DOCS) Shares Surge 6.0% -- What GF Score of 92 Tells Investors",
+          "url": "https://www.gurufocus.com/news/9132895/doximity-inc-docs-shares-surge-60-what-gf-score-of-92-tells-investors",
+          "published_at": "2026-10-20T23:50:16.000000Z"
+        }
+      ],
+      "response_keys": [
+        "meta",
+        "data"
+      ],
+      "metadata": {
+        "found": 14,
+        "returned": 3,
+        "limit": 3,
+        "page": 1
+      }
+    },
+    {
+      "provider": "parallel",
+      "test": "Corrected company news web search",
+      "endpoint": "https://api.parallel.ai/v1/search",
+      "started_at": "2026-10-29T02:54:57.729930+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "RETURNED_DATA",
+      "record_count": 10,
+      "sample": [
+        {
+          "title": "October 6, 2026 - EXHIBIT 99.1 - 8-K: Current report | AMC Entertainment Holdings, Inc. (AMC)",
+          "url": "https://investor.amctheatres.com/sec-filings/all-sec-filings/content/0001104659-26-113853/tm2627016d1_ex99-1.htm",
+          "publish_date": "2026-10-06"
+        },
+        {
+          "title": "AMC Entertainment Holdings, Inc. to Announce Third Quarter 2026 Results and Host Earnings Webcast :: AMC Entertainment Holdings, Inc. (AMC)",
+          "url": "https://investor.amctheatres.com/news-events/press-releases/detail/445/amc-entertainment-holdings-inc-to-announce-third-quarter-2026-results-and-host-earnings-webcast",
+          "publish_date": "2026-10-22"
+        },
+        {
+          "title": "DOCS Investors Have Opportunity to Lead Doximity, Inc.",
+          "url": "https://www.globenewswire.com/news-release/2026/10/26/3388268/0/en/docs-investors-have-opportunity-to-lead-doximity-inc-securities-fraud-lawsuit-with-sbs-law.html",
+          "publish_date": "2026-10-26"
+        },
+        {
+          "title": "DOCS Investors Have Opportunity to Lead Doximity, Inc.",
+          "url": "https://www.globenewswire.com/news-release/2026/10/23/3387488/0/en/docs-investors-have-opportunity-to-lead-doximity-inc-securities-fraud-lawsuit-with-sbs-law.html",
+          "publish_date": "2026-10-23"
+        },
+        {
+          "title": "Press Releases :: AMC Entertainment Holdings, Inc. (AMC)",
+          "url": "https://investor.amctheatres.com/news-events/press-releases",
+          "publish_date": "2026-10-22"
+        },
+        {
+          "title": "DOCS Investors Have Opportunity to Lead Doximity, Inc.",
+          "url": "https://www.globenewswire.com/news-release/2026/10/16/3382642/0/en/docs-investors-have-opportunity-to-lead-doximity-inc-securities-fraud-lawsuit-with-sbs-law.html",
+          "publish_date": "2026-10-16"
+        },
+        {
+          "title": "DOCS Investors Have Opportunity to Lead Doximity, Inc. Securities Fraud Lawsuit with SBS Law - Worldnews.com",
+          "url": "https://article.wn.com/view/2026/10/26/DOCS_Investors_Have_Opportunity_to_Lead_Doximity_Inc_Securit",
+          "publish_date": "2026-10-26"
+        },
+        {
+          "title": "AMC Entertainment Holdings, Inc. to Announce Third Quarter 2026 Results and Host Earnings Webcast - Worldnews.com",
+          "url": "https://article.wn.com/view/2026/10/23/AMC_Entertainment_Holdings_Inc_to_Announce_Third_Quarter_202_s",
+          "publish_date": "2026-10-26"
+        },
+        {
+          "title": "Doximity, Inc. Sued for Securities Law Violations - Contact the DJS Law Group to Discuss Your Rights - DOCS - Worldnews.com",
+          "url": "https://article.wn.com/view/2026/10/21/Doximity_Inc_Sued_for_Securities_Law_Violations_Contact_the_",
+          "publish_date": "2026-10-26"
+        },
+        {
+          "title": "DOCS Shareholder Alert: Doximity, Inc. Securities Class Action Lawsuit - Investors With Losses May Contact SueWallSt - Worldnews.com",
+          "url": "https://article.wn.com/view/2026/09/25/DOCS_Shareholder_Alert_Doximity_Inc_Securities_Class_Action__w",
+          "publish_date": "2026-10-26"
+        }
+      ],
+      "response_keys": [
+        "search_id",
+        "results",
+        "warnings",
+        "usage",
+        "metadata",
+        "session_id"
+      ]
+    },
+    {
+      "provider": "linkup",
+      "test": "Company news with recovered credential alias",
+      "endpoint": "https://api.linkup.so/v1/search",
+      "started_at": "2026-10-29T02:54:58.817560+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "RETURNED_DATA",
+      "record_count": 44,
+      "sample": [
+        {
+          "url": "https://www.linkedin.com/posts/abdulrahmon-gbadebo-a48772356_youth-statement-warsaw-2026-activity-7519843403950440449-yedc?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAHBg1PsBs05Hs97SWm8Pxcrf7gm5Y-F_UWU"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/activity-7520884788497514496-Uvvs?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAHBg1PsBs05Hs97SWm8Pxcrf7gm5Y-F_UWU"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/manon-cruz-648011401_a-photo-carousel-from-the-day-in-marseille-activity-7519877400332144640-3rB1?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAHBg1PsBs05Hs97SWm8Pxcrf7gm5Y-F_UWU"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/alejandra-quintero-oria-173b8827_doma-curated-stays-at-werc-global-2026-activity-7518840637463375872-u5So?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAHBg1PsBs05Hs97SWm8Pxcrf7gm5Y-F_UWU"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/andreluisramoscoutinho_some-highlights-from-esmo-2026-day-1-oct-activity-7519766122439802880-ZYUi?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAHBg1PsBs05Hs97SWm8Pxcrf7gm5Y-F_UWU"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/stella-petrova-932a169b_victoria-since-you-know-how-to-corrupt-security-activity-7520541801590673408-nm4j?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAHBg1PsBs05Hs97SWm8Pxcrf7gm5Y-F_UWU"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/do-raleigh_noteworthy-news-from-raleigh-october-25-activity-7520518099692003328-YaIb?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAHBg1PsBs05Hs97SWm8Pxcrf7gm5Y-F_UWU"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/marie-dunkley-2538b575_after-5-years-of-being-told-that-you-needed-activity-7518849329852424192-cO9A?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAHBg1PsBs05Hs97SWm8Pxcrf7gm5Y-F_UWU"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/the-cliff-news-73b128321_news-update-%E0%A4%AD%E0%A4%A1-%E0%A4%AE-%E0%A4%A8%E0%A4%B6%E0%A4%B2%E0%A4%95-%E0%A4%B8%E0%A4%B5%E0%A4%B8%E0%A4%A5%E0%A4%AF-%E0%A4%B6%E0%A4%B5%E0%A4%B0-activity-7520049178929004544-F5vP?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAHBg1PsBs05Hs97SWm8Pxcrf7gm5Y-F_UWU"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/human-needs-project_dive-into-the-atmosphere-of-the-2026-annual-activity-7520839150049087488-kwa2?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAHBg1PsBs05Hs97SWm8Pxcrf7gm5Y-F_UWU"
+        }
+      ],
+      "response_keys": [
+        "results"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "test": "Summarize supplied text only",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent",
+      "started_at": "2026-10-29T02:55:02.193217+00:00",
+      "http_status": 404,
+      "quota_headers": {},
+      "error_messages": [
+        "{\"code\": 404, \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://ai.google.dev/gemini-api/docs/get-started).\", \"status\": \"NOT_FOUND\"}"
+      ],
+      "status": "ACCESS_OR_REQUEST_ERROR"
+    }
+  ],
+  "scope": "Bounded provider capability test. News results are candidates, not imported or publisher verified. Counts measure returned records, not filled screener fields. Never saved secret values.",
+  "unmapped_secret_names": [],
+  "configured_provider_count": 8,
+  "credential_secret_count": 12,
+  "prior_report": "outputs/provider-audit/40808937515/report.json",
+  "unique_api_key_values": 8,
+  "ended_at": "2026-10-29T02:55:02.339721+00:00",
+  "actual_requests": 4
+}
