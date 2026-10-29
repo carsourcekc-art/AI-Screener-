@@ -1,0 +1,39 @@
+name: Bounded Direct Field Source Probe
+run-name: Direct field API probe ${{ github.ref_name }}
+on:
+  push:
+    branches: ['probe/direct-fields-*']
+    paths:
+      - 'diagnostics/direct_source_probe.py'
+      - '.github/workflows/direct-source-probe.yml'
+permissions:
+  contents: write
+jobs:
+  source_probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test only the selected missing fields
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          ALPHA_VANTAGE: ${{ secrets.ALPHAVANTAGE || secrets.ALPHA_VANTAGE }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY || secrets.FINNHUB }}
+        run: timeout 170s python -u diagnostics/direct_source_probe.py
+      - name: Preserve probe report on this branch
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -d outputs/direct-source-probe ]; then exit 0; fi
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -f outputs/direct-source-probe
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Save bounded direct-source probe results [skip ci]'
+          git push origin "HEAD:$GITHUB_REF_NAME"
