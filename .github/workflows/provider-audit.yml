@@ -1,9 +1,9 @@
 name: Configured Provider Audit
-run-name: Targeted provider request repairs and recovered key test
+run-name: Final Gemini model and Linkup relevance check
 on:
   push:
     branches: ['probe/direct-fields-*']
-    paths: ['diagnostics/provider_audit_repair.py', '.github/workflows/provider-audit.yml']
+    paths: ['diagnostics/provider_audit_final.py', '.github/workflows/provider-audit.yml']
 permissions:
   contents: write
 jobs:
@@ -18,7 +18,7 @@ jobs:
       - name: Inventory credential presence and test configured providers
         env:
           AUDIT_SECRETS_JSON: ${{ toJSON(secrets) }}
-        run: timeout 230s python -u diagnostics/provider_audit_repair.py
+        run: timeout 230s python -u diagnostics/provider_audit_final.py
       - name: Preserve report
         if: always()
         run: |
