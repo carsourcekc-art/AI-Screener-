@@ -1,0 +1,142 @@
+# Screener improvement plan
+
+Saved October 29, 2026. Status: AWAITING USER APPROVAL FOR EVERY BATCH.
+
+This document records proposals. It does not authorize implementation, agents, tests, stock collection, API calls, workflow dispatch, schedules, or resuming an old run. Only backup references and this planning document were authorized today. The user will approve one batch at a time. A batch approval must state whether it includes offline checks or live source testing; do not infer permission for stock collection from code approval.
+
+## Backups
+
+* Main code snapshot: backup/pre-api-main-20261029-oul8h6
+* Main snapshot commit: bafe375b294ba1c9780820838095f4acae5ece50
+* Existing API test code and outputs snapshot: backup/pre-api-test-20261029-oul8h6
+* Test snapshot commit: 63bf5949bed2bb5f5217edab1a153a03db473de5
+* Planning branch: planning/api-improvements-20261029-oul8h6
+* These Git references preserve committed code, documentation and committed outputs. GitHub secrets, account settings and uncommitted work are not included. No secret values were read.
+* Existing API test output: outputs/research/2026-10-28/40857334056
+* The source collection completed; the reviewed output was never completed. Three stale Finnhub analyst ratings remain in the original output and must not be counted as current.
+* Main and the test branch differ. Do not claim a test branch feature is installed in main.
+
+## Execution and agent rules proposed for all batches
+
+* Launch no agents until that batch is approved.
+* Prefer a conversation already selected as Luna Medium for coordination. A Luna child cannot change the parent conversation model. If the active conversation is Sol, do not begin the batch under a false claim that the parent switched to Luna.
+* Use actual agent controls with explicit Luna models and record requested model, actual model when exposed, IDs, assignments and attempts. If the actual model is not exposed, record unknown.
+* Use Luna Low for bounded research and simple review; Luna Medium for implementation and coordination; Luna High for repairs that need it. Luna Max is reserved for one major problem preventing progress. Never silently fall back to Sol or another default.
+* Use one implementation worker and one independent reviewer per approved batch where useful. Assign separate files or sequential ownership to avoid conflicting edits. Do not spawn extra agents merely to fill roles.
+* Preserve approval boundaries. Offline checking and live API testing are different activities. Source collection needs explicit approval of its size and scope.
+* Keep schedules off. Never start or resume a run from a code or planning commit.
+* Request brief updates about every 15 minutes while the Work session is active, plus a completion or serious blocker update. Prefer completion events. Do not perform short repeated status checks or log reads.
+* Frequent machine progress records and checkpoints do not require GPT calls. Fewer chat messages alone do not prevent token use if model processing and polling continue.
+* A prompt cannot guarantee messages or autonomous recovery after a conversation ends or credits are exhausted.
+
+## Proposed batches and planned ownership
+
+All assignments below are planned roles, not launched agents. Actual IDs will be recorded only after approval.
+
+### Batch 1: Launch and credit protection
+
+Planned implementation agent: Luna Medium for startup and coordination controls.
+Planned review agent: separate Luna Low for instructions and independent review.
+
+* Unify AGENTS.md, run procedures and applicable launch settings.
+* Require a confirmed explicit run request before source collection. Preserve unique request IDs and check for an existing matching job before retrying.
+* Record separate choices for API collection, GPT missing field research and Gemini Daily Digest. Disabling GPT research must not disable Gemini.
+* Remove automatic Sol repair/default fallback instructions. Require real model selection where available; report unavailable or unknown controls honestly.
+* Set brief 15 minute monitoring guidance; keep deterministic progress records without repeated model checks.
+* Put bounded launch limits in one place: maximum three attempts within five minutes, including the first. Correct invalid arguments before retrying; never repeat unsupported controls unchanged. Capacity waits count toward the launch budget.
+* Proposed validation: focused offline checks for authorization, duplicate launch prevention, independent GPT/Gemini flags and model fallback rules. No market API calls or ticker run.
+
+Why first: reduce accidental starts and unexpected model credit use before altering collection.
+
+### Batch 2: API configuration and useful allowances
+
+Planned implementation agent: separate Luna Medium for provider settings and pacing.
+Planned review agent: Luna Low for quota accounting and source access review.
+
+* Reconcile main versus the test branch using selected reviewed changes, not a blind merge of test workflows or outputs.
+* Recognize the actual secret names without reading or printing secret values.
+* Prefer Alpaca and Finnhub before smaller daily or monthly providers.
+* Replace arbitrary low per run caps on minute providers with shared provider pacing and demand driven work.
+* Starting pacing proposals, subject to endpoint/account limits: Alpaca at most 180 requests per minute; Finnhub at most 50 requests per minute across news and financial requests combined.
+* Batch symbols where supported. Stop when requested fields are filled or the approved time/request budget is reached. Do not spend unused credits without a useful purpose.
+* Daily providers may use their actual remaining free daily allowance. Monthly providers remain limited backups. Respect provider headers and confirmed entitlement; do not assume all endpoints are free.
+* Persist quota ledgers across jobs and use correct provider reset windows. An unknown balance must not be treated as full unused allowance.
+* Fix GNews spacing and additional publication date mappings, including Tavily published_date.
+* Last test local limits for comparison: Finnhub financial 500/news 100; Alpaca news 10; FMP 35; Alpha Vantage 15; Marketaux 25; GNews 25; NewsData 5; Tavily 25; Parallel and Linkup 0.
+* Do not reinstate paid FMP routes automatically. Retain clear access errors.
+* Proposed validation: offline request accounting, pacing, aliases and saved partial response checks. Any live access sample requires approval with a request cap.
+
+### Batch 3: Accept API news directly
+
+Planned implementation agent: separate Luna Medium for news intake and storage.
+Planned review agent: Luna Low for company/date mapping and duplicate handling.
+
+* Remove the publisher page retrieval requirement for API supplied news. Accept API supplied headlines, dates, URLs and source associations without opening publisher articles.
+* Label provenance as API supplied, publisher not checked; do not label such items publisher verified.
+* Preserve all returned API news records in a source archive. Populate the existing weekly CSV slots from records with usable company associations and dates; keep undated or ambiguous records in the archive without guessing a date or company.
+* Preserve duplicates in raw receipts but deduplicate the useful story list. Distinguish API record counts, unique articles, ticker matches, saved headline slots and unprocessed candidates.
+* Fill separate date, age and URL columns from API metadata. Keep the fixed run cutoff and publication date rules.
+* Save source supplied summaries/descriptions instead of discarding them.
+* Make news cache paths durable and reuse stored articles in later weekly buckets without unnecessary recollection. Preserve old run snapshots.
+* Future review note: consider optional GPT news relevance/date review after API collection and reliability issues are fixed. This review must not silently become mandatory publisher checking again.
+* Proposed validation: saved sample responses covering all four weeks, duplicates, missing dates and blocked publisher pages. No live run without approval.
+
+### Batch 4: Daily Digest
+
+Planned implementation agent: separate Luna Medium for digest generation.
+Planned review agent: Luna Low for evidence and fallback labels.
+
+* Keep Gemini independently enabled when requested, even when GPT research is off.
+* Preserve existing valid digests and checkpoint each batch. Summarize only supplied ticker news, without invented facts or new Gemini research.
+* Use source supplied summaries when useful, with an explicit source label. Otherwise use Gemini for a combined ticker digest. A headline roundup is a labeled fallback, not a claimed article summary.
+* Investigate which existing APIs already supply suitable summaries before adding another API.
+* Current digest ceiling is four Gemini requests with at most 40 tickers per batch and input size limits. This can cover at most 160 tickers before retries; it does not support 500 fully populated tickers in one pass.
+* Size the allowed request budget to the approved run and actual free Gemini model allowance. Keep bounded retries and clear missing reasons.
+* Preserve the user's brief digest format, about 300 characters where practical.
+* Proposed validation: saved news and mocked responses first. Any live Gemini sample needs an approved cap.
+
+### Batch 5: Recovery, partial CSV delivery and continued research
+
+Planned implementation agent: separate Luna Medium for recovery and delivery.
+Planned review agent: Luna Medium for failure scenarios and duplicate prevention.
+
+* Cover both GitHub collection failures and GPT worker failures.
+* Temporary API failure: switch to another suitable free provider, then retry the original later, at most twice after the initial attempt.
+* Minute limit: switch sources during the actual cooldown. Daily quota exhausted: skip that API for the rest of the applicable quota window/run. Invalid key or paid endpoint: skip immediately and record the problem.
+* Retry only still missing fields. Share attempt counts and provider cooldowns across workers; avoid multiplied retries.
+* Separate short request timeouts, real stalled progress and total stage time limits. Do not treat a live heartbeat as completed work.
+* Proposed research worker stall threshold: ten minutes without a saved field/ticker outcome, with at most two replacements. Review this against the chosen chunk size. Existing collector supervision already uses a four minute no progress limit in the main source path.
+* Save checkpoints after each ticker where practical and at every stage. Preserve useful results through optional API, Gemini, worker, upload or artifact failures.
+* Resume only unfinished work in the same approved active run and fixed cutoff. Never recollect completed stocks or auto resume an old ended run.
+* A saved recovery prompt should identify exact run ID, hashes, completed work, attempts, failures and next action. It cannot create a replacement conversation or bypass exhausted ChatGPT credits.
+* After GitHub collection finishes or stops, provide its completed/partial CSV download in chat before GPT research begins.
+* Then continue Luna web/plugin research for missing fields under the same authorized run, and provide a later improved CSV.
+* CSV delivery failure should not discard research results or trigger source recollection.
+* Proposed validation: offline simulated failures and saved partial CSV recovery; live failure tests require separate approval.
+
+### Batch 6: Remaining financial fields and source coverage
+
+Planned research agent: separate Luna Low for a bounded existing API coverage review.
+Planned implementation agent if needed: Luna Medium for approved mappings.
+Planned reviewer: Luna Low for matching periods, units and field definitions.
+
+* Consider testing less used existing APIs for Revenue Surprise, Insider Transactions and Institutional Transactions. They may cover fields overlooked in earlier tests.
+* Record actual requested endpoints, free access, filled field counts, errors, credit use, fiscal periods and definitions. Candidates or request success are not counted as filled fields.
+* Do not substitute reported insider purchases/sales for an ownership percentage change, or institutional holdings for institutional transactions.
+* Assess whether existing balance sheet data can safely calculate matching LT Debt/Equity and Total Debt/Equity values.
+* Apply analyst rating freshness checks and retain rejected stale candidates as evidence.
+* Revenue Surprise requires matching actual and consensus revenue for the same period, currency and units. Do not infer it from revenue growth.
+* Do not add more price APIs merely to duplicate working Alpaca coverage. Add a provider only for a demonstrated remaining gap.
+* Proposed validation: first inspect saved responses and definitions, then an explicitly approved small source test.
+
+## Approval ledger
+
+* Backups and this planning document: authorized and saved.
+* Batch 1 implementation: pending.
+* Batch 2 implementation: pending.
+* Batch 3 implementation: pending.
+* Batch 4 implementation: pending.
+* Batch 5 implementation: pending.
+* Batch 6 research/implementation: pending.
+* Live ticker collection, live API/Gemini tests and GPT research runs: not authorized by this planning request.
+* Actual agents launched for these batches: none.
