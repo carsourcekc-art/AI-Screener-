@@ -1,3 +1,15 @@
+PUBLICATION AND GPT HANDOFF REPAIR
+
+The source publisher uses a separate clean Git worktree, saves the current run
+and API state, retries against the latest branch, and verifies the actual saved
+CSV plus GPT baseline/queue/template before recording chatgpt/handoff.json.
+The shared active run points to this handoff. A workflow failure alone does not
+mean the data was lost: inspect committed source files and readback hashes.
+The active ChatGPT coordinator claims READY_FOR_GPT and performs research.
+GitHub Actions cannot wake a closed ChatGPT conversation or start a model by
+writing JSON. An active coordinator or separately configured execution service
+is required. No OpenAI API or new credential is enabled by this repair.
+
 NEW SCREENER VERSION
 
 STARTUP REPAIR

@@ -1,7 +1,7 @@
 {
   "run_id": "41107007342",
   "code_branch": "planning/api-improvements-20261029-oul8h6",
-  "status": "READY_FOR_GPT",
+  "status": "GPT_RESEARCH_IN_PROGRESS",
   "source_commit": "f75d6775f97b053d34641cadf99b5d4de577b7dc",
   "source_directory": "outputs/research/2026-10-29/41107007342",
   "csv": "outputs/research/2026-10-29/41107007342/screener.csv",
@@ -14,6 +14,12 @@
   "queued_fields": 125,
   "cutoff": "2026-10-29T23:59:59-04:00",
   "complete": false,
-  "next_action": "Source CSV delivered and verified. Claim the saved GPT queue with Luna coordinator and Luna research workers; do not recollect.",
-  "automatic_chatgpt_execution": false
+  "next_action": "Continue saved missing-field research with Luna workers using working TipRanks archive and article tools; web search unavailable; do not recollect.",
+  "automatic_chatgpt_execution": false,
+  "claimed_by": "/root/gpt_run_coordinator",
+  "selected_model": "gpt-6-luna",
+  "selected_reasoning": "medium",
+  "backend_model_attestation": "not separately exposed",
+  "run_active": true,
+  "claimed_utc": "2026-10-30T19:57:37.684Z"
 }
