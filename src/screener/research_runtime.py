@@ -8,6 +8,7 @@ DEFAULTS = {
     "web_max_tickers": 5, "web_model": "gpt-6-luna", "web_reasoning": "low",
     "gpt_research_enabled": True, "gemini_enabled": True,
     "gemini_request_budget": 16,
+    "financial_seconds": 600,
 }
 
 
@@ -16,7 +17,8 @@ def runtime_settings(raw):
     for key, ceiling in (("collector_seconds", 7200), ("extras_seconds", 1200),
                          ("news_seconds", 5400), ("news_request_limit", 5000),
                          ("newsdata_request_cap", 200), ("alpaca_news_request_cap", 180),
-                         ("web_max_tickers", 20), ("gemini_request_budget", 32)):
+                         ("web_max_tickers", 20), ("gemini_request_budget", 32),
+                         ("financial_seconds", 900)):
         value = values[key]
         if type(value) is not int or not 0 < value <= ceiling:
             raise ValueError(f"Invalid local research budget: {key}")

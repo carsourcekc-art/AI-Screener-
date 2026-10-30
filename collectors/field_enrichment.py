@@ -54,6 +54,8 @@ UNVERIFIED = [
 
 
 def number(value):
+    if isinstance(value, bool):
+        return None
     try:
         x = float(value)
         return x if math.isfinite(x) else None
@@ -91,6 +93,76 @@ def analyst_rating(value):
 def annual_growth(actual, forecast):
     a, f = number(actual), number(forecast)
     return 100 * (f-a)/abs(a) if a not in (None, 0) and f is not None else None
+
+
+def fiscal_year_eps_growth(prior_actual, current_forecast, prior_fy, forecast_fy):
+    """Growth from prior reported FY EPS to forecast for the immediately following FY.
+
+    Fiscal-year identities are required: matching two numeric EPS values alone can
+    silently compare different horizons. Returns None when the source omits IDs.
+    """
+    if not prior_fy or not forecast_fy or str(prior_fy) == str(forecast_fy):
+        return None
+    try:
+        if int(forecast_fy) != int(prior_fy) + 1:
+            return None
+    except (TypeError, ValueError):
+        return None
+    prior, forecast = number(prior_actual), number(current_forecast)
+    return 100 * (forecast-prior)/abs(prior) if prior not in (None, 0) and forecast is not None else None
+
+
+def yahoo_current_fy_eps_growth(estimate_table):
+    """Parse yfinance get_earnings_estimate() 0y row using its documented columns.
+
+    ``0y.avg`` is the current-fiscal-year GAAP EPS estimate and ``0y.yearAgoEps``
+    is its prior-year comparison. The helper never uses 1y/next-FY estimates.
+    """
+    try:
+        if estimate_table is None or estimate_table.empty or '0y' not in estimate_table.index:
+            return {'value': None, 'status': 'MISSING_CURRENT_FY_ESTIMATE'}
+        row = estimate_table.loc['0y']
+        if isinstance(row, pd.DataFrame):
+            return {'value': None, 'status': 'AMBIGUOUS_CURRENT_FY_ROW'}
+        forecast, prior = number(row.get('avg')), number(row.get('yearAgoEps'))
+        if forecast is None or prior is None:
+            return {'value': None, 'status': 'MISSING_CURRENT_OR_PRIOR_FY_EPS'}
+        if prior == 0:
+            return {'value': None, 'status': 'ZERO_PRIOR_FY_EPS'}
+        return {'value': 100*(forecast-prior)/abs(prior), 'status': 'OK',
+                'source': 'Yahoo get_earnings_estimate 0y row',
+                'definition': 'current_fy_gaap_eps_estimate_change_vs_absolute_prior_year_eps_v1',
+                'basis': 'change_vs_absolute_prior_year_eps',
+                'fiscal_horizon': '0y current fiscal year', 'forecast_eps': forecast,
+                'prior_year_eps': prior, 'unit': 'percentage_points'}
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return {'value': None, 'status': 'INVALID_CURRENT_FY_ESTIMATE_INPUT'}
+
+
+def revenue_surprise_candidate(values, *, cutoff=None):
+    """Validate a same-period/currency/unit actual-consensus revenue pair.
+
+    TradingView's reported and forecast values are from its same quarterly
+    revenue metric; absent currency, period, release-date or raw-pair evidence
+    means we retain the candidate as unavailable.
+    """
+    actual = number(values.get('revenue_fq'))
+    estimate = number(values.get('revenue_forecast_fq'))
+    period = iso_day(values.get('fiscal_period_end_fq'))
+    currency = values.get('currency')
+    released = iso_day(values.get('earnings_release_trading_date_fq'))
+    direct = number(values.get('revenue_surprise_percent_fq'))
+    if (actual is None or actual < 0 or estimate is None or estimate <= 0 or not period
+            or not isinstance(currency, str) or not currency.strip()
+            or not released or period > released
+            or (cutoff and (released > str(cutoff) or period > str(cutoff)))):
+        return {'status': 'UNVERIFIED_PERIOD_CURRENCY_UNITS_OR_RELEASE', 'value': None}
+    calculated = 100 * (actual-estimate)/abs(estimate)
+    if direct is None or abs(calculated-direct) > max(.1, abs(direct)*.01):
+        return {'status': 'SOURCE_PERCENT_MISMATCH', 'value': None}
+    return {'status': 'OK_MATCHED_PERIOD', 'value': calculated, 'actual': actual,
+            'estimate': estimate, 'period': period, 'currency': currency.strip().upper(),
+            'unit': 'TradingView revenue metric units', 'release_date': released}
 
 
 def iso_day(value):
@@ -259,6 +331,9 @@ class TestedEnrichment:
                 bank = 'bank' in industry
                 financial = bank or 'insurance' in industry
                 candidate = values.get(column)
+                revenue = revenue_surprise_candidate(values, cutoff=self.target.isoformat()) if field == 'Revenue Surprise %' else None
+                if field == 'Revenue Surprise %':
+                    candidate = revenue.get('value')
                 if field == 'Analyst Recom':
                     candidate = analyst_rating(candidate)
                 allow = not ((bank and field == 'Operating Margin') or (financial and field == 'EV/EBITDA'))
@@ -273,18 +348,27 @@ class TestedEnrichment:
                     period_end=iso_day(values.get('fiscal_period_end_fq')) if field not in ('Shares Float','EPS Next Q','Beta','Analyst Recom') else None,allow=allow)
                 if field == 'EPS Next Q':
                     record['estimate_period_status']='PROVIDER_NEXT_FQ_UNVERIFIED'
+                if field == 'Revenue Surprise %':
+                    record['candidate_validation_status'] = revenue.get('status', 'SOURCE_UNAVAILABLE')
+                    record.update({key: value for key, value in revenue.items() if key not in {'value', 'status'}})
+                    if number(frame.loc[index].get('Revenue Surprise %')) is None:
+                        frame.loc[index, 'Revenue Surprise Status'] = revenue.get('status', 'SOURCE_UNAVAILABLE')
                 if record['used_candidate'] and field == 'Shares Float':
                     frame.loc[index,'Float Source'] = 'TradingView float shares'
                 if record['used_candidate'] and field == 'Revenue Surprise %':
                     frame.loc[index,'Revenue Surprise Source'] = 'TradingView reported vs consensus'
-                    frame.loc[index,'Revenue Surprise Actual'] = values.get('revenue_fq')
-                    frame.loc[index,'Revenue Surprise Estimate'] = values.get('revenue_forecast_fq')
-                    frame.loc[index,'Revenue Surprise Date'] = iso_day(values.get('earnings_release_trading_date_fq'))
+                    frame.loc[index,'Revenue Surprise Actual'] = revenue['actual']
+                    frame.loc[index,'Revenue Surprise Estimate'] = revenue['estimate']
+                    frame.loc[index,'Revenue Surprise Date'] = revenue['release_date']
+                    for key, col in [('Status','status'),('Period','period'),('Currency','currency'),('Unit','unit'),('Retrieved At',None)]:
+                        frame.loc[index,'Revenue Surprise '+key] = self.captured_at if col is None else revenue[col]
             if not float_only:
-                self.replace(frame,index,t,'EPS Growth This Year',annual_growth(values.get('earnings_per_share_fy'),values.get('earnings_per_share_forecast_next_fy')),
+                # These fields are the reported current FY and next FY estimate;
+                # they do not establish the prior-actual/current-forecast pair.
+                self.replace(frame,index,t,'EPS Growth This Year',None,
                     {**meta,'unit':'percentage_points','actual_eps':values.get('earnings_per_share_fy'),
-                     'forecast_eps':values.get('earnings_per_share_forecast_next_fy')},
-                    'forecast_next_fy_vs_reported_fy_abs_base_v1',period_end=iso_day(values.get('fiscal_period_end_fy')))
+                     'forecast_eps':None,'status':'MISSING_MATCHED_FISCAL_YEAR_IDENTITY'},
+                    'prior_reported_fy_to_current_forecast_fy_abs_base_v2',period_end=iso_day(values.get('fiscal_period_end_fy')))
         return frame
 
     def load_finra(self):

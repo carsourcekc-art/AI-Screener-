@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Batches 3, 4 and 5 implemented in the one new screener; offline integration verified; no live run started.",
+  "current_task": "Batch 6 financial fields integrated into the same new screener; offline checks passed; no live run started.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,7 +25,7 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Review remaining financial field coverage on the same branch. A real source/API/Gemini run requires explicit authorization.",
+  "next_command": "Financial code saved. Keep the small/live run on hold until explicitly requested; exact ownership coverage still needs suitable complete source data.",
   "status": "NEW_SCREENER_DEVELOPMENT",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -1336,11 +1336,10 @@
       2,
       3,
       4,
-      5
-    ],
-    "remaining_batches": [
+      5,
       6
     ],
+    "remaining_batches": [],
     "source_delivery_receipt": "outputs/research/SESSION/RUN_ID/source_delivery.json",
     "implementation_agents": [
       {
@@ -1378,6 +1377,48 @@
       "gemini_calls": 0,
       "workflow_dispatches": 0,
       "live_run": "NOT_STARTED"
+    },
+    "remaining_work": [
+      "Complete source data for exact insider and institutional ownership changes where unavailable.",
+      "Explicitly authorized bounded live validation of source coverage and execution."
+    ],
+    "financial_implementation": {
+      "status": "IMPLEMENTED_OFFLINE_VERIFIED",
+      "scope": "Same primary collector and working branch; original and backup unchanged.",
+      "fields": [
+        "EPS Growth This Year",
+        "Revenue Surprise",
+        "LT Debt/Equity",
+        "Total Debt/Equity",
+        "Analyst Recom",
+        "EPS Surprise",
+        "Distinct exact ownership and separately labeled estimates"
+      ],
+      "limitations": [
+        "No live coverage measured.",
+        "Exact ownership changes require complete comparable total positions; samples and Form 4 flow are not substitutes.",
+        "Revenue surprise requires matched actual/consensus period, currency and units; unavailable pairs remain missing.",
+        "EPS growth preserves the absolute prior EPS denominator convention and labels it."
+      ],
+      "offline_checks_passed": 80,
+      "frozen_prompt_hashes_verified": 8,
+      "compilation": "PASS",
+      "diff_check": "PASS",
+      "final_independent_review": "Reported blockers resolved; no further blocker found in narrow review.",
+      "provider_calls": 0,
+      "gemini_calls": 0,
+      "workflow_dispatches": 0,
+      "small_run_started": false,
+      "implementation_agents": [
+        "/root/financial_definitions",
+        "/root/ownership_financials",
+        "/root/financial_api",
+        "/root/financial_review"
+      ],
+      "final_review_agent": "/root/financial_final_review",
+      "actual_model_attestation": "not exposed separately",
+      "prior_saved_source_evidence_commit": "63bf5949bed2bb5f5217edab1a153a03db473de5",
+      "prior_saved_source_report": "outputs/research/2026-10-28/40857334056/priority_apis/priority_api_report.json"
     }
   }
 }

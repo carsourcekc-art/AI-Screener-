@@ -108,6 +108,8 @@ def main():
     env["SCREENER_PROVIDER_USAGE_PATH"] = str(ROOT / "state/news_api_usage.json")
     env["SCREENER_NEWS_LEDGER_PATH"] = str(ROOT / "state/rolling_news_v1.json")
     env["SCREENER_SOURCE_CUTOFF"] = cutoff.isoformat()
+    env["SCREENER_SOURCE_OUTPUT_DIR"] = str(output)
+    env["SCREENER_FINANCIAL_SECONDS"] = str(runtime["financial_seconds"])
     env["SCREENER_GPT_RESEARCH_ENABLED"] = "1" if runtime["gpt_research_enabled"] else "0"
     env["SCREENER_SKIP_GEMINI"] = "0" if runtime["gemini_enabled"] else "1"
     env["SCREENER_GEMINI_REQUEST_BUDGET"] = str(runtime["gemini_request_budget"])
@@ -184,7 +186,8 @@ def main():
             cwd=work, env=env, deadline_seconds=runtime["collector_seconds"], stall_seconds=240, heartbeat_seconds=20,
             progress_prefixes=("Compact stage:", "Collection progress:", "News:", "Insiders:",
                 "Insider catch-up:", "Saved", "Updated", "Checking", "Stocks proceeding",
-                "Market session", "Tested field", "Saving", "Downloading", "Research checkpoint:"),
+                "Market session", "Tested field", "Saving", "Downloading", "Research checkpoint:",
+                "Financials:", "Priority APIs:"),
             progress_file=cache / "compact_stage.json", checkpoint_file=work / "collection_supervisor.json")
     except Exception as exc:
         collector_error = {"error_type": type(exc).__name__, "detail": str(exc)[:300]}
@@ -192,7 +195,9 @@ def main():
     checkpoint = output / "source_checkpoint.csv"
     extended = results / "compact_extended.csv"
     collected = pd.DataFrame()
-    for path in (checkpoint, extended):
+    # Recovery files are chronological: the final collector export wins over
+    # the earlier API-only checkpoint, including final field provenance.
+    for path in (output / "financial_apis/priority_checkpoint.csv", checkpoint, extended):
         if path.exists():
             from screener.research import merge_useful
             collected = merge_useful(collected, pd.read_csv(path, low_memory=False))

@@ -17,8 +17,6 @@ from .profiles import evaluate_filters, truth_values
 INCOMPATIBLE = {
     "All-Time High": "Existing range covers five years, not lifetime",
     "All-Time Low": "Existing range covers five years, not lifetime",
-    "Insider Transactions": "Existing estimate is not total ownership change",
-    "Institutional Transactions": "Existing holder sample is not total ownership change",
 }
 ALIASES = {"Revenue Surprise": "Revenue Surprise %"}
 SCALE = {"Market Cap": 1e6, "Sales": 1e6, "Shares Float": 1e6,
@@ -213,6 +211,14 @@ def export_frame(frame, reference):
     provenance_columns = [bucket[field] for bucket in NEWS_BUCKETS
                           for field in ("url", "source", "provenance")]
     provenance_columns += ["Daily Digest AI Status", "Daily Digest Method", "Daily Digest Provider"]
+    financial_prefixes = ('Revenue Surprise ', 'EPS Growth This Year ', 'LT Debt/Equity ',
+                         'Total Debt/Equity ', 'Insider Transactions ', 'Institutional Transactions ',
+                         'Analyst Recom ', 'EPS Surprise ', 'Financial Detail ',
+                         'Insider Form4 Net P/S Activity ', 'Institutional Holder Sample Transactions ')
+    provenance_columns += [name for name in frame if name.startswith(financial_prefixes)]
+    estimates = ['Insider Form4 Net P/S Activity % Est', 'Institutional Holder Sample Transactions % Est']
+    provenance_columns += [name for name in estimates if name in frame]
+    pct_fields.update(estimates)
     columns = list(dict.fromkeys(list(reference["columns"]) + list(NEWS_USER_COLUMNS) + provenance_columns))
     for field in columns:
         if field == "No.":
@@ -221,6 +227,9 @@ def export_frame(frame, reference):
             out[field] = ""
         else:
             values = frame.get(ALIASES.get(field, field), pd.Series("", index=frame.index)).copy()
+            if field in {'Insider Transactions', 'Institutional Transactions'}:
+                status = frame.get(field + ' Status', pd.Series('', index=frame.index))
+                values = values.where(status.eq('OK_EXPLICIT_TOTAL_POSITION_CHANGE'), '')
             if field in SCALE:
                 values = pd.to_numeric(values, errors="coerce") / SCALE[field]
             if field in pct_fields:

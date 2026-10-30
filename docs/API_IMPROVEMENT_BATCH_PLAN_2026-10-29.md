@@ -137,7 +137,7 @@ Planned reviewer: Luna Low for matching periods, units and field definitions.
 * Batch 3 implementation: completed on the one working screener. API supplied news bypasses publisher fetches, keeps API provenance and source summaries, supports timestamp and date precision, preserves raw receipts and duplicate instances, carries news through weekly buckets, and merges local/durable receipt archives without losing newer entries.
 * Batch 4 implementation: completed on the same working screener. GPT research and Gemini have independent switches. Digest batches checkpoint individually, retain source/method labels, distinguish source summaries and headline fallbacks, and share an atomic request ledger across source and completion stages. Default local allowance is 16 attempts, configurable from 1 to 32; it is not a claim about the provider account quota. Offline synthetic 500 row verification used 13 mocked batch calls, then zero on exact checkpoint replay. No live model call.
 * Batch 5 implementation: completed on the same working screener. News provider errors distinguish transient retries, minute cooldown, daily quota and terminal access failure; Retry After seconds and HTTP dates are honored. Retry limits persist per run/work item. Worker stall recovery uses saved outcomes, a 600 second limit and at most two replacements. Source collection checkpoints and a formatted partial CSV survive optional failures. source_delivery.json instructs the active coordinator to deliver the saved source CSV before requested GPT research; GitHub cannot itself send a ChatGPT download. Completion paths save successful digest checkpoints and request usage even after failure.
-* Batch 6 research/implementation: pending.
+* Batch 6 implementation: completed on the same new screener; live coverage remains unverified. Current FY EPS growth uses Yahoo's current year estimate and its prior year EPS, with the existing absolute prior EPS convention labeled. Fresh and cached balance inputs compute distinct same period long term and total debt/equity. Revenue surprise accepts only reconciled actual/consensus pairs with dated quarter and currency context. The actual primary collector invokes a bounded Yahoo then API financial stage, saves source inputs and partial results, and preserves accepted existing values. Finnhub analyst ratings reject stale, future, fractional count and conflicting records; Alpha Vantage EPS surprise requires consistent actual/estimate and fiscal period no later than report date or cutoff. Exact total ownership changes remain unavailable without complete comparable snapshots; Form 4 and listed holder samples have separate estimate labels and provenance. News and financial Finnhub requests share persistent pacing. FMP and the previously empty Finnhub earnings route stay disabled. Final collector metadata wins over earlier API checkpoints during recovery. Eighty focused offline checks and eight frozen prompt hashes passed; independent final review found the reported integration defects resolved. No live calls or workflow dispatch.
 * Live ticker collection, live API/Gemini tests and GPT research runs: not authorized by this planning request.
 * Actual agents launched for Batches 3 through 5: `/root/api_news_build`, `/root/digest_build`, `/root/recovery_build` (requested `gpt-6-luna`, medium reasoning), and `/root/combined_review` (requested `gpt-6-luna`, low reasoning). The platform returned actual task IDs but no separate actual-model attestation. The selected parent coordinated integration. Earlier ledger text for Batches 1 and 2 remains historical.
 
@@ -152,4 +152,31 @@ Validation: 27 existing focused checks passed. All 15 workflow files parsed and 
 
 The user explicitly requested multiple agents to complete more work together. Three implementation agents edited separate files in the same local working version; a separate reviewer found and checked fixes for provider retry behavior, receipt merging, metadata preservation, fallback summaries and durable request counts. The coordinator integrated the source workflow, settings, partial delivery and same-run completion paths. Focused offline suites passed, all eight frozen prompt hashes were unchanged, and actual Git save commands were exercised against a temporary local repository. Integration used synthetic inputs and mocked model responses only. Main and the original backup are not implementation targets. No market API, Gemini call, screener run or workflow dispatch was authorized or started.
 
-Remaining work: Batch 6 financial field/source review and an explicitly authorized bounded real run. Existing provider entitlements, current account quotas, live coverage and live unattended behavior still require that validation. API raw receipts are retained for audit; archive growth should be measured during bounded validation.
+Remaining work: obtain suitable complete ownership data where unavailable, and an explicitly authorized bounded real run. Existing provider entitlements, current account quotas, live coverage and live unattended behavior still require validation. API raw receipts are retained for audit; archive growth should be measured during bounded validation. The user has explicitly held the small run.
+
+## Financial source evidence and offline verification
+
+The source review used the already saved report at commit
+`63bf5949bed2bb5f5217edab1a153a03db473de5`, path
+`outputs/research/2026-10-28/40857334056/priority_apis/priority_api_report.json`.
+That historical sample recorded 164 requests and 118 fills, including 100 Alpaca
+trade counts, 13 Finnhub fills and five Alpha Vantage EPS surprise fills. Eight
+Finnhub stock/earnings responses returned no records. Three FMP requests were
+HTTP 403 for premium access. These are historical observations, not a new run
+or a guarantee of current entitlement or coverage.
+
+Implementation agents recorded before the credit interruption were
+`/root/financial_definitions`, `/root/ownership_financials` and
+`/root/financial_api` with requested Luna medium, plus `/root/financial_review`
+with requested Luna low. The platform exposed task IDs without separate model
+attestation. `/root/financial_final_review` performed the final read only review
+using the inherited conversation model. The coordinator integrated changes in
+this single working version. No agent started live research or collection.
+
+Offline checks cover calculations, missing and malformed data, cache replay,
+partial endpoint failures, provider exclusions, date and currency checks,
+source label replacement, shared request spacing, actual collector stage
+invocation, final checkpoint precedence and CSV estimate labels. All 80 focused
+checks passed. Compilation and whitespace checks passed, and all eight frozen
+prompt files matched their hashes. These checks used mocked providers and
+synthetic data, not market requests. Live validation remains on hold.

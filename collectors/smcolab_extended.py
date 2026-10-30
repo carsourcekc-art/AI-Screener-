@@ -2448,6 +2448,11 @@ def earnings_estimates(ticker_object):
 
     try:
         estimate = ticker_object.get_earnings_estimate()
+        from field_enrichment import yahoo_current_fy_eps_growth
+        current_fy = yahoo_current_fy_eps_growth(estimate)
+        result['EPS Growth This Year'] = current_fy.get('value')
+        for key in ('status', 'source', 'basis', 'definition'):
+            result['EPS Growth This Year ' + key.title()] = current_fy.get(key)
         if estimate is not None and not estimate.empty and "0q" in estimate.index:
             result["EPS Next Q"] = safe_number(
                 estimate.loc["0q"].get("avg")
@@ -5931,69 +5936,51 @@ def fetch_advanced_fundamental_fields(symbol, cached_fields=None, institutional_
 
     t = yf.Ticker(symbol)
 
-    # Revenue surprise: use Yahoo historical earnings table only when
-    # both revenue estimate and reported revenue are actually supplied.
+    # A revenue pair needs its own quarter and currency context; EPS rows and
+    # unrelated sales-growth values cannot establish a revenue surprise.
     if not institutional_only and not ratio_only:
+        out["Revenue Surprise Status"] = "SOURCE_UNAVAILABLE"
         try:
             ed = t.get_earnings_dates(limit=12)
             if isinstance(ed, pd.DataFrame) and not ed.empty:
-                rev_est_col = _find_col(
-                    ed,
-                    [
-                        "Revenue Estimate",
-                        "RevenueEstimate",
-                        "Revenue Est.",
-                    ],
-                )
-                rev_actual_col = _find_col(
-                    ed,
-                    [
-                        "Reported Revenue",
-                        "ReportedRevenue",
-                        "Revenue Actual",
-                        "Actual Revenue",
-                    ],
-                )
-
-                if rev_est_col is not None and rev_actual_col is not None:
+                rev_est_col = _find_col(ed, ["Revenue Estimate", "RevenueEstimate", "Revenue Est."])
+                rev_actual_col = _find_col(ed, ["Reported Revenue", "ReportedRevenue", "Revenue Actual", "Actual Revenue"])
+                period_col = _find_col(ed, ["Fiscal Period End", "FiscalDateEnding", "Period End"])
+                currency_col = _find_col(ed, ["Currency", "Revenue Currency"])
+                if all(column is not None for column in (rev_est_col, rev_actual_col, period_col, currency_col)):
+                    from field_enrichment import revenue_surprise_candidate
                     work = ed.copy()
-                    work.index = pd.to_datetime(
-                        work.index,
-                        errors="coerce",
-                    )
-                    work = work[work.index.notna()]
-                    if getattr(work.index, "tz", None) is not None:
-                        work.index = work.index.tz_convert(
-                            "America/New_York"
-                        ).tz_localize(None)
-
-                    work = work[
-                        work.index.normalize() <=
-                        pd.Timestamp(TARGET_DATE_STR)
-                    ].sort_index(ascending=False)
-
-                    for dt, row in work.iterrows():
-                        est = safe_number(row.get(rev_est_col))
-                        actual = safe_number(row.get(rev_actual_col))
-                        if (
-                            pd.notna(est) and
-                            pd.notna(actual) and
-                            est != 0
-                        ):
-                            out["Revenue Surprise Estimate"] = est
-                            out["Revenue Surprise Actual"] = actual
-                            out["Revenue Surprise %"] = (
-                                (actual / est) - 1
-                            ) * 100.0
-                            out["Revenue Surprise Date"] = (
-                                pd.Timestamp(dt).strftime("%Y-%m-%d")
-                            )
-                            out["Revenue Surprise Source"] = (
-                                "Yahoo Earnings Dates"
-                            )
-                            break
-        except Exception:
-            pass
+                    work.index = pd.to_datetime(work.index, utc=True, errors="coerce")
+                    work = work[work.index.notna()].sort_index(ascending=False)
+                    for reported, row in work.iterrows():
+                        if reported > pd.Timestamp(SOURCE_SNAPSHOT_CUTOFF):
+                            continue
+                        est, actual = safe_number(row.get(rev_est_col)), safe_number(row.get(rev_actual_col))
+                        if pd.isna(est) or pd.isna(actual) or est <= 0 or actual < 0:
+                            continue
+                        candidate = revenue_surprise_candidate({
+                            "revenue_fq": actual, "revenue_forecast_fq": est,
+                            "fiscal_period_end_fq": row.get(period_col),
+                            "currency": row.get(currency_col),
+                            "earnings_release_trading_date_fq": reported.isoformat(),
+                            "revenue_surprise_percent_fq": 100 * (actual - est) / est,
+                        }, cutoff=TARGET_DATE_STR)
+                        out["Revenue Surprise Status"] = candidate["status"]
+                        if candidate.get("value") is None:
+                            continue
+                        out.update({"Revenue Surprise %": candidate["value"],
+                            "Revenue Surprise Estimate": est, "Revenue Surprise Actual": actual,
+                            "Revenue Surprise Date": candidate["release_date"],
+                            "Revenue Surprise Source": "Yahoo earnings table matched revenue pair",
+                            "Revenue Surprise Period": candidate["period"],
+                            "Revenue Surprise Currency": candidate["currency"],
+                            "Revenue Surprise Unit": "Same-source reported currency units",
+                            "Revenue Surprise Retrieved At": utc_now_iso()})
+                        break
+                else:
+                    out["Revenue Surprise Status"] = "MATCHED_REVENUE_PERIOD_AND_CURRENCY_UNAVAILABLE"
+        except Exception as exc:
+            out["Revenue Surprise Status"] = "SOURCE_FAILED_" + type(exc).__name__
 
     # Yahoo listed-holder sample only; explicit units/date checks, no total
     # ownership-change claim and no fabricated previous-quarter baseline.
@@ -6018,12 +6005,14 @@ def fetch_advanced_fundamental_fields(symbol, cached_fields=None, institutional_
     if not institutional_only or refresh_ratios:
         out["_ratio_balance_input"] = None
         try:
-            from balance_ratios import long_term_debt_equity
+            from balance_ratios import long_term_debt_equity, total_debt_equity
             retrieved_at = utc_now_iso()
             out.update(long_term_debt_equity(None, TARGET_DATE_STR, retrieved_at))
+            out.update(total_debt_equity(None, TARGET_DATE_STR, retrieved_at))
             try:
                 bs = t.get_balance_sheet(freq="quarterly")
                 out.update(long_term_debt_equity(bs, TARGET_DATE_STR, retrieved_at))
+                out.update(total_debt_equity(bs, TARGET_DATE_STR, retrieved_at))
                 if isinstance(bs, pd.DataFrame):
                     out["_ratio_balance_input"] = bs.to_dict("split")
             except Exception:
@@ -6155,6 +6144,8 @@ if advanced_rows:
         "Revenue Surprise Actual",
         "Revenue Surprise Date",
         "Revenue Surprise Source",
+        "Revenue Surprise Status", "Revenue Surprise Period", "Revenue Surprise Currency",
+        "Revenue Surprise Unit", "Revenue Surprise Retrieved At",
         "Institutional Transactions % Est",
         "Institutional Transactions Source",
         "Institutional Transactions Basis",
@@ -6168,6 +6159,8 @@ if advanced_rows:
         "LT Debt/Equity Status",
         "LT Debt/Equity Period End",
         "LT Debt/Equity Retrieved At",
+        "Total Debt/Equity", "Total Debt/Equity Source", "Total Debt/Equity Basis",
+        "Total Debt/Equity Status", "Total Debt/Equity Period End", "Total Debt/Equity Retrieved At",
     ]
 
     for field in advanced_fields:
@@ -6805,6 +6798,29 @@ if _tested_enrichment is not None:
     except Exception as exc:
         result_df["Enrichment Source Status"] = "INTEGRATION_FAILED_" + type(exc).__name__
         print(f"Tested enrichment retained available fallbacks: {type(exc).__name__}")
+
+# The new screener's bounded financial stage fills only real remaining gaps.
+# Each Yahoo ticker request is isolated and checkpoints survive later failure.
+if globals().get("RESEARCH_MODE", False):
+    _financial_seconds = int(os.environ.get("SCREENER_FINANCIAL_SECONDS", "600"))
+    _financial_output = _BootstrapPath(os.environ.get("SCREENER_SOURCE_OUTPUT_DIR", os.environ.get("SCREENER_RESULTS_DIR", "results"))) / "financial_apis"
+    _research_checkpoint(result_df)
+    _compact_mark_stage("financial_fields", _financial_seconds + 60, CACHE_DIR / "compact_stage.json")
+    try:
+        from collectors.financial_enrichment import enrich_financial_fields
+        _ownership_snapshots = {symbol: record.get("total_ownership_snapshots", {})
+            for symbol, record in advanced_cache.items() if isinstance(record, dict)}
+        result_df, _financial_report = enrich_financial_fields(
+            result_df, TARGET_DATE_STR, _financial_output,
+            cache_dir=CACHE_DIR, seconds=_financial_seconds, env=os.environ,
+            on_checkpoint=_research_checkpoint, progress=lambda message: print(message, flush=True),
+            snapshot_cache=_ownership_snapshots)
+    except Exception as exc:
+        result_df["Financial Enrichment Status"] = "PARTIAL_" + type(exc).__name__
+        print(f"Financials: optional stage stopped; saved values preserved ({type(exc).__name__})", flush=True)
+    finally:
+        _research_checkpoint(result_df)
+        _compact_mark_stage("final_fields_and_exports", 180, CACHE_DIR / "compact_stage.json")
 
 # ============================================================
 # FINAL DERIVED FIELDS

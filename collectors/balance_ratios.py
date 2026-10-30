@@ -6,6 +6,8 @@ import pandas as pd
 
 LT_FIELDS = ['LT Debt/Equity', 'LT Debt/Equity Source', 'LT Debt/Equity Basis',
              'LT Debt/Equity Status', 'LT Debt/Equity Period End', 'LT Debt/Equity Retrieved At']
+TOTAL_FIELDS = ['Total Debt/Equity', 'Total Debt/Equity Source', 'Total Debt/Equity Basis',
+                'Total Debt/Equity Status', 'Total Debt/Equity Period End', 'Total Debt/Equity Retrieved At']
 
 
 def number(value):
@@ -85,6 +87,65 @@ def long_term_debt_equity(table, asof, retrieved_at=None):
     return result
 
 
+def total_debt_equity(table, asof, retrieved_at=None):
+    """Calculate total debt/equity from one balance-sheet period only.
+
+    Uses an explicit total-debt row, or adds current and noncurrent debt rows
+    when both are explicitly present in the same period. It will not substitute
+    total liabilities or combine a partial set of debt components.
+    """
+    result = {field: float('nan') for field in TOTAL_FIELDS}
+    result.update({'Total Debt/Equity Source': 'Yahoo quarterly balance sheet',
+                   'Total Debt/Equity Status': 'SOURCE_UNAVAILABLE',
+                   'Total Debt/Equity Retrieved At': retrieved_at,
+                   'Total Debt/Equity Basis': 'Explicit total debt / reported equity; same period; total liabilities excluded'})
+    if not isinstance(table, pd.DataFrame) or table.empty:
+        return result
+    cutoff = day(asof)
+    if cutoff is None:
+        result['Total Debt/Equity Status'] = 'INVALID_ASOF_DATE'
+        return result
+    periods = [(day(label), i) for i, label in enumerate(table.columns)]
+    periods = [(period, i) for period, i in periods if period is not None and period <= cutoff]
+    if not periods:
+        result['Total Debt/Equity Status'] = 'NO_ASOF_PERIOD'
+        return result
+    latest = max(period for period, _ in periods)
+    result['Total Debt/Equity Period End'] = latest.isoformat()
+    if (cutoff-latest).days > 200:
+        result['Total Debt/Equity Status'] = 'STALE_PERIOD'
+        return result
+    indices = [i for period, i in periods if period == latest]
+    if len(indices) != 1:
+        result['Total Debt/Equity Status'] = 'CONFLICTING_PERIOD_COLUMNS'
+        return result
+    debt, debt_label, error = _component(table, indices[0], ['Total Debt', 'Total Debt And Capital Lease Obligation'])
+    if error == 'MISSING_COMPONENT':
+        current, current_label, current_error = _component(table, indices[0],
+            ['Current Debt', 'Short Term Debt', 'Current Debt And Capital Lease Obligation'])
+        noncurrent, noncurrent_label, noncurrent_error = _component(table, indices[0],
+            ['Long Term Debt', 'Long Term Debt And Capital Lease Obligation', 'Long Term Debt Noncurrent'])
+        if not current_error and not noncurrent_error:
+            debt = current + noncurrent
+            debt_label = current_label + ' + ' + noncurrent_label
+            error = None
+    equity, equity_label, equity_error = _component(table, indices[0],
+        ['Stockholders Equity', 'Total Stockholder Equity', 'Common Stock Equity', 'Total Equity Gross Minority Interest'])
+    if error or equity_error:
+        result['Total Debt/Equity Status'] = error or equity_error
+        return result
+    if debt < 0 or equity <= 0:
+        result['Total Debt/Equity Status'] = 'INVALID_COMPONENT'
+        return result
+    value = debt/equity
+    if not math.isfinite(value):
+        result['Total Debt/Equity Status'] = 'INVALID_COMPONENT'
+        return result
+    result.update({'Total Debt/Equity': value, 'Total Debt/Equity Status': 'OK',
+                   'Total Debt/Equity Basis': debt_label+' / '+equity_label+'; same period; total liabilities excluded'})
+    return result
+
+
 def ratio_cached_result(record, asof, data=None):
     if (not isinstance(record, dict) or record.get('ratio_schema_version') != 1
             or 'ratio_balance_input' not in record or not isinstance(record.get('data'), dict)):
@@ -102,12 +163,20 @@ def ratio_cached_result(record, asof, data=None):
             return None
         result.update(long_term_debt_equity(table, asof,
                       record['data'].get('LT Debt/Equity Retrieved At', record.get('updated_at'))))
+        total = total_debt_equity(table, asof,
+                      record['data'].get('Total Debt/Equity Retrieved At', record.get('updated_at')))
+        if total['Total Debt/Equity Status'] == 'OK' or number(result.get('Total Debt/Equity')) is None:
+            result.update(total)
     elif raw is None:
         # A recorded request failure/unavailable table is an explicit missing
         # result. Rebuild the entire field family so an old OK status or reporting
         # period cannot survive alongside the cleared numeric ratio.
         result.update(long_term_debt_equity(None, asof,
                       record['data'].get('LT Debt/Equity Retrieved At', record.get('updated_at'))))
+        total = total_debt_equity(None, asof,
+                      record['data'].get('Total Debt/Equity Retrieved At', record.get('updated_at')))
+        if number(result.get('Total Debt/Equity')) is None:
+            result.update(total)
     else:
         return None
     return result

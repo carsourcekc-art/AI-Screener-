@@ -179,6 +179,32 @@ class NewsApiBudget:
             lock.close()
         return (remaining + used_today + days_including_today - 1) // days_including_today
 
+    def claim_interval(self, provider, *, min_interval_seconds):
+        """Reserve one shared request slot across news and financial callers."""
+        self._validate_provider(provider)
+        if (isinstance(min_interval_seconds, bool)
+                or not isinstance(min_interval_seconds, (int, float))
+                or not math.isfinite(min_interval_seconds) or min_interval_seconds <= 0):
+            raise ValueError("Provider spacing must be a positive finite duration")
+        now = self._now()
+        state, lock = self._locked_state()
+        try:
+            current = state["provider_state"].setdefault(provider, {
+                "attempts": 0, "scopes": {}, "status": "ready"})
+            stamp = current.get("next_request_at")
+            previous = datetime.fromisoformat(stamp) if stamp else now
+            if previous.tzinfo is None:
+                raise ValueError("Provider request slot must have a timezone")
+            slot = max(now, previous)
+            wait = (slot - now).total_seconds()
+            current["next_request_at"] = (slot + timedelta(seconds=min_interval_seconds)).isoformat()
+        except BaseException:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+            lock.close()
+            raise
+        self._save_release(state, lock)
+        return wait
+
     def provider_state(self, provider, *, scope_id="default", run_scope_id=None) -> dict:
         """Return persisted retry/cooldown state for coordination across workers.
 

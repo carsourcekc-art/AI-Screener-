@@ -14,6 +14,31 @@ The user approved repairing this setup and continuing development. Offline check
 
 Code presence and offline checks do not establish successful live execution. Preserve the saved Batch 1 and Batch 2 changes and report remaining feature work and live validation honestly.
 
+## Financial fields implemented in the working screener
+
+Batch 6 financial code is integrated into the primary collector on this same
+working branch. No live run, source request, provider call or Gemini call was
+started for this work. Do not start a small run without the user's instruction.
+Offline verification does not establish live field coverage.
+
+The bounded financial stage fills missing current fiscal year EPS growth and
+same period debt/equity ratios from isolated Yahoo requests, then uses paced
+existing Finnhub and Alpha Vantage routes for supported gaps. Source inputs,
+field provenance and partial checkpoints are retained. News and financial
+Finnhub requests share persistent pacing. FMP premium routes and the saved
+empty Finnhub earnings route remain disabled.
+
+Revenue Surprise requires matching actual and consensus revenue with period,
+currency, release date and consistent units. Exact ownership change requires
+complete comparable total positions. Form 4 activity and listed holder samples
+are separately labeled estimates; they must never fill exact transaction fields.
+Unsupported data stays missing with a reason. Current negative base EPS growth
+uses the existing absolute prior EPS convention and records that definition.
+
+Final collector checkpoints and exports take precedence over the earlier API
+checkpoint during recovery. Preserve accepted numeric values and update their
+source/status metadata together when a missing value is filled.
+
 ## Implemented news, digest and recovery controls
 
 Batches 3 through 5 are implemented in this same working version. The user authorized three parallel implementation agents plus independent review for this code work. No live run has been authorized.

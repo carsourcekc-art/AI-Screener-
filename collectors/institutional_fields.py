@@ -1,4 +1,8 @@
-"""Institutional holder-sample estimates; no ticker policies or network calls."""
+"""Institutional holder-sample estimates; no ticker policies or network calls.
+
+These are explicitly sample-only and must never populate total institutional
+ownership transaction fields.
+"""
 from __future__ import annotations
 
 import math
@@ -6,6 +10,7 @@ import pandas as pd
 
 INSTITUTIONAL_SCHEMA_VERSION = 1
 INSTITUTIONAL_FIELDS = [
+    'Institutional Holder Sample Transactions % Est',
     'Institutional Transactions % Est', 'Institutional Transactions Source',
     'Institutional Transactions Basis', 'Institutional Transactions Status',
     'Institutional Transactions Report Date', 'Institutional Transactions Holder Count',
@@ -129,6 +134,7 @@ def institutional_transactions(table, target_date, retrieved_at=None):
         result['Institutional Transactions Status'] = 'PRIOR_POSITION_UNRECOVERABLE'
         return result
     result['Institutional Transactions % Est'] = estimate
+    result['Institutional Holder Sample Transactions % Est'] = estimate
     result['Institutional Transactions Status'] = 'OK_LISTED_HOLDER_SAMPLE'
     return result
 
@@ -152,4 +158,5 @@ def institutional_cached_result(record, target_date):
         # Retain checked missing/error statuses; never resurrect cached numbers
         # without the raw source required to re-evaluate dates and units.
         result['Institutional Transactions % Est'] = float('nan')
+        result['Institutional Holder Sample Transactions % Est'] = float('nan')
     return result

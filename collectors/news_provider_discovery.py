@@ -165,6 +165,8 @@ class KeyedNewsDiscovery:
                 if monthly:
                     day = self.budget.allocation(provider, monthly)
                 allowed = self.budget.reserve(provider, day_limit=day, month_limit=monthly)
+                if allowed and provider == 'finnhub':
+                    wait = max(wait, self.budget.claim_interval('finnhub', min_interval_seconds=1.25))
             except (ValueError, OSError):
                 # Fail closed for this API, preserving public feeds/cached news.
                 allowed = False
@@ -172,6 +174,9 @@ class KeyedNewsDiscovery:
                 record['status'] = 'quota_budget'
                 return None
         if wait:
+            if deadline is not None and self._monotonic() + wait + 8 >= deadline:
+                record['status'] = 'time_budget'
+                return None
             self._sleep(wait)
             record['rate_limit_wait_seconds'] += wait
         self._last[provider] = self._monotonic()
