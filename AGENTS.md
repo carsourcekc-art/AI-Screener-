@@ -14,6 +14,16 @@ The user approved repairing this setup and continuing development. Offline check
 
 Code presence and offline checks do not establish successful live execution. Preserve the saved Batch 1 and Batch 2 changes and report remaining feature work and live validation honestly.
 
+## Implemented news, digest and recovery controls
+
+Batches 3 through 5 are implemented in this same working version. The user authorized three parallel implementation agents plus independent review for this code work. No live run has been authorized.
+
+API supplied news is usable without publisher retrieval and must retain the label `api_supplied_publisher_not_checked`. Never promote it to publisher verified. Preserve original date precision, article association, source summaries and raw receipts. Only dated associated stories fill the existing weekly slots. Raw duplicates and unusable records stay in the archive. New CSV exports include news and digest provenance.
+
+The source workflow has independent `gpt_research`, `gemini_digest` and `gemini_request_budget` inputs. Local runtime settings use `gpt_research_enabled`, `gemini_enabled` and `gemini_request_budget`. A saved run has one atomic Gemini attempt ledger across collection and completion; do not delete it or reset its count to retry. The mutable ledger is excluded from immutable source file hashes but must be committed after every attempt. Labeled headline roundups are fallback text, not successful Gemini summaries; valid source summaries, saved Gemini successes and accepted reviewed ChatGPT evidence retain their methods.
+
+After source collection or failure, read `source_delivery.json` in that run, save/read back the referenced actual CSV and provide its download before any enabled GPT research. `partial_screener.csv` is a formatted partial; `source_checkpoint.csv` keeps the raw internal checkpoint. Never collect stocks again to repair later phases. A GitHub receipt alone does not deliver a file in chat. Worker progress means a saved outcome, not a heartbeat; stalled work is pending and replacements are bounded.
+
 ## Current execution policy — Batch 1, 2026-10-30
 
 Batch 1 is approved for startup and credit-protection instructions plus offline checks only. It does not authorize ticker collection, API or Gemini calls, workflow dispatch, schedule changes, or resuming an old run.

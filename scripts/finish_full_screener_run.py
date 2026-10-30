@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Finish the SAME source run; do not repeat stock discovery or provider pulls."""
 import argparse
+from contextlib import contextmanager
 import csv
 import hashlib
 import json
@@ -16,6 +17,24 @@ sys.path.insert(0, str(ROOT))
 from screener.chatgpt_supplement import timestamp
 from screener.full_run import finalize, read_csv, blank
 from screener.chatgpt_supplement import apply_file
+
+
+@contextmanager
+def digest_run_budget(run_root, cutoff, request_limit):
+    values = {"SCREENER_GEMINI_USAGE_PATH": str(Path(run_root) / "gemini_request_usage.json"),
+              "SCREENER_GEMINI_RUN_ID": Path(run_root).name,
+              "SCREENER_SOURCE_CUTOFF": cutoff,
+              "SCREENER_GEMINI_REQUEST_BUDGET": str(request_limit)}
+    previous = {key: os.environ.get(key) for key in values}
+    os.environ.update(values)
+    try:
+        yield
+    finally:
+        for key, value in previous.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
 
 
 def _write_digest_updates(stage, updates):
@@ -48,6 +67,9 @@ def _signature(row, cutoff):
              "News Published Date"]
     for suffix in ("", " 2", " 3"):
         names.extend("News " + field + suffix for field in ("Title", "URL", "Published At"))
+        names.extend("News " + field + suffix for field in
+                     ("Summary", "Source", "Provenance", "Source Description")
+                     if not blank(row.get("News " + field + suffix)))
     value = {"cutoff": cutoff, "evidence": {name: row.get(name, "") for name in names}}
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
@@ -69,7 +91,8 @@ def restore_digest_successes(stage, cutoff, checkpoint_path):
     _, rows = read_csv(Path(stage) / "extended_chatgpt_reviewed.csv")
     updates = {}
     for row in rows:
-        if not blank(row.get("Daily Digest")):
+        if (not blank(row.get("Daily Digest"))
+                and row.get("Daily Digest Method") != "headline_roundup_fallback"):
             continue
         entry = saved["successes"].get(row["Ticker"], {})
         entry = entry if isinstance(entry, dict) else {}
@@ -80,10 +103,11 @@ def restore_digest_successes(stage, cutoff, checkpoint_path):
                 and not blank(fields.get("Daily Digest"))
                 and ("News Evidence JSON" not in fields
                      or isinstance(fields["News Evidence JSON"], str))
-                and fields.get("Daily Digest AI Status") == "OK"):
+                and fields.get("Daily Digest AI Status") in {"OK", "SOURCE_SUMMARY"}):
             updates[row["Ticker"]] = {
                 name: fields[name] for name in
-                ("Daily Digest", "Daily Digest AI Status", "News Evidence JSON")
+                ("Daily Digest", "Daily Digest AI Status", "Daily Digest Method",
+                 "Daily Digest Provider", "News Evidence JSON")
                 if name in fields}
     if updates:
         _write_digest_updates(Path(stage), updates)
@@ -98,7 +122,8 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_da
     """
     _, rows = read_csv(stage / "extended_chatgpt_reviewed.csv")
     selected = [
-        row for row in rows if blank(row.get("Daily Digest"))
+        row for row in rows if (blank(row.get("Daily Digest"))
+                               or row.get("Daily Digest Method") == "headline_roundup_fallback")
         and (row["Ticker"] in symbols
              or str(row.get("Daily Digest AI Status") or "").startswith("GEMINI_ERROR_")
              or row.get("Daily Digest AI Status") == "AI_INPUT_LIMIT"
@@ -110,22 +135,33 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_da
                 "eligible": 0, "retried_existing": 0}
 
     updates = {}
+    saved_successes = {}
     checkpoint_error = None
     checkpoint_path = Path(checkpoint_path) if checkpoint_path else None
     if checkpoint_path:
         updates, checkpoint_error = restore_digest_successes(stage, cutoff, checkpoint_path)
+        try:
+            old_checkpoint = json.loads(checkpoint_path.read_text())
+            if old_checkpoint.get("cutoff") == cutoff and isinstance(old_checkpoint.get("successes"), dict):
+                saved_successes = old_checkpoint["successes"]
+        except (OSError, ValueError, AttributeError):
+            pass
         updates = {row["Ticker"]: updates[row["Ticker"]] for row in selected
                    if row["Ticker"] in updates}
     reused = len(updates)
+
+    def summary_success(fields):
+        return (not blank(fields.get("Daily Digest"))
+                and fields.get("Daily Digest AI Status") in {"OK", "SOURCE_SUMMARY"})
 
     def save_successes():
         nonlocal checkpoint_error
         if not checkpoint_path:
             return
-        successes = {}
+        successes = dict(saved_successes)
         for row in selected:
             fields = updates.get(row["Ticker"], {})
-            if not blank(fields.get("Daily Digest")):
+            if summary_success(fields):
                 successes[row["Ticker"]] = {
                     "signature": _signature(row, cutoff), "fields": fields}
         try:
@@ -141,7 +177,10 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_da
     disabled = os.getenv("SCREENER_SKIP_GEMINI", "").lower() in {"1", "true", "yes"}
     status = "ATTEMPTED"
     batch_results = []
-    invocations = retry_count = 0
+    invocations = retry_count = requests_used = 0
+    request_limit = int(os.getenv("SCREENER_GEMINI_REQUEST_BUDGET", "16"))
+    if not 1 <= request_limit <= 32:
+        raise ValueError("Gemini request budget must be between 1 and 32")
     pending_rows = [row for row in selected if row["Ticker"] not in updates]
     if not pending_rows:
         status = "COMPLETE_FROM_CHECKPOINT"
@@ -173,41 +212,66 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_da
         for start in range(0, len(pending_rows), batch_size):
             batch = pending_rows[start:start + batch_size]
             pending = batch
+            batch_requests = 0
             for attempt in range(2):
                 if not pending:
                     break
-                if permanent_failure or time.monotonic() >= deadline:
+                if (permanent_failure or time.monotonic() >= deadline
+                        or requests_used >= request_limit or batch_requests >= 3):
                     status = "PARTIAL"
                     for row in pending:
                         updates[row["Ticker"]] = {"Daily Digest AI Status":
-                            permanent_failure or "GEMINI_DEFERRED_TIME_BUDGET"}
+                            permanent_failure or ("GEMINI_REQUEST_BUDGET_EXHAUSTED"
+                                if requests_used >= request_limit or batch_requests >= 3
+                                else "GEMINI_DEFERRED_TIME_BUDGET")}
                     break
                 try:
                     invocations += 1
-                    enhanced = enrich_news_frame(pd.DataFrame(pending), gemini_key=key,
-                                                 now=timestamp(cutoff), lookback_days=lookback_days)
                     received = {}
                     wanted = {row["Ticker"] for row in pending}
-                    for row in enhanced.to_dict("records"):
-                        symbol = str(row.get("Ticker") or "").strip().upper()
-                        if symbol not in wanted or symbol in received:
-                            raise ValueError("Unexpected or duplicate digest ticker")
-                        result = {"Daily Digest AI Status":
-                                  str(row.get("Daily Digest AI Status") or "GEMINI_ERROR_EMPTY_STATUS")}
-                        if "News Evidence JSON" in row:
-                            result["News Evidence JSON"] = row["News Evidence JSON"]
-                        if not blank(row.get("Daily Digest")):
-                            result["Daily Digest"] = row["Daily Digest"]
-                            result["Daily Digest AI Status"] = "OK"
-                        received[symbol] = result
+                    invocation_requests = 0
+                    def accept(enhanced):
+                        nonlocal requests_used, batch_requests, invocation_requests
+                        used = int(enhanced.attrs.get("gemini_request_count", 0))
+                        requests_used += max(0, used - invocation_requests)
+                        batch_requests += max(0, used - invocation_requests)
+                        invocation_requests = max(invocation_requests, used)
+                        received.clear()
+                        for row in enhanced.to_dict("records"):
+                            symbol = str(row.get("Ticker") or "").strip().upper()
+                            if symbol not in wanted or symbol in received:
+                                raise ValueError("Unexpected or duplicate digest ticker")
+                            result = {"Daily Digest AI Status":
+                                      str(row.get("Daily Digest AI Status") or "GEMINI_ERROR_EMPTY_STATUS")}
+                            for field in ("News Evidence JSON", "Daily Digest Method", "Daily Digest Provider"):
+                                if field in row:
+                                    result[field] = row[field]
+                            if not blank(row.get("Daily Digest")):
+                                result["Daily Digest"] = row["Daily Digest"]
+                            received[symbol] = result
+                            if not blank(result.get("Daily Digest")):
+                                updates[symbol] = result
+                        save_successes()
+                        _write_digest_updates(stage, updates)
+                    run_root = checkpoint_path.parent.parent if checkpoint_path and checkpoint_path.parent.name == "chatgpt" else stage
+                    with digest_run_budget(run_root, cutoff, request_limit):
+                        model_rows = [dict(row, **{"Daily Digest": ""})
+                                      if row.get("Daily Digest Method") == "headline_roundup_fallback"
+                                      else row for row in pending]
+                        enhanced = enrich_news_frame(pd.DataFrame(model_rows), gemini_key=key,
+                            now=timestamp(cutoff), lookback_days=lookback_days,
+                            max_requests=min(request_limit - requests_used, 3 - batch_requests),
+                            on_checkpoint=accept)
+                    accept(enhanced)
                     for row in pending:
                         symbol = row["Ticker"]
                         updates[symbol] = received.get(symbol, {
                             "Daily Digest AI Status": "GEMINI_ERROR_MISSING_ROW"})
                 except Exception as exc:
                     for row in pending:
-                        updates[row["Ticker"]] = {"Daily Digest AI Status":
-                            "GEMINI_ERROR_ADAPTER_" + type(exc).__name__.upper()}
+                        if not summary_success(updates.get(row["Ticker"], {})):
+                            updates[row["Ticker"]] = {"Daily Digest AI Status":
+                                "GEMINI_ERROR_ADAPTER_" + type(exc).__name__.upper()}
                 # A bad key/model cannot be repaired by repeating every ticker.
                 errors = {updates[row["Ticker"]]["Daily Digest AI Status"] for row in pending}
                 fatal = sorted(errors & {"GEMINI_ERROR_400", "GEMINI_ERROR_401",
@@ -215,7 +279,7 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_da
                 if fatal:
                     permanent_failure = fatal[0]
                 retry = [row for row in pending
-                         if blank(updates[row["Ticker"]].get("Daily Digest"))
+                         if not summary_success(updates[row["Ticker"]])
                          and updates[row["Ticker"]]["Daily Digest AI Status"].startswith("GEMINI_ERROR_")]
                 save_successes()
                 _write_digest_updates(stage, updates)
@@ -225,7 +289,9 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_da
                 row["Ticker"]: updates[row["Ticker"]]["Daily Digest AI Status"] for row in batch}})
     _write_digest_updates(stage, updates)
     save_successes()
-    success = sum(not blank(value.get("Daily Digest")) for value in updates.values())
+    success = sum(summary_success(value) for value in updates.values())
+    fallback_count = sum(value.get("Daily Digest Method") == "headline_roundup_fallback"
+                         for value in updates.values())
     counts = {}
     for value in updates.values():
         outcome = value.get("Daily Digest AI Status", "")
@@ -235,7 +301,9 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_da
               "newly_generated_digests": success - reused,
               "reused_checkpoint_digests": reused,
               "remaining_digests": len(selected) - success,
+              "headline_roundup_fallbacks": fallback_count,
               "batch_invocations": invocations, "retried_after_error": retry_count,
+              "gemini_request_attempts": requests_used, "gemini_request_budget": request_limit,
               "updated_tickers": list(updates), "statuses": counts,
               "batches": batch_results}
     if checkpoint_path:

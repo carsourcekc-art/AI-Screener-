@@ -5,6 +5,7 @@ This module never starts models, searches, APIs, workflows or schedules.
 from __future__ import annotations
 
 from copy import deepcopy
+from datetime import datetime, timezone
 import hashlib
 import json
 
@@ -63,12 +64,13 @@ def make_plan(queue, template, run_id, workers=5):
               for index in range(workers)]
     core = {"version": 1, "run_id": str(run_id), "queue_digest": canonical_hash(queue),
             "evidence_metadata": {name: template[name] for name in (*META, *NEWS_CONTRACT_KEYS) if name in template},
-            "checkpoint_tickers": 20, "shards": shards,
+            "checkpoint_tickers": 1, "shards": shards,
             "execution_policy": {
                 "coordinator": {"model": "gpt-6-luna", "reasoning": "medium"},
                 "research": {"model": "gpt-6-luna", "reasoning": "low"},
                 "major_repair": {"model": "gpt-6-luna", "reasoning": "max"},
                 "progress_interval_seconds": 1800, "max_launch_attempts": 3,
+                "worker_stall_seconds_without_saved_outcome": 600,
                 "max_worker_restarts": 2, "automatic_resume_ended_run": False,
                 "record_actual_agent_ids_and_models": True}}
     if queue.get("coverage_policy") is not None or queue.get("required_research_coverage_policy") is not None:
@@ -319,6 +321,12 @@ def worker_recovery_actions(plan, report, state):
         raise ValueError('Recovery state belongs to another run/plan')
     if state.get('run_active') is not True:
         return [{'action': 'stop', 'reason': 'explicit run-ID authorization required to resume'}]
+    observed = state.get('observed_at_utc')
+    now = timestamp(observed) if observed else datetime.now(timezone.utc)
+    stall_seconds = plan.get('execution_policy', {}).get(
+        'worker_stall_seconds_without_saved_outcome', 600)
+    if type(stall_seconds) is not int or stall_seconds <= 0:
+        raise ValueError('Invalid worker stall policy')
     pending = {}
     for item in report['pending_fields']:
         pair = item['ticker'], item['field']
@@ -332,14 +340,31 @@ def worker_recovery_actions(plan, report, state):
         failures = worker.get('worker_failures', 0)
         if any(type(count) is not int or count < 0 for count in (launches, failures)):
             raise ValueError('Invalid worker attempt counters')
+        replacement_number = None
         if worker.get('status') == 'running' and worker.get('agent_id'):
-            action = 'wait_for_event'
+            # Heartbeats are intentionally ignored. Recovery age is measured
+            # from saved research outcomes; no saved outcome means launch time.
+            saved = worker.get('last_saved_outcome_at_utc') or worker.get('started_at_utc')
+            stalled = False
+            if saved:
+                saved_at = timestamp(saved)
+                stalled = (now - saved_at).total_seconds() >= stall_seconds
+            if stalled:
+                replacements = worker.get('replacement_count', 0)
+                if type(replacements) is not int or replacements < 0:
+                    raise ValueError('Invalid worker replacement counter')
+                action = 'replace_stalled_pending' if replacements < 2 else 'coordinator_fallback'
+                if action == 'replace_stalled_pending':
+                    replacement_number = replacements + 1
+            else:
+                action = 'wait_for_event'
         elif state.get('agent_controls_available') is False or launches >= 3 or failures >= 3:
             action = 'coordinator_fallback'
         else:
             action = 'restart_pending' if launches or failures else 'launch'
         actions.append({'shard_id': sid, 'action': action,
                         'agent_id': worker.get('agent_id'),
+                        'replacement_count': replacement_number,
                         'rows': [{'ticker': ticker, 'missing_fields': fields}
                                  for ticker, fields in list(tickers.items())[:20]],
                         'remaining_tickers': max(0, len(tickers) - 20)})

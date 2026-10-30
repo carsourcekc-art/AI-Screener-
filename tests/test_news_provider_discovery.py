@@ -34,7 +34,8 @@ def test_vendor_date_future_and_unrelated_records_excluded():
     client = Client({'status': 'success', 'results': items})
     discovery = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'GORMAN RUPP CO'}], cutoff, client, env={'newsdataio': 'SECRET'})
     result = discovery.load()
-    assert len(result['items']) == 1
+    assert len(result['items']) == 2  # A vendor's explicit GRC association is usable even without the full issuer name.
+    assert result['items'][1]['symbols'] == ['GRC']
     assert not result['items'][0].get('publication_verified')
     assert result['pending'] > 0
     assert 'SECRET' not in json.dumps(discovery.report)
@@ -149,17 +150,98 @@ def test_alpaca_reads_next_page_without_refetching_first():
     assert client.calls[1][1]['params']['page_token'] == 'page-2'
 
 
-def test_monthly_fallback_is_basic_and_not_publication_verified(tmp_path):
+def test_monthly_undated_fallback_is_archived_without_a_csv_candidate(tmp_path):
     cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
     client = PostClient({'results': [{'title': 'Gorman Rupp announces results',
                                     'url': 'https://publisher.example/results'}]})
     provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}], cutoff, client,
         env={'PARALLEL_API_KEY': 'PRIVATE'}, budget_path=tmp_path / 'usage.json')
     items = provider.search('parallel', provider.rows[0])
-    assert len(items) == 1 and not items[0].get('publication_verified')
+    assert items == []
+    assert provider.partial['api_records'][0]['date_status'] == 'missing'
+    assert provider.partial['api_records'][0]['eligibility_status'] == 'pending'
     assert client.calls[0][1]['json']['mode'] == 'fast'
     assert len(client.calls[0][1]['json']['search_queries']) == 1
     assert 'PRIVATE' not in (tmp_path / 'usage.json').read_text()
+
+
+def test_api_supplied_news_fills_bucket_without_publisher_fetch_and_keeps_summary(tmp_path):
+    from collectors.keyless_fields import merge_verified_news_fields
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    payload = {'news': [{'headline': 'Quarterly update from unnamed entity',
+                        'url': 'https://publisher.example/story?token=do-not-save',
+                        'datetime': int(datetime(2026, 10, 12, 12, tzinfo=timezone.utc).timestamp()),
+                        'summary': 'Provider source summary.' , 'symbol': 'GRC'}]}
+    client = Client(payload)
+    provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}], cutoff, client,
+        env={'FINNHUB_API_KEY': 'SECRET'})
+    result = provider.load()
+    assert len(result['items']) == 1
+    assert result['items'][0]['provenance'] == 'api_supplied_publisher_not_checked'
+    assert result['items'][0]['content']['summary'] == 'Provider source summary.'
+    assert 'SECRET' not in json.dumps(result['api_records'])
+    assert 'do-not-save' not in json.dumps(result['api_records'])
+    source = RollingNewsSources(cache_dir=tmp_path, cutoff=cutoff, getter=lambda *a, **k: (_ for _ in ()).throw(AssertionError('publisher fetched')),
+        feeds=(), discovery=lambda: result)
+    observed = source.items_for('GRC', 'Gorman Rupp')
+    fields = merge_verified_news_fields({}, observed, cutoff, {})
+    assert fields['News Title'] == 'Quarterly update from unnamed entity'
+    assert fields['News Summary'] == 'Provider source summary.'
+    assert fields['News Provenance'] == 'api_supplied_publisher_not_checked'
+    assert fields['News Status'] in {'EXISTING_SOURCE_PARTIAL', 'EXISTING_SOURCE'}
+    assert len(result['api_records']) == 1
+
+
+def test_raw_api_receipt_keeps_duplicate_undated_and_unmatched_rows():
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    rows = [
+        {'headline': 'Gorman Rupp results', 'url': 'https://publisher.example/a',
+         'datetime': int(datetime(2026, 10, 12, 12, tzinfo=timezone.utc).timestamp()),
+         'description': 'First supplied summary', 'symbol': 'GRC'},
+        {'headline': 'Gorman Rupp results', 'url': 'https://publisher.example/a',
+         'datetime': int(datetime(2026, 10, 12, 12, tzinfo=timezone.utc).timestamp()),
+         'description': 'Duplicate receipt', 'symbol': 'GRC'},
+        {'headline': 'Unrelated item', 'url': 'https://publisher.example/b',
+         'description': 'Undated and unmatched', 'symbol': 'XYZ'},
+    ]
+    provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}], cutoff,
+        Client(rows), env={'FINNHUB_API_KEY': 'SECRET'})
+    result = provider.load()
+    assert len(result['api_records']) == 3
+    assert result['api_records'][0]['metadata']['description'] == 'First supplied summary'
+    assert result['api_records'][1]['metadata']['description'] == 'Duplicate receipt'
+    assert result['api_records'][1]['duplicate_status'] == 'duplicate'
+    assert result['api_records'][2]['date_status'] == 'missing'
+    assert result['api_records'][2]['association_status'] == 'ambiguous_or_unmatched'
+    assert len(result['items']) == 2  # Utility story dedup occurs in the ledger, raw receipts stay intact.
+    assert 'SECRET' not in json.dumps(result['api_records'])
+
+
+def test_transient_request_uses_bounded_initial_plus_two_retries(tmp_path):
+    from datetime import timedelta
+    class Clock:
+        now = datetime(2026, 10, 14, tzinfo=timezone.utc)
+        monotonic_now = 0.0
+        def sleep(self, seconds):
+            self.now += timedelta(seconds=seconds)
+            self.monotonic_now += seconds
+        def monotonic(self): return self.monotonic_now
+    class Flaky(Client):
+        def get(self, url, **kwargs):
+            self.calls.append((url, kwargs))
+            response = requests.Response()
+            response.status_code = 500 if len(self.calls) < 3 else 200
+            response._content = json.dumps({'news': []}).encode()
+            return response
+    clock = Clock()
+    provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}], clock.now,
+        Flaky({}), env={'FINNHUB_API_KEY': 'SECRET'}, budget_path=tmp_path / 'usage.json',
+        monotonic=clock.monotonic, sleep=clock.sleep)
+    provider.budget.clock = lambda: clock.now
+    result = provider.load()
+    assert len(provider.client.calls) == 3, (provider._last_outcome, provider.report, result)
+    assert result['pending'] > 0
+    assert result['counts']['raw_records'] == 0
 
 
 def test_http_failure_stops_retries_and_counts_the_attempt(tmp_path):
@@ -171,6 +253,26 @@ def test_http_failure_stops_retries_and_counts_the_attempt(tmp_path):
     assert provider.search('tavily', provider.rows[0]) == []
     assert len(client.calls) == 1
     assert provider.budget.allowance('tavily', month_limit=1000) == 999
+
+
+def test_rate_limit_http_date_retry_after_is_parsed(tmp_path):
+    from email.utils import format_datetime
+    class Date429(PostClient):
+        def get(self, url, **kwargs):
+            self.calls.append((url, kwargs))
+            response = requests.Response()
+            response.status_code = 429
+            response.headers['Retry-After'] = format_datetime(datetime.now(timezone.utc) + timedelta(seconds=25), usegmt=True)
+            response._content = b'{"error":"rate limited"}'
+            return response
+    client = Date429({})
+    provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}],
+        datetime.now(timezone.utc), client, env={'TAVILY_API_KEY': 'PRIVATE'},
+        budget_path=tmp_path / 'usage.json')
+    assert provider.search('tavily', provider.rows[0]) == []
+    state = provider.budget.provider_state('tavily')
+    remaining = (datetime.fromisoformat(state['cooldown_until']) - datetime.now(timezone.utc)).total_seconds()
+    assert 0 < remaining < 35
 
 
 def test_empty_search_counts_against_durable_budget(tmp_path):
@@ -216,6 +318,60 @@ def test_tavily_published_date_is_parsed():
     assert items[0]['content']['pubDate'].startswith('2026-10-13T12:00:00')
 
 
+def test_tavily_iso_date_is_used_without_inventing_timestamp():
+    cutoff = datetime(2026, 10, 30, 20, tzinfo=timezone.utc)
+    provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}], cutoff,
+        Client({}), env={})
+    items = provider._items('tavily', {'results': [{
+        'title': 'Gorman Rupp date-only story', 'url': 'https://publisher.example/story?id=8',
+        'published_date': '2026-10-25',
+    }]}, 'results', [{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}])
+    assert len(items) == 1
+    assert items[0]['content']['pubDate'] == '2026-10-25'
+
+
+def test_same_day_date_only_and_nonstring_title_stay_archived_not_usable():
+    cutoff = datetime(2026, 10, 30, 12, tzinfo=timezone.utc)
+    provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}], cutoff,
+        Client({}), env={})
+    items = provider._items('tavily', {'results': [
+        {'title': 'Gorman Rupp today', 'url': 'https://publisher.example/today', 'published_date': '2026-10-30'},
+        {'title': {'unsafe': 'Gorman Rupp'}, 'url': 'https://publisher.example/invalid-title',
+         'published_date': '2026-10-25', 'symbol': 'GRC'},
+    ]}, 'results', [{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}])
+    assert items == []
+    assert len(provider.partial['api_records']) == 2
+    assert provider.partial['api_records'][0]['date_status'] == 'valid'
+    assert provider.partial['api_records'][1]['metadata']['title'] == {'unsafe': 'Gorman Rupp'}
+
+
+def test_explicit_multiticker_association_is_usable_but_generic_query_alone_is_not():
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    rows = [{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}, {'Ticker': 'ABC', 'Company': 'Acme Brands'}]
+    provider = KeyedNewsDiscovery(rows, cutoff, Client({}), env={})
+    stamp = '2026-10-13T12:00:00Z'
+    multi = provider._items('alpaca', {'news': [{
+        'headline': 'Market-wide headline', 'url': 'https://publisher.example/multi?id=1',
+        'created_at': stamp, 'symbols': ['GRC', 'ABC'],
+    }]}, 'news')
+    assert len(multi) == 1
+    assert multi[0]['symbols'] == ['GRC', 'ABC']
+    assert provider.partial['api_records'][0]['association_status'] == 'matched_explicit_multiple'
+
+    one_row = [{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}]
+    unrelated = provider._items('gnews', {'articles': [{
+        'title': 'Generic market wrap', 'url': 'https://publisher.example/generic?id=2',
+        'publishedAt': stamp, 'description': 'Nothing about the requested company.',
+    }]}, 'articles', one_row)
+    associated_snippet = provider._items('gnews', {'articles': [{
+        'title': 'Generic market wrap', 'url': 'https://publisher.example/generic?id=3',
+        'publishedAt': stamp, 'description': 'Gorman Rupp announced an operating update.',
+    }]}, 'articles', one_row)
+    assert unrelated == []
+    assert len(associated_snippet) == 1
+    assert provider.partial['api_records'][-2]['association_status'] == 'ambiguous_or_unmatched'
+
+
 def test_gnews_requests_are_spaced():
     cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
     class Clock:
@@ -242,3 +398,31 @@ def test_malformed_provider_urls_are_skipped():
         {'title': 'Gorman-Rupp invalid IPv6 URL', 'url': 'https://[::1'},
     ]}, 'results')
     assert items == []
+
+
+def test_article_identity_query_is_kept_while_credentials_and_tracking_are_removed():
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}], cutoff,
+        Client({}), env={'GNEWS_API_KEY': 'API_SECRET'})
+    items = provider._items('gnews', {'articles': [
+        {'title': 'Gorman Rupp results article one', 'url': 'https://publisher.example/story?id=1&token=API_SECRET&utm_source=x',
+         'publishedAt': '2026-10-13T12:00:00Z'},
+        {'title': 'Gorman Rupp results article two', 'url': 'https://publisher.example/story?id=2&token=API_SECRET&utm_source=x',
+         'publishedAt': '2026-10-13T12:00:00Z'},
+    ]}, 'articles', [{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}])
+    assert [item['content']['canonicalUrl']['url'] for item in items] == [
+        'https://publisher.example/story?id=1', 'https://publisher.example/story?id=2']
+    archived = [row['metadata']['url'] for row in provider.partial['api_records']]
+    assert archived == [item['content']['canonicalUrl']['url'] for item in items]
+    assert 'API_SECRET' not in json.dumps(provider.partial['api_records'])
+
+
+def test_extreme_finnhub_unix_date_is_archived_as_malformed():
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}], cutoff,
+        Client({}), env={})
+    provider._items('finnhub', {'news': [{'headline': 'Gorman Rupp result',
+        'url': 'https://publisher.example/story?id=1', 'datetime': 10**100}]}, 'news',
+        [{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}])
+    assert provider.partial['api_records'][0]['date_status'] == 'malformed'
+    assert provider.partial['api_records'][0]['original_date'] == str(10**100)

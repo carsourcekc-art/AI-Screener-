@@ -13,6 +13,9 @@ NEWS_BUCKETS = tuple(
     {"title": title, "date": prefix + " Date", "days": prefix + " Days Old",
      "url": "News URL" if week == 1 else prefix + " URL",
      "published": "News Published At" if week == 1 else prefix + " Published At",
+     "summary": "News Summary" if week == 1 else prefix + " Summary",
+     "source": "News Source" if week == 1 else prefix + " Source",
+     "provenance": "News Provenance" if week == 1 else prefix + " Provenance",
      "status": "News Status" if week == 1 else prefix + " Status",
      "min_age": low, "max_age": high}
     for week, title, prefix, low, high in (
@@ -23,7 +26,8 @@ NEWS_USER_COLUMNS = tuple(column for bucket in NEWS_BUCKETS
                           for column in (bucket["title"], bucket["date"], bucket["days"]))
 NEWS_HISTORY_COLUMNS = tuple(dict.fromkeys(column for bucket in NEWS_BUCKETS
                                          for column in (bucket["title"], bucket["date"], bucket["days"],
-                                                        bucket["url"], bucket["published"], bucket["status"])))
+                                                        bucket["url"], bucket["published"], bucket["summary"],
+                                                        bucket["source"], bucket["provenance"], bucket["status"])))
 
 
 def publication_value(value, precision=None):
@@ -123,7 +127,10 @@ def eligible_stories(stories, cutoff, *, require_verified=True):
         order = published if isinstance(published, datetime) else datetime.combine(published, time.min, NEWS_TIMEZONE)
         accepted.append({"title": title, "url": url, "published_at": str(raw), "age": age,
                          "date": publication_date(published), "order": order.astimezone(timezone.utc),
-                         "publication_verified": item.get("publication_verified") is True})
+                         "publication_verified": item.get("publication_verified") is True,
+                         "summary": str(content.get("summary") or content.get("description") or ""),
+                         "source": item.get("discovery_provider") or item.get("source") or content.get("source") or "",
+                         "provenance": item.get("provenance") or ("publisher_verified" if item.get("publication_verified") is True else "source_supplied_not_publisher_checked")})
     distinct, urls, titles = [], set(), set()
     for story in sorted(accepted, key=lambda item: (item["order"], item["url"]), reverse=True):
         url = _url_key(story["url"])
@@ -146,7 +153,8 @@ def bucket_fields(stories, cutoff, empty_status="NEWS_SOURCE_UNVERIFIED", *, req
         if story:
             output.update({bucket["title"]: story["title"], bucket["date"]: story["date"].strftime("%m/%d/%y"),
                            bucket["days"]: f'{story["age"]}d', bucket["url"]: story["url"],
-                           bucket["published"]: story["published_at"]})
+                           bucket["published"]: story["published_at"], bucket["summary"]: story["summary"],
+                           bucket["source"]: story["source"], bucket["provenance"]: story["provenance"]})
     return output
 
 
@@ -196,14 +204,16 @@ def rebucket_news_frame(frame, cutoff):
     Dates without source precision stay empty rather than inherit a run clock.
     """
     out = ensure_news_columns(frame)
-    slots = [(bucket["title"], bucket["url"], bucket["published"]) for bucket in NEWS_BUCKETS]
-    slots += [("News Title" + suffix, "News URL" + suffix, "News Published At" + suffix)
+    slots = [(bucket["title"], bucket["url"], bucket["published"], bucket["summary"], bucket["source"], bucket["provenance"]) for bucket in NEWS_BUCKETS]
+    slots += [("News Title" + suffix, "News URL" + suffix, "News Published At" + suffix,
+               "News Summary" + suffix, "News Source" + suffix, "News Provenance" + suffix)
               for suffix in (" 2", " 3")]
     for index, row in out.iterrows():
         stories = [{"title": row.get(title), "url": row.get(url), "published_at": row.get(stamp),
+                    "summary": row.get(summary), "source": row.get(source), "provenance": row.get(provenance),
                     "publication_verified": row.get(next((bucket["status"] for bucket in NEWS_BUCKETS
                          if bucket["title"] == title), "")) == "VERIFIED_OBSERVED_HEADLINE"}
-                   for title, url, stamp in slots]
+                   for title, url, stamp, summary, source, provenance in slots]
         unresolved = unresolved_candidates(stories, cutoff, row.get("News Unresolved Candidates"))
         if unresolved:
             if "News Unresolved Candidates" not in out:
@@ -222,6 +232,9 @@ def rebucket_news_frame(frame, cutoff):
             fields["News Title" + suffix] = story["title"] if story else None
             fields["News URL" + suffix] = story["url"] if story else None
             fields["News Published At" + suffix] = story["published_at"] if story else None
+            fields["News Summary" + suffix] = story["summary"] if story else None
+            fields["News Source" + suffix] = story["source"] if story else None
+            fields["News Provenance" + suffix] = story["provenance"] if story else None
         latest = publication_value(current[0]["published_at"]) if current else None
         fields["News Time"] = (latest.astimezone(NEWS_TIMEZONE).strftime("%Y-%m-%d %I:%M %p ET")
                                if isinstance(latest, datetime) else latest.isoformat() if latest else None)

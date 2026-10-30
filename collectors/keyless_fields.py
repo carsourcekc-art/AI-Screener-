@@ -44,21 +44,26 @@ def merge_verified_news_fields(existing, observed, cutoff, keyword_groups):
     """
     cutoff = cutoff.astimezone(timezone.utc)
     stories = []
-    slots = [("News Title" + suffix, "News URL" + suffix, "News Published At" + suffix)
+    slots = [("News Title" + suffix, "News URL" + suffix, "News Published At" + suffix,
+              "News Summary" + suffix, "News Source" + suffix, "News Provenance" + suffix)
              for suffix in ("", " 2", " 3")]
-    slots += [(bucket["title"], bucket["url"], bucket["published"]) for bucket in NEWS_BUCKETS[1:]]
+    slots += [(bucket["title"], bucket["url"], bucket["published"], bucket["summary"],
+               bucket["source"], bucket["provenance"]) for bucket in NEWS_BUCKETS[1:]]
     had_valid_existing = False
-    for title_column, url_column, stamp_column in slots:
+    for title_column, url_column, stamp_column, summary_column, source_column, provenance_column in slots:
         stamp = existing.get(stamp_column)
         title, url = _text(existing.get(title_column)), _text(existing.get(url_column))
         age = calendar_age(stamp, cutoff)
         if title:
             source_status = existing.get(next((bucket["status"] for bucket in NEWS_BUCKETS if bucket["title"] == title_column), ""))
             stories.append({"publication_verified": source_status == "VERIFIED_OBSERVED_HEADLINE",
-                            "title": title, "url": url, "published_at": stamp})
+                            "title": title, "url": url, "published_at": stamp,
+                            "summary": existing.get(summary_column), "source": existing.get(source_column),
+                            "provenance": existing.get(provenance_column)})
             had_valid_existing |= bool(publication_eligible(stamp, cutoff) and age <= 7
                                        and urlparse(url).scheme in {"https", "http"} and urlparse(url).hostname)
-    stories.extend(item for item in observed.items if item.get("publication_verified") is True)
+    stories.extend(item for item in observed.items if item.get("publication_verified") is True or
+                   item.get("provenance") == "api_supplied_publisher_not_checked")
     history = eligible_stories(stories, cutoff, require_verified=False)
     current = [row for row in history if row["age"] <= 7]
     distinct = [(publication_value(row["published_at"]), row["title"], row["url"]) for row in current]
@@ -84,6 +89,9 @@ def merge_verified_news_fields(existing, observed, cutoff, keyword_groups):
         output["News Title"+suffix] = story["title"] if story else None
         output["News URL"+suffix] = story["url"] if story else None
         output["News Published At"+suffix] = story["published_at"] if story else None
+        output["News Summary"+suffix] = story.get("summary", "") if story else None
+        output["News Source"+suffix] = story.get("source", "") if story else None
+        output["News Provenance"+suffix] = story.get("provenance", "") if story else None
     methods = [_text(existing.get("News Source Method"))]
     methods += list(observed.successes) + ["FAILED:"+m for m in observed.failures]
     output["News Source Method"] = ", ".join(dict.fromkeys(m for m in methods if m and m != "None")) or "None"

@@ -127,6 +127,28 @@ def test_durable_news_survives_runner_cache_loss(tmp_path, monkeypatch):
     assert durable.exists()
 
 
+def test_api_receipts_merge_local_and_durable_and_keep_response_duplicates(tmp_path, monkeypatch):
+    durable = tmp_path / 'state' / 'rolling_news_v1.json'
+    cache = tmp_path / 'cache'; cache.mkdir()
+    monkeypatch.setenv('SCREENER_NEWS_LEDGER_PATH', str(durable))
+    row = {'provider': 'finnhub', 'request_id': 'run:req-1', 'receipt_id': 'run:req-1:1',
+           'metadata': {'title': 'Same headline'}}
+    duplicate = {'provider': 'finnhub', 'request_id': 'run:req-1', 'receipt_id': 'run:req-1:2',
+                 'metadata': {'title': 'Same headline'}}
+    durable.parent.mkdir(parents=True)
+    durable.write_text(json.dumps({'version': 2, 'stories': {}, 'endpoints': {}, 'observed': {},
+                                   'api_records': [row, duplicate]}))
+    stale_local = {'version': 2, 'stories': {}, 'endpoints': {}, 'observed': {},
+                   'api_records': [row, {'receipt_id': 'run:req-2:1', 'metadata': {'title': 'Local'}}]}
+    (cache / 'rolling_news_v1.json').write_text(json.dumps(stale_local))
+    source = RollingNewsSources(cache_dir=cache, cutoff=datetime(2026, 10, 20, tzinfo=timezone.utc), feeds=())
+    assert {item['receipt_id'] for item in source.state['api_records']} == {
+        'run:req-1:1', 'run:req-1:2', 'run:req-2:1'}
+    source._save()
+    persisted = json.loads(durable.read_text())
+    assert len(persisted['api_records']) == 3
+
+
 def test_only_accepted_reviewed_news_enters_future_cache(tmp_path, monkeypatch):
     spec = importlib.util.spec_from_file_location('cache_finish', ROOT / 'scripts/finish_full_screener_run.py')
     module = importlib.util.module_from_spec(spec)

@@ -114,6 +114,10 @@ def _preserved(source, output, report, digest_tickers=()):
     weekly_applied = {(item["ticker"], item["field"]) for item in report["applied"] if item["field"] in NEWS_FIELDS[1:]}
     for old, new in zip(before, after):
         for field in old_columns:
+            if (old["Ticker"] in digest_tickers and field == "Daily Digest"
+                    and old.get("Daily Digest Method") == "headline_roundup_fallback"
+                    and new.get("Daily Digest AI Status") in {"OK", "SOURCE_SUMMARY", "CHATGPT_REVIEWED_HEADLINE_ONLY"}):
+                continue
             if old["Ticker"] in changed and field in {"Populated Field Count", "ChatGPT Supplement Cutoff", "ChatGPT Supplement Evidence ID"}:
                 continue
             if old["Ticker"] in digest_tickers and field in {"Daily Digest AI Status", "News Evidence JSON", "Daily Digest Method", "Daily Digest Provider"}:

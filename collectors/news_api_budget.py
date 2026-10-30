@@ -5,9 +5,10 @@ responses therefore still consume a slot, which is intentionally conservative.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import fcntl
 import json
+import math
 import os
 from pathlib import Path
 import tempfile
@@ -42,13 +43,18 @@ class NewsApiBudget:
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
         try:
             if not self.path.exists():
-                state = {"version": 1, "days": {}, "months": {}}
+                state = {"version": 2, "days": {}, "months": {}, "provider_state": {}}
             else:
                 try:
                     state = json.loads(self.path.read_text(encoding="utf-8"))
                 except (OSError, UnicodeError, json.JSONDecodeError) as exc:
                     raise ValueError("news API budget state is malformed") from exc
-                if (not isinstance(state, dict) or state.get("version") != 1
+                if not isinstance(state, dict) or state.get("version") not in (1, 2):
+                    raise ValueError("news API budget state is malformed")
+                # Upgrade existing durable request counts without resetting them.
+                state.setdefault("provider_state", {})
+                state["version"] = 2
+                if (not isinstance(state.get("provider_state"), dict)
                         or not isinstance(state.get("days"), dict)
                         or not isinstance(state.get("months"), dict)):
                     raise ValueError("news API budget state is malformed")
@@ -59,6 +65,28 @@ class NewsApiBudget:
                                        or isinstance(v, bool) or not isinstance(v, int) or v < 0
                                        for k, v in providers.items())):
                             raise ValueError("news API budget state is malformed")
+                for provider, record in state["provider_state"].items():
+                    if not isinstance(provider, str) or not provider or not isinstance(record, dict):
+                        raise ValueError("news API provider state is malformed")
+                    if "attempts" in record and (type(record["attempts"]) is not int or record["attempts"] < 0):
+                        raise ValueError("news API provider state is malformed")
+                    if "cooldown_until" in record:
+                        try:
+                            until = datetime.fromisoformat(record["cooldown_until"])
+                            if until.tzinfo is None or until.utcoffset() is None:
+                                raise ValueError
+                        except (TypeError, ValueError):
+                            raise ValueError("news API provider state is malformed") from None
+                    scopes = record.get("scopes", {})
+                    if not isinstance(scopes, dict):
+                        raise ValueError("news API provider state is malformed")
+                    for scope, value in scopes.items():
+                        if not isinstance(scope, str) or not scope or not isinstance(value, dict):
+                            raise ValueError("news API provider state is malformed")
+                        for counter in ("transient_failures", "transient_retries_used"):
+                            count = value.get(counter, 0)
+                            if type(count) is not int or count < 0:
+                                raise ValueError("news API provider state is malformed")
             return state, lock
         except BaseException:
             fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
@@ -150,6 +178,94 @@ class NewsApiBudget:
             fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
             lock.close()
         return (remaining + used_today + days_including_today - 1) // days_including_today
+
+    def provider_state(self, provider, *, scope_id="default", run_scope_id=None) -> dict:
+        """Return persisted retry/cooldown state for coordination across workers.
+
+        Cooldowns are provider-wide. Retry exhaustion and credential/premium
+        stops are scoped to the approved run/route passed as scope_id.
+        """
+        self._validate_provider(provider)
+        self._validate_provider(scope_id)
+        if run_scope_id is not None:
+            self._validate_provider(run_scope_id)
+        now = self._now()
+        state, lock = self._locked_state()
+        try:
+            result = dict(state["provider_state"].get(provider, {}))
+            until = result.get("cooldown_until")
+            result["cooldown_active"] = bool(until and datetime.fromisoformat(until) > now)
+            scopes = result.get("scopes", {})
+            result["scope"] = dict(scopes.get(scope_id, {"transient_retries_used": 0,
+                                                         "retry_exhausted": False,
+                                                         "disabled": False}))
+            run_state = scopes.get("run:" + run_scope_id, {}) if run_scope_id is not None else {}
+            result["run_disabled"] = bool(run_state.get("disabled", False))
+            result["disabled"] = result["scope"].get("disabled", False) or result["run_disabled"]
+            return result
+        finally:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+            lock.close()
+
+    def record_provider_outcome(self, provider, outcome, *, cooldown_seconds=0,
+                                scope_id="default", run_scope_id=None) -> dict:
+        """Persist provider health and bounded retry allowance atomically.
+
+        transient failures permit the initial try plus two retries. 429 and
+        daily quota block calls until their recorded cooldown/window expires;
+        credential and premium failures are terminal for that scope/run.
+        """
+        self._validate_provider(provider)
+        self._validate_provider(scope_id)
+        if run_scope_id is not None:
+            self._validate_provider(run_scope_id)
+        allowed = {"transient", "rate_limited", "daily_quota", "invalid_key",
+                   "auth_error", "premium_endpoint", "success"}
+        if outcome not in allowed:
+            raise ValueError("unsupported provider outcome")
+        seconds = float(cooldown_seconds)
+        if not math.isfinite(seconds) or seconds < 0:
+            raise ValueError("cooldown_seconds must be finite and nonnegative")
+        now = self._now()
+        state, lock = self._locked_state()
+        current = state["provider_state"].setdefault(provider, {
+            "attempts": 0, "scopes": {}, "status": "ready"})
+        current["attempts"] += 1
+        current["status"] = outcome
+        scopes = current.setdefault("scopes", {})
+        scoped = scopes.setdefault(scope_id, {"transient_failures": 0,
+                                               "transient_retries_used": 0,
+                                               "retry_exhausted": False,
+                                               "disabled": False})
+        scoped["status"] = outcome
+        if outcome == "transient":
+            scoped["transient_failures"] += 1
+            scoped["transient_retries_used"] = min(2, max(0, scoped["transient_failures"] - 1))
+            scoped["retry_exhausted"] = scoped["transient_failures"] >= 3
+            scoped["updated_at"] = now.isoformat()
+            current["cooldown_until"] = (now + timedelta(seconds=seconds)).isoformat()
+        elif outcome in {"rate_limited", "daily_quota"}:
+            # A missing provider Retry-After defaults to caller-supplied policy.
+            current["cooldown_until"] = (now + timedelta(seconds=seconds)).isoformat()
+        elif outcome in {"invalid_key", "auth_error", "premium_endpoint"}:
+            if run_scope_id is None:
+                scoped["disabled"] = True
+            else:
+                run_scoped = scopes.setdefault("run:" + run_scope_id, {})
+                run_scoped["disabled"] = True
+                run_scoped["status"] = outcome
+                run_scoped["updated_at"] = now.isoformat()
+            current.pop("cooldown_until", None)
+        elif outcome == "success":
+            scoped["disabled"] = False
+            scoped["transient_retries_used"] = 0
+            scoped["retry_exhausted"] = False
+            scoped["updated_at"] = now.isoformat()
+            current.pop("cooldown_until", None)
+        current["updated_at"] = now.isoformat()
+        saved = dict(current)
+        self._save_release(state, lock)
+        return saved
 
     @staticmethod
     def _validate_provider(provider):

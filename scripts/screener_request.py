@@ -189,7 +189,8 @@ def publish(receipt=False):
     if receipt:
         paths += ["outputs/research/full_runs/" + request["run_id"] + ".json", "docs/SCREENER_STATE.json"]
     elif request["action"] == "finish":
-        paths += [request["output_directory"], request["source_directory"] + "/chatgpt/gemini_checkpoint.json"]
+        paths += [request["output_directory"], request["source_directory"] + "/chatgpt/gemini_checkpoint.json",
+                  request["source_directory"] + "/gemini_request_usage.json"]
     paths = [p for p in paths if Path(p).exists()]
     if not paths:
         raise ValueError("No completion progress to save")

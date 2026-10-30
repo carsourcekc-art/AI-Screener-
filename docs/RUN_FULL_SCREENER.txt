@@ -15,6 +15,26 @@ There is no currently authorized live run. Development approval permits code
 work and offline checks only. Keep automatic schedules off. Existing saved
 runs remain history and must not be resumed without the user's exact run ID.
 
+IMPLEMENTED SOURCE AND DIGEST OPTIONS
+
+The workflow accepts independent gpt_research and gemini_digest booleans, plus
+an explicit gemini_request_budget from 1 to 32 (default local allowance 16).
+Source JSON requests may supply the same optional fields. Older requests keep
+their original identity and defaults. CLI supports --no-gpt-research,
+--no-gemini and --gemini-request-budget. No OpenAI API is enabled by these flags.
+
+Read source_delivery.json after source collection stops or finishes. Save and
+read back the actual referenced CSV, then deliver it in chat BEFORE starting
+any enabled GPT research. For a failure, the preservation helper refreshes a
+formatted partial CSV from the latest internal source checkpoint. If GPT is
+disabled, deliver the source result and do not start the research queue.
+
+Gemini's request ledger belongs to the source run across all later completion
+jobs. Save gemini_request_usage.json and chatgpt/gemini_checkpoint.json even
+when finishing fails. Never reset usage or recollect stocks to retry digests.
+API news requires no publisher fetch, retains supplied provenance, and ages
+through the saved weekly buckets without relabeling it publisher verified.
+
 CURRENT LAUNCH REPAIR — 2026-10-28
 
 ## Batch 1 execution policy — 2026-10-30

@@ -86,13 +86,29 @@ jobs:
             --run-directory "$SOURCE_DIRECTORY" --evidence "$EVIDENCE_PATH" \
             --research-log "$RESEARCH_LOG_PATH" --output "$OUTPUT_DIRECTORY" "${digest_args[@]}"
       - name: Save the combined run in GitHub
+        if: always() && steps.version.outcome == 'success'
         env:
           OUTPUT_DIRECTORY: ${{ inputs.output_directory }}
+          SOURCE_DIRECTORY: ${{ inputs.source_directory }}
         run: |
           set -euo pipefail
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add -f -- "$OUTPUT_DIRECTORY"
+          python - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+          root = Path.cwd().resolve()
+          allowed = root / 'outputs/research'
+          candidates = [Path(os.environ['OUTPUT_DIRECTORY']),
+              Path(os.environ['SOURCE_DIRECTORY']) / 'chatgpt/gemini_checkpoint.json',
+              Path(os.environ['SOURCE_DIRECTORY']) / 'gemini_request_usage.json']
+          paths = []
+          for path in candidates:
+              if not path.resolve().is_relative_to(allowed):
+                  raise ValueError('Completion output must stay under outputs/research')
+              if path.exists(): paths.append(str(path))
+          if paths: subprocess.run(['git', 'add', '-f', '--', *paths], check=True)
+          PY
           if [ -f state/rolling_news_v1.json ]; then git add -f state/rolling_news_v1.json; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Save reviewed combined screener run $GITHUB_RUN_ID"

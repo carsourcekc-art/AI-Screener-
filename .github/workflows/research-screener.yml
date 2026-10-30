@@ -18,6 +18,21 @@ on:
         default: '500'
         type: choice
         options: ['50', '100', '200', '500']
+      gpt_research:
+        description: Prepare ChatGPT research after delivering the source CSV
+        required: false
+        default: true
+        type: boolean
+      gemini_digest:
+        description: Summarize supplied news with Gemini independently of ChatGPT research
+        required: false
+        default: true
+        type: boolean
+      gemini_request_budget:
+        description: Maximum Gemini attempts for this entire run, from 1 to 32
+        required: false
+        default: '16'
+        type: string
 
 env:
   SCREENER_BRANCH: ${{ github.ref_name }}
@@ -88,8 +103,14 @@ jobs:
           SCREENER_PROVIDER_USAGE_PATH: ${{ github.workspace }}/state/news_api_usage.json
           SCREENER_NEWS_LEDGER_PATH: ${{ github.workspace }}/state/rolling_news_v1.json
           SCREENER_KEYED_NEWS: '1'
+          SCREENER_GPT_RESEARCH_ENABLED: ${{ inputs.gpt_research && '1' || '0' }}
+          SCREENER_SKIP_GEMINI: ${{ inputs.gemini_digest && '0' || '1' }}
+          SCREENER_GEMINI_REQUEST_BUDGET: ${{ inputs.gemini_request_budget }}
           PYTHONUNBUFFERED: '1'
         run: python -u scripts/run_research.py --target '${{ inputs.target }}' --bulk-prices
+      - name: Preserve partial CSV delivery and API archives
+        if: always() && steps.version.outcome == 'success'
+        run: python scripts/preserve_research_outputs.py --run-id "$GITHUB_RUN_ID"
       - name: Preserve data and source evidence
         if: always() && steps.version.outcome == 'success'
         uses: actions/upload-artifact@v4

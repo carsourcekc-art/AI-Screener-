@@ -23,7 +23,11 @@ LOOKBACK = timedelta(days=4)
 MAX_ARTICLES_PER_TICKER = 3
 MAX_GEMINI_TICKERS = 40
 MAX_GEMINI_INPUT_CHARS = 60_000
-MAX_GEMINI_BATCHES = 4
+# Default request allowance covers a 500 ticker run at 40 tickers per request,
+# including bounded retry room. The run coordinator may pass a smaller remainder.
+MAX_GEMINI_BATCHES = 16
+MAX_GEMINI_REQUESTS = 64
+MAX_DIGEST_CHARS = 300
 
 # Collector statuses that mean the feed could not establish an observed zero.
 # Keep these outcomes visible when there is no dated evidence for Gemini.
@@ -76,7 +80,7 @@ def _headline_records(
     window_start = (datetime.combine(now.astimezone(ZoneInfo("America/New_York")).date()
                     - lookback, clock_time.min, ZoneInfo("America/New_York"))
                     if lookback_days == 7 else now - lookback)
-    source = str(row.get("News Source Method") or "").strip()
+    source = str(row.get("News Source Method") or row.get("News Source") or "").strip()
     records = []
     for slot in range(1, MAX_ARTICLES_PER_TICKER + 1):
         suffix = "" if slot == 1 else f" {slot}"
@@ -127,8 +131,25 @@ def _headline_records(
             "title": title[:500],
             "url": url,
             "source_method": source[:120],
+            "source_summary": _news_slot_text(row, ("News Summary", "News 2w Summary", "News 3w Summary", "News 4w Summary", "News Article Summary"), slot, 1200),
+            "source": _news_slot_text(row, ("News Source", "News 2w Source", "News 3w Source", "News 4w Source"), slot, 120),
+            "provenance": _news_slot_text(row, ("News Provenance", "News 2w Provenance", "News 3w Provenance", "News 4w Provenance"), slot, 160),
         })
     return records
+
+
+def _news_slot_text(row: pd.Series, bases: tuple[str, ...], slot: int, limit: int) -> str:
+    suffix = "" if slot == 1 else f" {slot}"
+    bucket = {2: "2w", 3: "3w"}.get(slot)
+    candidates = [base + suffix for base in bases]
+    if bucket:
+        candidates.extend(base.replace("News ", f"News {bucket} ", 1)
+                          for base in bases if base.startswith("News "))
+    for column in candidates:
+        value = row.get(column)
+        if not _blank(value):
+            return re.sub(r"\s+", " ", str(value)).strip()[:limit]
+    return ""
 
 
 def _gemini_digest_batch(
@@ -141,8 +162,9 @@ def _gemini_digest_batch(
     )
     prompt = (
         "Write one factual, concise sentence for each ticker, summarizing only the dated "
-        "headlines provided. You have headlines and links, not article text: do not imply "
-        "you read the linked articles, add outside facts, forecasts, sentiment, or investment "
+        "headlines and source-supplied summaries/descriptions provided. Use a supplied summary "
+        "when useful. You have no article text beyond that supplied summary: do not imply "
+        "you read linked articles, add outside facts, forecasts, sentiment, or investment "
         "advice. Keep the evidence ID for each supported statement in brackets, such as "
         "[XYZ-1]. Return JSON with a top-level digests array; each entry has string fields "
         "ticker and digest. Omit a ticker if its headlines do not support a useful summary.\n\n"
@@ -176,7 +198,7 @@ def _gemini_digest_batch(
         digest = re.sub(r"\s+", " ", str(entry.get("digest") or "")).strip()
         citations = set(re.findall(r"\[([^\[\]\s]+)\]", digest))
         if symbol in valid and digest and citations and citations.issubset(valid_evidence[symbol]):
-            digests[symbol] = digest[:800]
+            digests[symbol] = digest[:MAX_DIGEST_CHARS]
     if not digests:
         return {}, "NO_VALID_DIGESTS"
     return digests, "OK" if len(digests) == len(grouped) else "PARTIAL"
@@ -185,11 +207,13 @@ def _gemini_digest_batch(
 def _gemini_digests(
     records: dict[str, list[dict[str, Any]]], api_key: str,
     priority_tickers: set[str] | None = None,
-) -> tuple[dict[str, str], dict[str, str], str]:
+    max_requests: int | None = None,
+    on_batch=None,
+) -> tuple[dict[str, str], dict[str, str], str, int]:
     """Send bounded batches while retaining each ticker's independent outcome."""
     grouped = [(symbol, articles) for symbol, articles in records.items() if articles]
     if not grouped:
-        return {}, {}, "NO_QUALIFYING_NEWS"
+        return {}, {}, "NO_QUALIFYING_NEWS", 0
     grouped.sort(key=lambda pair: pair[1][0].get("published_at_utc") or pair[1][0].get("published_date", ""), reverse=True)
     if priority_tickers is not None:
         # Stable partition: preserve recency within each group, but do not let
@@ -227,14 +251,57 @@ def _gemini_digests(
 
     digests: dict[str, str] = {}
     calls = 0
+    ledger = None
+    ledger_error = False
+    usage_path = os.getenv("SCREENER_GEMINI_USAGE_PATH", "").strip()
+    try:
+        configured_budget = int(os.getenv("SCREENER_GEMINI_REQUEST_BUDGET", str(
+            MAX_GEMINI_BATCHES if max_requests is None else max_requests)))
+    except (TypeError, ValueError):
+        configured_budget = MAX_GEMINI_BATCHES
+        ledger_error = bool(usage_path)
+    request_budget = min(MAX_GEMINI_REQUESTS, max(0, configured_budget))
+    if max_requests is not None:
+        try:
+            request_budget = min(request_budget, max(0, int(max_requests)))
+        except (TypeError, ValueError):
+            request_budget = min(request_budget, MAX_GEMINI_BATCHES)
+    if usage_path and not ledger_error:
+        try:
+            from .digest_budget import GeminiRequestBudget
+            ledger = GeminiRequestBudget(
+                usage_path,
+                int(os.getenv("SCREENER_GEMINI_REQUEST_BUDGET", str(MAX_GEMINI_BATCHES))),
+                run_id=os.getenv("SCREENER_GEMINI_RUN_ID", ""),
+                cutoff=os.getenv("SCREENER_SOURCE_CUTOFF", ""),
+            )
+            ledger.used()  # Validate the shared state before any provider call.
+        except Exception:
+            ledger_error = True
     for batch in batches:
-        if calls >= MAX_GEMINI_BATCHES:
-            statuses.update({symbol: "AI_INPUT_LIMIT" for symbol, _ in batch})
+        if ledger_error:
+            statuses.update({symbol: "GEMINI_REQUEST_BUDGET_LEDGER_ERROR" for symbol, _ in batch})
+            if on_batch is not None:
+                on_batch(dict(digests), dict(statuses), calls)
+            continue
+        if calls >= request_budget:
+            statuses.update({symbol: "GEMINI_REQUEST_BUDGET_EXHAUSTED" for symbol, _ in batch})
+            if on_batch is not None:
+                on_batch(dict(digests), dict(statuses), calls)
             continue
         batch_digests = None
-        # One retry for a transient server failure, counted inside the existing
-        # four-call limit. The current batch keeps priority over archive batches.
+        # One retry for a transient server failure, counted inside the approved
+        # run request budget. The current batch keeps priority over later batches.
         for attempt in range(2):
+            if ledger is not None:
+                try:
+                    if not ledger.reserve():
+                        statuses.update({symbol: "GEMINI_REQUEST_BUDGET_EXHAUSTED" for symbol, _ in batch})
+                        break
+                except Exception:
+                    statuses.update({symbol: "GEMINI_REQUEST_BUDGET_LEDGER_ERROR" for symbol, _ in batch})
+                    ledger_error = True
+                    break
             calls += 1
             try:
                 batch_digests, batch_status = _gemini_digest_batch(batch, api_key)
@@ -242,12 +309,14 @@ def _gemini_digests(
             except Exception as exc:
                 code = getattr(getattr(exc, "response", None), "status_code", None)
                 failure = f"GEMINI_ERROR_{code or type(exc).__name__.upper()}"
-                if attempt == 0 and code in {502, 503, 504} and calls < MAX_GEMINI_BATCHES:
+                if attempt == 0 and code in {502, 503, 504} and calls < request_budget:
                     time.sleep(2)
                     continue
                 statuses.update({symbol: failure for symbol, _ in batch})
                 break
         if batch_digests is None:
+            if on_batch is not None:
+                on_batch(dict(digests), dict(statuses), calls)
             continue
         digests.update(batch_digests)
         for symbol, _ in batch:
@@ -256,6 +325,8 @@ def _gemini_digests(
                 else "NO_DIGEST_RETURNED" if batch_status == "PARTIAL"
                 else batch_status
             )
+        if on_batch is not None:
+            on_batch(dict(digests), dict(statuses), calls)
 
     successes = sum(status == "OK" for status in statuses.values())
     if successes == len(statuses) and len(statuses) == len(grouped):
@@ -264,7 +335,7 @@ def _gemini_digests(
         overall = "PARTIAL"
     else:
         overall = next(iter(statuses.values()), "NO_VALID_DIGESTS")
-    return digests, statuses, overall
+    return digests, statuses, overall, calls
 
 
 def enrich_news_frame(
@@ -274,6 +345,8 @@ def enrich_news_frame(
     now: datetime | None = None,
     priority_tickers: set[str] | None = None,
     lookback_days: int = 4,
+    max_requests: int | None = None,
+    on_checkpoint=None,
 ) -> pd.DataFrame:
     """Summarize current dated collector headlines without fetching another news feed.
 
@@ -284,6 +357,7 @@ def enrich_news_frame(
     columns = [
         "News Status", "News Evidence JSON", "Daily Digest AI Status",
         "News Published At 2", "News Published At 3", "Daily Digest",
+        "Daily Digest Method", "Daily Digest Provider",
     ]
     for column in columns:
         if column not in out.columns:
@@ -296,6 +370,10 @@ def enrich_news_frame(
         return out
 
     now = now or datetime.now(timezone.utc)
+    original_digest_by_index = {
+        index: not _blank(row.get("Daily Digest"))
+        for index, row in out.iterrows()
+    }
     records_by_index: dict[Any, list[dict[str, Any]]] = {}
     records_by_ticker: dict[str, list[dict[str, Any]]] = {}
     for index, row in out.iterrows():
@@ -311,15 +389,59 @@ def enrich_news_frame(
             existing.extend(item for item in records if item["evidence_id"] not in existing_ids)
 
     digests: dict[str, str] = {}
+    methods: dict[str, str] = {}
+    providers: dict[str, str] = {}
+    for symbol, articles in records_by_ticker.items():
+        summaries = [item for item in articles if len(item.get("source_summary", "")) >= 40]
+        if summaries:
+            digest = "Source summary: " + " ".join(
+                item["source_summary"].rstrip(" .") + f" [{item['evidence_id']}]"
+                for item in summaries[:2])
+            digests[symbol] = digest[:MAX_DIGEST_CHARS]
+            methods[symbol], providers[symbol] = "source_summary", "news_api"
     ai_status_by_ticker: dict[str, str] = {}
     ai_status = "GEMINI_API_KEY_MISSING" if not gemini_key else "NO_QUALIFYING_NEWS"
-    if gemini_key and records_by_ticker:
+    gemini_records = {symbol: articles for symbol, articles in records_by_ticker.items()
+                      if symbol not in digests}
+    calls_used = 0
+    request_count_seen = 0
+    checkpoint_callback_failed = False
+    if gemini_key and gemini_records:
         try:
+            def checkpoint_batch(successes, statuses, request_count):
+                nonlocal request_count_seen, checkpoint_callback_failed
+                request_count_seen = request_count
+                digests.update(successes)
+                for successful_symbol in successes:
+                    methods[successful_symbol] = "gemini_headline_digest"
+                    providers[successful_symbol] = "gemini"
+                for idx, candidate in out.iterrows():
+                    symbol = _ticker(candidate.get("Ticker"))
+                    if symbol in successes and _blank(candidate.get("Daily Digest")):
+                        out.at[idx, "Daily Digest"] = successes[symbol]
+                        out.at[idx, "Daily Digest AI Status"] = "OK"
+                        out.at[idx, "Daily Digest Method"] = "gemini_headline_digest"
+                        out.at[idx, "Daily Digest Provider"] = "gemini"
+                out.attrs["gemini_request_count"] = request_count
+                if on_checkpoint is not None:
+                    try:
+                        on_checkpoint(out.copy())
+                    except Exception:
+                        checkpoint_callback_failed = True
+                        raise
             if priority_tickers is None:
-                digests, ai_status_by_ticker, ai_status = _gemini_digests(records_by_ticker, gemini_key)
+                ai_digests, ai_status_by_ticker, ai_status, calls_used = _gemini_digests(
+                    gemini_records, gemini_key, max_requests=max_requests,
+                    on_batch=checkpoint_batch)
             else:
-                digests, ai_status_by_ticker, ai_status = _gemini_digests(records_by_ticker, gemini_key, priority_tickers)
+                ai_digests, ai_status_by_ticker, ai_status, calls_used = _gemini_digests(
+                    gemini_records, gemini_key, priority_tickers, max_requests,
+                    on_batch=checkpoint_batch)
+            digests.update(ai_digests)
+            for symbol in ai_digests:
+                methods[symbol], providers[symbol] = "gemini_headline_digest", "gemini"
         except Exception as exc:
+            calls_used = request_count_seen
             code = getattr(getattr(exc, "response", None), "status_code", None)
             ai_status = f"GEMINI_ERROR_{code or type(exc).__name__.upper()}"
 
@@ -335,14 +457,28 @@ def enrich_news_frame(
         out.at[index, "News Evidence JSON"] = json.dumps(records, ensure_ascii=False)
         if _blank(row.get("Daily Digest")) and symbol in digests:
             out.at[index, "Daily Digest"] = digests[symbol]
+            out.at[index, "Daily Digest Method"] = methods.get(symbol, "")
+            out.at[index, "Daily Digest Provider"] = providers.get(symbol, "")
+        elif _blank(row.get("Daily Digest")) and records:
+            roundup = "Headline roundup: " + "; ".join(
+                item["title"].rstrip(" .") + f" [{item['evidence_id']}]" for item in records[:2])
+            out.at[index, "Daily Digest"] = roundup[:MAX_DIGEST_CHARS]
+            out.at[index, "Daily Digest Method"] = "headline_roundup_fallback"
+            out.at[index, "Daily Digest Provider"] = "source_headlines"
         out.at[index, "Daily Digest AI Status"] = (
-            "OK" if symbol in digests and _blank(row.get("Daily Digest"))
-            else "EXISTING_DIGEST" if not _blank(row.get("Daily Digest"))
+            "EXISTING_DIGEST" if original_digest_by_index.get(index, False)
+            else "SOURCE_SUMMARY" if symbol in digests and methods.get(symbol) == "source_summary"
+            else "OK" if symbol in digests and methods.get(symbol) == "gemini_headline_digest"
             else ai_status_by_ticker.get(symbol, ai_status) if records
             else str(out.at[index, "News Status"])
             if str(out.at[index, "News Status"]) in UNAVAILABLE_NEWS_STATUSES
             else "NO_QUALIFYING_NEWS"
         )
+    out.attrs["gemini_request_count"] = calls_used
+    if checkpoint_callback_failed:
+        out.attrs["digest_checkpoint_error"] = True
+    elif on_checkpoint is not None:
+        on_checkpoint(out)
     return out
 
 

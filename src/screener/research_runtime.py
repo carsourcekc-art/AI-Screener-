@@ -6,6 +6,8 @@ DEFAULTS = {
     "news_request_limit": 3000, "news_min_interval_seconds": .5,
     "newsdata_request_cap": 200, "alpaca_news_request_cap": 180,
     "web_max_tickers": 5, "web_model": "gpt-6-luna", "web_reasoning": "low",
+    "gpt_research_enabled": True, "gemini_enabled": True,
+    "gemini_request_budget": 16,
 }
 
 
@@ -14,10 +16,13 @@ def runtime_settings(raw):
     for key, ceiling in (("collector_seconds", 7200), ("extras_seconds", 1200),
                          ("news_seconds", 5400), ("news_request_limit", 5000),
                          ("newsdata_request_cap", 200), ("alpaca_news_request_cap", 180),
-                         ("web_max_tickers", 20)):
+                         ("web_max_tickers", 20), ("gemini_request_budget", 32)):
         value = values[key]
         if type(value) is not int or not 0 < value <= ceiling:
             raise ValueError(f"Invalid local research budget: {key}")
+    for key in ("gpt_research_enabled", "gemini_enabled"):
+        if type(values[key]) is not bool:
+            raise ValueError(f"Invalid research switch: {key}")
     interval = values["news_min_interval_seconds"]
     if isinstance(interval, bool) or not isinstance(interval, (float, int)) or not math.isfinite(interval) or interval < .2:
         raise ValueError("News spacing must be at least 0.2 seconds")

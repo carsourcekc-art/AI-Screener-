@@ -29,6 +29,11 @@ def enrich(frame, *, session, cutoff, destination, cache_dir, settings,
             on_checkpoint(value)
     def log(message):
         print("Research extras: " + message, flush=True)
+    def env_bool(name, default):
+        value = os.getenv(name)
+        return default if value is None else value.strip().lower() not in {"0", "false", "no", "off"}
+    gpt_enabled = env_bool("SCREENER_GPT_RESEARCH_ENABLED", settings.get("gpt_research_enabled", True))
+    gemini_enabled = env_bool("SCREENER_SKIP_GEMINI", not settings.get("gemini_enabled", True)) is False
     report = {"session": session, "cutoff": cutoff.isoformat(), "stages": {}}
     changes, headlines = {}, []
     try:
@@ -43,22 +48,34 @@ def enrich(frame, *, session, cutoff, destination, cache_dir, settings,
         report["stages"]["market"] = type(exc).__name__
         log("market data unavailable; keeping screener rows")
     try:
-        frame, web = (web_enricher or supplement)(
-            frame, cutoff, destination, cache_dir,
-            max_tickers=settings["web_max_tickers"], model=settings["web_model"],
-            candidates_path=os.getenv("SCREENER_PLUGIN_NEWS_CANDIDATES"),
-            progress=print, on_checkpoint=save,
-        )
-        headlines = web.get("market_headlines", [])
-        report["stages"]["web_supplement"] = web.get("status")
-        save(frame)
-        log("web/plugin source review saved")
+        if not gpt_enabled:
+            report["stages"]["web_supplement"] = "SKIPPED_BY_REQUEST"
+            log("web supplement skipped by request; continuing to Gemini")
+        else:
+            frame, web = (web_enricher or supplement)(
+                frame, cutoff, destination, cache_dir,
+                max_tickers=settings["web_max_tickers"], model=settings["web_model"],
+                candidates_path=os.getenv("SCREENER_PLUGIN_NEWS_CANDIDATES"),
+                progress=print, on_checkpoint=save,
+            )
+            headlines = web.get("market_headlines", [])
+            report["stages"]["web_supplement"] = web.get("status")
+            save(frame)
+            log("web/plugin source review saved")
     except Exception as exc:
         report["stages"]["web_supplement"] = type(exc).__name__
-        log("web supplement unavailable; continuing to Gemini")
+        log("web supplement skipped or unavailable; continuing to Gemini")
     try:
-        frame = (digest_enricher or enrich_news_frame)(
-            frame, gemini_key=os.getenv("GEMINI_API_KEY"), now=cutoff)
+        if not gemini_enabled:
+            frame["Daily Digest AI Status"] = frame.get("Daily Digest AI Status", "")
+            missing_digest = frame.get("Daily Digest", pd.Series("", index=frame.index)).fillna("").astype(str).str.strip().eq("")
+            frame.loc[missing_digest, "Daily Digest AI Status"] = "SKIPPED_BY_REQUEST"
+        else:
+            frame = (digest_enricher or enrich_news_frame)(
+                frame, gemini_key=os.getenv("GEMINI_API_KEY"), now=cutoff, lookback_days=7,
+                on_checkpoint=save,
+                max_requests=os.getenv("SCREENER_GEMINI_REQUEST_BUDGET", str(settings.get("gemini_request_budget", 16))),
+            )
         report["stages"]["gemini"] = frame["Daily Digest AI Status"].value_counts(dropna=False).to_dict()
         save(frame)
         log("Gemini digest results and status saved")

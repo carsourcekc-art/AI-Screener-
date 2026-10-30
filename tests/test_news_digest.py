@@ -26,12 +26,13 @@ def test_date_only_source_can_feed_digest_without_inventing_a_timestamp():
 def test_date_only_records_can_be_batched_with_timestamped_records(monkeypatch):
     from screener import news_digest
     monkeypatch.setattr(news_digest, "_gemini_digest_batch", lambda group, key: ({s: "Summary" for s, _ in group}, "OK"))
-    digests, statuses, _ = news_digest._gemini_digests({"AAA": [{"published_date": "2026-10-14"}],
+    digests, statuses, _, calls = news_digest._gemini_digests({"AAA": [{"published_date": "2026-10-14"}],
         "BBB": [{"published_at_utc": "2026-10-15T12:00:00+00:00"}]}, "fake")
     assert set(digests) == {"AAA", "BBB"} and set(statuses.values()) == {"OK"}
+    assert calls == 1
 
 
-def test_transient_server_failure_retries_once_within_four_call_budget(monkeypatch):
+def test_transient_server_failure_retries_once_within_explicit_request_budget(monkeypatch):
     from types import SimpleNamespace
     import requests
     from screener import news_digest
@@ -40,6 +41,7 @@ def test_transient_server_failure_retries_once_within_four_call_budget(monkeypat
     records = {f'T{i}': [{'evidence_id': f'T{i}-1', 'published_at_utc': '2026-10-09T17:00:00Z'}]
                for i in range(4)}
     monkeypatch.setattr(news_digest, 'MAX_GEMINI_TICKERS', 1)
+    monkeypatch.setattr(news_digest, 'MAX_GEMINI_BATCHES', 4)
     monkeypatch.setattr(news_digest.time, 'sleep', sleeps.append)
 
     def batch(grouped, key):
@@ -49,10 +51,12 @@ def test_transient_server_failure_retries_once_within_four_call_budget(monkeypat
         return {grouped[0][0]: 'Supported summary'}, 'OK'
 
     monkeypatch.setattr(news_digest, '_gemini_digest_batch', batch)
-    digests, statuses, overall = news_digest._gemini_digests(records, 'test')
+    digests, statuses, overall, calls_used = news_digest._gemini_digests(records, 'test')
     assert calls == ['T0', 'T0', 'T1', 'T2']
     assert sleeps == [2]
-    assert statuses == {'T0': 'OK', 'T1': 'OK', 'T2': 'OK', 'T3': 'AI_INPUT_LIMIT'}
+    assert calls_used == 4
+    assert statuses == {'T0': 'OK', 'T1': 'OK', 'T2': 'OK',
+                        'T3': 'GEMINI_REQUEST_BUDGET_EXHAUSTED'}
     assert len(digests) == 3 and overall == 'PARTIAL'
 
 
@@ -68,10 +72,11 @@ def test_persistent_server_failure_stops_after_one_retry_per_batch(monkeypatch):
         raise requests.HTTPError(response=SimpleNamespace(status_code=503))
 
     monkeypatch.setattr(news_digest, '_gemini_digest_batch', fail)
-    result, statuses, overall = news_digest._gemini_digests(
+    result, statuses, overall, calls_used = news_digest._gemini_digests(
         {'TEST': [{'published_at_utc': '2026-10-09T17:00:00Z'}]}, 'test')
     assert len(calls) == 2
     assert result == {} and statuses == {'TEST': 'GEMINI_ERROR_503'}
+    assert calls_used == 2
     assert overall == 'GEMINI_ERROR_503'
 
 
@@ -129,7 +134,7 @@ def test_gemini_summarizes_only_collector_headlines_with_individual_dates(monkey
     assert "https://news.example.com/contract" in captured["prompt"]
     assert "https://news.example.com/analysts" in captured["prompt"]
     assert "2026-10-05T17:00:00+00:00" in captured["prompt"]
-    assert "not article text" in captured["prompt"]
+    assert "no article text beyond that supplied summary" in captured["prompt"]
 
 
 def test_existing_digest_and_news_are_not_overwritten(monkeypatch):
@@ -212,7 +217,8 @@ def test_gemini_digest_with_invalid_evidence_id_is_rejected(monkeypatch):
         gemini_key="gemini-test",
         now=datetime(2026, 10, 6, 18, tzinfo=timezone.utc),
     )
-    assert result.loc[0, "Daily Digest"] == ""
+    assert result.loc[0, "Daily Digest"].startswith("Headline roundup:")
+    assert result.loc[0, "Daily Digest Method"] == "headline_roundup_fallback"
     assert result.loc[0, "Daily Digest AI Status"] == "NO_VALID_DIGESTS"
 
 
@@ -297,7 +303,7 @@ def test_later_batch_failure_preserves_other_batch_successes(monkeypatch):
     assert calls == 3
     assert (result.iloc[:40]["Daily Digest AI Status"] == "OK").all()
     assert (result.iloc[40:80]["Daily Digest AI Status"] == "GEMINI_ERROR_RUNTIMEERROR").all()
-    assert result.iloc[40:80]["Daily Digest"].eq("").all()
+    assert result.iloc[40:80]["Daily Digest"].str.startswith("Headline roundup:").all()
     assert (result.iloc[80:]["Daily Digest AI Status"] == "OK").all()
     assert result.iloc[80:]["Daily Digest"].str.len().gt(0).all()
 
@@ -339,11 +345,12 @@ def test_oversized_ticker_is_skipped_with_explicit_status(monkeypatch):
     assert len(captured) == 1
     assert [item["ticker"] for item in captured[0]] == ["T001"]
     assert result.loc[0, "Daily Digest AI Status"] == "AI_INPUT_LIMIT"
-    assert result.loc[0, "Daily Digest"] == ""
+    assert result.loc[0, "Daily Digest"].startswith("Headline roundup:")
+    assert len(result.loc[0, "Daily Digest"]) <= 300
     assert result.loc[1, "Daily Digest AI Status"] == "OK"
 
 
-def test_ticker_limit_stops_after_four_batches_with_explicit_status(monkeypatch):
+def test_ticker_limit_stops_at_request_budget_with_explicit_status(monkeypatch):
     calls = 0
 
     def post(*args, **kwargs):
@@ -360,7 +367,7 @@ def test_ticker_limit_stops_after_four_batches_with_explicit_status(monkeypatch)
     )
     assert calls == 4
     assert (result.iloc[:4]["Daily Digest AI Status"] == "OK").all()
-    assert (result.iloc[4:]["Daily Digest AI Status"] == "AI_INPUT_LIMIT").all()
+    assert (result.iloc[4:]["Daily Digest AI Status"] == "GEMINI_REQUEST_BUDGET_EXHAUSTED").all()
 
 
 def test_current_candidates_keep_digest_budget_in_broad_archive(monkeypatch):
@@ -379,7 +386,59 @@ def test_current_candidates_keep_digest_budget_in_broad_archive(monkeypatch):
         'CURRENT1': [{'published_at_utc': '2026-10-07T18:00:00Z', 'evidence_id': 'CURRENT1-1'}],
         'CURRENT2': [{'published_at_utc': '2026-10-07T17:00:00Z', 'evidence_id': 'CURRENT2-1'}],
     }
-    digests, statuses, _ = module._gemini_digests(records, 'test-only', {'CURRENT1', 'CURRENT2'})
+    digests, statuses, _, calls_used = module._gemini_digests(records, 'test-only', {'CURRENT1', 'CURRENT2'})
     assert observed == [['CURRENT1', 'CURRENT2']]
     assert set(digests) == {'CURRENT1', 'CURRENT2'}
-    assert statuses['RESEARCH1'] == statuses['RESEARCH2'] == 'AI_INPUT_LIMIT'
+    assert statuses['RESEARCH1'] == statuses['RESEARCH2'] == 'GEMINI_REQUEST_BUDGET_EXHAUSTED'
+    assert calls_used == 1
+
+
+def test_500_tickers_fit_within_authorized_thirteen_request_budget(monkeypatch):
+    import screener.news_digest as module
+    calls = []
+
+    def batch(grouped, key):
+        calls.append(len(grouped))
+        return {symbol: f"Dated headline [{articles[0]['evidence_id']}]"
+                for symbol, articles in grouped}, "OK"
+
+    monkeypatch.setattr(module, "_gemini_digest_batch", batch)
+    records = {f"T{i:03d}": [{"evidence_id": f"T{i:03d}-1",
+                              "published_at_utc": "2026-10-06T17:00:00Z"}]
+               for i in range(500)}
+    digests, statuses, overall, used = module._gemini_digests(records, "test-only", max_requests=13)
+    assert calls == [40] * 12 + [20]
+    assert used == 13 and overall == "OK"
+    assert len(digests) == len(statuses) == 500
+
+
+def test_source_summary_is_labeled_and_checkpoints_preserve_gemini_successes(monkeypatch):
+    now = datetime(2026, 10, 6, 18, tzinfo=timezone.utc)
+    source = pd.DataFrame([{
+        "Ticker": "SOURCE", "News Title": "Publisher story headline",
+        "News URL": "https://news.example.com/story",
+        "News Published At": "2026-10-06T17:00:00+00:00",
+        "News Summary": "A useful source supplied account of the reported event and its details.",
+        "News Source": "NewsData", "News Provenance": "api_supplied_publisher_not_checked",
+    }])
+    def forbidden(*args, **kwargs):
+        raise AssertionError("A usable supplied summary should not use Gemini")
+    monkeypatch.setattr("screener.news_digest.requests.post", forbidden)
+    result = enrich_news_frame(source, gemini_key="gemini-test", now=now)
+    assert result.loc[0, "Daily Digest"].startswith("Source summary:")
+    assert result.loc[0, "Daily Digest Method"] == "source_summary"
+    assert result.loc[0, "Daily Digest Provider"] == "news_api"
+    assert result.loc[0, "Daily Digest AI Status"] == "SOURCE_SUMMARY"
+    assert "api_supplied_publisher_not_checked" in result.loc[0, "News Evidence JSON"]
+
+    frame = _bulk_news_frame(41)
+    callbacks = []
+    def batch(grouped, key):
+        return {symbol: f"Dated headline [{articles[0]['evidence_id']}]"
+                for symbol, articles in grouped}, "OK"
+    monkeypatch.setattr("screener.news_digest._gemini_digest_batch", batch)
+    enriched = enrich_news_frame(frame, gemini_key="test", now=now, max_requests=2,
+        on_checkpoint=lambda saved: callbacks.append(int(saved["Daily Digest AI Status"].eq("OK").sum())))
+    assert callbacks[:2] == [40, 41]
+    assert (enriched["Daily Digest AI Status"] == "OK").all()
+    assert enriched.attrs["gemini_request_count"] == 2

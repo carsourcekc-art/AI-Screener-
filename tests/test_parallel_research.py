@@ -2,7 +2,7 @@ import copy
 import unittest
 
 from screener.parallel_research import (canonical_hash, make_plan, merge_shards,
-                                        repaired_retry_plan)
+                                        repaired_retry_plan, worker_recovery_actions)
 from test_research_quality import check, opened
 
 
@@ -200,6 +200,35 @@ class ParallelResearchTests(unittest.TestCase):
         self.assertEqual(repaired_retry_plan(report, []), [])
         self.assertEqual(len(repaired_retry_plan(report, [pair])), 1)
         self.assertEqual(repaired_retry_plan(report, [pair], [pair]), [])
+
+    def test_recovery_uses_saved_outcomes_not_heartbeats_and_caps_replacements(self):
+        report = {"run_id": "123", "plan_digest": self.plan["plan_digest"],
+                  "pending_fields": [{"ticker": "T0", "field": "News Title",
+                                      "shard_id": "batch-01"}]}
+        state = {"run_id": "123", "plan_digest": self.plan["plan_digest"],
+                 "run_active": True, "observed_at_utc": "2026-10-20T12:11:00Z",
+                 "workers": {"batch-01": {"status": "running", "agent_id": "worker-1",
+                                             "started_at_utc": "2026-10-20T12:00:00Z",
+                                             "heartbeat_at_utc": "2026-10-20T12:10:59Z"}}}
+        action = worker_recovery_actions(self.plan, report, state)[0]
+        self.assertEqual(action["action"], "replace_stalled_pending")
+        state["workers"]["batch-01"]["replacement_count"] = 2
+        action = worker_recovery_actions(self.plan, report, state)[0]
+        self.assertEqual(action["action"], "coordinator_fallback")
+        state["run_active"] = False
+        self.assertEqual(worker_recovery_actions(self.plan, report, state)[0]["action"], "stop")
+
+    def test_recent_saved_outcome_waits_even_with_old_start(self):
+        report = {"run_id": "123", "plan_digest": self.plan["plan_digest"],
+                  "pending_fields": [{"ticker": "T0", "field": "News Title",
+                                      "shard_id": "batch-01"}]}
+        state = {"run_id": "123", "plan_digest": self.plan["plan_digest"],
+                 "run_active": True, "observed_at_utc": "2026-10-20T12:11:00Z",
+                 "workers": {"batch-01": {"status": "running", "agent_id": "worker-1",
+                                             "started_at_utc": "2026-10-20T12:00:00Z",
+                                             "last_saved_outcome_at_utc": "2026-10-20T12:10:00Z"}}}
+        self.assertEqual(worker_recovery_actions(self.plan, report, state)[0]["action"],
+                         "wait_for_event")
 
     def test_strict_plan_policy_is_immutable_and_survives_legacy_worker(self):
         self.queue["coverage_policy"] = {"version": 2}

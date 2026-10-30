@@ -331,6 +331,11 @@ SOURCE_SNAPSHOT_CUTOFF = min(
     pd.Timestamp(NOW_ET),
     pd.Timestamp(datetime.combine(TARGET_DATE.date(), dtime(23, 59, 59), tzinfo=ET)),
 ).tz_convert("UTC").to_pydatetime()
+if os.getenv("SCREENER_SOURCE_CUTOFF"):
+    _requested_cutoff = pd.Timestamp(os.environ["SCREENER_SOURCE_CUTOFF"])
+    if _requested_cutoff.tzinfo is None or _requested_cutoff > pd.Timestamp(SOURCE_SNAPSHOT_CUTOFF):
+        raise ValueError("Source cutoff must be timezone aware and no later than the saved session cutoff")
+    SOURCE_SNAPSHOT_CUTOFF = _requested_cutoff.tz_convert("UTC").to_pydatetime()
 SOURCE_SNAPSHOT_CUTOFF_ISO = SOURCE_SNAPSHOT_CUTOFF.isoformat()
 
 # One local calendar for the three adjusted-close research windows.

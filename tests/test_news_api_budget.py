@@ -1,5 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 
 import pytest
@@ -80,3 +80,51 @@ def test_naive_clock_is_rejected(tmp_path):
     budget = NewsApiBudget(tmp_path / "budget.json", Clock(datetime(2026, 1, 1)))
     with pytest.raises(ValueError):
         budget.allowance("provider", month_limit=2)
+
+
+def test_provider_cooldown_and_two_retries_are_persisted_by_scope(tmp_path):
+    clock = Clock(datetime(2026, 1, 1, tzinfo=timezone.utc))
+    budget = NewsApiBudget(tmp_path / "budget.json", clock)
+    for failure_count in (1, 2, 3):
+        state = budget.record_provider_outcome("provider", "transient", cooldown_seconds=30,
+                                               scope_id="run-a:news")
+    assert state["scopes"]["run-a:news"]["retry_exhausted"] is True
+    assert budget.provider_state("provider", scope_id="run-a:news")["cooldown_active"] is True
+    assert budget.provider_state("provider", scope_id="run-b:news")["scope"]["retry_exhausted"] is False
+    clock.value += timedelta(seconds=31)
+    assert budget.provider_state("provider", scope_id="run-a:news")["cooldown_active"] is False
+
+
+@pytest.mark.parametrize("outcome", ["invalid_key", "auth_error", "premium_endpoint"])
+def test_terminal_provider_failures_are_persisted(tmp_path, outcome):
+    budget = NewsApiBudget(tmp_path / "budget.json", Clock(datetime(2026, 1, 1, tzinfo=timezone.utc)))
+    budget.record_provider_outcome("provider", outcome, scope_id="run")
+    assert budget.provider_state("provider", scope_id="run")["disabled"] is True
+
+
+def test_daily_quota_cooldown_expires_at_recorded_window(tmp_path):
+    clock = Clock(datetime(2026, 1, 1, tzinfo=timezone.utc))
+    budget = NewsApiBudget(tmp_path / "budget.json", clock)
+    budget.record_provider_outcome("provider", "daily_quota", cooldown_seconds=86400)
+    assert budget.provider_state("provider")["cooldown_active"]
+    clock.value += timedelta(days=1)
+    assert not budget.provider_state("provider")["cooldown_active"]
+
+
+def test_invalid_credential_disables_route_for_run_but_not_next_run(tmp_path):
+    budget = NewsApiBudget(tmp_path / "budget.json", Clock(datetime(2026, 1, 1, tzinfo=timezone.utc)))
+    budget.record_provider_outcome("provider", "invalid_key", scope_id="run:route:query-a",
+                                   run_scope_id="run")
+    assert budget.provider_state("provider", scope_id="run:route:query-b",
+                                 run_scope_id="run")["run_disabled"] is True
+    assert budget.provider_state("provider", scope_id="next:route:query-b",
+                                 run_scope_id="next")["disabled"] is False
+
+
+def test_malformed_provider_state_fails_closed(tmp_path):
+    path = tmp_path / "budget.json"
+    path.write_text(json.dumps({"version": 2, "days": {}, "months": {},
+                                "provider_state": {"provider": {"scopes": "bad"}}}))
+    budget = NewsApiBudget(path, Clock(datetime(2026, 1, 1, tzinfo=timezone.utc)))
+    with pytest.raises(ValueError):
+        budget.provider_state("provider")

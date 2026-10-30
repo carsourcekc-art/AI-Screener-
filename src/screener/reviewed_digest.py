@@ -76,7 +76,8 @@ def _eligible(rows, cutoff, lookback_days):
     end = timestamp(cutoff)
     result = {}
     for row in rows:
-        if not _blank(row.get("Daily Digest")):
+        if (not _blank(row.get("Daily Digest"))
+                and row.get("Daily Digest Method") != "headline_roundup_fallback"):
             continue
         evidence = _headline_records(row, row["Ticker"], end,
                                      lookback_days=lookback_days, strict_cutoff=True)
@@ -186,7 +187,11 @@ def reviewed_digest_followup(artifact_path, *, run_id, baseline_hashes, lookback
                     raise ValueError("Unknown ticker")
                 if duplicate_counts[symbol] != 1:
                     raise ValueError("Duplicate ticker")
-                if not _blank(all_rows[symbol].get("Daily Digest")) or not _blank(short_rows[symbol].get("Daily Digest")):
+                full_digest = all_rows[symbol].get("Daily Digest")
+                short_digest = short_rows[symbol].get("Daily Digest")
+                replaceable_fallback = (all_rows[symbol].get("Daily Digest Method") == "headline_roundup_fallback"
+                                        and (_blank(short_digest) or short_digest == full_digest))
+                if (not _blank(full_digest) or not _blank(short_digest)) and not replaceable_fallback:
                     raise ValueError("Existing digest preserved")
                 if symbol not in eligible:
                     raise ValueError("No eligible primary recent-news evidence")

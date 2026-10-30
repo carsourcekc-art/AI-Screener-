@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Develop one new screener on planning/api-improvements-20261029-oul8h6; preserve the original backup.",
+  "current_task": "Batches 3, 4 and 5 implemented in the one new screener; offline integration verified; no live run started.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,7 +25,7 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Continue improvements on the working branch. Start a live run only after explicit user authorization.",
+  "next_command": "Review remaining financial field coverage on the same branch. A real source/API/Gemini run requires explicit authorization.",
   "status": "NEW_SCREENER_DEVELOPMENT",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -1330,6 +1330,54 @@
       "actual_source_and_completion_save_commands": "PASS against temporary local Git remote",
       "original_and_backup_unchanged": "PASS",
       "live_calls": 0
+    },
+    "implemented_batches": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "remaining_batches": [
+      6
+    ],
+    "source_delivery_receipt": "outputs/research/SESSION/RUN_ID/source_delivery.json",
+    "implementation_agents": [
+      {
+        "id": "/root/api_news_build",
+        "requested_model": "gpt-6-luna",
+        "requested_reasoning": "medium",
+        "actual_model_attestation": "not exposed"
+      },
+      {
+        "id": "/root/digest_build",
+        "requested_model": "gpt-6-luna",
+        "requested_reasoning": "medium",
+        "actual_model_attestation": "not exposed"
+      },
+      {
+        "id": "/root/recovery_build",
+        "requested_model": "gpt-6-luna",
+        "requested_reasoning": "medium",
+        "actual_model_attestation": "not exposed"
+      },
+      {
+        "id": "/root/combined_review",
+        "requested_model": "gpt-6-luna",
+        "requested_reasoning": "low",
+        "actual_model_attestation": "not exposed"
+      }
+    ],
+    "parallel_implementation_validation": {
+      "focused_suites": "PASS",
+      "mocked_500_row_digest_batch_calls": 13,
+      "exact_checkpoint_replay_calls": 0,
+      "atomic_shared_run_budget": "PASS",
+      "formatted_partial_source_delivery": "PASS",
+      "provider_calls": 0,
+      "gemini_calls": 0,
+      "workflow_dispatches": 0,
+      "live_run": "NOT_STARTED"
     }
   }
 }

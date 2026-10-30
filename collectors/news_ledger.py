@@ -46,6 +46,18 @@ def _same_title(a, b):
     return bool(aa and bb and (aa == bb or (len(aa) >= 25 and bb.startswith(aa))))
 
 
+def _merge_api_receipts(*collections):
+    """Union cache and durable receipts, keeping duplicate records from one response."""
+    output, seen = [], set()
+    for collection in collections:
+        for row in collection if isinstance(collection, list) else ():
+            identity = row.get('receipt_id') if isinstance(row, dict) else None
+            identity = str(identity) if identity else json.dumps(row, sort_keys=True, ensure_ascii=False)
+            if identity not in seen:
+                output.append(row); seen.add(identity)
+    return output
+
+
 class ArticleHTML(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -187,21 +199,26 @@ class RollingNewsSources:
         self.state = self._read()
 
     def _read(self):
-        seed = {'version': 1, 'stories': {}, 'endpoints': {}, 'observed': {}}
+        seed = {'version': 2, 'stories': {}, 'endpoints': {}, 'observed': {}, 'api_records': []}
         if self.durable_path and self.durable_path != self.path and self.durable_path.exists():
             try:
                 durable = json.loads(self.durable_path.read_text())
-                if durable.get('version') == 1:
+                if durable.get('version') in (1, 2):
                     for key in ('stories', 'endpoints', 'observed'):
                         if isinstance(durable.get(key), dict): seed[key].update(durable[key])
+                    if isinstance(durable.get('api_records'), list):
+                        seed['api_records'] = _merge_api_receipts(seed['api_records'], durable['api_records'])
             except (OSError, ValueError, AttributeError):
                 pass
         try:
             data = json.loads(self.path.read_text())
-            if data.get('version') == 1 and isinstance(data.get('stories'), dict):
+            if data.get('version') in (1, 2) and isinstance(data.get('stories'), dict):
                 data.setdefault('endpoints', {}); data.setdefault('observed', {})
                 for key in ('stories', 'endpoints', 'observed'):
                     seed[key].update(data[key])
+                if isinstance(data.get('api_records'), list):
+                    seed['api_records'] = _merge_api_receipts(seed['api_records'], data['api_records'])
+                seed['version'] = 2
                 return seed
         except (OSError, ValueError, AttributeError): pass
         return seed
@@ -214,6 +231,11 @@ class RollingNewsSources:
             previous = self._read()
             for key in ('stories', 'endpoints', 'observed'):
                 previous[key].update(self.state[key])
+            # Raw API receipts are append-only across rolling-cache windows; malformed,
+            # undated and unmatched records remain available for audit/reprocessing.
+            previous['api_records'] = _merge_api_receipts(previous.get('api_records', []),
+                                                          self.state.get('api_records', []))
+            previous['version'] = 2
             self.state = previous
             # Retain35 calendar days (28day output plus a catchup margin).
             oldest = self.cutoff.astimezone(history_start(self.cutoff).tzinfo).date() - timedelta(days=35)
@@ -273,6 +295,8 @@ class RollingNewsSources:
             self._shared_successes.extend(discovered.get('successes', []))
             self._shared_failures.extend(discovered.get('failures', []))
             self._shared_pending += discovered.get('pending', 0)
+            self.state['api_records'] = _merge_api_receipts(self.state.get('api_records', []),
+                                                            discovered.get('api_records', []))
             for row in discovered.get('items', []):
                 link = row.get('content', {}).get('canonicalUrl', {}).get('url')
                 if _public_url(link):
@@ -343,7 +367,9 @@ class RollingNewsSources:
             pending = self._shared_pending
             stage_stopped = self.remaining <= 0 or time.monotonic() >= self.deadline
             candidates = [(row['content']['canonicalUrl']['url'], None) for row in self._shared
-                if direct_issuer_title(row['content']['title'], symbol, company_name)]
+                if (direct_issuer_title(row['content']['title'], symbol, company_name) or
+                    (row.get('provenance') == 'api_supplied_publisher_not_checked' and
+                     str(symbol) in row.get('symbols', [])))]
             if _public_url(website_url):
                 rows, ok, bad, missing = self._issuer_candidates(str(website_url), min(4, self.issuer_request_limit))
                 candidates.extend(rows); successes.extend(ok); failures.extend(bad); pending += missing
@@ -351,6 +377,12 @@ class RollingNewsSources:
             candidates = list(dict.fromkeys(candidates))
             checked = 0
             for index, (url, issuer_host) in enumerate(candidates):
+                candidate_row = next((row for row in self._shared
+                    if row.get('content', {}).get('canonicalUrl', {}).get('url') == url), None)
+                if candidate_row and candidate_row.get('provenance') == 'api_supplied_publisher_not_checked':
+                    # Provider supplied date/title/source association is accepted as-is.
+                    # Publisher page retrieval would falsely relabel API evidence.
+                    continue
                 if checked >= self.issuer_request_limit:
                     pending += len(candidates) - index; break
                 doc_key = canonical_url(url)
@@ -388,6 +420,14 @@ class RollingNewsSources:
                 if age is not None and age <= 28 and row.get('publication_verified') and (
                     str(symbol) in row.get('symbols', []) or direct_issuer_title(row['content']['title'], symbol, company_name)):
                     stories.append(row)
+            for row in self.state['observed'].values():
+                if row.get('provenance') == 'api_supplied_publisher_not_checked':
+                    content = row.get('content', {})
+                    age = calendar_age(content.get('pubDate'), self.cutoff)
+                    associated = str(symbol) in row.get('symbols', [])
+                    title_match = direct_issuer_title(content.get('title'), symbol, company_name)
+                    if age is not None and age <= 28 and (associated or title_match):
+                        stories.append(row)
             stories.sort(key=lambda row: (row['content']['pubDate'], row['content']['canonicalUrl']['url']), reverse=True)
             status = 'partial' if pending or (failures and successes) else ('error' if failures else ('checked' if successes else 'not_checked'))
             if status == 'checked' and not stories: status = 'no_match'
