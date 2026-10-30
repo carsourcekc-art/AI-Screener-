@@ -154,9 +154,14 @@ class KeyedNewsDiscovery:
             if provider == 'newsdata' and item.get('pubDateTZ') in ('UTC', 'Etc/UTC') and stamp and publication_time(stamp) is None:
                 stamp = str(stamp) + '+00:00'
             date = publication_time(stamp)
-            if not title or not _public_url(link) or (date and not self.low <= date <= self.cutoff):
+            try:
+                public_link = isinstance(link, str) and _public_url(link)
+                host = urlparse(link).hostname if public_link else None
+            except (TypeError, ValueError):
                 continue
-            if urlparse(link).hostname in ('news.google.com', 'www.bing.com'):
+            if not title or not public_link or (date and not self.low <= date <= self.cutoff):
+                continue
+            if host in ('news.google.com', 'www.bing.com'):
                 continue
             if not any(direct_issuer_title(title, r['Ticker'], r['Company']) for r in self.rows):
                 continue
