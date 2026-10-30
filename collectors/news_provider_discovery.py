@@ -13,7 +13,7 @@ from .news_sources import _alias, _public_url, direct_issuer_title, publication_
 
 
 # Local ceilings, not a claim about the account's remaining provider quota.
-CAPS = {'finnhub': 500, 'alpaca': 50, 'marketaux': 100, 'gnews': 100, 'newsdata': 200,
+CAPS = {'finnhub': 500, 'alpaca': 180, 'marketaux': 100, 'gnews': 100, 'newsdata': 200,
         'parallel': 500, 'tavily': 100, 'linkup': 200}
 MONTHLY = {'parallel': 5000, 'tavily': 1000, 'linkup': 4000}
 DAILY = {'marketaux': 100, 'gnews': 100, 'newsdata': 200}
