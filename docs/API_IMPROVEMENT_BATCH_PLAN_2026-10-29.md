@@ -133,7 +133,7 @@ Planned reviewer: Luna Low for matching periods, units and field definitions.
 
 * Backups and this planning document: authorized and saved.
 * Batch 1 implementation: approved 2026-10-30; launch/model safeguards documented in AGENTS.md, docs/RUN_FULL_SCREENER.txt and docs/CONVERSATION_SETUP.md. No live run or API/Gemini calls. Offline tests were not run because the repository is not mounted locally; GitHub Actions was intentionally not dispatched. Independent agent review was unavailable through the remote-only checkout, so parent reviewed the updated guidance against existing launch code.
-* Batch 2 implementation: pending.
+* Batch 2 implementation: approved 2026-10-30; secret aliases, Finnhub news routing, Tavily published_date parsing, GNews spacing and Alpaca pacing/caps updated on the planning branch. Focused pytest execution is blocked because the available local Python has neither pytest nor requests; syntax and config checks passed. No live calls or workflow dispatch. Cross-module Finnhub news/financial pacing remains for the financial-field integration batch, since main has no Finnhub financial caller.
 * Batch 3 implementation: pending.
 * Batch 4 implementation: pending.
 * Batch 5 implementation: pending.
