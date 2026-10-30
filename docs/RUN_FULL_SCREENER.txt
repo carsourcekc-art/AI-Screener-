@@ -1,4 +1,14 @@
 CURRENT LAUNCH REPAIR — 2026-10-28
+
+## Batch 1 execution policy — 2026-10-30
+
+Batch 1 approval covers instruction/code work and offline checks only. It does not authorize a ticker run, API or Gemini calls, workflow dispatch, schedule changes, or resuming a prior run.
+
+For a future run, require the user's explicit start request and a fresh request ID. Keep API collection, GPT missing-field research, and Gemini Daily Digest as separate choices; disabling GPT research must not disable Gemini. Before dispatch, inspect saved state and look for a matching or queued/running workflow. If dispatch delivery is uncertain, check for that exact run before considering a retry. Allow at most three launch attempts within five minutes; correct invalid arguments first, count capacity waits, and never repeat unsupported model controls unchanged.
+
+Use the actually selected Luna model and report it honestly. A prompt or child agent cannot change the parent model. Never silently use Sol; if Luna control is unavailable, save state and report before starting dependent work. During an active session, send a very brief progress update about every 15 minutes plus completion or action-required blockers, while avoiding repeated polling. Exact update timing is not guaranteed. Prefer event-driven completion and keep machine checkpoints independent of model calls.
+
+These rules override older cadence and automatic-model-fallback wording below. All schedules remain off.
 The dedicated source-request route accepts integer targets 50, 100, 200 and
 500 and dispatches exactly the requested target. Use one fresh request ID.
 An unfinished stopped run belongs in suspended_runs with its exact checkpoint
