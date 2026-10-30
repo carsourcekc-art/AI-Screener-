@@ -1,5 +1,18 @@
 NEW SCREENER VERSION
 
+STARTUP REPAIR
+The primary workflow now accepts a typed ticker count: 50, 100, 200 or 500.
+It requires a fresh request ID and validates count and Gemini budget before
+collection. Invalid input fails instead of defaulting to 500. The count reaches
+the collector through a quoted environment variable. This replaces the native
+browser dropdown that blocked recent attempts; it is the same screener for
+all supported sizes. Independent GPT and Gemini settings are preserved.
+Prefer the existing source request route if connector dispatch is unavailable.
+16 offline tests plus YAML, syntax and input wiring checks passed. No live
+request, workflow or provider call was started during this repair. Live
+execution still requires validation. Do not treat repair approval as a start.
+
+
 Use working branch planning/api-improvements-20261029-oul8h6 for every code
 change, authorized source run, completion and saved result. The original is
 preserved at backup/pre-api-main-20261029-oul8h6, commit
