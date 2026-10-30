@@ -1,0 +1,58 @@
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+spec = importlib.util.spec_from_file_location("publisher", Path(__file__).resolve().parents[1] / "scripts/publish_research_outputs.py")
+publisher = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(publisher)
+
+
+class PublicationTests(unittest.TestCase):
+    def test_dirty_runner_remote_advance_and_idempotent_handoff(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            remote, runner, other = [root / p for p in ("remote", "runner", "other")]
+            def git(path, *args):
+                return publisher.git(path, *args)
+            subprocess.check_call(["git", "init", "--bare", str(remote)], stdout=subprocess.DEVNULL)
+            subprocess.check_call(["git", "clone", str(remote), str(runner)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            git(runner, "config", "user.name", "Test")
+            git(runner, "config", "user.email", "test@example.com")
+            (runner / "docs").mkdir(); (runner / "state").mkdir()
+            (runner / "docs/SCREENER_STATE.json").write_text('{"active_run": null, "full_run_process": {"active_run": null}}')
+            (runner / "state/news_api_usage.json").write_text('{}')
+            git(runner, "add", "."); git(runner, "commit", "-m", "seed")
+            branch = git(runner, "branch", "--show-current").decode().strip()
+            git(runner, "push", "origin", branch)
+            subprocess.check_call(["git", "clone", str(remote), str(other)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            git(other, "config", "user.name", "Test"); git(other, "config", "user.email", "test@example.com")
+            (other / "launcher.json").write_text('{}')
+            git(other, "add", "."); git(other, "commit", "-m", "launcher confirmation"); git(other, "push", "origin", branch)
+            output = runner / "outputs/research/2026-10-29/123"
+            output.mkdir(parents=True)
+            data = b'Ticker\nABC\n'
+            (output / "screener.csv").write_bytes(data)
+            hashes = {}
+            for name in ("extended.csv", "chatgpt_work_queue.json", "chatgpt_evidence_template.json"):
+                value = data if name.endswith('.csv') else b'{}'
+                (output / name).write_bytes(value); hashes[name] = hashlib.sha256(value).hexdigest()
+            (output / "manifest.json").write_text(json.dumps(hashes))
+            (output / "source_delivery.json").write_text(json.dumps(dict(run_id="123", csv="screener.csv", rows=1, sha256=hashlib.sha256(data).hexdigest(), gpt_research_enabled=True)))
+            (runner / "state/news_api_usage.json").write_text('{"used": 2}')
+            result = publisher.publish(runner, "123", branch)
+            self.assertEqual(result['status'], 'READY_FOR_GPT')
+            self.assertEqual(git(runner, "show", "origin/" + branch + ":state/news_api_usage.json"), b'{"used": 2}')
+            self.assertEqual((runner / "state/news_api_usage.json").read_text(), '{"used": 2}')
+            self.assertEqual(git(runner, "show", "origin/" + branch + ":launcher.json"), b'{}')
+            self.assertEqual(result, publisher.publish(runner, "123", branch))
+            (output / "screener.csv").write_bytes(b'Ticker\nCHANGED\n')
+            with self.assertRaisesRegex(ValueError, 'hash mismatch'):
+                publisher.publish(runner, "123", branch)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,138 @@
+"""Publish one saved source run and its GPT handoff without repeating collection."""
+import argparse
+import csv
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+
+def git(root, *args):
+    return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.STDOUT)
+
+
+def publish(root, run_id, branch):
+    root = Path(root).resolve()
+    if not re.fullmatch(r"[0-9]{1,20}", run_id):
+        raise ValueError("Expected exact source run ID")
+    git(root, "check-ref-format", "refs/heads/" + branch)
+    matches = list((root / "outputs/research").glob("*/" + run_id + "/source_delivery.json"))
+    if len(matches) != 1:
+        raise ValueError("Expected exactly one source delivery receipt")
+    output = matches[0].parent
+    relative = output.relative_to(root)
+    receipt = json.loads(matches[0].read_text())
+    if receipt["run_id"] != run_id or receipt.get("csv") not in {
+            "screener.csv", "partial_screener.csv", "source_checkpoint.csv", "selected_basic.csv"}:
+        raise ValueError("Invalid source delivery identity")
+    csv_path = relative / receipt["csv"]
+    csv_bytes = (root / csv_path).read_bytes()
+    if hashlib.sha256(csv_bytes).hexdigest() != receipt["sha256"]:
+        raise ValueError("Source CSV hash mismatch")
+    if len(list(csv.DictReader(io.StringIO(csv_bytes.decode("utf-8-sig"))))) != receipt["rows"]:
+        raise ValueError("Source CSV row count mismatch")
+    contract_path = output / "full_run_status.json"
+    contract = json.loads(contract_path.read_text()) if contract_path.exists() else {}
+    enabled = receipt.get("gpt_research_enabled", False)
+    verified = {str(csv_path): csv_bytes}
+    if enabled:
+        manifest = json.loads((output / "manifest.json").read_text())
+        for name in ("extended.csv", "chatgpt_work_queue.json", "chatgpt_evidence_template.json"):
+            data = (output / name).read_bytes()
+            if hashlib.sha256(data).hexdigest() != manifest.get(name):
+                raise ValueError("GPT input hash mismatch: " + name)
+            verified[str(relative / name)] = data
+    paths = [relative]
+    for name in ("news_api_usage.json", "rolling_news_v1.json"):
+        if (root / "state" / name).is_file():
+            paths.append(Path("state") / name)
+    trial = Path("outputs/research/source_trials") / run_id
+    if (root / trial).is_dir() and trial != relative:
+        paths.append(trial)
+    handoff = None
+    with tempfile.TemporaryDirectory(prefix="screener-publish-") as temporary:
+        work = Path(temporary) / "checkout"
+        git(root, "fetch", "origin", branch)
+        git(root, "worktree", "add", "--detach", str(work), "origin/" + branch)
+        try:
+            for phase in ("source", "handoff"):
+                for attempt in range(3):
+                    git(work, "fetch", "origin", branch)
+                    git(work, "reset", "--hard", "origin/" + branch)
+                    if phase == "source":
+                        for path in paths:
+                            destination = work / path
+                            destination.parent.mkdir(parents=True, exist_ok=True)
+                            if (root / path).is_dir():
+                                shutil.copytree(root / path, destination, dirs_exist_ok=True)
+                            else:
+                                shutil.copy2(root / path, destination)
+                        git(work, "add", "-f", "--", *map(str, paths))
+                    else:
+                        for path, expected in verified.items():
+                            if git(work, "show", "HEAD:" + path) != expected:
+                                raise ValueError("Published source readback mismatch: " + path)
+                        existing_path = work / relative / "chatgpt/handoff.json"
+                        if existing_path.exists():
+                            existing = json.loads(existing_path.read_text())
+                            if existing.get("run_id") != run_id or existing.get("csv_sha256") != receipt["sha256"]:
+                                raise ValueError("Conflicting saved handoff")
+                            return existing
+                        source_commit = git(work, "log", "-1", "--format=%H", "--", str(csv_path)).decode().strip()
+                        handoff = dict(run_id=run_id, code_branch=branch,
+                            status="READY_FOR_GPT" if enabled else "GPT_DISABLED",
+                            source_commit=source_commit, source_directory=str(relative),
+                            csv=str(csv_path), csv_sha256=receipt["sha256"], rows=receipt["rows"],
+                            source_readback_verified=True, gpt_research_enabled=enabled,
+                            queue=str(relative / "chatgpt_work_queue.json") if enabled else None,
+                            queued_tickers=contract.get("queued_tickers"),
+                            queued_fields=contract.get("queued_fields"),
+                            cutoff=receipt.get("cutoff"), complete=False,
+                            next_action="Deliver verified source CSV in chat, then claim this saved GPT queue" if enabled else "Deliver verified source CSV in chat",
+                            automatic_chatgpt_execution=False)
+                        handoff_path = relative / "chatgpt/handoff.json"
+                        (work / handoff_path).parent.mkdir(parents=True, exist_ok=True)
+                        (work / handoff_path).write_text(json.dumps(handoff, indent=2) + "\n")
+                        state_path = work / "docs/SCREENER_STATE.json"
+                        state = json.loads(state_path.read_text())
+                        old = state.get("active_run") or state.get("full_run_process", {}).get("active_run")
+                        if old and str(old.get("run_id")) != run_id and old.get("complete") is not True:
+                            raise ValueError("A different unfinished run owns shared state")
+                        active = {**handoff, "phase": handoff["status"]}
+                        state.update(active_run=active, status=handoff["status"],
+                            current_task=handoff["next_action"], next_command=handoff["next_action"], running_job=None)
+                        state.setdefault("full_run_process", {})["active_run"] = active
+                        state_path.write_text(json.dumps(state, indent=2) + "\n")
+                        git(work, "add", "--", str(handoff_path), "docs/SCREENER_STATE.json")
+                    git(work, "config", "user.name", "github-actions[bot]")
+                    git(work, "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+                    if git(work, "diff", "--cached", "--name-only"):
+                        git(work, "commit", "-m", "Save " + phase + " for source run " + run_id + " [skip ci]")
+                    try:
+                        git(work, "push", "origin", "HEAD:" + branch)
+                        break
+                    except subprocess.CalledProcessError:
+                        if attempt == 2:
+                            raise
+                else:
+                    raise RuntimeError("Publication retry budget exhausted")
+            git(work, "fetch", "origin", branch)
+            published = git(work, "show", "origin/" + branch + ":" + str(relative / "chatgpt/handoff.json"))
+            if json.loads(published) != handoff:
+                raise ValueError("Handoff readback mismatch")
+            return handoff
+        finally:
+            git(root, "worktree", "remove", "--force", str(work))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run-id", required=True)
+    args = parser.parse_args()
+    from screener_branch import target_branch
+    print(json.dumps(publish(Path(__file__).resolve().parents[1], args.run_id, target_branch())))

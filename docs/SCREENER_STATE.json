@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Batch 6 financial fields integrated into the same new screener; offline checks passed; no live run started.",
+  "current_task": "Source CSV delivered and verified. Claim the saved GPT queue with Luna coordinator and Luna research workers; do not recollect.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,8 +25,8 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Financial code saved. Keep the small/live run on hold until explicitly requested; exact ownership coverage still needs suitable complete source data.",
-  "status": "NEW_SCREENER_DEVELOPMENT",
+  "next_command": "Source CSV delivered and verified. Claim the saved GPT queue with Luna coordinator and Luna research workers; do not recollect.",
+  "status": "READY_FOR_GPT",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -263,8 +263,8 @@
     "finviz_subscription_dependency": "excluded; purpose is cancellation",
     "old_finviz_filters": "Historical file-size constraints; not mandatory exact new universe rules",
     "research_horizons": {
-      "short_term": "1\u20137 days",
-      "long_term": "3\u201312 months"
+      "short_term": "1–7 days",
+      "long_term": "3–12 months"
     },
     "universe_focus": "micro/small/some mid caps, including momentum, rebound and longer-term possibilities",
     "automatic_source_tests": "Real GitHub trials completed: Yahoo selected; TradingView scanner returned 500, Nasdaq directories worked, FMP key absent. See decisions/review.",
@@ -581,7 +581,26 @@
     "procedure": "docs/FULL_RUN_PROCEDURE.md",
     "source_workflow": ".github/workflows/research-screener.yml",
     "completion_workflow": ".github/workflows/complete-research-run.yml",
-    "active_run": null,
+    "active_run": {
+      "run_id": "41107007342",
+      "code_branch": "planning/api-improvements-20261029-oul8h6",
+      "status": "READY_FOR_GPT",
+      "source_commit": "f75d6775f97b053d34641cadf99b5d4de577b7dc",
+      "source_directory": "outputs/research/2026-10-29/41107007342",
+      "csv": "outputs/research/2026-10-29/41107007342/screener.csv",
+      "csv_sha256": "7fe3ccdeb17c45db724292a4d10375e1a2b782ccd590781387f0239936b8c581",
+      "rows": 100,
+      "source_readback_verified": true,
+      "gpt_research_enabled": true,
+      "queue": "outputs/research/2026-10-29/41107007342/chatgpt_work_queue.json",
+      "queued_tickers": 51,
+      "queued_fields": 125,
+      "cutoff": "2026-10-29T23:59:59-04:00",
+      "complete": false,
+      "next_action": "Source CSV delivered and verified. Claim the saved GPT queue with Luna coordinator and Luna research workers; do not recollect.",
+      "automatic_chatgpt_execution": false,
+      "phase": "READY_FOR_GPT"
+    },
     "latest_combined_output": {
       "run_id": "39392576802",
       "path": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002",
@@ -644,7 +663,26 @@
     "parallel_procedure": "docs/PARALLEL_RESEARCH_PROCEDURE.md",
     "parallel_system_repair": "docs/diagnostics/PARALLEL_SYSTEM_REPAIR_2026-10-20.json"
   },
-  "active_run": null,
+  "active_run": {
+    "run_id": "41107007342",
+    "code_branch": "planning/api-improvements-20261029-oul8h6",
+    "status": "READY_FOR_GPT",
+    "source_commit": "f75d6775f97b053d34641cadf99b5d4de577b7dc",
+    "source_directory": "outputs/research/2026-10-29/41107007342",
+    "csv": "outputs/research/2026-10-29/41107007342/screener.csv",
+    "csv_sha256": "7fe3ccdeb17c45db724292a4d10375e1a2b782ccd590781387f0239936b8c581",
+    "rows": 100,
+    "source_readback_verified": true,
+    "gpt_research_enabled": true,
+    "queue": "outputs/research/2026-10-29/41107007342/chatgpt_work_queue.json",
+    "queued_tickers": 51,
+    "queued_fields": 125,
+    "cutoff": "2026-10-29T23:59:59-04:00",
+    "complete": false,
+    "next_action": "Source CSV delivered and verified. Claim the saved GPT queue with Luna coordinator and Luna research workers; do not recollect.",
+    "automatic_chatgpt_execution": false,
+    "phase": "READY_FOR_GPT"
+  },
   "historical_blocked_notes": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
     "Two weekday full runs at the measured 58m54s runtime would use about 2,600 Actions minutes per month before overhead; morning/evening caching and refresh separation need testing before schedules are enabled.",
@@ -992,7 +1030,7 @@
       "daily_schedule": "off",
       "research_worker_model": "gpt-6-luna low",
       "last_observed_utc": "2026-10-26T09:19:20.559Z",
-      "next_action": "Resolve batch-05\u2019s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV.",
+      "next_action": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV.",
       "source_checks": {
         "passed": 949,
         "skipped": 1,
@@ -1046,7 +1084,7 @@
           "AFYA",
           "AUNA"
         ],
-        "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20\u201339"
+        "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20–39"
       },
       "repair": {
         "source_receipt_ownership": "Sol diagnosed; latest merge passed without weakening validation",
@@ -1074,7 +1112,7 @@
         },
         "complete": false,
         "final_csv_published": false,
-        "next": "Resolve batch-05\u2019s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
+        "next": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
       },
       "final_csv_published": false,
       "run_active": false,
@@ -1095,7 +1133,7 @@
         "daily_schedule": "off",
         "research_worker_model": "gpt-6-luna low",
         "last_observed_utc": "2026-10-26T09:19:20.559Z",
-        "next_action": "Resolve batch-05\u2019s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV.",
+        "next_action": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV.",
         "source_checks": {
           "passed": 949,
           "skipped": 1,
@@ -1149,7 +1187,7 @@
             "AFYA",
             "AUNA"
           ],
-          "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20\u201339"
+          "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20–39"
         },
         "repair": {
           "source_receipt_ownership": "Sol diagnosed; latest merge passed without weakening validation",
@@ -1177,7 +1215,7 @@
           },
           "complete": false,
           "final_csv_published": false,
-          "next": "Resolve batch-05\u2019s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
+          "next": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
         },
         "final_csv_published": false
       },
@@ -1252,7 +1290,7 @@
             "AFYA",
             "AUNA"
           ],
-          "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20\u201339"
+          "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20–39"
         },
         "repair": {
           "source_receipt_ownership": "Sol diagnosed; latest merge passed without weakening validation",
@@ -1286,7 +1324,7 @@
     },
     "complete": false,
     "final_csv_published": false,
-    "next": "Resolve batch-05\u2019s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
+    "next": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
   },
   "user_hold": null,
   "launch_repair": {
@@ -1420,5 +1458,14 @@
       "prior_saved_source_evidence_commit": "63bf5949bed2bb5f5217edab1a153a03db473de5",
       "prior_saved_source_report": "outputs/research/2026-10-28/40857334056/priority_apis/priority_api_report.json"
     }
+  },
+  "publication_repair": {
+    "run_id": "41107007342",
+    "source_data_saved": true,
+    "workflow_conclusion": "failure",
+    "failure": "Dataset save rebase refused dirty API state; later state step successfully saved both commits",
+    "repair": "Isolated publication checkout, bounded fresh-head retries, source and GPT input readback, durable handoff",
+    "offline_regression": "PASS: remote advance and dirty tracked API state, source/hash verification and replay",
+    "collection_repeated": false
   }
 }
