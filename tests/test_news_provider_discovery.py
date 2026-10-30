@@ -231,3 +231,14 @@ def test_gnews_requests_are_spaced():
     provider._request('gnews', 'https://gnews.io/api/v4/search')
     provider._request('gnews', 'https://gnews.io/api/v4/search')
     assert clock.waits == pytest.approx([1.05])
+
+
+def test_malformed_provider_urls_are_skipped():
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    provider = KeyedNewsDiscovery(
+        [{'Ticker': 'GRC', 'Company': 'GORMAN RUPP CO'}], cutoff, Client({}), env={})
+    items = provider._items('tavily', {'results': [
+        {'title': 'Gorman-Rupp malformed link', 'url': {'unexpected': 'object'}},
+        {'title': 'Gorman-Rupp invalid IPv6 URL', 'url': 'https://[::1'},
+    ]}, 'results')
+    assert items == []
