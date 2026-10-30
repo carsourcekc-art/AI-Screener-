@@ -1,38 +1,19 @@
 # Screener operating instructions
 
-## Current execution policy — 2026-10-27
+## Current execution policy — Batch 1, 2026-10-30
 
-The current user authorized code and documentation revisions only. Do not run
-the screener, call its APIs, dispatch workflows, or create/change schedules.
-This dated rule overrides older run authorization prose below for this task.
-For any later live run, act only on a new explicit user request and follow the
-current source, run-state and handoff rules.
+Batch 1 is approved for startup and credit-protection instructions plus offline checks only. It does not authorize ticker collection, API or Gemini calls, workflow dispatch, schedule changes, or resuming an old run.
 
-During an authorized future run, send user-facing progress at most once every
-30 minutes, plus an immediate handoff, completion, or action-required blocker
-update. Keep deterministic logs and checkpoints frequent. Use actual
-event-driven agent completion/wait events; do not poll agents. For GitHub
-Actions, use a completion event when available; otherwise read status no more
-than once per 30 minutes and do not repeatedly fetch logs.
+Before any future run:
+- Require an explicit user request to start collection and a fresh unique request ID. Code edits, tests, API research, or batch approval are not run authorization.
+- Check saved state and matching queued/running workflows before launch. If launch delivery is uncertain, check for that exact run before considering a retry; never dispatch again while the first may have succeeded.
+- Allow at most three launch attempts in five minutes, including the first. Correct invalid arguments before retrying; capacity waits count. Never repeat an unsupported model control unchanged.
+- Treat API collection, GPT missing-field research, and Gemini Daily Digest as separate choices. Turning GPT research off must not turn Gemini off.
+- Use the actually selected Luna model. Prompts cannot change the parent model. Never silently fall back to Sol; if the requested Luna model/control is unavailable, save state and report before dependent work.
+- While active, send one very brief progress update about every 15 minutes, plus completion or action-required blocker updates. Prefer completion events; avoid repeated polling and log reads. Exact timing is not guaranteed.
+- Keep machine checkpoints frequent without model calls. Do not claim recovery after the conversation or credits have ended.
 
-Use actual model controls only. When available, use up to five Luna low
-research workers and request Luna medium for the coordinator; record actual
-model, worker IDs and attempts. Call agent controls directly when exposed; they may be outside the plugin registry.
-Prompts cannot create missing controls or
-change the current model. Fall back to the default model only when permitted,
-and report what actually ran. Make at most three launch attempts for transient
-launch errors; do not repeat unsupported controls unchanged. For worker
-failures, restart/reassign only pending fields in the same active run, at most
-twice, and validate the checkpoint. Never turn PENDING into NOT_FOUND or claim
-completion while pending work remains. After bounded worker retries, the
-coordinator may finish serially if tools permit. Never auto-restart or resume
-an ended run; resuming requires an explicit run ID.
-
-Use source data first. Research only unresolved fields, batch clean evidence
-with no more than 300 words of article text, and retain title, URL and original
-publication date. Do not repeat searches redundantly by weekly bucket. Frozen
-strategy prompts, definitions and history remain unchanged.
-
+For future authorized runs, record actual models, agent IDs and attempts when available. Use event-driven completion/wait events, research only missing fields, preserve checkpoints and pending status, and keep frozen strategies and definitions unchanged.
 ## Current setup authorization and execution scope — 2026-10-25
 
 The user authorized a verified source backup, bounded source samples and code
