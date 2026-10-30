@@ -132,7 +132,7 @@ Planned reviewer: Luna Low for matching periods, units and field definitions.
 ## Approval ledger
 
 * Backups and this planning document: authorized and saved.
-* Batch 1 implementation: pending.
+* Batch 1 implementation: approved 2026-10-30; launch/model safeguards documented in AGENTS.md, docs/RUN_FULL_SCREENER.txt and docs/CONVERSATION_SETUP.md. No live run or API/Gemini calls. Offline tests were not run because the repository is not mounted locally; GitHub Actions was intentionally not dispatched. Independent agent review was unavailable through the remote-only checkout, so parent reviewed the updated guidance against existing launch code.
 * Batch 2 implementation: pending.
 * Batch 3 implementation: pending.
 * Batch 4 implementation: pending.
