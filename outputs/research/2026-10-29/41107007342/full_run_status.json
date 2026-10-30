@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "run_id": "41107007342",
+  "status": "AWAITING_CHATGPT_RESEARCH",
+  "complete": false,
+  "cutoff": "2026-10-29T23:59:59-04:00",
+  "news_contract_version": 2,
+  "news_window_days": 28,
+  "primary_news_window_days": 7,
+  "news_window_start": "2026-10-01T00:00:00-04:00",
+  "baseline_hashes": {
+    "extended.csv": "c7868cb3a19b4a45c26e5fc3bb337cb51364f974863ac331c20c3835037b4b3a",
+    "screener.csv": "7fe3ccdeb17c45db724292a4d10375e1a2b782ccd590781387f0239936b8c581"
+  },
+  "required_research_coverage_policy": 2,
+  "rows": 100,
+  "queued_tickers": 51,
+  "queued_fields": 125,
+  "required_phases": [
+    "github_sources_and_apis",
+    "chatgpt_web_and_plugins",
+    "reviewed_import",
+    "github_save_and_readback"
+  ],
+  "start_prompt": "docs/RUN_FULL_SCREENER.txt",
+  "procedure": "docs/FULL_RUN_PROCEDURE.md",
+  "note": "A successful GitHub source job is not a completed combined run.",
+  "execution_options": {
+    "gpt_research_enabled": true,
+    "gemini_enabled": true,
+    "gemini_request_budget": 16
+  },
+  "source_delivery": "source_delivery.json"
+}
