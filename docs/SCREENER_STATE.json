@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Continue saved missing-field research with Luna workers using working TipRanks archive and article tools; web search unavailable; do not recollect.",
+  "current_task": "Resume the same 125 pending fields when eligible research access is available. Use saved source and checkpoints; do not repeat collection.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,8 +25,8 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Continue saved missing-field research with Luna workers using working TipRanks archive and article tools; web search unavailable; do not recollect.",
-  "status": "GPT_RESEARCH_IN_PROGRESS",
+  "next_command": "Resume the same 125 pending fields when eligible research access is available. Use saved source and checkpoints; do not repeat collection.",
+  "status": "GPT_RESEARCH_BLOCKED",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -584,7 +584,7 @@
     "active_run": {
       "run_id": "41107007342",
       "code_branch": "planning/api-improvements-20261029-oul8h6",
-      "status": "GPT_RESEARCH_IN_PROGRESS",
+      "status": "GPT_RESEARCH_BLOCKED",
       "source_commit": "f75d6775f97b053d34641cadf99b5d4de577b7dc",
       "source_directory": "outputs/research/2026-10-29/41107007342",
       "csv": "outputs/research/2026-10-29/41107007342/screener.csv",
@@ -597,15 +597,23 @@
       "queued_fields": 125,
       "cutoff": "2026-10-29T23:59:59-04:00",
       "complete": false,
-      "next_action": "Continue saved missing-field research with Luna workers using working TipRanks archive and article tools; web search unavailable; do not recollect.",
+      "next_action": "Resume the same 125 pending fields when eligible research access is available. Use saved source and checkpoints; do not repeat collection.",
       "automatic_chatgpt_execution": false,
       "claimed_by": "/root/gpt_run_coordinator",
       "selected_model": "gpt-6-luna",
       "selected_reasoning": "medium",
       "backend_model_attestation": "not separately exposed",
-      "run_active": true,
+      "run_active": false,
       "claimed_utc": "2026-10-30T19:57:37.684Z",
-      "phase": "CHATGPT_RESEARCH"
+      "pending_fields": 125,
+      "accepted_evidence": 0,
+      "last_checkpoint": "outputs/research/2026-10-29/41107007342/chatgpt/research_checkpoint.json",
+      "blocked_sources": [
+        "Web search: both engines return tool errors",
+        "Financial Datasets: zero balance",
+        "TipRanks: monthly quota exhausted"
+      ],
+      "phase": "GPT_RESEARCH_BLOCKED"
     },
     "latest_combined_output": {
       "run_id": "39392576802",
@@ -672,7 +680,7 @@
   "active_run": {
     "run_id": "41107007342",
     "code_branch": "planning/api-improvements-20261029-oul8h6",
-    "status": "GPT_RESEARCH_IN_PROGRESS",
+    "status": "GPT_RESEARCH_BLOCKED",
     "source_commit": "f75d6775f97b053d34641cadf99b5d4de577b7dc",
     "source_directory": "outputs/research/2026-10-29/41107007342",
     "csv": "outputs/research/2026-10-29/41107007342/screener.csv",
@@ -685,15 +693,23 @@
     "queued_fields": 125,
     "cutoff": "2026-10-29T23:59:59-04:00",
     "complete": false,
-    "next_action": "Continue saved missing-field research with Luna workers using working TipRanks archive and article tools; web search unavailable; do not recollect.",
+    "next_action": "Resume the same 125 pending fields when eligible research access is available. Use saved source and checkpoints; do not repeat collection.",
     "automatic_chatgpt_execution": false,
     "claimed_by": "/root/gpt_run_coordinator",
     "selected_model": "gpt-6-luna",
     "selected_reasoning": "medium",
     "backend_model_attestation": "not separately exposed",
-    "run_active": true,
+    "run_active": false,
     "claimed_utc": "2026-10-30T19:57:37.684Z",
-    "phase": "CHATGPT_RESEARCH"
+    "pending_fields": 125,
+    "accepted_evidence": 0,
+    "last_checkpoint": "outputs/research/2026-10-29/41107007342/chatgpt/research_checkpoint.json",
+    "blocked_sources": [
+      "Web search: both engines return tool errors",
+      "Financial Datasets: zero balance",
+      "TipRanks: monthly quota exhausted"
+    ],
+    "phase": "GPT_RESEARCH_BLOCKED"
   },
   "historical_blocked_notes": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",

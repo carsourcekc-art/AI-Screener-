@@ -1,0 +1,1153 @@
+{
+  "version": 1,
+  "run_id": "41107007342",
+  "status": "GPT_RESEARCH_BLOCKED",
+  "complete": false,
+  "run_active": false,
+  "code_branch": "planning/api-improvements-20261029-oul8h6",
+  "source_commit": "f75d6775f97b053d34641cadf99b5d4de577b7dc",
+  "source_csv_sha256": "7fe3ccdeb17c45db724292a4d10375e1a2b782ccd590781387f0239936b8c581",
+  "cutoff": "2026-10-29T23:59:59-04:00",
+  "news_window_start": "2026-10-01T00:00:00-04:00",
+  "queue_digest": "c36928371286ab1e63d364e7421906afee29f05257565b8e76ba9c24d82cb5e3",
+  "plan_path": "outputs/research/2026-10-29/41107007342/chatgpt/parallel_plan.json",
+  "coordinator": {
+    "agent_id": "/root/gpt_run_coordinator",
+    "selected_model": "gpt-6-luna",
+    "selected_reasoning": "medium",
+    "backend_model_attestation": "not separately exposed"
+  },
+  "research_workers": [
+    {
+      "agent_id": "/root/gpt_run_coordinator/shard_a",
+      "requested_model": "gpt-6-luna",
+      "reasoning": "low",
+      "positions": [
+        0,
+        9
+      ],
+      "status": "BLOCKED",
+      "note": "Search calls returned tool errors; TipRanks ABG returned headlines outside assigned news fields; later per-ticker calls quota-blocked. No evidence accepted."
+    },
+    {
+      "agent_id": "/root/gpt_run_coordinator/shard_b",
+      "requested_model": "gpt-6-luna",
+      "reasoning": "low",
+      "positions": [
+        10,
+        19
+      ],
+      "status": "NO_CALLS_AFTER_SHARED_QUOTA",
+      "note": "Saved CSV statuses inspected; no provider calls; all 28 fields pending."
+    },
+    {
+      "agent_id": "/root/gpt_run_coordinator/shard_c",
+      "requested_model": "gpt-6-luna",
+      "reasoning": "low",
+      "positions": [
+        20,
+        29
+      ],
+      "status": "NO_CALLS_AFTER_SHARED_QUOTA",
+      "note": "No provider calls; all assigned fields pending."
+    },
+    {
+      "agent_id": "/root/gpt_run_coordinator/shard_d",
+      "requested_model": "gpt-6-luna",
+      "reasoning": "low",
+      "positions": [
+        30,
+        39
+      ],
+      "status": "QUOTA_BLOCKED",
+      "note": "Six TipRanks calls returned monthly quota errors; remaining rows unattempted; all assigned fields pending."
+    },
+    {
+      "agent_id": "/root/gpt_run_coordinator/shard_e",
+      "requested_model": "gpt-6-luna",
+      "reasoning": "low",
+      "positions": [
+        40,
+        50
+      ],
+      "status": "NO_CALLS_AFTER_SHARED_QUOTA",
+      "note": "No provider calls; all 39 assigned fields pending."
+    }
+  ],
+  "field_statuses": [
+    {
+      "position": 0,
+      "ticker": "ABG",
+      "company": "Asbury Automotive Group Inc",
+      "field": "LT Debt/Equity",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 1,
+      "ticker": "ACRE",
+      "company": "Ares Commercial Real Estate Cor",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 2,
+      "ticker": "ACRS",
+      "company": "Aclaris Therapeutics, Inc.",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 2,
+      "ticker": "ACRS",
+      "company": "Aclaris Therapeutics, Inc.",
+      "field": "LT Debt/Equity",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 3,
+      "ticker": "ALLT",
+      "company": "Allot Ltd.",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 4,
+      "ticker": "ANIK",
+      "company": "Anika Therapeutics Inc.",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 4,
+      "ticker": "ANIK",
+      "company": "Anika Therapeutics Inc.",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 5,
+      "ticker": "AWF",
+      "company": "Alliancebernstein Global High I",
+      "field": "News 2w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 5,
+      "ticker": "AWF",
+      "company": "Alliancebernstein Global High I",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 5,
+      "ticker": "AWF",
+      "company": "Alliancebernstein Global High I",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 5,
+      "ticker": "AWF",
+      "company": "Alliancebernstein Global High I",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 5,
+      "ticker": "AWF",
+      "company": "Alliancebernstein Global High I",
+      "field": "LT Debt/Equity",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 6,
+      "ticker": "BCAL",
+      "company": "California BanCorp",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 6,
+      "ticker": "BCAL",
+      "company": "California BanCorp",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 7,
+      "ticker": "BIOA",
+      "company": "BioAge Labs, Inc.",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 8,
+      "ticker": "BOW",
+      "company": "Bowhead Specialty Holdings Inc.",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 9,
+      "ticker": "BV",
+      "company": "BrightView Holdings, Inc.",
+      "field": "News 2w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 10,
+      "ticker": "CTY",
+      "company": "City Therapeutics, Inc.",
+      "field": "News Title",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 10,
+      "ticker": "CTY",
+      "company": "City Therapeutics, Inc.",
+      "field": "News 2w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 10,
+      "ticker": "CTY",
+      "company": "City Therapeutics, Inc.",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 10,
+      "ticker": "CTY",
+      "company": "City Therapeutics, Inc.",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 10,
+      "ticker": "CTY",
+      "company": "City Therapeutics, Inc.",
+      "field": "Earnings Date",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 10,
+      "ticker": "CTY",
+      "company": "City Therapeutics, Inc.",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 10,
+      "ticker": "CTY",
+      "company": "City Therapeutics, Inc.",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 10,
+      "ticker": "CTY",
+      "company": "City Therapeutics, Inc.",
+      "field": "LT Debt/Equity",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 11,
+      "ticker": "DGXX",
+      "company": "Digi Power X Inc.",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 11,
+      "ticker": "DGXX",
+      "company": "Digi Power X Inc.",
+      "field": "LT Debt/Equity",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 12,
+      "ticker": "ECVT",
+      "company": "Ecovyst Inc.",
+      "field": "News 2w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 12,
+      "ticker": "ECVT",
+      "company": "Ecovyst Inc.",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 12,
+      "ticker": "ECVT",
+      "company": "Ecovyst Inc.",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 13,
+      "ticker": "EFOR",
+      "company": "Everforth, Inc.",
+      "field": "News 2w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 14,
+      "ticker": "EFR",
+      "company": "Eaton Vance Senior Floating-Rat",
+      "field": "News Title",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 14,
+      "ticker": "EFR",
+      "company": "Eaton Vance Senior Floating-Rat",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 14,
+      "ticker": "EFR",
+      "company": "Eaton Vance Senior Floating-Rat",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 14,
+      "ticker": "EFR",
+      "company": "Eaton Vance Senior Floating-Rat",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 15,
+      "ticker": "ELMT",
+      "company": "The Elmet Group Co.",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 16,
+      "ticker": "ESOA",
+      "company": "Energy Services of America Corp",
+      "field": "News 2w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 16,
+      "ticker": "ESOA",
+      "company": "Energy Services of America Corp",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 17,
+      "ticker": "EXP",
+      "company": "Eagle Materials Inc",
+      "field": "News 2w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 18,
+      "ticker": "FHTX",
+      "company": "Foghorn Therapeutics Inc.",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 19,
+      "ticker": "FXHO",
+      "company": "UTime Limited",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 19,
+      "ticker": "FXHO",
+      "company": "UTime Limited",
+      "field": "Earnings Date",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 19,
+      "ticker": "FXHO",
+      "company": "UTime Limited",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 19,
+      "ticker": "FXHO",
+      "company": "UTime Limited",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 19,
+      "ticker": "FXHO",
+      "company": "UTime Limited",
+      "field": "LT Debt/Equity",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 20,
+      "ticker": "GDOT",
+      "company": "Green Dot Corporation",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 21,
+      "ticker": "HSHP",
+      "company": "Himalaya Shipping Ltd.",
+      "field": "News Title",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 21,
+      "ticker": "HSHP",
+      "company": "Himalaya Shipping Ltd.",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 21,
+      "ticker": "HSHP",
+      "company": "Himalaya Shipping Ltd.",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 22,
+      "ticker": "HTB",
+      "company": "HomeTrust Bancshares, Inc.",
+      "field": "LT Debt/Equity",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 23,
+      "ticker": "LCII",
+      "company": "LCI Industries",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 24,
+      "ticker": "LCLN",
+      "company": "Lincoln International, Inc.",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 25,
+      "ticker": "LLYVK",
+      "company": "Liberty Live Holdings, Inc. - S",
+      "field": "News 2w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 25,
+      "ticker": "LLYVK",
+      "company": "Liberty Live Holdings, Inc. - S",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 25,
+      "ticker": "LLYVK",
+      "company": "Liberty Live Holdings, Inc. - S",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 25,
+      "ticker": "LLYVK",
+      "company": "Liberty Live Holdings, Inc. - S",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 25,
+      "ticker": "LLYVK",
+      "company": "Liberty Live Holdings, Inc. - S",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 25,
+      "ticker": "LLYVK",
+      "company": "Liberty Live Holdings, Inc. - S",
+      "field": "LT Debt/Equity",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 26,
+      "ticker": "MCHB",
+      "company": "Mechanics Bancorp",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 27,
+      "ticker": "MLYS",
+      "company": "Mineralys Therapeutics, Inc.",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 27,
+      "ticker": "MLYS",
+      "company": "Mineralys Therapeutics, Inc.",
+      "field": "LT Debt/Equity",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 28,
+      "ticker": "MPLT",
+      "company": "MapLight Therapeutics, Inc.",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 29,
+      "ticker": "NFJ",
+      "company": "AllianzGI NFJ Dividend, Interes",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 29,
+      "ticker": "NFJ",
+      "company": "AllianzGI NFJ Dividend, Interes",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 29,
+      "ticker": "NFJ",
+      "company": "AllianzGI NFJ Dividend, Interes",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 29,
+      "ticker": "NFJ",
+      "company": "AllianzGI NFJ Dividend, Interes",
+      "field": "LT Debt/Equity",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 30,
+      "ticker": "NGVC",
+      "company": "Natural Grocers by Vitamin Cott",
+      "field": "News 2w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 31,
+      "ticker": "NNNN",
+      "company": "Anbio Biotechnology",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 31,
+      "ticker": "NNNN",
+      "company": "Anbio Biotechnology",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 31,
+      "ticker": "NNNN",
+      "company": "Anbio Biotechnology",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 31,
+      "ticker": "NNNN",
+      "company": "Anbio Biotechnology",
+      "field": "LT Debt/Equity",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 32,
+      "ticker": "NPKI",
+      "company": "NPK International Inc.",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 33,
+      "ticker": "OIA",
+      "company": "Invesco Municipal Income Opport",
+      "field": "News Title",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 33,
+      "ticker": "OIA",
+      "company": "Invesco Municipal Income Opport",
+      "field": "News 2w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 33,
+      "ticker": "OIA",
+      "company": "Invesco Municipal Income Opport",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 33,
+      "ticker": "OIA",
+      "company": "Invesco Municipal Income Opport",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 33,
+      "ticker": "OIA",
+      "company": "Invesco Municipal Income Opport",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 33,
+      "ticker": "OIA",
+      "company": "Invesco Municipal Income Opport",
+      "field": "LT Debt/Equity",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 34,
+      "ticker": "PAGP",
+      "company": "Plains GP Holdings, L.P.",
+      "field": "LT Debt/Equity",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 35,
+      "ticker": "PDS",
+      "company": "Precision Drilling Corporation",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 35,
+      "ticker": "PDS",
+      "company": "Precision Drilling Corporation",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 36,
+      "ticker": "PHAT",
+      "company": "Phathom Pharmaceuticals, Inc.",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 37,
+      "ticker": "PHK",
+      "company": "PIMCO High Income Fund",
+      "field": "News Title",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 37,
+      "ticker": "PHK",
+      "company": "PIMCO High Income Fund",
+      "field": "News 2w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 37,
+      "ticker": "PHK",
+      "company": "PIMCO High Income Fund",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 37,
+      "ticker": "PHK",
+      "company": "PIMCO High Income Fund",
+      "field": "Earnings Date",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 37,
+      "ticker": "PHK",
+      "company": "PIMCO High Income Fund",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 37,
+      "ticker": "PHK",
+      "company": "PIMCO High Income Fund",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 38,
+      "ticker": "PSBD",
+      "company": "Palmer Square Capital BDC Inc.",
+      "field": "News 2w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 38,
+      "ticker": "PSBD",
+      "company": "Palmer Square Capital BDC Inc.",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 39,
+      "ticker": "QS",
+      "company": "QuantumScape Corporation",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 40,
+      "ticker": "SITC",
+      "company": "SITE Centers Corp.",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 40,
+      "ticker": "SITC",
+      "company": "SITE Centers Corp.",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 40,
+      "ticker": "SITC",
+      "company": "SITE Centers Corp.",
+      "field": "LT Debt/Equity",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 41,
+      "ticker": "SLS",
+      "company": "SELLAS Life Sciences Group, Inc",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 42,
+      "ticker": "SND",
+      "company": "Smart Sand, Inc.",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 42,
+      "ticker": "SND",
+      "company": "Smart Sand, Inc.",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 42,
+      "ticker": "SND",
+      "company": "Smart Sand, Inc.",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 43,
+      "ticker": "SUPX",
+      "company": "SuperX AI Technology Limited",
+      "field": "News Title",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 43,
+      "ticker": "SUPX",
+      "company": "SuperX AI Technology Limited",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 43,
+      "ticker": "SUPX",
+      "company": "SuperX AI Technology Limited",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 43,
+      "ticker": "SUPX",
+      "company": "SuperX AI Technology Limited",
+      "field": "Earnings Date",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 43,
+      "ticker": "SUPX",
+      "company": "SuperX AI Technology Limited",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 43,
+      "ticker": "SUPX",
+      "company": "SuperX AI Technology Limited",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 43,
+      "ticker": "SUPX",
+      "company": "SuperX AI Technology Limited",
+      "field": "LT Debt/Equity",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 44,
+      "ticker": "TOP",
+      "company": "TOP Financial Group Limited",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 44,
+      "ticker": "TOP",
+      "company": "TOP Financial Group Limited",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 45,
+      "ticker": "TUSK",
+      "company": "Mammoth Energy Services, Inc.",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 45,
+      "ticker": "TUSK",
+      "company": "Mammoth Energy Services, Inc.",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 45,
+      "ticker": "TUSK",
+      "company": "Mammoth Energy Services, Inc.",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 46,
+      "ticker": "UGP",
+      "company": "Ultrapar Participacoes S.A. (Ne",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 47,
+      "ticker": "VPG",
+      "company": "Vishay Precision Group, Inc.",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 48,
+      "ticker": "WNC",
+      "company": "Wabash National Corporation",
+      "field": "News 2w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 48,
+      "ticker": "WNC",
+      "company": "Wabash National Corporation",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 49,
+      "ticker": "ZJYL",
+      "company": "JIN MEDICAL INTERNATIONAL LTD.",
+      "field": "News Title",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 49,
+      "ticker": "ZJYL",
+      "company": "JIN MEDICAL INTERNATIONAL LTD.",
+      "field": "News 2w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 49,
+      "ticker": "ZJYL",
+      "company": "JIN MEDICAL INTERNATIONAL LTD.",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 49,
+      "ticker": "ZJYL",
+      "company": "JIN MEDICAL INTERNATIONAL LTD.",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 49,
+      "ticker": "ZJYL",
+      "company": "JIN MEDICAL INTERNATIONAL LTD.",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 49,
+      "ticker": "ZJYL",
+      "company": "JIN MEDICAL INTERNATIONAL LTD.",
+      "field": "LT Debt/Equity",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 50,
+      "ticker": "ZTR",
+      "company": "Virtus Global Dividend & Income",
+      "field": "News 2w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 50,
+      "ticker": "ZTR",
+      "company": "Virtus Global Dividend & Income",
+      "field": "News 3w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 50,
+      "ticker": "ZTR",
+      "company": "Virtus Global Dividend & Income",
+      "field": "News 4w",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 50,
+      "ticker": "ZTR",
+      "company": "Virtus Global Dividend & Income",
+      "field": "Revenue Surprise %",
+      "status": "PENDING",
+      "accepted_evidence": false
+    },
+    {
+      "position": 50,
+      "ticker": "ZTR",
+      "company": "Virtus Global Dividend & Income",
+      "field": "EPS Growth This Year",
+      "status": "PENDING",
+      "accepted_evidence": false
+    }
+  ],
+  "counts": {
+    "rows": 100,
+    "queued_tickers": 51,
+    "queued_fields": 125,
+    "accepted_evidence_items": 0,
+    "accepted_field_additions": 0,
+    "pending_fields": 125,
+    "source_errors": 3
+  },
+  "actual_calls": {
+    "web_search": {
+      "calls": 4,
+      "details": "Worker made one system2 call containing four individual ticker queries (ABG, ACRE, ACRS, ALLT) and one system1 fallback; root independently reproduced one error for each engine. Both engines returned tool errors; no result URLs opened."
+    },
+    "tipranks_get_latest_news": {
+      "calls": 17,
+      "details": "Root ACRE diagnostic call returned an Oct 9 article candidate; shard_a made 10 per-ticker calls (ABG returned Oct 27-29 headlines; ACRE through BV then quota errors reported); shard_d made six per-ticker calls after messages were already in flight and received quota errors. One route reset date reported as 2026-11-01 UTC. No item matched an assigned field or was accepted.",
+      "nonqualifying_returned_candidates": [
+        {
+          "ticker": "ACRE",
+          "title": "Ares Commercial Adjusts Repurchase Facility Net Worth Covenants",
+          "publish_date": "2026-10-09 (per root diagnostic; not independently fetched in this checkpoint)",
+          "url": "https://www.tipranks.com/news/company-announcements/ares-commercial-adjusts-repurchase-facility-net-worth-covenants",
+          "reason": "Outside ACRE\u2019s only assigned News 4w field (Oct 1-8); article body/date not opened because route was exhausted."
+        },
+        {
+          "ticker": "ABG",
+          "title": "Asbury Automotive price target lowered to $220 from $230 at Barclays",
+          "publish_date": "2026-10-27 through 2026-10-29 range per shard report",
+          "url": "https://www.tipranks.com/news/the-fly/asbury-automotive-price-target-lowered-to-220-from-230-at-barclays-thefly-news",
+          "reason": "ABG has no assigned news field."
+        }
+      ]
+    },
+    "financial_datasets_get_news": {
+      "calls": 1,
+      "details": "Root diagnostic returned zero balance; paid route stopped."
+    },
+    "get_article": {
+      "calls": 0,
+      "details": "No article opened because the news candidate did not match an owned field and quota blocked further requests."
+    },
+    "financial_field_sources": {
+      "calls": 0,
+      "details": "No exact-definition field source calls; financial and earnings gaps remain pending."
+    }
+  },
+  "source_errors": [
+    {
+      "source": "web search system2 and system1",
+      "status": "SOURCE_ERROR",
+      "detail": "Both search backends errored before returning search results. No URLs were returned or opened. Individual query strings for four tickers are retained in shard_a response."
+    },
+    {
+      "source": "TipRanks archive",
+      "status": "SOURCE_ERROR",
+      "detail": "Basic-plan monthly quota 10/10 reached, reset reported 2026-11-01 UTC. After quota response, already-dispatched worker calls returned the same quota error. No further calls should be made before reset."
+    },
+    {
+      "source": "Financial Datasets news",
+      "status": "SOURCE_ERROR",
+      "detail": "Zero balance reported; paid route stopped and no credits added."
+    }
+  ],
+  "observation_times": {
+    "worker_search_failure_utc": "2026-10-30T19:50:54Z",
+    "shard_a_review_utc": "2026-10-30T19:57:27Z",
+    "shard_d_observed_utc": "2026-10-30T19:57:34.741Z",
+    "shard_e_review_utc": "2026-10-30T19:57:59Z",
+    "actual_tipranks_fetch_clock": "unknown; do not substitute review time"
+  },
+  "next_action": "Resume the same saved run ID 41107007342 and immutable queue when eligible research routes are available; first resolve a working route, then continue only the plan-assigned pending fields. Never recollect source data.",
+  "automatic_resume": false,
+  "source_recollection_repeated": false
+}
