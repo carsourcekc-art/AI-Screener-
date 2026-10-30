@@ -81,23 +81,24 @@ jobs:
         timeout-minutes: 2
         continue-on-error: true
         env:
-          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY || secrets.FMP_API }}
           PYTHONUNBUFFERED: '1'
         run: python -u scripts/source_options_probe.py --output outputs/research/source_trials/${{ github.run_id }}
       - name: Collect and preserve useful research records
         timeout-minutes: 145
         env:
           SEC_CONTACT_EMAIL: michaelmt8665@gmail.com
-          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY || secrets.FMP_API }}
           ALPHA_VANTAGE: ${{ secrets.ALPHAVANTAGE || secrets.ALPHA_VANTAGE }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY || secrets.FINNHUB_API }}
           NEWSDATA_API_KEY: ${{ secrets.newsdataio || secrets.NEWSDATA_API_KEY }}
           MARKETAUX_API_TOKEN: ${{ secrets.marketauxcom || secrets.MARKETAUX_API_TOKEN }}
           GNEWS_API_KEY: ${{ secrets.gnewsio || secrets.GNEWS_API_KEY }}
           PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
-          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY || secrets.TAVILY_API }}
           LINKUP_API_KEY: ${{ secrets.LINKUP_API_KEY }}
           SCREENER_PROVIDER_USAGE_PATH: ${{ github.workspace }}/state/news_api_usage.json
           SCREENER_NEWS_LEDGER_PATH: ${{ github.workspace }}/state/rolling_news_v1.json
