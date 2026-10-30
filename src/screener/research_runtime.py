@@ -4,7 +4,7 @@ import math
 DEFAULTS = {
     "collector_seconds": 6600, "extras_seconds": 900, "news_seconds": 2700,
     "news_request_limit": 3000, "news_min_interval_seconds": .5,
-    "newsdata_request_cap": 200, "alpaca_news_request_cap": 50,
+    "newsdata_request_cap": 200, "alpaca_news_request_cap": 180,
     "web_max_tickers": 5, "web_model": "gpt-6-luna", "web_reasoning": "low",
 }
 
@@ -13,7 +13,7 @@ def runtime_settings(raw):
     values = dict(DEFAULTS, **raw.get("research_runtime", {}))
     for key, ceiling in (("collector_seconds", 7200), ("extras_seconds", 1200),
                          ("news_seconds", 5400), ("news_request_limit", 5000),
-                         ("newsdata_request_cap", 200), ("alpaca_news_request_cap", 50),
+                         ("newsdata_request_cap", 200), ("alpaca_news_request_cap", 180),
                          ("web_max_tickers", 20)):
         value = values[key]
         if type(value) is not int or not 0 < value <= ceiling:
