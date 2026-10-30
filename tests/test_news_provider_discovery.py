@@ -179,3 +179,55 @@ def test_empty_search_counts_against_durable_budget(tmp_path):
         env={'TAVILY_API_KEY': 'PRIVATE'}, budget_path=tmp_path / 'usage.json')
     assert provider.search('tavily', provider.rows[0]) == []
     assert provider.budget.allowance('tavily', month_limit=1000) == 999
+
+
+def test_finnhub_alias_is_used_for_bounded_company_news():
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    stamp = int(datetime(2026, 10, 13, 12, tzinfo=timezone.utc).timestamp())
+    client = Client([{'headline': 'Gorman-Rupp reports results',
+                      'url': 'https://publisher.example/story', 'datetime': stamp}])
+    clock = type('Clock', (), {
+        'value': 0.0,
+        'monotonic': lambda self: self.value,
+        'sleep': lambda self, seconds: setattr(self, 'value', self.value + seconds),
+    })()
+    provider = KeyedNewsDiscovery(
+        [{'Ticker': 'GRC', 'Company': 'GORMAN RUPP CO'}], cutoff, client,
+        env={'FINNHUB_API': 'TEST_KEY'}, monotonic=clock.monotonic, sleep=clock.sleep)
+    result = provider.load()
+    assert any('finnhub.io/api/v1/company-news' in url for url, _ in client.calls)
+    call = next(kwargs for url, kwargs in client.calls if 'finnhub.io' in url)
+    assert call['headers']['X-Finnhub-Token'] == 'TEST_KEY'
+    assert result['items'][0]['discovery_provider'] == 'finnhub'
+    assert result['items'][0]['content']['pubDate'].startswith('2026-10-13T12:00:00')
+
+
+def test_tavily_published_date_is_parsed():
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    provider = KeyedNewsDiscovery(
+        [{'Ticker': 'GRC', 'Company': 'GORMAN RUPP CO'}], cutoff, Client({}),
+        env={'TAVILY_API': 'TEST_KEY'})
+    items = provider._items('tavily', {'results': [{
+        'title': 'Gorman-Rupp reports results',
+        'url': 'https://publisher.example/story',
+        'published_date': '2026-10-13T12:00:00Z',
+    }]}, 'results')
+    assert len(items) == 1
+    assert items[0]['content']['pubDate'].startswith('2026-10-13T12:00:00')
+
+
+def test_gnews_requests_are_spaced():
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    class Clock:
+        value = 0.0
+        waits = []
+        def monotonic(self): return self.value
+        def sleep(self, seconds):
+            self.waits.append(seconds)
+            self.value += seconds
+    clock = Clock()
+    provider = KeyedNewsDiscovery([], cutoff, Client({}),
+        monotonic=clock.monotonic, sleep=clock.sleep)
+    provider._request('gnews', 'https://gnews.io/api/v4/search')
+    provider._request('gnews', 'https://gnews.io/api/v4/search')
+    assert clock.waits == pytest.approx([1.05])
