@@ -1,8 +1,8 @@
 # Screener improvement plan
 
-Saved October 29, 2026. Status: AWAITING USER APPROVAL FOR EVERY BATCH.
+Saved October 29, 2026. Status: NEW SCREENER DEVELOPMENT; LIVE RUN NOT AUTHORIZED.
 
-This document records proposals. It does not authorize implementation, agents, tests, stock collection, API calls, workflow dispatch, schedules, or resuming an old run. Only backup references and this planning document were authorized today. The user will approve one batch at a time. A batch approval must state whether it includes offline checks or live source testing; do not infer permission for stock collection from code approval.
+The original backup is `backup/pre-api-main-20261029-oul8h6`. The existing branch `planning/api-improvements-20261029-oul8h6` is the one new screener, including the saved Batch 1 and Batch 2 edits. All implementation and future authorized runs belong there. The user approved repairing run/save routing and continuing development. Code approval does not authorize stock collection, market API or Gemini calls, workflow dispatch, schedules or an old run resume. Remaining feature batches below retain their recorded status.
 
 ## Backups
 
@@ -10,7 +10,7 @@ This document records proposals. It does not authorize implementation, agents, t
 * Main snapshot commit: bafe375b294ba1c9780820838095f4acae5ece50
 * Existing API test code and outputs snapshot: backup/pre-api-test-20261029-oul8h6
 * Test snapshot commit: 63bf5949bed2bb5f5217edab1a153a03db473de5
-* Planning branch: planning/api-improvements-20261029-oul8h6
+* New working screener branch: planning/api-improvements-20261029-oul8h6 (historical branch name retained)
 * These Git references preserve committed code, documentation and committed outputs. GitHub secrets, account settings and uncommitted work are not included. No secret values were read.
 * Existing API test output: outputs/research/2026-10-28/40857334056
 * The source collection completed; the reviewed output was never completed. Three stale Finnhub analyst ratings remain in the original output and must not be counted as current.
@@ -140,3 +140,10 @@ Planned reviewer: Luna Low for matching periods, units and field definitions.
 * Batch 6 research/implementation: pending.
 * Live ticker collection, live API/Gemini tests and GPT research runs: not authorized by this planning request.
 * Actual agents launched for these batches: none.
+
+
+## Working version repair
+
+The original backup was verified identical to main at `bafe375b294ba1c9780820838095f4acae5ece50`. No additional backup copy was needed. The existing working branch retains the Batch 1 and Batch 2 code. The primary source workflow, alternative manual entry points, source launcher and completion publication use the selected working version instead of main. A version guard rejects other destination branches. Source lookups and dispatch recovery are scoped to this branch. The primary run no longer installs dependencies twice, reruns the whole test suite or performs a separate starting list API probe. Lightweight syntax and frozen strategy checks remain. No live run or API/Gemini call was started.
+
+Validation: 27 existing focused checks passed. All 15 workflow files parsed and 69 shell blocks passed syntax checks. Actual source helper, completion helper and primary workflow save commands pushed to a temporary local working branch while its original and backup stayed unchanged. State queries and source run recovery selected the new branch. Wrong destination branches were rejected. All eight frozen prompt hashes were verified. Live execution remains untested.

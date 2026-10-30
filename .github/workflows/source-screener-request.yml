@@ -2,7 +2,7 @@ name: Start Authorized Screener Request
 
 on:
   push:
-    branches: [main]
+    branches: ['planning/api-improvements-20261029-oul8h6']
     paths:
       - 'outputs/research/source_requests/*.json'
       - '!outputs/research/source_requests/results/**'
@@ -13,12 +13,15 @@ on:
         required: true
         type: string
 
+env:
+  SCREENER_BRANCH: ${{ github.ref_name }}
+
 permissions:
   contents: write
   actions: write
 
 concurrency:
-  group: screener-source-request-launcher
+  group: screener-source-request-launcher-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -32,6 +35,9 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
+      - name: Confirm new screener branch
+        id: version
+        run: python scripts/screener_branch.py
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

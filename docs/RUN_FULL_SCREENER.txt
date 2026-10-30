@@ -1,3 +1,20 @@
+NEW SCREENER VERSION
+
+Use working branch planning/api-improvements-20261029-oul8h6 for every code
+change, authorized source run, completion and saved result. The original is
+preserved at backup/pre-api-main-20261029-oul8h6, commit
+bafe375b294ba1c9780820838095f4acae5ece50. Do not write to main or the backup.
+
+The primary workflow file is research-screener.yml. Select the working branch
+when dispatching it; its display name on that branch is New Screener. GitHub's
+workflow list may show the original display name from main. The workflow now
+checks out the selected code commit and saves to the working branch. Source
+request and completion helpers read and publish on that same branch.
+
+There is no currently authorized live run. Development approval permits code
+work and offline checks only. Keep automatic schedules off. Existing saved
+runs remain history and must not be resumed without the user's exact run ID.
+
 CURRENT LAUNCH REPAIR — 2026-10-28
 
 ## Batch 1 execution policy — 2026-10-30
@@ -186,3 +203,4 @@ DETERMINISTIC RECOVERY AND QUIET STATUS
 - Frequent machine heartbeats/checkpoints protect process watchdogs and do not
   invoke GPT. Do not poll/read/relay them through GPT between scheduled status
   checks. Higher-priority platform communication requirements still apply.
+

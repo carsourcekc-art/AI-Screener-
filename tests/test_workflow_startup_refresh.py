@@ -60,7 +60,8 @@ def refresh(runner: Path, tmp_path: Path) -> subprocess.CompletedProcess:
     return subprocess.run(
         ["bash", "-c", refresh_shell()], cwd=runner, text=True, capture_output=True,
         env={**os.environ, "GITHUB_OUTPUT": str(tmp_path / "action-output"),
-             "GITHUB_STEP_SUMMARY": str(tmp_path / "action-summary")},
+             "GITHUB_STEP_SUMMARY": str(tmp_path / "action-summary"),
+             "SCREENER_BRANCH": "main"},
     )
 
 

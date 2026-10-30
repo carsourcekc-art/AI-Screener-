@@ -9,9 +9,14 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from screener_branch import target_branch
 
 PREFIX = "outputs/research/source_requests/"
 PREPARED = Path(".screener-source-request.json")
@@ -85,8 +90,9 @@ def api(method, endpoint, payload=None):
 
 
 def read_current_state():
-    # Re-read main immediately before dispatch; prepare's snapshot can be stale.
-    value = api("GET", "contents/docs/SCREENER_STATE.json?ref=main")
+    # Read this version's current state immediately before dispatch.
+    value = api("GET", "contents/docs/SCREENER_STATE.json?ref=" +
+                urllib.parse.quote(target_branch(), safe=""))
     if value.get("encoding") != "base64" or not isinstance(value.get("content"), str):
         raise ValueError("Could not read the latest shared state")
     state = json.loads(base64.b64decode(value["content"]).decode("utf-8"))
@@ -97,12 +103,14 @@ def read_current_state():
 
 def find_run(request):
     title = "Screener request " + request["request_id"]
+    branch = target_branch()
     for page in range(1, 4):
         data = api("GET", "actions/workflows/" + WORKFLOW +
-                   "/runs?event=workflow_dispatch&per_page=100&page=" + str(page))
+                   "/runs?event=workflow_dispatch&branch=" +
+                   urllib.parse.quote(branch, safe="") + "&per_page=100&page=" + str(page))
         rows = data.get("workflow_runs", [])
         for row in rows:
-            if row.get("display_title") == title:
+            if row.get("display_title") == title and row.get("head_branch") == branch:
                 return row
         if len(rows) < 100:
             break
@@ -117,6 +125,7 @@ def write_result(request, status, **extra):
     path = Path(result_path(request))
     path.parent.mkdir(parents=True, exist_ok=True)
     value = dict(request_id=request["request_id"], request_sha256=digest(request),
+                 code_branch=target_branch(),
                  status=status, updated_utc=datetime.now(timezone.utc).isoformat(),
                  launcher_run_id=os.environ.get("GITHUB_RUN_ID"), **extra)
     path.write_text(json.dumps(value, indent=2) + "\n")
@@ -134,6 +143,7 @@ def push_request_path(sha):
 
 
 def prepare():
+    branch = target_branch()
     if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
         path = os.environ.get("REQUEST_PATH_INPUT", "")
     elif os.environ.get("GITHUB_EVENT_NAME") == "push":
@@ -141,8 +151,8 @@ def prepare():
     else:
         raise ValueError("Unsupported request event")
     request = validate_request(path, json.loads(Path(path).read_text()))
-    run("git", "fetch", "--quiet", "origin", "main")
-    previous = subprocess.run(["git", "show", "origin/main:" + result_path(request)],
+    run("git", "fetch", "--quiet", "origin", branch)
+    previous = subprocess.run(["git", "show", "origin/" + branch + ":" + result_path(request)],
                               text=True, capture_output=True)
     request["_new"] = previous.returncode != 0
     if not request["_new"]:
@@ -150,12 +160,13 @@ def prepare():
         if prior.get("request_sha256") != digest(request):
             raise ValueError("Source request IDs cannot be reused with new settings")
     else:
-        state = json.loads(run("git", "show", "origin/main:docs/SCREENER_STATE.json",
+        state = json.loads(run("git", "show", "origin/" + branch + ":docs/SCREENER_STATE.json",
                                capture_output=True).stdout)
         ensure_no_unfinished_run(state)
         # Do not overlap source jobs, even if shared state has not caught up yet.
         for status in ("queued", "in_progress"):
-            jobs = api("GET", "actions/workflows/" + WORKFLOW + "/runs?status=" + status)
+            jobs = api("GET", "actions/workflows/" + WORKFLOW + "/runs?status=" + status +
+                       "&branch=" + urllib.parse.quote(branch, safe=""))
             if jobs.get("workflow_runs"):
                 raise ValueError("A source workflow is already running or queued")
         write_result(request, "DISPATCHING", reason="Intent is saved before API dispatch")
@@ -163,6 +174,7 @@ def prepare():
 
 
 def dispatch():
+    branch = target_branch()
     request = json.loads(PREPARED.read_text())
     try:
         existing = find_run(request)
@@ -170,7 +182,7 @@ def dispatch():
             ensure_no_unfinished_run(read_current_state())
             # One POST only. Ambiguous delivery is never retried blindly.
             api("POST", "actions/workflows/" + WORKFLOW + "/dispatches",
-                {"ref": "main", "inputs": {"target": str(request["target"]), "request_id": request["request_id"]}})
+                {"ref": branch, "inputs": {"target": str(request["target"]), "request_id": request["request_id"]}})
             for attempt in range(6):
                 existing = find_run(request)
                 if existing:
@@ -190,6 +202,7 @@ def dispatch():
 
 
 def publish():
+    branch = target_branch()
     request = json.loads(PREPARED.read_text())
     path = result_path(request)
     if not Path(path).exists():
@@ -201,10 +214,10 @@ def publish():
     if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
         run("git", "commit", "-m", "Save source-launch result " + request["request_id"])
     for attempt in range(3):
-        if subprocess.run(["git", "push", "origin", "HEAD:main"]).returncode == 0:
+        if subprocess.run(["git", "push", "origin", "HEAD:" + branch]).returncode == 0:
             return
-        run("git", "fetch", "origin", "main")
-        run("git", "rebase", "origin/main")
+        run("git", "fetch", "origin", branch)
+        run("git", "rebase", "origin/" + branch)
     raise RuntimeError("Could not save source-launch result")
 
 

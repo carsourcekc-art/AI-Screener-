@@ -15,11 +15,14 @@ on:
           - small_live_test
           - full_live_run
 
+env:
+  SCREENER_BRANCH: ${{ github.ref_name }}
+
 permissions:
   contents: write
 
 concurrency:
-  group: compact-daily-screener
+  group: compact-daily-screener-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -29,7 +32,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Confirm new screener branch
+        id: version
+        run: python scripts/screener_branch.py
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -53,7 +60,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Confirm new screener branch
+        id: version
+        run: python scripts/screener_branch.py
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -118,13 +129,13 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: timeout --signal=TERM --kill-after=10s 30m python -u scripts/run_compact.py
       - name: Save partial cache after live attempt
-        if: always()
+        if: always() && steps.version.outcome == 'success'
         uses: actions/cache/save@v4
         with:
           path: .cache/compact
           key: compact-data-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Preserve run evidence
-        if: always()
+        if: always() && steps.version.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: compact-evidence-${{ github.run_id }}
@@ -138,7 +149,7 @@ jobs:
 
 
       - name: Save reusable news and API usage after every attempt
-        if: always()
+        if: always() && steps.version.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
@@ -150,8 +161,8 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Save reusable news and API usage [skip ci]"
           for attempt in 1 2 3; do
-            if git push origin HEAD:main; then exit 0; fi
-            git fetch origin main
-            git rebase origin/main
+            if git push origin "HEAD:$SCREENER_BRANCH"; then exit 0; fi
+            git fetch origin "$SCREENER_BRANCH"
+            git rebase "origin/$SCREENER_BRANCH"
           done
           exit 1

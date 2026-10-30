@@ -2,7 +2,7 @@ name: Resume Saved Screener Run
 
 on:
   push:
-    branches: [main]
+    branches: ['planning/api-improvements-20261029-oul8h6']
     paths:
       - 'outputs/research/requests/*.json'
       - '!outputs/research/requests/results/**'
@@ -13,11 +13,14 @@ on:
         required: true
         type: string
 
+env:
+  SCREENER_BRANCH: ${{ github.ref_name }}
+
 permissions:
   contents: write
 
 concurrency:
-  group: resume-saved-screener-run
+  group: resume-saved-screener-run-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -29,6 +32,9 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
+      - name: Confirm new screener branch
+        id: version
+        run: python scripts/screener_branch.py
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -76,8 +82,8 @@ jobs:
           SOURCE_RUN_ID: ${{ steps.request.outputs.run_id }}
           REQUEST_ID: ${{ steps.request.outputs.request_id }}
         run: |
-          git fetch origin main
-          git rebase origin/main
+          git fetch origin "$SCREENER_BRANCH"
+          git rebase "origin/$SCREENER_BRANCH"
           python scripts/verify_committed_screener_run.py \
             --repository "$GITHUB_REPOSITORY" --output-directory "$OUTPUT_DIRECTORY" \
             --commit "$OUTPUT_COMMIT" --run-id "$SOURCE_RUN_ID" --request-id "$REQUEST_ID"

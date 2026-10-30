@@ -10,6 +10,9 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from screener_branch import target_branch
+
 PREFIX = "outputs/research/requests/"
 RESULTS = PREFIX + "results/"
 PREPARED = Path(".screener-request.json")
@@ -87,6 +90,7 @@ def write_result(request, status, **extra):
     path = Path(RESULTS + request["request_id"] + ".json")
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = dict(request_id=request["request_id"], run_id=request["run_id"],
+                   code_branch=target_branch(),
                    request_sha256=digest(request), status=status,
                    workflow_run_id=os.environ.get("GITHUB_RUN_ID"),
                    updated_utc=datetime.now(timezone.utc).isoformat(), **extra)
@@ -106,6 +110,7 @@ def push_request_path(sha):
 
 
 def prepare():
+    branch = target_branch()
     if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
         path = os.environ.get("REQUEST_PATH_INPUT", "")
     elif os.environ.get("GITHUB_EVENT_NAME") == "push":
@@ -114,8 +119,8 @@ def prepare():
         raise ValueError("Unsupported request event")
     request = validate_request(path, json.loads(Path(path).read_text()))
     result_path = RESULTS + request["request_id"] + ".json"
-    run("git", "fetch", "--quiet", "origin", "main")
-    previous = subprocess.run(["git", "show", "origin/main:" + result_path], text=True, capture_output=True)
+    run("git", "fetch", "--quiet", "origin", branch)
+    previous = subprocess.run(["git", "show", "origin/" + branch + ":" + result_path], text=True, capture_output=True)
     skip = False
     if previous.returncode == 0:
         prior = json.loads(previous.stdout)
@@ -125,11 +130,11 @@ def prepare():
         if prior.get("status") == "IMPORTED":
             # The saved output already exists. Retry remote verification only.
             request["_resume_commit"] = run("git", "log", "-1", "--format=%H",
-                                             "origin/main", "--", result_path,
+                                             "origin/" + branch, "--", result_path,
                                              capture_output=True).stdout.strip()
         elif prior.get("status") == "FAILED":
             checkpoint = request["source_directory"] + "/chatgpt/gemini_checkpoint.json"
-            saved = subprocess.run(["git", "show", "origin/main:" + checkpoint],
+            saved = subprocess.run(["git", "show", "origin/" + branch + ":" + checkpoint],
                                    text=True, capture_output=True)
             if saved.returncode == 0:
                 Path(checkpoint).parent.mkdir(parents=True, exist_ok=True)
@@ -175,6 +180,7 @@ def execute():
 
 
 def publish(receipt=False):
+    branch = target_branch()
     request = json.loads(PREPARED.read_text())
     if request.get("_resume_commit") and not receipt:
         output(commit=request["_resume_commit"])
@@ -194,12 +200,12 @@ def publish(receipt=False):
     if not clean:
         run("git", "commit", "-m", "Save screener completion " + request["request_id"])
     for attempt in range(3):
-        pushed = subprocess.run(["git", "push", "origin", "HEAD:main"])
+        pushed = subprocess.run(["git", "push", "origin", "HEAD:" + branch])
         if pushed.returncode == 0:
             output(commit=run("git", "rev-parse", "HEAD", capture_output=True).stdout.strip())
             return
-        run("git", "fetch", "origin", "main")
-        run("git", "rebase", "origin/main")
+        run("git", "fetch", "origin", branch)
+        run("git", "rebase", "origin/" + branch)
     raise RuntimeError("Could not save completion after three pushes")
 
 

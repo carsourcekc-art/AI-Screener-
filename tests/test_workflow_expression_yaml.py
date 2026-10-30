@@ -12,7 +12,7 @@ except ImportError:
 WORKFLOW = Path(__file__).parents[1] / ".github/workflows/research-screener.yml"
 EXPECTED_RUN_NAME = (
     "${{ inputs.request_id && format('Screener request {0}', inputs.request_id) "
-    "|| format('Research Screener Validation #{0}', github.run_number) }}"
+    "|| format('New Screener #{0}', github.run_number) }}"
 )
 
 

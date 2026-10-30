@@ -1,5 +1,13 @@
 # Automated Screener Conversation Setup
 
+## New screener and original backup
+
+Use `planning/api-improvements-20261029-oul8h6` for all new screener development and future authorized runs. This is the one working version. The original is saved at `backup/pre-api-main-20261029-oul8h6` (`bafe375b294ba1c9780820838095f4acae5ece50`); do not modify it or `main`.
+
+Run the existing `research-screener.yml` workflow on the working branch. Its display name there is New Screener. Every launch, state lookup, completion and save must use the same working branch. Do not switch to the default branch while dispatching or publishing. GitHub's workflow list may retain the original display name from `main`; the workflow file and selected branch identify the new version.
+
+The user approved the version setup repair and continued development. No live run is currently authorized and automatic schedules remain off. Read the working version section of AGENTS.md before the historical instructions below.
+
 ## Batch 1 execution policy — 2026-10-30
 
 Batch 1 approval covers instruction/code work and offline checks only. It does not authorize a ticker run, API or Gemini calls, workflow dispatch, schedule changes, or resuming a prior run.
@@ -145,4 +153,5 @@ challenger passes backtest, holdback, and forward-validation gates.
   into an older date.
 - Keep Finviz and GitHub source results separate during the transition.
 - Report missing fields and failed runs instead of silently filling values.
+
 

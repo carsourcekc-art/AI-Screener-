@@ -17,6 +17,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
+from screener_branch import target_branch
 from screener.calendar import latest_completed_session
 from screener.collection_supervisor import run_supervised
 from screener.compact import atomic_json, coverage, deterministic_candidate_sample, export_frame, immutable_csv
@@ -34,6 +36,7 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.target <= 1000:
         parser.error("--target must be between 1 and 1000")
+    branch = target_branch()
     session = latest_completed_session().strftime("%Y-%m-%d")
     run_id = os.environ.get("GITHUB_RUN_ID", datetime.now(timezone.utc).strftime("local-%Y%m%dT%H%M%SZ"))
     output = ROOT / "outputs/research" / session / run_id
@@ -46,6 +49,7 @@ def main():
     health = {"status": "STARTED", "session": session, "run_id": run_id,
         "run_mode": "RESEARCH_VALIDATION", "target_tickers": args.target,
         "code_commit": os.environ.get("GITHUB_SHA"),
+        "code_branch": branch,
         "started_utc": datetime.now(timezone.utc).isoformat(),
         "retention_policy": "Keep useful incomplete rows and already-returned basic records",
         "account_credits_before_run": "Unknown; earlier usage is not assumed to be zero",

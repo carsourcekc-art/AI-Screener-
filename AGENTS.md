@@ -1,5 +1,19 @@
 # Screener operating instructions
 
+## Working version and current authorization
+
+This section overrides the historical setup and batch scopes below.
+
+The user wants one original backup and one improved screener. All implementation belongs on `planning/api-improvements-20261029-oul8h6`. This existing branch is the new working screener despite its historical name. Do not move fixes among separate screener versions or edit `main` or any `backup/` branch.
+
+The original is preserved at `backup/pre-api-main-20261029-oul8h6`, commit `bafe375b294ba1c9780820838095f4acae5ece50`. Its contents were verified identical to `main` during this repair. Do not overwrite the backup.
+
+The primary collection entry is `.github/workflows/research-screener.yml`, named New Screener on this branch. It checks out the selected commit, validates the working branch and saves outputs and durable news/API state to that same branch. Source request dispatch, source state reads, completion imports and result publication must use the same version. `config/screener_version.json` records the version and backup.
+
+The user approved repairing this setup and continuing development. Offline checks may exercise this same code. No screener run, market provider call, Gemini call or old run resume is currently authorized. Keep automatic schedules off. A later explicit run request must select this working branch; do not run the original to validate new code. Start no extra agents merely for setup checks.
+
+Code presence and offline checks do not establish successful live execution. Preserve the saved Batch 1 and Batch 2 changes and report remaining feature work and live validation honestly.
+
 ## Current execution policy — Batch 1, 2026-10-30
 
 Batch 1 is approved for startup and credit-protection instructions plus offline checks only. It does not authorize ticker collection, API or Gemini calls, workflow dispatch, schedule changes, or resuming an old run.

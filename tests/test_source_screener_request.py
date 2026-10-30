@@ -89,7 +89,7 @@ class SourceLaunchTests(unittest.TestCase):
                 module.dispatch()
                 api.assert_called_once_with(
                     "POST", "actions/workflows/research-screener.yml/dispatches",
-                    {"ref": "main", "inputs": {"target": str(target), "request_id": value["request_id"]}})
+                    {"ref": module.target_branch(), "inputs": {"target": str(target), "request_id": value["request_id"]}})
 
     def test_existing_run_is_recovered_without_new_dispatch(self):
         value = dict(self.request(), _new=False)
