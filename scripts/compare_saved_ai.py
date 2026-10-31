@@ -45,7 +45,7 @@ class Provider:
         self.name, self.model, self.key, self.url = name, model, key, url
         self.spacing, self.last = spacing, 0
         self.receipts = []
-        self.deadline = time.monotonic() + 650
+        self.deadline = time.monotonic() + min(650, int(REQUEST.get('provider_budget_seconds', 650)))
 
     def call(self, prompt, label, search=False):
         if not self.key:
@@ -78,6 +78,8 @@ class Provider:
                             payload['response_format'] = {'type': 'json_object'}
                     else:
                         payload['response_format'] = {'type': 'json_object'}
+                        if self.model == 'openai/gpt-oss-20b':
+                            payload['reasoning_effort'] = 'low'
                     headers = {'Authorization': 'Bearer ' + self.key}
                 response = requests.post(self.url, headers=headers, json=payload, timeout=(8, 55))
                 rec['http_status'] = response.status_code
@@ -139,7 +141,9 @@ def benchmark(provider, evidence, research_rows):
                     ticker, digest = str(entry.get('ticker', '')), str(entry.get('digest', '')).strip()
                     if ticker not in batch:
                         continue
-                    refs = set(re.findall(r'\[([^\[\]\s]+)\]', digest))
+                    # Multiple original IDs in one bracket are valid references too.
+                    refs = {ref.strip() for group in re.findall(r'\[([^\[\]]+)\]', digest)
+                            for ref in re.split(r'[,;]', group) if ref.strip()}
                     allowed = {r['evidence_id'] for r in batch[ticker]}
                     if digest and len(digest) <= 300 and refs and refs.issubset(allowed):
                         parsed[ticker] = digest
@@ -197,8 +201,11 @@ def main():
                                'started_utc': datetime.now(timezone.utc).isoformat(), 'source_recollected': False})
     save('shared_digest_evidence.json', evidence)
     providers = [Provider('groq', 'openai/gpt-oss-120b', os.getenv('GROQ_API_KEY'), 'https://api.groq.com/openai/v1/chat/completions', 40),
-                 Provider('nvidia', 'meta/llama-3.3-70b-instruct', os.getenv('NVIDIA_API_KEY'), 'https://integrate.api.nvidia.com/v1/chat/completions', 2),
+                 Provider('nvidia', 'openai/gpt-oss-20b', os.getenv('NVIDIA_API_KEY'), 'https://integrate.api.nvidia.com/v1/chat/completions', 2),
                  Provider('gemini', 'gemini-3.1-flash-lite', os.getenv('GEMINI_API_KEY'), 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent', 7)]
+    selected = REQUEST.get('providers', ['groq', 'nvidia', 'gemini'])
+    assert selected and len(selected) == len(set(selected)) and set(selected) <= {'groq', 'nvidia', 'gemini'}
+    providers = [provider for provider in providers if provider.name in selected]
     results, allrows = [], []
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         futures = {pool.submit(benchmark, p, evidence, queue['rows']): p.name for p in providers}
