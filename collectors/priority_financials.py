@@ -265,7 +265,8 @@ class PriorityFinancials:
             if self.clock()+12>=self.deadline:
                 self.report['finviz']['errors'].append({'ticker':str(row['Ticker']),'status':'BUDGET_EXHAUSTED'})
                 break
-            symbol=str(row.get('Yahoo Ticker') or row['Ticker'])
+            raw_symbol=row.get('Yahoo Ticker')
+            symbol=str(row['Ticker'] if missing(raw_symbol) else raw_symbol)
             values,status=fetch_finviz_fields(symbol)
             self.report['finviz']['attempted']+=1
             now=datetime.now(timezone.utc).isoformat()
