@@ -1,0 +1,55 @@
+{
+  "source_run": "41175802767",
+  "saved_tickers": 25,
+  "tickers_with_digest_evidence": 22,
+  "tickers_without_evidence": 3,
+  "source_recollected": false,
+  "digests_returned": {
+    "groq": 15,
+    "nvidia": 15,
+    "gemini": 19
+  },
+  "api_successful_digest_calls": {
+    "groq": 5,
+    "nvidia": 5,
+    "gemini": 5
+  },
+  "api_digest_calls": {
+    "groq": 5,
+    "nvidia": 5,
+    "gemini": 5
+  },
+  "groq_search": {
+    "assigned_companies": 14,
+    "assigned_fields": 32,
+    "attempted_company_batches": 4,
+    "total_company_batches": 5,
+    "http_requests": 8,
+    "successful_nonempty_final_answers": 0,
+    "confirmed_new_fields": 0,
+    "errors": {
+      "500": 4,
+      "400_output_parse_failed": 1,
+      "429_daily_text_limit": 2
+    },
+    "empty_200_answers": 1,
+    "last_batch_not_attempted_due_time_budget": true,
+    "reported_daily_token_limit": 200000,
+    "reported_request_limit_per_day": 1000,
+    "reported_token_limit_per_minute": 8000,
+    "one_search_response_reported_total_tokens": 352162,
+    "one_search_response_reported_cached_tokens": 138752,
+    "one_search_response_executed_tool_calls": 31
+  },
+  "notes": [
+    "Gemini initially scored 7 because the checker rejected grouped citations. Offline review accepts exact IDs grouped with commas and recovers all 19 returned digests, with no new Gemini calls.",
+    "NVIDIA original Llama 3.3 model returned 410 retired. Only NVIDIA was repeated using an available free GPT OSS 20B model. Original and correction receipts both remain saved.",
+    "Returned digests are not independently verified financial facts. Known input pairing and company association defects are flagged in the CSV.",
+    "No source fields have been filled from the failed web research."
+  ],
+  "mean_digest_http_seconds": {
+    "groq": 0.908,
+    "nvidia": 6.428,
+    "gemini": 1.059
+  }
+}

@@ -1,3 +1,14 @@
+# Latest saved API comparison is complete
+
+The authorized saved data comparison is complete. Read
+outputs/ai_comparisons/compare3-20261031T091551Z/review/REPORT.md
+for measured results, the corrected NVIDIA model test, and known input defects.
+Groq returned 15 digests, NVIDIA 15 and Gemini 19 from 22 supplied news rows.
+These counts are not independent factual verification. Groq web research
+returned no completed missing field answers and hit its daily text quota.
+Do not repeat this comparison or collect tickers without a new user start.
+Keep schedules off. Suggested production fixes remain in the report.
+
 # Current authorized saved data API comparison
 
 The user authorized one Groq, NVIDIA and Gemini comparison using saved run
