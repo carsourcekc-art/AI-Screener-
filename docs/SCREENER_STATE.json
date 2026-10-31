@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Start one authorized fresh 25 stock test using the existing request launcher.",
+  "current_task": "25 stock source results verified and saved; wait for approval before any new test.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,8 +25,8 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Inspect the exact request result and source run; do not create another collection.",
-  "status": "SOURCE_LAUNCH_PENDING",
+  "next_command": "25 stock source results verified and saved; wait for approval before any new test.",
+  "status": "GPT_DISABLED",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -582,16 +582,43 @@
     "source_workflow": ".github/workflows/research-screener.yml",
     "completion_workflow": ".github/workflows/complete-research-run.yml",
     "active_run": {
-      "request_id": "manual25-20261031T021021Z",
-      "target": 25,
-      "status": "SOURCE_LAUNCH_PENDING",
+      "run_id": "41159085219",
+      "code_branch": "planning/api-improvements-20261029-oul8h6",
+      "status": "GPT_DISABLED",
+      "source_commit": "e3a2d16043e0a7fa3f285d7107f8c5c73288e4e0",
+      "source_directory": "outputs/research/2026-10-30/41159085219",
+      "csv": "outputs/research/2026-10-30/41159085219/screener.csv",
+      "csv_sha256": "58929c31ce48695fdeee8755c73b8de1c7f05fbfe1d1e59a7ef02bcb683f51d6",
+      "rows": 25,
+      "source_readback_verified": true,
       "gpt_research_enabled": false,
-      "gemini_enabled": true,
-      "run_active": false,
-      "complete": false,
-      "authorization": "User said Go ahead with test, followed by Fix the problem",
-      "automatic_restart": false,
-      "automatic_resume": false
+      "queue": null,
+      "queued_tickers": 14,
+      "queued_fields": 35,
+      "cutoff": "2026-10-31T02:15:00.362121+00:00",
+      "complete": true,
+      "next_action": "Deliver the saved CSV and report any partial data or failed stages",
+      "automatic_chatgpt_execution": false,
+      "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41159085219",
+      "csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/e3a2d16043e0a7fa3f285d7107f8c5c73288e4e0/outputs/research/2026-10-30/41159085219/screener.csv",
+      "csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/e3a2d16043e0a7fa3f285d7107f8c5c73288e4e0/outputs/research/2026-10-30/41159085219/screener.csv",
+      "source_quality": {
+        "run_id": "41159085219",
+        "rows": 25,
+        "selected_rows": 25,
+        "quote_field_counts": {
+          "Price": 25,
+          "Volume": 25,
+          "Open": 25,
+          "High": 25,
+          "Low": 25,
+          "Prev Close": 25,
+          "Change": 25
+        },
+        "status": "COMPLETE_WITH_GAPS",
+        "note": "Optional blanks remain saved; complete quote coverage is checked separately from job success."
+      },
+      "phase": "GPT_DISABLED"
     },
     "latest_combined_output": {
       "run_id": "39392576802",
@@ -656,16 +683,43 @@
     "parallel_system_repair": "docs/diagnostics/PARALLEL_SYSTEM_REPAIR_2026-10-20.json"
   },
   "active_run": {
-    "request_id": "manual25-20261031T021021Z",
-    "target": 25,
-    "status": "SOURCE_LAUNCH_PENDING",
+    "run_id": "41159085219",
+    "code_branch": "planning/api-improvements-20261029-oul8h6",
+    "status": "GPT_DISABLED",
+    "source_commit": "e3a2d16043e0a7fa3f285d7107f8c5c73288e4e0",
+    "source_directory": "outputs/research/2026-10-30/41159085219",
+    "csv": "outputs/research/2026-10-30/41159085219/screener.csv",
+    "csv_sha256": "58929c31ce48695fdeee8755c73b8de1c7f05fbfe1d1e59a7ef02bcb683f51d6",
+    "rows": 25,
+    "source_readback_verified": true,
     "gpt_research_enabled": false,
-    "gemini_enabled": true,
-    "run_active": false,
-    "complete": false,
-    "authorization": "User said Go ahead with test, followed by Fix the problem",
-    "automatic_restart": false,
-    "automatic_resume": false
+    "queue": null,
+    "queued_tickers": 14,
+    "queued_fields": 35,
+    "cutoff": "2026-10-31T02:15:00.362121+00:00",
+    "complete": true,
+    "next_action": "Deliver the saved CSV and report any partial data or failed stages",
+    "automatic_chatgpt_execution": false,
+    "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41159085219",
+    "csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/e3a2d16043e0a7fa3f285d7107f8c5c73288e4e0/outputs/research/2026-10-30/41159085219/screener.csv",
+    "csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/e3a2d16043e0a7fa3f285d7107f8c5c73288e4e0/outputs/research/2026-10-30/41159085219/screener.csv",
+    "source_quality": {
+      "run_id": "41159085219",
+      "rows": 25,
+      "selected_rows": 25,
+      "quote_field_counts": {
+        "Price": 25,
+        "Volume": 25,
+        "Open": 25,
+        "High": 25,
+        "Low": 25,
+        "Prev Close": 25,
+        "Change": 25
+      },
+      "status": "COMPLETE_WITH_GAPS",
+      "note": "Optional blanks remain saved; complete quote coverage is checked separately from job success."
+    },
+    "phase": "GPT_DISABLED"
   },
   "historical_blocked_notes": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
@@ -1393,7 +1447,7 @@
     "automatic_runs_enabled": false,
     "source_workflow": ".github/workflows/research-screener.yml",
     "source_workflow_name": "New Screener",
-    "live_run_authorized": true,
+    "live_run_authorized": false,
     "live_validation": "NOT_RUN",
     "backup_verification": "IDENTICAL_TO_MAIN_AT_SETUP",
     "offline_validation": {
@@ -1514,56 +1568,25 @@
       "subtests": 55,
       "frozen_files": 8
     },
-    "status": "SOURCE_LAUNCH_PENDING",
-    "run_id": "41155423976",
+    "status": "SOURCE_COMPLETE_GPT_DISABLED",
+    "run_id": "41159085219",
     "test_started_once": true,
     "reruns": 0,
     "next_test_target": 25,
-    "next_test_authorized": true,
+    "next_test_authorized": false,
     "request_id": "manual25-20261031T021021Z"
   },
   "latest_manual_test": {
-    "run_id": "41155423976",
-    "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41155423976",
-    "source_artifact_id": 13025441282,
-    "status": "FAILED_FINISHING_RECOVERED_PARTIAL",
-    "selected_rows": 50,
-    "checkpoint_rows": 49,
-    "recovered_rows": 50,
-    "counts": {
-      "Price": 50,
-      "Volume": 50,
-      "Open": 50,
-      "High": 50,
-      "Low": 50,
-      "Prev Close": 50,
-      "Change": 50,
-      "News Title": 39,
-      "News 2w": 37,
-      "News 3w": 31,
-      "News 4w": 25,
-      "Earnings Date": 47,
-      "EPS Growth This Year": 39,
-      "Revenue Surprise": 37,
-      "LT Debt/Equity": 43,
-      "Daily Digest": 0
-    },
-    "csv": "recovered_screener.csv",
-    "sha256": "16004bc82e3e49dcce22e69ec53d7b890b18dafdb75bccf2789e51989d7eb239",
-    "collection_repeated": false,
-    "new_provider_calls_for_recovery": 0,
+    "run_id": "41159085219",
+    "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41159085219",
+    "status": "SOURCE_COMPLETE_PUBLICATION_RECOVERED",
+    "rows": 25,
+    "csv": "outputs/research/2026-10-30/41159085219/screener.csv",
+    "sha256": "58929c31ce48695fdeee8755c73b8de1c7f05fbfe1d1e59a7ef02bcb683f51d6",
     "gpt_research": false,
-    "errors": [
-      "New issuer check imports collectors from installed screener package; direct GitHub script cannot resolve collectors.",
-      "Partial preservation exports the 49-row checkpoint without merging the 50 selected rows. Strict publisher refuses missing row.",
-      "CSV artifact matches screener.csv only and misses partial_screener.csv."
-    ],
-    "alpaca_accepted": 48,
-    "alpaca_rejected": {
-      "CTY": "INSUFFICIENT_OR_STALE_HISTORY",
-      "PAGP": "VOLUME_CONFLICT"
-    },
-    "next_action": "Wait for user approval. Suggested next batch: remove cross-package import, keep all selected rows in partial recovery, deliver partial CSV too, and test exact GitHub launch environment."
+    "workflow_conclusion": "failure",
+    "recovery": "Source CSV already committed; completion record repaired without collection",
+    "next_action": "Deliver CSV; wait for user approval before a new test"
   },
   "finishing_repair": {
     "failed_run_id": "41155423976",
@@ -1596,5 +1619,15 @@
     "gpt_research": false,
     "schedules": "off",
     "actual_coordinator_model": "gpt-6.1-sol"
+  },
+  "publication_repair_25": {
+    "run_id": "41159085219",
+    "cause": "Pending request lacked a run_id and was mistaken for an unrelated unfinished run",
+    "fix": "Check both active slots against the exact saved dispatch result before assigning run ownership",
+    "offline_tests": 4,
+    "saved_data_replay": "PASS",
+    "csv_readback_verified": true,
+    "collection_repeated": false,
+    "workflow_restarted": false
   }
 }

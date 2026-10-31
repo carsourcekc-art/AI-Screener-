@@ -1,19 +1,13 @@
-# Current repair authorization
+# Current completion repair status
 
-The user approved fixing the finishing and download issues and supporting
-25 stock tests, and explicitly said do not run yet. Do not create a request,
-dispatch or restart any run, collect data, call Gemini, or resume GPT research.
-Offline checks and saved data replay are authorized. Keep all schedules off.
-Wait for an explicit manual start request before any future collection.
-Automatic GPT research stays off by default. The default next test size is 25.
-Provide the clickable Actions run URL immediately after a future authorized
-launch. After a future run finishes, attach its actual saved CSV in chat.
+The user approved continuing the save repair for run 41159085219. Its 25 stock
+source CSV is saved and verified. Finish delivery using this run only; do not
+restart collection, resume GPT research or start another test. Wait for the
+user's next explicit start. Keep schedules off.
 
-Company matching belongs in the installed screener package. Direct script
-checks must run without importing the repository root. Before provider calls,
-the workflow verifies installed imports and delivery helpers. Partial recovery
-merges selected rows with saved collector results and exposes one stable CSV
-artifact. Report partial data honestly; never discard useful saved rows.
+Pending request ownership must match the exact saved DISPATCHED result and
+branch. Check both active run slots, preserving the guard against unrelated
+unfinished runs. Publication recovery must verify the CSV hash and row count.
 
 # Screener operating instructions
 

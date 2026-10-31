@@ -12,6 +12,27 @@ spec.loader.exec_module(publisher)
 
 
 class PublicationTests(unittest.TestCase):
+    def test_pending_request_ownership_requires_exact_saved_dispatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / 'outputs/research/source_requests/results/request1.json'
+            path.parent.mkdir(parents=True)
+            pending = {'request_id': 'request1', 'complete': False}
+            state = {'active_run': pending, 'full_run_process': {'active_run': pending}}
+            with self.assertRaises(ValueError):
+                publisher.validate_run_owner(root, state, '123', 'test')
+            result = dict(status='DISPATCHED', request_id='request1', source_run_id='123', code_branch='test')
+            path.write_text(json.dumps(result))
+            publisher.validate_run_owner(root, state, '123', 'test')
+            for field, value in [('source_run_id', '456'), ('request_id', 'other'), ('code_branch', 'other'), ('status', 'DISPATCHING')]:
+                path.write_text(json.dumps({**result, field: value}))
+                with self.assertRaises(ValueError):
+                    publisher.validate_run_owner(root, state, '123', 'test')
+            path.write_text(json.dumps(result))
+            state['full_run_process']['active_run'] = {'run_id': '456', 'complete': False}
+            with self.assertRaises(ValueError):
+                publisher.validate_run_owner(root, state, '123', 'test')
+
     def test_dirty_runner_remote_advance_and_idempotent_handoff(self):
         self.exercise(True)
 

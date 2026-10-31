@@ -16,6 +16,23 @@ def git(root, *args):
     return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.STDOUT)
 
 
+def validate_run_owner(work, state, run_id, branch):
+    """Allow a pending request only when its saved dispatch names this run."""
+    for old in (state.get("active_run"), state.get("full_run_process", {}).get("active_run")):
+        if not old or old.get("complete") is True or str(old.get("run_id")) == run_id:
+            continue
+        request_id = old.get("request_id", "")
+        if old.get("run_id") or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}", request_id):
+            raise ValueError("A different unfinished run owns shared state")
+        result_path = work / "outputs/research/source_requests/results" / (request_id + ".json")
+        result = json.loads(result_path.read_text()) if result_path.exists() else {}
+        if not (result.get("status") == "DISPATCHED"
+                and result.get("request_id") == request_id
+                and str(result.get("source_run_id")) == run_id
+                and result.get("code_branch") == branch):
+            raise ValueError("Pending request has no matching saved dispatch for this run")
+
+
 def publish(root, run_id, branch):
     root = Path(root).resolve()
     if not re.fullmatch(r"[0-9]{1,20}", run_id):
@@ -128,9 +145,7 @@ def publish(root, run_id, branch):
                         (work / handoff_path).write_text(json.dumps(handoff, indent=2) + "\n")
                         state_path = work / "docs/SCREENER_STATE.json"
                         state = json.loads(state_path.read_text())
-                        old = state.get("active_run") or state.get("full_run_process", {}).get("active_run")
-                        if old and str(old.get("run_id")) != run_id and old.get("complete") is not True:
-                            raise ValueError("A different unfinished run owns shared state")
+                        validate_run_owner(work, state, run_id, branch)
                         active = {**handoff, "phase": handoff["status"]}
                         state.update(active_run=active, status=handoff["status"],
                             current_task=handoff["next_action"], next_command=handoff["next_action"], running_job=None)
