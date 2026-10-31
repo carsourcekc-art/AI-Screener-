@@ -1,0 +1,32 @@
+{
+  "session": "2026-10-30",
+  "cutoff": "2026-10-30T23:59:59-04:00",
+  "stages": {
+    "unvisited_source_news": {
+      "status": "COMPLETE",
+      "visited": 1,
+      "total": 1,
+      "pending": 0,
+      "companies_with_headlines": 1,
+      "limited_or_failed": 1,
+      "http": {
+        "requests": 9,
+        "completed": 9,
+        "http_errors": 1,
+        "timeouts": 0,
+        "worker_errors": 0,
+        "bytes": 69975,
+        "stopped_sources": [],
+        "remaining_requests": 51,
+        "remaining_seconds": 79.45280409200006
+      }
+    },
+    "market": "COMPLETE",
+    "web_supplement": "SKIPPED_BY_REQUEST",
+    "gemini": {
+      "OK": 11,
+      "NO_DIGEST_RETURNED": 11,
+      "NEWS_SOURCE_PARTIAL_NO_MATCH": 3
+    }
+  }
+}
