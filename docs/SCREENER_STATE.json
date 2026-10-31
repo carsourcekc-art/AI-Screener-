@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Saved source gap fixes verified offline; waiting for user approval before any new test.",
+  "current_task": "Follow this exact run through completion, verify saved CSV and deliver it. Do not start another collection.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -22,11 +22,14 @@
     "T5_deadline_test_expectations": "2bdc6b6bba70cb8982916e72077f7dd6c0f3bdff"
   },
   "latest_output": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002/screener_chatgpt_reviewed.csv",
-  "running_job": null,
+  "running_job": {
+    "run_id": "41167578142",
+    "job_id": 124438371947
+  },
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Deliver repaired CSV with 23 saved Alpaca trade counts. Wait for a manual start to test source news catch-up live.",
-  "status": "GPT_DISABLED",
+  "next_command": "Follow this exact run through completion, verify saved CSV and deliver it. Do not start another collection.",
+  "status": "COLLECTION_RUNNING",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -582,43 +585,18 @@
     "source_workflow": ".github/workflows/research-screener.yml",
     "completion_workflow": ".github/workflows/complete-research-run.yml",
     "active_run": {
-      "run_id": "41159085219",
-      "code_branch": "planning/api-improvements-20261029-oul8h6",
-      "status": "GPT_DISABLED",
-      "source_commit": "e3a2d16043e0a7fa3f285d7107f8c5c73288e4e0",
-      "source_directory": "outputs/research/2026-10-30/41159085219",
-      "csv": "outputs/research/2026-10-30/41159085219/screener.csv",
-      "csv_sha256": "58929c31ce48695fdeee8755c73b8de1c7f05fbfe1d1e59a7ef02bcb683f51d6",
-      "rows": 25,
-      "source_readback_verified": true,
+      "run_id": "41167578142",
+      "request_id": "manual25-20261031T041108Z",
+      "target": 25,
+      "status": "COLLECTION_RUNNING",
+      "phase": "GITHUB_SOURCES",
+      "complete": false,
+      "run_active": true,
       "gpt_research_enabled": false,
-      "queue": null,
-      "queued_tickers": 14,
-      "queued_fields": 35,
-      "cutoff": "2026-10-31T02:15:00.362121+00:00",
-      "complete": true,
-      "next_action": "Deliver the saved CSV and report any partial data or failed stages",
-      "automatic_chatgpt_execution": false,
-      "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41159085219",
-      "csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/e3a2d16043e0a7fa3f285d7107f8c5c73288e4e0/outputs/research/2026-10-30/41159085219/screener.csv",
-      "csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/e3a2d16043e0a7fa3f285d7107f8c5c73288e4e0/outputs/research/2026-10-30/41159085219/screener.csv",
-      "source_quality": {
-        "run_id": "41159085219",
-        "rows": 25,
-        "selected_rows": 25,
-        "quote_field_counts": {
-          "Price": 25,
-          "Volume": 25,
-          "Open": 25,
-          "High": 25,
-          "Low": 25,
-          "Prev Close": 25,
-          "Change": 25
-        },
-        "status": "COMPLETE_WITH_GAPS",
-        "note": "Optional blanks remain saved; complete quote coverage is checked separately from job success."
-      },
-      "phase": "GPT_DISABLED"
+      "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41167578142",
+      "code_branch": "planning/api-improvements-20261029-oul8h6",
+      "next_action": "Follow this exact run through completion, verify saved CSV and deliver it. Do not start another collection.",
+      "automatic_restart": false
     },
     "latest_combined_output": {
       "run_id": "39392576802",
@@ -683,43 +661,18 @@
     "parallel_system_repair": "docs/diagnostics/PARALLEL_SYSTEM_REPAIR_2026-10-20.json"
   },
   "active_run": {
-    "run_id": "41159085219",
-    "code_branch": "planning/api-improvements-20261029-oul8h6",
-    "status": "GPT_DISABLED",
-    "source_commit": "e3a2d16043e0a7fa3f285d7107f8c5c73288e4e0",
-    "source_directory": "outputs/research/2026-10-30/41159085219",
-    "csv": "outputs/research/2026-10-30/41159085219/screener.csv",
-    "csv_sha256": "58929c31ce48695fdeee8755c73b8de1c7f05fbfe1d1e59a7ef02bcb683f51d6",
-    "rows": 25,
-    "source_readback_verified": true,
+    "run_id": "41167578142",
+    "request_id": "manual25-20261031T041108Z",
+    "target": 25,
+    "status": "COLLECTION_RUNNING",
+    "phase": "GITHUB_SOURCES",
+    "complete": false,
+    "run_active": true,
     "gpt_research_enabled": false,
-    "queue": null,
-    "queued_tickers": 14,
-    "queued_fields": 35,
-    "cutoff": "2026-10-31T02:15:00.362121+00:00",
-    "complete": true,
-    "next_action": "Deliver the saved CSV and report any partial data or failed stages",
-    "automatic_chatgpt_execution": false,
-    "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41159085219",
-    "csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/e3a2d16043e0a7fa3f285d7107f8c5c73288e4e0/outputs/research/2026-10-30/41159085219/screener.csv",
-    "csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/e3a2d16043e0a7fa3f285d7107f8c5c73288e4e0/outputs/research/2026-10-30/41159085219/screener.csv",
-    "source_quality": {
-      "run_id": "41159085219",
-      "rows": 25,
-      "selected_rows": 25,
-      "quote_field_counts": {
-        "Price": 25,
-        "Volume": 25,
-        "Open": 25,
-        "High": 25,
-        "Low": 25,
-        "Prev Close": 25,
-        "Change": 25
-      },
-      "status": "COMPLETE_WITH_GAPS",
-      "note": "Optional blanks remain saved; complete quote coverage is checked separately from job success."
-    },
-    "phase": "GPT_DISABLED"
+    "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41167578142",
+    "code_branch": "planning/api-improvements-20261029-oul8h6",
+    "next_action": "Follow this exact run through completion, verify saved CSV and deliver it. Do not start another collection.",
+    "automatic_restart": false
   },
   "historical_blocked_notes": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
@@ -1568,13 +1521,13 @@
       "subtests": 55,
       "frozen_files": 8
     },
-    "status": "SOURCE_COMPLETE_GPT_DISABLED",
-    "run_id": "41159085219",
+    "status": "COLLECTION_RUNNING",
+    "run_id": "41167578142",
     "test_started_once": true,
     "reruns": 0,
     "next_test_target": 25,
     "next_test_authorized": false,
-    "request_id": "manual25-20261031T021021Z"
+    "request_id": "manual25-20261031T041108Z"
   },
   "latest_manual_test": {
     "run_id": "41159085219",

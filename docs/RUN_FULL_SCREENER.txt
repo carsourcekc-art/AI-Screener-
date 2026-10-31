@@ -1,3 +1,26 @@
+# Current authorized test and coordinator responsibility
+
+The user authorized one fresh 25 stock test. It is already running as
+41167578142, request manual25-20261031T041108Z. Continue this exact run through
+source completion, saved CSV verification, delivery and brief error review.
+Do not ask the user to say continue or repeat the known run ID. Do not launch
+another collection. GPT research and all schedules remain off.
+
+For future explicit starts, the coordinator owns launch confirmation and
+result delivery within the active session. Connector dispatch is unnecessary:
+use the existing .github/workflows/source-screener-request.yml push route.
+Read scripts/source_screener_request.py before creating a fresh authorized
+request. State preparation and the single new request must be separate commits.
+Check the exact request result and Actions title after submission, allowing
+for GitHub startup delay. A first empty run list is not a terminal blocker.
+Never create another request when dispatch may already have succeeded.
+Once confirmed, provide the actual run URL, then continue to the saved CSV.
+Use the actual selected conversation model; do not invent model controls or
+claim background execution after the active session ends. Saved instructions
+coordinate work; they cannot wake an inactive ChatGPT conversation.
+After completion, review failures and suggest changes. A further test still
+requires a new explicit user start. Keep source receipts and original data.
+
 CURRENT REPAIR STATUS: DO NOT RUN YET
 
 Finishing and CSV delivery repairs are approved; a new test is not authorized.
