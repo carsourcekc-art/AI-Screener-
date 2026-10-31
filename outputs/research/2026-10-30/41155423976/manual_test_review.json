@@ -1,0 +1,43 @@
+{
+  "run_id": "41155423976",
+  "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41155423976",
+  "source_artifact_id": 13025441282,
+  "status": "FAILED_FINISHING_RECOVERED_PARTIAL",
+  "selected_rows": 50,
+  "checkpoint_rows": 49,
+  "recovered_rows": 50,
+  "counts": {
+    "Price": 50,
+    "Volume": 50,
+    "Open": 50,
+    "High": 50,
+    "Low": 50,
+    "Prev Close": 50,
+    "Change": 50,
+    "News Title": 39,
+    "News 2w": 37,
+    "News 3w": 31,
+    "News 4w": 25,
+    "Earnings Date": 47,
+    "EPS Growth This Year": 39,
+    "Revenue Surprise": 37,
+    "LT Debt/Equity": 43,
+    "Daily Digest": 0
+  },
+  "csv": "recovered_screener.csv",
+  "sha256": "16004bc82e3e49dcce22e69ec53d7b890b18dafdb75bccf2789e51989d7eb239",
+  "collection_repeated": false,
+  "new_provider_calls_for_recovery": 0,
+  "gpt_research": false,
+  "errors": [
+    "New issuer check imports collectors from installed screener package; direct GitHub script cannot resolve collectors.",
+    "Partial preservation exports the 49-row checkpoint without merging the 50 selected rows. Strict publisher refuses missing row.",
+    "CSV artifact matches screener.csv only and misses partial_screener.csv."
+  ],
+  "alpaca_accepted": 48,
+  "alpaca_rejected": {
+    "CTY": "INSUFFICIENT_OR_STALE_HISTORY",
+    "PAGP": "VOLUME_CONFLICT"
+  },
+  "next_action": "Wait for user approval. Suggested next batch: remove cross-package import, keep all selected rows in partial recovery, deliver partial CSV too, and test exact GitHub launch environment."
+}

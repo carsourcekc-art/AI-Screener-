@@ -1,0 +1,210 @@
+{
+  "scope": "API supplied; publisher not checked",
+  "providers": {
+    "alpaca": {
+      "status": "observed_pages_only",
+      "requests": 6,
+      "raw_records": 258,
+      "eligible_records": 148,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 0.0,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "200",
+        "X-Ratelimit-Remaining": "199",
+        "X-Ratelimit-Reset": "1793410132"
+      }
+    },
+    "finnhub": {
+      "status": "observed_pages_only",
+      "requests": 45,
+      "raw_records": 693,
+      "eligible_records": 346,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 38.755686124000036,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "15",
+        "X-Ratelimit-Reset": "1793410192"
+      }
+    },
+    "marketaux": {
+      "status": "observed_pages_only",
+      "requests": 7,
+      "raw_records": 18,
+      "eligible_records": 11,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 3.365019446000076,
+      "quota_headers": {
+        "x-ratelimit-limit": "30",
+        "x-ratelimit-remaining": "23"
+      }
+    },
+    "gnews": {
+      "status": "provider_stopped",
+      "requests": 4,
+      "raw_records": 0,
+      "eligible_records": 0,
+      "http_statuses": [
+        200,
+        429
+      ],
+      "rate_limit_wait_seconds": 5.256160355000032,
+      "quota_headers": {},
+      "error_message": "{\"errors\":[\"This request was blocked because you made too many requests on the API in a short period of time.\"]}"
+    },
+    "newsdata": {
+      "status": "observed_pages_only",
+      "requests": 6,
+      "raw_records": 28,
+      "eligible_records": 18,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 146.98067888700007,
+      "quota_headers": {
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "54",
+        "X-RateLimit-Reset": "1793411098",
+        "Retry-After": "749"
+      }
+    },
+    "parallel": {
+      "status": "observed_pages_only",
+      "requests": 30,
+      "raw_records": 300,
+      "eligible_records": 78,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 0.0,
+      "quota_headers": {}
+    },
+    "tavily": {
+      "status": "provider_stopped",
+      "requests": 8,
+      "raw_records": 45,
+      "eligible_records": 1,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 0.0,
+      "quota_headers": {}
+    },
+    "linkup": {
+      "status": "credentials_missing",
+      "requests": 0,
+      "raw_records": 0,
+      "eligible_records": 0,
+      "http_statuses": [],
+      "rate_limit_wait_seconds": 0.0
+    }
+  },
+  "counts": {
+    "raw_records": 1342,
+    "unique_articles": 176,
+    "ticker_matches": 255,
+    "eligible_headline_slots": 116,
+    "pending_candidates": 571
+  }
+}

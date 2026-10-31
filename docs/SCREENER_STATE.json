@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "GitHub repairs saved; one authorized 50 stock source test next; GPT research off",
+  "current_task": "50 stock test failed while finishing. All 50 rows recovered from saved data. Review delivered; wait for approval.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,8 +25,8 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Start exactly one new 50 stock request, provide run link, verify output and suggest next changes; wait for approval",
-  "status": "MANUAL_TEST_READY",
+  "next_command": "Wait for user approval. Suggested next batch: remove cross-package import, keep all selected rows in partial recovery, deliver partial CSV too, and test exact GitHub launch environment.",
+  "status": "WAITING_USER_APPROVAL",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -581,7 +581,20 @@
     "procedure": "docs/FULL_RUN_PROCEDURE.md",
     "source_workflow": ".github/workflows/research-screener.yml",
     "completion_workflow": ".github/workflows/complete-research-run.yml",
-    "active_run": null,
+    "active_run": {
+      "run_id": "41155423976",
+      "target": 50,
+      "status": "FAILED_FINISHING_RECOVERED_PARTIAL",
+      "phase": "WAITING_USER_APPROVAL",
+      "run_active": false,
+      "complete": false,
+      "gpt_research_enabled": false,
+      "source_directory": "outputs/research/2026-10-30/41155423976",
+      "csv": "outputs/research/2026-10-30/41155423976/recovered_screener.csv",
+      "csv_sha256": "16004bc82e3e49dcce22e69ec53d7b890b18dafdb75bccf2789e51989d7eb239",
+      "rows": 50,
+      "next_action": "Wait for user approval. Suggested next batch: remove cross-package import, keep all selected rows in partial recovery, deliver partial CSV too, and test exact GitHub launch environment."
+    },
     "latest_combined_output": {
       "run_id": "39392576802",
       "path": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002",
@@ -644,7 +657,20 @@
     "parallel_procedure": "docs/PARALLEL_RESEARCH_PROCEDURE.md",
     "parallel_system_repair": "docs/diagnostics/PARALLEL_SYSTEM_REPAIR_2026-10-20.json"
   },
-  "active_run": null,
+  "active_run": {
+    "run_id": "41155423976",
+    "target": 50,
+    "status": "FAILED_FINISHING_RECOVERED_PARTIAL",
+    "phase": "WAITING_USER_APPROVAL",
+    "run_active": false,
+    "complete": false,
+    "gpt_research_enabled": false,
+    "source_directory": "outputs/research/2026-10-30/41155423976",
+    "csv": "outputs/research/2026-10-30/41155423976/recovered_screener.csv",
+    "csv_sha256": "16004bc82e3e49dcce22e69ec53d7b890b18dafdb75bccf2789e51989d7eb239",
+    "rows": 50,
+    "next_action": "Wait for user approval. Suggested next batch: remove cross-package import, keep all selected rows in partial recovery, deliver partial CSV too, and test exact GitHub launch environment."
+  },
   "historical_blocked_notes": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
     "Two weekday full runs at the measured 58m54s runtime would use about 2,600 Actions minutes per month before overhead; morning/evening caching and refresh separation need testing before schedules are enabled.",
@@ -1323,7 +1349,7 @@
     "final_csv_published": false,
     "next": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
   },
-  "user_hold": null,
+  "user_hold": "User approval required before the next correction batch or another test",
   "launch_repair": {
     "date": "2026-10-28T04:01:31.705Z",
     "status": "OFFLINE_VERIFIED",
@@ -1475,6 +1501,53 @@
       "focused_tests": 143,
       "subtests": 55,
       "frozen_files": 8
-    }
+    },
+    "status": "WAITING_USER_APPROVAL",
+    "run_id": "41155423976",
+    "test_started_once": true,
+    "reruns": 0
+  },
+  "latest_manual_test": {
+    "run_id": "41155423976",
+    "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41155423976",
+    "source_artifact_id": 13025441282,
+    "status": "FAILED_FINISHING_RECOVERED_PARTIAL",
+    "selected_rows": 50,
+    "checkpoint_rows": 49,
+    "recovered_rows": 50,
+    "counts": {
+      "Price": 50,
+      "Volume": 50,
+      "Open": 50,
+      "High": 50,
+      "Low": 50,
+      "Prev Close": 50,
+      "Change": 50,
+      "News Title": 39,
+      "News 2w": 37,
+      "News 3w": 31,
+      "News 4w": 25,
+      "Earnings Date": 47,
+      "EPS Growth This Year": 39,
+      "Revenue Surprise": 37,
+      "LT Debt/Equity": 43,
+      "Daily Digest": 0
+    },
+    "csv": "recovered_screener.csv",
+    "sha256": "16004bc82e3e49dcce22e69ec53d7b890b18dafdb75bccf2789e51989d7eb239",
+    "collection_repeated": false,
+    "new_provider_calls_for_recovery": 0,
+    "gpt_research": false,
+    "errors": [
+      "New issuer check imports collectors from installed screener package; direct GitHub script cannot resolve collectors.",
+      "Partial preservation exports the 49-row checkpoint without merging the 50 selected rows. Strict publisher refuses missing row.",
+      "CSV artifact matches screener.csv only and misses partial_screener.csv."
+    ],
+    "alpaca_accepted": 48,
+    "alpaca_rejected": {
+      "CTY": "INSUFFICIENT_OR_STALE_HISTORY",
+      "PAGP": "VOLUME_CONFLICT"
+    },
+    "next_action": "Wait for user approval. Suggested next batch: remove cross-package import, keep all selected rows in partial recovery, deliver partial CSV too, and test exact GitHub launch environment."
   }
 }
