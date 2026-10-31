@@ -1,0 +1,39 @@
+{
+  "session": "2026-10-30",
+  "discovered": 25,
+  "technical_rows": 24,
+  "detail_rows": 24,
+  "test_sample_limit": 25,
+  "test_sample_eligible_candidates": 24,
+  "test_sample_selected_candidates": 24,
+  "test_only": true,
+  "test_universe": {
+    "limit": 25,
+    "discovered": 2576,
+    "selected": 25,
+    "selection": "stable SHA-256 ticker sample"
+  },
+  "failed_price_symbols": [
+    "CTY"
+  ],
+  "metadata_deferred_symbols": [],
+  "compact_fallback_policy": "Valid cached fallbacks reused; uncached per-stock SEC/sector/selected duplicate requests deferred; final bulk adapters retained",
+  "price_session": "2026-10-30",
+  "news_insider_cutoff_utc": "2026-10-31T02:15:00.362121+00:00",
+  "collected_utc": "2026-10-31T02:21:52.276708+00:00",
+  "research_mode": true,
+  "yahoo_request_report": {
+    "requests": 57,
+    "optional_requests": 0,
+    "rate_limit_responses": 0,
+    "optional_stops": 0,
+    "optional_request_limit": 1000,
+    "maximum_inflight_observed": 1,
+    "minimum_start_spacing_seconds": 1.0000790090000464,
+    "http_status_counts": {
+      "200": 57
+    },
+    "spacing_seconds": 1,
+    "cooldown_seconds": 60
+  }
+}

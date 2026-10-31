@@ -1,0 +1,176 @@
+{
+  "scope": "API supplied; publisher not checked",
+  "providers": {
+    "alpaca": {
+      "status": "observed_pages_only",
+      "requests": 4,
+      "raw_records": 176,
+      "eligible_records": 90,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 0.0,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "200",
+        "X-Ratelimit-Remaining": "199",
+        "X-Ratelimit-Reset": "1793412953"
+      }
+    },
+    "finnhub": {
+      "status": "observed_pages_only",
+      "requests": 21,
+      "raw_records": 430,
+      "eligible_records": 194,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 18.692866,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "39",
+        "X-Ratelimit-Reset": "1793413013"
+      }
+    },
+    "marketaux": {
+      "status": "observed_pages_only",
+      "requests": 3,
+      "raw_records": 9,
+      "eligible_records": 4,
+      "http_statuses": [
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 1.2899244509999903,
+      "quota_headers": {
+        "x-ratelimit-limit": "30",
+        "x-ratelimit-remaining": "27"
+      }
+    },
+    "gnews": {
+      "status": "observed_pages_only",
+      "requests": 14,
+      "raw_records": 26,
+      "eligible_records": 15,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 9.051393255000079,
+      "quota_headers": {}
+    },
+    "newsdata": {
+      "status": "observed_pages_only",
+      "requests": 2,
+      "raw_records": 9,
+      "eligible_records": 9,
+      "http_statuses": [
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 29.350613312000007,
+      "quota_headers": {
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "58",
+        "X-RateLimit-Reset": "1793413896",
+        "Retry-After": "869"
+      }
+    },
+    "parallel": {
+      "status": "observed_pages_only",
+      "requests": 13,
+      "raw_records": 130,
+      "eligible_records": 32,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 0.0,
+      "quota_headers": {}
+    },
+    "tavily": {
+      "status": "observed_pages_only",
+      "requests": 13,
+      "raw_records": 104,
+      "eligible_records": 0,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 0.0,
+      "quota_headers": {}
+    },
+    "linkup": {
+      "status": "credentials_missing",
+      "requests": 0,
+      "raw_records": 0,
+      "eligible_records": 0,
+      "http_statuses": [],
+      "rate_limit_wait_seconds": 0.0
+    }
+  },
+  "counts": {
+    "raw_records": 884,
+    "unique_articles": 118,
+    "ticker_matches": 150,
+    "eligible_headline_slots": 68,
+    "pending_candidates": 382
+  }
+}
