@@ -1,3 +1,19 @@
+# Current Gemini digest correction and test authorization
+
+The user requested per-field counts for completed run 41170347817, correction
+of Gemini Daily Digest, then ONE new 25 ticker test. The user explicitly said
+DO NOT MONITOR IT; they will confirm when done. Launch confirmation and giving
+the actual run URL are allowed. After confirming launch, stop checking status,
+logs and completion until the user reports completion or asks for a check.
+This overrides earlier coordinator monitoring/completion instructions.
+Keep GPT research off and all schedules off.
+
+Gemini must write Daily Digest for every ticker with usable dated news.
+Source summaries are inputs only. Never bypass Gemini because an API summary
+exists; never substitute API summaries or headline roundups into Daily Digest
+when Gemini fails. Keep failure/omission reasons visible and preserve news.
+Retain completed Gemini digests on replay; request budgets remain in force.
+
 # Current authorized test and coordinator responsibility
 
 The user authorized one fresh 25 stock test. It is already running as

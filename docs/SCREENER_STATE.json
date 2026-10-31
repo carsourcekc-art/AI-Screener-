@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Deliver the saved CSV and report any partial data or failed stages",
+  "current_task": "Gemini writes Daily Digest; launch one authorized 25 ticker test and stop monitoring after run link confirmation.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,7 +25,7 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Deliver the saved CSV and report any partial data or failed stages",
+  "next_command": "Gemini writes Daily Digest; launch one authorized 25 ticker test and stop monitoring after run link confirmation.",
   "status": "GPT_DISABLED",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -263,8 +263,8 @@
     "finviz_subscription_dependency": "excluded; purpose is cancellation",
     "old_finviz_filters": "Historical file-size constraints; not mandatory exact new universe rules",
     "research_horizons": {
-      "short_term": "1\u20137 days",
-      "long_term": "3\u201312 months"
+      "short_term": "1–7 days",
+      "long_term": "3–12 months"
     },
     "universe_focus": "micro/small/some mid caps, including momentum, rebound and longer-term possibilities",
     "automatic_source_tests": "Real GitHub trials completed: Yahoo selected; TradingView scanner returned 500, Nasdaq directories worked, FMP key absent. See decisions/review.",
@@ -1068,7 +1068,7 @@
       "daily_schedule": "off",
       "research_worker_model": "gpt-6-luna low",
       "last_observed_utc": "2026-10-26T09:19:20.559Z",
-      "next_action": "Resolve batch-05\u2019s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV.",
+      "next_action": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV.",
       "source_checks": {
         "passed": 949,
         "skipped": 1,
@@ -1122,7 +1122,7 @@
           "AFYA",
           "AUNA"
         ],
-        "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20\u201339"
+        "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20–39"
       },
       "repair": {
         "source_receipt_ownership": "Sol diagnosed; latest merge passed without weakening validation",
@@ -1150,7 +1150,7 @@
         },
         "complete": false,
         "final_csv_published": false,
-        "next": "Resolve batch-05\u2019s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
+        "next": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
       },
       "final_csv_published": false,
       "run_active": false,
@@ -1171,7 +1171,7 @@
         "daily_schedule": "off",
         "research_worker_model": "gpt-6-luna low",
         "last_observed_utc": "2026-10-26T09:19:20.559Z",
-        "next_action": "Resolve batch-05\u2019s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV.",
+        "next_action": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV.",
         "source_checks": {
           "passed": 949,
           "skipped": 1,
@@ -1225,7 +1225,7 @@
             "AFYA",
             "AUNA"
           ],
-          "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20\u201339"
+          "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20–39"
         },
         "repair": {
           "source_receipt_ownership": "Sol diagnosed; latest merge passed without weakening validation",
@@ -1253,7 +1253,7 @@
           },
           "complete": false,
           "final_csv_published": false,
-          "next": "Resolve batch-05\u2019s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
+          "next": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
         },
         "final_csv_published": false
       },
@@ -1328,7 +1328,7 @@
             "AFYA",
             "AUNA"
           ],
-          "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20\u201339"
+          "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20–39"
         },
         "repair": {
           "source_receipt_ownership": "Sol diagnosed; latest merge passed without weakening validation",
@@ -1413,7 +1413,7 @@
     },
     "complete": false,
     "final_csv_published": false,
-    "next": "Resolve batch-05\u2019s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
+    "next": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
   },
   "user_hold": null,
   "launch_repair": {
@@ -1573,8 +1573,9 @@
     "test_started_once": true,
     "reruns": 0,
     "next_test_target": 25,
-    "next_test_authorized": false,
-    "request_id": "manual25-20261031T041108Z"
+    "next_test_authorized": true,
+    "request_id": "manual25-20261031T041108Z",
+    "monitoring": false
   },
   "latest_manual_test": {
     "run_id": "41159085219",
@@ -1691,5 +1692,19 @@
       "only_unvisited_rows": true
     },
     "live_validation": "NOT_RUN"
+  },
+  "digest_repair": {
+    "policy": "Gemini writes every new digest from dated source news; API summaries are evidence only",
+    "api_summary_bypass_removed": true,
+    "headline_fallback_removed": true,
+    "non_gemini_existing_digests_cleared": true,
+    "cleared_digests_not_restored_by_merge": true,
+    "local_checks": "58 passed before final merge correction; 43 passed after",
+    "previous50": "41170347817",
+    "previous50_gemini": {
+      "source_summaries": 39,
+      "server_errors_503": 2
+    },
+    "monitoring": "User explicitly says do not monitor the new test"
   }
 }

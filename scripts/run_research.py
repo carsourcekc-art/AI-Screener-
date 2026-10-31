@@ -242,7 +242,16 @@ def main():
         health["extras_error"] = type(exc).__name__
     if extras_output.exists():
         from screener.research import merge_useful
-        retained = merge_useful(retained, pd.read_csv(extras_output, low_memory=False))
+        enhanced = pd.read_csv(extras_output, low_memory=False)
+        retained = merge_useful(retained, enhanced)
+        if runtime["gemini_enabled"] and "Ticker" in enhanced:
+            # Intentional cleared API/fallback digests must not be restored by
+            # the lossless merge when Gemini has no usable replacement.
+            digests = enhanced.set_index("Ticker")
+            matched = retained["Ticker"].isin(digests.index)
+            for column in ("Daily Digest", "Daily Digest Method", "Daily Digest Provider", "Daily Digest AI Status"):
+                if column in digests:
+                    retained.loc[matched, column] = retained.loc[matched, "Ticker"].map(digests[column])
     # Every stage uses the same saved cutoff. An extras/checkpoint merge must
     # not restore an old headline to the primary recent-news field.
     retained = rebucket_news_frame(retained, cutoff)

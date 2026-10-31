@@ -165,8 +165,13 @@ def _gemini_digest_batch(
         "headlines and source-supplied summaries/descriptions provided. Use a supplied summary "
         "when useful. You have no article text beyond that supplied summary: do not imply "
         "you read linked articles, add outside facts, forecasts, sentiment, or investment "
-        "advice. Keep the evidence ID for each supported statement in brackets, such as "
-        "[XYZ-1]. Return JSON with a top-level digests array; each entry has string fields "
+        "advice. Keep the evidence ID for each supported statement in brackets, such as [XYZ-1]. "
+        "Prioritize concrete company developments: earnings, guidance, financing, contracts, "
+        "products, clinical results, regulation and management changes. Ignore generic stock "
+        "price commentary, technical ratings and routine institutional holdings articles when "
+        "they add no material company development. If none of the supplied items is useful, "
+        "omit that ticker rather than inventing a catalyst. "
+        "Return JSON with a top-level digests array; each entry has string fields "
         "ticker and digest. Omit a ticker if its headlines do not support a useful summary.\n\n"
         f"Headline evidence JSON:\n{data}"
     )
@@ -350,8 +355,8 @@ def enrich_news_frame(
 ) -> pd.DataFrame:
     """Summarize current dated collector headlines without fetching another news feed.
 
-    Existing headline fields and digests are preserved. Gemini receives bounded
-    batches containing only headlines, their collector dates, source method, and URLs.
+    Gemini writes every new digest. Source summaries are evidence, never the
+    finished digest. Non-Gemini digests are cleared before processing.
     """
     out = frame.copy()
     columns = [
@@ -370,6 +375,9 @@ def enrich_news_frame(
         return out
 
     now = now or datetime.now(timezone.utc)
+    # A saved API summary or headline fallback must not bypass Gemini.
+    approved_existing = out["Daily Digest Provider"].eq("gemini") & out["Daily Digest Method"].eq("gemini_headline_digest")
+    out.loc[~approved_existing, ["Daily Digest", "Daily Digest Method", "Daily Digest Provider"]] = ""
     original_digest_by_index = {
         index: not _blank(row.get("Daily Digest"))
         for index, row in out.iterrows()
@@ -391,14 +399,6 @@ def enrich_news_frame(
     digests: dict[str, str] = {}
     methods: dict[str, str] = {}
     providers: dict[str, str] = {}
-    for symbol, articles in records_by_ticker.items():
-        summaries = [item for item in articles if len(item.get("source_summary", "")) >= 40]
-        if summaries:
-            digest = "Source summary: " + " ".join(
-                item["source_summary"].rstrip(" .") + f" [{item['evidence_id']}]"
-                for item in summaries[:2])
-            digests[symbol] = digest[:MAX_DIGEST_CHARS]
-            methods[symbol], providers[symbol] = "source_summary", "news_api"
     ai_status_by_ticker: dict[str, str] = {}
     ai_status = "GEMINI_API_KEY_MISSING" if not gemini_key else "NO_QUALIFYING_NEWS"
     gemini_records = {symbol: articles for symbol, articles in records_by_ticker.items()
@@ -459,15 +459,8 @@ def enrich_news_frame(
             out.at[index, "Daily Digest"] = digests[symbol]
             out.at[index, "Daily Digest Method"] = methods.get(symbol, "")
             out.at[index, "Daily Digest Provider"] = providers.get(symbol, "")
-        elif _blank(row.get("Daily Digest")) and records:
-            roundup = "Headline roundup: " + "; ".join(
-                item["title"].rstrip(" .") + f" [{item['evidence_id']}]" for item in records[:2])
-            out.at[index, "Daily Digest"] = roundup[:MAX_DIGEST_CHARS]
-            out.at[index, "Daily Digest Method"] = "headline_roundup_fallback"
-            out.at[index, "Daily Digest Provider"] = "source_headlines"
         out.at[index, "Daily Digest AI Status"] = (
             "EXISTING_DIGEST" if original_digest_by_index.get(index, False)
-            else "SOURCE_SUMMARY" if symbol in digests and methods.get(symbol) == "source_summary"
             else "OK" if symbol in digests and methods.get(symbol) == "gemini_headline_digest"
             else ai_status_by_ticker.get(symbol, ai_status) if records
             else str(out.at[index, "News Status"])
