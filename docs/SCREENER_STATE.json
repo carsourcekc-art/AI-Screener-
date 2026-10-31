@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Finishing and download issues corrected and checked offline; support for 25 stocks added. Do not run yet.",
+  "current_task": "Start one authorized fresh 25 stock test using the existing request launcher.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,8 +25,8 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Wait for an explicit user request before starting a 25 stock test. Keep GPT research and schedules off.",
-  "status": "REPAIRS_VERIFIED_NO_RUN",
+  "next_command": "Inspect the exact request result and source run; do not create another collection.",
+  "status": "SOURCE_LAUNCH_PENDING",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -582,18 +582,16 @@
     "source_workflow": ".github/workflows/research-screener.yml",
     "completion_workflow": ".github/workflows/complete-research-run.yml",
     "active_run": {
-      "run_id": "41155423976",
-      "target": 50,
-      "status": "FAILED_FINISHING_RECOVERED_PARTIAL",
-      "phase": "WAITING_USER_APPROVAL",
+      "request_id": "manual25-20261031T021021Z",
+      "target": 25,
+      "status": "SOURCE_LAUNCH_PENDING",
+      "gpt_research_enabled": false,
+      "gemini_enabled": true,
       "run_active": false,
       "complete": false,
-      "gpt_research_enabled": false,
-      "source_directory": "outputs/research/2026-10-30/41155423976",
-      "csv": "outputs/research/2026-10-30/41155423976/recovered_screener.csv",
-      "csv_sha256": "16004bc82e3e49dcce22e69ec53d7b890b18dafdb75bccf2789e51989d7eb239",
-      "rows": 50,
-      "next_action": "Wait for user approval. Suggested next batch: remove cross-package import, keep all selected rows in partial recovery, deliver partial CSV too, and test exact GitHub launch environment."
+      "authorization": "User said Go ahead with test, followed by Fix the problem",
+      "automatic_restart": false,
+      "automatic_resume": false
     },
     "latest_combined_output": {
       "run_id": "39392576802",
@@ -658,18 +656,16 @@
     "parallel_system_repair": "docs/diagnostics/PARALLEL_SYSTEM_REPAIR_2026-10-20.json"
   },
   "active_run": {
-    "run_id": "41155423976",
-    "target": 50,
-    "status": "FAILED_FINISHING_RECOVERED_PARTIAL",
-    "phase": "WAITING_USER_APPROVAL",
+    "request_id": "manual25-20261031T021021Z",
+    "target": 25,
+    "status": "SOURCE_LAUNCH_PENDING",
+    "gpt_research_enabled": false,
+    "gemini_enabled": true,
     "run_active": false,
     "complete": false,
-    "gpt_research_enabled": false,
-    "source_directory": "outputs/research/2026-10-30/41155423976",
-    "csv": "outputs/research/2026-10-30/41155423976/recovered_screener.csv",
-    "csv_sha256": "16004bc82e3e49dcce22e69ec53d7b890b18dafdb75bccf2789e51989d7eb239",
-    "rows": 50,
-    "next_action": "Wait for user approval. Suggested next batch: remove cross-package import, keep all selected rows in partial recovery, deliver partial CSV too, and test exact GitHub launch environment."
+    "authorization": "User said Go ahead with test, followed by Fix the problem",
+    "automatic_restart": false,
+    "automatic_resume": false
   },
   "historical_blocked_notes": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
@@ -1322,6 +1318,22 @@
       ],
       "phase": "GPT_RESEARCH_BLOCKED",
       "suspended_reason": "User chose a separate manual 50 stock GitHub reliability test; preserve this unfinished research without resuming."
+    },
+    {
+      "run_id": "41155423976",
+      "target": 50,
+      "status": "FAILED_FINISHING_RECOVERED_PARTIAL",
+      "phase": "WAITING_USER_APPROVAL",
+      "run_active": false,
+      "complete": false,
+      "gpt_research_enabled": false,
+      "source_directory": "outputs/research/2026-10-30/41155423976",
+      "csv": "outputs/research/2026-10-30/41155423976/recovered_screener.csv",
+      "csv_sha256": "16004bc82e3e49dcce22e69ec53d7b890b18dafdb75bccf2789e51989d7eb239",
+      "rows": 50,
+      "next_action": "Wait for user approval. Suggested next batch: remove cross-package import, keep all selected rows in partial recovery, deliver partial CSV too, and test exact GitHub launch environment.",
+      "suspended_reason": "Preserved failed 50 stock test. User explicitly authorized a fresh 25 stock test.",
+      "suspended_utc": "2026-10-31T02:10:21.580Z"
     }
   ],
   "run_selection_policy": {
@@ -1349,7 +1361,7 @@
     "final_csv_published": false,
     "next": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
   },
-  "user_hold": "User said: Fix the issues but do not run yet.",
+  "user_hold": null,
   "launch_repair": {
     "date": "2026-10-28T04:01:31.705Z",
     "status": "OFFLINE_VERIFIED",
@@ -1381,7 +1393,7 @@
     "automatic_runs_enabled": false,
     "source_workflow": ".github/workflows/research-screener.yml",
     "source_workflow_name": "New Screener",
-    "live_run_authorized": false,
+    "live_run_authorized": true,
     "live_validation": "NOT_RUN",
     "backup_verification": "IDENTICAL_TO_MAIN_AT_SETUP",
     "offline_validation": {
@@ -1492,7 +1504,7 @@
     "collection_repeated": false
   },
   "manual_test_cycle": {
-    "target": 50,
+    "target": 25,
     "gpt_research": false,
     "automatic_schedules": false,
     "authorization": "User asked to correct the next batch, run one test of 50, inspect errors and suggest changes, then wait for approval.",
@@ -1502,12 +1514,13 @@
       "subtests": 55,
       "frozen_files": 8
     },
-    "status": "REPAIRS_VERIFIED_NO_RUN",
+    "status": "SOURCE_LAUNCH_PENDING",
     "run_id": "41155423976",
     "test_started_once": true,
     "reruns": 0,
     "next_test_target": 25,
-    "next_test_authorized": false
+    "next_test_authorized": true,
+    "request_id": "manual25-20261031T021021Z"
   },
   "latest_manual_test": {
     "run_id": "41155423976",
@@ -1575,5 +1588,13 @@
     "gemini_requests": 0,
     "workflow_dispatches": 0,
     "live_validation": "NOT_RUN_BY_USER_REQUEST"
+  },
+  "launch_method": {
+    "route": "existing source request push launcher",
+    "request_id": "manual25-20261031T021021Z",
+    "approved_utc": "2026-10-31T02:10:21.580Z",
+    "gpt_research": false,
+    "schedules": "off",
+    "actual_coordinator_model": "gpt-6.1-sol"
   }
 }
