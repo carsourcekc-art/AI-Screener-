@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Gemini writes Daily Digest; launch one authorized 25 ticker test and stop monitoring after run link confirmation.",
+  "current_task": "Deliver the saved CSV and report any partial data or failed stages",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,7 +25,7 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Gemini writes Daily Digest; launch one authorized 25 ticker test and stop monitoring after run link confirmation.",
+  "next_command": "Deliver the saved CSV and report any partial data or failed stages",
   "status": "GPT_DISABLED",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -263,8 +263,8 @@
     "finviz_subscription_dependency": "excluded; purpose is cancellation",
     "old_finviz_filters": "Historical file-size constraints; not mandatory exact new universe rules",
     "research_horizons": {
-      "short_term": "1–7 days",
-      "long_term": "3–12 months"
+      "short_term": "1\u20137 days",
+      "long_term": "3\u201312 months"
     },
     "universe_focus": "micro/small/some mid caps, including momentum, rebound and longer-term possibilities",
     "automatic_source_tests": "Real GitHub trials completed: Yahoo selected; TradingView scanner returned 500, Nasdaq directories worked, FMP key absent. See decisions/review.",
@@ -582,38 +582,38 @@
     "source_workflow": ".github/workflows/research-screener.yml",
     "completion_workflow": ".github/workflows/complete-research-run.yml",
     "active_run": {
-      "run_id": "41170347817",
+      "run_id": "41175802767",
       "code_branch": "planning/api-improvements-20261029-oul8h6",
       "status": "GPT_DISABLED",
-      "source_commit": "4c373d25f3778d3175225b7cbb2376c5c86458cf",
-      "source_directory": "outputs/research/2026-10-30/41170347817",
-      "csv": "outputs/research/2026-10-30/41170347817/screener.csv",
-      "csv_sha256": "b449371d5dfb868fec8da074db95c1d8fd562c5f87f6c51e6b24c8d544aa153d",
-      "rows": 50,
+      "source_commit": "40ebc6a3706f6b2c3f4888dd97341471207f6304",
+      "source_directory": "outputs/research/2026-10-30/41175802767",
+      "csv": "outputs/research/2026-10-30/41175802767/screener.csv",
+      "csv_sha256": "ce252a40c814ff8ececa23b9a6bfbcf26e19c8fff2381180f4f84d160b8dc309",
+      "rows": 25,
       "source_readback_verified": true,
       "gpt_research_enabled": false,
       "queue": null,
-      "queued_tickers": 32,
-      "queued_fields": 94,
+      "queued_tickers": 14,
+      "queued_fields": 32,
       "cutoff": "2026-10-30T23:59:59-04:00",
       "complete": true,
       "next_action": "Deliver the saved CSV and report any partial data or failed stages",
       "automatic_chatgpt_execution": false,
-      "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41170347817",
-      "csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/4c373d25f3778d3175225b7cbb2376c5c86458cf/outputs/research/2026-10-30/41170347817/screener.csv",
-      "csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/4c373d25f3778d3175225b7cbb2376c5c86458cf/outputs/research/2026-10-30/41170347817/screener.csv",
+      "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41175802767",
+      "csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/40ebc6a3706f6b2c3f4888dd97341471207f6304/outputs/research/2026-10-30/41175802767/screener.csv",
+      "csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/40ebc6a3706f6b2c3f4888dd97341471207f6304/outputs/research/2026-10-30/41175802767/screener.csv",
       "source_quality": {
-        "run_id": "41170347817",
-        "rows": 50,
-        "selected_rows": 50,
+        "run_id": "41175802767",
+        "rows": 25,
+        "selected_rows": 25,
         "quote_field_counts": {
-          "Price": 50,
-          "Volume": 50,
-          "Open": 50,
-          "High": 50,
-          "Low": 50,
-          "Prev Close": 50,
-          "Change": 50
+          "Price": 25,
+          "Volume": 25,
+          "Open": 25,
+          "High": 25,
+          "Low": 25,
+          "Prev Close": 25,
+          "Change": 25
         },
         "status": "COMPLETE_WITH_GAPS",
         "note": "Optional blanks remain saved; complete quote coverage is checked separately from job success."
@@ -683,38 +683,38 @@
     "parallel_system_repair": "docs/diagnostics/PARALLEL_SYSTEM_REPAIR_2026-10-20.json"
   },
   "active_run": {
-    "run_id": "41170347817",
+    "run_id": "41175802767",
     "code_branch": "planning/api-improvements-20261029-oul8h6",
     "status": "GPT_DISABLED",
-    "source_commit": "4c373d25f3778d3175225b7cbb2376c5c86458cf",
-    "source_directory": "outputs/research/2026-10-30/41170347817",
-    "csv": "outputs/research/2026-10-30/41170347817/screener.csv",
-    "csv_sha256": "b449371d5dfb868fec8da074db95c1d8fd562c5f87f6c51e6b24c8d544aa153d",
-    "rows": 50,
+    "source_commit": "40ebc6a3706f6b2c3f4888dd97341471207f6304",
+    "source_directory": "outputs/research/2026-10-30/41175802767",
+    "csv": "outputs/research/2026-10-30/41175802767/screener.csv",
+    "csv_sha256": "ce252a40c814ff8ececa23b9a6bfbcf26e19c8fff2381180f4f84d160b8dc309",
+    "rows": 25,
     "source_readback_verified": true,
     "gpt_research_enabled": false,
     "queue": null,
-    "queued_tickers": 32,
-    "queued_fields": 94,
+    "queued_tickers": 14,
+    "queued_fields": 32,
     "cutoff": "2026-10-30T23:59:59-04:00",
     "complete": true,
     "next_action": "Deliver the saved CSV and report any partial data or failed stages",
     "automatic_chatgpt_execution": false,
-    "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41170347817",
-    "csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/4c373d25f3778d3175225b7cbb2376c5c86458cf/outputs/research/2026-10-30/41170347817/screener.csv",
-    "csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/4c373d25f3778d3175225b7cbb2376c5c86458cf/outputs/research/2026-10-30/41170347817/screener.csv",
+    "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41175802767",
+    "csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/40ebc6a3706f6b2c3f4888dd97341471207f6304/outputs/research/2026-10-30/41175802767/screener.csv",
+    "csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/40ebc6a3706f6b2c3f4888dd97341471207f6304/outputs/research/2026-10-30/41175802767/screener.csv",
     "source_quality": {
-      "run_id": "41170347817",
-      "rows": 50,
-      "selected_rows": 50,
+      "run_id": "41175802767",
+      "rows": 25,
+      "selected_rows": 25,
       "quote_field_counts": {
-        "Price": 50,
-        "Volume": 50,
-        "Open": 50,
-        "High": 50,
-        "Low": 50,
-        "Prev Close": 50,
-        "Change": 50
+        "Price": 25,
+        "Volume": 25,
+        "Open": 25,
+        "High": 25,
+        "Low": 25,
+        "Prev Close": 25,
+        "Change": 25
       },
       "status": "COMPLETE_WITH_GAPS",
       "note": "Optional blanks remain saved; complete quote coverage is checked separately from job success."
@@ -1068,7 +1068,7 @@
       "daily_schedule": "off",
       "research_worker_model": "gpt-6-luna low",
       "last_observed_utc": "2026-10-26T09:19:20.559Z",
-      "next_action": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV.",
+      "next_action": "Resolve batch-05\u2019s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV.",
       "source_checks": {
         "passed": 949,
         "skipped": 1,
@@ -1122,7 +1122,7 @@
           "AFYA",
           "AUNA"
         ],
-        "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20–39"
+        "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20\u201339"
       },
       "repair": {
         "source_receipt_ownership": "Sol diagnosed; latest merge passed without weakening validation",
@@ -1150,7 +1150,7 @@
         },
         "complete": false,
         "final_csv_published": false,
-        "next": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
+        "next": "Resolve batch-05\u2019s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
       },
       "final_csv_published": false,
       "run_active": false,
@@ -1171,7 +1171,7 @@
         "daily_schedule": "off",
         "research_worker_model": "gpt-6-luna low",
         "last_observed_utc": "2026-10-26T09:19:20.559Z",
-        "next_action": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV.",
+        "next_action": "Resolve batch-05\u2019s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV.",
         "source_checks": {
           "passed": 949,
           "skipped": 1,
@@ -1225,7 +1225,7 @@
             "AFYA",
             "AUNA"
           ],
-          "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20–39"
+          "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20\u201339"
         },
         "repair": {
           "source_receipt_ownership": "Sol diagnosed; latest merge passed without weakening validation",
@@ -1253,7 +1253,7 @@
           },
           "complete": false,
           "final_csv_published": false,
-          "next": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
+          "next": "Resolve batch-05\u2019s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
         },
         "final_csv_published": false
       },
@@ -1328,7 +1328,7 @@
             "AFYA",
             "AUNA"
           ],
-          "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20–39"
+          "review_in_progress": "Independent remaining15-company audit; original owner continuing separate rows20\u201339"
         },
         "repair": {
           "source_receipt_ownership": "Sol diagnosed; latest merge passed without weakening validation",
@@ -1413,7 +1413,7 @@
     },
     "complete": false,
     "final_csv_published": false,
-    "next": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
+    "next": "Resolve batch-05\u2019s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
   },
   "user_hold": null,
   "launch_repair": {
