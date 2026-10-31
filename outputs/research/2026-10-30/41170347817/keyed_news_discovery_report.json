@@ -1,0 +1,229 @@
+{
+  "scope": "API supplied; publisher not checked",
+  "providers": {
+    "alpaca": {
+      "status": "observed_pages_only",
+      "requests": 6,
+      "raw_records": 266,
+      "eligible_records": 156,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 0.0,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "200",
+        "X-Ratelimit-Remaining": "199",
+        "X-Ratelimit-Reset": "1793422472"
+      }
+    },
+    "finnhub": {
+      "status": "observed_pages_only",
+      "requests": 44,
+      "raw_records": 697,
+      "eligible_records": 349,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 37.786288,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "16",
+        "X-Ratelimit-Reset": "1793422533"
+      }
+    },
+    "marketaux": {
+      "status": "observed_pages_only",
+      "requests": 7,
+      "raw_records": 18,
+      "eligible_records": 11,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 3.563743290000076,
+      "quota_headers": {
+        "x-ratelimit-limit": "30",
+        "x-ratelimit-remaining": "23"
+      }
+    },
+    "gnews": {
+      "status": "provider_stopped",
+      "requests": 4,
+      "raw_records": 0,
+      "eligible_records": 0,
+      "http_statuses": [
+        200,
+        429
+      ],
+      "rate_limit_wait_seconds": 5.480565702000004,
+      "quota_headers": {},
+      "error_message": "{\"errors\":[\"This request was blocked because you made too many requests on the API in a short period of time.\"]}"
+    },
+    "newsdata": {
+      "status": "observed_pages_only",
+      "requests": 5,
+      "raw_records": 28,
+      "eligible_records": 18,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 118.13401019600002,
+      "quota_headers": {
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "55",
+        "X-RateLimit-Reset": "1793423438",
+        "Retry-After": "779"
+      }
+    },
+    "parallel": {
+      "status": "observed_pages_only",
+      "requests": 29,
+      "raw_records": 290,
+      "eligible_records": 81,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 0.0,
+      "quota_headers": {}
+    },
+    "tavily": {
+      "status": "observed_pages_only",
+      "requests": 29,
+      "raw_records": 230,
+      "eligible_records": 3,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "rate_limit_wait_seconds": 0.0,
+      "quota_headers": {}
+    },
+    "linkup": {
+      "status": "credentials_missing",
+      "requests": 0,
+      "raw_records": 0,
+      "eligible_records": 0,
+      "http_statuses": [],
+      "rate_limit_wait_seconds": 0.0
+    }
+  },
+  "counts": {
+    "raw_records": 1529,
+    "unique_articles": 183,
+    "ticker_matches": 267,
+    "eligible_headline_slots": 120,
+    "pending_candidates": 569
+  }
+}
