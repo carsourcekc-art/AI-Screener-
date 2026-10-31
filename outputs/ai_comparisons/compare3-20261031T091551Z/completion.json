@@ -1,0 +1,52 @@
+{
+  "complete": true,
+  "finished_utc": "2026-10-31T09:28:43.548298+00:00",
+  "source_recollected": false,
+  "provider_summaries": [
+    {
+      "provider": "nvidia",
+      "model": "meta/llama-3.3-70b-instruct",
+      "eligible_tickers": 22,
+      "digests_with_valid_format_and_refs": 0,
+      "status_counts": {
+        "HTTP_410": 22
+      },
+      "requests": 5,
+      "http_successes": 0,
+      "seconds": 8.09,
+      "search_company_assignments": 0,
+      "quality_note": "Reference and format validation is automatic. Factual support and usefulness require review; omitted news is not automatically an error."
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "eligible_tickers": 22,
+      "digests_with_valid_format_and_refs": 7,
+      "status_counts": {
+        "INVALID_DIGEST": 12,
+        "OMITTED_BY_MODEL": 3,
+        "VALID_FORMAT_AND_REFERENCES": 7
+      },
+      "requests": 5,
+      "http_successes": 5,
+      "seconds": 28.69,
+      "search_company_assignments": 0,
+      "quality_note": "Reference and format validation is automatic. Factual support and usefulness require review; omitted news is not automatically an error."
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "eligible_tickers": 22,
+      "digests_with_valid_format_and_refs": 15,
+      "status_counts": {
+        "OMITTED_BY_MODEL": 7,
+        "VALID_FORMAT_AND_REFERENCES": 15
+      },
+      "requests": 13,
+      "http_successes": 6,
+      "seconds": 563.73,
+      "search_company_assignments": 14,
+      "quality_note": "Reference and format validation is automatic. Factual support and usefulness require review; omitted news is not automatically an error."
+    }
+  ]
+}
