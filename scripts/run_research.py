@@ -22,7 +22,7 @@ from screener_branch import target_branch
 from screener.calendar import latest_completed_session
 from screener.collection_supervisor import run_supervised
 from screener.compact import atomic_json, coverage, deterministic_candidate_sample, export_frame, immutable_csv
-from screener.research import add_vwap_fields, atomic_frame, discovery_values, retain_research_rows
+from screener.research import add_trade_count_fields, add_vwap_fields, atomic_frame, discovery_values, retain_research_rows
 from screener.research_runtime import runtime_settings
 from screener.market_report import field_guide, render_market_report
 from screener.full_run import prepare as prepare_full_run
@@ -220,6 +220,9 @@ def main():
     retained = add_vwap_fields(
         retained, output / "source_current_bars.json.gz",
         accepted_vwap_tickers, session,
+    )
+    retained = add_trade_count_fields(
+        retained, output / "source_current_bars.json.gz", accepted_vwap_tickers, session,
     )
     # Optional web, market and Gemini work runs under its own watchdog. Every
     # completed phase saves a working copy; old immutable runs are never edited.

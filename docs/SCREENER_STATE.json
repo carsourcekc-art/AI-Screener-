@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "25 stock source results verified and saved; wait for approval before any new test.",
+  "current_task": "Saved source gap fixes verified offline; waiting for user approval before any new test.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,7 +25,7 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "25 stock source results verified and saved; wait for approval before any new test.",
+  "next_command": "Deliver repaired CSV with 23 saved Alpaca trade counts. Wait for a manual start to test source news catch-up live.",
   "status": "GPT_DISABLED",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -1586,7 +1586,8 @@
     "gpt_research": false,
     "workflow_conclusion": "failure",
     "recovery": "Source CSV already committed; completion record repaired without collection",
-    "next_action": "Deliver CSV; wait for user approval before a new test"
+    "next_action": "Deliver CSV; wait for user approval before a new test",
+    "repaired_csv": "outputs/research/2026-10-30/41159085219/repairs/trade_counts_recovered.csv"
   },
   "finishing_repair": {
     "failed_run_id": "41155423976",
@@ -1629,5 +1630,66 @@
     "csv_readback_verified": true,
     "collection_repeated": false,
     "workflow_restarted": false
+  },
+  "field_gap_repair": {
+    "run_id": "41159085219",
+    "original_csv_sha256": "58929c31ce48695fdeee8755c73b8de1c7f05fbfe1d1e59a7ef02bcb683f51d6",
+    "trade_counts_before": 0,
+    "trade_counts_after": 23,
+    "trade_count_tickers": [
+      "ABG",
+      "ACRS",
+      "AMC",
+      "BOW",
+      "BUSE",
+      "CMP",
+      "FTRE",
+      "HLF",
+      "HTB",
+      "JAKK",
+      "LGN",
+      "LOB",
+      "LUNR",
+      "MCHB",
+      "QMCO",
+      "SB",
+      "SHLS",
+      "SITC",
+      "TREX",
+      "UCTT",
+      "UGP",
+      "ULCC",
+      "ZTR"
+    ],
+    "held_back": {
+      "CTY": "INSUFFICIENT_OR_STALE_HISTORY",
+      "PAGP": "VOLUME_CONFLICT"
+    },
+    "news_missing_current": [
+      "CMP",
+      "CTY",
+      "PAGP",
+      "ZTR"
+    ],
+    "news_review": {
+      "CTY": "News stage never visited this retained discovery row; new bounded catch-up handles this case",
+      "CMP/PAGP/ZTR": "No eligible current headline found in visited sources; source failures mean absence of news is not established",
+      "public_http_errors": 61,
+      "public_timeouts": 1
+    },
+    "ownership_change_review": "No complete comparable total-ownership snapshots in saved source inputs; retain blank exact fields and separate estimates",
+    "new_market_requests": 0,
+    "new_gemini_requests": 0,
+    "new_workflow_runs": 0,
+    "offline_tests_passed": 29,
+    "status": "OFFLINE_VERIFIED_NO_NEW_RUN",
+    "derived_csv": "outputs/research/2026-10-30/41159085219/repairs/trade_counts_recovered.csv",
+    "future_news_catchup": {
+      "max_rows": 25,
+      "public_request_limit": 60,
+      "seconds": 90,
+      "only_unvisited_rows": true
+    },
+    "live_validation": "NOT_RUN"
   }
 }

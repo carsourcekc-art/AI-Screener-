@@ -126,6 +126,50 @@ def retain_research_rows(base, collected, session):
     retained["Saved At UTC"] = datetime.now(timezone.utc).isoformat()
     return ensure_news_columns(retained)
 
+def add_trade_count_fields(frame, current_bars_path, accepted_tickers, session):
+    """Use already downloaded, accepted SIP bars; never estimate trade counts."""
+    import math
+    out = frame.copy()
+    if "Trades" not in out:
+        out["Trades"] = float("nan")
+    for name in ("Trades Source", "Trades Status", "Trades Session"):
+        out[name] = out.get(name, pd.Series("", index=out.index)).astype(object)
+    try:
+        with gzip.open(current_bars_path, "rt", encoding="utf-8") as handle:
+            payload = json.load(handle)
+    except (OSError, ValueError, TypeError):
+        return out
+    if payload.get("session") != session or payload.get("source") != "Alpaca historical SIP":
+        return out
+    accepted = set(accepted_tickers)
+    for index, row in out.iterrows():
+        if pd.notna(row["Trades"]) and str(row["Trades"]).strip().lower() not in {"", "na", "n/a", "nan"}:
+            continue
+        symbol = row.get("Yahoo Ticker")
+        symbol = str(symbol) if pd.notna(symbol) and str(symbol).strip() else str(row["Ticker"])
+        if symbol not in accepted:
+            out.at[index, "Trades Status"] = "BULK_SOURCE_NOT_ACCEPTED"
+            continue
+        bar = payload.get("bars", {}).get(symbol, {}).get("bar", {})
+        try:
+            stamp = pd.Timestamp(bar["t"])
+            if stamp.tzinfo is None or stamp.tz_convert("America/New_York").date().isoformat() != session:
+                continue
+            value = bar.get("n")
+            if isinstance(value, bool):
+                continue
+            count = float(value)
+            if not math.isfinite(count) or count < 0 or not count.is_integer():
+                continue
+        except (KeyError, TypeError, ValueError):
+            continue
+        out.at[index, "Trades"] = int(count)
+        out.at[index, "Trades Source"] = "Alpaca historical SIP daily_bar.n"
+        out.at[index, "Trades Session"] = session
+        out.at[index, "Trades Status"] = "FILLED_SAVED_SOURCE"
+    return out
+
+
 def add_vwap_fields(frame, current_bars_path, accepted_tickers, session):
     """Add same-session VWAP and close-to-VWAP distance from retained SIP bars.
 

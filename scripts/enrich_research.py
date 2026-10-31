@@ -15,13 +15,14 @@ sys.path.insert(0, str(ROOT / "src"))
 from screener.compact import atomic_json
 from screener.market_report import fetch_benchmarks, add_sector_strength, render_market_report, field_guide
 from screener.news_digest import enrich_news_frame
-from screener.research import atomic_frame
+from screener.research import atomic_frame, merge_useful
 from screener.research_runtime import runtime_settings
 from screener.web_supplement import supplement
 
 
 def enrich(frame, *, session, cutoff, destination, cache_dir, settings,
-           on_checkpoint=None, benchmark_fetcher=None, web_enricher=None, digest_enricher=None):
+           on_checkpoint=None, benchmark_fetcher=None, web_enricher=None, digest_enricher=None,
+           news_enricher=None):
     destination = Path(destination)
     destination.mkdir(parents=True, exist_ok=True)
     def save(value):
@@ -36,6 +37,34 @@ def enrich(frame, *, session, cutoff, destination, cache_dir, settings,
     gemini_enabled = env_bool("SCREENER_SKIP_GEMINI", not settings.get("gemini_enabled", True)) is False
     report = {"session": session, "cutoff": cutoff.isoformat(), "stages": {}}
     changes, headlines = {}, []
+    # Retained discovery-only rows may never enter the price-history collector.
+    # Give only unvisited rows a bounded source-news attempt before digests.
+    try:
+        blank = lambda values: values.fillna("").astype(str).str.strip().eq("")
+        unvisited = (blank(frame["News Keyless Status"]) & blank(frame["News Title"])) if "News Keyless Status" in frame else pd.Series(False, index=frame.index)
+        if unvisited.any():
+            if news_enricher is None:
+                from collectors.keyless_fields import enrich_keyless_news
+                news_enricher = enrich_keyless_news
+            pending = frame.loc[unvisited].head(25).copy()
+            visited, news_report = news_enricher(
+                pending, cache_dir=destination / "unvisited_source_news", cutoff=cutoff,
+                keyword_groups={}, include_all_rows=True,
+                stage_seconds=120, max_elapsed_seconds=90, request_limit=60,
+                min_interval_seconds=.5,
+                provider_request_caps={"alpaca": 1, "finnhub": 3, "marketaux": 1,
+                    "gnews": 2, "newsdata": 1, "parallel": 2, "tavily": 2, "linkup": 2},
+                on_checkpoint=lambda value: save(merge_useful(frame, value)),
+            )
+            frame = merge_useful(frame, visited)
+            report["stages"]["unvisited_source_news"] = news_report
+            save(frame)
+            log("source news attempt saved for rows without price history")
+        else:
+            report["stages"]["unvisited_source_news"] = "NO_UNVISITED_ROWS"
+    except Exception as exc:
+        report["stages"]["unvisited_source_news"] = type(exc).__name__
+        log("source news catch up stopped; keeping saved rows")
     try:
         changes, market = (benchmark_fetcher or fetch_benchmarks)(session, destination)
         frame = add_sector_strength(frame, changes)

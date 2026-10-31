@@ -1,13 +1,16 @@
-# Current completion repair status
+# Current field gap repair status
 
-The user approved continuing the save repair for run 41159085219. Its 25 stock
-source CSV is saved and verified. Finish delivery using this run only; do not
-restart collection, resume GPT research or start another test. Wait for the
-user's next explicit start. Keep schedules off.
+The user approved investigating and correcting missing trade counts, ownership
+changes and news using saved run 41159085219. Code changes and offline checks
+are authorized. No new collection, workflow, Gemini or GPT research is approved.
+Wait for the user's explicit start before another test. Keep schedules off.
 
-Pending request ownership must match the exact saved DISPATCHED result and
-branch. Check both active run slots, preserving the guard against unrelated
-unfinished runs. Publication recovery must verify the CSV hash and row count.
+Saved Alpaca SIP daily bars now supply Trades only for accepted symbols and
+the requested session, with a real nonnegative integer n. Existing values stay
+unchanged. A separate repaired CSV adds 23 counts; the original stays intact.
+Unvisited rows retained without price history get one bounded source-news
+attempt before digests, with separate receipts and existing shared API limits.
+Exact ownership changes remain blank without comparable complete reports.
 
 # Screener operating instructions
 
