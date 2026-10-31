@@ -1,15 +1,19 @@
-# Current manual test cycle
+# Current repair authorization
 
-The user authorizes the current GitHub repair batch and exactly one subsequent
-50 stock test, with automatic GPT research disabled. After that test, inspect
-results and provide suggestions. Wait for user approval before the next batch
-or another test. Never start a second collection automatically to repair a
-failed stage. Keep all schedules off.
-Give the clickable Actions run URL immediately after confirming dispatch.
-When finished, fetch the saved source_delivery CSV at its committed revision,
-verify its hash, and provide the actual CSV download in chat. The job summary
-also includes run, CSV view and download links, with a separate CSV artifact.
-Use plain language and explain unfamiliar terms. Give brief progress updates.
+The user approved fixing the finishing and download issues and supporting
+25 stock tests, and explicitly said do not run yet. Do not create a request,
+dispatch or restart any run, collect data, call Gemini, or resume GPT research.
+Offline checks and saved data replay are authorized. Keep all schedules off.
+Wait for an explicit manual start request before any future collection.
+Automatic GPT research stays off by default. The default next test size is 25.
+Provide the clickable Actions run URL immediately after a future authorized
+launch. After a future run finishes, attach its actual saved CSV in chat.
+
+Company matching belongs in the installed screener package. Direct script
+checks must run without importing the repository root. Before provider calls,
+the workflow verifies installed imports and delivery helpers. Partial recovery
+merges selected rows with saved collector results and exposes one stable CSV
+artifact. Report partial data honestly; never discard useful saved rows.
 
 # Screener operating instructions
 

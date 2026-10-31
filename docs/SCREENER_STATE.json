@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "50 stock test failed while finishing. All 50 rows recovered from saved data. Review delivered; wait for approval.",
+  "current_task": "Finishing and download issues corrected and checked offline; support for 25 stocks added. Do not run yet.",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,8 +25,8 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Wait for user approval. Suggested next batch: remove cross-package import, keep all selected rows in partial recovery, deliver partial CSV too, and test exact GitHub launch environment.",
-  "status": "WAITING_USER_APPROVAL",
+  "next_command": "Wait for an explicit user request before starting a 25 stock test. Keep GPT research and schedules off.",
+  "status": "REPAIRS_VERIFIED_NO_RUN",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -1349,7 +1349,7 @@
     "final_csv_published": false,
     "next": "Resolve batch-05’s 14 pending news/financial fields, batch-04 indices 40-59 reconciliation, and batch-01/02/03 audit blockers; continue remaining chunks, then merge/import/summarize/publish and verify final CSV."
   },
-  "user_hold": "User approval required before the next correction batch or another test",
+  "user_hold": "User said: Fix the issues but do not run yet.",
   "launch_repair": {
     "date": "2026-10-28T04:01:31.705Z",
     "status": "OFFLINE_VERIFIED",
@@ -1502,10 +1502,12 @@
       "subtests": 55,
       "frozen_files": 8
     },
-    "status": "WAITING_USER_APPROVAL",
+    "status": "REPAIRS_VERIFIED_NO_RUN",
     "run_id": "41155423976",
     "test_started_once": true,
-    "reruns": 0
+    "reruns": 0,
+    "next_test_target": 25,
+    "next_test_authorized": false
   },
   "latest_manual_test": {
     "run_id": "41155423976",
@@ -1549,5 +1551,29 @@
       "PAGP": "VOLUME_CONFLICT"
     },
     "next_action": "Wait for user approval. Suggested next batch: remove cross-package import, keep all selected rows in partial recovery, deliver partial CSV too, and test exact GitHub launch environment."
+  },
+  "finishing_repair": {
+    "failed_run_id": "41155423976",
+    "changes": [
+      "Issuer matching moved into installed screener package",
+      "Partial delivery merges all selected rows with saved results",
+      "Stable download CSV for both final and partial data",
+      "Direct script preflight before provider calls",
+      "25 accepted by workflow and both input validators"
+    ],
+    "offline_checks": {
+      "tests_passed": 151,
+      "subtests_passed": 78,
+      "frozen_files_verified": 8,
+      "saved_replay_selected": 50,
+      "saved_replay_checkpoint": 49,
+      "saved_replay_preserved": 50,
+      "saved_replay_prices": 50,
+      "download_bytes_match": true
+    },
+    "market_requests": 0,
+    "gemini_requests": 0,
+    "workflow_dispatches": 0,
+    "live_validation": "NOT_RUN_BY_USER_REQUEST"
   }
 }

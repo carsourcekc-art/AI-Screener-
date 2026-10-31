@@ -4,6 +4,7 @@ import csv
 from datetime import datetime
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -40,14 +41,36 @@ def preserve(root, run_id):
             archived.append(name)
     export_error = None
     checkpoint = output / "source_checkpoint.csv"
-    if not (output / "screener.csv").exists() and checkpoint.is_file():
+    if not (output / "screener.csv").exists() and any((output / name).is_file()
+            for name in ("selected_basic.csv", "source_checkpoint.csv")):
         try:
             import pandas as pd
             from screener.compact import export_frame
-            from screener.research import atomic_frame
+            from screener.research import atomic_frame, merge_useful
+            from screener.news_history import rebucket_news_frame
             reference = json.loads((root / "docs/reference/research_export_schema.json").read_text())
+            retained = pd.DataFrame()
+            # Keep every selected stock even if the collector only finished a
+            # subset. Later completed values override earlier checkpoints.
+            sources = [output / "selected_basic.csv",
+                       output / "financial_apis/priority_checkpoint.csv", checkpoint,
+                       root / ".cache/research_run" / run_id / "results/compact_extended.csv"]
+            for source in sources:
+                if source.is_file():
+                    retained = merge_useful(retained, pd.read_csv(source, low_memory=False))
+            if health.get("cutoff"):
+                retained = rebucket_news_frame(retained, datetime.fromisoformat(health["cutoff"]))
             atomic_frame(output / "partial_screener.csv",
-                         export_frame(pd.read_csv(checkpoint, low_memory=False), reference))
+                         export_frame(retained, reference))
+            selected_path = output / "selected_basic.csv"
+            selected_count = len(pd.read_csv(selected_path)) if selected_path.exists() else None
+            quality = {"run_id": run_id, "status": "PARTIAL", "rows": len(retained),
+                       "selected_rows": selected_count,
+                       "quote_field_counts": {name: int(pd.to_numeric(retained.get(name,
+                           pd.Series(dtype=float)), errors="coerce").notna().sum())
+                           for name in ("Price", "Volume", "Open", "High", "Low", "Prev Close", "Change")},
+                       "note": "Recovered from saved inputs after source finishing failed; no new collection."}
+            (output / "source_quality.json").write_text(json.dumps(quality, indent=2) + "\n")
         except (ImportError, OSError, ValueError, KeyError) as exc:
             export_error = type(exc).__name__
     csv_path = next((output / name for name in
@@ -67,6 +90,12 @@ def preserve(root, run_id):
         receipt.update(csv=csv_path.name, rows=rows,
                        kind="source" if csv_path.name == "screener.csv" else "partial_source",
                        sha256=hashlib.sha256(csv_path.read_bytes()).hexdigest())
+        # One stable artifact filename works for final and partial results.
+        download = output / "download/screener.csv"
+        download.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(csv_path, download)
+        receipt["download_csv"] = "download/screener.csv"
+        receipt["collection_complete"] = health.get("collector_completed") is True
     else:
         receipt.update(kind="no_csv", csv=None, rows=0)
     temporary = previous.with_suffix(".json.tmp")
@@ -87,4 +116,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-id", required=True)
     args = parser.parse_args()
-    print(json.dumps(preserve(ROOT, args.run_id)))
+    receipt = preserve(ROOT, args.run_id)
+    if receipt.get("download_csv") and os.environ.get("GITHUB_OUTPUT"):
+        output = next((ROOT / "outputs/research").glob("*/" + args.run_id))
+        with open(os.environ["GITHUB_OUTPUT"], "a") as handle:
+            handle.write("csv_path=" + str((output / receipt["download_csv"]).relative_to(ROOT)) + "\n")
+    print(json.dumps(receipt))

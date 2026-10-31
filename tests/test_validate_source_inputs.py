@@ -10,7 +10,7 @@ spec.loader.exec_module(module)
 
 class ValidateSourceInputsTests(unittest.TestCase):
     def test_all_supported_sizes_are_preserved(self):
-        for target in ("50", "100", "200", "500"):
+        for target in ("25", "50", "100", "200", "500"):
             with self.subTest(target=target):
                 self.assertEqual(module.validate_inputs(target, "fresh-001", "16")["target"], int(target))
 

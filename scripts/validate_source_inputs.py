@@ -5,8 +5,8 @@ import re
 
 
 def validate_inputs(target, request_id, gemini_budget):
-    if target not in {"50", "100", "200", "500"}:
-        raise ValueError("Ticker count must be exactly 50, 100, 200 or 500")
+    if target not in {"25", "50", "100", "200", "500"}:
+        raise ValueError("Ticker count must be exactly 25, 50, 100, 200 or 500")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}", request_id):
         raise ValueError("Provide a unique request ID using letters, numbers, dots, underscores or hyphens")
     if not re.fullmatch(r"[0-9]+", gemini_budget) or not 1 <= int(gemini_budget) <= 32:

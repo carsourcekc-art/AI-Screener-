@@ -13,9 +13,9 @@ on:
         default: ''
         type: string
       target:
-        description: Number of tickers for further lookups (all basic source rows are saved)
+        description: 'Number of stocks: 25, 50, 100, 200 or 500 (all basic source rows are saved)'
         required: true
-        default: '500'
+        default: '25'
         type: string
       gpt_research:
         description: Prepare ChatGPT research after delivering the source CSV
@@ -75,6 +75,8 @@ jobs:
           python scripts/verify_frozen_prompts.py
       - name: Install dependencies
         run: python -m pip install --prefer-binary -e .
+      - name: Check installed source runtime before provider calls
+        run: python scripts/verify_source_runtime.py
       - name: Restore proven compact cache
         id: cache
         uses: actions/cache/restore@v4
@@ -116,14 +118,15 @@ jobs:
           SCREENER_REQUEST_ID: ${{ inputs.request_id }}
         run: python -u scripts/run_research.py --target "$SCREENER_TARGET" --bulk-prices
       - name: Preserve partial CSV delivery and API archives
+        id: delivery
         if: always() && steps.version.outcome == 'success'
         run: python scripts/preserve_research_outputs.py --run-id "$GITHUB_RUN_ID"
       - name: Downloadable screener CSV
-        if: always() && steps.version.outcome == 'success'
+        if: always() && steps.version.outcome == 'success' && steps.delivery.outputs.csv_path != ''
         uses: actions/upload-artifact@v4
         with:
           name: screener-csv-${{ github.run_id }}
-          path: outputs/research/*/${{ github.run_id }}/screener.csv
+          path: ${{ steps.delivery.outputs.csv_path }}
           retention-days: 30
           if-no-files-found: warn
       - name: Preserve data and source evidence
@@ -132,7 +135,7 @@ jobs:
         with:
           name: research-evidence-${{ github.run_id }}
           path: |
-            outputs/research/
+            outputs/research/*/${{ github.run_id }}/
             .cache/research_run/${{ github.run_id }}/
           retention-days: 30
           if-no-files-found: warn

@@ -21,7 +21,7 @@ class SourceLaunchTests(unittest.TestCase):
         return module.validate_request("outputs/research/source_requests/source-test-001.json", value)
 
     def test_explicit_source_request_allowed(self):
-        for target in (50, 100, 200, 500):
+        for target in (25, 50, 100, 200, 500):
             with self.subTest(target=target):
                 self.assertEqual(self.validate(self.request(target=target))["target"], target)
 
@@ -77,7 +77,7 @@ class SourceLaunchTests(unittest.TestCase):
             self.assertEqual(api.call_args.args[0], "POST")
 
     def test_dispatch_preserves_authorized_target(self):
-        for target in (50, 100, 200, 500):
+        for target in (25, 50, 100, 200, 500):
             value = dict(self.request(target=target), _new=True)
             existing = dict(id=123456789, html_url="https://github.com/example/run")
             with self.subTest(target=target), \

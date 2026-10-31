@@ -18,7 +18,10 @@ class PublicationTests(unittest.TestCase):
     def test_source_only_save_is_complete_and_has_download_links(self):
         self.exercise(False)
 
-    def exercise(self, enabled):
+    def test_partial_csv_is_published_without_claiming_source_completion(self):
+        self.exercise(False, partial=True)
+
+    def exercise(self, enabled, partial=False):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             remote, runner, other = [root / p for p in ("remote", "runner", "other")]
@@ -41,24 +44,25 @@ class PublicationTests(unittest.TestCase):
             output = runner / "outputs/research/2026-10-29/123"
             output.mkdir(parents=True)
             data = b'Ticker\nABC\n'
-            (output / "screener.csv").write_bytes(data)
+            csv_name = "partial_screener.csv" if partial else "screener.csv"
+            (output / csv_name).write_bytes(data)
             hashes = {}
             for name in ("extended.csv", "chatgpt_work_queue.json", "chatgpt_evidence_template.json"):
                 value = data if name.endswith('.csv') else b'{}'
                 (output / name).write_bytes(value); hashes[name] = hashlib.sha256(value).hexdigest()
             (output / "manifest.json").write_text(json.dumps(hashes))
-            (output / "source_delivery.json").write_text(json.dumps(dict(run_id="123", csv="screener.csv", rows=1, sha256=hashlib.sha256(data).hexdigest(), gpt_research_enabled=enabled)))
+            (output / "source_delivery.json").write_text(json.dumps(dict(run_id="123", csv=csv_name, kind="partial_source" if partial else "source", rows=1, sha256=hashlib.sha256(data).hexdigest(), gpt_research_enabled=enabled)))
             (runner / "state/news_api_usage.json").write_text('{"used": 2}')
             result = publisher.publish(runner, "123", branch)
-            self.assertEqual(result['status'], 'READY_FOR_GPT' if enabled else 'GPT_DISABLED')
-            self.assertEqual(result['complete'], not enabled)
+            self.assertEqual(result['status'], 'PARTIAL_SOURCE_SAVED' if partial else 'READY_FOR_GPT' if enabled else 'GPT_DISABLED')
+            self.assertEqual(result['complete'], not enabled and not partial)
             self.assertIn('/actions/runs/123', result['run_url'])
             self.assertIn('/raw/', result['csv_download_url'])
             self.assertEqual(git(runner, "show", "origin/" + branch + ":state/news_api_usage.json"), b'{"used": 2}')
             self.assertEqual((runner / "state/news_api_usage.json").read_text(), '{"used": 2}')
             self.assertEqual(git(runner, "show", "origin/" + branch + ":launcher.json"), b'{}')
             self.assertEqual(result, publisher.publish(runner, "123", branch))
-            (output / "screener.csv").write_bytes(b'Ticker\nCHANGED\n')
+            (output / csv_name).write_bytes(b'Ticker\nCHANGED\n')
             with self.assertRaisesRegex(ValueError, 'hash mismatch'):
                 publisher.publish(runner, "123", branch)
 

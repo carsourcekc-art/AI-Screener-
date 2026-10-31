@@ -1,3 +1,18 @@
+CURRENT REPAIR STATUS: DO NOT RUN YET
+
+Finishing and CSV delivery repairs are approved; a new test is not authorized.
+Supported sizes are 25, 50, 100, 200 and 500. The workflow defaults to 25 with
+GPT research off. Keep schedules paused and wait for the user's manual start.
+
+The installed screener owns company matching, so direct scripts do not depend
+on an uninstalled collectors folder. A preflight checks this before provider
+calls. Recovery merges selected rows, financial checkpoints, source checkpoints
+and completed collector results before making a partial CSV. The exact receipt
+CSV is also copied to download/screener.csv for the same artifact link whether
+the run succeeded or stopped early. A partial source is never marked complete.
+Download artifacts contain only the current run. Save and verify the receipt
+CSV at its committed revision, then provide its actual download in chat.
+
 CURRENT MANUAL TEST CYCLE
 
 The user starts each test. Current authorization covers this repair batch and

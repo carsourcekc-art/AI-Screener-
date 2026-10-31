@@ -21,7 +21,7 @@ from screener_branch import target_branch
 PREFIX = "outputs/research/source_requests/"
 PREPARED = Path(".screener-source-request.json")
 WORKFLOW = "research-screener.yml"
-ALLOWED_TARGETS = (50, 100, 200, 500)
+ALLOWED_TARGETS = (25, 50, 100, 200, 500)
 
 
 def run(*args, **kwargs):
@@ -39,7 +39,7 @@ def validate_request(path, data):
     if data.get("authorization") != "new_collection":
         raise ValueError("Explicit new_collection authorization is required")
     if type(data.get("target")) is not int or data["target"] not in ALLOWED_TARGETS:
-        raise ValueError("Collection target must be 50, 100, 200 or 500 tickers")
+        raise ValueError("Collection target must be 25, 50, 100, 200 or 500 tickers")
     required = {"enabled", "action", "authorization", "request_id", "target"}
     optional = {"gpt_research", "gemini_digest", "gemini_request_budget"}
     if not required <= set(data) <= required | optional:

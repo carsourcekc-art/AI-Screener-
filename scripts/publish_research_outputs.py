@@ -49,11 +49,21 @@ def publish(root, run_id, branch):
     contract_path = output / "full_run_status.json"
     contract = json.loads(contract_path.read_text()) if contract_path.exists() else {}
     enabled = receipt.get("gpt_research_enabled", False)
+    source_complete = (receipt.get("kind", "source") == "source"
+                       and receipt.get("collection_complete", True) is True)
+    ready_for_gpt = enabled and source_complete
     verified = {str(csv_path): csv_bytes}
+    if receipt.get("download_csv"):
+        if receipt["download_csv"] != "download/screener.csv":
+            raise ValueError("Unexpected CSV download path")
+        download_path = relative / receipt["download_csv"]
+        if (root / download_path).read_bytes() != csv_bytes:
+            raise ValueError("Download CSV does not match source receipt")
+        verified[str(download_path)] = csv_bytes
     if (output / "manifest.json").exists():
         manifest = json.loads((output / "manifest.json").read_text())
         for name in ("extended.csv", "chatgpt_work_queue.json", "chatgpt_evidence_template.json", "source_quality.json"):
-            if (not enabled or name == "source_quality.json") and not (output / name).exists():
+            if (not ready_for_gpt or name == "source_quality.json") and not (output / name).exists():
                 continue
             data = (output / name).read_bytes()
             if hashlib.sha256(data).hexdigest() != manifest.get(name):
@@ -97,15 +107,15 @@ def publish(root, run_id, branch):
                             return existing
                         source_commit = git(work, "log", "-1", "--format=%H", "--", str(csv_path)).decode().strip()
                         handoff = dict(run_id=run_id, code_branch=branch,
-                            status="READY_FOR_GPT" if enabled else "GPT_DISABLED",
+                            status=("READY_FOR_GPT" if ready_for_gpt else "GPT_DISABLED" if source_complete else "PARTIAL_SOURCE_SAVED"),
                             source_commit=source_commit, source_directory=str(relative),
                             csv=str(csv_path), csv_sha256=receipt["sha256"], rows=receipt["rows"],
                             source_readback_verified=True, gpt_research_enabled=enabled,
-                            queue=str(relative / "chatgpt_work_queue.json") if enabled else None,
+                            queue=str(relative / "chatgpt_work_queue.json") if ready_for_gpt else None,
                             queued_tickers=contract.get("queued_tickers"),
                             queued_fields=contract.get("queued_fields"),
-                            cutoff=receipt.get("cutoff"), complete=not enabled,
-                            next_action="Deliver verified source CSV in chat, then claim this saved GPT queue" if enabled else "Deliver verified source CSV in chat",
+                            cutoff=receipt.get("cutoff"), complete=source_complete and not enabled,
+                            next_action="Deliver verified source CSV in chat, then claim this saved GPT queue" if ready_for_gpt else "Deliver the saved CSV and report any partial data or failed stages",
                             automatic_chatgpt_execution=False)
                         repository = os.environ.get("GITHUB_REPOSITORY", "carsourcekc-art/AI-Screener-")
                         handoff["run_url"] = "https://github.com/" + repository + "/actions/runs/" + run_id

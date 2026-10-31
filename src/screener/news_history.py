@@ -214,7 +214,7 @@ def rebucket_news_frame(frame, cutoff):
                     "publication_verified": row.get(next((bucket["status"] for bucket in NEWS_BUCKETS
                          if bucket["title"] == title), "")) == "VERIFIED_OBSERVED_HEADLINE"}
                    for title, url, stamp, summary, source, provenance in slots]
-        from collectors.news_sources import direct_issuer_title
+        from .issuer_matching import direct_issuer_title
         ticker, company = str(row.get("Ticker") or row.get("Yahoo Ticker") or ""), row.get("Company")
         if isinstance(company, str) and company.strip() and company.lower() != "nan":
             rejected = [story for story in stories if isinstance(story.get("title"), str)
