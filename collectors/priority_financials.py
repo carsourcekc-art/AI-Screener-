@@ -252,6 +252,37 @@ class PriorityFinancials:
                     reported,period,value,x=max(q,key=lambda z:z[0]);self.put(result,index,'EPS Surprise',value,'Alpha Vantage','EARNINGS.surprisePercentage',period=period.isoformat(),definition='(reported EPS - consensus EPS) / absolute consensus EPS × 100; matching reported and estimate values',published_date=reported.isoformat())
             self.save(result)
             print(f'Priority APIs: {position+1}/{len(result)} tickers; {len(self.report["fills"])} accepted gap fills; {len(self.report["requests"])} requests',flush=True)
+        # Finviz is a last-resort page-scrape backup. Query only tickers with
+        # compatible missing fields. Form 4 rows are intentionally not mapped
+        # to the screener's exact ownership-change transaction measures.
+        from .finviz_backup import fetch_finviz_fields
+        self.report['finviz']={'attempted':0,'filled':[],'errors':[]}
+        finviz_columns=('Shares Float','Insider Ownership','Institutional Ownership','Short Float','Short Ratio')
+        for index,row in result.iterrows():
+            wanted=[field for field in finviz_columns if field in result and missing(row.get(field))]
+            if not wanted:
+                continue
+            if self.clock()+12>=self.deadline:
+                self.report['finviz']['errors'].append({'ticker':str(row['Ticker']),'status':'BUDGET_EXHAUSTED'})
+                break
+            symbol=str(row.get('Yahoo Ticker') or row['Ticker'])
+            values,status=fetch_finviz_fields(symbol)
+            self.report['finviz']['attempted']+=1
+            now=datetime.now(timezone.utc).isoformat()
+            for field in wanted:
+                value=values.get(field)
+                if value is None or not missing(result.at[index,field]):
+                    continue
+                self.put(result,index,field,value,'Finviz (finvizfinance scraper)',field,
+                         definition='Finviz quote snapshot; values mapped only when units match; source page not independently audited')
+                for suffix,meta in [('Retrieved At',now),('Status',status)]:
+                    name=f'{field} {suffix}'
+                    if name not in result:result[name]=None
+                    result.at[index,name]=meta
+                self.report['finviz']['filled'].append({'ticker':symbol,'field':field,'value':value})
+            if status!='OK':
+                self.report['finviz']['errors'].append({'ticker':symbol,'status':status})
+            self.save(result)
         self.report['unsupported_fields']={k:v for k,v in self.report['unsupported'].items() if k in result.columns and result[k].apply(missing).any()}
         self.report['ended_at']=datetime.now(timezone.utc).isoformat();self.report['filled_fields']=len(self.report['fills']);self.save(result)
         return result,self.report
