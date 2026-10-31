@@ -36,13 +36,25 @@ def publish(root, run_id, branch):
         raise ValueError("Source CSV hash mismatch")
     if len(list(csv.DictReader(io.StringIO(csv_bytes.decode("utf-8-sig"))))) != receipt["rows"]:
         raise ValueError("Source CSV row count mismatch")
+    csv_rows = list(csv.DictReader(io.StringIO(csv_bytes.decode("utf-8-sig"))))
+    tickers = [row.get("Ticker") or row.get("Yahoo Ticker") for row in csv_rows]
+    if not all(tickers) or len(tickers) != len(set(tickers)):
+        raise ValueError("Missing or duplicate CSV tickers")
+    selected_path = output / "selected_basic.csv"
+    if selected_path.exists():
+        selected_rows = list(csv.DictReader(io.StringIO(selected_path.read_text())))
+        selected_tickers = {row.get("Ticker") or row.get("Yahoo Ticker") for row in selected_rows}
+        if set(tickers) != selected_tickers:
+            raise ValueError("Selected stocks lost or foreign stocks added during saving")
     contract_path = output / "full_run_status.json"
     contract = json.loads(contract_path.read_text()) if contract_path.exists() else {}
     enabled = receipt.get("gpt_research_enabled", False)
     verified = {str(csv_path): csv_bytes}
-    if enabled:
+    if (output / "manifest.json").exists():
         manifest = json.loads((output / "manifest.json").read_text())
-        for name in ("extended.csv", "chatgpt_work_queue.json", "chatgpt_evidence_template.json"):
+        for name in ("extended.csv", "chatgpt_work_queue.json", "chatgpt_evidence_template.json", "source_quality.json"):
+            if (not enabled or name == "source_quality.json") and not (output / name).exists():
+                continue
             data = (output / name).read_bytes()
             if hashlib.sha256(data).hexdigest() != manifest.get(name):
                 raise ValueError("GPT input hash mismatch: " + name)
@@ -92,9 +104,15 @@ def publish(root, run_id, branch):
                             queue=str(relative / "chatgpt_work_queue.json") if enabled else None,
                             queued_tickers=contract.get("queued_tickers"),
                             queued_fields=contract.get("queued_fields"),
-                            cutoff=receipt.get("cutoff"), complete=False,
+                            cutoff=receipt.get("cutoff"), complete=not enabled,
                             next_action="Deliver verified source CSV in chat, then claim this saved GPT queue" if enabled else "Deliver verified source CSV in chat",
                             automatic_chatgpt_execution=False)
+                        repository = os.environ.get("GITHUB_REPOSITORY", "carsourcekc-art/AI-Screener-")
+                        handoff["run_url"] = "https://github.com/" + repository + "/actions/runs/" + run_id
+                        handoff["csv_url"] = "https://github.com/" + repository + "/blob/" + source_commit + "/" + str(csv_path)
+                        handoff["csv_download_url"] = "https://github.com/" + repository + "/raw/" + source_commit + "/" + str(csv_path)
+                        quality_file = work / relative / "source_quality.json"
+                        handoff["source_quality"] = json.loads(quality_file.read_text()) if quality_file.exists() else {"status": "NOT_MEASURED"}
                         handoff_path = relative / "chatgpt/handoff.json"
                         (work / handoff_path).parent.mkdir(parents=True, exist_ok=True)
                         (work / handoff_path).write_text(json.dumps(handoff, indent=2) + "\n")
@@ -125,6 +143,15 @@ def publish(root, run_id, branch):
             published = git(work, "show", "origin/" + branch + ":" + str(relative / "chatgpt/handoff.json"))
             if json.loads(published) != handoff:
                 raise ValueError("Handoff readback mismatch")
+            summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+            if summary_path:
+                with open(summary_path, "a") as handle:
+                    handle.write("\n## Saved screener results\n\n"
+                        + "[View run](" + handoff["run_url"] + ") · "
+                        + "[Download CSV](" + handoff["csv_download_url"] + ") · "
+                        + "[View CSV](" + handoff["csv_url"] + ")\n\n"
+                        + str(handoff["rows"]) + " stocks saved. Data status: "
+                        + handoff["source_quality"]["status"] + ".\n")
             return handoff
         finally:
             git(root, "worktree", "remove", "--force", str(work))

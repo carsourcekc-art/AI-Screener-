@@ -1,3 +1,16 @@
+# Current manual test cycle
+
+The user authorizes the current GitHub repair batch and exactly one subsequent
+50 stock test, with automatic GPT research disabled. After that test, inspect
+results and provide suggestions. Wait for user approval before the next batch
+or another test. Never start a second collection automatically to repair a
+failed stage. Keep all schedules off.
+Give the clickable Actions run URL immediately after confirming dispatch.
+When finished, fetch the saved source_delivery CSV at its committed revision,
+verify its hash, and provide the actual CSV download in chat. The job summary
+also includes run, CSV view and download links, with a separate CSV artifact.
+Use plain language and explain unfamiliar terms. Give brief progress updates.
+
 # Screener operating instructions
 
 ## Working version and current authorization
@@ -175,6 +188,3 @@ research and valid CSVs when optional Gemini or artifacts fail. Do not hide
 execution failures, claim unexecuted tests passed, or recollect an existing run.
 Keep daily schedules paused. Read current recovery diagnostics before claiming
 unattended operation is ready.
-
-
-

@@ -100,7 +100,7 @@ def test_interrupted_real_entrypoint_publishes_all_selected_basic_and_finished_f
     assert saved.at["AAA", "Extra Field"] == 7
     assert saved.at["AAA", "Price History Status"] == "COLLECTED"
     assert pd.isna(saved.at["BBB", "News Title"])
-    assert json.loads(saved.at["BBB", "News Unresolved Candidates"])[0]["title"] == "Verified story"
+    assert json.loads(saved.at["BBB", "News Rejected Associations"])[0]["title"] == "Verified story"
     assert len(pd.read_csv(root / "screener.csv")) == 3
     health = json.loads((root / "health.json").read_text())
     assert health["status"] == "PARTIAL"

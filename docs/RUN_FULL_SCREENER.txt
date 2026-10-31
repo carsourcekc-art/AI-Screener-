@@ -1,3 +1,14 @@
+CURRENT MANUAL TEST CYCLE
+
+The user starts each test. Current authorization covers this repair batch and
+one 50 stock GitHub test, with GPT research off. Inspect that test, report
+errors and suggest changes, then wait for approval. Do not automatically run
+another collection or start GPT research. All schedules remain off.
+Provide the exact clickable GitHub run link immediately after dispatch.
+The finished job summary includes CSV view and download links and a separate
+CSV artifact. When asked for the file, read source_delivery.json, fetch its
+actual CSV at the saved revision, verify the hash and attach a download in chat.
+
 PUBLICATION AND GPT HANDOFF REPAIR
 
 The source publisher uses a separate clean Git worktree, saves the current run
@@ -248,4 +259,3 @@ DETERMINISTIC RECOVERY AND QUIET STATUS
 - Frequent machine heartbeats/checkpoints protect process watchdogs and do not
   invoke GPT. Do not poll/read/relay them through GPT between scheduled status
   checks. Higher-priority platform communication requirements still apply.
-

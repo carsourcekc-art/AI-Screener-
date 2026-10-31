@@ -64,6 +64,12 @@ def merge_verified_news_fields(existing, observed, cutoff, keyword_groups):
                                        and urlparse(url).scheme in {"https", "http"} and urlparse(url).hostname)
     stories.extend(item for item in observed.items if item.get("publication_verified") is True or
                    item.get("provenance") == "api_supplied_publisher_not_checked")
+    from .news_sources import direct_issuer_title
+    company = existing.get("Company")
+    if isinstance(company, str) and company.strip() and company.lower() != "nan":
+        ticker = str(existing.get("Ticker") or existing.get("Yahoo Ticker") or "")
+        stories = [item for item in stories if direct_issuer_title(
+            (item.get("content") or item).get("title", ""), ticker, company)]
     history = eligible_stories(stories, cutoff, require_verified=False)
     current = [row for row in history if row["age"] <= 7]
     distinct = [(publication_value(row["published_at"]), row["title"], row["url"]) for row in current]
@@ -261,5 +267,3 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
                     "visited": checked, "total": total, "pending": pending,
                     "companies_with_headlines": with_news,
                     "limited_or_failed": limited, "http": client.report()}
-
-

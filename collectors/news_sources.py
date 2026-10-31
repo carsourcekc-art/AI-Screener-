@@ -64,7 +64,10 @@ def direct_issuer_title(title, symbol, company_name):
     """Do not trust provider related-ticker tags or naked ticker words."""
     alias = _alias(company_name)
     normalized = re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]+", " ", str(title).lower())).strip()
-    name_match = len(alias) >= 5 and re.search(r"\b" + re.escape(alias) + r"\b", normalized)
+    # Common single-word names need an explicit ticker, not a keyword hit.
+    ambiguous = {"allot", "banner", "connect", "gap", "open", "global", "target",
+                 "digital", "united", "capital", "national", "general", "first"}
+    name_match = alias not in ambiguous and len(alias) >= 5 and re.search(r"\b" + re.escape(alias) + r"\b", normalized)
     ticker_match = bool(symbol) and re.search(
         r"(?:\(|\b(?:NASDAQ|NYSE|NYSEAMERICAN)\s*:\s*)" + re.escape(str(symbol)) + r"(?:\)|\b)",
         str(title), re.I,

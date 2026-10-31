@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Resume the same 125 pending fields when eligible research access is available. Use saved source and checkpoints; do not repeat collection.",
+  "current_task": "GitHub repairs saved; one authorized 50 stock source test next; GPT research off",
   "completed_tasks": [
     "T1",
     "T2"
@@ -25,8 +25,8 @@
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Resume the same 125 pending fields when eligible research access is available. Use saved source and checkpoints; do not repeat collection.",
-  "status": "GPT_RESEARCH_BLOCKED",
+  "next_command": "Start exactly one new 50 stock request, provide run link, verify output and suggest next changes; wait for approval",
+  "status": "MANUAL_TEST_READY",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
     "independent": "completed; publication/news/cache defects fixed; latefloatrecall concern addressed by retaining all price-qualified rows until finalfilter",
@@ -581,40 +581,7 @@
     "procedure": "docs/FULL_RUN_PROCEDURE.md",
     "source_workflow": ".github/workflows/research-screener.yml",
     "completion_workflow": ".github/workflows/complete-research-run.yml",
-    "active_run": {
-      "run_id": "41107007342",
-      "code_branch": "planning/api-improvements-20261029-oul8h6",
-      "status": "GPT_RESEARCH_BLOCKED",
-      "source_commit": "f75d6775f97b053d34641cadf99b5d4de577b7dc",
-      "source_directory": "outputs/research/2026-10-29/41107007342",
-      "csv": "outputs/research/2026-10-29/41107007342/screener.csv",
-      "csv_sha256": "7fe3ccdeb17c45db724292a4d10375e1a2b782ccd590781387f0239936b8c581",
-      "rows": 100,
-      "source_readback_verified": true,
-      "gpt_research_enabled": true,
-      "queue": "outputs/research/2026-10-29/41107007342/chatgpt_work_queue.json",
-      "queued_tickers": 51,
-      "queued_fields": 125,
-      "cutoff": "2026-10-29T23:59:59-04:00",
-      "complete": false,
-      "next_action": "Resume the same 125 pending fields when eligible research access is available. Use saved source and checkpoints; do not repeat collection.",
-      "automatic_chatgpt_execution": false,
-      "claimed_by": "/root/gpt_run_coordinator",
-      "selected_model": "gpt-6-luna",
-      "selected_reasoning": "medium",
-      "backend_model_attestation": "not separately exposed",
-      "run_active": false,
-      "claimed_utc": "2026-10-30T19:57:37.684Z",
-      "pending_fields": 125,
-      "accepted_evidence": 0,
-      "last_checkpoint": "outputs/research/2026-10-29/41107007342/chatgpt/research_checkpoint.json",
-      "blocked_sources": [
-        "Web search: both engines return tool errors",
-        "Financial Datasets: zero balance",
-        "TipRanks: monthly quota exhausted"
-      ],
-      "phase": "GPT_RESEARCH_BLOCKED"
-    },
+    "active_run": null,
     "latest_combined_output": {
       "run_id": "39392576802",
       "path": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002",
@@ -677,40 +644,7 @@
     "parallel_procedure": "docs/PARALLEL_RESEARCH_PROCEDURE.md",
     "parallel_system_repair": "docs/diagnostics/PARALLEL_SYSTEM_REPAIR_2026-10-20.json"
   },
-  "active_run": {
-    "run_id": "41107007342",
-    "code_branch": "planning/api-improvements-20261029-oul8h6",
-    "status": "GPT_RESEARCH_BLOCKED",
-    "source_commit": "f75d6775f97b053d34641cadf99b5d4de577b7dc",
-    "source_directory": "outputs/research/2026-10-29/41107007342",
-    "csv": "outputs/research/2026-10-29/41107007342/screener.csv",
-    "csv_sha256": "7fe3ccdeb17c45db724292a4d10375e1a2b782ccd590781387f0239936b8c581",
-    "rows": 100,
-    "source_readback_verified": true,
-    "gpt_research_enabled": true,
-    "queue": "outputs/research/2026-10-29/41107007342/chatgpt_work_queue.json",
-    "queued_tickers": 51,
-    "queued_fields": 125,
-    "cutoff": "2026-10-29T23:59:59-04:00",
-    "complete": false,
-    "next_action": "Resume the same 125 pending fields when eligible research access is available. Use saved source and checkpoints; do not repeat collection.",
-    "automatic_chatgpt_execution": false,
-    "claimed_by": "/root/gpt_run_coordinator",
-    "selected_model": "gpt-6-luna",
-    "selected_reasoning": "medium",
-    "backend_model_attestation": "not separately exposed",
-    "run_active": false,
-    "claimed_utc": "2026-10-30T19:57:37.684Z",
-    "pending_fields": 125,
-    "accepted_evidence": 0,
-    "last_checkpoint": "outputs/research/2026-10-29/41107007342/chatgpt/research_checkpoint.json",
-    "blocked_sources": [
-      "Web search: both engines return tool errors",
-      "Financial Datasets: zero balance",
-      "TipRanks: monthly quota exhausted"
-    ],
-    "phase": "GPT_RESEARCH_BLOCKED"
-  },
+  "active_run": null,
   "historical_blocked_notes": [
     "ChatGPT web/plugin sourcing was not executed in the GitHub workflow; the report is a handoff only. The separate 20-ticker trial is not a 500-ticker validation.",
     "Two weekday full runs at the measured 58m54s runtime would use about 2,600 Actions minutes per month before overhead; morning/evening caching and refresh separation need testing before schedules are enabled.",
@@ -1327,6 +1261,41 @@
       },
       "reason": "Stopped conversation is archived while repairing the explicitly requested fresh 50-ticker test. No resumption or recollection authorized. User says do not start test.",
       "recorded_utc": "2026-10-28T04:01:31.705Z"
+    },
+    {
+      "run_id": "41107007342",
+      "code_branch": "planning/api-improvements-20261029-oul8h6",
+      "status": "GPT_RESEARCH_BLOCKED",
+      "source_commit": "f75d6775f97b053d34641cadf99b5d4de577b7dc",
+      "source_directory": "outputs/research/2026-10-29/41107007342",
+      "csv": "outputs/research/2026-10-29/41107007342/screener.csv",
+      "csv_sha256": "7fe3ccdeb17c45db724292a4d10375e1a2b782ccd590781387f0239936b8c581",
+      "rows": 100,
+      "source_readback_verified": true,
+      "gpt_research_enabled": true,
+      "queue": "outputs/research/2026-10-29/41107007342/chatgpt_work_queue.json",
+      "queued_tickers": 51,
+      "queued_fields": 125,
+      "cutoff": "2026-10-29T23:59:59-04:00",
+      "complete": false,
+      "next_action": "Resume the same 125 pending fields when eligible research access is available. Use saved source and checkpoints; do not repeat collection.",
+      "automatic_chatgpt_execution": false,
+      "claimed_by": "/root/gpt_run_coordinator",
+      "selected_model": "gpt-6-luna",
+      "selected_reasoning": "medium",
+      "backend_model_attestation": "not separately exposed",
+      "run_active": false,
+      "claimed_utc": "2026-10-30T19:57:37.684Z",
+      "pending_fields": 125,
+      "accepted_evidence": 0,
+      "last_checkpoint": "outputs/research/2026-10-29/41107007342/chatgpt/research_checkpoint.json",
+      "blocked_sources": [
+        "Web search: both engines return tool errors",
+        "Financial Datasets: zero balance",
+        "TipRanks: monthly quota exhausted"
+      ],
+      "phase": "GPT_RESEARCH_BLOCKED",
+      "suspended_reason": "User chose a separate manual 50 stock GitHub reliability test; preserve this unfinished research without resuming."
     }
   ],
   "run_selection_policy": {
@@ -1495,5 +1464,17 @@
     "repair": "Isolated publication checkout, bounded fresh-head retries, source and GPT input readback, durable handoff",
     "offline_regression": "PASS: remote advance and dirty tracked API state, source/hash verification and replay",
     "collection_repeated": false
+  },
+  "manual_test_cycle": {
+    "target": 50,
+    "gpt_research": false,
+    "automatic_schedules": false,
+    "authorization": "User asked to correct the next batch, run one test of 50, inspect errors and suggest changes, then wait for approval.",
+    "future_runs_require_user_start": true,
+    "offline_checks": {
+      "focused_tests": 143,
+      "subtests": 55,
+      "frozen_files": 8
+    }
   }
 }

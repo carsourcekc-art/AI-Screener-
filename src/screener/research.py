@@ -55,6 +55,10 @@ def discovery_values(record, session):
     # in an explicitly named field, while the normal Price column stays blank.
     valid = frame["Quote Session"].eq(session)
     frame["Source Quote Price"] = frame.get("Price", pd.Series(index=frame.index, dtype=float))
+    # Quote Session preserves the raw quote clock. Data Date describes usable
+    # requested-session prices only, so a newer discovery quote cannot block
+    # completed-session chart prices during a later checkpoint merge.
+    frame.loc[~valid, "Data Date"] = ""
     for column in ("Price", "Volume", "Open", "High", "Low", "Prev Close", "Change"):
         if column in frame:
             frame.loc[~valid, column] = None
@@ -81,7 +85,10 @@ def merge_useful(base, newer):
         stale = right.loc[shared, "Data Date"].fillna("").astype(str).lt(left.loc[shared, "Data Date"].fillna("").astype(str))
         for col in ("Price", "Volume", "Open", "High", "Low", "Prev Close", "Change", "Data Date"):
             if col in right:
-                right.loc[shared[stale], col] = None
+                protected = stale & left.loc[shared, col].notna() if col in left else stale & False
+                if col == "Data Date":
+                    protected = stale & left.loc[shared].get("Price", pd.Series(index=shared, dtype=float)).notna()
+                right.loc[shared[protected], col] = None
     return right.combine_first(left).sort_index().reset_index()
 
 

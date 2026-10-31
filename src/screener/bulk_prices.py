@@ -159,3 +159,50 @@ def fetch_bulk_prices(selected, session, destination, *, http=None, seconds=90):
                   accepted_symbols=len(accepted), runtime_seconds=round(time.monotonic() - start, 3))
     atomic_json(destination / "bulk_prices.json", report)
     return (seed if accepted_frames else None), report
+
+
+def recheck_saved_bars(frame, path, report, session):
+    """Compare already downloaded bars with completed-session Yahoo history.
+
+    Discovery quotes can belong to a different day. Wait for the collector's
+    dated historical prices rather than treating that as an Alpaca failure.
+    This function never makes a request or accepts a price without comparison.
+    """
+    import copy
+    result = copy.deepcopy(report)
+    if not Path(path).is_file() or "Ticker" not in frame:
+        return result
+    with gzip.open(path, "rt", encoding="utf-8") as handle:
+        payload = json.load(handle)
+    if payload.get("session") != session:
+        return result
+    for _, row in frame.iterrows():
+        symbol = str(row.get("Yahoo Ticker") or row["Ticker"])
+        if result.get("rejected", {}).get(symbol) != "NO_FRESH_COMPARISON_QUOTE":
+            continue
+        bar = payload.get("bars", {}).get(symbol, {}).get("bar", {})
+        try:
+            if str(row.get("Data Date"))[:10] != session:
+                continue
+            if pd.Timestamp(bar["t"]).tz_convert("America/New_York").date().isoformat() != session:
+                continue
+            close, volume = float(row["Price"]), float(row["Volume"])
+            if not pd.notna(close) or close <= 0 or not pd.notna(volume) or volume < 0:
+                continue
+            difference = abs(float(bar["c"]) / close - 1)
+            if difference > .005:
+                result["rejected"][symbol] = "CLOSE_CONFLICT"
+                continue
+            if volume > 0 and abs(float(bar["v"]) / volume - 1) > .15:
+                result["rejected"][symbol] = "VOLUME_CONFLICT"
+                continue
+            result["accepted"].append({"ticker": symbol, "latest_close": float(bar["c"]),
+                "yahoo_close": close, "close_difference_pct": difference * 100,
+                "comparison_source": "completed-session Yahoo collector history"})
+            del result["rejected"][symbol]
+        except (KeyError, TypeError, ValueError):
+            continue
+    result["accepted_symbols"] = len(result.get("accepted", []))
+    result["status"] = "COMPLETE" if result["accepted_symbols"] == result.get("requested_symbols") else "PARTIAL"
+    result["rechecked_after_collection"] = True
+    return result

@@ -209,6 +209,10 @@ def main():
                     gpt_research=runtime["gpt_research_enabled"])
     bulk_report_path = output / "bulk_prices.json"
     bulk_report = json.loads(bulk_report_path.read_text()) if bulk_report_path.exists() else {}
+    from screener.bulk_prices import recheck_saved_bars
+    bulk_report = recheck_saved_bars(retained, output / "source_current_bars.json.gz", bulk_report, session)
+    atomic_json(bulk_report_path, bulk_report)
+    health["bulk_price_report"] = bulk_report
     accepted_vwap_tickers = [
         item.get("ticker", "") for item in bulk_report.get("accepted", [])
         if isinstance(item, dict)
@@ -266,6 +270,15 @@ def main():
         len(json.loads(partial_archive.read_text()).get("api_records", []))
         if partial_archive.exists() else None)
     health["digest_status_counts"] = retained.get("Daily Digest AI Status", pd.Series(dtype=object)).value_counts(dropna=False).to_dict()
+    quote_fields = ("Price", "Volume", "Open", "High", "Low", "Prev Close", "Change")
+    price_counts = {name: int(pd.to_numeric(retained.get(name, pd.Series(dtype=float)), errors="coerce").notna().sum())
+                    for name in quote_fields}
+    quality = {"run_id": run_id, "rows": len(retained), "selected_rows": len(selected),
+               "quote_field_counts": price_counts,
+               "status": "COMPLETE_WITH_GAPS" if len(retained) == len(selected) and all(
+                   count == len(selected) for count in price_counts.values()) else "PARTIAL",
+               "note": "Optional blanks remain saved; complete quote coverage is checked separately from job success."}
+    atomic_json(output / "source_quality.json", quality)
     exported = export_frame(retained, reference)
     immutable_csv(output / "extended.csv", retained)
     immutable_csv(output / "screener.csv", exported)
@@ -318,4 +331,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

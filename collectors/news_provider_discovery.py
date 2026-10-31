@@ -322,14 +322,11 @@ class KeyedNewsDiscovery:
                              if isinstance(item, dict) and isinstance(item.get(name), str)]
             evidence_text = ' '.join([title or '', *snippet_parts])
             explicit_matches = [row for row in self.rows if row.get('Ticker', '').upper() in explicit_symbols]
-            matched = list(explicit_matches)
-            if not explicit_symbols:
-                for row in self.rows:
-                    if evidence_text and direct_issuer_title(evidence_text, row['Ticker'], row['Company']):
-                        matched.append(row)
-            # Only an exact-symbol company-news endpoint may associate a result by query scope.
-            if not matched and not explicit_symbols and len(request_association) == 1 and isinstance(request_association[0], dict) and provider == 'finnhub':
-                matched = [request_association[0]]
+            # Related-ticker tags and query scope are discovery hints only.
+            # Require the issuer or an explicit ticker in the headline itself.
+            matched = [row for row in self.rows
+                       if title and direct_issuer_title(title, row['Ticker'], row['Company'])]
+            explicit_matches = [row for row in explicit_matches if row in matched]
             association = [row['Ticker'] for row in matched]
             if not association:
                 association_status = 'ambiguous_or_unmatched'
@@ -544,4 +541,3 @@ class KeyedNewsDiscovery:
         self.partial['pending'] += 1
         self._checkpoint(self.partial)
         return items
-

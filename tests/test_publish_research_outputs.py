@@ -13,6 +13,12 @@ spec.loader.exec_module(publisher)
 
 class PublicationTests(unittest.TestCase):
     def test_dirty_runner_remote_advance_and_idempotent_handoff(self):
+        self.exercise(True)
+
+    def test_source_only_save_is_complete_and_has_download_links(self):
+        self.exercise(False)
+
+    def exercise(self, enabled):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             remote, runner, other = [root / p for p in ("remote", "runner", "other")]
@@ -41,10 +47,13 @@ class PublicationTests(unittest.TestCase):
                 value = data if name.endswith('.csv') else b'{}'
                 (output / name).write_bytes(value); hashes[name] = hashlib.sha256(value).hexdigest()
             (output / "manifest.json").write_text(json.dumps(hashes))
-            (output / "source_delivery.json").write_text(json.dumps(dict(run_id="123", csv="screener.csv", rows=1, sha256=hashlib.sha256(data).hexdigest(), gpt_research_enabled=True)))
+            (output / "source_delivery.json").write_text(json.dumps(dict(run_id="123", csv="screener.csv", rows=1, sha256=hashlib.sha256(data).hexdigest(), gpt_research_enabled=enabled)))
             (runner / "state/news_api_usage.json").write_text('{"used": 2}')
             result = publisher.publish(runner, "123", branch)
-            self.assertEqual(result['status'], 'READY_FOR_GPT')
+            self.assertEqual(result['status'], 'READY_FOR_GPT' if enabled else 'GPT_DISABLED')
+            self.assertEqual(result['complete'], not enabled)
+            self.assertIn('/actions/runs/123', result['run_url'])
+            self.assertIn('/raw/', result['csv_download_url'])
             self.assertEqual(git(runner, "show", "origin/" + branch + ":state/news_api_usage.json"), b'{"used": 2}')
             self.assertEqual((runner / "state/news_api_usage.json").read_text(), '{"used": 2}')
             self.assertEqual(git(runner, "show", "origin/" + branch + ":launcher.json"), b'{}')

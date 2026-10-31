@@ -214,6 +214,23 @@ def rebucket_news_frame(frame, cutoff):
                     "publication_verified": row.get(next((bucket["status"] for bucket in NEWS_BUCKETS
                          if bucket["title"] == title), "")) == "VERIFIED_OBSERVED_HEADLINE"}
                    for title, url, stamp, summary, source, provenance in slots]
+        from collectors.news_sources import direct_issuer_title
+        ticker, company = str(row.get("Ticker") or row.get("Yahoo Ticker") or ""), row.get("Company")
+        if isinstance(company, str) and company.strip() and company.lower() != "nan":
+            rejected = [story for story in stories if isinstance(story.get("title"), str)
+                        and story["title"].strip() and not direct_issuer_title(story["title"], ticker, company)]
+            stories = [story for story in stories if isinstance(story.get("title"), str)
+                       and direct_issuer_title(story["title"], ticker, company)]
+            if rejected:
+                if "News Rejected Associations" not in out:
+                    out["News Rejected Associations"] = None
+                out.at[index, "News Rejected Associations"] = json.dumps(rejected, default=str)
+                # A digest made from rejected stories cannot survive a merge.
+                for column in ("Daily Digest", "Daily Digest Method", "Daily Digest Provider"):
+                    if column in out:
+                        out.at[index, column] = None
+                if "Daily Digest AI Status" in out:
+                    out.at[index, "Daily Digest AI Status"] = "NEWS_ASSOCIATION_REJECTED"
         unresolved = unresolved_candidates(stories, cutoff, row.get("News Unresolved Candidates"))
         if unresolved:
             if "News Unresolved Candidates" not in out:

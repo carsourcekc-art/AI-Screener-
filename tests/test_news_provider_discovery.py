@@ -34,8 +34,8 @@ def test_vendor_date_future_and_unrelated_records_excluded():
     client = Client({'status': 'success', 'results': items})
     discovery = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'GORMAN RUPP CO'}], cutoff, client, env={'newsdataio': 'SECRET'})
     result = discovery.load()
-    assert len(result['items']) == 2  # A vendor's explicit GRC association is usable even without the full issuer name.
-    assert result['items'][1]['symbols'] == ['GRC']
+    assert len(result['items']) == 1  # Related ticker tags alone cannot prove company relevance.
+    assert result['items'][0]['symbols'] == ['GRC']
     assert not result['items'][0].get('publication_verified')
     assert result['pending'] > 0
     assert 'SECRET' not in json.dumps(discovery.report)
@@ -168,7 +168,7 @@ def test_monthly_undated_fallback_is_archived_without_a_csv_candidate(tmp_path):
 def test_api_supplied_news_fills_bucket_without_publisher_fetch_and_keeps_summary(tmp_path):
     from collectors.keyless_fields import merge_verified_news_fields
     cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
-    payload = {'news': [{'headline': 'Quarterly update from unnamed entity',
+    payload = {'news': [{'headline': 'Quarterly update from Gorman Rupp (GRC)',
                         'url': 'https://publisher.example/story?token=do-not-save',
                         'datetime': int(datetime(2026, 10, 12, 12, tzinfo=timezone.utc).timestamp()),
                         'summary': 'Provider source summary.' , 'symbol': 'GRC'}]}
@@ -185,7 +185,7 @@ def test_api_supplied_news_fills_bucket_without_publisher_fetch_and_keeps_summar
         feeds=(), discovery=lambda: result)
     observed = source.items_for('GRC', 'Gorman Rupp')
     fields = merge_verified_news_fields({}, observed, cutoff, {})
-    assert fields['News Title'] == 'Quarterly update from unnamed entity'
+    assert fields['News Title'] == 'Quarterly update from Gorman Rupp (GRC)'
     assert fields['News Summary'] == 'Provider source summary.'
     assert fields['News Provenance'] == 'api_supplied_publisher_not_checked'
     assert fields['News Status'] in {'EXISTING_SOURCE_PARTIAL', 'EXISTING_SOURCE'}
@@ -351,7 +351,7 @@ def test_explicit_multiticker_association_is_usable_but_generic_query_alone_is_n
     provider = KeyedNewsDiscovery(rows, cutoff, Client({}), env={})
     stamp = '2026-10-13T12:00:00Z'
     multi = provider._items('alpaca', {'news': [{
-        'headline': 'Market-wide headline', 'url': 'https://publisher.example/multi?id=1',
+        'headline': 'Gorman Rupp (GRC) and Acme Brands (ABC) report results', 'url': 'https://publisher.example/multi?id=1',
         'created_at': stamp, 'symbols': ['GRC', 'ABC'],
     }]}, 'news')
     assert len(multi) == 1
@@ -368,7 +368,7 @@ def test_explicit_multiticker_association_is_usable_but_generic_query_alone_is_n
         'publishedAt': stamp, 'description': 'Gorman Rupp announced an operating update.',
     }]}, 'articles', one_row)
     assert unrelated == []
-    assert len(associated_snippet) == 1
+    assert associated_snippet == []  # A summary-only mention cannot establish headline relevance.
     assert provider.partial['api_records'][-2]['association_status'] == 'ambiguous_or_unmatched'
 
 

@@ -20,7 +20,7 @@ on:
       gpt_research:
         description: Prepare ChatGPT research after delivering the source CSV
         required: false
-        default: true
+        default: false
         type: boolean
       gemini_digest:
         description: Summarize supplied news with Gemini independently of ChatGPT research
@@ -118,6 +118,14 @@ jobs:
       - name: Preserve partial CSV delivery and API archives
         if: always() && steps.version.outcome == 'success'
         run: python scripts/preserve_research_outputs.py --run-id "$GITHUB_RUN_ID"
+      - name: Downloadable screener CSV
+        if: always() && steps.version.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: screener-csv-${{ github.run_id }}
+          path: outputs/research/*/${{ github.run_id }}/screener.csv
+          retention-days: 30
+          if-no-files-found: warn
       - name: Preserve data and source evidence
         if: always() && steps.version.outcome == 'success'
         uses: actions/upload-artifact@v4
@@ -139,5 +147,3 @@ jobs:
         with:
           path: .cache/compact
           key: compact-data-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
-
-
