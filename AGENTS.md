@@ -1,3 +1,14 @@
+# Current authorized saved data API comparison
+
+The user authorized one Groq, NVIDIA and Gemini comparison using saved run
+41175802767 without recollecting stocks. Request compare3-20261031T091551Z.
+See docs/API_COMPARISON_2026-10-31.md. The isolated comparison may call all
+three providers and Groq browser search for saved missing fields. Keep original
+source files and production provider settings intact. Do not monitor GitHub
+continuously; inspect completion and results after the bounded workflow ends.
+All schedules remain off. This overrides older no live call instructions only
+for this expressly authorized comparison, not for another screener collection.
+
 # Current Gemini digest correction and test authorization
 
 The user requested per-field counts for completed run 41170347817, correction
