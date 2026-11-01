@@ -1,0 +1,130 @@
+{
+  "session": "2026-10-30",
+  "cutoff": "2026-10-30T23:59:59-04:00",
+  "stages": {
+    "unvisited_source_news": {
+      "status": "COMPLETE",
+      "visited": 1,
+      "total": 1,
+      "pending": 0,
+      "companies_with_headlines": 1,
+      "limited_or_failed": 1,
+      "http": {
+        "requests": 10,
+        "completed": 10,
+        "http_errors": 1,
+        "timeouts": 0,
+        "worker_errors": 0,
+        "bytes": 247011,
+        "stopped_sources": [],
+        "remaining_requests": 50,
+        "remaining_seconds": 78.62776553900017
+      },
+      "http_scope": "shared news APIs, feeds and publisher pages"
+    },
+    "market": "COMPLETE",
+    "web_supplement": "SKIPPED_BY_REQUEST",
+    "gemini": {
+      "OK": 23,
+      "MODEL_OMITTED_TICKER": 1,
+      "NEWS_SOURCE_PARTIAL_NO_MATCH": 1
+    }
+  },
+  "gemini_accounting": {
+    "requests": 2,
+    "batches": [
+      {
+        "tickers_submitted": 12,
+        "input_characters": 23527,
+        "http_seconds": 5.268,
+        "accepted": 11,
+        "ticker_outcomes": {
+          "LUNR": "OK",
+          "ACRS": "OK",
+          "UGP": "OK",
+          "BOW": "OK",
+          "SB": "OK",
+          "AMC": "OK",
+          "CMP": "MODEL_OMITTED_TICKER",
+          "HLF": "OK",
+          "UCTT": "OK",
+          "QMCO": "OK",
+          "FTRE": "OK",
+          "ULCC": "OK"
+        },
+        "usage": {
+          "promptTokenCount": 7442,
+          "candidatesTokenCount": 684,
+          "totalTokenCount": 8126,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 7442
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "finish_reason": "STOP"
+      },
+      {
+        "tickers_submitted": 12,
+        "input_characters": 18511,
+        "http_seconds": 3.992,
+        "accepted": 12,
+        "ticker_outcomes": {
+          "MCHB": "OK",
+          "LOB": "OK",
+          "ABG": "OK",
+          "SITC": "OK",
+          "LGN": "OK",
+          "CTY": "OK",
+          "SHLS": "OK",
+          "JAKK": "OK",
+          "HTB": "OK",
+          "TREX": "OK",
+          "BUSE": "OK",
+          "ZTR": "OK"
+        },
+        "usage": {
+          "promptTokenCount": 6048,
+          "candidatesTokenCount": 801,
+          "totalTokenCount": 6849,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 6048
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "finish_reason": "STOP"
+      }
+    ],
+    "ticker_outcomes": {
+      "ABG": "OK",
+      "ACRS": "OK",
+      "AMC": "OK",
+      "BOW": "OK",
+      "BUSE": "OK",
+      "CMP": "MODEL_OMITTED_TICKER",
+      "CTY": "OK",
+      "FTRE": "OK",
+      "HLF": "OK",
+      "HTB": "OK",
+      "JAKK": "OK",
+      "LGN": "OK",
+      "LOB": "OK",
+      "LUNR": "OK",
+      "MCHB": "OK",
+      "QMCO": "OK",
+      "SB": "OK",
+      "SHLS": "OK",
+      "SITC": "OK",
+      "TREX": "OK",
+      "UCTT": "OK",
+      "UGP": "OK",
+      "ULCC": "OK",
+      "ZTR": "OK"
+    }
+  }
+}

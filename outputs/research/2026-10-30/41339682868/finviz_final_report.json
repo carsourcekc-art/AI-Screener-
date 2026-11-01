@@ -1,0 +1,37 @@
+{
+  "attempted": 1,
+  "retries": 0,
+  "filled": [
+    {
+      "ticker": "CTY",
+      "field": "Insider Ownership",
+      "value": 39.99
+    },
+    {
+      "ticker": "CTY",
+      "field": "Institutional Ownership",
+      "value": 14.68
+    }
+  ],
+  "errors": [],
+  "attempts": [
+    {
+      "ticker": "CTY",
+      "status": "OK",
+      "wanted": [
+        "Shares Float",
+        "Insider Ownership",
+        "Institutional Ownership",
+        "Short Float",
+        "Short Ratio"
+      ],
+      "retrieved_at": "2026-11-01T19:13:34.790626+00:00"
+    }
+  ],
+  "skipped": [],
+  "status": "COMPLETE",
+  "source_date": null,
+  "snapshot_basis": "current undated quote snapshot; not proven available at historical cutoff",
+  "eligible_rows": 1,
+  "duration_seconds": 0.966
+}

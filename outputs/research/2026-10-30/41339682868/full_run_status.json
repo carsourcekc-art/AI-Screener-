@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "run_id": "41339682868",
+  "status": "SOURCE_SAVED_GPT_DISABLED",
+  "complete": false,
+  "cutoff": "2026-10-30T23:59:59-04:00",
+  "news_contract_version": 2,
+  "news_window_days": 28,
+  "primary_news_window_days": 7,
+  "news_window_start": "2026-10-02T00:00:00-04:00",
+  "baseline_hashes": {
+    "extended.csv": "bba1395fc5820446ca1099f0c1fce8ec34243a4618f70d2f2b124c94e7ea9734",
+    "screener.csv": "8a6c0971f9a628cd3cae92022606041b2c6ef44d209e81e682cb84dc32aa2fec"
+  },
+  "required_research_coverage_policy": 2,
+  "rows": 25,
+  "queued_tickers": 15,
+  "queued_fields": 32,
+  "required_phases": [
+    "github_sources_and_apis",
+    "github_save_and_readback"
+  ],
+  "start_prompt": "docs/RUN_FULL_SCREENER.txt",
+  "procedure": "docs/FULL_RUN_PROCEDURE.md",
+  "note": "A successful GitHub source job is not a completed combined run.",
+  "execution_options": {
+    "gpt_research_enabled": false,
+    "gemini_enabled": true,
+    "gemini_request_budget": 8
+  },
+  "source_delivery": "source_delivery.json"
+}
