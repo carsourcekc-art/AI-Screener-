@@ -41,10 +41,10 @@ def validate_request(path, data):
     if type(data.get("target")) is not int or data["target"] not in ALLOWED_TARGETS:
         raise ValueError("Collection target must be 25, 50, 100, 200 or 500 tickers")
     required = {"enabled", "action", "authorization", "request_id", "target"}
-    optional = {"gpt_research", "gemini_digest", "gemini_request_budget"}
+    optional = {"gpt_research", "gemini_digest", "gemini_request_budget", "fresh_sources"}
     if not required <= set(data) <= required | optional:
         raise ValueError("Unknown flags are not allowed in source requests")
-    for name in ("gpt_research", "gemini_digest"):
+    for name in ("gpt_research", "gemini_digest", "fresh_sources"):
         if name in data and type(data[name]) is not bool:
             raise ValueError(name + " must be boolean")
     if "gemini_request_budget" in data and (type(data["gemini_request_budget"]) is not int
@@ -189,7 +189,7 @@ def dispatch():
             ensure_no_unfinished_run(read_current_state())
             # One POST only. Ambiguous delivery is never retried blindly.
             inputs = {"target": str(request["target"]), "request_id": request["request_id"]}
-            for name in ("gpt_research", "gemini_digest", "gemini_request_budget"):
+            for name in ("gpt_research", "gemini_digest", "gemini_request_budget", "fresh_sources"):
                 if name in request:
                     inputs[name] = str(request[name]).lower()
             api("POST", "actions/workflows/" + WORKFLOW + "/dispatches",

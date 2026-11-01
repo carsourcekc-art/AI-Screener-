@@ -22,6 +22,11 @@ on:
         required: false
         default: false
         type: boolean
+      fresh_sources:
+        description: Test sources using an empty local data cache and news ledger
+        required: false
+        default: true
+        type: boolean
       gemini_digest:
         description: Summarize supplied news with Gemini independently of ChatGPT research
         required: false
@@ -78,6 +83,7 @@ jobs:
       - name: Check installed source runtime before provider calls
         run: python scripts/verify_source_runtime.py
       - name: Restore proven compact cache
+        if: ${{ !inputs.fresh_sources }}
         id: cache
         uses: actions/cache/restore@v4
         with:
@@ -85,7 +91,7 @@ jobs:
           key: compact-data-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: compact-data-${{ runner.os }}-
       - name: Restore optional earlier seed
-        if: steps.cache.outputs.cache-matched-key == ''
+        if: ${{ !inputs.fresh_sources && steps.cache.outputs.cache-matched-key == '' }}
         uses: actions/cache/restore@v4
         with:
           path: .cache/smcolab
@@ -110,6 +116,7 @@ jobs:
           SCREENER_PROVIDER_USAGE_PATH: ${{ github.workspace }}/state/news_api_usage.json
           SCREENER_NEWS_LEDGER_PATH: ${{ github.workspace }}/state/rolling_news_v1.json
           SCREENER_KEYED_NEWS: '1'
+          SCREENER_FRESH_SOURCES: ${{ inputs.fresh_sources && '1' || '0' }}
           SCREENER_GPT_RESEARCH_ENABLED: ${{ inputs.gpt_research && '1' || '0' }}
           SCREENER_SKIP_GEMINI: ${{ inputs.gemini_digest && '0' || '1' }}
           SCREENER_GEMINI_REQUEST_BUDGET: ${{ inputs.gemini_request_budget }}
@@ -145,7 +152,7 @@ jobs:
         run: |
           python scripts/publish_research_outputs.py --run-id "$GITHUB_RUN_ID"
       - name: Save completed and partial cache
-        if: always() && steps.version.outcome == 'success'
+        if: ${{ always() && steps.version.outcome == 'success' && !inputs.fresh_sources }}
         uses: actions/cache/save@v4
         with:
           path: .cache/compact

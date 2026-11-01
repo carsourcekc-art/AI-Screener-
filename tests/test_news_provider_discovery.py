@@ -150,14 +150,16 @@ def test_alpaca_reads_next_page_without_refetching_first():
     assert client.calls[1][1]['params']['page_token'] == 'page-2'
 
 
-def test_monthly_undated_fallback_is_archived_without_a_csv_candidate(tmp_path):
+def test_monthly_undated_fallback_is_archived_for_publisher_check(tmp_path):
     cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
     client = PostClient({'results': [{'title': 'Gorman Rupp announces results',
                                     'url': 'https://publisher.example/results'}]})
     provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}], cutoff, client,
         env={'PARALLEL_API_KEY': 'PRIVATE'}, budget_path=tmp_path / 'usage.json')
     items = provider.search('parallel', provider.rows[0])
-    assert items == []
+    assert len(items) == 1
+    assert items[0]['provenance'] == 'search_candidate_publisher_required'
+    assert items[0]['content']['pubDate'] is None
     assert provider.partial['api_records'][0]['date_status'] == 'missing'
     assert provider.partial['api_records'][0]['eligibility_status'] == 'pending'
     assert client.calls[0][1]['json']['mode'] == 'fast'

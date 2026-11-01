@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from screener.compact import atomic_json, finish_stage_report
 from screener.run_metrics import save_run_summary
+from screener.source_cache import source_cache_paths
 
 
 def preserve(root, run_id):
@@ -28,17 +29,19 @@ def preserve(root, run_id):
     output = outputs[0]
     health_path = output / "health.json"
     health = json.loads(health_path.read_text()) if health_path.exists() else {}
+    fresh = health.get('source_cache', {}).get('mode') == 'FRESH_SOURCES'
+    cache, news_ledger, usage_ledger = source_cache_paths(root, run_id, fresh)
     finish_stage_report(output / "stage_timings.json", status="INTERRUPTED")
     started = datetime.fromisoformat(health["started_utc"]).timestamp() if health.get("started_utc") else 0
     archived = []
     for name in ("keyed_news_discovery_partial.json", "keyed_news_discovery_report.json",
                  "keyless_news_report.json", "news_stage_progress.json"):
-        path = root / ".cache/compact" / name
+        path = cache / name
         if path.is_file() and path.stat().st_mtime >= started:
             shutil.copy2(path, output / name)
             archived.append(name)
-    for name in ("rolling_news_v1.json", "news_api_usage.json"):
-        path = root / "state" / name
+    for name, path in (("rolling_news_v1.json", news_ledger),
+                       ("news_api_usage.json", usage_ledger)):
         if path.is_file():
             shutil.copy2(path, output / name)
             archived.append(name)

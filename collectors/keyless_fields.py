@@ -231,7 +231,8 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
                     break
                 candidates = provider.search(route, {'Ticker': symbol, 'Company': company})
                 if candidates:
-                    source.add_candidates(candidates, symbol, company)
+                    source.add_candidates(candidates, symbol, company,
+                                          api_records=provider.partial['api_records'])
                     observed = source.items_for(symbol, company)
                     fields = merge_verified_news_fields(row, observed, cutoff, keyword_groups)
         for column, value in fields.items():
@@ -263,7 +264,10 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
     if on_checkpoint:
         on_checkpoint(result)
     pending = total - checked
-    return result, {"status": "PARTIAL" if pending else "COMPLETE",
+    report = {"status": "PARTIAL" if pending else "COMPLETE",
                     "visited": checked, "total": total, "pending": pending,
                     "companies_with_headlines": with_news,
-                    "limited_or_failed": limited, "http": client.report()}
+                    "limited_or_failed": limited, "http": client.report(),
+                    "http_scope": "shared news APIs, feeds and publisher pages"}
+    checkpoint(cache_dir / 'keyless_news_report.json', report)
+    return result, report

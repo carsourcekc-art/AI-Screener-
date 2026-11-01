@@ -1,5 +1,13 @@
 # Screener source inventory
 
+Latest review: see [source recovery](SOURCE_RECOVERY_2026-11-01.md). Saved run
+41277256276 improves field coverage versus the same earlier 25 tickers. New
+repairs retain usable fallback articles, verify undated search links at their
+publisher, correct duplicate request counting and record adapter requests.
+TradingView detail enrichment ran in the saved test; only its optional broad
+discovery path was unused. Fresh source testing is now a separate cache option.
+These repairs have offline checks only and no new source run.
+
 Sol has since corrected the Finviz final pass and digest handling and added
 optional TradingView discovery. See [the current implementation review](SOL_BATCH_REVIEW_20261031.md).
 The measurements below remain the saved earlier run, rather than new live results.

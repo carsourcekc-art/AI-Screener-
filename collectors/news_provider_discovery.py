@@ -354,6 +354,10 @@ class KeyedNewsDiscovery:
             eligible = bool(title and public_link and in_window and association and
                             (len(association) == 1 or explicit_matches) and
                             host not in ('news.google.com', 'www.bing.com'))
+            publisher_candidate = bool(provider in MONTHLY and date_status == 'missing'
+                and title and public_link and association
+                and (len(association) == 1 or explicit_matches)
+                and host not in ('news.google.com', 'www.bing.com'))
             eligibility = 'eligible' if eligible else ('pending' if date_status != 'valid' or not association else 'rejected')
             raw_record = {'provider': provider,
                           'request_id': request_id,
@@ -368,6 +372,17 @@ class KeyedNewsDiscovery:
             if not isinstance(item, dict):
                 continue
             if not eligible:
+                # Search APIs can omit original publication time. They can still
+                # supply a link for bounded original-publisher verification.
+                # Never put an undated snippet directly into a dated news slot.
+                if publisher_candidate:
+                    output.append({'content': {'title': title,
+                        'canonicalUrl': {'url': safe_link}, 'pubDate': None},
+                        'discovery_provider': provider, 'symbols': association,
+                        'provenance': 'search_candidate_publisher_required',
+                        'publication_verified': False})
+                    record['publisher_verification_candidates'] = record.get(
+                        'publisher_verification_candidates', 0) + 1
                 continue
             summary = item.get('summary') or item.get('description') or item.get('snippet') or item.get('content') or ''
             output.append({'content': {'title': title, 'canonicalUrl': {'url': safe_link},
@@ -530,6 +545,7 @@ class KeyedNewsDiscovery:
             headers = {'Authorization': 'Bearer ' + key}
             body = {'query': query, 'search_depth': 'basic', 'topic': 'news', 'max_results': 10,
                     'start_date': self.low.date().isoformat(), 'end_date': self.cutoff.date().isoformat(),
+                    'include_published_date': True,
                     'include_answer': False, 'include_raw_content': False, 'auto_parameters': False}
         else:
             url = 'https://api.linkup.so/v1/search'

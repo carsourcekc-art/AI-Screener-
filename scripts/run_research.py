@@ -30,6 +30,7 @@ from screener.full_run import prepare as prepare_full_run
 from screener.news_history import rebucket_news_frame, NEWS_BUCKETS
 from screener.run_metrics import save_run_summary
 from screener.finviz_backup import enrich_retained_finviz
+from screener.source_cache import source_cache_paths, fresh_source_option
 
 
 def source_delivery(output, frame, reference, *, run_id, cutoff, gpt_research, final=False):
@@ -53,10 +54,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--target", type=int, default=500)
     parser.add_argument("--bulk-prices", action="store_true", help="Try checked Alpaca batch histories before Yahoo fallbacks")
+    parser.add_argument("--fresh-sources", action=argparse.BooleanOptionalAction, default=None,
+                        help="Use an empty run cache and news ledger; keep shared API limits")
     parser.add_argument("--gpt-research", action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument("--gemini", action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument("--gemini-request-budget", type=int, default=None)
     args = parser.parse_args()
+    if args.fresh_sources is None:
+        args.fresh_sources = fresh_source_option(os.getenv('SCREENER_FRESH_SOURCES'))
     if not 1 <= args.target <= 1000:
         parser.error("--target must be between 1 and 1000")
     branch = target_branch()
@@ -65,7 +70,9 @@ def main():
     run_id = os.environ.get("GITHUB_RUN_ID", datetime.now(timezone.utc).strftime("local-%Y%m%dT%H%M%SZ"))
     output = ROOT / "outputs/research" / session / run_id
     work = ROOT / ".cache/research_run" / run_id
-    cache = ROOT / ".cache/compact"
+    cache, news_ledger, provider_usage = source_cache_paths(ROOT, run_id, args.fresh_sources)
+    if args.fresh_sources and cache.exists() and any(cache.iterdir()):
+        raise RuntimeError('Fresh source cache already contains data; use a new authorized run ID')
     results = work / "results"
     for path in (output, results, cache):
         path.mkdir(parents=True, exist_ok=True)
@@ -79,6 +86,14 @@ def main():
         "retention_policy": "Keep useful incomplete rows and already-returned basic records",
         "account_credits_before_run": "Unknown; earlier usage is not assumed to be zero",
         "automatic_daily_schedule": False}
+    health['source_cache'] = {
+        'mode': 'FRESH_SOURCES' if args.fresh_sources else 'REUSE_CACHE',
+        'data_cache': str(cache.relative_to(ROOT)),
+        'news_ledger': str(news_ledger.relative_to(ROOT)),
+        'provider_usage_ledger': str(provider_usage.relative_to(ROOT)),
+        'prior_market_data_reuse_allowed': not args.fresh_sources,
+        'provider_limits_reset': False,
+        'scope': 'Local source caches only; external providers may cache their own responses.'}
     def save(status, **extra):
         health.update(status=status, runtime_seconds=round(time.monotonic() - started, 3), **extra)
         atomic_json(output / "health.json", health)
@@ -114,8 +129,8 @@ def main():
     reference = json.loads((ROOT / "docs/reference/research_export_schema.json").read_text())
     discovery_path = work / "discovery.json"
     env = os.environ.copy()
-    env["SCREENER_PROVIDER_USAGE_PATH"] = str(ROOT / "state/news_api_usage.json")
-    env["SCREENER_NEWS_LEDGER_PATH"] = str(ROOT / "state/rolling_news_v1.json")
+    env["SCREENER_PROVIDER_USAGE_PATH"] = str(provider_usage)
+    env["SCREENER_NEWS_LEDGER_PATH"] = str(news_ledger)
     env["SCREENER_SOURCE_CUTOFF"] = cutoff.isoformat()
     env["SCREENER_SOURCE_OUTPUT_DIR"] = str(output)
     env["SCREENER_FINANCIAL_SECONDS"] = str(runtime["financial_seconds"])
@@ -139,7 +154,7 @@ def main():
     env["SCREENER_RESEARCH_NEWSDATA_CAP"] = str(runtime["newsdata_request_cap"])
     env["SCREENER_RESEARCH_ALPACA_NEWS_CAP"] = str(runtime["alpaca_news_request_cap"])
     # Reuse the proven compact cache rather than repeating prior provider work.
-    if not (cache / "seeded.json").exists():
+    if not args.fresh_sources and not (cache / "seeded.json").exists():
         legacy = ROOT / ".cache/smcolab"
         copied = []
         if legacy.exists():
@@ -297,7 +312,7 @@ def main():
         if source_report.exists() and (report_name == "rolling_news_v1.json" or
                 source_report.stat().st_mtime >= datetime.fromisoformat(health["started_utc"]).timestamp()):
             shutil.copy2(source_report, output / report_name)
-    durable_ledger = ROOT / "state/rolling_news_v1.json"
+    durable_ledger = news_ledger
     if durable_ledger.exists():
         shutil.copy2(durable_ledger, output / "rolling_news_v1.json")
     slot_columns = [bucket["title"] for bucket in NEWS_BUCKETS] + ["News Title 2", "News Title 3"]

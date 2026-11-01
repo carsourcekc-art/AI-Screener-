@@ -79,3 +79,31 @@ def test_optional_discovery_counts_each_provider_once(tmp_path):
     (tmp_path / 'bulk_discovery_report.json').write_text(json.dumps({'provider': 'TradingView', 'requests': 2, 'fallback_used': True}))
     summary = build_run_summary(tmp_path, {'discovery_requests': {'requests': 13}})
     assert summary['provider_usage']['known_requests_lower_bound'] == 15
+
+
+def test_shared_news_transport_is_not_added_twice_and_includes_unvisited_rows(tmp_path):
+    write_csv(tmp_path / 'extended.csv', [{'Ticker': 'ABC', 'Price': '2'}])
+    (tmp_path / 'keyed_news_discovery_report.json').write_text(json.dumps(
+        {'providers': {'finnhub': {'requests': 5, 'http_statuses': [200] * 5}}}))
+    (tmp_path / 'keyless_news_report.json').write_text(json.dumps(
+        {'http': {'requests': 12, 'http_errors': 2}}))
+    sub = tmp_path / 'unvisited_source_news'
+    sub.mkdir()
+    (sub / 'keyed_news_discovery_report.json').write_text(json.dumps(
+        {'providers': {'alpaca': {'requests': 1, 'http_statuses': [200]}}}))
+    (tmp_path / 'extras_report.json').write_text(json.dumps(
+        {'stages': {'unvisited_source_news': {'http': {'requests': 3}}}}))
+    (tmp_path / 'tested_sources_report.json').write_text(json.dumps(
+        {'providers': {'TradingView scanner': {'requests': 1, 'http_statuses': [200]}}}))
+    report = build_run_summary(tmp_path, {})['provider_usage']
+    assert report['known_requests_lower_bound'] == 16
+    children = [row for row in report['sources'] if row['provider'] in {'finnhub', 'alpaca'}]
+    assert len(children) == 2
+    assert all(row['counted_in_total'] is False for row in children)
+
+
+def test_news_attempts_are_counted_when_transport_receipt_is_absent(tmp_path):
+    (tmp_path / 'keyed_news_discovery_report.json').write_text(json.dumps(
+        {'providers': {'finnhub': {'requests': 2, 'http_statuses': [200, 200]}}}))
+    report = build_run_summary(tmp_path, {})['provider_usage']
+    assert report['known_requests_lower_bound'] == 2

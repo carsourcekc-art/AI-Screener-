@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import re
 import time
+from urllib.parse import urlparse
 
 import pandas as pd
 import requests
@@ -236,6 +237,7 @@ class TestedEnrichment:
         self.errors = []
         self.tv_loaded = False
         self.request_attempts = 0
+        self.request_receipts = []
 
     def save(self, name, value):
         path = self.out/name
@@ -259,6 +261,14 @@ class TestedEnrichment:
             self.errors.append({'source':name,'status':'TIME_BUDGET_EXHAUSTED'})
             return None
         meta = {'source_url':url, 'fetched_at':datetime.now(timezone.utc).isoformat()}
+        started = time.monotonic()
+        host = urlparse(url).hostname or ''
+        provider = ('TradingView scanner' if host == 'scanner.tradingview.com' else
+                    'SEC' if host == 'sec.gov' or host.endswith('.sec.gov') else
+                    'FINRA' if host == 'finra.org' or host.endswith('.finra.org') else
+                    'Alpaca field adapter' if host.endswith('.alpaca.markets') else host)
+        receipt = {'provider': provider, 'source': name, 'status': 'STARTED'}
+        self.request_receipts.append(receipt)
         try:
             timeout = max(.1, min(10, self.deadline-time.monotonic()))
             self.request_attempts += 1
@@ -266,16 +276,49 @@ class TestedEnrichment:
                 json=payload, params=params, headers={'User-Agent':'AI-Screener/1.0',
                 'Accept':'application/json', **(headers or {})}, timeout=timeout)
             meta['http_status'] = response.status_code
+            receipt['http_status'] = response.status_code
             response.raise_for_status()
             data = response.json()
+            receipt['status'] = 'OK'
             self.save(name+'.json.gz', {'request':{'url':url,'params':params,'payload':payload},
                                      'metadata':meta,'response':data})
             return data, meta
         except Exception as exc:
+            receipt.update(status='SOURCE_UNAVAILABLE', error_type=type(exc).__name__)
             meta.update(status='SOURCE_UNAVAILABLE',error_type=type(exc).__name__)
             self.errors.append(meta)
             self.save(name+'_error.json', meta)
             return None
+        finally:
+            receipt['duration_seconds'] = round(time.monotonic() - started, 3)
+            try:
+                self.save_request_report()
+            except (OSError, TypeError, ValueError):
+                pass
+
+    def save_request_report(self):
+        """Keep actual adapter use visible even when another adapter later fails."""
+        providers = {}
+        for record in self.request_receipts:
+            stats = providers.setdefault(record['provider'], {'requests': 0,
+                'http_statuses': [], 'failures': 0, 'duration_seconds': 0.0})
+            stats['requests'] += 1
+            if 'http_status' in record:
+                stats['http_statuses'].append(record['http_status'])
+            stats['failures'] += int(record['status'] != 'OK')
+            stats['duration_seconds'] += record.get('duration_seconds', 0)
+        report = {'providers': providers, 'requests': self.request_receipts,
+                  'capture_id': self.capture_id, 'source_date': None,
+                  'source_date_note': 'Retrieval time is not a historical source date.'}
+        self.save('tested_sources_report.json', report)
+        output = os.environ.get('SCREENER_SOURCE_OUTPUT_DIR')
+        if output:
+            # Reporting must never undo accepted fields or block CSV delivery.
+            try:
+                from screener.compact import atomic_json
+                atomic_json(Path(output) / 'tested_sources_report.json', report)
+            except (OSError, ValueError):
+                pass
 
     def load_tradingview(self, tickers):
         self.tv_loaded = True

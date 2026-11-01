@@ -345,15 +345,29 @@ class RollingNewsSources:
         unique = list(dict.fromkeys(candidates))
         return unique, successes, failures, len(pages)
 
-    def add_candidates(self, items, symbol, company_name):
+    def add_candidates(self, items, symbol, company_name, *, api_records=None):
         """Add search candidates without treating snippets/dates as verification."""
         with self._lock:
             known = {row['content']['canonicalUrl']['url'] for row in self._shared}
             for row in items:
                 url = row.get('content', {}).get('canonicalUrl', {}).get('url')
-                if _public_url(url) and url not in known:
-                    self._shared.insert(0, row)
-                    known.add(url)
+                if _public_url(url):
+                    # items_for builds final API stories from observed, not _shared.
+                    # Keep the accepted fallback in both views and the rolling cache.
+                    saved = self.state['observed'].get(canonical_url(url))
+                    if (saved and saved.get('provenance') == 'api_supplied_publisher_not_checked'
+                            and row.get('provenance') == 'search_candidate_publisher_required'):
+                        continue  # An undated repeat must not erase dated API evidence.
+                    self.state['observed'][canonical_url(url)] = row
+                    if url not in known:
+                        self._shared.insert(0, row)
+                        known.add(url)
+                    provider = row.get('discovery_provider')
+                    if provider:
+                        self._shared_successes.append(str(provider) + ' bounded search')
+            self.state['api_records'] = _merge_api_receipts(
+                self.state.get('api_records', []), api_records)
+            self._save()
             for key in list(self._results):
                 if key[:2] == (str(symbol), str(company_name)):
                     del self._results[key]

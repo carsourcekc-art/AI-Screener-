@@ -59,6 +59,8 @@ def _status_counts(values):
 
 
 def _failure_count(report: dict[str, Any]) -> int | None:
+    if isinstance(report.get("failures"), int):
+        return report["failures"]
     counts = report.get("http_status_counts")
     if isinstance(counts, dict):
         total = 0
@@ -194,17 +196,36 @@ def _provider_usage(output: Path, health: dict[str, Any]):
     if isinstance(yahoo, dict):
         sources.append(_usage_row("ticker details and history", "Yahoo", yahoo.get("requests"), yahoo))
 
-    news = _json(output / "keyed_news_discovery_report.json")
-    providers = news.get("providers") if isinstance(news.get("providers"), dict) else {}
-    for provider, report in sorted(providers.items()):
-        if not isinstance(report, dict):
-            continue
-        sources.append(_usage_row("news search", provider, report.get("requests"), report))
+    for stage, folder in (("news", output),
+                          ("unvisited row news", output / "unvisited_source_news")):
+        news = _json(folder / "keyed_news_discovery_report.json")
+        keyless = _json(folder / "keyless_news_report.json")
+        # The unvisited stage originally saved its HTTP receipt inside extras.
+        if stage == "unvisited row news" and not keyless:
+            keyless = (_json(output / "extras_report.json").get("stages", {})
+                       .get("unvisited_source_news", {}))
+        keyless = keyless if isinstance(keyless, dict) else {}
+        http = keyless.get("http") if isinstance(keyless.get("http"), dict) else {}
+        shared_count = http.get("requests")
+        providers = news.get("providers") if isinstance(news.get("providers"), dict) else {}
+        for provider, report in sorted(providers.items()):
+            if not isinstance(report, dict):
+                continue
+            row = _usage_row(stage + " search attempts", provider, report.get("requests"), report)
+            # APIs use this same BoundedHttpClient. Their attempts are a
+            # breakdown of the parent receipt, not extra network requests.
+            row["counted_in_total"] = not isinstance(shared_count, int)
+            row["request_basis"] = "provider attempts; may include a stopped circuit"
+            sources.append(row)
+        if isinstance(shared_count, int):
+            sources.append(_usage_row(stage + " shared HTTP transport",
+                "news APIs, feeds and publisher pages", shared_count, http))
 
-    keyless = _json(output / "keyless_news_report.json")
-    http = keyless.get("http") if isinstance(keyless.get("http"), dict) else {}
-    if http:
-        sources.append(_usage_row("news page retrieval", "publisher/web pages", http.get("requests"), http))
+    tested = _json(output / "tested_sources_report.json")
+    for provider, report in sorted(tested.get("providers", {}).items()):
+        if isinstance(report, dict):
+            sources.append(_usage_row("tested field adapters", provider,
+                                      report.get("requests"), report))
 
     priority = _json(output / "financial_apis/priority_api_report.json")
     attempts = priority.get("requests")
@@ -235,7 +256,8 @@ def _provider_usage(output: Path, health: dict[str, Any]):
                         "quota_headers": {}, "http_status_counts": {},
                         "result_status": "attempts recorded; per-request HTTP outcomes are in digest statuses"})
 
-    known = sum(row["requests"] for row in sources if isinstance(row.get("requests"), int))
+    known = sum(row["requests"] for row in sources if isinstance(row.get("requests"), int)
+                and row.get("counted_in_total", True))
     unknown = []
     if not isinstance(collection, dict) or not isinstance(yahoo, dict):
         unknown.append("Yahoo detail route")
@@ -259,7 +281,7 @@ def _provider_usage(output: Path, health: dict[str, Any]):
             "total_status": "PARTIAL_TOTAL" if unknown else "REPORTED_TOTAL",
             "not_reported_or_not_separately_counted": unknown,
             "sources": sources,
-            "counting_note": "Each saved stage/provider receipt is counted once. The total is a lower bound when any route lacks a per-run receipt."}
+            "counting_note": "Shared news transport is counted once. Provider attempts within it are a breakdown and excluded from the sum. Missing source receipts keep the total incomplete."}
 
 
 def _timing_lists(output: Path, health: dict[str, Any]):
@@ -347,6 +369,7 @@ def build_run_summary(output_directory, health: dict[str, Any] | None = None):
         "selected_rows": health.get("selected_rows"),
         "basic_rows_saved": health.get("saved_basic_rows", health.get("discovered_rows")),
         "collection_complete": health.get("collector_completed"),
+        "source_cache": health.get("source_cache", {"mode": "NOT_RECORDED"}),
         "field_counts": field_counts,
         "key_gaps": key_gaps,
         "provider_usage": usage,

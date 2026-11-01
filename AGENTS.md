@@ -1,3 +1,19 @@
+# Current source repair and fresh source tests
+
+Read docs/SOURCE_RECOVERY_2026-11-01.md first for the resumed repair, measured
+same ticker comparison, implemented fixes and remaining gaps. No populated
+core field was lost between runs 41245900496 and 41277256276. Keep the improved
+working branch. A missing TradingView detail receipt was a reporting gap, not
+proof that its adapter was disabled. Broad discovery remains Yahoo.
+
+Source validation tests should use fresh_sources=true, now the manual workflow
+default. This isolates market data and news in an empty per run cache while
+preserving the shared provider usage and cooldown ledger. Ordinary cached runs
+remain a separate operational check. Never reset quotas to create a fresh test.
+No new collection is authorized by these repairs. Wait for Mike's explicit
+start. Keep all schedules off, preserve original datasets and use this same
+working branch. Saved fixture checks do not establish fresh provider access.
+
 # Latest saved API comparison is complete
 
 The authorized saved data comparison is complete. Read
