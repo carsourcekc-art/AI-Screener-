@@ -194,6 +194,32 @@ def test_api_supplied_news_fills_bucket_without_publisher_fetch_and_keeps_summar
     assert len(result['api_records']) == 1
 
 
+def test_dated_company_quote_pages_are_not_accepted_as_news():
+    cutoff = datetime(2026, 10, 30, 20, tzinfo=timezone.utc)
+    rows = [
+        {'Ticker': 'CMP', 'Company': 'Compass Minerals Intl Inc'},
+        {'Ticker': 'QMCO', 'Company': 'Quantum Corporation'},
+        {'Ticker': 'SB', 'Company': 'Safe Bulkers, Inc'},
+        {'Ticker': 'BOW', 'Company': 'Bowhead Specialty Holdings Inc.'},
+    ]
+    items = [
+        {'title': 'FinancialContent - Compass Minerals Intl Inc Common Stock (NYSE:CMP) Stock Quote',
+         'url': 'https://example.test/cmp', 'published_at': '2026-10-30T12:00:00Z'},
+        {'title': 'Quantum Corporation - Common Stock (Nasdaq:QMCO) Stock Quote',
+         'url': 'https://example.test/qmco', 'published_at': '2026-10-30T12:00:00Z'},
+        {'title': 'Safe Bulkers Inc. (SB) Stock Price, News, Earnings & Company Profile',
+         'url': 'https://example.test/sb', 'published_at': '2026-10-30T12:00:00Z'},
+        {'title': 'Bowhead Specialty Holdings Inc. Common Stock (NYSE:BOW) Stock Quote',
+         'url': 'https://example.test/bow', 'published_at': '2026-10-30T12:00:00Z'},
+    ]
+    provider = KeyedNewsDiscovery(rows, cutoff, Client({}), env={})
+    assert provider._items('parallel', {'results': items}, 'results') == []
+    assert len(provider.partial['api_records']) == len(items)
+    assert all(record['eligibility_status'] == 'rejected'
+               and record['rejection_reason'] == 'generic_instrument_or_profile_page_title'
+               for record in provider.partial['api_records'])
+
+
 def test_raw_api_receipt_keeps_duplicate_undated_and_unmatched_rows():
     cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
     rows = [

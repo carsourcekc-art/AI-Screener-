@@ -29,6 +29,23 @@ KEYS = {'alpaca': ('ALPACA_API_KEY',), 'newsdata': ('NEWSDATA_API_KEY', 'newsdat
 SECRET_NAMES = tuple(dict.fromkeys(name for names in KEYS.values() for name in names)) + ('ALPACA_SECRET_KEY',)
 
 
+def _is_generic_instrument_page_title(title):
+    """Reject dated search results that are quote/profile pages, not stories."""
+    if not isinstance(title, str):
+        return False
+    value = re.sub(r'\s+', ' ', title).strip().lower()
+    # Search APIs can date a company's stock landing page like an article.
+    # Issuer matching alone cannot distinguish those pages from reporting.
+    patterns = (
+        r'\bstock\s+quote\b',
+        r'\bshare\s+quote\b',
+        r'\bcompany\s+profile\b',
+        r'\bstock\s+price\s*,\s*news\s*,\s*earnings\s*(?:&|and)\s*company\s+profile\b',
+        r'\b(?:common\s+)?stock\s*\([^)]*\)\s*(?:stock\s+)?quote\b',
+    )
+    return any(re.search(pattern, value) for pattern in patterns)
+
+
 def _safe_url(url, secrets=()):
     """Retain article identity parameters; strip tracking and credential-bearing query values."""
     if not isinstance(url, str) or not _public_url(url):
@@ -353,11 +370,13 @@ class KeyedNewsDiscovery:
             if title and safe_link: seen_ids.add(seen_key)
             eligible = bool(title and public_link and in_window and association and
                             (len(association) == 1 or explicit_matches) and
-                            host not in ('news.google.com', 'www.bing.com'))
+                            host not in ('news.google.com', 'www.bing.com') and
+                            not _is_generic_instrument_page_title(title))
             publisher_candidate = bool(provider in MONTHLY and date_status == 'missing'
                 and title and public_link and association
                 and (len(association) == 1 or explicit_matches)
-                and host not in ('news.google.com', 'www.bing.com'))
+                and host not in ('news.google.com', 'www.bing.com')
+                and not _is_generic_instrument_page_title(title))
             eligibility = 'eligible' if eligible else ('pending' if date_status != 'valid' or not association else 'rejected')
             raw_record = {'provider': provider,
                           'request_id': request_id,
@@ -367,6 +386,8 @@ class KeyedNewsDiscovery:
                           'company_association': association, 'association_status': association_status,
                           'eligibility_status': eligibility, 'duplicate_status': 'duplicate' if duplicate else 'first_observed',
                           'provenance': 'api_supplied_publisher_not_checked'}
+            if title and _is_generic_instrument_page_title(title):
+                raw_record['rejection_reason'] = 'generic_instrument_or_profile_page_title'
             self.partial['api_records'].append(raw_record)
             self.report['counts']['raw_records'] += 1
             if not isinstance(item, dict):

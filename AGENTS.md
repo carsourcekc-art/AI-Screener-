@@ -1,3 +1,13 @@
+# Latest fresh source validation and follow up
+
+Read `docs/FRESH_SOURCE_VALIDATION_2026-11-01.md` for live run 41339682868.
+It used an isolated empty source cache and finished with 25 rows and partial
+optional field coverage. The run exposed generic quote and profile pages that
+were counted as news. The title filter is now fixed and covered by offline
+regression checks. A second live check requires Mike's next explicit start.
+Keep all schedules off and continue on
+`planning/api-improvements-20261029-oul8h6`.
+
 # Current source repair and fresh source tests
 
 Read docs/SOURCE_RECOVERY_2026-11-01.md first for the resumed repair, measured
