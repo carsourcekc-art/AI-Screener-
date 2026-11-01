@@ -21,12 +21,14 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from screener_branch import target_branch
 from screener.calendar import latest_completed_session
 from screener.collection_supervisor import run_supervised
-from screener.compact import atomic_json, coverage, deterministic_candidate_sample, export_frame, immutable_csv
+from screener.compact import (atomic_json, coverage, deterministic_candidate_sample,
+    export_frame, finish_stage_report, immutable_csv)
 from screener.research import add_trade_count_fields, add_vwap_fields, atomic_frame, discovery_values, retain_research_rows
 from screener.research_runtime import runtime_settings
 from screener.market_report import field_guide, render_market_report
 from screener.full_run import prepare as prepare_full_run
 from screener.news_history import rebucket_news_frame, NEWS_BUCKETS
+from screener.run_metrics import build_run_summary
 
 
 def source_delivery(output, frame, reference, *, run_id, cutoff, gpt_research, final=False):
@@ -79,6 +81,12 @@ def main():
     def save(status, **extra):
         health.update(status=status, runtime_seconds=round(time.monotonic() - started, 3), **extra)
         atomic_json(output / "health.json", health)
+    phase_timings = []
+    def record_phase(name, phase_started, status):
+        phase_timings.append({"stage": name,
+            "duration_seconds": round(time.monotonic() - phase_started, 3),
+            "status": status})
+        health["phase_timings"] = list(phase_timings)
     if (output / "screener.csv").exists():
         raise RuntimeError("This run already has a saved dataset; refusing to overwrite it")
     settings_path = ROOT / "config/research.json"
@@ -115,6 +123,7 @@ def main():
     env["SCREENER_GEMINI_REQUEST_BUDGET"] = str(runtime["gemini_request_budget"])
     env["SCREENER_GEMINI_USAGE_PATH"] = str(output / "gemini_request_usage.json")
     env["SCREENER_GEMINI_RUN_ID"] = run_id
+    env["SCREENER_STAGE_REPORT_PATH"] = str(output / "stage_timings.json")
     env.update(SCREENER_COLLECTION_MODE="compact", SCREENER_RESEARCH_MODE="1",
         SCREENER_SETTINGS_FILE=str(settings_path), SCREENER_CACHE_DIR=str(cache),
         SCREENER_RESULTS_DIR=str(results), SCREENER_EVIDENCE_DIR=str(work / "evidence"),
@@ -139,14 +148,17 @@ def main():
                     copied.append(path.name)
         atomic_json(cache / "seeded.json", {"optional_legacy_copy": copied})
     save("DISCOVERY_RUNNING")
+    discovery_started = time.monotonic()
     try:
         run_supervised([sys.executable, str(ROOT / "scripts/compact_discovery.py"),
             "--session", session, "--output", str(discovery_path), "--settings", str(settings_path)],
             cwd=work, env=env, deadline_seconds=90, stall_seconds=60, heartbeat_seconds=20,
             progress_prefixes=("Compact discovery:",), checkpoint_file=work / "discovery_supervisor.json")
     except Exception as exc:
+        record_phase("discovery", discovery_started, "FAILED")
         save("FAILED_DISCOVERY", error_type=type(exc).__name__, detail=str(exc)[:300])
         raise
+    record_phase("discovery", discovery_started, "COMPLETED")
     record = json.loads(discovery_path.read_text())
     with gzip.open(output / "discovery.json.gz", "wt", encoding="utf-8") as handle:
         json.dump(record, handle)
@@ -167,11 +179,13 @@ def main():
          discovery_requests=record.get("request_report"))
     if args.bulk_prices:
         from screener.bulk_prices import fetch_bulk_prices
+        bulk_started = time.monotonic()
         try:
             seed, bulk_report = fetch_bulk_prices(selected, session, work / "bulk_prices")
         except Exception as exc:
             seed, bulk_report = None, {"status": "OPTIONAL_PRICE_SOURCE_FAILED",
                                        "error_type": type(exc).__name__}
+        record_phase("bulk_prices", bulk_started, str(bulk_report.get("status", "UNKNOWN")))
         atomic_json(output / "bulk_prices.json", bulk_report)
         current_bars = work / "bulk_prices/source_current_bars.json.gz"
         if current_bars.exists():
@@ -181,6 +195,7 @@ def main():
             env["SCREENER_RESEARCH_PRICE_SEED"] = str(seed)
         save("COLLECTION_RUNNING")
     collector_error = None
+    collector_started = time.monotonic()
     try:
         run_supervised([sys.executable, str(ROOT / "collectors/smcolab_extended.py")],
             cwd=work, env=env, deadline_seconds=runtime["collector_seconds"], stall_seconds=240, heartbeat_seconds=20,
@@ -192,6 +207,11 @@ def main():
     except Exception as exc:
         collector_error = {"error_type": type(exc).__name__, "detail": str(exc)[:300]}
         print(f"Collection stopped: {type(exc).__name__}; preserving completed work", flush=True)
+    finally:
+        record_phase("collector", collector_started,
+                     "STOPPED" if collector_error else "COMPLETED")
+        finish_stage_report(output / "stage_timings.json",
+                            status="INTERRUPTED" if collector_error else "COMPLETED")
     checkpoint = output / "source_checkpoint.csv"
     extended = results / "compact_extended.csv"
     collected = pd.DataFrame()
@@ -228,6 +248,7 @@ def main():
     # completed phase saves a working copy; old immutable runs are never edited.
     extras_input, extras_output = results / "extras_input.csv", results / "enhanced.csv"
     atomic_frame(extras_input, retained)
+    extras_started = time.monotonic()
     try:
         run_supervised([sys.executable, str(ROOT / "scripts/enrich_research.py"),
             "--input", str(extras_input), "--output", str(extras_output),
@@ -237,21 +258,14 @@ def main():
             heartbeat_seconds=20, progress_prefixes=("Research extras:",),
             checkpoint_file=results / "extras_supervisor.json")
         health["extras_completed"] = True
+        record_phase("extras", extras_started, "COMPLETED")
     except Exception as exc:
         health["extras_completed"] = False
         health["extras_error"] = type(exc).__name__
+        record_phase("extras", extras_started, "STOPPED")
     if extras_output.exists():
         from screener.research import merge_useful
-        enhanced = pd.read_csv(extras_output, low_memory=False)
-        retained = merge_useful(retained, enhanced)
-        if runtime["gemini_enabled"] and "Ticker" in enhanced:
-            # Intentional cleared API/fallback digests must not be restored by
-            # the lossless merge when Gemini has no usable replacement.
-            digests = enhanced.set_index("Ticker")
-            matched = retained["Ticker"].isin(digests.index)
-            for column in ("Daily Digest", "Daily Digest Method", "Daily Digest Provider", "Daily Digest AI Status"):
-                if column in digests:
-                    retained.loc[matched, column] = retained.loc[matched, "Ticker"].map(digests[column])
+        retained = merge_useful(retained, pd.read_csv(extras_output, low_memory=False))
     # Every stage uses the same saved cutoff. An extras/checkpoint merge must
     # not restore an old headline to the primary recent-news field.
     retained = rebucket_news_frame(retained, cutoff)
@@ -313,6 +327,7 @@ def main():
                 "Stable sample of a provider-filtered universe; not every listed stock",
                 "Source coverage, repeated-session reliability and all-field accuracy remain unproven",
                 "Long-horizon backtests require dated records and later outcomes that do not exist yet"])
+    atomic_json(output / "run_summary.json", build_run_summary(output, health))
     contract = prepare_full_run(output, cutoff.isoformat())
     contract["execution_options"] = {key: runtime[key] for key in
         ("gpt_research_enabled", "gemini_enabled", "gemini_request_budget")}

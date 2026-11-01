@@ -1,27 +1,17 @@
-# Current authorized test and coordinator responsibility
+CURRENT POINTER — NOVEMBER 1, 2026
 
-The user authorized one fresh 25 stock test. It is already running as
-41167578142, request manual25-20261031T041108Z. Continue this exact run through
-source completion, saved CSV verification, delivery and brief error review.
-Do not ask the user to say continue or repeat the known run ID. Do not launch
-another collection. GPT research and all schedules remain off.
+Use working branch `planning/api-improvements-20261029-oul8h6`. The latest saved
+source run is [41245900496](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41245900496).
+Its [CSV download](https://github.com/carsourcekc-art/AI-Screener-/raw/a6d2a98891ae8aa4bdbc8ede34d7365615288694/outputs/research/2026-10-30/41245900496/screener.csv)
+and [source inventory](SOURCE_INVENTORY_2026-11-01.md) are saved.
 
-For future explicit starts, the coordinator owns launch confirmation and
-result delivery within the active session. Connector dispatch is unnecessary:
-use the existing .github/workflows/source-screener-request.yml push route.
-Read scripts/source_screener_request.py before creating a fresh authorized
-request. State preparation and the single new request must be separate commits.
-Check the exact request result and Actions title after submission, allowing
-for GitHub startup delay. A first empty run list is not a terminal blocker.
-Never create another request when dispatch may already have succeeded.
-Once confirmed, provide the actual run URL, then continue to the saved CSV.
-Use the actual selected conversation model; do not invent model controls or
-claim background execution after the active session ends. Saved instructions
-coordinate work; they cannot wake an inactive ChatGPT conversation.
-After completion, review failures and suggest changes. A further test still
-requires a new explicit user start. Keep source receipts and original data.
+Automatic schedules remain off. Mike manually starts every new collection.
+Code edits, reports and saved documentation are not permission to collect data.
+The latest 25-row run took 8 minutes 53 seconds and saved 2,573 filtered basic
+rows before detailed research on 25 tickers. That timing does not prove how long
+a 500-row run would take.
 
-CURRENT REPAIR STATUS: DO NOT RUN YET
+HISTORICAL REPAIR STATUS — earlier test cycle
 
 Finishing and CSV delivery repairs are approved; a new test is not authorized.
 Supported sizes are 25, 50, 100, 200 and 500. The workflow defaults to 25 with
@@ -131,8 +121,7 @@ prior snapshots/checkpoints and require an explicit run ID to resume them.
 The user currently requested repairs only: DO NOT START THE TEST.
 No live request file was created for this repair; schedules remain off.
 
-GITHUB SCREENER — START, CONTINUE OR FINISH
-Current coordination procedure: 2026-10-27
+Historical coordination procedure — October 27, 2026
 
 This revision task authorizes documentation/code changes only: do not run the
 screener, call APIs, dispatch workflows or change schedules. For an authorized

@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import signal
 import tempfile
+import time
 
 import pandas as pd
 
@@ -67,6 +68,40 @@ def atomic_json(path, value):
     temp.replace(path)
 
 
+_COMPACT_STAGE_HISTORY = []
+_COMPACT_ACTIVE_STAGE = None
+
+
+def finish_stage_report(report_path, *, status="COMPLETED"):
+    """Close the last collector stage after its supervised child exits."""
+    global _COMPACT_ACTIVE_STAGE
+    if not report_path:
+        return
+    path = Path(report_path)
+    if not path.exists():
+        return
+    try:
+        report = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return
+    active = report.get("current_stage")
+    if not isinstance(active, dict):
+        return
+    ended = datetime.now(timezone.utc)
+    try:
+        started = datetime.fromisoformat(active["started_utc"])
+        seconds = max(0.0, (ended - started).total_seconds())
+    except (KeyError, TypeError, ValueError):
+        seconds = None
+    stages = report.get("stages") if isinstance(report.get("stages"), list) else []
+    stages.append({**active, "ended_utc": ended.isoformat(),
+                   "duration_seconds": round(seconds, 3) if seconds is not None else None,
+                   "status": status})
+    atomic_json(path, {"schema_version": 1, "stages": stages, "current_stage": None})
+    _COMPACT_STAGE_HISTORY[:] = stages
+    _COMPACT_ACTIVE_STAGE = None
+
+
 def mark_stage(name, seconds, checkpoint):
     """Real stage boundary; expiry kills the supervised child process group."""
     def expired(*_):
@@ -74,7 +109,25 @@ def mark_stage(name, seconds, checkpoint):
         os.killpg(os.getpgrp(), signal.SIGKILL)
     signal.signal(signal.SIGALRM, expired)
     signal.setitimer(signal.ITIMER_REAL, seconds)
-    atomic_json(checkpoint, {"stage": name, "started_utc": datetime.now(timezone.utc).isoformat(),
+    started_utc = datetime.now(timezone.utc).isoformat()
+    previous = _COMPACT_ACTIVE_STAGE
+    if previous is not None:
+        ended = datetime.now(timezone.utc)
+        _COMPACT_STAGE_HISTORY.append({**previous, "ended_utc": ended.isoformat(),
+            "duration_seconds": round(max(0.0, time.monotonic() - previous["started_monotonic"]), 3),
+            "status": "COMPLETED"})
+    _COMPACT_ACTIVE_STAGE = {"stage": str(name), "started_utc": started_utc,
+        "stage_budget_seconds": int(seconds), "started_monotonic": time.monotonic()}
+    report_path = os.environ.get("SCREENER_STAGE_REPORT_PATH", "").strip()
+    # Do not put the process-local clock value in the saved report.
+    saved_history = [{key: value for key, value in stage.items() if key != "started_monotonic"}
+                     for stage in _COMPACT_STAGE_HISTORY]
+    saved_active = {key: value for key, value in _COMPACT_ACTIVE_STAGE.items()
+                    if key != "started_monotonic"}
+    if report_path:
+        atomic_json(report_path, {"schema_version": 1, "stages": saved_history,
+                                  "current_stage": saved_active})
+    atomic_json(checkpoint, {"stage": name, "started_utc": started_utc,
                             "stage_budget_seconds": seconds})
     print(f"Compact stage: {name}; budget {seconds}s", flush=True)
 

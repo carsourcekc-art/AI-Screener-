@@ -1,5 +1,24 @@
 # Automated Screener Conversation Setup
 
+## Current project pointer — November 1, 2026
+
+The working screener is on `planning/api-improvements-20261029-oul8h6`. The
+latest saved source run is [41245900496](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41245900496),
+with its [CSV download](https://github.com/carsourcekc-art/AI-Screener-/raw/a6d2a98891ae8aa4bdbc8ede34d7365615288694/outputs/research/2026-10-30/41245900496/screener.csv).
+See [the source inventory](SOURCE_INVENTORY_2026-11-01.md), [the Luna and Sol
+work plan](NEXT_BATCH_PLAN_2026-10-31.md), and [the saved future news summary
+idea](FUTURE_NEWS_SUMMARY_IDEA_2026-10-31.md).
+
+Luna's reporting and documentation work is now in the working branch. It has
+not been checked by a new screener run. Groq and NVIDIA are not yet connected
+to the production workflow. Automatic schedules stay off. Mike manually starts
+each future data run; code work and documentation do not start one.
+
+The project has two data levels: a broad basic ticker snapshot, then extra
+research for the selected tickers. The latest run saved 2,573 basic rows and
+researched 25. The broad snapshot is filtered by the current discovery settings,
+so it is not a list of every US-listed stock.
+
 ## New screener and original backup
 
 Use `planning/api-improvements-20261029-oul8h6` for all new screener development and future authorized runs. This is the one working version. The original is saved at `backup/pre-api-main-20261029-oul8h6` (`bafe375b294ba1c9780820838095f4acae5ece50`); do not modify it or `main`.

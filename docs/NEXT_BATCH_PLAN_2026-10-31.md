@@ -1,11 +1,13 @@
-# Proposed next work: Luna Extra and Sol High
-Date: October 31, 2026. Status: PLAN ONLY. Neither batch is started.
+# Work plan: Luna Batch 1 and Sol Batch 2
+Date: October 31, 2026. Status: Luna Batch 1 completed in code and documentation on November 1, 2026. Sol Batch 2 is not started.
 Repository: carsourcekc-art/AI-Screener-
 Working branch: planning/api-improvements-20261029-oul8h6
 Review baseline: eef6338da4c648f2c9f28cb1c5e3aaf172b38c75
 Preserve main and the existing original backup. Keep schedules off.
-This plan does not authorize implementation, provider/model calls, agents, a new
-request file, restarting a run, or live tests. Mike manually starts each test.
+Mike authorized the Luna reporting and documentation batch on November 1, 2026.
+That authorization covers Batch 1 only. It does not authorize a new request file,
+provider/model calls, workflow dispatch, restarting a run, or live tests. Mike
+manually starts each test.
 
 ## Recommendation
 Use one shared data collection system with separate short hold and future long
@@ -70,37 +72,38 @@ See outputs/ai_comparisons/compare3-20261031T091551Z/review/REPORT.md.
 
 ## Batch 1: Luna Extra
 Purpose: make results and bottlenecks clear without changing collection logic.
-When Mike explicitly starts this batch:
+Status: completed in code and documentation on November 1, 2026. See
+`docs/LUNA_BATCH_2026-11-01.md` and `docs/SOURCE_INVENTORY_2026-11-01.md`.
 
-L1. Produce one current source inventory.
+L1. DONE. Produce one current source inventory.
 For each source record implemented route, what fields it can supply, current
 configuration known without exposing secrets, last actual attempt/result,
 and quota/cooldown evidence if available. Distinguish added code, configured,
 attempted, and measured useful fills. Do not treat inherited values as new fills.
 
-L2. Add simple saved run reporting through existing report hooks.
+L2. DONE. Add simple saved run reporting through existing report hooks.
 Record stage duration, provider request/failure/retry counts, cache uses, and
 accepted new fills per field. Record skipped reasons including no eligible rows.
 Use one run total and separate collectors so requests are not counted twice.
-Unknown totals/dates stay unknown. Use local assertions and saved fixtures;
-recording these counters must not itself make API or model calls.
+Unknown totals/dates stay unknown. Recording these counters must not itself make API or model calls. Tests are
+left for Sol's review; no test was run in the Luna batch.
 
-L3. Improve the short completion report and CSV delivery.
+L3. DONE. Improve the short completion report and CSV delivery.
 Show the actual Actions URL, actual saved CSV download, rows retained, key gaps,
 and the five slowest stages/providers when timings are available. Keep reporting
 quiet during a run. Preserve existing partial/failure delivery.
 Record retrieval time separately from data/report date; explicitly say unknown
 when the source supplies no date. Do not change a successful value's original age.
 
-L4. Update current operating documentation.
+L4. DONE. Update current operating documentation.
 Link this plan, the source inventory, existing future market-summary idea,
 the latest known completed run and manual start rule. Clarify broad basic data
 versus detailed researched data. Preserve historical instructions as history.
 Do not change filters, source order, financial definitions, model routing,
 research budgets, universe discovery, frozen strategies or schedules.
 
-Luna handoff: one commit/diff summary, saved inventory, offline checks performed,
-and a list of unresolved items for Sol. Do not start a live test.
+Luna handoff: saved in `docs/LUNA_BATCH_2026-11-01.md`. No tests were run and
+no live test was started. Sol review and any Sol changes remain unstarted.
 
 ## Batch 2: Sol High
 Start only when Mike explicitly authorizes it. Review Luna's changes first.

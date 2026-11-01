@@ -12,6 +12,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from screener.compact import atomic_json, finish_stage_report
+from screener.run_metrics import build_run_summary
 
 
 def preserve(root, run_id):
@@ -26,6 +28,7 @@ def preserve(root, run_id):
     output = outputs[0]
     health_path = output / "health.json"
     health = json.loads(health_path.read_text()) if health_path.exists() else {}
+    finish_stage_report(output / "stage_timings.json", status="INTERRUPTED")
     started = datetime.fromisoformat(health["started_utc"]).timestamp() if health.get("started_utc") else 0
     archived = []
     for name in ("keyed_news_discovery_partial.json", "keyed_news_discovery_report.json",
@@ -101,6 +104,7 @@ def preserve(root, run_id):
     temporary = previous.with_suffix(".json.tmp")
     temporary.write_text(json.dumps(receipt, indent=2) + "\n")
     temporary.replace(previous)
+    atomic_json(output / "run_summary.json", build_run_summary(output, health))
     # This file joins the immutable manifest only if one was already finalized.
     manifest_path = output / "manifest.json"
     if manifest_path.exists():

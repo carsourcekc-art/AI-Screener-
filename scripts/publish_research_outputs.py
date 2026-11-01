@@ -33,6 +33,42 @@ def validate_run_owner(work, state, run_id, branch):
             raise ValueError("Pending request has no matching saved dispatch for this run")
 
 
+def completion_metrics(summary):
+    if not isinstance(summary, dict):
+        return ""
+    lines = []
+    collection_seconds = summary.get("collection_runtime_seconds")
+    if isinstance(collection_seconds, (int, float)):
+        lines.append("Collection script runtime: " + str(round(collection_seconds, 1)) + " seconds.")
+    usage = summary.get("provider_usage") if isinstance(summary.get("provider_usage"), dict) else {}
+    total = usage.get("known_requests_lower_bound")
+    if isinstance(total, int):
+        lines.append("Reported provider requests: " + str(total) +
+                     (" or more (some routes do not report counts)." if usage.get("total_status") == "PARTIAL_TOTAL" else "."))
+    gaps = summary.get("key_gaps") if isinstance(summary.get("key_gaps"), list) else []
+    if gaps:
+        lines.append("Key field gaps: " + "; ".join(
+            str(x.get("field")) + " " + str(x.get("filled")) + "/" + str(x.get("rows"))
+            for x in gaps[:8] if isinstance(x, dict)))
+    stages = summary.get("slowest_stages") if isinstance(summary.get("slowest_stages"), list) else []
+    if stages:
+        lines.append("Slowest stages: " + "; ".join(
+            str(x.get("stage")) + " " + str(x.get("seconds")) + "s"
+            for x in stages[:5] if isinstance(x, dict)))
+    elif summary.get("collector_stages") or summary.get("top_level_phases"):
+        lines.append("Stage timings were saved, but no completed stage durations were available.")
+    else:
+        lines.append("Stage timings are not available for this run.")
+    providers = summary.get("slowest_providers") if isinstance(summary.get("slowest_providers"), list) else []
+    if providers:
+        lines.append("Slowest providers: " + "; ".join(
+            str(x.get("provider")) + " " + str(x.get("seconds")) + "s"
+            for x in providers[:5] if isinstance(x, dict)))
+    elif summary.get("provider_timings") == "NOT_REPORTED":
+        lines.append("Provider-by-provider timings were not saved.")
+    return "\n".join(lines)
+
+
 def publish(root, run_id, branch):
     root = Path(root).resolve()
     if not re.fullmatch(r"[0-9]{1,20}", run_id):
@@ -79,7 +115,8 @@ def publish(root, run_id, branch):
         verified[str(download_path)] = csv_bytes
     if (output / "manifest.json").exists():
         manifest = json.loads((output / "manifest.json").read_text())
-        for name in ("extended.csv", "chatgpt_work_queue.json", "chatgpt_evidence_template.json", "source_quality.json"):
+        for name in ("extended.csv", "chatgpt_work_queue.json", "chatgpt_evidence_template.json",
+                     "source_quality.json", "run_summary.json", "stage_timings.json"):
             if (not ready_for_gpt or name == "source_quality.json") and not (output / name).exists():
                 continue
             data = (output / name).read_bytes()
@@ -123,6 +160,9 @@ def publish(root, run_id, branch):
                                 raise ValueError("Conflicting saved handoff")
                             return existing
                         source_commit = git(work, "log", "-1", "--format=%H", "--", str(csv_path)).decode().strip()
+                        metrics_path = relative / "run_summary.json"
+                        metrics_file = work / metrics_path
+                        run_metrics = json.loads(metrics_file.read_text()) if metrics_file.exists() else {}
                         handoff = dict(run_id=run_id, code_branch=branch,
                             status=("READY_FOR_GPT" if ready_for_gpt else "GPT_DISABLED" if source_complete else "PARTIAL_SOURCE_SAVED"),
                             source_commit=source_commit, source_directory=str(relative),
@@ -138,6 +178,19 @@ def publish(root, run_id, branch):
                         handoff["run_url"] = "https://github.com/" + repository + "/actions/runs/" + run_id
                         handoff["csv_url"] = "https://github.com/" + repository + "/blob/" + source_commit + "/" + str(csv_path)
                         handoff["csv_download_url"] = "https://github.com/" + repository + "/raw/" + source_commit + "/" + str(csv_path)
+                        handoff["run_summary_path"] = str(metrics_path) if metrics_file.exists() else None
+                        handoff["run_summary_url"] = ("https://github.com/" + repository + "/blob/"
+                            + source_commit + "/" + str(metrics_path)) if metrics_file.exists() else None
+                        if run_metrics:
+                            usage = run_metrics.get("provider_usage", {})
+                            handoff["run_summary"] = {
+                                "rows_retained": run_metrics.get("rows_retained"),
+                                "collection_runtime_seconds": run_metrics.get("collection_runtime_seconds"),
+                                "known_requests_lower_bound": usage.get("known_requests_lower_bound"),
+                                "request_total_status": usage.get("total_status"),
+                                "key_gaps": run_metrics.get("key_gaps", [])[:8],
+                                "slowest_stages": run_metrics.get("slowest_stages", [])[:5],
+                            }
                         quality_file = work / relative / "source_quality.json"
                         handoff["source_quality"] = json.loads(quality_file.read_text()) if quality_file.exists() else {"status": "NOT_MEASURED"}
                         handoff_path = relative / "chatgpt/handoff.json"
@@ -170,13 +223,17 @@ def publish(root, run_id, branch):
                 raise ValueError("Handoff readback mismatch")
             summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
             if summary_path:
+                metrics_line = completion_metrics(run_metrics)
+                metrics_link = (" · [Run metrics](" + handoff["run_summary_url"] + ")"
+                                if handoff.get("run_summary_url") else "")
                 with open(summary_path, "a") as handle:
                     handle.write("\n## Saved screener results\n\n"
                         + "[View run](" + handoff["run_url"] + ") · "
                         + "[Download CSV](" + handoff["csv_download_url"] + ") · "
-                        + "[View CSV](" + handoff["csv_url"] + ")\n\n"
+                        + "[View CSV](" + handoff["csv_url"] + ")" + metrics_link + "\n\n"
                         + str(handoff["rows"]) + " stocks saved. Data status: "
-                        + handoff["source_quality"]["status"] + ".\n")
+                        + handoff["source_quality"]["status"] + ".\n\n"
+                        + (metrics_line + "\n" if metrics_line else ""))
             return handoff
         finally:
             git(root, "worktree", "remove", "--force", str(work))
