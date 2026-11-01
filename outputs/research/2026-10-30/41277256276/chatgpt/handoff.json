@@ -1,0 +1,123 @@
+{
+  "run_id": "41277256276",
+  "code_branch": "planning/api-improvements-20261029-oul8h6",
+  "status": "GPT_DISABLED",
+  "source_commit": "fda145cdbf6f6aafc9c5eab861359e5524865b8a",
+  "source_directory": "outputs/research/2026-10-30/41277256276",
+  "csv": "outputs/research/2026-10-30/41277256276/screener.csv",
+  "csv_sha256": "0b08d844e28f2f40965b74aaefd260ee5ef56d5e4392b663656017b8abf909fc",
+  "rows": 25,
+  "source_readback_verified": true,
+  "gpt_research_enabled": false,
+  "queue": null,
+  "queued_tickers": 14,
+  "queued_fields": 32,
+  "cutoff": "2026-10-30T23:59:59-04:00",
+  "complete": true,
+  "next_action": "Deliver the saved CSV and report any partial data or failed stages",
+  "automatic_chatgpt_execution": false,
+  "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41277256276",
+  "csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/fda145cdbf6f6aafc9c5eab861359e5524865b8a/outputs/research/2026-10-30/41277256276/screener.csv",
+  "csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/fda145cdbf6f6aafc9c5eab861359e5524865b8a/outputs/research/2026-10-30/41277256276/screener.csv",
+  "run_summary_path": "outputs/research/2026-10-30/41277256276/run_summary.json",
+  "run_summary_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/fda145cdbf6f6aafc9c5eab861359e5524865b8a/outputs/research/2026-10-30/41277256276/run_summary.json",
+  "run_summary": {
+    "rows_retained": 25,
+    "collection_runtime_seconds": 537.646,
+    "known_requests_lower_bound": 387,
+    "request_total_status": "PARTIAL_TOTAL",
+    "key_gaps": [
+      {
+        "field": "Insider Transactions",
+        "filled": 0,
+        "missing": 25,
+        "rows": 25
+      },
+      {
+        "field": "Institutional Transactions",
+        "filled": 0,
+        "missing": 25,
+        "rows": 25
+      },
+      {
+        "field": "Current Ratio",
+        "filled": 20,
+        "missing": 5,
+        "rows": 25
+      },
+      {
+        "field": "Quick Ratio",
+        "filled": 20,
+        "missing": 5,
+        "rows": 25
+      },
+      {
+        "field": "Total Debt/Equity",
+        "filled": 20,
+        "missing": 5,
+        "rows": 25
+      },
+      {
+        "field": "Daily Digest",
+        "filled": 22,
+        "missing": 3,
+        "rows": 25
+      },
+      {
+        "field": "EPS Growth This Year",
+        "filled": 22,
+        "missing": 3,
+        "rows": 25
+      },
+      {
+        "field": "News Title",
+        "filled": 22,
+        "missing": 3,
+        "rows": 25
+      }
+    ],
+    "slowest_stages": [
+      {
+        "stage": "verified_news",
+        "seconds": 322.533,
+        "status": "COMPLETED"
+      },
+      {
+        "stage": "financial_fields",
+        "seconds": 62.298,
+        "status": "COMPLETED"
+      },
+      {
+        "stage": "intraday_performance",
+        "seconds": 50.992,
+        "status": "COMPLETED"
+      },
+      {
+        "stage": "extras",
+        "seconds": 47.314,
+        "status": "COMPLETED"
+      },
+      {
+        "stage": "prices",
+        "seconds": 31.547,
+        "status": "COMPLETED"
+      }
+    ]
+  },
+  "source_quality": {
+    "run_id": "41277256276",
+    "rows": 25,
+    "selected_rows": 25,
+    "quote_field_counts": {
+      "Price": 25,
+      "Volume": 25,
+      "Open": 25,
+      "High": 25,
+      "Low": 25,
+      "Prev Close": 25,
+      "Change": 25
+    },
+    "status": "COMPLETE_WITH_GAPS",
+    "note": "Optional blanks remain saved; complete quote coverage is checked separately from job success."
+  }
+}
