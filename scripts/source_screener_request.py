@@ -138,6 +138,20 @@ def write_result(request, status, **extra):
     path.write_text(json.dumps(value, indent=2) + "\n")
 
 
+def write_launch_summary(source_run_id, source_run_url):
+    """Expose the confirmed child run link in the launcher Actions summary."""
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not summary_path:
+        return
+    with open(summary_path, "a", encoding="utf-8") as summary:
+        summary.write(
+            "\n## Source run started\n\n"
+            + f"[Open source run {source_run_id}]({source_run_url})\n\n"
+            + "Use this link to check whether the run is queued, running, or finished. "
+            + "The coordinator does not continuously poll or read logs after launch confirmation.\n"
+        )
+
+
 def push_request_path(sha):
     if not re.fullmatch(r"[0-9a-f]{40}", sha):
         raise ValueError("Missing event commit")
@@ -202,6 +216,7 @@ def dispatch():
         if existing:
             write_result(request, "DISPATCHED", source_run_id=str(existing["id"]),
                          source_run_url=existing["html_url"])
+            write_launch_summary(str(existing["id"]), existing["html_url"])
             print("Source run", existing["id"], existing["html_url"])
         else:
             write_result(request, "DISPATCH_UNCONFIRMED",

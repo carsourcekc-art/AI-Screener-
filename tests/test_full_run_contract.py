@@ -323,6 +323,8 @@ class DigestFollowupTests(unittest.TestCase):
             frame = frame.copy()
             frame["Daily Digest"] = "Saved headline summary [AAA-1]."
             frame["Daily Digest AI Status"] = "OK"
+            frame["Daily Digest Method"] = "gemini_headline_digest"
+            frame["Daily Digest Provider"] = "gemini"
             frame["News Evidence JSON"] = '[{"evidence_id":"AAA-1"}]'
             return frame
         fake.enrich_news_frame = add_digest

@@ -1,3 +1,11 @@
+# Current continuation: November 1, 2026
+
+The latest completed validation is run 41339682868 with 25 rows. Read
+`docs/FINVIZ_API_DELIVERY_2026-11-01.md` for the current offline repairs,
+Finviz output contract, API audit and remaining live validation.
+The older run references below are historical. No collection was repeated.
+Long hold rankings and combined company news summaries remain future work.
+
 # Work plan: Luna Batch 1 and Sol Batch 2
 Date: October 31, 2026. Status: Luna Batch 1 and Sol Batch 2 code work completed. Local Sol checks passed; live validation awaits Mike's manual start.
 Repository: carsourcekc-art/AI-Screener-
@@ -183,3 +191,4 @@ Sol may revise priorities and assignments before either batch starts. Explain
 material changes in plain language. Plans do not change the selected model.
 Use the actual conversation model and do not claim another model/agent ran.
 Neither batch is authorized merely because this document exists.
+

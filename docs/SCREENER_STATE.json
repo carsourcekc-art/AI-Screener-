@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Fresh source test 41339682868 reviewed; generic quote-page filter fixed offline",
+  "current_task": "Finviz display, quota safeguards, transaction fallback and launch handoff implemented; awaiting explicit live validation",
   "completed_tasks": [
     "T1",
     "T2"
@@ -21,11 +21,11 @@
     "T5_news_budget_test_clock_fix": "e3823fd9703d0168132cfe4fd1e49c3c5fcb86b3",
     "T5_deadline_test_expectations": "2bdc6b6bba70cb8982916e72077f7dd6c0f3bdff"
   },
-  "latest_output": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002/screener_chatgpt_reviewed.csv",
+  "latest_output": "outputs/research/2026-10-30/41339682868/screener.csv",
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Wait for Mike's explicit start before a second fresh live validation",
+  "next_command": "Wait for Mike to start one fresh source validation; share actual run link; no continuous monitoring",
   "status": "SOURCE_VALIDATION_COMPLETE_PARTIAL",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -147,26 +147,16 @@
     }
   ],
   "latest_test_result": {
-    "run_id": "38701607876",
-    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38701607876",
+    "run_id": "41339682868",
+    "url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41339682868",
     "required_checks": "passed",
-    "result": "Successful small live test; test-only CSV with health PARTIAL.",
-    "runtime_seconds": 771,
-    "discovered_basic_rows": 2573,
-    "test_sample_tickers": 200,
-    "technical_rows": 199,
-    "later_lookup_rows": 31,
-    "exported_rows": 22,
-    "final_exclusions": "9 rows excluded under old final float/country checks. New goal retains useful already-collected data; retention change is not implemented yet.",
-    "yahoo_requests": 480,
-    "yahoo_rate_limit_responses": 0,
-    "news_candidates_with_headlines": 7,
-    "news_candidate_total": 31,
-    "news_export_rows_with_headlines": 6,
-    "news_source_scope": "partial/observed only",
-    "failed_price_symbols": [
-      "NXDR"
-    ]
+    "result": "Saved fresh source test, complete with optional data gaps; no new run in current repair",
+    "runtime_seconds": 650.326,
+    "exported_rows": 25,
+    "fresh_sources": true,
+    "output_path": "outputs/research/2026-10-30/41339682868/screener.csv",
+    "report": "docs/FRESH_SOURCE_VALIDATION_2026-11-01.md",
+    "news_quality": "Quote/profile page defect fixed after collection; live revalidation pending"
   },
   "latest_plugin_pilot": {
     "date": "2026-10-14",
@@ -241,14 +231,14 @@
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-10-28T04:05:13.872Z",
+  "updated_utc": "2026-11-01T21:23:06.728833+00:00",
   "latest_test_output": {
-    "run_id": "38701607876",
-    "rows": 22,
+    "run_id": "41339682868",
+    "rows": 25,
     "status": "PARTIAL",
     "test_only": true,
-    "artifact_id": 11956199990,
-    "path": "outputs/compact/tests/2026-10-14-38701607876",
+    "path": "outputs/research/2026-10-30/41339682868",
+    "csv": "outputs/research/2026-10-30/41339682868/screener.csv",
     "production_output": false
   },
   "output_retention_policy": {
@@ -1946,5 +1936,121 @@
       "tests": "42 focused tests passed; one warning",
       "next_action": "Wait for explicit user start before next live validation"
     }
+  },
+  "historical_test_result_before_20261101": {
+    "run_id": "38701607876",
+    "url": "https://github.com/thedukeryan/AI-Screener-/actions/runs/38701607876",
+    "required_checks": "passed",
+    "result": "Successful small live test; test-only CSV with health PARTIAL.",
+    "runtime_seconds": 771,
+    "discovered_basic_rows": 2573,
+    "test_sample_tickers": 200,
+    "technical_rows": 199,
+    "later_lookup_rows": 31,
+    "exported_rows": 22,
+    "final_exclusions": "9 rows excluded under old final float/country checks. New goal retains useful already-collected data; retention change is not implemented yet.",
+    "yahoo_requests": 480,
+    "yahoo_rate_limit_responses": 0,
+    "news_candidates_with_headlines": 7,
+    "news_candidate_total": 31,
+    "news_export_rows_with_headlines": 6,
+    "news_source_scope": "partial/observed only",
+    "failed_price_symbols": [
+      "NXDR"
+    ]
+  },
+  "monitoring_policy": {
+    "share_confirmed_run_url": true,
+    "continuous_chatgpt_monitoring": false,
+    "testing_checks_only_when_needed_for_repairs": true,
+    "automatic_schedules_enabled": false
+  },
+  "current_offline_batch": {
+    "date": "2026-11-01",
+    "reference_csv": "1030smuni.csv",
+    "primary_output": "finviz.csv",
+    "reference_columns": 72,
+    "extra_output": "screener_details.csv",
+    "raw_output_preserved": "extended.csv",
+    "nvidia_production_enabled": false,
+    "live_run_started": false,
+    "report": "docs/FINVIZ_API_DELIVERY_2026-11-01.md",
+    "future_long_hold_profile": "disabled; retain shared collection design and future notes",
+    "workers": [
+      {
+        "task_id": "/root/finviz_export",
+        "model": "gpt-6.1-sol",
+        "reasoning": "high"
+      },
+      {
+        "task_id": "/root/api_nvidia_audit",
+        "model": "gpt-6-luna",
+        "reasoning": "max"
+      },
+      {
+        "task_id": "/root/run_links_policy",
+        "model": "gpt-6-luna",
+        "reasoning": "max"
+      }
+    ],
+    "api_report": "docs/API_QUOTA_NVIDIA_REVIEW_2026-11-01.md",
+    "verification": {
+      "focused_tests_passed": 240,
+      "subtests_passed": 48,
+      "frozen_files_verified": 8,
+      "live_run_started": false,
+      "saved_preview_rows": 25,
+      "saved_preview_primary_columns": 72,
+      "saved_preview_details_columns": 429
+    }
+  },
+  "latest_output_kind": "source_csv",
+  "current_implementation_status": {
+    "status": "OFFLINE_IMPLEMENTED_LIVE_VALIDATION_PENDING",
+    "branch": "planning/api-improvements-20261029-oul8h6",
+    "implementation": "Exact 72 column display, full raw details, guarded direct Finviz transaction reports, quota pacing/reservations, Gemini failure policy and launch link instructions are implemented offline.",
+    "latest_saved_source_run": "41339682868",
+    "validation_limit": "Run 41339682868 verified fresh-source cache behavior but predates the generic title-filter repair.",
+    "offline_regression": "Final combined focused suites: 240 tests and 48 subtests passed; eight frozen files verified; no new live validation",
+    "no_new_run_started": true,
+    "report": "docs/FINVIZ_API_DELIVERY_2026-11-01.md"
+  },
+  "pending_live_validation": {
+    "status": "WAITING_FOR_EXPLICIT_USER_START",
+    "purpose": "Validate source news title filtering, Finviz transaction coverage, display delivery and shared quota changes in one explicitly started fresh collection",
+    "authorization": false,
+    "run_id": null,
+    "run_url": null,
+    "schedules": "off"
+  },
+  "future_finviz_api_work": {
+    "status": "SEPARATE_PROPOSED_WORK",
+    "finviz": {
+      "status": "IMPLEMENTED_BUT_LIVE_VALIDATION_INCOMPLETE",
+      "detail": "Final retained-row fallback supports five prior fields plus direct Finviz insider and institutional transaction reports; actual new coverage remains unverified live.",
+      "plan": "docs/NEXT_BATCH_PLAN_2026-10-31.md"
+    },
+    "api": {
+      "status": "PRODUCTION_CHANGES_NOT_CONNECTED",
+      "detail": "Groq and NVIDIA results are from an isolated saved comparison and are not production workflow fallbacks.",
+      "plan": "docs/API_IMPROVEMENT_BATCH_PLAN_2026-10-29.md",
+      "comparison_report": "outputs/ai_comparisons/compare3-20261031T091551Z/review/REPORT.md"
+    }
+  },
+  "historical_latest_output": {
+    "run_id": "39392576802",
+    "path": "outputs/research/2026-10-19/39392576802/chatgpt/reviewed-002/screener_chatgpt_reviewed.csv",
+    "saved_commit": "ef34716e66703a20b5b2fd26f224fcbc76a9846e",
+    "kind": "combined_reviewed_csv",
+    "note": "Former top-level latest_output; retained as the latest verified combined output while latest_output tracks the newest saved source CSV."
+  },
+  "historical_test_output_before_20261101": {
+    "run_id": "38701607876",
+    "rows": 22,
+    "status": "PARTIAL",
+    "test_only": true,
+    "artifact_id": 11956199990,
+    "path": "outputs/compact/tests/2026-10-14-38701607876",
+    "production_output": false
   }
 }

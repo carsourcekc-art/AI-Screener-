@@ -133,7 +133,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: screener-csv-${{ github.run_id }}
-          path: ${{ steps.delivery.outputs.csv_path }}
+          path: |
+            ${{ steps.delivery.outputs.csv_path }}
+            outputs/research/*/${{ github.run_id }}/download/screener_details.csv
           retention-days: 30
           if-no-files-found: warn
       - name: Preserve data and source evidence

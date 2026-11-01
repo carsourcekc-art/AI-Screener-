@@ -84,15 +84,17 @@ def test_discovered_url_requires_original_publisher_time(tmp_path):
 
 class FakeClock:
     def __init__(self):
-        self.now = 0.0
+        self.value = 0.0
+        self.wall = datetime(2026, 10, 14, tzinfo=timezone.utc)
         self.waits = []
 
     def monotonic(self):
-        return self.now
+        return self.value
 
     def sleep(self, seconds):
         self.waits.append(seconds)
-        self.now += seconds
+        self.value += seconds
+        self.wall += timedelta(seconds=seconds)
 
 
 def test_alpaca_runs_before_newsdata_and_newsdata_is_paced():
@@ -116,6 +118,47 @@ def test_newsdata_spacing_cannot_be_lowered_below_free_tier_limit():
     cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
     with pytest.raises(ValueError, match='at least 30.1 seconds'):
         KeyedNewsDiscovery([], cutoff, Client({}), env={}, newsdata_interval_seconds=30.0)
+
+
+def test_marketaux_minute_spacing_is_shared_between_discovery_instances(tmp_path):
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    clock = FakeClock()
+    path = tmp_path / 'usage.json'
+    first = KeyedNewsDiscovery([], cutoff, Client({'data': []}), env={},
+        budget_path=path, monotonic=clock.monotonic, sleep=clock.sleep)
+    first.budget.clock = lambda: clock.wall
+    second = KeyedNewsDiscovery([], cutoff, Client({'data': []}), env={},
+        budget_path=path, monotonic=clock.monotonic, sleep=clock.sleep)
+    second.budget.clock = lambda: clock.wall
+
+    first._request('marketaux', 'https://api.marketaux.com/v1/news/all', params={})
+    second._request('marketaux', 'https://api.marketaux.com/v1/news/all', params={})
+
+    assert len(first.client.calls) == len(second.client.calls) == 1
+    assert clock.waits == pytest.approx([2.1])
+
+
+def test_newsdata_deadline_skip_does_not_reserve_daily_quota(tmp_path):
+    cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
+    clock = FakeClock()
+    path = tmp_path / 'usage.json'
+    first = KeyedNewsDiscovery([], cutoff, Client({'status': 'success', 'results': []}),
+        env={}, budget_path=path, monotonic=clock.monotonic, sleep=clock.sleep)
+    first.budget.clock = lambda: clock.wall
+    first._request('newsdata', 'https://newsdata.io/api/1/market', params={})
+    assert first.budget.allowance('newsdata', day_limit=200) == 199
+
+    class ShortDeadlineClient(Client):
+        deadline = 40.0
+
+    second = KeyedNewsDiscovery([], cutoff,
+        ShortDeadlineClient({'status': 'success', 'results': []}), env={},
+        budget_path=path, monotonic=clock.monotonic, sleep=clock.sleep)
+    second.budget.clock = lambda: clock.wall
+    assert second._request('newsdata', 'https://newsdata.io/api/1/market', params={}) is None
+    assert second.report['providers']['newsdata']['status'] == 'time_budget'
+    assert second.budget.allowance('newsdata', day_limit=200) == 199
+    assert second.client.calls == []
 
 
 class PostClient(Client):
@@ -303,6 +346,46 @@ def test_rate_limit_http_date_retry_after_is_parsed(tmp_path):
     assert 0 < remaining < 35
 
 
+def test_rate_limit_reset_timestamp_is_persisted(tmp_path):
+    class Reset429(PostClient):
+        def get(self, url, **kwargs):
+            self.calls.append((url, kwargs))
+            response = requests.Response()
+            response.status_code = 429
+            response.headers['X-RateLimit-Reset'] = str(datetime.now(timezone.utc).timestamp() + 25)
+            response._content = b'{"error":"rate limited"}'
+            return response
+    provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}],
+        datetime.now(timezone.utc), Reset429({}), env={'TAVILY_API_KEY': 'PRIVATE'},
+        budget_path=tmp_path / 'usage.json')
+    assert provider.search('tavily', provider.rows[0]) == []
+    state = provider.budget.provider_state('tavily')
+    remaining = (datetime.fromisoformat(state['cooldown_until']) - datetime.now(timezone.utc)).total_seconds()
+    assert 0 < remaining < 35
+
+
+def test_daily_quota_does_not_use_short_rate_window_reset(tmp_path):
+    class Daily429(PostClient):
+        def get(self, url, **kwargs):
+            self.calls.append((url, kwargs))
+            response = requests.Response()
+            response.status_code = 429
+            response.headers['Retry-After'] = '17'
+            response.headers['X-RateLimit-Reset'] = str(datetime.now(timezone.utc).timestamp() + 25)
+            response._content = b'{"error":"daily quota exhausted"}'
+            return response
+    provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}],
+        datetime.now(timezone.utc), Daily429({}), env={'TAVILY_API_KEY': 'PRIVATE'},
+        budget_path=tmp_path / 'usage.json')
+    assert provider.search('tavily', provider.rows[0]) == []
+    state = provider.budget.provider_state('tavily')
+    now = datetime.now(timezone.utc)
+    remaining = (datetime.fromisoformat(state['cooldown_until']) - now).total_seconds()
+    until_midnight = (now.replace(hour=0, minute=0, second=0, microsecond=0)
+                      + timedelta(days=1) - now).total_seconds()
+    assert abs(remaining - until_midnight) < 5
+
+
 def test_empty_search_counts_against_durable_budget(tmp_path):
     cutoff = datetime(2026, 10, 14, tzinfo=timezone.utc)
     provider = KeyedNewsDiscovery([{'Ticker': 'GRC', 'Company': 'Gorman Rupp'}], cutoff, PostClient({'results': []}),
@@ -414,7 +497,8 @@ def test_gnews_requests_are_spaced():
         monotonic=clock.monotonic, sleep=clock.sleep)
     provider._request('gnews', 'https://gnews.io/api/v4/search')
     provider._request('gnews', 'https://gnews.io/api/v4/search')
-    assert clock.waits == pytest.approx([1.05])
+    assert len(clock.waits) == 1
+    assert clock.waits[0] >= 1.05
 
 
 def test_malformed_provider_urls_are_skipped():

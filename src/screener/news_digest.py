@@ -59,6 +59,17 @@ def _blank(value: Any) -> bool:
     return not str(value).strip()
 
 
+def _is_gemini_digest(row: pd.Series) -> bool:
+    """Keep only a completed Gemini digest when replaying the same evidence."""
+    provider_value = row.get("Daily Digest Provider")
+    method_value = row.get("Daily Digest Method")
+    provider = "" if _blank(provider_value) else str(provider_value).strip().lower()
+    method = "" if _blank(method_value) else str(method_value).strip()
+    return (not _blank(row.get("Daily Digest"))
+            and method == "gemini_headline_digest"
+            and provider in {"", "gemini"})
+
+
 def _published(value: Any) -> datetime | None:
     if _blank(value):
         return None
@@ -169,15 +180,6 @@ def _citation_ids(digest):
         return None
     tokens = [token for group in groups for token in re.split(r"[\s,;]+", group.strip())]
     return set(tokens) if tokens and all(tokens) else None
-
-
-def _bounded_evidence_text(prefix, articles, text_key):
-    chosen = articles[:2]
-    references = [f" [{item['evidence_id']}]" for item in chosen]
-    budget = max(0, (MAX_DIGEST_CHARS - len(prefix) - sum(map(len, references))
-                     - 2 * max(0, len(chosen) - 1)) // max(1, len(chosen)))
-    return prefix + "; ".join(str(item[text_key])[:budget].rstrip(" .") + reference
-                               for item, reference in zip(chosen, references))
 
 
 def _gemini_digest_batch(
@@ -432,10 +434,16 @@ def enrich_news_frame(
         return out
 
     now = now or datetime.now(timezone.utc)
-    original_digest_by_index = {
-        index: not _blank(row.get("Daily Digest"))
-        for index, row in out.iterrows()
-    }
+    original_digest_by_index = {}
+    for index, row in out.iterrows():
+        keep = _is_gemini_digest(row)
+        original_digest_by_index[index] = keep
+        if not keep:
+            # Source summaries, headline roundups and unverified old text are
+            # evidence or historical inputs; Gemini owns the Daily Digest.
+            out.at[index, "Daily Digest"] = ""
+            out.at[index, "Daily Digest Method"] = ""
+            out.at[index, "Daily Digest Provider"] = ""
     records_by_index: dict[Any, list[dict[str, Any]]] = {}
     records_by_ticker: dict[str, list[dict[str, Any]]] = {}
     for index, row in out.iterrows():
@@ -444,7 +452,7 @@ def enrich_news_frame(
             continue
         records = _headline_records(row, symbol, now, lookback_days=lookback_days)
         records_by_index[index] = records
-        if records and _blank(row.get("Daily Digest")):
+        if records and not original_digest_by_index[index]:
             # Duplicate tickers are combined only when their evidence IDs do not collide.
             existing = records_by_ticker.setdefault(symbol, [])
             existing_ids = {item["evidence_id"] for item in existing}
@@ -453,15 +461,10 @@ def enrich_news_frame(
     digests: dict[str, str] = {}
     methods: dict[str, str] = {}
     providers: dict[str, str] = {}
-    for symbol, articles in records_by_ticker.items():
-        summaries = [item for item in articles if len(item.get("source_summary", "")) >= 40]
-        if summaries:
-            digests[symbol] = _bounded_evidence_text("Source summary: ", summaries, "source_summary")
-            methods[symbol], providers[symbol] = "source_summary", "news_api"
     ai_status_by_ticker: dict[str, str] = {}
     ai_status = "GEMINI_API_KEY_MISSING" if not gemini_key else "NO_QUALIFYING_NEWS"
-    # API summaries are evidence for Gemini. Keep their labeled text only as a
-    # fallback if Gemini is absent, omits the ticker or returns invalid text.
+    # API summaries are evidence for Gemini only. Failed, omitted or invalid
+    # model output stays blank with its reason preserved in AI status.
     gemini_records = dict(records_by_ticker)
     calls_used = 0
     request_count_seen = 0
@@ -521,13 +524,8 @@ def enrich_news_frame(
             out.at[index, "Daily Digest"] = digests[symbol]
             out.at[index, "Daily Digest Method"] = methods.get(symbol, "")
             out.at[index, "Daily Digest Provider"] = providers.get(symbol, "")
-        elif _blank(row.get("Daily Digest")) and records:
-            out.at[index, "Daily Digest"] = _bounded_evidence_text("Headline roundup: ", records, "title")
-            out.at[index, "Daily Digest Method"] = "headline_roundup_fallback"
-            out.at[index, "Daily Digest Provider"] = "source_headlines"
         out.at[index, "Daily Digest AI Status"] = (
             "EXISTING_DIGEST" if original_digest_by_index.get(index, False)
-            else "SOURCE_SUMMARY" if symbol in digests and methods.get(symbol) == "source_summary"
             else "OK" if symbol in digests and methods.get(symbol) == "gemini_headline_digest"
             else ai_status_by_ticker.get(symbol, ai_status) if records
             else str(out.at[index, "News Status"])

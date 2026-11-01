@@ -52,7 +52,13 @@ def test_direct_preserver_keeps_selected_rows_and_emits_download(tmp_path, finis
     data = (output / receipt["csv"]).read_bytes()
     assert hashlib.sha256(data).hexdigest() == receipt["sha256"]
     assert (output / "download/screener.csv").read_bytes() == data
-    assert github_output.read_text().strip() == "csv_path=outputs/research/2026-10-30/123/download/screener.csv"
+    expected_download = "screener.csv" if finished else "finviz.csv"
+    assert github_output.read_text().strip() == "csv_path=outputs/research/2026-10-30/123/download/" + expected_download
+    if not finished:
+        display = pd.read_csv(output / "finviz.csv")
+        assert len(display.columns) == 72 and len(display) == 25
+        assert display.loc[0, "Price"] == 5.0
+        assert (output / "download/screener_details.csv").read_bytes() == (output / "screener_details.csv").read_bytes()
     with (output / receipt["csv"]).open(newline="") as handle:
         rows = {row["Ticker"]: row for row in csv.DictReader(handle)}
     assert len(rows) == 25 and float(rows["T24"]["Price"]) == 3.0
@@ -77,3 +83,36 @@ assert pd.isna(rebucket_news_frame(frame, datetime(2026,10,30,tzinfo=timezone.ut
 '''
     subprocess.run([sys.executable, "-c", probe], cwd=tmp_path, env=env,
                    capture_output=True, text=True, check=True)
+
+
+def test_preserver_copies_verified_final_display_bytes_without_reformatting(tmp_path, monkeypatch):
+    import importlib.util
+    import screener.finviz_export as formatter
+    spec = importlib.util.spec_from_file_location("preserve_display_test", ROOT / "scripts/preserve_research_outputs.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    output = tmp_path / "outputs/research/2026-10-30/123"
+    output.mkdir(parents=True)
+    pd.DataFrame([{"Ticker": "ABC", "Price": 3.123456789, "Raw Value": "00017"}]).to_csv(
+        output / "extended.csv", index=False)
+    source = b"Ticker,Price\nABC,3.123456789\n"
+    (output / "screener.csv").write_bytes(source)
+    (output / "health.json").write_text(json.dumps({"collector_completed": True}))
+    display = b"Ticker,Price\nABC,3.12\n"
+    details = b"Ticker,Raw Value\nABC,00017\n"
+    metadata = {}
+    for name, data in (("finviz.csv", display), ("screener_details.csv", details)):
+        (output / name).write_bytes(data)
+        metadata[name] = {"rows": 1, "sha256": hashlib.sha256(data).hexdigest()}
+    (output / "source_delivery.json").write_text(json.dumps({
+        "run_id": "123", "csv": "screener.csv", "rows": 1,
+        "sha256": hashlib.sha256(source).hexdigest(), "primary_csv": "finviz.csv",
+        "details_csv": "screener_details.csv", "display_exports": metadata}))
+    def forbidden(*_args, **_kwargs):
+        raise AssertionError("Verified immutable display must not be regenerated")
+    monkeypatch.setattr(formatter, "write_finviz_exports", forbidden)
+    receipt = module.preserve(tmp_path, "123")
+    assert "display_export_error" not in receipt
+    assert receipt["primary_download_csv"] == "download/finviz.csv"
+    assert (output / "download/finviz.csv").read_bytes() == display
+    assert (output / "download/screener_details.csv").read_bytes() == details

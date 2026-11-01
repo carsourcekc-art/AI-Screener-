@@ -11,9 +11,11 @@ Local checks passed. A new live screener run still needs Mike's explicit start.
 ## Current project pointer — November 1, 2026
 
 The working screener is on `planning/api-improvements-20261029-oul8h6`. The
-latest saved source run is [41245900496](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41245900496),
-with its [CSV download](https://github.com/carsourcekc-art/AI-Screener-/raw/a6d2a98891ae8aa4bdbc8ede34d7365615288694/outputs/research/2026-10-30/41245900496/screener.csv).
-See [the source inventory](SOURCE_INVENTORY_2026-11-01.md), [the Luna and Sol
+latest saved source validation is [run 41339682868](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41339682868),
+with its [pinned CSV download](https://github.com/carsourcekc-art/AI-Screener-/raw/a86b2a074304fb0d33b60dc1b8464ecaa78ba549/outputs/research/2026-10-30/41339682868/screener.csv).
+It completed with 25 rows and partial optional-field coverage. See the
+[fresh source validation report](FRESH_SOURCE_VALIDATION_2026-11-01.md), [the
+source inventory](SOURCE_INVENTORY_2026-11-01.md), [the Luna and Sol
 work plan](NEXT_BATCH_PLAN_2026-10-31.md), and [the saved future news summary
 idea](FUTURE_NEWS_SUMMARY_IDEA_2026-10-31.md).
 
@@ -22,8 +24,16 @@ not been checked by a new screener run. Groq and NVIDIA are not yet connected
 to the production workflow. Automatic schedules stay off. Mike manually starts
 each future data run; code work and documentation do not start one.
 
+For a future explicitly authorized launch, give the user the actual source
+Actions run link as soon as dispatch is confirmed. The request launcher now
+also places the link in its Actions summary. After delivering the link, do not
+continuously poll or reread logs; the user can monitor it and ask for a status
+check. Do bounded checks only when requested or when needed to test a concrete
+repair. Saved instructions cannot wake ChatGPT after the active session ends.
+This supersedes older progress-update and monitoring cadence below.
+
 The project has two data levels: a broad basic ticker snapshot, then extra
-research for the selected tickers. The latest run saved 2,573 basic rows and
+research for the selected tickers. The latest run saved 2,622 basic rows and
 researched 25. The broad snapshot is filtered by the current discovery settings,
 so it is not a list of every US-listed stock.
 

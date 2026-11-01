@@ -294,8 +294,8 @@ def export_frame(frame, reference):
         else:
             values = frame.get(ALIASES.get(field, field), pd.Series("", index=frame.index)).copy()
             if field in {'Insider Transactions', 'Institutional Transactions'}:
-                status = frame.get(field + ' Status', pd.Series('', index=frame.index))
-                values = values.where(status.eq('OK_EXPLICIT_TOTAL_POSITION_CHANGE'), '')
+                from .finviz_export import transaction_values_supported
+                values = values.where(transaction_values_supported(frame, field), '')
             if field in SCALE:
                 values = pd.to_numeric(values, errors="coerce") / SCALE[field]
             if field in pct_fields:

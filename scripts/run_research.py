@@ -31,6 +31,7 @@ from screener.news_history import rebucket_news_frame, NEWS_BUCKETS
 from screener.run_metrics import save_run_summary
 from screener.finviz_backup import enrich_retained_finviz
 from screener.source_cache import source_cache_paths, fresh_source_option
+from screener.finviz_export import write_finviz_exports
 
 
 def source_delivery(output, frame, reference, *, run_id, cutoff, gpt_research, final=False):
@@ -46,6 +47,14 @@ def source_delivery(output, frame, reference, *, run_id, cutoff, gpt_research, f
                "gpt_research_enabled": gpt_research,
                "deliver_before_gpt_research": True,
                "publication_status": "AWAITING_GITHUB_SAVE_AND_READBACK"}
+    if final:
+        write_finviz_exports(output, frame, immutable=True)
+        receipt["primary_csv"] = "finviz.csv"
+        receipt["details_csv"] = "screener_details.csv"
+        receipt["display_exports"] = {
+            name: {"sha256": hashlib.sha256((output / name).read_bytes()).hexdigest(),
+                   "rows": len(frame)}
+            for name in ("finviz.csv", "screener_details.csv")}
     atomic_json(output / "source_delivery.json", receipt)
     return receipt
 
@@ -302,6 +311,15 @@ def main():
         "All-Time High/Low Period", "All-Time High/Low Source",
         "From All-Time High %", "From All-Time Low %",
     ]
+    # Preserve rolling range provenance with its real five year horizon.
+    for old, new in {
+        "All-Time High Date": "5-Year High Date",
+        "All-Time Low Date": "5-Year Low Date",
+        "All-Time High/Low Period": "5-Year High/Low Period",
+        "All-Time High/Low Source": "5-Year High/Low Source",
+    }.items():
+        if old in retained and new not in retained:
+            retained[new] = retained[old]
     retained = retained.drop(columns=lifetime_fields, errors="ignore")
     field_guide(retained).to_csv(output / "field_guide.csv", index=False)
     if not (output / "market_report.md").exists():

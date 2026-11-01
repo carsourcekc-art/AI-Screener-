@@ -1,3 +1,45 @@
+# Current Finviz display and source scope
+
+Read `docs/FINVIZ_API_DELIVERY_2026-11-01.md` for the current implementation.
+New source and reviewed outputs deliver `finviz.csv` as the primary 72 column
+view and `screener_details.csv` with every original source field and precision.
+Keep legacy screener.csv/extended.csv contracts and old run files intact.
+Only explicit lifetime percentage distances may fill the all-time columns.
+Direct Finviz reported insider/institutional change percentages can fill the
+display fields with their guarded Finviz source metadata and unknown period;
+this does not authorize relabeling Form 4 or holder sample estimates. Full
+independently reconstructed totals retain their separate existing status.
+NVIDIA remains comparison only. No live collection is authorized by this batch.
+
+# Current launch handoff and monitoring — 2026-11-01
+
+This is the newest execution guidance and overrides older instructions below
+that call for continuous status checks or autonomous follow-through after a
+launch. This repair authorizes code and documentation work only: do not start a
+collection, dispatch a workflow, call a provider, resume an old run, or enable a
+schedule. Keep all schedules off.
+
+The latest saved validation is [run 41339682868](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41339682868).
+It completed with 25 rows and partial optional-field coverage. The generic
+quote/profile news-title filter was repaired offline afterward; another live
+check still requires the user's explicit start.
+
+For a later explicitly authorized launch, the source-request result at
+`outputs/research/source_requests/results/<request_id>.json` must preserve the
+matched source workflow's `source_run_id` and actual `source_run_url`. After
+the launcher confirms it, provide that clickable source-run link promptly; do
+not substitute the request-launcher workflow's own URL. If confirmation is
+uncertain, preserve the pending result and do not submit another request while
+the first dispatch may have succeeded. The launcher job summary also displays
+the confirmed child source-run URL.
+
+After the link is delivered, do not continuously poll GitHub or claim GPT will
+monitor the run in the background. Check status or logs only if the user asks
+or an active, explicitly authorized test needs a bounded check to diagnose or
+repair a failure. Stop once that check or repair is complete. The user will
+report completion or request another check; a saved instruction cannot resume
+an inactive conversation.
+
 # Latest fresh source validation and follow up
 
 Read `docs/FRESH_SOURCE_VALIDATION_2026-11-01.md` for live run 41339682868.
@@ -276,3 +318,4 @@ research and valid CSVs when optional Gemini or artifacts fail. Do not hide
 execution failures, claim unexecuted tests passed, or recollect an existing run.
 Keep daily schedules paused. Read current recovery diagnostics before claiming
 unattended operation is ready.
+# Latest fresh source validation and follow up

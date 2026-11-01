@@ -80,6 +80,39 @@ def test_alpha_vantage_eps_surprise_uses_saved_successful_route_without_profile(
     assert out.at[0,'EPS Surprise Retrieved At']
 
 
+def test_alpha_vantage_uses_persisted_daily_allowance_without_phantom_reservation(tmp_path):
+    from collectors.news_api_budget import NewsApiBudget
+
+    class Clock:
+        def __init__(self):
+            self.value = 0.0
+            self.wall = datetime(2026, 10, 30, tzinfo=timezone.utc)
+        def monotonic(self): return self.value
+        def sleep(self, seconds):
+            self.value += seconds
+            self.wall += timedelta(seconds=seconds)
+
+    clock = Clock()
+    http = Http({'query': {}})
+    collector = PriorityFinancials(tmp_path / 'out', env={'ALPHAVANTAGE': 'test',
+        'SCREENER_PROVIDER_USAGE_PATH': str(tmp_path / 'usage.json')},
+        http=http, clock=clock.monotonic, sleep=clock.sleep, seconds=19,
+        session_id='quota-test')
+    collector.usage.clock = lambda: clock.wall
+
+    assert collector.caps['alpha_vantage'] == 25
+    assert collector.get('alpha_vantage', 'https://www.alphavantage.co/query',
+        {'function': 'EARNINGS', 'symbol': 'AAA'}, ticker='AAA') == {}
+    assert collector.usage.allowance('alpha_vantage', day_limit=25) == 24
+
+    # The 13.1 second spacing plus the 12 second request reserve cannot fit.
+    # This must stop before the durable daily counter is incremented.
+    assert collector.get('alpha_vantage', 'https://www.alphavantage.co/query',
+        {'function': 'EARNINGS', 'symbol': 'BBB'}, ticker='BBB') is None
+    assert len(http.calls) == 1
+    assert collector.usage.allowance('alpha_vantage', day_limit=25) == 24
+
+
 def test_alpha_vantage_rejects_fiscal_period_after_report_date(tmp_path, monkeypatch):
     monkeypatch.setattr('collectors.priority_financials.NewsApiBudget', Budget)
     class Alpha:
@@ -174,15 +207,21 @@ def test_provider_retry_after_is_persisted_and_daily_quota_gets_window_cooldown(
     assert 'run-1' in args['scope_id'] and 'ABC' in args['scope_id']
 
     class DailyQuota:
-        status_code=200;headers={}
-        def json(self):return {'Note':'Daily quota exhausted'}
+        status_code=429;headers={'Retry-After':'17',
+            'X-RateLimit-Reset':str(datetime.now(timezone.utc).timestamp()+25)}
+        def json(self):return {'Note':'Daily quota exhausted; 25 requests per day'}
     class HttpDaily:
         def get(self,*a,**kw):return DailyQuota()
     c=PriorityFinancials(tmp_path/'out2',env={'ALPHAVANTAGE':'test'},http=HttpDaily(),session_id='run-2')
     assert c.get('alpha_vantage','https://www.alphavantage.co/query',{'function':'EARNINGS','symbol':'ABC'},ticker='ABC') is None
     _,outcome,args=Budget.outcomes[-1]
-    assert outcome=='daily_quota' and args['cooldown_seconds']>0
+    assert outcome=='daily_quota' and args['cooldown_seconds']>25
+    assert args['cooldown_seconds']>25
     class DateRetry:
         headers={'Retry-After':format_datetime(datetime.now(timezone.utc)+timedelta(seconds=60),usegmt=True)}
     seconds=PriorityFinancials._retry_after_seconds(DateRetry())
     assert 0<seconds<=60
+    class ResetRetry:
+        headers={'X-RateLimit-Reset':str(datetime.now(timezone.utc).timestamp()+25)}
+    seconds=PriorityFinancials._retry_after_seconds(ResetRetry())
+    assert 0<seconds<=25

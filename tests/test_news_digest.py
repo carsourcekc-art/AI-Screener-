@@ -148,6 +148,8 @@ def test_existing_digest_and_news_are_not_overwritten(monkeypatch):
         "News URL": ["https://news.example.com/a"],
         "News Published At": ["2026-10-06T17:00:00+00:00"],
         "Daily Digest": ["Existing digest"],
+        "Daily Digest Method": ["gemini_headline_digest"],
+        "Daily Digest Provider": ["gemini"],
     })
     result = enrich_news_frame(
         frame,
@@ -217,8 +219,8 @@ def test_gemini_digest_with_invalid_evidence_id_is_rejected(monkeypatch):
         gemini_key="gemini-test",
         now=datetime(2026, 10, 6, 18, tzinfo=timezone.utc),
     )
-    assert result.loc[0, "Daily Digest"].startswith("Headline roundup:")
-    assert result.loc[0, "Daily Digest Method"] == "headline_roundup_fallback"
+    assert result.loc[0, "Daily Digest"] == ""
+    assert result.loc[0, "Daily Digest Method"] == ""
     assert result.loc[0, "Daily Digest AI Status"] == "INVALID_EVIDENCE_REFERENCE"
 
 
@@ -238,6 +240,7 @@ def test_missing_gemini_key_is_graceful_and_never_makes_request(monkeypatch):
         now=datetime(2026, 10, 6, 18, tzinfo=timezone.utc),
     )
     assert result.loc[0, "Daily Digest AI Status"] == "GEMINI_API_KEY_MISSING"
+    assert result.loc[0, "Daily Digest"] == ""
 
 
 def _bulk_news_frame(count, oversized_ticker=None):
@@ -303,7 +306,7 @@ def test_later_batch_failure_preserves_other_batch_successes(monkeypatch):
     assert calls == 3
     assert (result.iloc[:40]["Daily Digest AI Status"] == "OK").all()
     assert (result.iloc[40:80]["Daily Digest AI Status"] == "GEMINI_ERROR_RUNTIMEERROR").all()
-    assert result.iloc[40:80]["Daily Digest"].str.startswith("Headline roundup:").all()
+    assert result.iloc[40:80]["Daily Digest"].eq("").all()
     assert (result.iloc[80:]["Daily Digest AI Status"] == "OK").all()
     assert result.iloc[80:]["Daily Digest"].str.len().gt(0).all()
 
@@ -345,7 +348,7 @@ def test_oversized_ticker_is_skipped_with_explicit_status(monkeypatch):
     assert len(captured) == 1
     assert [item["ticker"] for item in captured[0]] == ["T001"]
     assert result.loc[0, "Daily Digest AI Status"] == "AI_INPUT_LIMIT"
-    assert result.loc[0, "Daily Digest"].startswith("Headline roundup:")
+    assert result.loc[0, "Daily Digest"] == ""
     assert len(result.loc[0, "Daily Digest"]) <= 300
     assert result.loc[1, "Daily Digest AI Status"] == "OK"
 
@@ -412,7 +415,7 @@ def test_500_tickers_fit_within_authorized_thirteen_request_budget(monkeypatch):
     assert len(digests) == len(statuses) == 500
 
 
-def test_source_summary_is_labeled_and_checkpoints_preserve_gemini_successes(monkeypatch):
+def test_source_summary_is_evidence_only_when_gemini_is_unavailable(monkeypatch):
     now = datetime(2026, 10, 6, 18, tzinfo=timezone.utc)
     source = pd.DataFrame([{
         "Ticker": "SOURCE", "News Title": "Publisher story headline",
@@ -422,13 +425,14 @@ def test_source_summary_is_labeled_and_checkpoints_preserve_gemini_successes(mon
         "News Source": "NewsData", "News Provenance": "api_supplied_publisher_not_checked",
     }])
     def forbidden(*args, **kwargs):
-        raise AssertionError("A usable supplied summary should not use Gemini")
+        raise AssertionError("No Gemini key means no request")
     monkeypatch.setattr("screener.news_digest.requests.post", forbidden)
     result = enrich_news_frame(source, gemini_key=None, now=now)
-    assert result.loc[0, "Daily Digest"].startswith("Source summary:")
-    assert result.loc[0, "Daily Digest Method"] == "source_summary"
-    assert result.loc[0, "Daily Digest Provider"] == "news_api"
-    assert result.loc[0, "Daily Digest AI Status"] == "SOURCE_SUMMARY"
+    assert result.loc[0, "Daily Digest"] == ""
+    assert result.loc[0, "Daily Digest Method"] == ""
+    assert result.loc[0, "Daily Digest Provider"] == ""
+    assert result.loc[0, "Daily Digest AI Status"] == "GEMINI_API_KEY_MISSING"
+    assert "useful source supplied account" in result.loc[0, "News Evidence JSON"]
     assert "api_supplied_publisher_not_checked" in result.loc[0, "News Evidence JSON"]
 
     frame = _bulk_news_frame(41)

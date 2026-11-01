@@ -40,6 +40,8 @@ class ResumableGeminiTests(unittest.TestCase):
         frame = frame.copy()
         frame["Daily Digest"] = frame["Ticker"].map(lambda ticker: "Saved [" + ticker + "-1].")
         frame["Daily Digest AI Status"] = "OK"
+        frame["Daily Digest Method"] = "gemini_headline_digest"
+        frame["Daily Digest Provider"] = "gemini"
         frame["News Evidence JSON"] = "[]"
         return frame
 
@@ -84,14 +86,19 @@ class ResumableGeminiTests(unittest.TestCase):
     def test_failed_existing_unattempted_and_new_news_all_get_small_batches(self):
         rows = self.rows(12)
         rows[1]["Daily Digest AI Status"] = "PENDING"
-        rows.append(dict(self.rows()[0], Ticker="KEEP", **{"Daily Digest": "Existing"}))
+        rows.append(dict(self.rows()[0], Ticker="KEEP", **{
+            "Daily Digest": "Existing [KEEP-1]",
+            "Daily Digest Method": "gemini_headline_digest",
+            "Daily Digest Provider": "gemini",
+            "Daily Digest AI Status": "EXISTING_DIGEST",
+        }))
         self.write(rows)
         result = self.run_followup({"T0"})
         self.assertEqual([len(call) for call in self.calls], [5, 5, 2])
         self.assertEqual(result["new_digests"], 12)
         self.assertEqual(result["retried_existing"], 11)
         saved = read_csv(self.stage / "extended_chatgpt_reviewed.csv")[1]
-        self.assertEqual(saved[-1]["Daily Digest"], "Existing")
+        self.assertEqual(saved[-1]["Daily Digest"], rows[-1]["Daily Digest"])
         self.assertEqual(saved[0]["Price"], "7.000000")
 
     def test_unexpected_batch_exception_does_not_stop_later_batch(self):
@@ -156,6 +163,36 @@ class ResumableGeminiTests(unittest.TestCase):
         self.assertEqual(self.calls, [])
         self.assertEqual(result["new_digests"], 1)
         self.assertEqual(result["reused_checkpoint_digests"], 1)
+
+    def test_source_summary_is_retried_with_gemini_and_cleared_when_key_is_missing(self):
+        row = self.rows()[0]
+        row.update({"Daily Digest": "Source summary: old API text",
+                    "Daily Digest Method": "source_summary",
+                    "Daily Digest Provider": "news_api",
+                    "Daily Digest AI Status": "SOURCE_SUMMARY",
+                    "News Summary": "The article summary remains available as Gemini evidence."})
+        self.checkpoint.unlink(missing_ok=True)
+        self.write([row])
+
+        result = self.run_followup()
+        saved = read_csv(self.stage / "extended_chatgpt_reviewed.csv")[1][0]
+        self.assertEqual(self.calls, [["T0"]])
+        self.assertEqual(saved["Daily Digest Method"], "gemini_headline_digest")
+        self.assertEqual(saved["Daily Digest Provider"], "gemini")
+        self.assertEqual(saved["Daily Digest"], "Saved [T0-1].")
+        self.assertEqual(result["new_digests"], 1)
+
+        self.calls.clear()
+        self.checkpoint.unlink(missing_ok=True)
+        self.write([row])
+        with patch.dict(os.environ, {"GEMINI_API_KEY": ""}):
+            result = self.run_followup()
+        saved = read_csv(self.stage / "extended_chatgpt_reviewed.csv")[1][0]
+        self.assertEqual(saved["Daily Digest"], "")
+        self.assertEqual(saved["Daily Digest Method"], "")
+        self.assertEqual(saved["Daily Digest AI Status"], "GEMINI_API_KEY_MISSING")
+        self.assertEqual(result["new_digests"], 0)
+        self.assertEqual(self.calls, [])
 
 
 if __name__ == "__main__":

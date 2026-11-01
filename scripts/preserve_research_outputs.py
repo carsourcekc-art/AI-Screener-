@@ -46,6 +46,7 @@ def preserve(root, run_id):
             shutil.copy2(path, output / name)
             archived.append(name)
     export_error = None
+    retained = None
     checkpoint = output / "source_checkpoint.csv"
     if not (output / "screener.csv").exists() and any((output / name).is_file()
             for name in ("selected_basic.csv", "source_checkpoint.csv")):
@@ -102,6 +103,38 @@ def preserve(root, run_id):
         shutil.copy2(csv_path, download)
         receipt["download_csv"] = "download/screener.csv"
         receipt["collection_complete"] = health.get("collector_completed") is True
+        # Format from raw values only. Legacy screener.csv is already scaled.
+        raw_path = output / "extended.csv"
+        try:
+            import pandas as pd
+            from screener.finviz_export import write_finviz_exports
+            # A final immutable display has already been hashed by collection.
+            # Copy those exact bytes rather than reformatting a pandas CSV
+            # round trip, which can change raw detail dtypes or precision.
+            display_names = ("finviz.csv", "screener_details.csv")
+            saved_displays = receipt.get("display_exports", {})
+            have_verified_displays = all(
+                (output / name).is_file()
+                and saved_displays.get(name, {}).get("rows") == rows
+                and hashlib.sha256((output / name).read_bytes()).hexdigest()
+                    == saved_displays.get(name, {}).get("sha256")
+                for name in display_names)
+            raw = None if have_verified_displays else (
+                pd.read_csv(raw_path, low_memory=False) if raw_path.exists() else retained)
+            if have_verified_displays or (raw is not None and len(raw) == rows):
+                if not have_verified_displays:
+                    write_finviz_exports(output, raw, immutable=csv_path.name == "screener.csv")
+                receipt["primary_csv"] = "finviz.csv"
+                receipt["details_csv"] = "screener_details.csv"
+                receipt["display_exports"] = {
+                    name: {"sha256": hashlib.sha256((output / name).read_bytes()).hexdigest(),
+                           "rows": rows}
+                    for name in display_names}
+                for name in receipt["display_exports"]:
+                    shutil.copy2(output / name, output / "download" / name)
+                receipt["primary_download_csv"] = "download/finviz.csv"
+        except (ImportError, OSError, ValueError, KeyError) as exc:
+            receipt["display_export_error"] = type(exc).__name__
     else:
         receipt.update(kind="no_csv", csv=None, rows=0)
     temporary = previous.with_suffix(".json.tmp")
@@ -127,5 +160,5 @@ if __name__ == "__main__":
     if receipt.get("download_csv") and os.environ.get("GITHUB_OUTPUT"):
         output = next((ROOT / "outputs/research").glob("*/" + args.run_id))
         with open(os.environ["GITHUB_OUTPUT"], "a") as handle:
-            handle.write("csv_path=" + str((output / receipt["download_csv"]).relative_to(ROOT)) + "\n")
+            handle.write("csv_path=" + str((output / receipt.get("primary_download_csv", receipt["download_csv"])).relative_to(ROOT)) + "\n")
     print(json.dumps(receipt))

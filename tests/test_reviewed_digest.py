@@ -29,7 +29,7 @@ def write_csv(path, rows, columns=None):
 
 def headline(symbol="AAA", **changes):
     row = {"Ticker": symbol, "Company": symbol + " company", "Price": "7.000000",
-           "News Title": symbol + " announces a contract", "News URL": "https://issuer.example/" + symbol,
+           "News Title": symbol + " (" + symbol + ") announces a contract", "News URL": "https://issuer.example/" + symbol,
            "News Published At": "2026-10-15T12:00:00Z", "Daily Digest": "",
            "Daily Digest AI Status": "GEMINI_ERROR_503", "Daily Digest Method": "pending",
            "News Time": "2026-10-15", "News Evidence JSON": "[]"}
@@ -233,7 +233,7 @@ class ReviewedDigestTests(unittest.TestCase):
     def test_per_slot_date_only_is_bound_and_can_be_cited_without_article_claim(self):
         for name in FILES:
             rows = deepcopy(self.rows)
-            rows[0].update({"News Title 2": "Second source", "News URL 2": "https://issuer.example/second",
+            rows[0].update({"News Title 2": "Second source (AAA)", "News URL 2": "https://issuer.example/second",
                             "News Published At 2": "2026-10-14"})
             write_csv(self.stage / name, rows)
         artifact = approve(self.template())
@@ -262,7 +262,7 @@ class ReviewedDigestFinalizationTests(unittest.TestCase):
             write_csv(root / "screener.csv", short)
             contract = prepare(root, CUTOFF, coverage_policy_version=1)
             evidence = json.loads((root / "chatgpt_evidence_template.json").read_text())
-            evidence["items"] = [{"ticker": "BBB", "kind": "news", "summary": "BBB announces a contract",
+            evidence["items"] = [{"ticker": "BBB", "kind": "news", "summary": "BBB (BBB) announces a contract",
                 "url": "https://issuer.example/BBB", "source_kind": "issuer", "publication_precision": "timestamp",
                 "published_at": "2026-10-15T12:00:00Z", "reviewed": True, "reviewed_by": "offline fixture",
                 "checked_at_utc": "2026-10-21T10:00:00Z", "issuer_evidence": "BBB issuer",

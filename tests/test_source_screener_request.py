@@ -1,6 +1,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest import mock
@@ -85,22 +86,38 @@ class SourceLaunchTests(unittest.TestCase):
                  mock.patch.object(module, "find_run", side_effect=[None, existing]), \
                  mock.patch.object(module, "read_current_state", return_value={}), \
                  mock.patch.object(module, "api") as api, \
-                 mock.patch.object(module, "write_result"):
+                 mock.patch.object(module, "write_result"), \
+                 mock.patch.object(module, "write_launch_summary") as summary:
                 module.dispatch()
                 api.assert_called_once_with(
                     "POST", "actions/workflows/research-screener.yml/dispatches",
                     {"ref": module.target_branch(), "inputs": {"target": str(target), "request_id": value["request_id"]}})
+                summary.assert_called_once_with("123456789", "https://github.com/example/run")
+
+    def test_launch_summary_contains_confirmed_run_link(self):
+        with tempfile.TemporaryDirectory() as temporary, mock.patch.dict(
+                "os.environ", {"GITHUB_STEP_SUMMARY": str(Path(temporary) / "summary.md")}):
+            module.write_launch_summary("123456789", "https://github.com/example/run")
+            summary = (Path(temporary) / "summary.md").read_text()
+        self.assertIn("[Open source run 123456789](https://github.com/example/run)", summary)
+        self.assertIn("does not continuously poll or read logs", summary)
 
     def test_existing_run_is_recovered_without_new_dispatch(self):
         value = dict(self.request(), _new=False)
-        existing = dict(id=123456789, html_url="https://github.com/example/run")
-        with mock.patch.object(module, "PREPARED", SimpleNamespace(read_text=lambda: json.dumps(value))), \
-             mock.patch.object(module, "find_run", return_value=existing), \
-             mock.patch.object(module, "api") as api, \
-             mock.patch.object(module, "write_result") as save:
-            module.dispatch()
-            api.assert_not_called()
-            self.assertEqual(save.call_args.kwargs["source_run_id"], "123456789")
+        run_url = "https://github.com/example/actions/runs/123456789"
+        existing = dict(id=123456789, html_url=run_url)
+        with tempfile.TemporaryDirectory() as temp:
+            result = Path(temp) / "result.json"
+            with mock.patch.object(module, "PREPARED", SimpleNamespace(read_text=lambda: json.dumps(value))), \
+                 mock.patch.object(module, "result_path", return_value=result), \
+                 mock.patch.object(module, "find_run", return_value=existing), \
+                 mock.patch.object(module, "api") as api:
+                module.dispatch()
+                api.assert_not_called()
+            saved = json.loads(result.read_text())
+            self.assertEqual(saved["status"], "DISPATCHED")
+            self.assertEqual(saved["source_run_id"], "123456789")
+            self.assertEqual(saved["source_run_url"], run_url)
 
     def test_prior_unconfirmed_intent_never_repeats_collection(self):
         value = dict(self.request(), _new=False)

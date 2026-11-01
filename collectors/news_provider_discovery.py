@@ -1,6 +1,5 @@
 """Free-tier API news intake with durable request accounting and raw receipts."""
-from datetime import datetime, timezone
-from email.utils import parsedate_to_datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import math
 import os
@@ -12,7 +11,7 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 from screener.news_history import (history_start, bucket_for_publication,
                                    publication_value, publication_eligible, calendar_age)
-from .news_api_budget import NewsApiBudget
+from .news_api_budget import NewsApiBudget, retry_after_seconds
 from .news_sources import _alias, _public_url, direct_issuer_title, publication_time
 
 
@@ -21,6 +20,12 @@ CAPS = {'finnhub': 500, 'alpaca': 180, 'marketaux': 100, 'gnews': 100, 'newsdata
         'parallel': 500, 'tavily': 100, 'linkup': 200}
 MONTHLY = {'parallel': 5000, 'tavily': 1000, 'linkup': 4000}
 DAILY = {'marketaux': 100, 'gnews': 100, 'newsdata': 200}
+# Persisted minimum start intervals for the high-volume providers. Marketaux
+# exposes a 30 requests / 60 seconds limit in current receipts; its 2.1 second
+# spacing leaves a small margin. NewsData and GNews use their free-tier limits.
+PROVIDER_MIN_INTERVALS = {'alpaca': .35, 'finnhub': 1.25, 'marketaux': 2.1,
+                          'gnews': 1.1, 'newsdata': 30.1}
+PERSISTED_RATE_PROVIDERS = frozenset(PROVIDER_MIN_INTERVALS)
 KEYS = {'alpaca': ('ALPACA_API_KEY',), 'newsdata': ('NEWSDATA_API_KEY', 'newsdataio'),
         'marketaux': ('MARKETAUX_API_TOKEN', 'marketauxcom'),
         'gnews': ('GNEWS_API_KEY', 'gnewsio'), 'parallel': ('PARALLEL_API_KEY',),
@@ -143,12 +148,16 @@ class KeyedNewsDiscovery:
         scope_id = f"{self.env.get('GITHUB_RUN_ID', 'local')}:{urlparse(url).path}:{work_hash}"
         run_scope_id = str(self.env.get('GITHUB_RUN_ID', 'local'))
         now = self._monotonic()
-        interval = self.newsdata_interval_seconds if provider == 'newsdata' else (1.15 if provider == 'finnhub' else 1.05 if provider in DAILY else .35)
+        interval = (self.newsdata_interval_seconds if provider == 'newsdata'
+                    else PROVIDER_MIN_INTERVALS.get(provider, .35))
         wait = max(0, self._last.get(provider, now - interval) + interval - now)
         deadline = self.discovery_deadline if provider not in MONTHLY else getattr(self.client, 'deadline', None)
         if deadline is not None and now + wait + 8 >= deadline:
             record['status'] = 'time_budget'
             return None
+        monthly = MONTHLY.get(provider)
+        day = DAILY.get(provider)
+        allowed = True
         if self.budget:
             try:
                 # Share provider cooldown/disabled state across concurrent collectors;
@@ -177,25 +186,34 @@ class KeyedNewsDiscovery:
                     if state.get('cooldown_active'):
                         record['status'] = 'provider_stopped'; self._last_outcome = 'cooldown_pending'
                         return None
-                monthly = MONTHLY.get(provider)
-                day = DAILY.get(provider)
                 if monthly:
                     day = self.budget.allocation(provider, monthly)
-                allowed = self.budget.reserve(provider, day_limit=day, month_limit=monthly)
-                if allowed and provider == 'finnhub':
-                    wait = max(wait, self.budget.claim_interval('finnhub', min_interval_seconds=1.25))
+                if provider in PERSISTED_RATE_PROVIDERS:
+                    wait = max(wait, self.budget.claim_interval(
+                        provider, min_interval_seconds=interval))
             except (ValueError, OSError):
                 # Fail closed for this API, preserving public feeds/cached news.
                 allowed = False
-            if not allowed:
-                record['status'] = 'quota_budget'
-                return None
         if wait:
             if deadline is not None and self._monotonic() + wait + 8 >= deadline:
                 record['status'] = 'time_budget'
                 return None
             self._sleep(wait)
             record['rate_limit_wait_seconds'] += wait
+        if deadline is not None and self._monotonic() + 8 >= deadline:
+            record['status'] = 'time_budget'
+            return None
+        # Reserve usage only after pacing and deadline checks, immediately
+        # before the HTTP attempt. A skipped request must not burn daily or
+        # monthly allowance in the durable ledger.
+        if self.budget and allowed:
+            try:
+                allowed = self.budget.reserve(provider, day_limit=day, month_limit=monthly)
+            except (ValueError, OSError):
+                allowed = False
+        if not allowed:
+            record['status'] = 'quota_budget'
+            return None
         self._last[provider] = self._monotonic()
         record['requests'] += 1
         try:
@@ -227,22 +245,20 @@ class KeyedNewsDiscovery:
             status = getattr(response, 'status_code', None)
             headers = getattr(response, 'headers', {}) or {}
             outcome, cooldown = 'transient', 15
-            if status == 429:
-                outcome, cooldown = 'rate_limited', 60
-                message = str(getattr(response, 'text', '')).lower()
-                if any(k in message for k in ('quota', 'daily limit')):
-                    outcome, cooldown = 'daily_quota', 86400
-                retry_after = headers.get('Retry-After')
-                if retry_after:
-                    try:
-                        cooldown = max(0, int(retry_after))
-                    except (TypeError, ValueError):
-                        try:
-                            retry_time = parsedate_to_datetime(str(retry_after))
-                            if retry_time.tzinfo is None: retry_time = retry_time.replace(tzinfo=timezone.utc)
-                            cooldown = max(0, int((retry_time.astimezone(timezone.utc) - datetime.now(timezone.utc)).total_seconds()))
-                        except (TypeError, ValueError, OverflowError):
-                            pass
+            message = str(getattr(response, 'text', '')).lower()
+            daily_quota = any(k in message for k in ('quota', 'daily limit'))
+            if daily_quota:
+                outcome = 'daily_quota'
+                retry = retry_after_seconds(headers, include_rate_reset=False) or 0
+                now = datetime.now(timezone.utc)
+                daily_window = (now.replace(hour=0, minute=0, second=0, microsecond=0)
+                                + timedelta(days=1) - now).total_seconds()
+                # A minute reset or short Retry-After must not reopen a daily cap.
+                cooldown = max(daily_window, retry)
+            elif status == 429:
+                outcome = 'rate_limited'
+                reset = retry_after_seconds(headers)
+                cooldown = 60 if reset is None else reset
             elif status == 401: outcome = 'invalid_key'
             elif status == 403: outcome = 'auth_error'
             elif status == 402: outcome = 'premium_endpoint'

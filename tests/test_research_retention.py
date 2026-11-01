@@ -102,6 +102,15 @@ def test_interrupted_real_entrypoint_publishes_all_selected_basic_and_finished_f
     assert pd.isna(saved.at["BBB", "News Title"])
     assert json.loads(saved.at["BBB", "News Rejected Associations"])[0]["title"] == "Verified story"
     assert len(pd.read_csv(root / "screener.csv")) == 3
+    display = pd.read_csv(root / "finviz.csv", dtype=str, keep_default_na=False)
+    assert len(display.columns) == 72
+    assert display["Ticker"].tolist() == saved.index.tolist()
+    assert display.set_index("Ticker").at["AAA", "Price"] == "3.00"
+    details = pd.read_csv(root / "screener_details.csv").set_index("Ticker")
+    assert details.at["AAA", "Extra Field"] == 7
+    receipt = json.loads((root / "source_delivery.json").read_text())
+    assert receipt["primary_csv"] == "finviz.csv"
+    assert receipt["details_csv"] == "screener_details.csv"
     health = json.loads((root / "health.json").read_text())
     assert health["status"] == "PARTIAL"
     assert health["collector_completed"] is False

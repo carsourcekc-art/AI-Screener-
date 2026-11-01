@@ -106,6 +106,23 @@ def publish(root, run_id, branch):
                        and receipt.get("collection_complete", True) is True)
     ready_for_gpt = enabled and source_complete
     verified = {str(csv_path): csv_bytes}
+    display_exports = receipt.get("display_exports", {})
+    for name, metadata in display_exports.items():
+        if name not in {"finviz.csv", "screener_details.csv"}:
+            raise ValueError("Unexpected display export path")
+        data = (output / name).read_bytes()
+        if hashlib.sha256(data).hexdigest() != metadata.get("sha256"):
+            raise ValueError("Display CSV hash mismatch: " + name)
+        displayed_rows = list(csv.DictReader(io.StringIO(data.decode("utf-8-sig"))))
+        if ([row.get("Ticker") for row in displayed_rows] != tickers
+                or metadata.get("rows") != receipt["rows"]):
+            raise ValueError("Display CSV ticker rows mismatch: " + name)
+        verified[str(relative / name)] = data
+        download = output / "download" / name
+        if download.exists():
+            if download.read_bytes() != data:
+                raise ValueError("Display download mismatch: " + name)
+            verified[str(relative / "download" / name)] = data
     if receipt.get("download_csv"):
         if receipt["download_csv"] != "download/screener.csv":
             raise ValueError("Unexpected CSV download path")
@@ -178,6 +195,13 @@ def publish(root, run_id, branch):
                         handoff["run_url"] = "https://github.com/" + repository + "/actions/runs/" + run_id
                         handoff["csv_url"] = "https://github.com/" + repository + "/blob/" + source_commit + "/" + str(csv_path)
                         handoff["csv_download_url"] = "https://github.com/" + repository + "/raw/" + source_commit + "/" + str(csv_path)
+                        if receipt.get("primary_csv") == "finviz.csv" and "finviz.csv" in display_exports:
+                            primary_path = relative / "finviz.csv"
+                            details_path = relative / "screener_details.csv"
+                            handoff["primary_csv"] = str(primary_path)
+                            handoff["primary_csv_url"] = "https://github.com/" + repository + "/blob/" + source_commit + "/" + str(primary_path)
+                            handoff["primary_csv_download_url"] = "https://github.com/" + repository + "/raw/" + source_commit + "/" + str(primary_path)
+                            handoff["details_csv_url"] = "https://github.com/" + repository + "/blob/" + source_commit + "/" + str(details_path)
                         handoff["run_summary_path"] = str(metrics_path) if metrics_file.exists() else None
                         handoff["run_summary_url"] = ("https://github.com/" + repository + "/blob/"
                             + source_commit + "/" + str(metrics_path)) if metrics_file.exists() else None
@@ -229,8 +253,10 @@ def publish(root, run_id, branch):
                 with open(summary_path, "a") as handle:
                     handle.write("\n## Saved screener results\n\n"
                         + "[View run](" + handoff["run_url"] + ") · "
-                        + "[Download CSV](" + handoff["csv_download_url"] + ") · "
-                        + "[View CSV](" + handoff["csv_url"] + ")" + metrics_link + "\n\n"
+                        + "[Download CSV](" + handoff.get("primary_csv_download_url", handoff["csv_download_url"]) + ") · "
+                        + "[View CSV](" + handoff.get("primary_csv_url", handoff["csv_url"]) + ")"
+                        + (" · [Extra fields](" + handoff["details_csv_url"] + ")" if handoff.get("details_csv_url") else "")
+                        + metrics_link + "\n\n"
                         + str(handoff["rows"]) + " stocks saved. Data status: "
                         + handoff["source_quality"]["status"] + ".\n\n"
                         + (metrics_line + "\n" if metrics_line else ""))

@@ -13,7 +13,8 @@ def test_final_pass_visits_no_history_row_and_preserves_existing(tmp_path):
     calls = []
     frame = pd.DataFrame([{"Ticker": "CTY", "Price History Status": "MISSING", "Shares Float": None},
                           {"Ticker": "AAA", "Shares Float": 123, "Insider Ownership": 7,
-                           "Institutional Ownership": 8, "Short Float": 9, "Short Ratio": 10}])
+                           "Institutional Ownership": 8, "Short Float": 9, "Short Ratio": 10,
+                           "Insider Transactions": 0, "Institutional Transactions": 1}])
     def fetch(ticker, **kwargs):
         calls.append(ticker)
         return {"Shares Float": 5000000, "Insider Ownership": 2}, "OK"
@@ -138,3 +139,48 @@ def test_reporting_failure_keeps_accepted_finviz_values(tmp_path, monkeypatch):
         fetcher=lambda *args, **kwargs: ({'Shares Float': 1000000}, 'OK'))
     assert result.at[0, 'Shares Float'] == 1000000
     assert report['report_write_errors'] > 0
+
+
+def test_direct_transactions_record_source_definition_without_invented_period(tmp_path):
+    from screener.finviz_backup import TRANSACTION_STATUS, map_fundamentals
+    from screener.finviz_export import finviz_compatible_exports
+    frame = pd.DataFrame([{'Ticker': 'ABC', 'Insider Form4 Net P/S Activity % Est': 9}])
+    result, report = enrich_retained_finviz(frame, '2026-10-30', tmp_path,
+        current_session='2026-10-30', fetcher=lambda *args, **kwargs: (
+            map_fundamentals({'Insider Trans': '-2.5%', 'Inst Trans': '0%'}), 'OK'))
+    assert result.at[0, 'Insider Transactions'] == -2.5
+    assert result.at[0, 'Institutional Transactions'] == 0
+    for field, definition in (
+        ('Insider Transactions', 'Percent change in total insider ownership'),
+        ('Institutional Transactions', 'Percent change in total institutional ownership')):
+        assert result.at[0, field + ' Status'] == TRANSACTION_STATUS
+        assert result.at[0, field + ' Source Definition'] == definition
+        assert result.at[0, field + ' Source Date'] == ''
+        assert result.at[0, field + ' Period Start'] == ''
+        assert result.at[0, field + ' Period End'] == ''
+        assert result.at[0, field + ' Source URL'] == 'https://finviz.com/quote.ashx?t=ABC'
+        assert result.at[0, field + ' Retrieved At']
+    primary, extras = finviz_compatible_exports(result)
+    assert primary.at[0, 'Insider Transactions'] == '-2.50%'
+    assert primary.at[0, 'Institutional Transactions'] == '0.00%'
+    assert extras.at[0, 'Insider Form4 Net P/S Activity % Est'] == 9
+    assert len(report['filled']) == 2
+    assert report['status'] == 'PARTIAL'  # Other optional quote fields absent.
+
+
+def test_missing_transaction_fallback_visits_previously_complete_ownership_row(tmp_path):
+    calls = []
+    frame = pd.DataFrame([{'Ticker': 'ABC', 'Shares Float': 1_000_000,
+        'Insider Ownership': 10, 'Institutional Ownership': 40, 'Short Float': 1,
+        'Short Ratio': 2, 'Insider Transactions': -3,
+        'Insider Transactions Source': 'existing accepted source'}])
+    def fetch(ticker, **kwargs):
+        calls.append(ticker)
+        return {'Insider Transactions': 9, 'Institutional Transactions': 5}, 'OK'
+    result, report = enrich_retained_finviz(frame, '2026-10-30', tmp_path,
+        current_session='2026-10-30', fetcher=fetch)
+    assert calls == ['ABC']
+    assert result.at[0, 'Insider Transactions'] == -3
+    assert result.at[0, 'Insider Transactions Source'] == 'existing accepted source'
+    assert result.at[0, 'Institutional Transactions'] == 5
+    assert report['attempted'] == 1

@@ -72,17 +72,30 @@ class PublicationTests(unittest.TestCase):
                 value = data if name.endswith('.csv') else b'{}'
                 (output / name).write_bytes(value); hashes[name] = hashlib.sha256(value).hexdigest()
             (output / "manifest.json").write_text(json.dumps(hashes))
-            (output / "source_delivery.json").write_text(json.dumps(dict(run_id="123", csv=csv_name, kind="partial_source" if partial else "source", rows=1, sha256=hashlib.sha256(data).hexdigest(), gpt_research_enabled=enabled)))
+            display_data = b'Ticker,Price\nABC,3.00\n'
+            details_data = b'Ticker,Price Source\nABC,fixture\n'
+            display_exports = {}
+            for name, value in (("finviz.csv", display_data), ("screener_details.csv", details_data)):
+                (output / name).write_bytes(value)
+                display_exports[name] = {"sha256": hashlib.sha256(value).hexdigest(), "rows": 1}
+            (output / "source_delivery.json").write_text(json.dumps(dict(run_id="123", csv=csv_name, kind="partial_source" if partial else "source", rows=1, sha256=hashlib.sha256(data).hexdigest(), gpt_research_enabled=enabled,
+                primary_csv="finviz.csv", details_csv="screener_details.csv", display_exports=display_exports)))
             (runner / "state/news_api_usage.json").write_text('{"used": 2}')
             result = publisher.publish(runner, "123", branch)
             self.assertEqual(result['status'], 'PARTIAL_SOURCE_SAVED' if partial else 'READY_FOR_GPT' if enabled else 'GPT_DISABLED')
             self.assertEqual(result['complete'], not enabled and not partial)
             self.assertIn('/actions/runs/123', result['run_url'])
             self.assertIn('/raw/', result['csv_download_url'])
+            self.assertTrue(result['primary_csv_download_url'].endswith('/123/finviz.csv'))
+            self.assertTrue(result['details_csv_url'].endswith('/123/screener_details.csv'))
             self.assertEqual(git(runner, "show", "origin/" + branch + ":state/news_api_usage.json"), b'{"used": 2}')
             self.assertEqual((runner / "state/news_api_usage.json").read_text(), '{"used": 2}')
             self.assertEqual(git(runner, "show", "origin/" + branch + ":launcher.json"), b'{}')
             self.assertEqual(result, publisher.publish(runner, "123", branch))
+            (output / "finviz.csv").write_bytes(b'Ticker\nOTHER\n')
+            with self.assertRaisesRegex(ValueError, 'Display CSV hash mismatch'):
+                publisher.publish(runner, "123", branch)
+            (output / "finviz.csv").write_bytes(display_data)
             (output / csv_name).write_bytes(b'Ticker\nCHANGED\n')
             with self.assertRaisesRegex(ValueError, 'hash mismatch'):
                 publisher.publish(runner, "123", branch)

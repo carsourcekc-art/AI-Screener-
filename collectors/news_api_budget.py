@@ -5,7 +5,9 @@ responses therefore still consume a slot, which is intentionally conservative.
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 import fcntl
 import json
 import math
@@ -13,6 +15,71 @@ import os
 from pathlib import Path
 import tempfile
 from typing import Callable
+
+
+def retry_after_seconds(headers, *, now: datetime | None = None,
+                        include_rate_reset: bool = True) -> float | None:
+    """Read a provider's retry delay or rate-window reset from response headers.
+
+    ``Retry-After`` takes precedence over reset timestamps. Providers commonly
+    expose resets as Unix seconds; relative numeric reset values are treated as
+    seconds. Daily quota callers can exclude rate-window resets because a
+    minute reset must not shorten a daily quota block. Return ``None`` when no
+    usable header exists and zero when its stated reset has already passed.
+    """
+    if not isinstance(headers, Mapping):
+        return None
+    normalized = {str(key).strip().lower(): value for key, value in headers.items()}
+    current = now or datetime.now(timezone.utc)
+    if current.tzinfo is None or current.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    current = current.astimezone(timezone.utc)
+
+    def parse_delay(value):
+        if value is None:
+            return None
+        try:
+            delay = float(value)
+        except (TypeError, ValueError):
+            try:
+                when = parsedate_to_datetime(str(value))
+                if when.tzinfo is None or when.utcoffset() is None:
+                    when = when.replace(tzinfo=timezone.utc)
+                delay = (when.astimezone(timezone.utc) - current).total_seconds()
+            except (TypeError, ValueError, OverflowError):
+                return None
+        if not math.isfinite(delay):
+            return None
+        return max(0.0, delay)
+
+    retry = parse_delay(normalized.get("retry-after"))
+    if retry is not None:
+        return retry
+    if not include_rate_reset:
+        return None
+
+    reset_values = []
+    for name in ("x-ratelimit-reset", "x-rate-limit-reset", "ratelimit-reset",
+                 "rate-limit-reset", "x-ratelimit-reset-ms"):
+        value = normalized.get(name)
+        if value is None:
+            continue
+        try:
+            reset = float(value)
+        except (TypeError, ValueError):
+            delay = parse_delay(value)
+        else:
+            if not math.isfinite(reset):
+                continue
+            if name.endswith("-ms") or reset >= 1_000_000_000_000:
+                delay = reset / 1000.0 - current.timestamp()
+            elif reset >= 1_000_000_000:
+                delay = reset - current.timestamp()
+            else:
+                delay = reset
+        if delay is not None and math.isfinite(delay):
+            reset_values.append(max(0.0, delay))
+    return max(reset_values) if reset_values else None
 
 
 class NewsApiBudget:

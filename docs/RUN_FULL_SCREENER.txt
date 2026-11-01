@@ -1,15 +1,57 @@
+CURRENT RUN AND MONITORING POLICY — NOVEMBER 1, 2026
+
+The latest saved source validation is [run 41339682868](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41339682868)
+on `planning/api-improvements-20261029-oul8h6`. It completed with 25 rows
+and partial optional-field coverage. Its [pinned CSV](https://github.com/carsourcekc-art/AI-Screener-/raw/a86b2a074304fb0d33b60dc1b8464ecaa78ba549/outputs/research/2026-10-30/41339682868/screener.csv)
+is saved at commit `a86b2a074304fb0d33b60dc1b8464ecaa78ba549`. The generic
+quote/profile news-title filter was repaired offline after this run; another
+live validation needs Mike's explicit start. No new collection is authorized.
+
+For any future explicitly authorized launch, provide the actual child source
+run URL to the user as soon as the launcher confirms it. The launcher job
+summary also contains that exact URL. After link delivery, do not continuously
+poll status, reread logs, or send periodic progress messages. The user can
+monitor the linked Actions run and request a status check. Bounded status or
+log checks are appropriate only when requested or needed to test/fix a
+concrete problem. A saved prompt cannot wake ChatGPT after the active session
+ends. This policy supersedes older monitoring cadence below.
+
 CURRENT POINTER — NOVEMBER 1, 2026
 
 Use working branch `planning/api-improvements-20261029-oul8h6`. The latest saved
-source run is [41245900496](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41245900496).
-Its [CSV download](https://github.com/carsourcekc-art/AI-Screener-/raw/a6d2a98891ae8aa4bdbc8ede34d7365615288694/outputs/research/2026-10-30/41245900496/screener.csv)
-and [source inventory](SOURCE_INVENTORY_2026-11-01.md) are saved.
+source run is [41339682868](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41339682868).
+Its [CSV download](https://github.com/carsourcekc-art/AI-Screener-/raw/a86b2a074304fb0d33b60dc1b8464ecaa78ba549/outputs/research/2026-10-30/41339682868/screener.csv)
+and [fresh source validation report](FRESH_SOURCE_VALIDATION_2026-11-01.md)
+are saved.
 
 Automatic schedules remain off. Mike manually starts every new collection.
 Code edits, reports and saved documentation are not permission to collect data.
-The latest 25-row run took 8 minutes 53 seconds and saved 2,573 filtered basic
+The latest 25-row run took 10 minutes 50 seconds and saved 2,622 filtered basic
 rows before detailed research on 25 tickers. That timing does not prove how long
 a 500-row run would take.
+
+## CURRENT LAUNCH HANDOFF AND MONITORING — NOVEMBER 1, 2026
+
+This is the newest execution policy and takes precedence over older monitoring
+or coordinator instructions below. This repair authorizes code and documentation
+work only: do not start a collection, dispatch a workflow, call a provider,
+resume a saved run, or enable schedules. Automatic schedules remain off.
+
+For a later explicitly authorized launch, the source-request launcher saves the
+matched collection workflow's actual run ID and clickable URL in
+`outputs/research/source_requests/results/<request_id>.json` as `source_run_id`
+and `source_run_url`. Share that URL after confirmation, rather than the URL of
+the request-launcher workflow. If dispatch confirmation is uncertain, keep the
+request pending and do not create a second request while the first may have
+succeeded.
+
+After sharing the confirmed run link, do not continuously monitor GitHub or
+claim GPT will keep watching after the active conversation ends. Inspect status
+or logs only when the user asks or when a bounded check is needed to diagnose
+or repair an explicitly authorized test. Stop after that check or repair; the
+user will report completion or request another check. Older directions below
+to continue automatically through result delivery are historical where they
+conflict with this policy.
 
 HISTORICAL REPAIR STATUS — earlier test cycle
 

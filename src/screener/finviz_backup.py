@@ -14,7 +14,15 @@ import pandas as pd
 
 _SYMBOL = re.compile(r"^[A-Z0-9][A-Z0-9.-]{0,11}$")
 _MULTIPLIER = {"K": 1_000, "M": 1_000_000, "B": 1_000_000_000, "T": 1_000_000_000_000}
-FIELDS = ("Shares Float", "Insider Ownership", "Institutional Ownership", "Short Float", "Short Ratio")
+TRANSACTION_STATUS = "FINVIZ_REPORTED_OWNERSHIP_CHANGE_PERIOD_UNKNOWN"
+SOURCE = "Finviz (finvizfinance scraper)"
+DEFINITION_URL = "https://finviz.com/help/screener"
+TRANSACTION_FIELDS = {
+    "Insider Transactions": ("Insider Trans", "Percent change in total insider ownership"),
+    "Institutional Transactions": ("Inst Trans", "Percent change in total institutional ownership"),
+}
+FIELDS = ("Shares Float", "Insider Ownership", "Institutional Ownership", "Short Float", "Short Ratio",
+          *TRANSACTION_FIELDS)
 
 
 def parse_number(value, *, shares=False):
@@ -47,6 +55,16 @@ def map_fundamentals(payload):
         if (value is not None and (target != "Shares Float" or value > 0)
                 and (target != "Insider Ownership" or value <= 100)):
             result[target] = value
+    # These are Finviz's own reported total-ownership changes, not an estimate
+    # calculated from Form 4 activity or a sample of institutional holders.
+    # Require the explicit percent unit so an unlabeled amount cannot become
+    # a percentage. Ownership can fall by at most 100%; increases are unbounded.
+    for target, (source, _) in TRANSACTION_FIELDS.items():
+        raw = payload.get(source)
+        if isinstance(raw, str) and re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)\s*%", raw.strip()):
+            value = float(raw.strip().rstrip("%").strip())
+            if math.isfinite(value) and value >= -100:
+                result[target] = value
     return result
 
 
@@ -108,6 +126,7 @@ def enrich_retained_finviz(frame, session, destination, *, fetcher=None, current
     output = Path(destination)
     result = frame.copy()
     report = {"attempted": 0, "retries": 0, "filled": [], "errors": [], "attempts": [], "skipped": [],
+              "unavailable": [],
               "status": "COMPLETE", "source_date": None,
               "snapshot_basis": "current undated quote snapshot; not proven available at historical cutoff"}
     started = clock()
@@ -155,12 +174,24 @@ def enrich_retained_finviz(frame, session, destination, *, fetcher=None, current
                                    "retrieved_at": observed})
         for field in wanted:
             value = values.get(field)
-            if value is None or not _missing(result.at[index, field]):
+            if value is None:
+                report["unavailable"].append({"ticker": ticker, "field": field,
+                    "reason": "FIELD_NOT_RETURNED_OR_INVALID" if status == "OK" else status})
+                continue
+            if not _missing(result.at[index, field]):
                 continue
             result.at[index, field] = value
-            metadata = {"Source": "Finviz (finvizfinance scraper)", "Status": "CURRENT_SNAPSHOT_SOURCE_DATE_UNKNOWN",
+            metadata = {"Source": SOURCE, "Status": "CURRENT_SNAPSHOT_SOURCE_DATE_UNKNOWN",
                         "Retrieved At": observed, "Source Date": "", "Available At UTC": observed,
                         "Snapshot Basis": report["snapshot_basis"]}
+            if field in TRANSACTION_FIELDS:
+                source_field, definition = TRANSACTION_FIELDS[field]
+                metadata.update({"Status": TRANSACTION_STATUS, "Source Field": source_field,
+                    "Source Definition": definition, "Definition URL": DEFINITION_URL,
+                    "Source URL": "https://finviz.com/quote.ashx?t=" + ticker,
+                    "Reporting Period": "Unknown; not supplied by quote snapshot",
+                    "Period Start": "", "Period End": "",
+                    "Basis": "Finviz reported ownership change; not independently reconstructed"})
             for suffix, meta in metadata.items():
                 column = field + " " + suffix
                 if column not in result:
@@ -177,7 +208,7 @@ def enrich_retained_finviz(frame, session, destination, *, fetcher=None, current
             if status in {"HTTP_401", "HTTP_403", "HTTP_429", "SOURCE_BLOCKED", "SOURCE_FAILED_ModuleNotFoundError"}:
                 stopped = "SOURCE_BLOCKED_OR_RATE_LIMITED"
         save()
-    if report["skipped"]:
+    if report["skipped"] or report["unavailable"]:
         report["status"] = "PARTIAL"
     elif not eligible:
         report.update(status="NO_ELIGIBLE_ROWS", skipped_reason="NO_COMPATIBLE_MISSING_FIELDS")

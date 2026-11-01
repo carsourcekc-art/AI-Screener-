@@ -95,7 +95,7 @@ def test_quota_failure_stops_remaining_batches(monkeypatch):
     assert digests.batch_reports[0]["retry_after"] == "900"
 
 
-def test_gemini_uses_api_summary_as_evidence_and_fallback_keeps_failure(monkeypatch):
+def test_gemini_uses_api_summary_as_evidence_but_leaves_failure_blank(monkeypatch):
     source = frame()
     source["News Summary"] = "The company supplied detailed quarterly results and an update on its clinical trial."
     captured = []
@@ -105,7 +105,8 @@ def test_gemini_uses_api_summary_as_evidence_and_fallback_keeps_failure(monkeypa
     monkeypatch.setattr(module.requests, "post", post)
     result = module.enrich_news_frame(source, gemini_key="test", now=CUT, lookback_days=7)
     assert len(captured) == 1 and source.iloc[0]["News Summary"] in captured[0]
-    assert result.iloc[0]["Daily Digest Method"] == "source_summary"
+    assert result.iloc[0]["Daily Digest"] == ""
+    assert result.iloc[0]["Daily Digest Method"] == ""
     assert result.attrs["gemini_ticker_outcomes"]["ACRS"] == "MODEL_OMITTED_TICKER"
 
 

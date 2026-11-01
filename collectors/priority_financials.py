@@ -1,12 +1,11 @@
 """Fill only gaps with paced, measured APIs. No model calls or inferred data."""
 from datetime import datetime,timezone,timedelta
-from email.utils import parsedate_to_datetime
 import re
 import gzip,json,math,os,time
 from pathlib import Path
 import pandas as pd
 import requests
-from .news_api_budget import NewsApiBudget
+from .news_api_budget import NewsApiBudget, retry_after_seconds
 
 METRICS={'EPS (ttm)':'epsTTM','EV/EBITDA':'evEbitdaTTM',
          'Current Ratio':'currentRatioQuarterly','Quick Ratio':'quickRatioQuarterly',
@@ -53,7 +52,7 @@ class PriorityFinancials:
         self.keys={'finnhub':self.env.get('FINNHUB_API_KEY') or self.env.get('FINNHUB_API',''),
                    'fmp':self.env.get('SCREENER_FMP_API_KEY') or self.env.get('FMP_API_KEY') or self.env.get('FMP_API',''),
                    'alpha_vantage':self.env.get('ALPHA_VANTAGE') or self.env.get('ALPHAVANTAGE','')}
-        self.caps={'finnhub':500,'fmp':35,'alpha_vantage':15}
+        self.caps={'finnhub':500,'fmp':35,'alpha_vantage':25}
         self.out=Path(destination);self.out.mkdir(parents=True,exist_ok=True)
         self.usage=NewsApiBudget(self.env.get('SCREENER_PROVIDER_USAGE_PATH','state/news_api_usage.json'))
         self.session_id=session_id
@@ -65,17 +64,9 @@ class PriorityFinancials:
         return f'financials:{run}:{route}:{ticker}'
 
     @staticmethod
-    def _retry_after_seconds(response):
-        headers={str(k).lower():v for k,v in getattr(response,'headers',{}).items()}
-        value=headers.get('retry-after')
-        if value is None:return 0
-        try:return max(0.0,float(value))
-        except (TypeError,ValueError):
-            try:
-                when=parsedate_to_datetime(str(value))
-                if when.tzinfo is None:when=when.replace(tzinfo=timezone.utc)
-                return max(0.0,(when.astimezone(timezone.utc)-datetime.now(timezone.utc)).total_seconds())
-            except (TypeError,ValueError,OverflowError):return 0
+    def _retry_after_seconds(response, *, include_rate_reset=True):
+        return retry_after_seconds(getattr(response, 'headers', {}),
+                                   include_rate_reset=include_rate_reset) or 0.0
 
     def _mark_field(self,frame,index,field,provider,source_field,period,definition,*,published_date=None):
         now=datetime.now(timezone.utc).isoformat()
@@ -100,13 +91,17 @@ class PriorityFinancials:
         state=self.usage.provider_state(provider,scope_id=scope,run_scope_id=self.session_id)
         if state.get('disabled') or state.get('run_disabled') or state.get('cooldown_active'):return None
         if sum(r['provider']==provider for r in self.report['requests'])>=self.caps[provider] or self.clock()+12>=self.deadline:return None
-        if provider=='alpha_vantage' and not self.usage.reserve('alpha_vantage',day_limit=25):return None
         if provider == 'fmp':return None
         spacing=1.15 if provider=='finnhub' else 13.1 if provider=='alpha_vantage' else .5
         wait=max(0,self.last.get(provider,self.clock()-spacing)+spacing-self.clock())
         if provider=='finnhub':wait=max(wait,self.usage.claim_interval('finnhub',min_interval_seconds=1.25))
         if self.clock()+wait+12>=self.deadline:return None
         if wait:self.sleep(wait)
+        if self.clock()+12>=self.deadline:return None
+        # Match Alpha Vantage's observed free allowance, while reserving only
+        # once the request can actually start. The durable day counter remains
+        # authoritative across runs and concurrent callers.
+        if provider=='alpha_vantage' and not self.usage.reserve('alpha_vantage',day_limit=25):return None
         self.last[provider]=self.clock()
         params=dict(params);headers={'User-Agent':'AI-Screener bounded API fields/1.0'}
         if provider=='finnhub':headers['X-Finnhub-Token']=self.keys[provider]
@@ -125,11 +120,33 @@ class PriorityFinancials:
                 record.update(status='SOURCE_FAILED',message=text)
                 if response.status_code in {401,429} or '25 requests' in text.lower():self.stopped.add(provider)
                 elif response.status_code==403 or 'premium' in text.lower() or 'restricted' in text.lower():self.blocked.add((provider,endpoint))
-                outcome='rate_limited' if response.status_code==429 or 'rate limit' in text.lower() else 'premium_endpoint' if response.status_code==403 or 'premium' in text.lower() or 'restricted' in text.lower() else 'invalid_key' if response.status_code==401 else 'daily_quota' if 'quota' in text.lower() or 'daily' in text.lower() or '25 requests' in text.lower() else 'transient'
-                cooldown=self._retry_after_seconds(response)
-                if outcome=='rate_limited' and cooldown<=0:cooldown=60
-                if outcome=='daily_quota' and cooldown<=0:
-                    now=datetime.now(timezone.utc);cooldown=(now.replace(hour=0,minute=0,second=0,microsecond=0)+timedelta(days=1)-now).total_seconds()
+                lower=text.lower()
+                daily_quota=('25 requests' in lower or
+                    ('daily' in lower and any(word in lower for word in ('quota','limit','request','call'))))
+                rate_limited=(response.status_code==429 or 'rate limit' in lower or
+                              'too many requests' in lower)
+                if daily_quota:
+                    outcome='daily_quota'
+                elif rate_limited:
+                    outcome='rate_limited'
+                elif response.status_code==403 or 'premium' in lower or 'restricted' in lower:
+                    outcome='premium_endpoint'
+                elif response.status_code==401:
+                    outcome='invalid_key'
+                else:
+                    outcome='transient'
+                if outcome=='daily_quota':
+                    retry_after=self._retry_after_seconds(response, include_rate_reset=False) or 0
+                    now=datetime.now(timezone.utc)
+                    daily_window=(now.replace(hour=0,minute=0,second=0,microsecond=0)
+                                  +timedelta(days=1)-now).total_seconds()
+                    # A short rate-window header must never release a daily cap.
+                    cooldown=max(daily_window,retry_after)
+                elif outcome=='rate_limited':
+                    cooldown=self._retry_after_seconds(response)
+                    if cooldown<=0:cooldown=60
+                else:
+                    cooldown=self._retry_after_seconds(response, include_rate_reset=False) or 0
                 if outcome=='daily_quota':self.stopped.add(provider)
                 self.usage.record_provider_outcome(provider,outcome,cooldown_seconds=cooldown,scope_id=scope,run_scope_id=self.session_id)
                 self.save();return None

@@ -1,10 +1,11 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 import json
 
 import pytest
 
-from collectors.news_api_budget import NewsApiBudget
+from collectors.news_api_budget import NewsApiBudget, retry_after_seconds
 
 
 class Clock:
@@ -80,6 +81,22 @@ def test_naive_clock_is_rejected(tmp_path):
     budget = NewsApiBudget(tmp_path / "budget.json", Clock(datetime(2026, 1, 1)))
     with pytest.raises(ValueError):
         budget.allowance("provider", month_limit=2)
+
+
+def test_retry_delay_uses_provider_reset_headers_and_retry_after_precedence():
+    now = datetime(2026, 10, 30, 12, tzinfo=timezone.utc)
+    reset = now.timestamp() + 45
+    assert retry_after_seconds({"X-RateLimit-Reset": str(reset)}, now=now) == 45
+    assert retry_after_seconds({"x-ratelimit-reset-ms": str(reset * 1000)}, now=now) == 45
+    assert retry_after_seconds({"X-RateLimit-Reset": "30"}, now=now) == 30
+    assert retry_after_seconds({"Retry-After": "15.5", "X-RateLimit-Reset": str(reset)}, now=now) == 15.5
+    retry_date = format_datetime(now + timedelta(seconds=20), usegmt=True)
+    assert retry_after_seconds({"Retry-After": retry_date}, now=now) == 20
+    assert retry_after_seconds({"Retry-After": "not-a-date"}, now=now) is None
+    assert retry_after_seconds({"X-RateLimit-Reset": str(reset)}, now=now,
+                               include_rate_reset=False) is None
+    assert retry_after_seconds({"Retry-After": "15", "X-RateLimit-Reset": str(reset)},
+                               now=now, include_rate_reset=False) == 15
 
 
 def test_provider_cooldown_and_two_retries_are_persisted_by_scope(tmp_path):

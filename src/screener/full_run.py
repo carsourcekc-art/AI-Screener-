@@ -303,6 +303,13 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
             "baseline_hashes": contract["baseline_hashes"],
             "pending_fields": pending,
             "policy": "Retry after a relevant repair once; keep useful outputs and report exhausted source failures as gaps."})
+        # Reviewed additions and digests must also reach the user-facing view.
+        import pandas as pd
+        from .finviz_export import write_finviz_exports
+        write_finviz_exports(stage, pd.read_csv(stage / "extended_chatgpt_reviewed.csv",
+                                              low_memory=False), immutable=True)
+        result["primary_csv"] = "finviz.csv"
+        result["details_csv"] = "screener_details.csv"
         write_json(stage / "full_run_status.json", result)
         write_json(stage / "manifest.json", {p.name: digest(p) for p in stage.iterdir() if p.is_file()})
         stage.rename(destination)
