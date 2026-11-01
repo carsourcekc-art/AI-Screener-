@@ -1,5 +1,9 @@
 # Screener source inventory
 
+Sol has since corrected the Finviz final pass and digest handling and added
+optional TradingView discovery. See [the current implementation review](SOL_BATCH_REVIEW_20261031.md).
+The measurements below remain the saved earlier run, rather than new live results.
+
 Checked November 1, 2026 against the working branch and the latest saved source run, [41245900496](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41245900496). It took 8 minutes 53 seconds total; collection itself took 8 minutes 11 seconds. Its [full field counts](https://github.com/carsourcekc-art/AI-Screener-/blob/a6d2a98891ae8aa4bdbc8ede34d7365615288694/outputs/research/2026-10-30/41245900496/health.json) are in the saved health report; the saved CSV is [here](https://github.com/carsourcekc-art/AI-Screener-/raw/a6d2a98891ae8aa4bdbc8ede34d7365615288694/outputs/research/2026-10-30/41245900496/screener.csv).
 
 “Code present” means the screener contains a route for the source. “Tried” means the saved run has a receipt for it. “Filled” means the source receipt names a value accepted into a field. A key name or installed package alone does not prove a working source. No key values are listed here.

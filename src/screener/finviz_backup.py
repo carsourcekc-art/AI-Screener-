@@ -1,0 +1,192 @@
+"""Bounded current Finviz snapshots for compatible missing fields."""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+import json
+import math
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+import pandas as pd
+
+_SYMBOL = re.compile(r"^[A-Z0-9][A-Z0-9.-]{0,11}$")
+_MULTIPLIER = {"K": 1_000, "M": 1_000_000, "B": 1_000_000_000, "T": 1_000_000_000_000}
+FIELDS = ("Shares Float", "Insider Ownership", "Institutional Ownership", "Short Float", "Short Ratio")
+
+
+def parse_number(value, *, shares=False):
+    if value is None or isinstance(value, bool):
+        return None
+    text = str(value).strip().replace(",", "")
+    if text.lower() in {"", "-", "n/a", "na", "none"}:
+        return None
+    if shares and text.endswith("%"):
+        return None
+    text = text.rstrip("%").strip()
+    scale = _MULTIPLIER.get(text[-1:].upper(), 1)
+    if scale != 1:
+        text = text[:-1]
+    try:
+        result = float(text) * scale
+    except (TypeError, ValueError):
+        return None
+    return result if math.isfinite(result) and result >= 0 else None
+
+
+def map_fundamentals(payload):
+    if not isinstance(payload, dict):
+        return {}
+    result = {}
+    for source, target in (("Float", "Shares Float"), ("Insider Own", "Insider Ownership"),
+                           ("Inst Own", "Institutional Ownership"), ("Short Float", "Short Float"),
+                           ("Short Ratio", "Short Ratio")):
+        value = parse_number(payload.get(source), shares=target == "Shares Float")
+        if (value is not None and (target != "Shares Float" or value > 0)
+                and (target != "Insider Ownership" or value <= 100)):
+            result[target] = value
+    return result
+
+
+def _inline(symbol, quote_factory=None):
+    try:
+        if quote_factory is None:
+            import finvizfinance.util
+            finvizfinance.util.MAX_RETRIES = 0
+            from finvizfinance.quote import finvizfinance as quote_factory
+        payload = quote_factory(symbol).ticker_fundament(raw=True, output_format="dict")
+        if isinstance(payload, dict) and payload.get("Ticker"):
+            if str(payload["Ticker"]).strip().upper() != symbol:
+                return {}, "TICKER_MISMATCH"
+        values = map_fundamentals(payload)
+        return values, "OK" if values else "EMPTY_RESPONSE"
+    except Exception as exc:
+        if type(exc).__name__ == "FinvizBlockedError":
+            return {}, "SOURCE_BLOCKED"
+        cause = exc
+        status = None
+        for _ in range(4):
+            status = getattr(getattr(cause, "response", None), "status_code", None)
+            if status or cause is None:
+                break
+            cause = getattr(cause, "__cause__", None)
+        return {}, "HTTP_" + str(status) if status else "SOURCE_FAILED_" + type(exc).__name__
+
+
+def fetch_finviz_fields(ticker, *, quote_factory=None, timeout_seconds=8):
+    symbol = str(ticker or "").strip().upper()
+    if not _SYMBOL.fullmatch(symbol):
+        return {}, "INVALID_TICKER"
+    if quote_factory is not None:
+        return _inline(symbol, quote_factory)
+    try:
+        # Includes imports, DNS, scraper constructor, HTTP and parsing in a hard
+        # wall limit. The wrapper's own transport settings cannot extend it.
+        reply = subprocess.run([sys.executable, "-m", "screener.finviz_backup", "--fetch", symbol],
+            capture_output=True, text=True, timeout=max(.05, float(timeout_seconds)), check=False)
+        value = json.loads(reply.stdout)
+        if reply.returncode or not isinstance(value, dict) or not isinstance(value.get("values"), dict):
+            return {}, "SOURCE_FAILED_WORKER"
+        return value["values"], str(value.get("status") or "SOURCE_FAILED_WORKER")
+    except subprocess.TimeoutExpired:
+        return {}, "SOURCE_TIMEOUT"
+    except (OSError, ValueError, TypeError):
+        return {}, "SOURCE_FAILED_WORKER"
+
+
+def _missing(value):
+    return value is None or (isinstance(value, str) and value.strip().lower() in {"", "nan", "none", "na", "n/a"}) or bool(pd.isna(value))
+
+
+def enrich_retained_finviz(frame, session, destination, *, fetcher=None, current_session=None,
+                           seconds=120, clock=time.monotonic, sleep=time.sleep):
+    """Visit all final selected rows, preserve values, and record bounded gaps."""
+    from .compact import atomic_json
+    from .calendar import latest_completed_session
+    output = Path(destination)
+    result = frame.copy()
+    report = {"attempted": 0, "retries": 0, "filled": [], "errors": [], "attempts": [], "skipped": [],
+              "status": "COMPLETE", "source_date": None,
+              "snapshot_basis": "current undated quote snapshot; not proven available at historical cutoff"}
+    started = clock()
+    deadline = started + max(0, seconds)
+    current_session = str(current_session or latest_completed_session().strftime("%Y-%m-%d"))
+    eligible = []
+    for index, row in result.iterrows():
+        wanted = [field for field in FIELDS if _missing(row.get(field))]
+        if wanted:
+            eligible.append((index, str(row.get("Ticker") or ""), wanted))
+    report["eligible_rows"] = len(eligible)
+    def save():
+        report["duration_seconds"] = round(clock() - started, 3)
+        try:
+            atomic_json(output / "finviz_final_report.json", report)
+        except OSError:
+            report["report_write_errors"] = report.get("report_write_errors", 0) + 1
+    if str(session) != current_session:
+        report.update(status="HISTORICAL_SESSION_SKIPPED", skipped_reason="CURRENT_UNDATED_SNAPSHOT_NOT_HISTORICAL")
+        report["skipped"] = [{"ticker": ticker, "reason": report["skipped_reason"]} for _, ticker, _ in eligible]
+        save()
+        return result, report
+    for field in FIELDS:
+        if field not in result:
+            result[field] = float("nan")
+    fetcher = fetcher or fetch_finviz_fields
+    stopped = None
+    last = None
+    for index, ticker, wanted in eligible:
+        if stopped:
+            report["skipped"].append({"ticker": ticker, "reason": stopped})
+            continue
+        wait = max(0, 1.0 - (clock() - last)) if last is not None else 0
+        if clock() + wait + .1 >= deadline:
+            report["skipped"].append({"ticker": ticker, "reason": "BUDGET_EXHAUSTED"})
+            continue
+        if wait:
+            sleep(wait)
+        last = clock()
+        remaining = max(.05, min(8, deadline - clock()))
+        values, status = fetcher(ticker, timeout_seconds=remaining)
+        report["attempted"] += 1
+        observed = datetime.now(timezone.utc).isoformat()
+        report["attempts"].append({"ticker": ticker, "status": status, "wanted": wanted,
+                                   "retrieved_at": observed})
+        for field in wanted:
+            value = values.get(field)
+            if value is None or not _missing(result.at[index, field]):
+                continue
+            result.at[index, field] = value
+            metadata = {"Source": "Finviz (finvizfinance scraper)", "Status": "CURRENT_SNAPSHOT_SOURCE_DATE_UNKNOWN",
+                        "Retrieved At": observed, "Source Date": "", "Available At UTC": observed,
+                        "Snapshot Basis": report["snapshot_basis"]}
+            for suffix, meta in metadata.items():
+                column = field + " " + suffix
+                if column not in result:
+                    result[column] = None
+                if result[column].dtype.kind not in {"O", "U", "S"}:
+                    result[column] = result[column].astype(object)
+                result.at[index, column] = meta
+            if field == "Shares Float":
+                result.at[index, "Float Source"] = metadata["Source"]
+                result.at[index, "Float Date"] = ""
+            report["filled"].append({"ticker": ticker, "field": field, "value": value})
+        if status != "OK":
+            report["errors"].append({"ticker": ticker, "status": status})
+            if status in {"HTTP_401", "HTTP_403", "HTTP_429", "SOURCE_BLOCKED", "SOURCE_FAILED_ModuleNotFoundError"}:
+                stopped = "SOURCE_BLOCKED_OR_RATE_LIMITED"
+        save()
+    if report["skipped"]:
+        report["status"] = "PARTIAL"
+    elif not eligible:
+        report.update(status="NO_ELIGIBLE_ROWS", skipped_reason="NO_COMPATIBLE_MISSING_FIELDS")
+    save()
+    return result, report
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3 or sys.argv[1] != "--fetch" or not _SYMBOL.fullmatch(sys.argv[2]):
+        raise SystemExit(2)
+    values, status = _inline(sys.argv[2])
+    print(json.dumps({"values": values, "status": status}))

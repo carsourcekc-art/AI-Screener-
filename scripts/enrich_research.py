@@ -106,6 +106,11 @@ def enrich(frame, *, session, cutoff, destination, cache_dir, settings,
                 max_requests=os.getenv("SCREENER_GEMINI_REQUEST_BUDGET", str(settings.get("gemini_request_budget", 16))),
             )
         report["stages"]["gemini"] = frame["Daily Digest AI Status"].value_counts(dropna=False).to_dict()
+        report["gemini_accounting"] = {
+            "requests": frame.attrs.get("gemini_request_count", 0),
+            "batches": frame.attrs.get("gemini_batch_reports", []),
+            "ticker_outcomes": frame.attrs.get("gemini_ticker_outcomes", {}),
+        }
         save(frame)
         log("Gemini digest results and status saved")
     except Exception as exc:

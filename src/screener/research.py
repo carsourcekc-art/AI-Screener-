@@ -89,7 +89,42 @@ def merge_useful(base, newer):
                 if col == "Data Date":
                     protected = stale & left.loc[shared].get("Price", pd.Series(index=shared, dtype=float)).notna()
                 right.loc[shared[protected], col] = None
-    return right.combine_first(left).sort_index().reset_index()
+    merged = right.combine_first(left)
+    # A headline, URL, date and summary describe one article. Cell-by-cell
+    # recovery must not attach a previous article's summary to a newer title.
+    from .news_history import NEWS_BUCKETS
+    slots = [(bucket["title"], bucket["url"], bucket["published"],
+              [bucket[key] for key in
+                ("title", "date", "days", "url", "published", "summary", "source", "provenance", "status")])
+             for bucket in NEWS_BUCKETS]
+    slots[0][3].extend(["News Article Summary", "News Time", "News Published Date",
+                        "News Publication Precision", "News Source Method"])
+    slots += [("News Title" + suffix, "News URL" + suffix, "News Published At" + suffix,
+               [base + suffix for base in ("News Title", "News URL", "News Published At", "News Summary",
+                  "News Source", "News Provenance", "News Published Date", "News Publication Precision",
+                  "News Article Summary")])
+              for suffix in (" 2", " 3")]
+    for ticker in left.index.intersection(right.index):
+        current_changed = False
+        for title, url, stamp, columns in slots:
+            changed = any(field in right and pd.notna(right.at[ticker, field])
+                          and str(right.at[ticker, field]) != str(left.at[ticker, field] if field in left else "")
+                          for field in (title, url, stamp))
+            if not changed:
+                continue
+            for field in columns:
+                if field not in merged:
+                    merged[field] = None
+                merged.at[ticker, field] = right.at[ticker, field] if field in right else None
+            current_changed |= title.startswith("News Title")
+        if current_changed:
+            # Preserve a digest explicitly supplied alongside the new evidence;
+            # never resurrect an older digest through combine_first.
+            for field in ("Daily Digest", "Daily Digest Method", "Daily Digest Provider",
+                          "Daily Digest AI Status", "News Evidence JSON"):
+                if field in merged:
+                    merged.at[ticker, field] = right.at[ticker, field] if field in right else None
+    return merged.sort_index().reset_index()
 
 
 def save_checkpoint(path, frame, *, request_report=None, cutoff=None):

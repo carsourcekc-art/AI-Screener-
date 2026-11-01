@@ -13,7 +13,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from screener.compact import atomic_json, finish_stage_report
-from screener.run_metrics import build_run_summary
+from screener.run_metrics import save_run_summary
 
 
 def preserve(root, run_id):
@@ -104,7 +104,7 @@ def preserve(root, run_id):
     temporary = previous.with_suffix(".json.tmp")
     temporary.write_text(json.dumps(receipt, indent=2) + "\n")
     temporary.replace(previous)
-    atomic_json(output / "run_summary.json", build_run_summary(output, health))
+    save_run_summary(output, health)
     # This file joins the immutable manifest only if one was already finalized.
     manifest_path = output / "manifest.json"
     if manifest_path.exists():

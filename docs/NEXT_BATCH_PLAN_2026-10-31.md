@@ -1,11 +1,12 @@
 # Work plan: Luna Batch 1 and Sol Batch 2
-Date: October 31, 2026. Status: Luna Batch 1 completed in code and documentation on November 1, 2026. Sol Batch 2 is not started.
+Date: October 31, 2026. Status: Luna Batch 1 and Sol Batch 2 code work completed. Local Sol checks passed; live validation awaits Mike's manual start.
 Repository: carsourcekc-art/AI-Screener-
 Working branch: planning/api-improvements-20261029-oul8h6
 Review baseline: eef6338da4c648f2c9f28cb1c5e3aaf172b38c75
 Preserve main and the existing original backup. Keep schedules off.
 Mike authorized the Luna reporting and documentation batch on November 1, 2026.
-That authorization covers Batch 1 only. It does not authorize a new request file,
+Mike subsequently authorized Sol Batch 2 and multiple agents. Its implementation
+and local verification are now complete. See docs/SOL_BATCH_REVIEW_20261031.md. It does not authorize a new request file,
 provider/model calls, workflow dispatch, restarting a run, or live tests. Mike
 manually starts each test.
 
@@ -103,10 +104,13 @@ Do not change filters, source order, financial definitions, model routing,
 research budgets, universe discovery, frozen strategies or schedules.
 
 Luna handoff: saved in `docs/LUNA_BATCH_2026-11-01.md`. No tests were run and
-no live test was started. Sol review and any Sol changes remain unstarted.
+no live test was started. Sol subsequently reviewed and corrected the implementation;
+see docs/SOL_BATCH_REVIEW_20261031.md for current results.
 
 ## Batch 2: Sol High
-Start only when Mike explicitly authorizes it. Review Luna's changes first.
+Implemented after Mike's explicit authorization. Luna's changes were reviewed,
+including a corrected startup error. See docs/SOL_BATCH_REVIEW_20261031.md.
+S3 keeps Yahoo detail/history work until a measured comparison supports substitution.
 
 S1. Correct collection paths before adding sources.
 Ensure compatible missing Finviz fields on all retained selected rows are visited,

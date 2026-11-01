@@ -75,7 +75,9 @@ def _failure_count(report: dict[str, Any]) -> int | None:
     records = report.get("requests")
     if isinstance(records, list):
         return sum(1 for item in records if isinstance(item, dict) and (
-            _not_2xx(item.get("http_status")) or str(item.get("status", "")).upper()
+            _not_2xx(item.get("http_status")) or _not_2xx(str(item.get("status", "")).removeprefix("HTTP_"))
+            or str(item.get("status", "")).upper().startswith(("SOURCE_FAILED", "SOURCE_TIMEOUT", "SOURCE_BLOCKED"))
+            or str(item.get("status", "")).upper()
             in {"ERROR", "FAILED", "TIMEOUT", "RATE_LIMITED", "BLOCKED"}))
     if isinstance(report.get("http_errors"), int):
         # Keep timeouts and worker errors separate below; receipts do not prove
@@ -146,15 +148,16 @@ def _usage_row(source, provider, requests, report, *, quota=None):
 
 def _fill_receipts(output: Path) -> dict[str, int]:
     """Count only accepted fills named explicitly in saved provider receipts."""
-    fills: dict[str, set[tuple[str, str]]] = {}
+    fills: dict[str, set[str]] = {}
     candidates = [
         output / "financial_apis/priority_api_report.json",
         output / "financial_apis/financial_enrichment_report.json",
         output / "financial_apis/finviz_report.json",
+        output / "finviz_final_report.json",
     ]
     for path in candidates:
         report = _json(path)
-        sequences = [report.get("fills"), report.get("accepted_fills")]
+        sequences = [report.get("fills"), report.get("accepted_fills"), report.get("filled")]
         finviz = report.get("finviz")
         if isinstance(finviz, dict):
             sequences.extend((finviz.get("filled"), finviz.get("accepted_fills")))
@@ -168,7 +171,7 @@ def _fill_receipts(output: Path) -> dict[str, int]:
                 ticker = str(item.get("ticker") or item.get("symbol") or "").strip().upper()
                 value = item.get("value", item.get("new_value", ""))
                 if field and ticker and _present(value):
-                    fills.setdefault(field, set()).add((ticker, str(item.get("provider") or path.name)))
+                    fills.setdefault(field, set()).add(ticker)
     return {name: len(values) for name, values in sorted(fills.items())}
 
 
@@ -176,7 +179,11 @@ def _provider_usage(output: Path, health: dict[str, Any]):
     sources = []
     discovery = health.get("discovery_requests")
     if isinstance(discovery, dict):
-        sources.append(_usage_row("universe discovery", "Yahoo screener", discovery.get("requests"), discovery))
+        sources.append(_usage_row("universe discovery", discovery.get("provider", "Yahoo screener"), discovery.get("requests"), discovery))
+    optional_discovery = _json(output / "bulk_discovery_report.json")
+    if optional_discovery.get("fallback_used") is True:
+        sources.append(_usage_row("bulk discovery before Yahoo fallback", "TradingView scanner",
+                                  optional_discovery.get("requests"), optional_discovery))
     bulk = health.get("bulk_price_report")
     if isinstance(bulk, dict):
         sources.append(_usage_row("bulk history", bulk.get("source", "Alpaca bulk history"),
@@ -216,10 +223,10 @@ def _provider_usage(output: Path, health: dict[str, Any]):
             if is_configured is False:
                 sources.append(_usage_row("priority financial fields", provider, 0,
                     {"configured": False, "status": "NOT_CONFIGURED"}))
-    finviz = priority.get("finviz")
+    finviz = _json(output / "finviz_final_report.json") or priority.get("finviz")
     if isinstance(finviz, dict) and isinstance(finviz.get("attempted"), int):
         sources.append(_usage_row("missing-field backup", "Finviz",
-                                  finviz["attempted"], finviz))
+                                  finviz["attempted"], {**finviz, "requests": finviz.get("attempts", [])}))
 
     gemini = _json(output / "gemini_request_usage.json")
     if isinstance(gemini.get("requests"), int):
@@ -237,7 +244,7 @@ def _provider_usage(output: Path, health: dict[str, Any]):
     if not _json(output / "financial_apis/priority_api_report.json"):
         unknown.append("priority financial providers")
     # These source routes do not yet save one complete run-level request ledger.
-    if "TradingView scanner" not in [str(x.get("provider")) for x in sources]:
+    if not any("tradingview" in str(x.get("provider", "")).lower() for x in sources):
         unknown.append("TradingView scanner")
     if not any("SEC" in str(x.get("provider")) for x in sources):
         unknown.append("SEC filing and XBRL requests")
@@ -283,7 +290,7 @@ def _cache_counts(rows):
         values = [str(row.get(field, "")).strip() for row in rows if _present(row.get(field))]
         result[field] = {"statuses": _status_counts(values),
                          "rows_marked_cached_or_reused": sum(1 for value in values
-                            if "cache" in value.lower() or "reus" in value.lower())}
+                            if value.lower() in {"cached", "reused", "cache_hit", "hit", "dated_cache_retained"})}
     return {"status": "ROW_STATUS_INDICATORS_ONLY", "fields": result,
             "note": "Counts use saved field status labels; they do not count every internal cache lookup."}
 
@@ -310,6 +317,8 @@ def build_run_summary(output_directory, health: dict[str, Any] | None = None):
         field_counts[field] = {"populated": populated, "missing": max(0, len(final_by_ticker) - populated),
                                "newly_populated_since_basic_snapshot": added,
                                "accepted_new_fills_in_provider_receipts": fills.get(field)}
+    if "Revenue Surprise" not in field_counts and "Revenue Surprise %" in field_counts:
+        field_counts["Revenue Surprise"] = dict(field_counts["Revenue Surprise %"])
     key_gaps = []
     total = len(final_by_ticker)
     for field in KEY_FIELDS:
@@ -351,3 +360,20 @@ def build_run_summary(output_directory, health: dict[str, Any] | None = None):
             "source_dates": "This report does not change source dates. Missing source dates remain unknown.",
         },
     }
+
+
+def save_run_summary(output_directory, health=None):
+    """Best effort reporting must never prevent saving the actual source CSV."""
+    output = Path(output_directory)
+    try:
+        report = build_run_summary(output, health)
+    except Exception as exc:
+        report = {'schema_version': 1, 'status': 'REPORT_FAILED',
+                  'error_type': type(exc).__name__}
+    try:
+        temporary = output / 'run_summary.json.tmp'
+        temporary.write_text(json.dumps(report, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+        temporary.replace(output / 'run_summary.json')
+    except (OSError, ValueError, TypeError):
+        pass
+    return report

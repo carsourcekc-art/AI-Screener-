@@ -82,7 +82,9 @@ def finish_stage_report(report_path, *, status="COMPLETED"):
         return
     try:
         report = json.loads(path.read_text())
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return
+    if not isinstance(report, dict):
         return
     active = report.get("current_stage")
     if not isinstance(active, dict):
@@ -97,13 +99,17 @@ def finish_stage_report(report_path, *, status="COMPLETED"):
     stages.append({**active, "ended_utc": ended.isoformat(),
                    "duration_seconds": round(seconds, 3) if seconds is not None else None,
                    "status": status})
-    atomic_json(path, {"schema_version": 1, "stages": stages, "current_stage": None})
+    try:
+        atomic_json(path, {"schema_version": 1, "stages": stages, "current_stage": None})
+    except OSError:
+        return
     _COMPACT_STAGE_HISTORY[:] = stages
     _COMPACT_ACTIVE_STAGE = None
 
 
 def mark_stage(name, seconds, checkpoint):
     """Real stage boundary; expiry kills the supervised child process group."""
+    global _COMPACT_ACTIVE_STAGE
     def expired(*_):
         # run_supervised creates a private process group for this collector.
         os.killpg(os.getpgrp(), signal.SIGKILL)
@@ -125,8 +131,11 @@ def mark_stage(name, seconds, checkpoint):
     saved_active = {key: value for key, value in _COMPACT_ACTIVE_STAGE.items()
                     if key != "started_monotonic"}
     if report_path:
-        atomic_json(report_path, {"schema_version": 1, "stages": saved_history,
-                                  "current_stage": saved_active})
+        try:
+            atomic_json(report_path, {"schema_version": 1, "stages": saved_history,
+                                      "current_stage": saved_active})
+        except OSError:
+            pass  # Optional reporting must not stop data collection.
     atomic_json(checkpoint, {"stage": name, "started_utc": started_utc,
                             "stage_budget_seconds": seconds})
     print(f"Compact stage: {name}; budget {seconds}s", flush=True)
@@ -269,6 +278,10 @@ def export_frame(frame, reference):
                          'Analyst Recom ', 'EPS Surprise ', 'Financial Detail ',
                          'Insider Form4 Net P/S Activity ', 'Institutional Holder Sample Transactions ')
     provenance_columns += [name for name in frame if name.startswith(financial_prefixes)]
+    provenance_columns += [field + " " + suffix
+        for field in ("Shares Float", "Insider Ownership", "Institutional Ownership", "Short Float", "Short Ratio")
+        for suffix in ("Source", "Status", "Retrieved At", "Source Date", "Available At UTC", "Snapshot Basis")
+        if field + " " + suffix in frame]
     estimates = ['Insider Form4 Net P/S Activity % Est', 'Institutional Holder Sample Transactions % Est']
     provenance_columns += [name for name in estimates if name in frame]
     pct_fields.update(estimates)

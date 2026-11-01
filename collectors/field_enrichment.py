@@ -235,6 +235,7 @@ class TestedEnrichment:
         self.fields = {}
         self.errors = []
         self.tv_loaded = False
+        self.request_attempts = 0
 
     def save(self, name, value):
         path = self.out/name
@@ -260,6 +261,7 @@ class TestedEnrichment:
         meta = {'source_url':url, 'fetched_at':datetime.now(timezone.utc).isoformat()}
         try:
             timeout = max(.1, min(10, self.deadline-time.monotonic()))
+            self.request_attempts += 1
             response = self.http.request('POST' if payload is not None else 'GET', url,
                 json=payload, params=params, headers={'User-Agent':'AI-Screener/1.0',
                 'Accept':'application/json', **(headers or {})}, timeout=timeout)

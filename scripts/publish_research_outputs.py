@@ -117,7 +117,7 @@ def publish(root, run_id, branch):
         manifest = json.loads((output / "manifest.json").read_text())
         for name in ("extended.csv", "chatgpt_work_queue.json", "chatgpt_evidence_template.json",
                      "source_quality.json", "run_summary.json", "stage_timings.json"):
-            if (not ready_for_gpt or name == "source_quality.json") and not (output / name).exists():
+            if (not ready_for_gpt or name in {"source_quality.json", "run_summary.json", "stage_timings.json"}) and not (output / name).exists():
                 continue
             data = (output / name).read_bytes()
             if hashlib.sha256(data).hexdigest() != manifest.get(name):

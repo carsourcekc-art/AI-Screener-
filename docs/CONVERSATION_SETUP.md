@@ -1,5 +1,13 @@
 # Automated Screener Conversation Setup
 
+## Sol implementation update
+
+Sol reviewed and corrected the Luna reporting changes, fixed final Finviz
+coverage and news digest handling, and added optional TradingView discovery.
+Read [the Sol review and proposed manual comparison](SOL_BATCH_REVIEW_20261031.md).
+Local checks passed. A new live screener run still needs Mike's explicit start.
+
+
 ## Current project pointer — November 1, 2026
 
 The working screener is on `planning/api-improvements-20261029-oul8h6`. The

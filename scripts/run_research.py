@@ -28,7 +28,8 @@ from screener.research_runtime import runtime_settings
 from screener.market_report import field_guide, render_market_report
 from screener.full_run import prepare as prepare_full_run
 from screener.news_history import rebucket_news_frame, NEWS_BUCKETS
-from screener.run_metrics import build_run_summary
+from screener.run_metrics import save_run_summary
+from screener.finviz_backup import enrich_retained_finviz
 
 
 def source_delivery(output, frame, reference, *, run_id, cutoff, gpt_research, final=False):
@@ -160,6 +161,10 @@ def main():
         raise
     record_phase("discovery", discovery_started, "COMPLETED")
     record = json.loads(discovery_path.read_text())
+    for sidecar in ("tradingview_snapshot.json.gz", "bulk_discovery_report.json", "shared_data_contract.json"):
+        candidate = discovery_path.parent / sidecar
+        if candidate.is_file():
+            shutil.copy2(candidate, output / sidecar)
     with gzip.open(output / "discovery.json.gz", "wt", encoding="utf-8") as handle:
         json.dump(record, handle)
     basic = discovery_values(record, session)
@@ -225,6 +230,14 @@ def main():
     if retained.empty:
         save("FAILED_NO_USEFUL_ROWS", collector_error=collector_error)
         raise RuntimeError("No useful research records to save")
+    finviz_started = time.monotonic()
+    try:
+        retained, finviz_report = enrich_retained_finviz(retained, session, output)
+    except Exception as exc:
+        finviz_report = {"status": "OPTIONAL_STAGE_FAILED", "error_type": type(exc).__name__}
+        atomic_json(output / "finviz_final_report.json", finviz_report)
+    record_phase("finviz_final_selected_rows", finviz_started, finviz_report["status"])
+    atomic_frame(checkpoint, retained)
     source_delivery(output, retained, reference, run_id=run_id, cutoff=cutoff,
                     gpt_research=runtime["gpt_research_enabled"])
     bulk_report_path = output / "bulk_prices.json"
@@ -327,7 +340,7 @@ def main():
                 "Stable sample of a provider-filtered universe; not every listed stock",
                 "Source coverage, repeated-session reliability and all-field accuracy remain unproven",
                 "Long-horizon backtests require dated records and later outcomes that do not exist yet"])
-    atomic_json(output / "run_summary.json", build_run_summary(output, health))
+    save_run_summary(output, health)
     contract = prepare_full_run(output, cutoff.isoformat())
     contract["execution_options"] = {key: runtime[key] for key in
         ("gpt_research_enabled", "gemini_enabled", "gemini_request_budget")}

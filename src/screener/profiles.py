@@ -64,6 +64,9 @@ def load_settings(path: str | Path) -> dict:
     collection = raw.get("collection", {})
     if collection.get("schema_version") != 1:
         raise ValueError("collection.schema_version must be 1")
+    provider = collection.get("discovery_provider", "yahoo")
+    if provider not in {"yahoo", "tradingview"}:
+        raise ValueError("collection.discovery_provider must be yahoo or tradingview")
     current = validate_profile(raw["universe"])
     expanded = validate_profile(collection["expanded_daily"])
     archive = validate_profile({"exchanges": collection.get("exchanges", ["NASDAQ", "NYSE"]), "country": "USA"})
@@ -73,7 +76,7 @@ def load_settings(path: str | Path) -> dict:
     from .collection_policy import validate_collection_policy
     policy = validate_collection_policy(collection.get("request_policy"))
     return {"schema_version": 1, "filter_version": FILTER_VERSION,
-            "request_policy": policy,
+            "request_policy": policy, "discovery_provider": provider,
             "profiles": {"archive": archive, "current": current, "expanded": expanded}}
 
 
@@ -137,7 +140,10 @@ def evaluate_filters(frame: pd.DataFrame, profile: dict, stage: str = "all") -> 
 
 
 def cache_identity(settings: dict, use_yahoo_prefilter: bool) -> str:
-    return fingerprint({"settings": settings, "use_yahoo_prefilter": use_yahoo_prefilter,
+    effective = dict(settings)
+    if effective.get("discovery_provider") == "yahoo":
+        effective.pop("discovery_provider")
+    return fingerprint({"settings": effective, "use_yahoo_prefilter": use_yahoo_prefilter,
                         "universe_source_version": 2})
 
 
