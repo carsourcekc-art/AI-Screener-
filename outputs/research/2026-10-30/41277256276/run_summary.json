@@ -1,0 +1,3347 @@
+{
+  "schema_version": 1,
+  "run_id": "41277256276",
+  "session": "2026-10-30",
+  "cutoff": "2026-10-30T23:59:59-04:00",
+  "report_created_utc": "2026-11-01T05:40:48.612326+00:00",
+  "run_status": "PARTIAL",
+  "collection_runtime_seconds": 537.646,
+  "rows_retained": 25,
+  "selected_rows": 25,
+  "basic_rows_saved": 2573,
+  "collection_complete": true,
+  "field_counts": {
+    "20-Day High": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "20-Day Low": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "20-Day Simple Moving Average": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "200-Day Simple Moving Average": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "5-Year High": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "5-Year Low": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "50-Day High": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "50-Day Low": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "50-Day Simple Moving Average": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "52-Week High": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "52-Week Low": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "ATR %": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "After-Hours Change": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "After-Hours Close": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "After-Hours Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "After-Hours Volume": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Analyst Actions 30D Cached Retrieved At UTC": {
+      "populated": 13,
+      "missing": 12,
+      "newly_populated_since_basic_snapshot": 13,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Analyst Count": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Analyst News Flag": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Analyst Recom": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": 1
+    },
+    "Analyst Recom Definition": {
+      "populated": 1,
+      "missing": 24,
+      "newly_populated_since_basic_snapshot": 1,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Analyst Recom Period": {
+      "populated": 1,
+      "missing": 24,
+      "newly_populated_since_basic_snapshot": 1,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Analyst Recom Retrieved At": {
+      "populated": 1,
+      "missing": 24,
+      "newly_populated_since_basic_snapshot": 1,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Analyst Recom Source": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Analyst Recom Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Analyst Target Mean": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Analyst Target Upside": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Average Dollar Volume (20D)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Average True Range": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Average Volume": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Average Volume (20D)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Basic Data Source": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Beta": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Beta Calculated": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Beta Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Catalyst Flags": {
+      "populated": 16,
+      "missing": 9,
+      "newly_populated_since_basic_snapshot": 16,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Change": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Change from Open": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Close Location %": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Collected At UTC": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Compact Optional Detail Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Company": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Company Website": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Consecutive Down Days": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Consecutive Up Days": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Contract/Partnership Flag": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Core Metadata Coverage %": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Country": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Current Filter Exclusion Reasons": {
+      "populated": 2,
+      "missing": 23,
+      "newly_populated_since_basic_snapshot": 2,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Current Filter Match": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Current Prefilter Match": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Current Preliminary Match": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Current Price Filter Match": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Current Ratio": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Daily Digest": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Daily Digest AI Status": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Daily Digest Method": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Daily Digest Provider": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Daily Range %": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Data Date": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Data Quality Notes": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Days to Earnings": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Deferred Yahoo Detail Cache": {
+      "populated": 13,
+      "missing": 12,
+      "newly_populated_since_basic_snapshot": 13,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Detail Collection Status": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Detail Collection Tier": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Dollar Volume": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS (ttm)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Actual Last Report Cached Retrieved At UTC": {
+      "populated": 12,
+      "missing": 13,
+      "newly_populated_since_basic_snapshot": 12,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Estimate Last Report Cached Retrieved At UTC": {
+      "populated": 11,
+      "missing": 14,
+      "newly_populated_since_basic_snapshot": 11,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Fiscal Period End": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Fiscal Period End Cached Retrieved At UTC": {
+      "populated": 12,
+      "missing": 13,
+      "newly_populated_since_basic_snapshot": 12,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Growth Quarter Over Quarter": {
+      "populated": 21,
+      "missing": 4,
+      "newly_populated_since_basic_snapshot": 21,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Growth This Year": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Growth This Year Basis": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Growth This Year Definition": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Growth This Year Fiscal Horizon": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Growth This Year Forecast EPS": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Growth This Year Prior EPS": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Growth This Year Source": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Growth This Year Source Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Growth This Year Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Next Q": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Next Q Cached Retrieved At UTC": {
+      "populated": 11,
+      "missing": 14,
+      "newly_populated_since_basic_snapshot": 11,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Revisions 30D Net Cached Retrieved At UTC": {
+      "populated": 11,
+      "missing": 14,
+      "newly_populated_since_basic_snapshot": 11,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Surprise": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": 1
+    },
+    "EPS Surprise Cached Retrieved At UTC": {
+      "populated": 11,
+      "missing": 14,
+      "newly_populated_since_basic_snapshot": 11,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Surprise Definition": {
+      "populated": 1,
+      "missing": 24,
+      "newly_populated_since_basic_snapshot": 1,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Surprise Period": {
+      "populated": 1,
+      "missing": 24,
+      "newly_populated_since_basic_snapshot": 1,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Surprise Published Date": {
+      "populated": 1,
+      "missing": 24,
+      "newly_populated_since_basic_snapshot": 1,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Surprise Retrieved At": {
+      "populated": 1,
+      "missing": 24,
+      "newly_populated_since_basic_snapshot": 1,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Surprise Source": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EPS Surprise Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "EV/EBITDA": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Earnings Date": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Earnings Risk": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Earnings/Guidance Flag": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Enrichment Conflict Fields": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Enrichment Source Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Enterprise Value": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Exchange": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Expanded Filter Exclusion Reasons": {
+      "populated": 2,
+      "missing": 23,
+      "newly_populated_since_basic_snapshot": 2,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Expanded Filter Match": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Expanded Preliminary Match": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "FDA/Clinical Flag": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Field Provenance File": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Filter Match": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Financial Detail Cache Status": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Financial Detail Evidence Path": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Financial Detail Retrieved At": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Financial Detail Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Financial Detail Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Float %": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Float % Basis": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Float % Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Float % Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Float Denominator Shares": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Float Is Approximate": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Float Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Float Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Float Turnover": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Float Verified": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Foreign Check": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Foreign Country Flag": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Foreign Issuer Flag": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Foreign Name Flag": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Forward P/E": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Free Cash Flow": {
+      "populated": 19,
+      "missing": 6,
+      "newly_populated_since_basic_snapshot": 19,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "From 5-Year High %": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "From 5-Year Low %": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Fundamental Cache Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Fundamental Cache Updated At UTC": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Fundamental Reference Price": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Gap": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Gross Margin": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "High": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Highest Volume 20D": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Industry": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Activity Flag": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Activity Flag SECInsider": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Buy Count 180D": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Buy Count 180D SECInsider": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Buy Shares 180D": {
+      "populated": 19,
+      "missing": 6,
+      "newly_populated_since_basic_snapshot": 19,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Buy Shares 180D SECInsider": {
+      "populated": 19,
+      "missing": 6,
+      "newly_populated_since_basic_snapshot": 19,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Buy Value 180D": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Buy Value 180D SECInsider": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Form4 Net P/S Activity % Est": {
+      "populated": 14,
+      "missing": 11,
+      "newly_populated_since_basic_snapshot": 14,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Form4 Net P/S Activity Basis": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Form4 Net P/S Activity Holder Count": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Form4 Net P/S Activity Report Date": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Form4 Net P/S Activity Retrieved At": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Form4 Net P/S Activity Source": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Form4 Net P/S Activity Status": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Net Shares 180D": {
+      "populated": 19,
+      "missing": 6,
+      "newly_populated_since_basic_snapshot": 19,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Net Shares 180D SECInsider": {
+      "populated": 19,
+      "missing": 6,
+      "newly_populated_since_basic_snapshot": 19,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Net Value 180D": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Net Value 180D SECInsider": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Ownership": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": 1
+    },
+    "Insider Ownership Available At UTC": {
+      "populated": 1,
+      "missing": 24,
+      "newly_populated_since_basic_snapshot": 1,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Ownership Basis": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Ownership Retrieved At": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Ownership Retry": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Ownership Snapshot Basis": {
+      "populated": 1,
+      "missing": 24,
+      "newly_populated_since_basic_snapshot": 1,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Ownership Source": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Ownership Source Date": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Ownership Source SECInsider": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Ownership Status": {
+      "populated": 1,
+      "missing": 24,
+      "newly_populated_since_basic_snapshot": 1,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Sell Count 180D": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Sell Count 180D SECInsider": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Sell Shares 180D": {
+      "populated": 19,
+      "missing": 6,
+      "newly_populated_since_basic_snapshot": 19,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Sell Shares 180D SECInsider": {
+      "populated": 19,
+      "missing": 6,
+      "newly_populated_since_basic_snapshot": 19,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Sell Value 180D": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Sell Value 180D SECInsider": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Source": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Source SECInsider": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Transactions": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Transactions % Basis": {
+      "populated": 18,
+      "missing": 7,
+      "newly_populated_since_basic_snapshot": 18,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Transactions % Basis SECInsider": {
+      "populated": 18,
+      "missing": 7,
+      "newly_populated_since_basic_snapshot": 18,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Transactions % Est": {
+      "populated": 14,
+      "missing": 11,
+      "newly_populated_since_basic_snapshot": 14,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Transactions % Est SECInsider": {
+      "populated": 14,
+      "missing": 11,
+      "newly_populated_since_basic_snapshot": 14,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Transactions As Of": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Transactions Basis": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Transactions Prior As Of": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Transactions Prior Window": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Transactions Retrieved At": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Transactions Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Transactions Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Insider Transactions Window": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Holder Sample Transactions % Est": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Holder Sample Transactions Basis": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Holder Sample Transactions Holder Count": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Holder Sample Transactions Report Date": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Holder Sample Transactions Retrieved At": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Holder Sample Transactions Source": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Holder Sample Transactions Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Ownership": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": 1
+    },
+    "Institutional Ownership Available At UTC": {
+      "populated": 1,
+      "missing": 24,
+      "newly_populated_since_basic_snapshot": 1,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Ownership Basis": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Ownership Retrieved At": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Ownership Snapshot Basis": {
+      "populated": 1,
+      "missing": 24,
+      "newly_populated_since_basic_snapshot": 1,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Ownership Source": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Ownership Source Date": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Ownership Status": {
+      "populated": 1,
+      "missing": 24,
+      "newly_populated_since_basic_snapshot": 1,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Transactions": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Transactions % Est": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Transactions As Of": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Transactions Basis": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Transactions Holder Count": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Transactions Prior As Of": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Transactions Prior Window": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Transactions Report Date": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Transactions Retrieved At": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Transactions Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Transactions Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Institutional Transactions Window": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "LT Debt/Equity": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "LT Debt/Equity Basis": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "LT Debt/Equity Period End": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "LT Debt/Equity Report Date": {
+      "populated": 17,
+      "missing": 8,
+      "newly_populated_since_basic_snapshot": 17,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "LT Debt/Equity Retrieved At": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "LT Debt/Equity Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "LT Debt/Equity Source Status": {
+      "populated": 7,
+      "missing": 18,
+      "newly_populated_since_basic_snapshot": 7,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "LT Debt/Equity Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Last Earnings Report Date": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Latest Analyst Action Cached Retrieved At UTC": {
+      "populated": 6,
+      "missing": 19,
+      "newly_populated_since_basic_snapshot": 6,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Latest Analyst Action Date Cached Retrieved At UTC": {
+      "populated": 6,
+      "missing": 19,
+      "newly_populated_since_basic_snapshot": 6,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Latest Analyst Firm Cached Retrieved At UTC": {
+      "populated": 6,
+      "missing": 19,
+      "newly_populated_since_basic_snapshot": 6,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Latest Insider Name": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Latest Insider Name SECInsider": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Latest Insider Relation": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Latest Insider Relation SECInsider": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Latest Insider Transaction Date": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Latest Insider Transaction Date SECInsider": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Latest Insider Transaction Type": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Latest Insider Transaction Type SECInsider": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Listing Exchange": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Listing Retrieved At UTC": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Low": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "M&A Flag": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Market Cap": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Market Cap Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Market Cap Verified": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Maximum Drawdown (126D)": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Maximum Drawdown (20D)": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Maximum Drawdown (63D)": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 2w": {
+      "populated": 21,
+      "missing": 4,
+      "newly_populated_since_basic_snapshot": 21,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 2w Date": {
+      "populated": 21,
+      "missing": 4,
+      "newly_populated_since_basic_snapshot": 21,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 2w Days Old": {
+      "populated": 21,
+      "missing": 4,
+      "newly_populated_since_basic_snapshot": 21,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 2w Provenance": {
+      "populated": 21,
+      "missing": 4,
+      "newly_populated_since_basic_snapshot": 21,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 2w Published At": {
+      "populated": 21,
+      "missing": 4,
+      "newly_populated_since_basic_snapshot": 21,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 2w Source": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 2w Status": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 2w Summary": {
+      "populated": 14,
+      "missing": 11,
+      "newly_populated_since_basic_snapshot": 14,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 2w URL": {
+      "populated": 21,
+      "missing": 4,
+      "newly_populated_since_basic_snapshot": 21,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 3w": {
+      "populated": 19,
+      "missing": 6,
+      "newly_populated_since_basic_snapshot": 19,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 3w Date": {
+      "populated": 19,
+      "missing": 6,
+      "newly_populated_since_basic_snapshot": 19,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 3w Days Old": {
+      "populated": 19,
+      "missing": 6,
+      "newly_populated_since_basic_snapshot": 19,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 3w Provenance": {
+      "populated": 19,
+      "missing": 6,
+      "newly_populated_since_basic_snapshot": 19,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 3w Published At": {
+      "populated": 19,
+      "missing": 6,
+      "newly_populated_since_basic_snapshot": 19,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 3w Source": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 3w Status": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 3w Summary": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 3w URL": {
+      "populated": 19,
+      "missing": 6,
+      "newly_populated_since_basic_snapshot": 19,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 4w": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 4w Date": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 4w Days Old": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 4w Provenance": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 4w Published At": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 4w Source": {
+      "populated": 13,
+      "missing": 12,
+      "newly_populated_since_basic_snapshot": 13,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 4w Status": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 4w Summary": {
+      "populated": 8,
+      "missing": 17,
+      "newly_populated_since_basic_snapshot": 8,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News 4w URL": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Article Summary": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Article Summary 2": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Article Summary 3": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Cache Updated At UTC": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Count 24H": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Count Basis": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Count Lookback": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Coverage Scope": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Date": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Days Old": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Enriched At UTC": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Evidence JSON": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Keyless Pending": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Keyless Status": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Provenance": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Provenance 2": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Provenance 3": {
+      "populated": 17,
+      "missing": 8,
+      "newly_populated_since_basic_snapshot": 17,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Publication Cutoff UTC": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Publication Precision": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Publication Precision 2": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Publication Precision 3": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Published At": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Published At 2": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Published At 3": {
+      "populated": 17,
+      "missing": 8,
+      "newly_populated_since_basic_snapshot": 17,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Published Date": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Published Date 2": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Published Date 3": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Source": {
+      "populated": 21,
+      "missing": 4,
+      "newly_populated_since_basic_snapshot": 21,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Source 2": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Source 3": {
+      "populated": 16,
+      "missing": 9,
+      "newly_populated_since_basic_snapshot": 16,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Source Method": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Status": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Summary": {
+      "populated": 17,
+      "missing": 8,
+      "newly_populated_since_basic_snapshot": 17,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Summary 2": {
+      "populated": 19,
+      "missing": 6,
+      "newly_populated_since_basic_snapshot": 19,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Summary 3": {
+      "populated": 15,
+      "missing": 10,
+      "newly_populated_since_basic_snapshot": 15,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Time": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Title": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Title 2": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News Title 3": {
+      "populated": 17,
+      "missing": 8,
+      "newly_populated_since_basic_snapshot": 17,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News URL": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News URL 2": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "News URL 3": {
+      "populated": 17,
+      "missing": 8,
+      "newly_populated_since_basic_snapshot": 17,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Offering/Dilution Flag": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Open": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Operating Cash Flow": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Operating Margin": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "P/E": {
+      "populated": 16,
+      "missing": 9,
+      "newly_populated_since_basic_snapshot": 16,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Performance (4 Hours)": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Performance (4 Hours) Baseline Timestamp": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Performance (4 Hours) Endpoint Timestamp": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Performance (4 Hours) Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Performance (4 Hours) Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Performance (Half Year)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Performance (Month)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Performance (Quarter)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Performance (Week)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Performance (YTD)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Performance (Year)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Populated Field Count": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Prefilter Company": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Prefilter Exchange": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Prev Close": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Previous Analyst Actions 30D": {
+      "populated": 13,
+      "missing": 12,
+      "newly_populated_since_basic_snapshot": 13,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Previous EPS Actual Last Report": {
+      "populated": 12,
+      "missing": 13,
+      "newly_populated_since_basic_snapshot": 12,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Previous EPS Estimate Last Report": {
+      "populated": 11,
+      "missing": 14,
+      "newly_populated_since_basic_snapshot": 11,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Previous EPS Fiscal Period End": {
+      "populated": 12,
+      "missing": 13,
+      "newly_populated_since_basic_snapshot": 12,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Previous EPS Next Q": {
+      "populated": 11,
+      "missing": 14,
+      "newly_populated_since_basic_snapshot": 11,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Previous EPS Revisions 30D Net": {
+      "populated": 11,
+      "missing": 14,
+      "newly_populated_since_basic_snapshot": 11,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Previous EPS Surprise": {
+      "populated": 11,
+      "missing": 14,
+      "newly_populated_since_basic_snapshot": 11,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Previous Latest Analyst Action": {
+      "populated": 6,
+      "missing": 19,
+      "newly_populated_since_basic_snapshot": 6,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Previous Latest Analyst Action Date": {
+      "populated": 6,
+      "missing": 19,
+      "newly_populated_since_basic_snapshot": 6,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Previous Latest Analyst Firm": {
+      "populated": 6,
+      "missing": 19,
+      "newly_populated_since_basic_snapshot": 6,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Previous Revenue Estimate Next Q": {
+      "populated": 12,
+      "missing": 13,
+      "newly_populated_since_basic_snapshot": 12,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Price": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Price History Status": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Price Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Price/Book": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Price/Sales": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Profit Margin": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "QQQ Change": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "QQQ Performance (Month)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "QQQ Performance (Week)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Quick Ratio": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Quick Ratio Basis": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Quick Ratio Period End": {
+      "populated": 16,
+      "missing": 9,
+      "newly_populated_since_basic_snapshot": 16,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Quick Ratio Report Date": {
+      "populated": 16,
+      "missing": 9,
+      "newly_populated_since_basic_snapshot": 16,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Quick Ratio Retrieved At": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Quick Ratio Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Quick Ratio Status": {
+      "populated": 16,
+      "missing": 9,
+      "newly_populated_since_basic_snapshot": 16,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Quote Session": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Quote Time UTC": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Relative Strength Index (14)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Relative Strength vs QQQ (Day)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Relative Strength vs QQQ (Month)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Relative Strength vs QQQ (Week)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Relative Strength vs Sector (Day)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Relative Strength vs Sector (Week)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Relative Volume": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Requested Session": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Retention Policy": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Return on Assets": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Return on Equity": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Revenue Estimate Next Q Cached Retrieved At UTC": {
+      "populated": 12,
+      "missing": 13,
+      "newly_populated_since_basic_snapshot": 12,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Revenue Surprise %": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Revenue Surprise Actual": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Revenue Surprise Currency": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Revenue Surprise Date": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Revenue Surprise Estimate": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Revenue Surprise Period": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Revenue Surprise Retrieved At": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Revenue Surprise Source": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Revenue Surprise Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Revenue Surprise Unit": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Run Timestamp ET": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "SEC Cache Updated At UTC": {
+      "populated": 16,
+      "missing": 9,
+      "newly_populated_since_basic_snapshot": 16,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "SEC Cash Latest": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "SEC Company": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "SEC Data Available": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "SEC Facts Complete": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "SEC Foreign Issuer Flag": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "SEC Sales Latest": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "SEC Sales TTM Filed": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "SEC Sales TTM Period End": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "SEC Sales TTM Source URL": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "SEC Shares Outstanding": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "SEC Total Debt Latest": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Sales": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Sales Filed": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Sales Growth Quarter Over Quarter": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Sales Period End": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Sales Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Sales Source URL": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Saved At UTC": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Sector": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Sector Benchmark": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Sector Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Shares Float": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Shares Outstanding": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Shares Outstanding As Of": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Shares Outstanding Basis": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Shares Outstanding Filed": {
+      "populated": 0,
+      "missing": 25,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Shares Outstanding Retrieved At": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Shares Outstanding Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Short Float": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Short Interest": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Short Interest Change %": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Short Interest Previous Month": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Short Interest Previous Month Date": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Short Ratio": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Size Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Source Quote Price": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Ticker": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Ticker_Universe": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Total Cash": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Total Debt": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Total Debt/Equity": {
+      "populated": 20,
+      "missing": 5,
+      "newly_populated_since_basic_snapshot": 20,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Total Debt/Equity Basis": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Total Debt/Equity Period End": {
+      "populated": 7,
+      "missing": 18,
+      "newly_populated_since_basic_snapshot": 7,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Total Debt/Equity Retrieved At": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Total Debt/Equity Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Total Debt/Equity Source Status": {
+      "populated": 7,
+      "missing": 18,
+      "newly_populated_since_basic_snapshot": 7,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Total Debt/Equity Status": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Trades": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Trades Session": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Trades Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Trades Status": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Universe Source": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "VWAP": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "VWAP Distance %": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "VWAP Session": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "VWAP Source": {
+      "populated": 23,
+      "missing": 2,
+      "newly_populated_since_basic_snapshot": 23,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "VWAP Status": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 25,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Volatility (Month)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Volatility (Week)": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Volume": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Volume vs 5D Average": {
+      "populated": 24,
+      "missing": 1,
+      "newly_populated_since_basic_snapshot": 24,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Yahoo Ticker": {
+      "populated": 25,
+      "missing": 0,
+      "newly_populated_since_basic_snapshot": 0,
+      "accepted_new_fills_in_provider_receipts": null
+    },
+    "Revenue Surprise": {
+      "populated": 22,
+      "missing": 3,
+      "newly_populated_since_basic_snapshot": 22,
+      "accepted_new_fills_in_provider_receipts": null
+    }
+  },
+  "key_gaps": [
+    {
+      "field": "Insider Transactions",
+      "filled": 0,
+      "missing": 25,
+      "rows": 25
+    },
+    {
+      "field": "Institutional Transactions",
+      "filled": 0,
+      "missing": 25,
+      "rows": 25
+    },
+    {
+      "field": "Current Ratio",
+      "filled": 20,
+      "missing": 5,
+      "rows": 25
+    },
+    {
+      "field": "Quick Ratio",
+      "filled": 20,
+      "missing": 5,
+      "rows": 25
+    },
+    {
+      "field": "Total Debt/Equity",
+      "filled": 20,
+      "missing": 5,
+      "rows": 25
+    },
+    {
+      "field": "Daily Digest",
+      "filled": 22,
+      "missing": 3,
+      "rows": 25
+    },
+    {
+      "field": "EPS Growth This Year",
+      "filled": 22,
+      "missing": 3,
+      "rows": 25
+    },
+    {
+      "field": "News Title",
+      "filled": 22,
+      "missing": 3,
+      "rows": 25
+    },
+    {
+      "field": "Revenue Surprise",
+      "filled": 22,
+      "missing": 3,
+      "rows": 25
+    },
+    {
+      "field": "Analyst Recom",
+      "filled": 23,
+      "missing": 2,
+      "rows": 25
+    },
+    {
+      "field": "EPS Surprise",
+      "filled": 23,
+      "missing": 2,
+      "rows": 25
+    },
+    {
+      "field": "LT Debt/Equity",
+      "filled": 23,
+      "missing": 2,
+      "rows": 25
+    },
+    {
+      "field": "Earnings Date",
+      "filled": 24,
+      "missing": 1,
+      "rows": 25
+    },
+    {
+      "field": "Shares Float",
+      "filled": 24,
+      "missing": 1,
+      "rows": 25
+    },
+    {
+      "field": "Short Float",
+      "filled": 24,
+      "missing": 1,
+      "rows": 25
+    },
+    {
+      "field": "Short Interest",
+      "filled": 24,
+      "missing": 1,
+      "rows": 25
+    },
+    {
+      "field": "Short Ratio",
+      "filled": 24,
+      "missing": 1,
+      "rows": 25
+    },
+    {
+      "field": "Insider Ownership",
+      "filled": 25,
+      "missing": 0,
+      "rows": 25
+    },
+    {
+      "field": "Institutional Ownership",
+      "filled": 25,
+      "missing": 0,
+      "rows": 25
+    },
+    {
+      "field": "Market Cap",
+      "filled": 25,
+      "missing": 0,
+      "rows": 25
+    },
+    {
+      "field": "Price",
+      "filled": 25,
+      "missing": 0,
+      "rows": 25
+    },
+    {
+      "field": "Volume",
+      "filled": 25,
+      "missing": 0,
+      "rows": 25
+    }
+  ],
+  "provider_usage": {
+    "known_requests_lower_bound": 387,
+    "total_status": "PARTIAL_TOTAL",
+    "not_reported_or_not_separately_counted": [
+      "TradingView scanner",
+      "SEC filing and XBRL requests"
+    ],
+    "sources": [
+      {
+        "source": "universe discovery",
+        "provider": "Yahoo screener",
+        "requests": 13,
+        "failures": 1,
+        "timeouts": null,
+        "worker_errors": null,
+        "retries": null,
+        "rate_limit_wait_seconds": 0.0,
+        "quota_headers": {},
+        "http_status_counts": {
+          "404": 1,
+          "200": 12
+        },
+        "result_status": null,
+        "skipped_reason": null,
+        "duration_seconds": null
+      },
+      {
+        "source": "bulk history",
+        "provider": "Alpaca historical SIP",
+        "requests": 1,
+        "failures": 0,
+        "timeouts": null,
+        "worker_errors": null,
+        "retries": null,
+        "rate_limit_wait_seconds": 0.0,
+        "quota_headers": {},
+        "http_status_counts": {
+          "200": 1
+        },
+        "result_status": "PARTIAL",
+        "skipped_reason": null,
+        "duration_seconds": 0.904
+      },
+      {
+        "source": "ticker details and history",
+        "provider": "Yahoo",
+        "requests": 56,
+        "failures": 0,
+        "timeouts": null,
+        "worker_errors": null,
+        "retries": null,
+        "rate_limit_wait_seconds": 0.0,
+        "quota_headers": {},
+        "http_status_counts": {
+          "200": 56
+        },
+        "result_status": null,
+        "skipped_reason": null,
+        "duration_seconds": null
+      },
+      {
+        "source": "news search",
+        "provider": "alpaca",
+        "requests": 4,
+        "failures": 0,
+        "timeouts": null,
+        "worker_errors": null,
+        "retries": null,
+        "rate_limit_wait_seconds": 0.0,
+        "quota_headers": {
+          "X-Ratelimit-Limit": "200",
+          "X-Ratelimit-Remaining": "199",
+          "X-Ratelimit-Reset": "1793511163"
+        },
+        "http_status_counts": {
+          "200": 4
+        },
+        "result_status": "observed_pages_only",
+        "skipped_reason": null,
+        "duration_seconds": null
+      },
+      {
+        "source": "news search",
+        "provider": "finnhub",
+        "requests": 21,
+        "failures": 0,
+        "timeouts": null,
+        "worker_errors": null,
+        "retries": null,
+        "rate_limit_wait_seconds": 17.961,
+        "quota_headers": {
+          "X-Ratelimit-Limit": "60",
+          "X-Ratelimit-Remaining": "39",
+          "X-Ratelimit-Reset": "1793511223"
+        },
+        "http_status_counts": {
+          "200": 21
+        },
+        "result_status": "observed_pages_only",
+        "skipped_reason": null,
+        "duration_seconds": null
+      },
+      {
+        "source": "news search",
+        "provider": "gnews",
+        "requests": 4,
+        "failures": 1,
+        "timeouts": null,
+        "worker_errors": null,
+        "retries": null,
+        "rate_limit_wait_seconds": 34.277,
+        "quota_headers": {},
+        "http_status_counts": {
+          "200": 1,
+          "429": 1
+        },
+        "result_status": "provider_stopped",
+        "skipped_reason": "{\"errors\":[\"This request was blocked because you made too many requests on the API in a short period of time.\"]}",
+        "duration_seconds": null
+      },
+      {
+        "source": "news search",
+        "provider": "linkup",
+        "requests": 0,
+        "failures": 0,
+        "timeouts": null,
+        "worker_errors": null,
+        "retries": null,
+        "rate_limit_wait_seconds": 0.0,
+        "quota_headers": {},
+        "http_status_counts": {},
+        "result_status": "credentials_missing",
+        "skipped_reason": "CREDENTIALS_MISSING",
+        "duration_seconds": null
+      },
+      {
+        "source": "news search",
+        "provider": "marketaux",
+        "requests": 3,
+        "failures": 0,
+        "timeouts": null,
+        "worker_errors": null,
+        "retries": null,
+        "rate_limit_wait_seconds": 1.115,
+        "quota_headers": {
+          "x-ratelimit-limit": "30",
+          "x-ratelimit-remaining": "27"
+        },
+        "http_status_counts": {
+          "200": 3
+        },
+        "result_status": "observed_pages_only",
+        "skipped_reason": null,
+        "duration_seconds": null
+      },
+      {
+        "source": "news search",
+        "provider": "newsdata",
+        "requests": 2,
+        "failures": 0,
+        "timeouts": null,
+        "worker_errors": null,
+        "retries": null,
+        "rate_limit_wait_seconds": 29.534,
+        "quota_headers": {
+          "X-RateLimit-Limit": "60",
+          "X-RateLimit-Remaining": "58",
+          "X-RateLimit-Reset": "1793512095",
+          "Retry-After": "870"
+        },
+        "http_status_counts": {
+          "200": 2
+        },
+        "result_status": "observed_pages_only",
+        "skipped_reason": null,
+        "duration_seconds": null
+      },
+      {
+        "source": "news search",
+        "provider": "parallel",
+        "requests": 13,
+        "failures": 0,
+        "timeouts": null,
+        "worker_errors": null,
+        "retries": null,
+        "rate_limit_wait_seconds": 0.0,
+        "quota_headers": {},
+        "http_status_counts": {
+          "200": 13
+        },
+        "result_status": "observed_pages_only",
+        "skipped_reason": null,
+        "duration_seconds": null
+      },
+      {
+        "source": "news search",
+        "provider": "tavily",
+        "requests": 13,
+        "failures": 0,
+        "timeouts": null,
+        "worker_errors": null,
+        "retries": null,
+        "rate_limit_wait_seconds": 0.0,
+        "quota_headers": {},
+        "http_status_counts": {
+          "200": 13
+        },
+        "result_status": "observed_pages_only",
+        "skipped_reason": null,
+        "duration_seconds": null
+      },
+      {
+        "source": "news page retrieval",
+        "provider": "publisher/web pages",
+        "requests": 239,
+        "failures": 59,
+        "timeouts": 1,
+        "worker_errors": 0,
+        "retries": null,
+        "rate_limit_wait_seconds": 0.0,
+        "quota_headers": {},
+        "http_status_counts": {},
+        "result_status": null,
+        "skipped_reason": null,
+        "duration_seconds": null
+      },
+      {
+        "source": "priority financial fields",
+        "provider": "alpha_vantage",
+        "requests": 2,
+        "failures": 0,
+        "timeouts": null,
+        "worker_errors": null,
+        "retries": null,
+        "rate_limit_wait_seconds": 0.0,
+        "quota_headers": {},
+        "http_status_counts": {
+          "200": 2
+        },
+        "result_status": null,
+        "skipped_reason": null,
+        "duration_seconds": null
+      },
+      {
+        "source": "priority financial fields",
+        "provider": "finnhub",
+        "requests": 13,
+        "failures": 0,
+        "timeouts": null,
+        "worker_errors": null,
+        "retries": null,
+        "rate_limit_wait_seconds": 0.0,
+        "quota_headers": {},
+        "http_status_counts": {
+          "200": 13
+        },
+        "result_status": null,
+        "skipped_reason": null,
+        "duration_seconds": null
+      },
+      {
+        "source": "priority financial fields",
+        "provider": "fmp",
+        "requests": 0,
+        "failures": 0,
+        "timeouts": null,
+        "worker_errors": null,
+        "retries": null,
+        "rate_limit_wait_seconds": 0.0,
+        "quota_headers": {},
+        "http_status_counts": {},
+        "result_status": "NOT_CONFIGURED",
+        "skipped_reason": "SOURCE_NOT_CONFIGURED",
+        "duration_seconds": null
+      },
+      {
+        "source": "missing-field backup",
+        "provider": "Finviz",
+        "requests": 1,
+        "failures": 0,
+        "timeouts": null,
+        "worker_errors": null,
+        "retries": 0,
+        "rate_limit_wait_seconds": 0.0,
+        "quota_headers": {},
+        "http_status_counts": {},
+        "result_status": "COMPLETE",
+        "skipped_reason": null,
+        "duration_seconds": 1.023
+      },
+      {
+        "source": "daily digest",
+        "provider": "Gemini",
+        "requests": 2,
+        "failures": null,
+        "retries": null,
+        "rate_limit_wait_seconds": null,
+        "quota_headers": {},
+        "http_status_counts": {},
+        "result_status": "attempts recorded; per-request HTTP outcomes are in digest statuses"
+      },
+      {
+        "source": "source route receipt",
+        "provider": "TradingView scanner",
+        "requests": null,
+        "failures": null,
+        "retries": null,
+        "timeouts": null,
+        "worker_errors": null,
+        "rate_limit_wait_seconds": null,
+        "quota_headers": {},
+        "http_status_counts": {},
+        "result_status": "NOT_REPORTED",
+        "skipped_reason": "NO_PER_RUN_RECEIPT"
+      },
+      {
+        "source": "source route receipt",
+        "provider": "SEC filing and XBRL requests",
+        "requests": null,
+        "failures": null,
+        "retries": null,
+        "timeouts": null,
+        "worker_errors": null,
+        "rate_limit_wait_seconds": null,
+        "quota_headers": {},
+        "http_status_counts": {},
+        "result_status": "NOT_REPORTED",
+        "skipped_reason": "NO_PER_RUN_RECEIPT"
+      }
+    ],
+    "counting_note": "Each saved stage/provider receipt is counted once. The total is a lower bound when any route lacks a per-run receipt."
+  },
+  "cache_usage": {
+    "status": "ROW_STATUS_INDICATORS_ONLY",
+    "fields": {
+      "Financial Detail Cache Status": {
+        "statuses": {
+          "MISS": 23
+        },
+        "rows_marked_cached_or_reused": 0
+      },
+      "Fundamental Cache Status": {
+        "statuses": {
+          "Cached": 24
+        },
+        "rows_marked_cached_or_reused": 24
+      }
+    },
+    "note": "Counts use saved field status labels; they do not count every internal cache lookup."
+  },
+  "slowest_stages": [
+    {
+      "stage": "verified_news",
+      "seconds": 322.533,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "financial_fields",
+      "seconds": 62.298,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "intraday_performance",
+      "seconds": 50.992,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "extras",
+      "seconds": 47.314,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "prices",
+      "seconds": 31.547,
+      "status": "COMPLETED"
+    }
+  ],
+  "collector_stages": [
+    {
+      "stage": "prices",
+      "started_utc": "2026-11-01T05:32:07.022104+00:00",
+      "stage_budget_seconds": 1200,
+      "ended_utc": "2026-11-01T05:32:38.568905+00:00",
+      "duration_seconds": 31.547,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "fundamentals",
+      "started_utc": "2026-11-01T05:32:38.568893+00:00",
+      "stage_budget_seconds": 480,
+      "ended_utc": "2026-11-01T05:32:38.745094+00:00",
+      "duration_seconds": 0.176,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "bulk_filters_and_cached_fallbacks",
+      "started_utc": "2026-11-01T05:32:38.745081+00:00",
+      "stage_budget_seconds": 240,
+      "ended_utc": "2026-11-01T05:32:39.403769+00:00",
+      "duration_seconds": 0.659,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "verified_news",
+      "started_utc": "2026-11-01T05:32:39.403758+00:00",
+      "stage_budget_seconds": 5460,
+      "ended_utc": "2026-11-01T05:38:01.937237+00:00",
+      "duration_seconds": 322.533,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "insiders",
+      "started_utc": "2026-11-01T05:38:01.937229+00:00",
+      "stage_budget_seconds": 240,
+      "ended_utc": "2026-11-01T05:38:03.184320+00:00",
+      "duration_seconds": 1.247,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "advanced_fields",
+      "started_utc": "2026-11-01T05:38:03.184312+00:00",
+      "stage_budget_seconds": 360,
+      "ended_utc": "2026-11-01T05:38:03.610495+00:00",
+      "duration_seconds": 0.426,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "intraday_performance",
+      "started_utc": "2026-11-01T05:38:03.610488+00:00",
+      "stage_budget_seconds": 1800,
+      "ended_utc": "2026-11-01T05:38:54.602909+00:00",
+      "duration_seconds": 50.992,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "financial_fields",
+      "started_utc": "2026-11-01T05:38:54.602900+00:00",
+      "stage_budget_seconds": 660,
+      "ended_utc": "2026-11-01T05:39:56.901249+00:00",
+      "duration_seconds": 62.298,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "final_fields_and_exports",
+      "started_utc": "2026-11-01T05:39:56.901240+00:00",
+      "stage_budget_seconds": 180,
+      "ended_utc": "2026-11-01T05:39:57.286253+00:00",
+      "duration_seconds": 0.385,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "export",
+      "started_utc": "2026-11-01T05:39:57.286244+00:00",
+      "stage_budget_seconds": 120,
+      "ended_utc": "2026-11-01T05:39:57.973058+00:00",
+      "duration_seconds": 0.687,
+      "status": "COMPLETED"
+    }
+  ],
+  "top_level_phases": [
+    {
+      "stage": "discovery",
+      "duration_seconds": 13.639,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "bulk_prices",
+      "duration_seconds": 0.907,
+      "status": "PARTIAL"
+    },
+    {
+      "stage": "collector",
+      "duration_seconds": 472.178,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "finviz_final_selected_rows",
+      "duration_seconds": 1.024,
+      "status": "COMPLETE"
+    },
+    {
+      "stage": "extras",
+      "duration_seconds": 47.314,
+      "status": "COMPLETED"
+    }
+  ],
+  "provider_timings": "RECORDED",
+  "slowest_providers": [
+    {
+      "provider": "Finviz",
+      "source": "missing-field backup",
+      "seconds": 1.023
+    },
+    {
+      "provider": "Alpaca historical SIP",
+      "source": "bulk history",
+      "seconds": 0.904
+    }
+  ],
+  "interpretation": {
+    "newly_populated_since_basic_snapshot": "Can include a saved cache value; it is not proof of a new API response.",
+    "accepted_new_fills_in_provider_receipts": "Counted only when a saved provider receipt names the ticker, field and accepted value. Missing means not reported, not zero.",
+    "source_dates": "This report does not change source dates. Missing source dates remain unknown."
+  }
+}
