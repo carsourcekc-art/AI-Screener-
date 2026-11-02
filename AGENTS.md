@@ -52,3 +52,31 @@ feature_delivery at handoff for actual weekly counts and report artifacts.
 Retain useful incomplete rows and optional failure reasons. Do not recollect
 stocks to repair later phases. Keep user messages short and plain. Avoid
 hyphens and dashes in new user facing prose.
+
+## Launch continuity and recovery
+
+Missing direct workflow dispatch tools do not mean GitHub launches are unavailable.
+Discover GitHub tools by exact name and read their schema. Use Car Source.
+The supported connector route is create_file on the working branch, adding only
+outputs/research/source_requests/REQUEST_ID.json in its own commit.
+The existing .github/workflows/source-screener-request.yml push launcher dispatches
+research-screener.yml. Keep documentation and code edits in separate commits.
+
+Before creating a request, check current state and active workflow runs. Preserve
+the user's existing explicit authorization across turns and compaction.
+Request schema: enabled=true, action=collect, authorization=new_collection,
+unique request_id, target in25/50/100/200/500; optional gpt_research=false,
+gemini_digest=true, gemini_request_budget1..32, fresh_sources boolean.
+Fresh sources must preserve quota ledgers.
+
+After the create_file response, retain the returned commit SHA and request path.
+GitHub Actions may take time to appear. Absence on the first check is not failure.
+Use bounded launch confirmation checks with time to register, up to five minutes;
+check the matching request result and Actions display title before any retry.
+Read outputs/research/source_requests/results/REQUEST_ID.json for source_run_id
+and source_run_url. DISPATCH_UNCONFIRMED requires recovery lookup of the same
+request, never a second request or blind dispatch.
+Provide the actual child collection URL and stop monitoring after confirmation.
+If truly blocked, report the observed tool error and saved request status.
+Do not claim controls are unavailable merely because a direct dispatch tool
+is missing. This procedure is durable handoff context for future conversations.
