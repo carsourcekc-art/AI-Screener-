@@ -1,0 +1,190 @@
+{
+  "source": "Alpaca historical SIP",
+  "feed": "sip",
+  "session": "2026-10-30",
+  "requested_symbols": 25,
+  "requests": 1,
+  "http_statuses": [
+    200
+  ],
+  "accepted": [
+    {
+      "ticker": "ABG",
+      "bars": 277,
+      "latest_close": 198.03,
+      "yahoo_close": 198.03,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "ACRS",
+      "bars": 277,
+      "latest_close": 3.97,
+      "yahoo_close": 3.97,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "AMC",
+      "bars": 277,
+      "latest_close": 3.06,
+      "yahoo_close": 3.06,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "BOW",
+      "bars": 277,
+      "latest_close": 34.03,
+      "yahoo_close": 34.03,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "BUSE",
+      "bars": 277,
+      "latest_close": 28.81,
+      "yahoo_close": 28.81,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "CMP",
+      "bars": 277,
+      "latest_close": 23.31,
+      "yahoo_close": 23.31,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "FTRE",
+      "bars": 277,
+      "latest_close": 21.29,
+      "yahoo_close": 21.29,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "HLF",
+      "bars": 277,
+      "latest_close": 13.05,
+      "yahoo_close": 13.05,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "HTB",
+      "bars": 277,
+      "latest_close": 46.33,
+      "yahoo_close": 46.33,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "JAKK",
+      "bars": 277,
+      "latest_close": 31.39,
+      "yahoo_close": 31.39,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "LGN",
+      "bars": 277,
+      "latest_close": 38.83,
+      "yahoo_close": 38.83,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "LOB",
+      "bars": 277,
+      "latest_close": 34.47,
+      "yahoo_close": 34.47,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "LUNR",
+      "bars": 277,
+      "latest_close": 10.67,
+      "yahoo_close": 10.67,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "MCHB",
+      "bars": 277,
+      "latest_close": 14.64,
+      "yahoo_close": 14.64,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "PAGP",
+      "bars": 277,
+      "latest_close": 28.39,
+      "yahoo_close": 28.39,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "QMCO",
+      "bars": 277,
+      "latest_close": 18.27,
+      "yahoo_close": 18.27,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "SB",
+      "bars": 277,
+      "latest_close": 8.01,
+      "yahoo_close": 8.01,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "SHLS",
+      "bars": 277,
+      "latest_close": 7.2,
+      "yahoo_close": 7.2,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "SITC",
+      "bars": 277,
+      "latest_close": 3.73,
+      "yahoo_close": 3.73,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "TREX",
+      "bars": 277,
+      "latest_close": 51.14,
+      "yahoo_close": 51.14,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "UCTT",
+      "bars": 277,
+      "latest_close": 49.71,
+      "yahoo_close": 49.71,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "UGP",
+      "bars": 277,
+      "latest_close": 5.81,
+      "yahoo_close": 5.81,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "ULCC",
+      "bars": 277,
+      "latest_close": 6.45,
+      "yahoo_close": 6.45,
+      "close_difference_pct": 0.0
+    },
+    {
+      "ticker": "ZTR",
+      "bars": 277,
+      "latest_close": 6.61,
+      "yahoo_close": 6.61,
+      "close_difference_pct": 0.0
+    }
+  ],
+  "rejected": {
+    "CTY": "INSUFFICIENT_OR_STALE_HISTORY"
+  },
+  "errors": [],
+  "status": "PARTIAL",
+  "comparison": "Latest close within 0.5% of fresh Yahoo source quote; volume within 15% when both provided",
+  "collected_utc": "2026-11-02T03:56:47.907679+00:00",
+  "accepted_symbols": 24,
+  "runtime_seconds": 1.031,
+  "rechecked_after_collection": true
+}

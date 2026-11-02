@@ -1,0 +1,418 @@
+{
+  "started_at": "2026-11-02T04:07:16.914332+00:00",
+  "configured": {
+    "finnhub": true,
+    "fmp": false,
+    "alpha_vantage": true
+  },
+  "requests": [
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "ABG",
+      "observed_at": "2026-11-02T04:07:16.937025+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "59",
+        "X-Ratelimit-Reset": "1793592497"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "ABG",
+      "observed_at": "2026-11-02T04:07:18.189157+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "58",
+        "X-Ratelimit-Reset": "1793592497"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "BUSE",
+      "observed_at": "2026-11-02T04:07:19.437140+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "57",
+        "X-Ratelimit-Reset": "1793592497"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "BUSE",
+      "observed_at": "2026-11-02T04:07:20.689152+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "56",
+        "X-Ratelimit-Reset": "1793592497"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "HTB",
+      "observed_at": "2026-11-02T04:07:21.936807+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "55",
+        "X-Ratelimit-Reset": "1793592497"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "HTB",
+      "observed_at": "2026-11-02T04:07:23.187195+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "54",
+        "X-Ratelimit-Reset": "1793592497"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "LOB",
+      "observed_at": "2026-11-02T04:07:24.437235+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "53",
+        "X-Ratelimit-Reset": "1793592497"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "LOB",
+      "observed_at": "2026-11-02T04:07:25.686869+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "52",
+        "X-Ratelimit-Reset": "1793592497"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "MCHB",
+      "observed_at": "2026-11-02T04:07:26.937004+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "51",
+        "X-Ratelimit-Reset": "1793592497"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "MCHB",
+      "observed_at": "2026-11-02T04:07:28.186820+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "50",
+        "X-Ratelimit-Reset": "1793592497"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/recommendation",
+      "ticker": "SITC",
+      "observed_at": "2026-11-02T04:07:29.437015+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "59",
+        "X-Ratelimit-Reset": "1793592509"
+      },
+      "status": "OK",
+      "records": 4
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "ZTR",
+      "observed_at": "2026-11-02T04:07:30.686996+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "49",
+        "X-Ratelimit-Reset": "1793592497"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/recommendation",
+      "ticker": "ZTR",
+      "observed_at": "2026-11-02T04:07:31.937720+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "58",
+        "X-Ratelimit-Reset": "1793592509"
+      },
+      "status": "OK",
+      "records": 4
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/calendar/earnings",
+      "ticker": "ZTR",
+      "observed_at": "2026-11-02T04:07:33.189439+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "57",
+        "X-Ratelimit-Reset": "1793592509"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "ZTR",
+      "observed_at": "2026-11-02T04:07:33.554556+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "UGP",
+      "observed_at": "2026-11-02T04:07:34.437256+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "48",
+        "X-Ratelimit-Reset": "1793592497"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "UGP",
+      "observed_at": "2026-11-02T04:07:46.668330+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    }
+  ],
+  "fills": [
+    {
+      "ticker": "ABG",
+      "field": "Current Ratio",
+      "value": 0.9099,
+      "provider": "Finnhub",
+      "source_field": "currentRatioQuarterly",
+      "period": null,
+      "published_date": null,
+      "definition": "provider latest quarterly ratio",
+      "observed_at": "2026-11-02T04:07:18.904505+00:00"
+    },
+    {
+      "ticker": "SITC",
+      "field": "Analyst Recom",
+      "value": 3.8333333333333335,
+      "provider": "Finnhub",
+      "source_field": "recommendation counts",
+      "period": "2026-10-01",
+      "published_date": null,
+      "definition": "count weighted consensus: strongBuy1 buy2 hold3 sell4 strongSell5; provider analyst universe",
+      "observed_at": "2026-11-02T04:07:29.797442+00:00"
+    },
+    {
+      "ticker": "UGP",
+      "field": "EPS Surprise",
+      "value": 3.703704,
+      "provider": "Alpha Vantage",
+      "source_field": "EARNINGS.surprisePercentage",
+      "period": "2026-06-30",
+      "published_date": "2026-08-12",
+      "definition": "(reported EPS - consensus EPS) / absolute consensus EPS \u00d7 100; matching reported and estimate values",
+      "observed_at": "2026-11-02T04:07:47.042763+00:00"
+    }
+  ],
+  "pending": [],
+  "candidates": [],
+  "rejected_candidates": [
+    {
+      "ticker": "SITC",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2026-11-01",
+      "reason": "invalid or future rating period"
+    },
+    {
+      "ticker": "SITC",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2026-08-01",
+      "reason": "rating older than 62 days"
+    },
+    {
+      "ticker": "ZTR",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2021-12-01",
+      "reason": "rating older than 62 days"
+    },
+    {
+      "ticker": "ZTR",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2021-11-01",
+      "reason": "rating older than 62 days"
+    },
+    {
+      "ticker": "ZTR",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2021-10-01",
+      "reason": "rating older than 62 days"
+    },
+    {
+      "ticker": "ZTR",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2021-09-01",
+      "reason": "rating older than 62 days"
+    },
+    {
+      "ticker": "UGP",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2015-03-31",
+      "reported_date": "2015-05-06",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "UGP",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2013-03-31",
+      "reported_date": "2013-05-16",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "UGP",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2012-12-31",
+      "reported_date": "2013-02-21",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "UGP",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2012-03-31",
+      "reported_date": "2012-05-03",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "UGP",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2011-12-31",
+      "reported_date": "2012-02-16",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "UGP",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2009-09-30",
+      "reported_date": "2009-11-12",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "UGP",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2009-06-30",
+      "reported_date": "2009-08-13",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "UGP",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2009-03-31",
+      "reported_date": "2009-05-14",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    }
+  ],
+  "disabled_routes": {
+    "Finnhub stock/earnings": "Disabled: saved receipt has 8 HTTP 200 responses and 0 records. It cannot fill EPS Surprise and would waste one request per ticker. Use the saved-success Alpha Vantage EARNINGS route, which has reportedDate and 5 observed fills."
+  },
+  "unsupported": {
+    "Revenue Surprise %": "No saved receipt proves a free endpoint returning actual and consensus revenue for the same fiscal period, currency and units; EPS surprise and revenue growth are not substitutes.",
+    "Insider Transactions": "The preserved successful-route evidence does not establish entitlement and semantics for a transactions endpoint.",
+    "Institutional Transactions": "Holdings/ownership data is not transaction flow; no proven free transaction endpoint/receipt is available."
+  },
+  "finviz": {
+    "attempted": 0,
+    "filled": [],
+    "errors": [],
+    "status": "DEFERRED_TO_FINAL_RETAINED_ROWS"
+  },
+  "unsupported_fields": {
+    "Revenue Surprise %": "No saved receipt proves a free endpoint returning actual and consensus revenue for the same fiscal period, currency and units; EPS surprise and revenue growth are not substitutes."
+  },
+  "ended_at": "2026-11-02T04:07:47.050900+00:00",
+  "filled_fields": 3
+}

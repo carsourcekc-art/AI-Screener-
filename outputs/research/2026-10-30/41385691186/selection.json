@@ -1,0 +1,92 @@
+{
+  "source_rows": 2623,
+  "selected_rows": 25,
+  "target": 25,
+  "method": "Stable SHA-256 ticker sample, independent of current winners/losers",
+  "settings": {
+    "timezone": "America/New_York",
+    "universe": {
+      "exchanges": [
+        "NASDAQ",
+        "NYSE"
+      ],
+      "country": "USA",
+      "min_market_cap": 100000000,
+      "max_market_cap": 10000000000,
+      "min_price": 2,
+      "min_average_volume": 100000,
+      "min_float": null,
+      "max_float": null,
+      "min_relative_volume": null,
+      "min_week_performance_pct": null,
+      "min_month_performance_pct": null,
+      "allow_missing_float": true
+    },
+    "collection": {
+      "schema_version": 1,
+      "request_policy": {
+        "research_detail_limit": 0,
+        "yahoo_max_inflight": 2,
+        "yahoo_spacing_seconds": 1,
+        "yahoo_cooldown_seconds": 60,
+        "yahoo_optional_request_limit": 1000
+      },
+      "exchanges": [
+        "NASDAQ",
+        "NYSE"
+      ],
+      "expanded_daily": {
+        "exchanges": [
+          "NASDAQ",
+          "NYSE"
+        ],
+        "country": "USA",
+        "min_market_cap": 25000000,
+        "max_market_cap": 25000000000,
+        "min_price": 2,
+        "min_average_volume": 100000,
+        "min_float": null,
+        "max_float": null,
+        "min_relative_volume": null,
+        "min_week_performance_pct": null,
+        "min_month_performance_pct": null,
+        "allow_missing_float": true
+      },
+      "discovery_provider": "yahoo"
+    },
+    "active_primary_strategies": [
+      "V3R18-0213",
+      "V3R17-0313",
+      "V3R8-1073",
+      "MECHANICAL_BULL_V6_BUY"
+    ],
+    "tracked_mechanical_bull_tiers": [
+      "BUY",
+      "HOLD",
+      "MICRO_TOP5",
+      "COMBINED_TOP5"
+    ],
+    "evening_entry_method": "NEXT_SESSION_OPEN",
+    "morning_entry_method": "SNAPSHOT_PRICE",
+    "benchmark": "QQQ",
+    "morning_target_time_et": "09:55",
+    "evening_target_time_et": "17:30",
+    "research_runtime": {
+      "collector_seconds": 7200,
+      "extras_seconds": 900,
+      "news_seconds": 5400,
+      "news_request_limit": 3000,
+      "news_min_interval_seconds": 0.35,
+      "newsdata_request_cap": 200,
+      "alpaca_news_request_cap": 180,
+      "web_max_tickers": 5,
+      "web_model": "gpt-6-luna",
+      "web_reasoning": "low",
+      "gpt_research_enabled": true,
+      "gemini_enabled": true,
+      "gemini_request_budget": 16,
+      "financial_seconds": 600
+    }
+  },
+  "note": "All basic source rows are preserved; the sample limits new per-ticker work, not saved data."
+}
