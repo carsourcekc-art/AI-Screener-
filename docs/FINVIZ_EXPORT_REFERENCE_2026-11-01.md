@@ -1,5 +1,13 @@
 # Finviz-compatible export reference — 2026-11-01
 
+Current range decision: Mike confirmed five year high and low replace the
+reference lifetime columns. The primary still has 72 fields. Its two range
+columns show percentage distance from the five year extremes, and details
+retain actual prices and source context. The original reference helper
+remains available for historical formatting only. This overrides the earlier
+lifetime output discussion below.
+
+
 This contract is based on the supplied `1030smuni.csv` attachment. Its schema
 fixture is [finviz_compatible_schema.json](reference/finviz_compatible_schema.json):
 72 columns, 710 rows, with the exact source header order and source-file SHA-256.

@@ -6,7 +6,7 @@
   "rows": 25,
   "columns": 72,
   "sha256": {
-    "finviz.csv": "856b9819bd6efe31dae9252214537504d8543d350374bf9969fd374e03dc0762",
+    "finviz.csv": "f060d3d23afce5627f153d75847372ab2bca93ddad9a8429a178cc844dd794ab",
     "screener_details.csv": "08af3d5b5fb54a7635b3915c333ed6eaece36be133179339a35b4cf5949d180a"
   },
   "details_units": "Original source units and full precision",
@@ -60,8 +60,8 @@
     "50-Day Low": 24,
     "52-Week High": 24,
     "52-Week Low": 24,
-    "All-Time High": 0,
-    "All-Time Low": 0,
+    "5-Year High": 24,
+    "5-Year Low": 24,
     "Relative Strength Index (14)": 24,
     "Earnings Date": 24,
     "Change from Open": 24,
@@ -86,7 +86,7 @@
   },
   "limits": [
     "Formatting does not certify Finviz provider values or formulas",
-    "Lifetime distances require explicit lifetime source coverage",
+    "Primary range fields use five year distances; source prices remain in details",
     "Date-only evidence remains date-only; no time is invented"
   ]
 }

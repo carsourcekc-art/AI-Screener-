@@ -2002,6 +2002,12 @@
       "saved_preview_rows": 25,
       "saved_preview_primary_columns": 72,
       "saved_preview_details_columns": 429
+    },
+    "range_horizon": "5 years, confirmed by Mike; main fields are percentage distances, full range prices retained in details",
+    "five_year_correction": {
+      "tests_passed": 51,
+      "preview_range_rows": 24,
+      "live_run_started": false
     }
   },
   "latest_output_kind": "source_csv",
@@ -2017,7 +2023,7 @@
   },
   "pending_live_validation": {
     "status": "WAITING_FOR_EXPLICIT_USER_START",
-    "purpose": "Validate source news title filtering, Finviz transaction coverage, display delivery and shared quota changes in one explicitly started fresh collection",
+    "purpose": "Validate source news title filtering, Finviz transaction coverage, five year display delivery and shared quota changes in one explicitly started fresh collection",
     "authorization": false,
     "run_id": null,
     "run_url": null,

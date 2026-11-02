@@ -4,7 +4,9 @@ Read `docs/FINVIZ_API_DELIVERY_2026-11-01.md` for the current implementation.
 New source and reviewed outputs deliver `finviz.csv` as the primary 72 column
 view and `screener_details.csv` with every original source field and precision.
 Keep legacy screener.csv/extended.csv contracts and old run files intact.
-Only explicit lifetime percentage distances may fill the all-time columns.
+Mike confirmed the primary range fields are 5-Year High and 5-Year Low.
+Display percentage distance from those extremes; keep actual range prices
+in details. Do not restore lifetime columns when matching a reference file.
 Direct Finviz reported insider/institutional change percentages can fill the
 display fields with their guarded Finviz source metadata and unknown period;
 this does not authorize relabeling Form 4 or holder sample estimates. Full

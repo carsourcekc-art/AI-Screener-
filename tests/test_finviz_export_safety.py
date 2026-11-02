@@ -42,9 +42,25 @@ def test_unknown_or_negated_lifetime_basis_is_never_treated_as_all_time():
                            "All-Time High/Low Period": "lifetime",
                            "From All-Time High %": -50, "From All-Time Low %": 1900}])
     primary = finviz_frame(frame)
-    assert primary["All-Time High"].tolist() == ["", "", "", "-50.00%"]
-    assert primary["All-Time Low"].tolist() == ["", "", "", "1900.00%"]
+    assert "All-Time High" not in primary and "All-Time Low" not in primary
+    assert primary["5-Year High"].tolist() == ["", "", "", ""]
+    assert primary["5-Year Low"].tolist() == ["", "", "", ""]
     pd.testing.assert_frame_equal(details_frame(frame), frame)
+
+
+def test_primary_five_year_distances_preserve_raw_price_levels():
+    raw = pd.DataFrame([
+        {"Ticker": "EXPLICIT", "Price": 80, "5-Year High": 100, "5-Year Low": 20,
+         "From 5-Year High %": -20, "From 5-Year Low %": 300},
+        {"Ticker": "DERIVED", "Price": 80, "5-Year High": 100, "5-Year Low": 20},
+        {"Ticker": "MISSING", "Price": 80, "All-Time High": 160,
+         "From All-Time High %": -50, "All-Time High/Low Period": "lifetime"},
+    ])
+    primary = finviz_frame(raw)
+    assert len(primary.columns) == 72
+    assert primary["5-Year High"].tolist() == ["-20.00%", "-20.00%", ""]
+    assert primary["5-Year Low"].tolist() == ["300.00%", "300.00%", ""]
+    pd.testing.assert_frame_equal(details_frame(raw), raw)
 
 
 def test_counts_are_nonnegative_integers_and_original_invalid_values_remain_in_details():

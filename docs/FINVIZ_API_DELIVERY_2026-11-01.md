@@ -1,5 +1,13 @@
 # Finviz format, API usage and launch handoff
 
+Current range decision: Mike confirmed five year high and low replace the
+reference lifetime columns. The primary still has 72 fields. Its two range
+columns show percentage distance from the five year extremes, and details
+retain actual prices and source context. The original reference helper
+remains available for historical formatting only. This overrides the earlier
+lifetime output discussion below.
+
+
 The working branch remains `planning/api-improvements-20261029-oul8h6`.
 This batch changes code and saved data presentation. It starts no collection,
 provider request, workflow, schedule or new model comparison.

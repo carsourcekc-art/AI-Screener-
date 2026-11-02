@@ -360,8 +360,26 @@ def _atomic_replace_csv(path: Path, frame: pd.DataFrame) -> None:
 
 
 def finviz_frame(frame: pd.DataFrame, *, input_format: str = "raw") -> pd.DataFrame:
-    """Exact 72-column display view; raw base units or explicit legacy units."""
-    return finviz_compatible_exports(frame, input_format=input_format)[0]
+    """Reference display with Mike's five-year range replacement."""
+    primary = finviz_compatible_exports(frame, input_format=input_format)[0]
+    primary = primary.rename(columns={"All-Time High": "5-Year High",
+                                      "All-Time Low": "5-Year Low"})
+    for side in ("High", "Low"):
+        field = f"5-Year {side}"
+        distances = _source_values(frame, f"From {field} %").map(_number)
+        # Explicit range inputs are price levels. Fill a missing distance from
+        # the same row's price, never from a lifetime range or a percent string.
+        levels = _source_values(frame, field).map(
+            lambda value: None if isinstance(value, str) and value.strip().endswith("%")
+            else _number(value))
+        prices = _source_values(frame, "Price").map(_number)
+        values = []
+        for distance, level, price in zip(distances, levels, prices):
+            if pd.isna(distance) and pd.notna(level) and level > 0 and pd.notna(price) and price > 0:
+                distance = 100 * (price / level - 1)
+            values.append(f"{distance:.2f}%" if pd.notna(distance) and math.isfinite(distance) else "")
+        primary[field] = values
+    return primary
 
 
 def details_frame(frame: pd.DataFrame) -> pd.DataFrame:
@@ -407,7 +425,7 @@ def write_finviz_exports(directory, frame: pd.DataFrame, *, immutable: bool = Tr
         "coverage": {field: int(primary[field].astype(str).str.strip().ne("").sum())
                      for field in primary},
         "limits": ["Formatting does not certify Finviz provider values or formulas",
-                   "Lifetime distances require explicit lifetime source coverage",
+                   "Primary range fields use five year distances; source prices remain in details",
                    "Date-only evidence remains date-only; no time is invented"],
     })
     return primary_path, details_path
