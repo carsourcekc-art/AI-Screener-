@@ -1,0 +1,79 @@
+{
+  "providers": {
+    "TradingView scanner": {
+      "requests": 1,
+      "http_statuses": [
+        200
+      ],
+      "failures": 0,
+      "duration_seconds": 0.127
+    },
+    "Alpaca field adapter": {
+      "requests": 6,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "failures": 0,
+      "duration_seconds": 3.235
+    }
+  },
+  "requests": [
+    {
+      "provider": "TradingView scanner",
+      "source": "tradingview_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.127
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_0_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 1.572
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_60_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.402
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_0_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.301
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_25_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.252
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_50_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.227
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_75_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.481
+    }
+  ],
+  "capture_id": "20261102T094742921954Z",
+  "source_date": null,
+  "source_date_note": "Retrieval time is not a historical source date."
+}

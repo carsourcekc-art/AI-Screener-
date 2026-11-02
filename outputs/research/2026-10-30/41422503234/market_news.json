@@ -1,0 +1,2878 @@
+{
+  "session": "2026-10-30",
+  "cutoff": "2026-10-30T23:59:59-04:00",
+  "status": "PARTIAL",
+  "coverage": "Bounded sampled news; current endpoints/feeds do not guarantee full 7 and 28 calendar day history, all sectors, industries or major events.",
+  "method": "deterministic source headline/summary selection; no model digest",
+  "requests_limit": 3,
+  "max_records_per_source": 200,
+  "provider_requests": 1,
+  "public_feed_requests": 0,
+  "sources": [
+    {
+      "file": "rolling_news_v1.json",
+      "status": "REUSED",
+      "records": 11
+    }
+  ],
+  "collected_utc": "2026-11-02T10:24:05.032828+00:00",
+  "provider_receipt": {
+    "finnhub": {
+      "status": "observed_pages_only",
+      "requests": 1,
+      "raw_records": 0,
+      "eligible_records": 0,
+      "http_statuses": [
+        200
+      ],
+      "rate_limit_wait_seconds": 0.0,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "59",
+        "X-Ratelimit-Reset": "1793615105"
+      }
+    }
+  },
+  "stories": [
+    {
+      "title": "NPK International Q3 Earnings Call Highlights",
+      "url": "https://finnhub.io/api/news?id=255dd4ae0abfa065e1242867f46f05bbaf515858aff785d29b161eac9ac0c6dc",
+      "published_at": "2026-10-31T01:14:06+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "NPK International (NYSE:NPKI) reported third-quarter revenue growth and higher adjusted EBITDA, though exceptionally dry weather in Texas delayed rental-mat deployments and prompted the company to lower its full-year outlook. Revenue for the third quarter totaled $76 million, up 11% from a year ear",
+      "symbols": [
+        "NPKI"
+      ],
+      "sector": "Industrials",
+      "industry": "Building Products & Equipment"
+    },
+    {
+      "title": "NPK International Inc. 2026 Q3 - Results - Earnings Call Presentation",
+      "url": "https://finnhub.io/api/news?id=6bd93be220ee1944734b5c7c128ba35f985961c207c6177abe5dd91cadfa6b2e",
+      "published_at": "2026-10-31T00:03:16+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "2026-10-31. The following slide deck was published by NPK International Inc.",
+      "symbols": [
+        "NPKI"
+      ],
+      "sector": "Industrials",
+      "industry": "Building Products & Equipment"
+    },
+    {
+      "title": "Jim Cramer says it's time to look beyond tech. Here are 4 consumer stocks he likes",
+      "url": "https://www.cnbc.com/2026/10/30/jim-cramer-consumer-staples-stocks.html",
+      "published_at": "2026-10-30T22:52:04+00:00",
+      "publication_precision": "timestamp",
+      "source": "CNBC",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Cramer said investors looking to diversify beyond the struggling AI trade should consider consumer staples.",
+      "symbols": [],
+      "sector": "",
+      "industry": ""
+    },
+    {
+      "title": "ArcBest Declares Quarterly Cash Dividend of $0.12 Per Share",
+      "url": "https://www.barchart.com/press-releases/8562551/arcbest-declares-a-0-12-share-quarterly-dividend",
+      "published_at": "2026-10-30T22:02:21+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "ArcBest Corporation has declared a quarterly cash dividend of $0.12 per share, payable on November 27, 2026, to shareholders of record as of November 13, 2026.",
+      "symbols": [
+        "ARCB"
+      ],
+      "sector": "Industrials",
+      "industry": "Trucking"
+    },
+    {
+      "title": "Mammoth Energy Services, Inc. Q3 2026 Earnings Call Summary",
+      "url": "https://finnhub.io/api/news?id=da479ff6c0c1e315949936f300dda890544dd7ef90027be6adce27a76a3ba29e",
+      "published_at": "2026-10-30T21:15:32+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Moby summary of Mammoth Energy Services, Inc.'s Q3 2026 earnings call",
+      "symbols": [
+        "TUSK"
+      ],
+      "sector": "Industrials",
+      "industry": "Conglomerates"
+    },
+    {
+      "title": "Mammoth Energy (TUSK) Q3 2026 Earnings Call Transcript",
+      "url": "https://finnhub.io/api/news?id=c6966f9ea6f1ad7974bbe2b1f846316702c0c21bc9d52d1f3d97cc74327dbd97",
+      "published_at": "2026-10-30T20:58:48+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Aviation leasing drove profitability ahead of schedule with margins expanding to 27.2%.",
+      "symbols": [
+        "TUSK"
+      ],
+      "sector": "Industrials",
+      "industry": "Conglomerates"
+    },
+    {
+      "title": "ArcBest Declares a $0.12/Share Quarterly Dividend",
+      "url": "https://finnhub.io/api/news?id=74b7fd393cdd61fd7f962c944c775a49c912c31411bc2ce78742da3c632a3c70",
+      "published_at": "2026-10-30T20:36:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "FORT SMITH, Ark., October 30, 2026--The Board of Directors of ArcBest\u00ae (Nasdaq: ARCB) has declared a quarterly cash dividend of twelve cents ($0.12) per share to holders of record of its Common Stock, $0.01 par value, on November 13, 2026, payable on November 27, 2026.",
+      "symbols": [
+        "ARCB"
+      ],
+      "sector": "Industrials",
+      "industry": "Trucking"
+    },
+    {
+      "title": "CubeSmart (CUBE) Q3 2026 Earnings Call Transcript",
+      "url": "https://finnhub.io/api/news?id=cdf4c9bb5b7680d3d1febefb3e289cbebf1b0374b6c41ea0a93f1c808b1e88bb",
+      "published_at": "2026-10-30T19:46:02+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Move-in rates returned to positive growth as occupancy climbed 60 basis points year-over-year.",
+      "symbols": [
+        "CUBE"
+      ],
+      "sector": "Real Estate",
+      "industry": "REIT - Industrial"
+    },
+    {
+      "title": "CubeSmart Q3 Earnings Call Highlights",
+      "url": "https://finnhub.io/api/news?id=066b3101d98c96601224652545897788efc8ad756b4af579e95d102b62ceeba5",
+      "published_at": "2026-10-30T19:14:52+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "CubeSmart (NYSE:CUBE) reported third-quarter results at the high end of its expectations, with the self-storage operator returning to positive year-over-year growth in same-store net operating income and adjusted funds from operations per share. President and Chief Executive Officer Chris Marr said",
+      "symbols": [
+        "CUBE"
+      ],
+      "sector": "Real Estate",
+      "industry": "REIT - Industrial"
+    },
+    {
+      "title": "Mammoth Energy Services, Inc. (TUSK) Q3 2026 Earnings Call Transcript",
+      "url": "https://seekingalpha.com/article/4960330-mammoth-energy-services-inc-tusk-q3-2026-earnings-call-transcript",
+      "published_at": "2026-10-30T18:58:36+00:00",
+      "publication_precision": "timestamp",
+      "source": "marketaux",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Mammoth Energy Services, Inc. (TUSK) Q3 2026 Earnings Call October 30, 2026 11:00 AM EDTCompany ParticipantsMark Layton - CFO & Company SecretaryBernard...",
+      "symbols": [
+        "TUSK"
+      ],
+      "sector": "Industrials",
+      "industry": "Conglomerates"
+    },
+    {
+      "title": "Tech gets crushed, defensive stocks shine. How we're making sense of it all",
+      "url": "https://www.cnbc.com/investingclub/2026/10/30/tech-gets-crushed-defensive-stocks-shine-how-were-making-sense-of-it-all.html",
+      "published_at": "2026-10-30T18:55:44+00:00",
+      "publication_precision": "timestamp",
+      "source": "CNBC",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
+      "symbols": [],
+      "sector": "",
+      "industry": ""
+    },
+    {
+      "title": "Cubesmart forecasts 2026 same-store revenue growth of 1%-1.4% as it signals a \u2018strong footing heading into 2027\u2019",
+      "url": "https://seekingalpha.com/news/4661645-cubesmart-forecasts-2026-same-store-revenue-growth-of-1-percentminus-1_4-percent-as-it",
+      "published_at": "2026-10-30T18:50:12+00:00",
+      "publication_precision": "timestamp",
+      "source": "gnews",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "CubeSmart Q3 2026 earnings show NOI and FFO growth inflection, stronger guidance, and buybacks.",
+      "symbols": [
+        "CUBE"
+      ],
+      "sector": "Real Estate",
+      "industry": "REIT - Industrial"
+    },
+    {
+      "title": "Frontier Group Holdings (ULCC) Earnings Beat Puts Its Valuation Back In Focus",
+      "url": "https://finnhub.io/api/news?id=bb62ff1fbbe908ceaccbdf94ed54f9479ee695015cd8f51ca7870dd12e51e6c5",
+      "published_at": "2026-10-30T18:12:33+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Frontier Group Holdings (ULCC) just posted record Q3 2026 revenue and adjusted earnings that came in ahead of guidance, alongside a fresh round of fleet efficiency moves and clearer operational plans for 2027. The record Q3 update landed on a stock that had already been moving, with Frontier Group Holdings\u2019 7 day share price return of 31.17% and 1 day gain of 5.02% pushing the shares to US$6.48. However, the 90 day share price return is down 4% and the 5 year total shareholder return is down...",
+      "symbols": [
+        "ULCC"
+      ],
+      "sector": "Industrials",
+      "industry": "Airlines"
+    },
+    {
+      "title": "Why bitcoin held up better after the record Binance hack",
+      "url": "https://www.cnbc.com/2026/10/30/binance-hack-bitcoin-price.html",
+      "published_at": "2026-10-30T18:07:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "CNBC",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Bitcoin was trading down about 4% on Friday afternoon, less than a day after the biggest crypto hack in history.",
+      "symbols": [],
+      "sector": "",
+      "industry": ""
+    },
+    {
+      "title": "FuelCell Energy Sinks 12% Despite Completing $49 Million Export-Import Bank Financing; Bloom Energy Tumbles 10%, Plug Power Falls 4%",
+      "url": "https://finnhub.io/api/news?id=a7d8c6b7a24923091b6dbfb157e8a02195fc869e22a3e6bb112f9fb38ae26286",
+      "published_at": "2026-10-30T18:04:54+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Fresh export financing and a booming AI power business should be reasons to celebrate, yet fuel cell stocks are getting crushed anyway. Here is what is rattling investors and what it means for the group heading into Plug Power's earnings test.",
+      "symbols": [
+        "FCEL"
+      ],
+      "sector": "Industrials",
+      "industry": "Electrical Equipment & Parts"
+    },
+    {
+      "title": "Bancorp (TBBK) Q3 2026 Earnings Call Transcript",
+      "url": "https://finnhub.io/api/news?id=e52e3c2f51eaa23cc52d160cdd6ab0981a2241a32e0334fa55af6dc184f00858",
+      "published_at": "2026-10-30T18:00:43+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "CEO outlines fintech pivot and $10 per share long-term target amid Chime transition.",
+      "symbols": [
+        "TBBK"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "Why Frontier Group Holdings Stock Gained Altitude This Week",
+      "url": "https://finnhub.io/api/news?id=d3dbeddeb7078c993f093f6c7b42508daf0703cab101cf176f980d7b4275bb44",
+      "published_at": "2026-10-30T17:43:38+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Reporting record revenue was only part of the reason this aerospace stock has soared recently.",
+      "symbols": [
+        "ULCC"
+      ],
+      "sector": "Industrials",
+      "industry": "Airlines"
+    },
+    {
+      "title": "St. Louis Fed's Musalem: Tighter monetary policy is needed 'soon'",
+      "url": "https://www.cnbc.com/2026/10/30/musalem-fed-monetary-policy-tightening.html",
+      "published_at": "2026-10-30T16:30:16+00:00",
+      "publication_precision": "timestamp",
+      "source": "CNBC",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Musalem's comments offer the first morsels of insight into what leaders at the Fed see next following this week's decision to hold interst rates steady.",
+      "symbols": [],
+      "sector": "",
+      "industry": ""
+    },
+    {
+      "title": "Jim Cramer reveals 3 stocks to buy \u2014 plus, why he is not selling the Intel plunge",
+      "url": "https://www.cnbc.com/investingclub/2026/10/30/cramer-sees-3-stocks-to-buy-not-selling-the-intel-plunge.html",
+      "published_at": "2026-10-30T15:49:19+00:00",
+      "publication_precision": "timestamp",
+      "source": "CNBC",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "The Investing Club holds its \"Morning Meeting\" every weekday at 10:20 a.m. ET.",
+      "symbols": [],
+      "sector": "",
+      "industry": ""
+    },
+    {
+      "title": "NPK International (NPKI) Q3 2026 Earnings Call Transcript",
+      "url": "https://finnhub.io/api/news?id=f3b116338dbac84e6c1be3149e9461a2277b4beb47972a0d4daa908bd7515295",
+      "published_at": "2026-10-30T15:44:17+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Utility sector demand and geographic expansion drove 11% revenue growth.",
+      "symbols": [
+        "NPKI"
+      ],
+      "sector": "Industrials",
+      "industry": "Building Products & Equipment"
+    },
+    {
+      "title": "SuperX AI Technology (NASDAQ:SUPX) Posts Earnings Results",
+      "url": "https://baseballnewssource.com/2026/10/30/superx-ai-technology-nasdaqsupx-posts-earnings-results/11326975.html",
+      "published_at": "2026-10-30T15:41:23+00:00",
+      "publication_precision": "timestamp",
+      "source": "newsdata",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "SuperX AI Technology (NASDAQ:SUPX \u2013 Get Free Report) released its earnings results on Thursday. The semiconductor company reported ($0.23) EPS for the quarter, FiscalAI reports. The firm had revenue of $8.75 million during the quarter. SuperX AI Technology Trading Down 1.5% Shares of NASDAQ:SUPX traded down $0.10 during trading on Friday, reaching $6.08. The company [\u2026]",
+      "symbols": [
+        "SUPX"
+      ],
+      "sector": "Technology",
+      "industry": "Software - Infrastructure"
+    },
+    {
+      "title": "Global Weight Loss Market Size, Share, Trends & Forecast (2026-2036) Featuring Novo Nordisk, Boehringer Ingelheim, Herbalife, WW Int'l, Medtronic and More | GLP-1 Drugs, Oral Therapies, Coverage, and Telehealth Propel Market to $244 Billion by 2036",
+      "url": "https://finnhub.io/api/news?id=c030e4a2bd84af262f9bf47a6af9ce1ff3931009d7e2438bedbd1e31facbf80d",
+      "published_at": "2026-10-30T15:41:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Prioritize oral and multi-pathway drugs, telehealth, public-payer access, direct-to-patient channels, and muscle-preserving nutrition as generics widen global reachDublin, Oct. 30, 2026 (GLOBE NEWSWIRE) -- \"Weight Loss Market Size, Share, Forecast & Trends Analysis - Global Forecast to 2036\" has been added to ResearchAndMarkets.com's offering. The global weight loss market was valued at USD 97.50 billion in 2025 and is estimated to reach USD 113.00 billion in 2026. Revenue is forecast to rise to",
+      "symbols": [
+        "HLF"
+      ],
+      "sector": "Consumer Defensive",
+      "industry": "Packaged Foods"
+    },
+    {
+      "title": "Exponent (EXPO) Q3 2026 Earnings Call Transcript",
+      "url": "https://finnhub.io/api/news?id=586c3c0d17bd5fd0e1dc83289f8a64f1d11861fb2a251970d3d9d7050e3205f6",
+      "published_at": "2026-10-30T15:30:50+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "AI validation and failure analysis drove 12% net revenue growth across industrial sectors.",
+      "symbols": [
+        "EXPO"
+      ],
+      "sector": "Industrials",
+      "industry": "Engineering & Construction"
+    },
+    {
+      "title": "Digital Turbine Sinks 12% on One-Week Earnings Delay for \u201cReview and Finalization\u201d of Financials",
+      "url": "https://finnhub.io/api/news?id=40282dea7547611aa37f1f130cb7f61aa2242cd8dd9e8dd2f7f446796cb1d598",
+      "published_at": "2026-10-30T15:07:10+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Key TakeawaysDigital Turbine stock fell 12% after the company pushed its fiscal second-quarter report back a week, to Nov. 9, to finish reviewing its financial statements.",
+      "symbols": [
+        "APPS"
+      ],
+      "sector": "Technology",
+      "industry": "Software - Application"
+    },
+    {
+      "title": "Bancorp Q3 Earnings Call Highlights",
+      "url": "https://finnhub.io/api/news?id=26986c01810a48aef1c363e74047baf4c66c72e6dc8ca444c0b7600f532d34e8",
+      "published_at": "2026-10-30T14:14:42+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Bancorp (NASDAQ:TBBK) reported third-quarter core earnings per share of $1.47, up 25% from a year earlier, as growth in fintech fees, sponsored lending and payment volumes supported results. The company also maintained its 2026 core EPS outlook while introducing preliminary guidance for 2027 and 202",
+      "symbols": [
+        "TBBK"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "Does Return To Profit Change The Bull Case For Precision Drilling (TSX:PD)?",
+      "url": "https://finnhub.io/api/news?id=7b640c51f7a68bd453ef1771cda68d8fc8ebf9b64fbd992fb4a4f5cc8f978baa",
+      "published_at": "2026-10-30T14:12:47+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Precision Drilling reported third quarter 2026 results with CAD 531.65 million in sales and net income of CAD 20.92 million, compared with a loss a year earlier. The return to profitability in the quarter, with basic and diluted EPS at CAD 1.65 from continuing operations, reflects how cost discipline and fleet deployment choices are affecting the bottom line. This development prompts a closer look at how Precision Drilling's return to quarterly profitability may be reshaping the broader...",
+      "symbols": [
+        "PDS"
+      ],
+      "sector": "Energy",
+      "industry": "Oil & Gas Drilling"
+    },
+    {
+      "title": "Bears Load Up on Ondas, Dutch Bros and 8 More Stocks \u2014 Is a Squeeze Brewing?",
+      "url": "https://www.benzinga.com/trading-ideas/long-ideas/26/10/62740933/bears-load-up-on-ondas-dutch-bros-and-8-more-stocks",
+      "published_at": "2026-10-30T14:04:39+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Ondas, Dutch Bros and Under Armour are among the most-heavily shorted stocks in the market right now.",
+      "symbols": [
+        "ONDS"
+      ],
+      "sector": "Technology",
+      "industry": "Communication Equipment"
+    },
+    {
+      "title": "Mueller Water Products (NYSE:MWA) Delivers Dividend Quality for Income Investors",
+      "url": "https://finnhub.io/api/news?id=b8a3d163790f4eaeef9ccd75ea74bacd7b633cbd9e920dcb1f6f522fb9cda72a",
+      "published_at": "2026-10-30T13:51:02+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "A disciplined dividend screen highlights durable payouts. See why Mueller Water Products (MWA) passes dividend, profitability, and health filters.",
+      "symbols": [
+        "MWA"
+      ],
+      "sector": "Industrials",
+      "industry": "Specialty Industrial Machinery"
+    },
+    {
+      "title": "'Bad time to troll': Binance cofounder Changpeng Zhao asks Elon Musk for 'respect' after post about bitcoin hack",
+      "url": "https://www.cnbc.com/2026/10/30/binance-hack-elon-musk-tesla-spacex.html",
+      "published_at": "2026-10-30T13:29:34+00:00",
+      "publication_precision": "timestamp",
+      "source": "CNBC",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Binance co-founder Changpeng Zhao asked Elon Musk to stop \u201ctrolling\u201d after a $6.3 billion hack, pointing to Binance\u2019s $1 billion-plus SpaceX stake.",
+      "symbols": [],
+      "sector": "",
+      "industry": ""
+    },
+    {
+      "title": "Jim Cramer's top 10 things to watch in the stock market Friday",
+      "url": "https://www.cnbc.com/investingclub/2026/10/30/jim-cramers-top-10-things-to-watch-in-the-stock-market-friday.html",
+      "published_at": "2026-10-30T12:43:43+00:00",
+      "publication_precision": "timestamp",
+      "source": "CNBC",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Intel dashes hopes of quick turnaround in tech.",
+      "symbols": [],
+      "sector": "",
+      "industry": ""
+    },
+    {
+      "title": "Should Value Investors Buy Ultrapar Participacoes (UGP) Stock?",
+      "url": "https://finnhub.io/api/news?id=c3c78599d4d71d6cd9df74b6d3407c4862191304f7321868af5f73ca5facfc20",
+      "published_at": "2026-10-30T12:40:02+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Here at Zacks, our focus is on the proven Zacks Rank system, which emphasizes earnings estimates and estimate revisions to find great stocks. Nevertheless, we are always paying attention to the latest value, growth, and momentum trends to underscore strong picks.",
+      "symbols": [
+        "UGP"
+      ],
+      "sector": "Energy",
+      "industry": "Oil & Gas Refining & Marketing"
+    },
+    {
+      "title": "Swiss central bank posts bumper $23bn profit as gold, foreign assets soar",
+      "url": "https://www.cnbc.com/2026/10/30/swiss-national-bank-q3-profit-gold-foreign-asset.html",
+      "published_at": "2026-10-30T12:31:40+00:00",
+      "publication_precision": "timestamp",
+      "source": "CNBC",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Unlike other major central banks, the Swiss National Bank has a significant equity portfolio.",
+      "symbols": [],
+      "sector": "",
+      "industry": ""
+    },
+    {
+      "title": "MSA Safety Declares Quarterly Dividend",
+      "url": "https://finnhub.io/api/news?id=3c8ab39f513f36ea3325074b23a0c7cb94bf4248f88d5e82c0d69be3c0b279ed",
+      "published_at": "2026-10-30T12:30:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "The Board of Directors of MSA Safety Incorporated (NYSE: MSA) today declared a fourth quarter dividend of $0.54 per share on common stock, payable December 10, 2026, to shareholders of record on November 13, 2026.",
+      "symbols": [
+        "MSA"
+      ],
+      "sector": "Industrials",
+      "industry": "Security & Protection Services"
+    },
+    {
+      "title": "Exponent, Inc. Q3 2026 Earnings Call Summary",
+      "url": "https://finnhub.io/api/news?id=0ecea202238d353c78fb866c0f47f0a33d51b75382fbe3b35bcda4e782bff84e",
+      "published_at": "2026-10-30T12:30:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Moby summary of Exponent, Inc.'s Q3 2026 earnings call",
+      "symbols": [
+        "EXPO"
+      ],
+      "sector": "Industrials",
+      "industry": "Engineering & Construction"
+    },
+    {
+      "title": "5 revealing analyst questions from Itron\u2019s Q3 earnings call",
+      "url": "https://finnhub.io/api/news?id=75a9fc83aad915b094f637cdc4a24d2a16a14ffe54c370238beb93a11d12910f",
+      "published_at": "2026-10-30T11:39:29+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Itron\u2019s third quarter results were met positively by the market, reflecting the company\u2019s focus on recurring software-based revenue and operational efficiencies. Management attributed year-over-year growth to expanded adoption of Outcomes and Resiliency Solutions, as well as strong execution in utility modernization projects. CEO Thomas Deitrich emphasized, \u201cOur applications software, analytics, and services portfolio drove annual recurring revenue growth to approximately 25% year over year,\u201d un",
+      "symbols": [
+        "ITRI"
+      ],
+      "sector": "Technology",
+      "industry": "Scientific & Technical Instruments"
+    },
+    {
+      "title": "LCI Industries Board Unanimously Rejects Proposed $101 Per Share Acquisition Offer From Monomoy Capital Partners; Remains On Track To Complete Merger With Patrick Industries In H1 2027",
+      "url": "https://www.benzinga.com/news/26/10/62733579/lci-industries-board-unanimously-rejects-proposed-101-share-acquisition-offer-monomoy-capital-partne",
+      "published_at": "2026-10-30T11:32:06+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "LCII"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Recreational Vehicles"
+    },
+    {
+      "title": "Flowco Holdings Inc. Announces Quarterly Cash Dividend",
+      "url": "https://finnhub.io/api/news?id=8e03f34d7da83ad0172e736d75b0338ca71b46ac0821d73f4d7826c5d50369d2",
+      "published_at": "2026-10-30T11:00:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "HOUSTON, October 30, 2026--Flowco Holdings Inc. (NYSE: FLOC) (\"Flowco\" or the \"Company\"), a provider of production optimization, artificial lift and emissions management and monetization solutions for the oil and natural gas industry, today announced that its Board of Directors has approved a quarterly cash dividend of $0.09 per share of Class A common stock payable on November 24, 2026 to Class A common stockholders of record as of the close of business on November 13, 2026. Flowco MergeCo LLC,",
+      "symbols": [
+        "FLOC"
+      ],
+      "sector": "Energy",
+      "industry": "Oil & Gas Equipment & Services"
+    },
+    {
+      "title": "Saia (SAIA) Stock Looks Overvalued On Current Earnings",
+      "url": "https://finnhub.io/api/news?id=56105621dda7a4841870ff368c2bc4d67354627f07bd35b2445b03a266b0e583",
+      "published_at": "2026-10-30T10:15:50+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Saia has had a mixed share price journey in recent years, yet the stock is still up 21% over the past 12 months, which puts fresh attention on what investors are paying for its earnings. With the business also in the headlines for record results and a new buyback plan, the real issue for you is whether the current price tag lines up with the profit engine underneath. The 21% gain over the past year has rewarded holders, and it now puts more pressure on the question of whether the recent...",
+      "symbols": [
+        "SAIA"
+      ],
+      "sector": "Industrials",
+      "industry": "Trucking"
+    },
+    {
+      "title": "Ultra Clean Holdings (UCTT) Lifted Guidance, Is It Still 59% Undervalued?",
+      "url": "https://finnhub.io/api/news?id=92e1b3f6a7760cd7dea6bebc1f9214d2a95c3929fc8567d8b524f4d1dc26f76f",
+      "published_at": "2026-10-30T09:11:28+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Ultra Clean Holdings (UCTT) just turned a recent loss into a quarterly profit, reporting US$759 million in third quarter revenue and US$39.1 million in net income, alongside higher fourth quarter guidance that sharpened investor focus. Ultra Clean Holdings shares trade at US$54.70 after a sharp 23.03% 7 day share price gain that follows the Q3 earnings release and upbeat Q4 guidance. However, the stock is still down 32.02% on a 30 day share price basis and has declined 34.34% over 90 days,...",
+      "symbols": [
+        "UCTT"
+      ],
+      "sector": "Technology",
+      "industry": "Semiconductor Equipment & Materials"
+    },
+    {
+      "title": "Earnings Beat Could Change The Case For Saia (SAIA) Stock",
+      "url": "https://finnhub.io/api/news?id=016d0ca2a30e7e3c0404c4f67715f3a409b822dd012ad10e75905052e48a10fd",
+      "published_at": "2026-10-30T08:14:27+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Saia reported record third quarter results, with Q3 2026 sales of US$982.45 million and net income of US$91.45 million, alongside a Board authorization for up to US$250 million of share repurchases with no expiration date. The appointment of Todd C. Fowler to Saia's Board and Audit Committee adds deep transportation, logistics and autonomous trucking expertise. This comes at a time when the business is leaning into network expansion, pricing tools and capital allocation decisions tied to a...",
+      "symbols": [
+        "SAIA"
+      ],
+      "sector": "Industrials",
+      "industry": "Trucking"
+    },
+    {
+      "title": "What Belden (BDC) Said on Its Q3 Earnings Call",
+      "url": "https://finnhub.io/api/news?id=2ce212e13476a441536490e8a936603a816e8b24f34e5c6834e890c49700ea5d",
+      "published_at": "2026-10-30T07:14:11+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Belden (NYSE:BDC) reported record third-quarter 2026 revenue and orders, supported by double-digit organic growth in its Automation and Smart Buildings businesses and the July acquisition of RUCKUS Networks. The company also raised the scale of its expected AI data center business for 2027 after sec",
+      "symbols": [
+        "BDC"
+      ],
+      "sector": "Technology",
+      "industry": "Communication Equipment"
+    },
+    {
+      "title": "Belden Inc. 2026 Q3 - Results - Earnings Call Presentation (NYSE:BDC) 2026-10-30",
+      "url": "https://seekingalpha.com/article/4959956-belden-inc-2026-q3-results-earnings-call-presentation",
+      "published_at": "2026-10-30T04:33:27+00:00",
+      "publication_precision": "timestamp",
+      "source": "marketaux",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "2026-10-30. The following slide deck was published by Belden Inc.",
+      "symbols": [
+        "BDC"
+      ],
+      "sector": "Technology",
+      "industry": "Communication Equipment"
+    },
+    {
+      "title": "Bill Hagerty Says Trump's Strategic Bitcoin Reserve Could Expand 'Very Soon' After CLARITY Act Clears Legislative Hurdle \u2014 TradingView News",
+      "url": "https://www.tradingview.com/news/benzinga:c01e3c29e094b:0-bill-hagerty-says-trump-s-strategic-bitcoin-reserve-could-expand-very-soon-after-clarity-act-clears-legislative-hurdle/",
+      "published_at": "2026-10-29",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "HGTY"
+      ],
+      "sector": "Financial Services",
+      "industry": "Insurance - Property & Casualty"
+    },
+    {
+      "title": "Shoals Technologies Group (SHLS) Stock Price, Quote & Analysis | TipRanks",
+      "url": "https://www.tipranks.com/stocks/shls",
+      "published_at": "2026-10-29",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "SHLS"
+      ],
+      "sector": "Technology",
+      "industry": "Solar"
+    },
+    {
+      "title": "Liberty Live Holdings, Inc. Liberty Live (LLYVK) \u2014 Stock After Hours",
+      "url": "https://stockmarketwatch.com/stock/LLYVK/afterhours",
+      "published_at": "2026-10-29",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "LLYVK"
+      ],
+      "sector": "Communication Services",
+      "industry": "Entertainment"
+    },
+    {
+      "title": "Anbio Biotechnology Class A Ordinary Shares Stock Price Forecast. Should You Buy NNNN?",
+      "url": "https://stockinvest.us/stock/NNNN",
+      "published_at": "2026-10-29",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "NNNN"
+      ],
+      "sector": "Healthcare",
+      "industry": "Medical Instruments & Supplies"
+    },
+    {
+      "title": "Ares Commercial Real Estate Cor (ACRE) Company Analysis | Money Flow, Moat, Trade-Offs | StatsAlpha",
+      "url": "https://statsalpha.com/companies/ACRE/",
+      "published_at": "2026-10-29",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "ACRE"
+      ],
+      "sector": "Real Estate",
+      "industry": "REIT - Mortgage"
+    },
+    {
+      "title": "What Trex Company (TREX)'s Rising Earnings Estimates Means For Shareholders - Simply Wall St News",
+      "url": "https://simplywall.st/stocks/us/capital-goods/nyse-trex/trex/news/what-trex-company-trexs-rising-earnings-estimates-means-for",
+      "published_at": "2026-10-29",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "TREX"
+      ],
+      "sector": "Industrials",
+      "industry": "Building Products & Equipment"
+    },
+    {
+      "title": "Green Dot Completes Acquisition of UniRush and its Rapid! PayCard \u2013 Pasadena Now",
+      "url": "https://pasadenanow.com/main/green-dot-completes-acquisition-of-unirush-and-its-rapid-paycard",
+      "published_at": "2026-10-29",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "GDOT"
+      ],
+      "sector": "Financial Services",
+      "industry": "Credit Services"
+    },
+    {
+      "title": "Belden Inc. 2026 Q3 - Results - Earnings Call Presentation",
+      "url": "https://finnhub.io/api/news?id=7d16a2a4753da3d10ef4e204e57ded625ff481d1e17285f624999b8eb420916e",
+      "published_at": "2026-10-30T00:33:27+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "2026-10-30. The following slide deck was published by Belden Inc.",
+      "symbols": [
+        "BDC"
+      ],
+      "sector": "Technology",
+      "industry": "Communication Equipment"
+    },
+    {
+      "title": "Wabash National Corporation Q3 2026 Earnings Call Summary",
+      "url": "https://finnhub.io/api/news?id=e907f209285a540d2fdaa9b34a9b11d5f49c58d511558bebeb91b3b76978ec13",
+      "published_at": "2026-10-29T22:19:58+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Moby summary of Wabash National Corporation's Q3 2026 earnings call",
+      "symbols": [
+        "WNC"
+      ],
+      "sector": "Industrials",
+      "industry": "Farm & Heavy Construction Machinery"
+    },
+    {
+      "title": "DXP Enterprises, Inc. Announces Third Quarter 2026 Earnings Release and Conference Call",
+      "url": "https://www.businesswire.com/newsroom/industry/construction-property/commercial-real-estate",
+      "published_at": "2026-10-29T22:03:03+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "DXP Enterprises, Inc. has scheduled the release of its financial results for the third quarter ended September 30, 2026, for November 5, 2026.",
+      "symbols": [
+        "DXPE"
+      ],
+      "sector": "Industrials",
+      "industry": "Industrial Distribution"
+    },
+    {
+      "title": "Sen. Hagerty hints U.S. could add to its Bitcoin reserve \u2018very soon\u2019",
+      "url": "https://finnhub.io/api/news?id=6749e6133e529f11996d53e0d27142ef32c80d66cab7cd68b5cd177a0de58774",
+      "published_at": "2026-10-29T21:50:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Sen. Bill Hagerty says America\u2019s Bitcoin reserve could expand soon, but he has a condition and a spending rule in mind.",
+      "symbols": [
+        "HGTY"
+      ],
+      "sector": "Financial Services",
+      "industry": "Insurance - Property & Casualty"
+    },
+    {
+      "title": "Wabash National Corporation (WNC) Q3 2026 Earnings Call Transcript",
+      "url": "https://seekingalpha.com/article/4959741-wabash-national-corporation-wnc-q3-2026-earnings-call-transcript",
+      "published_at": "2026-10-29T21:29:03+00:00",
+      "publication_precision": "timestamp",
+      "source": "marketaux",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Wabash National Corporation (WNC) Q3 2026 Earnings Call October 29, 2026 12:00 PM EDTCompany ParticipantsJohn CummingsBrent Yeagy - President, CEO &...",
+      "symbols": [
+        "WNC"
+      ],
+      "sector": "Industrials",
+      "industry": "Farm & Heavy Construction Machinery"
+    },
+    {
+      "title": "Doximity (DOCS) Registers a Bigger Fall Than the Market: Important Facts to Note",
+      "url": "https://finnhub.io/api/news?id=97c33c532463b6d664488710f0caf27e77d79e207d812e606d098f72dc439cc5",
+      "published_at": "2026-10-29T21:15:02+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Doximity (DOCS) closed the most recent trading day at $33.63, moving 1.81% from the previous trading session.",
+      "symbols": [
+        "DOCS"
+      ],
+      "sector": "Healthcare",
+      "industry": "Health Information Services"
+    },
+    {
+      "title": "Why Wabash (WNC) stock is trading lower today",
+      "url": "https://finnhub.io/api/news?id=636bf0ddbaea2191f81197068ec4d98594a5f9fe186a1398a4eaea045d83f64b",
+      "published_at": "2026-10-29T21:04:34+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Shares of semi trailers and liquid transportation container manufacturer Wabash (NYSE:WNC) fell 2.5% in the afternoon session after the company reported third-quarter adjusted earnings per share below consensus estimates.",
+      "symbols": [
+        "WNC"
+      ],
+      "sector": "Industrials",
+      "industry": "Farm & Heavy Construction Machinery"
+    },
+    {
+      "title": "AMC Entertainment (AMC) Gains As Market Dips: What You Should Know",
+      "url": "https://finnhub.io/api/news?id=ddab7c97dfff7846fe04c6b524f4d182199af470d1e620beec9796e2c1ab5532",
+      "published_at": "2026-10-29T20:45:05+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "AMC Entertainment (AMC) reached $3.06 at the closing of the latest trading day, reflecting a +2.17% change compared to its last close.",
+      "symbols": [
+        "AMC"
+      ],
+      "sector": "Communication Services",
+      "industry": "Entertainment"
+    },
+    {
+      "title": "Rare Stanley Druckenmiller post sends crypto-linked stock surging",
+      "url": "https://www.cnbc.com/2026/10/29/druckenmiller-hyperliquid-surge.html",
+      "published_at": "2026-10-29T18:53:50+00:00",
+      "publication_precision": "timestamp",
+      "source": "CNBC",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Options traders pounced on the closest publicly-traded play to the news.",
+      "symbols": [],
+      "sector": "",
+      "industry": ""
+    },
+    {
+      "title": "Earnings Beat Might Change The Case For Investing In Houlihan Lokey Stock (HLI)",
+      "url": "https://finnhub.io/api/news?id=f439e32ad39e9b2ebf8a7bbd8eae6f560c669de21c2367e756431565819a6975",
+      "published_at": "2026-10-29T16:15:28+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Houlihan Lokey reported fiscal Q2 2027 revenue of US$692 million and adjusted EPS of US$1.85, both above analyst estimates, and the board approved a regular US$0.70 quarterly dividend payable on December 15, 2026 to holders of Class A and Class B shares on record as of December 1. Corporate Finance activity produced higher revenue despite fewer completed deals, while management highlighted a more active Financial Restructuring pipeline and continued build out of Capital Solutions through...",
+      "symbols": [
+        "HLI"
+      ],
+      "sector": "Financial Services",
+      "industry": "Capital Markets"
+    },
+    {
+      "title": "Mechanics Bancorp Q3 2026 Earnings Call Transcript",
+      "url": "https://www.benzinga.com/news/26/10/62705916/mechanics-bancorp-q3-2026-earnings-call-transcript",
+      "published_at": "2026-10-29T16:03:46+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Mechanics Bancorp (NASDAQ:MCHB) reported third-quarter financial results on Thursday. The transcript from the company\u2019s third-quarter earnings call has been provided below.This transcript is brought to you by Benzinga",
+      "symbols": [
+        "MCHB"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "Accelerating AI Revenue and Raised Full-Year Outlook Drive Five9\u2019s (FIVN) Outperformance",
+      "url": "https://finnhub.io/api/news?id=18e57bb49abbe2d54250e6f688cf8cf17afa894afd649e814f63bb93c8f96b2e",
+      "published_at": "2026-10-29T14:58:23+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Polen Capital Management LLC released its \u201cPolen 5Perspectives Small Growth Strategy\u201d Q2 2026 investor letter. The letter can be downloaded here. During Q3 2026, the Polen 5Perspectives Small Growth Composite Portfolio returned -14.1% net of fees, lagging the Russell 2000 Growth Index\u2019s -9.4%. The quarter began with a selloff in AI equities but recovered to [\u2026]",
+      "symbols": [
+        "FIVN"
+      ],
+      "sector": "Technology",
+      "industry": "Software - Infrastructure"
+    },
+    {
+      "title": "Phathom Pharmaceuticals Q3 2026 Earnings Call Transcript",
+      "url": "https://www.benzinga.com/news/26/10/62696183/phathom-pharmaceuticals-q3-2026-earnings-call-transcript",
+      "published_at": "2026-10-29T13:28:52+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Phathom Pharmaceuticals (NASDAQ:PHAT) reported third-quarter financial results on Thursday. The transcript from the company\u2019s third-quarter earnings call has been provided below.This transcript is brought to you by",
+      "symbols": [
+        "PHAT"
+      ],
+      "sector": "Healthcare",
+      "industry": "Biotechnology"
+    },
+    {
+      "title": "FuelCell Energy Completes $49 Million EXIM Financing",
+      "url": "https://www.morningstar.com/news/globe-newswire/9855916/fuelcell-energy-completes-49-million-exim-financing-to-support-gyeonggi-green-energy-project-in-south-korea",
+      "published_at": "2026-10-29T13:02:47+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "FuelCell Energy has finalized the second tranche of a $49 million financing package supported by the Export-Import Bank of the United States.",
+      "symbols": [
+        "FCEL"
+      ],
+      "sector": "Industrials",
+      "industry": "Electrical Equipment & Parts"
+    },
+    {
+      "title": "BrightView Holdings, Inc. Announces Fourth Quarter and Fiscal Year 2026 Earnings Release Date",
+      "url": "https://www.businesswire.com/newsroom/industry/construction-property/landscape",
+      "published_at": "2026-10-29T13:02:33+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "BrightView Holdings, Inc. has scheduled the release of its fourth quarter and fiscal year 2026 financial results for November 10, 2026.",
+      "symbols": [
+        "BV"
+      ],
+      "sector": "Industrials",
+      "industry": "Specialty Business Services"
+    },
+    {
+      "title": "Helios Technologies (HLIO) Reports Next Week: Wall Street Expects Earnings Growth",
+      "url": "https://finnhub.io/api/news?id=9f1a90b4e7d07d7e4f8a8114983d314980974d237b4e0dde95a2a78416fb5c4d",
+      "published_at": "2026-10-29T13:00:27+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Helios Technologies (HLIO) doesn't possess the right combination of the two key ingredients for a likely earnings beat in its upcoming report. Get prepared with the key expectations.",
+      "symbols": [
+        "HLIO"
+      ],
+      "sector": "Industrials",
+      "industry": "Specialty Industrial Machinery"
+    },
+    {
+      "title": "Earnings Preview: BioAge Labs, Inc. (BIOA) Q3 Earnings Expected to Decline",
+      "url": "https://finnhub.io/api/news?id=8753634f4951f1f92bf79a3a6dabf08b26947b4f787373424f1da30663fcb0ce",
+      "published_at": "2026-10-29T13:00:22+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "BioAge Labs, Inc. (BIOA) doesn't possess the right combination of the two key ingredients for a likely earnings beat in its upcoming report. Get prepared with the key expectations.",
+      "symbols": [
+        "BIOA"
+      ],
+      "sector": "Healthcare",
+      "industry": "Drug Manufacturers - Specialty & Generic"
+    },
+    {
+      "title": "Netskope And 2 Other AI Security Stocks To Own",
+      "url": "https://finnhub.io/api/news?id=5128cb3c594b0eb2291d379579c479abfeeb6f5bebded0c9af993dc92553160b",
+      "published_at": "2026-10-29T12:09:13+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Inflation worries linked to President Trump\u2019s tariffs and the Iran war are back on center stage, and higher prices often push organisations to tighten digital defences rather than cut them. Cybercrime does not slow just because borrowing costs rise. That mix creates a focused hunt for resilient cybersecurity stocks. This article highlights three companies from a quality-focused cybersecurity screener with market caps above $100m. The three stocks below are just a small sample, and the full...",
+      "symbols": [
+        "NTSK"
+      ],
+      "sector": "Technology",
+      "industry": "Software - Infrastructure"
+    },
+    {
+      "title": "FuelCell Energy Receives Second Tranche Of Previously Announced $49M Financing Supported By U.S. EXIM Bank; ~$24.7M Balance Completes The Financing Package",
+      "url": "https://www.benzinga.com/news/26/10/62689814/fuelcell-energy-receives-second-tranche-previously-announced-49m-financing-supported-u-s-exim-bank-2",
+      "published_at": "2026-10-29T11:34:02+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "FCEL"
+      ],
+      "sector": "Industrials",
+      "industry": "Electrical Equipment & Parts"
+    },
+    {
+      "title": "DXP Enterprises, Inc. Announces New Share Repurchase Program",
+      "url": "https://www.businesswire.com/newsroom/industry/energy",
+      "published_at": "2026-10-29T11:33:25+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "DXP Enterprises, Inc. has authorized a new stock repurchase program allowing for the acquisition of up to $150.0 million or 1.0 million shares of its common stock over the next 24 months.",
+      "symbols": [
+        "DXPE"
+      ],
+      "sector": "Industrials",
+      "industry": "Industrial Distribution"
+    },
+    {
+      "title": "Legence Corp. Announces Third Quarter 2026 Earnings Release Date",
+      "url": "https://www.globenewswire.com/news/industrials-utilities/construction-materials",
+      "published_at": "2026-10-29T11:33:21+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Legence Corp. has announced that it will release its financial results for the third quarter ended September 30, 2026.",
+      "symbols": [
+        "LGN"
+      ],
+      "sector": "Industrials",
+      "industry": "Engineering & Construction"
+    },
+    {
+      "title": "Ultra Clean Holdings (UCTT) Stock Rallies On Q3 Earnings As Cash Burn Looms",
+      "url": "https://finnhub.io/api/news?id=5db5f0555f084f108c243ee1afb3a0d8c3b9d39641457fe2f69f93e62d0991b2",
+      "published_at": "2026-10-29T11:13:10+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Ultra Clean Holdings has been treated as a high-multiple wager on an artificial intelligence fueled equipment upswing, yet the latest quarter forces investors to look at hard numbers instead of just the story. For Q3 2026, the company posted record revenue of US$759 million and basic earnings per share of US$0.86, while the stock jumped 8.6% in the first full session after the release. That sharp move comes after a tough 30 day stretch for the share price, and it sets up a fresh debate over...",
+      "symbols": [
+        "UCTT"
+      ],
+      "sector": "Technology",
+      "industry": "Semiconductor Equipment & Materials"
+    },
+    {
+      "title": "Phathom Pharmaceuticals Affirms FY2026 Sales Guidance of $310.000M-$325.000M vs $314.842M Est",
+      "url": "https://www.benzinga.com/news/26/10/62688115/phathom-pharmaceuticals-affirms-fy2026-sales-guidance-310-000m-325-000m-vs-314-842m-est",
+      "published_at": "2026-10-29T11:01:16+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "PHAT"
+      ],
+      "sector": "Healthcare",
+      "industry": "Biotechnology"
+    },
+    {
+      "title": "Precision Drilling (TSX:PD) Stock Can Q3 Earnings Sustain Its Rally",
+      "url": "https://finnhub.io/api/news?id=bf183dd42a708ab923fac8b40494018af49c3a8645d1647c645ca48f4ca95e34",
+      "published_at": "2026-10-29T08:22:11+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Precision Drilling entered this Q3 2026 release with its stock already on a tear, up sharply over the past month and closing at CA$147.65 on October 28. The headline this quarter is clear: revenue reached about CA$532m and net income landed at roughly CA$21m, a clean swing back into profit for a contractor that has been grinding through loss making periods on a trailing basis. The share price strength looks like investors rushing to price in that earnings comeback, while the underlying...",
+      "symbols": [
+        "PDS"
+      ],
+      "sector": "Energy",
+      "industry": "Oil & Gas Drilling"
+    },
+    {
+      "title": "Precision Drilling Q3 Earnings Call Highlights",
+      "url": "https://finnhub.io/api/news?id=33244fef4311c39cfa03c02f740bfc973aed90b2b1ed293d3f585270b512fc2d",
+      "published_at": "2026-10-29T07:04:25+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Precision Drilling (NYSE:PDS) reported higher third-quarter revenue and a return to profitability as increased North American drilling activity and U.S. day rates offset weaker international results and elevated costs in the Middle East. Revenue for the third quarter of 2026 rose 15% from a year ea",
+      "symbols": [
+        "PDS"
+      ],
+      "sector": "Energy",
+      "industry": "Oil & Gas Drilling"
+    },
+    {
+      "title": "Reported Earlier, DXP Enterprises Board Authorizes New Share Repurchase Program Of Up To $150.0M Or 1.0M Shares Over 24 Months",
+      "url": "https://www.benzinga.com/quote/DXPE",
+      "published_at": "2026-10-29T06:55:26+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "DXPE"
+      ],
+      "sector": "Industrials",
+      "industry": "Industrial Distribution"
+    },
+    {
+      "title": "AMC (AMC) Stock Sees Fair Value Lift As Analysts Raise Targets Cautiously",
+      "url": "https://finnhub.io/api/news?id=a064253dad89723ea3355d6c1c1455d597f28cb19a39693ec66f0cdd1e1a2094",
+      "published_at": "2026-10-29T05:18:56+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "The fair value estimate for AMC Entertainment Holdings has shifted from US$3.12 per share to US$3.37 per share, pointing to a modestly higher central valuation in current models. Analysts linking this change to recent commentary describe a mix of cautious optimism, with higher price targets sitting alongside ongoing concerns about leverage and long term box office pressures. As you read on, you will see how these updated targets fit into the broader analyst narrative and what to watch as it...",
+      "symbols": [
+        "AMC"
+      ],
+      "sector": "Communication Services",
+      "industry": "Entertainment"
+    },
+    {
+      "title": "HomeTrust Bancshares appoints Charles Bowman to board | HTB Stock News",
+      "url": "https://www.stocktitan.net/news/HTB/home-trust-bancshares-inc-announces-appointment-of-new-z4fw004ia1si.html",
+      "published_at": "2026-10-28",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "HTB"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "Digi Power X sets Nov. 13 date for Q3 results | DGXX Stock News",
+      "url": "https://www.stocktitan.net/news/DGXX/digi-power-x-to-announce-2026-q3-financial-results-and-provide-qoegzsubvz81.html",
+      "published_at": "2026-10-28",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "DGXX"
+      ],
+      "sector": "Utilities",
+      "industry": "Utilities - Independent Power Producers"
+    },
+    {
+      "title": "Vishay Precision Group stock: B. Riley sets USD 105.00 target for Vishay Precision Group stock",
+      "url": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/vishay-precision-group-stock-b-riley-sets-usd-105-00-target-for-vishay-precision-group-stock/70424248",
+      "published_at": "2026-10-28",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "VPG"
+      ],
+      "sector": "Technology",
+      "industry": "Scientific & Technical Instruments"
+    },
+    {
+      "title": "Why First Busey (BUSE) shares are sliding today",
+      "url": "https://finnhub.io/api/news?id=ecbd0d329a0072d9d0cec6447954eecda11c9bf6626dce69dca8a9552f416816",
+      "published_at": "2026-10-29T02:30:34+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Shares of regional banking company First Busey (NASDAQ:BUSE) fell 2.8% in the afternoon session after the company reported third-quarter 2026 adjusted diluted earnings per share and revenue below analyst estimates after one commercial credit was charged off and placed on non-accrual. According to a company press release, First Busey reported third-quarter 2026 net income of $55.8 million, or 61 cents per diluted share, and adjusted diluted earnings per share of 63 cents. Adjusted diluted earning",
+      "symbols": [
+        "BUSE"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "LCI Industries Pops On An Unlikely Buyout Offer (Upgrade) (NYSE:LCII)",
+      "url": "https://seekingalpha.com/article/4958894-lci-industries-pops-on-an-unlikely-buyout-offer-upgrade",
+      "published_at": "2026-10-28T22:05:15+00:00",
+      "publication_precision": "timestamp",
+      "source": "marketaux",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "LCI Industries is rated a Buy, received a $101/share buyout offer from Monomoy Capital, representing a 12.4% premium. Read more on LCII stock here.",
+      "symbols": [
+        "LCII"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Recreational Vehicles"
+    },
+    {
+      "title": "Compared to Estimates, Mechanics Bank (MCHB) Q3 Earnings: A Look at Key Metrics",
+      "url": "https://finnhub.io/api/news?id=c5ea9e275e73d26099396159afc36232ab97c1fb86d91ede253d49af09983ebf",
+      "published_at": "2026-10-28T21:30:01+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "The headline numbers for Mechanics Bank (MCHB) give insight into how the company performed in the quarter ended September 2026, but it may be worthwhile to compare some of its key metrics to Wall Street estimates and the year-ago actuals.",
+      "symbols": [
+        "MCHB"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "Critical Survey: Icon Energy (NASDAQ:ICON) versus Safe Bulkers (NYSE:SB)",
+      "url": "https://zolmax.com/investing/critical-survey-icon-energy-nasdaqicon-versus-safe-bulkers-nysesb/12052139.html",
+      "published_at": "2026-10-28T20:15:59+00:00",
+      "publication_precision": "timestamp",
+      "source": "newsdata",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Icon Energy (NASDAQ:ICON \u2013 Get Free Report) and Safe Bulkers (NYSE:SB \u2013 Get Free Report) are both small-cap industrials companies, but which is the better business? We will contrast the two businesses based on the strength of their valuation, analyst recommendations, earnings, profitability, institutional ownership, dividends and risk. Earnings and Valuation This table compares Icon [\u2026]",
+      "symbols": [
+        "SB"
+      ],
+      "sector": "Industrials",
+      "industry": "Marine Shipping"
+    },
+    {
+      "title": "BrightView Holdings, Inc. Announces Fourth Quarter and Fiscal Year 2026 Earnings Release Date, Conference Call and Webcast",
+      "url": "https://finnhub.io/api/news?id=2ae96bef1f5dbb4d7c055c349a248892db2e737d5ec2c6a23376d2af52b5cf87",
+      "published_at": "2026-10-28T20:15:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "BLUE BELL, Pa., October 28, 2026--BrightView Holdings, Inc. (NYSE: BV) will release its earnings results for the fourth quarter and fiscal year 2026 after the market closes on Tuesday, November 10, 2026. BrightView will hold a conference call to discuss its results the following morning, Wednesday, November 11, 2026, at 8:30 a.m. EST. Instructions to join the conference call and webcast are provided below:",
+      "symbols": [
+        "BV"
+      ],
+      "sector": "Industrials",
+      "industry": "Specialty Business Services"
+    },
+    {
+      "title": "BrightView (BV) Stock Looks Cheap Even After A 61% Run",
+      "url": "https://finnhub.io/api/news?id=7f43df2826358ad278b68a644394760f6f753af04a952f0428ba22407e67b68e",
+      "published_at": "2026-10-28T20:13:27+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "BrightView Holdings has seen its share price move around in recent years, which raises a simple question for you as an investor. Is the current US$10.84 price properly supported by the revenue this commercial landscaping business generates, or is the stock asking too much of its sales base? Over the past 3 years the stock has returned 60.8%, which puts real pressure on the question of whether the underlying sales performance can carry that kind of share price change. The business model leans...",
+      "symbols": [
+        "BV"
+      ],
+      "sector": "Industrials",
+      "industry": "Specialty Business Services"
+    },
+    {
+      "title": "Implied Volatility Surging for Mueller Water Products Stock Options",
+      "url": "https://finnhub.io/api/news?id=754f27dc21c3e947fba97f3268e6dbcbd931ffd98d378b98c777e3b365f4c813",
+      "published_at": "2026-10-28T20:12:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Investors need to pay close attention to MWA stock based on the movements in the options market lately.",
+      "symbols": [
+        "MWA"
+      ],
+      "sector": "Industrials",
+      "industry": "Specialty Industrial Machinery"
+    },
+    {
+      "title": "First Busey: Q3 Earnings Snapshot",
+      "url": "https://finnhub.io/api/news?id=a504f8a0fa4b77417055fdc876975cfbcb080015c81a72757199fd6070ba3ba1",
+      "published_at": "2026-10-28T18:34:25+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "(BUSE) on Tuesday reported third-quarter net income of $55.The bank, based in Leawood, Kansas, said it had earnings of 61 cents per share.",
+      "symbols": [
+        "BUSE"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "5 insightful analyst questions from Medifast\u2019s Q3 earnings call",
+      "url": "https://finnhub.io/api/news?id=7c718de161f132541a48425e2f8dfd72b4c1ffa347862238099a027f08c64bef",
+      "published_at": "2026-10-28T18:22:34+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Medifast\u2019s third quarter results were marked by a positive market response, as the company\u2019s revenue slightly exceeded Wall Street\u2019s expectations despite a substantial year-over-year decline. Management attributed the performance to the successful rollout of the Trilogy brand and related products, which have begun to gain traction among coaches and clients. CEO Nicholas Johnson emphasized that improvements in coach productivity and engagement, alongside investments in new training and compensati",
+      "symbols": [
+        "MED"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Personal Services"
+    },
+    {
+      "title": "LCI Industries Pops On An Unlikely Buyout Offer (Upgrade)",
+      "url": "https://finnhub.io/api/news?id=a4229b7db1ee1d59a196c52603c356be74294092778e1e9b8b4301fb802a1eec",
+      "published_at": "2026-10-28T18:05:15+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "LCI Industries is rated a Buy, received a $101/share buyout offer from Monomoy Capital, representing a 12.4% premium. Read more on LCII stock here.",
+      "symbols": [
+        "LCII"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Recreational Vehicles"
+    },
+    {
+      "title": "SELLAS Life Sciences (SLS) Shares Slide After Phase 3 REGAL Trial Milestone",
+      "url": "https://www.gurufocus.com/news/9147968/sellas-life-sciences-sls-shares-slide-after-phase-3-regal-trial-milestone",
+      "published_at": "2026-10-28T17:56:23+00:00",
+      "publication_precision": "timestamp",
+      "source": "marketaux",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "On October 28, 2026, SELLAS Life Sciences Group Inc (NASDAQ: SLS) saw a notable decline in its stock price following the announcement that its Phase 3 REGAL tri",
+      "symbols": [
+        "SLS"
+      ],
+      "sector": "Healthcare",
+      "industry": "Biotechnology"
+    },
+    {
+      "title": "ArcBest (ARCB) Earnings Expected to Grow: What to Know Ahead of Next Week's Release",
+      "url": "https://finnhub.io/api/news?id=1efe65966c044906502ed1b6f539bf142f4b6eff7215d84789e1f65a6ee7ebcb",
+      "published_at": "2026-10-28T13:00:25+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "ArcBest (ARCB) possesses the right combination of the two key ingredients for a likely earnings beat in its upcoming report. Get prepared with the key expectations.",
+      "symbols": [
+        "ARCB"
+      ],
+      "sector": "Industrials",
+      "industry": "Trucking"
+    },
+    {
+      "title": "Earnings Preview: Vishay Precision (VPG) Q3 Earnings Expected to Decline",
+      "url": "https://finnhub.io/api/news?id=0e75a8e1656c1b99950baa4343ccd32fe1871919209245f4a16a040c32c44966",
+      "published_at": "2026-10-28T13:00:23+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Vishay (VPG) doesn't possess the right combination of the two key ingredients for a likely earnings beat in its upcoming report. Get prepared with the key expectations.",
+      "symbols": [
+        "VPG"
+      ],
+      "sector": "Technology",
+      "industry": "Scientific & Technical Instruments"
+    },
+    {
+      "title": "Mueller Water Products (MWA) Earnings Expected to Grow: Should You Buy?",
+      "url": "https://finnhub.io/api/news?id=164467988472502c5ab464248f455719ea812239b8bcc3449a0f5171e311ee1f",
+      "published_at": "2026-10-28T13:00:20+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Mueller Water Products (MWA) doesn't possess the right combination of the two key ingredients for a likely earnings beat in its upcoming report. Get prepared with the key expectations.",
+      "symbols": [
+        "MWA"
+      ],
+      "sector": "Industrials",
+      "industry": "Specialty Industrial Machinery"
+    },
+    {
+      "title": "Trex (TREX) Expected to Beat Earnings Estimates: Can the Stock Move Higher?",
+      "url": "https://finnhub.io/api/news?id=6a873f0d09f3c6126a7058bfc427f94961a32e56d13ddc3a58adb908795fd3f2",
+      "published_at": "2026-10-28T13:00:17+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Trex (TREX) possesses the right combination of the two key ingredients for a likely earnings beat in its upcoming report. Get prepared with the key expectations.",
+      "symbols": [
+        "TREX"
+      ],
+      "sector": "Industrials",
+      "industry": "Building Products & Equipment"
+    },
+    {
+      "title": "Palmer Square Capital BDC (PSBD) Projected to Release Quarterly Earnings on Wednesday",
+      "url": "https://www.dailypolitical.com/2026/10/28/palmer-square-capital-bdc-psbd-projected-to-release-quarterly-earnings-on-wednesday.html",
+      "published_at": "2026-10-28T12:57:44+00:00",
+      "publication_precision": "timestamp",
+      "source": "newsdata",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Palmer Square Capital BDC (NYSE:PSBD \u2013 Get Free Report) will likely be announcing its Q3 2026 results before the market opens on Wednesday, November 4th. Analysts expect the company to announce earnings of $0.38 per share and revenue of $26.69 million for the quarter. Interested persons may visit the company\u2019s upcoming Q3 2026 earnings summary [\u2026]",
+      "symbols": [
+        "PSBD"
+      ],
+      "sector": "Financial Services",
+      "industry": "Asset Management"
+    },
+    {
+      "title": "Palmer Square Capital BDC (PSBD) Expected to Release Earnings on Wednesday",
+      "url": "https://zolmax.com/investing/palmer-square-capital-bdc-psbd-expected-to-release-earnings-on-wednesday/12051581.html",
+      "published_at": "2026-10-28T12:57:11+00:00",
+      "publication_precision": "timestamp",
+      "source": "newsdata",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Palmer Square Capital BDC (NYSE:PSBD \u2013 Get Free Report) is anticipated to announce its Q3 2026 results before the market opens on Wednesday, November 4th. Analysts expect the company to post earnings of $0.38 per share and revenue of $26.69 million for the quarter. Investors are encouraged to explore the company\u2019s upcoming Q3 2026 earnings [\u2026]",
+      "symbols": [
+        "PSBD"
+      ],
+      "sector": "Financial Services",
+      "industry": "Asset Management"
+    },
+    {
+      "title": "Smart Sand (NASDAQ:SND) Stock Crosses Above 200-Day Moving Average \u2013 Time to Sell?",
+      "url": "https://www.americanbankingnews.com/2026/10/28/smart-sand-nasdaqsnd-stock-crosses-above-200-day-moving-average-time-to-sell.html",
+      "published_at": "2026-10-28T07:41:05+00:00",
+      "publication_precision": "timestamp",
+      "source": "newsdata",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Smart Sand (NASDAQ:SND \u2013 Get Free Report) shares passed above its two hundred day moving average during trading on Tuesday. The stock has a two hundred day moving average of $4.85 and traded as high as $5.00. Smart Sand shares last traded at $4.97, with a volume of 154,608 shares. Wall Street Analyst Weigh In [\u2026]",
+      "symbols": [
+        "SND"
+      ],
+      "sector": "Energy",
+      "industry": "Oil & Gas Equipment & Services"
+    },
+    {
+      "title": "Jin Medical International (NASDAQ:ZJYL) Shares Down 1.5% \u2013 Should You Sell?",
+      "url": "https://www.americanbankingnews.com/2026/10/28/jin-medical-international-nasdaqzjyl-shares-down-1-5-should-you-sell.html",
+      "published_at": "2026-10-28T06:41:20+00:00",
+      "publication_precision": "timestamp",
+      "source": "newsdata",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Shares of Jin Medical International Ltd. (NASDAQ:ZJYL \u2013 Get Free Report) traded down 1.5% during mid-day trading on Tuesday. The company traded as low as $1.90 and last traded at $1.9110. Approximately 31,536 shares changed hands during trading, The stock had previously closed at $1.94. Wall Street Analyst Weigh In Separately, Weiss Ratings restated a [\u2026]",
+      "symbols": [
+        "ZJYL"
+      ],
+      "sector": "Healthcare",
+      "industry": "Medical Instruments & Supplies"
+    },
+    {
+      "title": "(CMP) Volatility Zones as Tactical Triggers - Stock Traders Daily",
+      "url": "https://news.stocktradersdaily.com/news_release/132/CMP_Volatility_Zones_as_Tactical_Triggers_102726102801_1793111281.html",
+      "published_at": "2026-10-27",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "CMP"
+      ],
+      "sector": "Basic Materials",
+      "industry": "Other Industrial Metals & Mining"
+    },
+    {
+      "title": "Why Medifast (MED) stock is trading up today",
+      "url": "https://finnhub.io/api/news?id=6f038708bf72cf3598b46dcef74bcedf817f5c93e19fdfad5bbab572d9a1ed8c",
+      "published_at": "2026-10-27T22:38:47+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Shares of wellness company Medifast (NYSE:MED) jumped 6.2% in the afternoon session after the company, in a press release, reported third quarter results, with sales exceeding Wall Street's expectations. Medifast generated adjusted EBITDA excluding interest income of $1.9 million in the quarter ended Sept. 30, compared with $1.7 million a year earlier. Adjusted EBITDA after stripping out that interest income's exclusion was $0.4 million, compared with $0.3 million. Chief Executive Nick Johnson s",
+      "symbols": [
+        "MED"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Personal Services"
+    },
+    {
+      "title": "Allot Ltd. Announces Third Quarter 2026 Earnings Date",
+      "url": "https://www.globenewswire.com/news-release/2026/10/27/3388969/0/en/allot-to-release-third-quarter-2026-results-and-host-conference-call-on-november-12-2026.html",
+      "published_at": "2026-10-27T15:31:54+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Allot Ltd. has scheduled the release of its third quarter 2026 financial results and a corresponding conference call for November 12, 2026.",
+      "symbols": [
+        "ALLT"
+      ],
+      "sector": "Technology",
+      "industry": "Software - Infrastructure"
+    },
+    {
+      "title": "Netskope (NTSK) Upgraded to Strong Buy: What Does It Mean for the Stock?",
+      "url": "https://finnhub.io/api/news?id=86ad253c31bf7d72b4bfb473774ed1a0bd1d0f56bb504f42a79d7140f8c35a48",
+      "published_at": "2026-10-27T15:00:06+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Netskope (NTSK) has been upgraded to a Zacks Rank #1 (Strong Buy), reflecting growing optimism about the company's earnings prospects. This might drive the stock higher in the near term.",
+      "symbols": [
+        "NTSK"
+      ],
+      "sector": "Technology",
+      "industry": "Software - Infrastructure"
+    },
+    {
+      "title": "Analysts Estimate Patria Investments (PAX) to Report a Decline in Earnings: What to Look Out for",
+      "url": "https://finnhub.io/api/news?id=cc8fa19465a1727065deac41ec0fdf3e446368c1cf8a7a7f5a15da7b47ff28aa",
+      "published_at": "2026-10-27T13:00:09+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Patria Investments (PAX) doesn't possess the right combination of the two key ingredients for a likely earnings beat in its upcoming report. Get prepared with the key expectations.",
+      "symbols": [
+        "PAX"
+      ],
+      "sector": "Financial Services",
+      "industry": "Asset Management"
+    },
+    {
+      "title": "Should Value Investors Buy CBIZ (CBZ) Stock?",
+      "url": "https://finnhub.io/api/news?id=ac516adc429aecc8df409497554976e32d0833273bbb3325b74ccc8c1272c614",
+      "published_at": "2026-10-27T12:40:03+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Here at Zacks, our focus is on the proven Zacks Rank system, which emphasizes earnings estimates and estimate revisions to find great stocks. Nevertheless, we are always paying attention to the latest value, growth, and momentum trends to underscore strong picks.",
+      "symbols": [
+        "CBZ"
+      ],
+      "sector": "Industrials",
+      "industry": "Specialty Business Services"
+    },
+    {
+      "title": "Autoliv Stock After Q3 Earnings: Buy, Hold or Sell the Stock?",
+      "url": "https://finnhub.io/api/news?id=a24944a9c038994cd7ba54906e8dd9ea2229d1139b2dc316bc2365aeca9aa486",
+      "published_at": "2026-10-27T12:16:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "ALV's rising safety content, strong product launches and operational improvements support growth, but softer vehicle production, rising costs and restructuring risks temper its outlook.",
+      "symbols": [
+        "ALV"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Auto Parts"
+    },
+    {
+      "title": "Independence Realty Trust Sets November 2 Earnings Release - MyChesCo",
+      "url": "https://www.mychesco.com/a/news/regional/independence-realty-trust-sets-november-2-earnings-release",
+      "published_at": "2026-10-26",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "IRT"
+      ],
+      "sector": "Real Estate",
+      "industry": "REIT - Residential"
+    },
+    {
+      "title": "ACRE Performance Report for Ares Commercial Real Estate Cor Stock - Barchart.com",
+      "url": "https://www.barchart.com/stocks/quotes/ACRE/performance",
+      "published_at": "2026-10-26",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "ACRE"
+      ],
+      "sector": "Real Estate",
+      "industry": "REIT - Mortgage"
+    },
+    {
+      "title": "ACRE Financial Summary for Ares Commercial Real Estate Cor Stock - Barchart.com",
+      "url": "https://www.barchart.com/stocks/quotes/ACRE/financial-summary",
+      "published_at": "2026-10-26",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "ACRE"
+      ],
+      "sector": "Real Estate",
+      "industry": "REIT - Mortgage"
+    },
+    {
+      "title": "Independence Realty Trust to Report Earnings November 2 | Wisevoter",
+      "url": "https://wisevoter.com/world/us/pa/philadelphia/2026/10/26/independence-realty-trust-report-earnings-november",
+      "published_at": "2026-10-26",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "IRT"
+      ],
+      "sector": "Real Estate",
+      "industry": "REIT - Residential"
+    },
+    {
+      "title": "FinancialContent - Latest News about Banner Corporation - Common Stock (Nasdaq:BANR) | Banner Corporation - Common Stock (Nasdaq:BANR) News",
+      "url": "https://markets.financialcontent.com/stocks/quote/news?ChannelType=NEWS&Language=english%2F1000.&Symbol=NQ%3ABANR",
+      "published_at": "2026-10-26",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "BANR"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "What Does The Green Dot Mean On An Anker Power Bank?",
+      "url": "https://www.slashgear.com/2292536/anker-powerbank-green-dot-meaning/",
+      "published_at": "2026-10-27T01:15:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "gnews",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "A green dot or LED on an Anker power bank generally indicates that the power bank is in trickle charging mode.",
+      "symbols": [
+        "GDOT"
+      ],
+      "sector": "Financial Services",
+      "industry": "Credit Services"
+    },
+    {
+      "title": "H&R Block Schedules Fiscal 2027 First Quarter Earnings Release",
+      "url": "https://www.globenewswire.com/news-release/2026/10/26/3388564/0/en/h-r-block-to-release-fiscal-2027-first-quarter-results-on-november-9-2026.html",
+      "published_at": "2026-10-26T22:02:11+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "H&R Block, Inc. has announced it will release its fiscal 2027 first quarter financial results on November 9, 2026, followed by a conference call for investors and analysts.",
+      "symbols": [
+        "HRB"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Personal Services"
+    },
+    {
+      "title": "Acuity (NYSE:AYI): A Growth-at-a-Reasonable-Price Candidate With Durable Earnings",
+      "url": "https://finnhub.io/api/news?id=ec7c9ee8034c2f5e663c1cedbec8fadeb4d5d06925af6b3e3b71d8d2df4e00b2",
+      "published_at": "2026-10-26T13:21:01+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Acuity (AYI) fits a Peter Lynch screen with solid EPS growth, a PEG near 1, strong returns and low debt, though forward growth looks modest.",
+      "symbols": [
+        "AYI"
+      ],
+      "sector": "Industrials",
+      "industry": "Electrical Equipment & Parts"
+    },
+    {
+      "title": "5 revealing analyst questions from Autoliv\u2019s Q3 earnings call",
+      "url": "https://finnhub.io/api/news?id=4e4500db4938060d8ca8e4d060b21ba4fed070c2dc06c908e3f940fc0a4f6da4",
+      "published_at": "2026-10-26T12:06:47+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Autoliv\u2019s third quarter results fell short of Wall Street\u2019s expectations, with flat sales and non-GAAP earnings per share coming in just below consensus. The market responded negatively, reflecting investor concern about the company\u2019s ability to offset ongoing cost pressures. Management attributed performance to continued outperformance in China and India, but noted that higher-than-expected raw material and logistics costs weighed on margins. CEO Mikael Bratt described the quarter as \u201cstrong in",
+      "symbols": [
+        "ALV"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Auto Parts"
+    },
+    {
+      "title": "City Therapeutics (NASDAQ:CTY) Stock Rating Upgraded by Wall Street Zen",
+      "url": "https://zolmax.com/investing/city-therapeutics-nasdaqcty-stock-rating-upgraded-by-wall-street-zen/12048045.html",
+      "published_at": "2026-10-26T05:31:01+00:00",
+      "publication_precision": "timestamp",
+      "source": "newsdata",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "City Therapeutics (NASDAQ:CTY \u2013 Get Free Report) was upgraded by analysts at Wall Street Zen to a \u201chold\u201d rating in a report issued on Saturday, Wall Street Zen reports. City Therapeutics Stock Performance CTY opened at $20.77 on Friday. City Therapeutics has a 52 week low of $19.75 and a 52 week high of $23.88. [\u2026]",
+      "symbols": [
+        "CTY"
+      ],
+      "sector": "",
+      "industry": ""
+    },
+    {
+      "title": "TOP Financial Group (TOP) Stock Looks Rich Following Its 203% Run",
+      "url": "https://finnhub.io/api/news?id=39b86db0648e4ff637c1bba2138f17c307eb502387bc5372766ebaebe39ba600",
+      "published_at": "2026-10-25T17:06:24+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "TOP Financial Group has seen its share price move sharply in 2026, which puts fresh attention on whether the current US$15.29 level lines up with the strength of its balance sheet and book value. With sentiment swinging around the stock after a big run this year, the question is how much of that move is supported by what the company actually owns and controls today. The stock is up 202.8% year to date, which raises the issue of how much of that gain is grounded in the book value behind each...",
+      "symbols": [
+        "TOP"
+      ],
+      "sector": "Financial Services",
+      "industry": "Capital Markets"
+    },
+    {
+      "title": "Elmet Group (ELMT) Stock Sees Fair Value Lift As Analysts Back Defense Growth",
+      "url": "https://finnhub.io/api/news?id=aadc860009f2316cbbb25d7e265d6365f7517d6ee0c8a4ba1d81e075c47531a7",
+      "published_at": "2026-10-25T07:09:05+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Elmet Group is back in focus as analysts refresh their price targets and adjust how they think about fair value. Recent research now frames the stock between US$21 and US$30, reflecting a wide range of views on contract visibility, capacity investments, and new segments tied to defense and critical materials. As you read on, you will see what is shaping this narrative today and how to follow it as the story evolves. Analyst Price Targets don't always capture the full story. Head over to our...",
+      "symbols": [
+        "ELMT"
+      ],
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense"
+    },
+    {
+      "title": "Energy Services of America Completes Acquisition of FAMCO, Inc. Assets",
+      "url": "https://www.prnewswire.com/news-releases/energy-services-of-america-completes-famco-acquisition-302918424.html",
+      "published_at": "2026-10-24T13:03:55+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Energy Services of America Corporation has finalized the acquisition of substantially all operating assets of FAMCO, Inc. for a base purchase price of $6.95 million.",
+      "symbols": [
+        "ESOA"
+      ],
+      "sector": "Industrials",
+      "industry": "Engineering & Construction"
+    },
+    {
+      "title": "Energy Services of America completes FAMCO asset acquisition | ESOA 8-K Filing",
+      "url": "https://www.stocktitan.net/sec-filings/ESOA/8-k-energy-services-of-america-corp-reports-material-event-276f65514392.html",
+      "published_at": "2026-10-23",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "ESOA"
+      ],
+      "sector": "Industrials",
+      "industry": "Engineering & Construction"
+    },
+    {
+      "title": "JAKKS Pacific (JAKK) Stock Climbs As Q3 Earnings Sharpen Margin Focus",
+      "url": "https://finnhub.io/api/news?id=d438cf14d3bef4254c5764e4beeb5d07ab914b33fff366c90155e39d15c059f1",
+      "published_at": "2026-10-24T03:11:47+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "JAKKS Pacific stock closed at US$30.52 on Friday, up 3.3% on the day and riding strong short term gains over the past month. The move came after the toymaker reported Q3 2026 earnings with basic EPS of US$2.61 on US$254.2m in sales. On a one day chart that pop looks like the story. On a multi year lens the more important angle is profitability. Trailing net profit margin is 4.2% versus 1.1% a year earlier, and a trailing P/E of 13.4x against far richer peers is what long term holders are...",
+      "symbols": [
+        "JAKK"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Leisure"
+    },
+    {
+      "title": "Is QuantumScape (QS) Undervalued On Its New AI Battery Line And Narrower Loss?",
+      "url": "https://finnhub.io/api/news?id=d10b1d29cb7c497d9608e5f2472f07dacc014b2e106ece1a03784293c3bfb0bb",
+      "published_at": "2026-10-23T21:10:46+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "QuantumScape (QS) jumped into focus after unveiling a planned 100 megawatt hour solid state battery production line for AI data centers, aerospace and defense, alongside a narrower third quarter loss that caught investor attention. Recent moves show how quickly sentiment on QuantumScape can swing. The 1 day share price return of 4.27% and 7 day gain of 3.49% came after the production line and earnings updates. However, the 30 day and 90 day share price returns are both down more than 15%, and...",
+      "symbols": [
+        "QS"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Auto Parts"
+    },
+    {
+      "title": "Energy Services of America Completes FAMCO Acquisition",
+      "url": "https://www.marketscreener.com/news/energy-services-of-america-completes-famco-acquisition-ce785cdfdc8cf621",
+      "published_at": "2026-10-23T20:56:12+00:00",
+      "publication_precision": "timestamp",
+      "source": "gnews",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Energy Services of America said late Friday its subsidiary has completed the acquisition of substantially all of the operating assets of FAMCO for a base purchase price of $6.95 million.\nThe...",
+      "symbols": [
+        "ESOA"
+      ],
+      "sector": "Industrials",
+      "industry": "Engineering & Construction"
+    },
+    {
+      "title": "QuantumScape's Q3 Loss Narrows on Lower Operating Costs",
+      "url": "https://finnhub.io/api/news?id=d44d77ba7cb2a59387c685d8d1fb1687b661059e16031a29058c272fb8f2aaf8",
+      "published_at": "2026-10-23T12:47:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "QS' Q3 loss narrows on lower operating costs as the company expands solid-state battery production, advances AI data center solutions and strengthens partnerships.",
+      "symbols": [
+        "QS"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Auto Parts"
+    },
+    {
+      "title": "Mueller Water Products, Inc. Increases Quarterly Dividend to $0.080 and Authorizes Additional $300 million Share Repurchase",
+      "url": "https://finnhub.io/api/news?id=c1a585760b206fc960b6c734b72dbfc414ab98cd25e33554439de33cf7704a40",
+      "published_at": "2026-10-23T00:43:19+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "MWA"
+      ],
+      "sector": "Industrials",
+      "industry": "Specialty Industrial Machinery"
+    },
+    {
+      "title": "What JAKKS Pacific (JAKK) Said on Its Q3 Earnings Call",
+      "url": "https://finnhub.io/api/news?id=da69cdaea3bce0b0d73f03035998b62de23a7d53b4287ce5c42f6f8c4ae997c2",
+      "published_at": "2026-10-22T23:04:08+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "JAKKS Pacific (NASDAQ:JAKK) reported third-quarter net sales of $254 million for the period ended Sept. 30, 2026, up 20% from the prior-year quarter, as growth in North America, Disney-related products and Nintendo merchandise offset a softer international quarter. Chairman and Chief Executive Offi",
+      "symbols": [
+        "JAKK"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Leisure"
+    },
+    {
+      "title": "LCI Industries Announces Third Quarter 2026 Earnings Conference Call",
+      "url": "https://www.moomoo.com/news/post/1002021724/press-release-lci-industries-third-quarter-2026-conference-call-scheduled",
+      "published_at": "2026-10-22T22:02:24+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "LCI Industries has scheduled the release of its third quarter 2026 financial results and an accompanying conference call for November 5, 2026.",
+      "symbols": [
+        "LCII"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Recreational Vehicles"
+    },
+    {
+      "title": "AMC Entertainment Holdings, Inc. to Announce Third Quarter 2026 Results and Host Earnings Webcast",
+      "url": "https://finnhub.io/api/news?id=f8f0eef82b1bb6221d03dcd920bdf0beb0be6987012d7750f0e3ad6d9291e508",
+      "published_at": "2026-10-22T21:39:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "LEAWOOD, Kan., October 22, 2026--AMC Entertainment Holdings, Inc. (NYSE: AMC) (\"AMC\" or \"the Company\"), the largest theatrical exhibition company in the world, announced today that it will report its results for the third quarter ended September 30, 2026, on Wednesday, November 4, 2026.",
+      "symbols": [
+        "AMC"
+      ],
+      "sector": "Communication Services",
+      "industry": "Entertainment"
+    },
+    {
+      "title": "Ecovyst to Host Third Quarter 2026 Earnings Conference Call and Webcast",
+      "url": "https://www.morningstar.com/news/pr-newswire/20261022ph79371/ecovyst-to-host-third-quarter-2026-earnings-conference-call-and-webcast-on-thursday-november-5-2026-at-1100-am-et",
+      "published_at": "2026-10-22T21:32:19+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Ecovyst Inc. has scheduled a conference call and audio-only webcast for November 5, 2026, to discuss its financial results for the third quarter of 2026.",
+      "symbols": [
+        "ECVT"
+      ],
+      "sector": "Basic Materials",
+      "industry": "Specialty Chemicals"
+    },
+    {
+      "title": "How Investors Are Reacting To Banner (BANR) Earnings Miss",
+      "url": "https://finnhub.io/api/news?id=50d4869d666e8da34cce9d9c69fc36d2faaa6cc06f5113407e55aae6285e162a",
+      "published_at": "2026-10-22T20:16:16+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Banner Corporation reported Q3 2026 results with net interest income of US$161.89 million and net income of US$47.71 million, while both revenue and earnings per share came in below analyst expectations. Lower net charge offs of US$704,000 for the quarter, compared with US$2.2 million a year earlier, sit alongside higher operating costs and merger related expenses, giving a mixed picture of Banner\u2019s underlying profitability. We will now look at how Banner\u2019s investment narrative holds up,...",
+      "symbols": [
+        "BANR"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "Why QuantumScape Stock Soared as Much as 13.3% Today",
+      "url": "https://finnhub.io/api/news?id=01d3431eafbc796900939fe1f6593326d67da61716ee184d1747b84661b56fea",
+      "published_at": "2026-10-22T18:32:31+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "This solid-state battery stock reported quarterly earnings yesterday. What's powering the bulls' enthusiasm?",
+      "symbols": [
+        "QS"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Auto Parts"
+    },
+    {
+      "title": "Halper Sadeh LLC Investigates Victory Capital Holdings, Inc. Merger",
+      "url": "https://www.globenewswire.com/news-release/2026/10/22/3386607/0/en/halper-sadeh-llc-is-investigating-whether-vctr-csr-efsi-are-obtaining-fair-deals-for-their-shareholders.html",
+      "published_at": "2026-10-22T18:02:16+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Investor rights law firm Halper Sadeh LLC has launched an investigation into the merger between Victory Capital Holdings, Inc. and First Eagle Investments regarding potential violations of federal securities laws or breaches of fiduciary duties.",
+      "symbols": [
+        "VCTR"
+      ],
+      "sector": "Financial Services",
+      "industry": "Asset Management"
+    },
+    {
+      "title": "HomeTrust Bancshares (HTB) Q3 Earnings Hint At Quiet Strength",
+      "url": "https://finnhub.io/api/news?id=51f86857e39026050fba31f1adb7dfb7476eeec9fe4ed54cecb4cd2d2c8358a8",
+      "published_at": "2026-10-22T17:10:13+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "HomeTrust Bancshares just posted its Q3 2026 scorecard and the stock is barely budging, up about 1% in Thursday trading. The headline is clean. Basic earnings per share landed at about US$1.13 on revenue of roughly US$54.7 million, with trailing 12 month profit margins sitting a little above 30%. Price action tells a different story to the income statement. Traders are treating this like a routine quarter, while the key trend is earnings power grinding higher and the valuation multiple...",
+      "symbols": [
+        "HTB"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "Live Oak Bancshares Q3 2026 Earnings Call Transcript",
+      "url": "https://www.benzinga.com/news/26/10/62527877/live-oak-bancshares-q3-2026-earnings-call-transcript",
+      "published_at": "2026-10-22T13:53:13+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Live Oak Bancshares (NYSE:LOB) reported third-quarter financial results on Thursday. The transcript from the company\u2019s third-quarter earnings call has been provided below.This transcript is brought to you by Benzinga",
+      "symbols": [
+        "LOB"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "Brown Advisory Buys Houlihan Lokey, Inc. (HLI) After a Share-Price Decline",
+      "url": "https://finnhub.io/api/news?id=50d7869246286977f766d49be2a20aac3fa7625214eab02a777b56b885be9908",
+      "published_at": "2026-10-22T13:44:06+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Brown Advisory, an investment management company, released its \u201cMid-Cap Growth Strategy\u201d Q3 2026 investor letter. A copy of the letter can be downloaded here. The strategy outperformed its benchmark in the third quarter of 2026, as sharp market volatility and a reversal in investor sentiment toward artificial intelligence infrastructure created opportunities for active stock selection. [\u2026]",
+      "symbols": [
+        "HLI"
+      ],
+      "sector": "Financial Services",
+      "industry": "Capital Markets"
+    },
+    {
+      "title": "MSA Safety Secures $10.6M Contract for ALTAIR io 6 Gas Detectors",
+      "url": "https://www.tradingview.com/news/tradingview:74d8900398278:0-msa-safety-incorporated-msa-wins-up-to-10-6m-altair-io-6-contract/",
+      "published_at": "2026-10-22T13:32:37+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "MSA Safety Incorporated has entered into a five-year purchase agreement with a major Northeast U.S. utility provider for its ALTAIR io 6 multigas detectors.",
+      "symbols": [
+        "MSA"
+      ],
+      "sector": "Industrials",
+      "industry": "Security & Protection Services"
+    },
+    {
+      "title": "FuelCell Energy Block System Receives 99.873% PJM Capacity Rating",
+      "url": "https://www.moomoo.com/news/post/1001870653/fuelcell-energy-block-system-receives-99-873-pjm-capacity-rating",
+      "published_at": "2026-10-22T13:02:27+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "FuelCell Energy announced that its FuelCell Energy Block System achieved a 99.873% rating in PJM Interconnection's Effective Load Carrying Capability assessment.",
+      "symbols": [
+        "FCEL"
+      ],
+      "sector": "Industrials",
+      "industry": "Electrical Equipment & Parts"
+    },
+    {
+      "title": "Saia (SAIA) Earnings Expected to Grow: Should You Buy?",
+      "url": "https://finnhub.io/api/news?id=17ddeb7a35eff5cb5cfcac84c086dce3977078181fa3a43a93f6412335962d01",
+      "published_at": "2026-10-22T13:00:13+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Saia (SAIA) doesn't possess the right combination of the two key ingredients for a likely earnings beat in its upcoming report. Get prepared with the key expectations.",
+      "symbols": [
+        "SAIA"
+      ],
+      "sector": "Industrials",
+      "industry": "Trucking"
+    },
+    {
+      "title": "Why Is UTime Limited (FXHO) Stock Down -5.10% Today?",
+      "url": "https://tickeron.com/blogs/why-is-utime-limited-fxho-stock-down-5-10-today-20175/",
+      "published_at": "2026-10-21",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "FXHO"
+      ],
+      "sector": "Technology",
+      "industry": "Consumer Electronics"
+    },
+    {
+      "title": "Trex (TREX) Stock May Be 29% Undervalued On Cash Flow",
+      "url": "https://finnhub.io/api/news?id=70298f9cdf5fb4bf0f369d6eab3db49b17c434e8854367a517e43bfcae970d1c",
+      "published_at": "2026-10-22T03:19:14+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Trex Company has seen sharp swings over the past few years, and the real question for you now is whether the current US$48.83 share price lines up with the cash the business can generate. With the focus on its cash flows, the issue is how much of Trex's recent share price recovery is supported by the money expected to come back to shareholders over time. Trex's share price has fallen 52.5% over 5 years, which puts the spotlight firmly on whether the underlying cash flows justify even today's...",
+      "symbols": [
+        "TREX"
+      ],
+      "sector": "Industrials",
+      "industry": "Building Products & Equipment"
+    },
+    {
+      "title": "Autoliv (ALV) reports earnings tomorrow: what to expect",
+      "url": "https://finnhub.io/api/news?id=5005a7f0890acfc7fad328285d3a1d68b986990e84b8591a24fe9d474bb98913",
+      "published_at": "2026-10-22T03:01:12+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Automotive safety systems provider Autoliv (NYSE:ALV) will be reporting results this Friday before market hours. Here\u2019s what investors should know.",
+      "symbols": [
+        "ALV"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Auto Parts"
+    },
+    {
+      "title": "Doximity (DOCS) Stock Gets Fair Value Bump As Analysts Split On AI And Margins",
+      "url": "https://finnhub.io/api/news?id=bf0f2af11cdb0a36705febd5cf85ffcb99a580e75e2c5755ae2d9a76887759f6",
+      "published_at": "2026-10-22T02:14:07+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Doximity\u2019s updated analyst work now anchors around a fair value estimate of US$30.94, up from US$29.67, which fine tunes where some investors may see the stock\u2019s long term potential. The shift comes as recent research highlights a split view on how the company is managing its AI driven growth push, profitability, valuation, and the widening spread in Street price targets. Read on to see what is changing in the Doximity narrative, what has stayed the same, and how you can keep track as the...",
+      "symbols": [
+        "DOCS"
+      ],
+      "sector": "Healthcare",
+      "industry": "Health Information Services"
+    },
+    {
+      "title": "Foghorn Therapeutics (FHTX) Stock Fair Value Moves Lower After Pipeline And Lilly Reset",
+      "url": "https://finnhub.io/api/news?id=903c9cd5cbf0bc586521b646f03a89798a8302c7ea8483817193ecfb22af501e",
+      "published_at": "2026-10-22T01:24:15+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "The fair value estimate for Foghorn Therapeutics has been reset from US$6.00 to about US$4.17, reflecting a meaningful change in how the stock is currently modeled. This move lines up with recent Street commentary that factors in the FHD-909 setback, the end of the Eli Lilly collaboration, and a renewed focus on earlier stage programs and a leaner cost base. As you read on, you will see how analysts are updating their narrative and what to watch as the story continues to evolve. Analyst Price...",
+      "symbols": [
+        "FHTX"
+      ],
+      "sector": "Healthcare",
+      "industry": "Biotechnology"
+    },
+    {
+      "title": "Is Ultra Clean Holdings (UCTT) Positioned for a Semiconductor Rebound?",
+      "url": "https://finnhub.io/api/news?id=3b30b47259afc8ebf1a2cf5343d9e045330217dd489edab9d3d60dc29d8f0df9",
+      "published_at": "2026-10-21T15:23:25+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Rewey Asset Management\u2019s Q3 2026 letter reports a 7.16% decline for its RAM Smid composite during the quarter, compared to a 4.36% decline for the Russell 2500 Value Index; however, RAM remained ahead year-to-date with a 21.69% return versus 18.75% for the benchmark. The letter can be downloaded here. The firm attributes market weakness primarily [\u2026]",
+      "symbols": [
+        "UCTT"
+      ],
+      "sector": "Technology",
+      "industry": "Semiconductor Equipment & Materials"
+    },
+    {
+      "title": "Will Frontier Group Holdings (ULCC) Report Negative Earnings Next Week? What You Should Know",
+      "url": "https://finnhub.io/api/news?id=ad3ae47938542588dd0299094df29e44a7698cdb2ff16d6bb5cc66baf5a4a769",
+      "published_at": "2026-10-21T13:00:26+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Frontier Group (ULCC) doesn't possess the right combination of the two key ingredients for a likely earnings beat in its upcoming report. Get prepared with the key expectations.",
+      "symbols": [
+        "ULCC"
+      ],
+      "sector": "Industrials",
+      "industry": "Airlines"
+    },
+    {
+      "title": "Mechanics Bank (MCHB) Earnings Expected to Grow: What to Know Ahead of Next Week's Release",
+      "url": "https://finnhub.io/api/news?id=d89f466fb42f50f2c87fcceef50fe22e5bf919fa51910efcbaa39e19daee458e",
+      "published_at": "2026-10-21T13:00:20+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Mechanics Bank (MCHB) doesn't possess the right combination of the two key ingredients for a likely earnings beat in its upcoming report. Get prepared with the key expectations.",
+      "symbols": [
+        "MCHB"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "Are Medical Stocks Lagging  Aclaris Therapeutics (ACRS) This Year?",
+      "url": "https://finnhub.io/api/news?id=8de5cba2d6fdbd76cf376c1bc90ecd4fa013ac4531294bd60be218e6645e9e6e",
+      "published_at": "2026-10-21T12:40:03+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Here is how Aclaris Therapeutics (ACRS) and Glaukos (GKOS) have performed compared to their sector so far this year.",
+      "symbols": [
+        "ACRS"
+      ],
+      "sector": "Healthcare",
+      "industry": "Biotechnology"
+    },
+    {
+      "title": "First Busey (BUSE) Reaffirmed Its Dividend, Is The Stock Overvalued?",
+      "url": "https://finnhub.io/api/news?id=92db231999e3017235033213667a6948e5bf525c37a2883ce99398ebba3d0ed9",
+      "published_at": "2026-10-21T04:29:32+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "First Busey (BUSE) reaffirmed its income appeal by declaring a quarterly cash dividend of $0.26 per share, with payment set for October 30, 2026, to shareholders of record on October 23. At a latest share price of $29.90, First Busey has logged a 1-day share price return of 1.91% and a 7-day share price return of 2.64%, while the 1-year total shareholder return of 33.81% and 3-year total shareholder return of 79.20% indicate that momentum has been building over time. Scan beyond First Busey...",
+      "symbols": [
+        "BUSE"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "CBIZ (CBZ) Q3 Results Put Profit Momentum Ahead Of A Tepid Stock Reaction",
+      "url": "https://finnhub.io/api/news?id=4cb5f113131708d13c5bc237626d5dd17aaae961759ec6886d4c20837dc7a833",
+      "published_at": "2026-10-21T02:13:51+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "CBIZ just wrapped Q3 2026 with a clean headline. The advisory group reported US$702.24 million in revenue and US$0.79 in basic earnings per share, yet the stock barely flinched, ticking up only 0.2% to US$54.89 on the first full trading day after the report. That muted move comes after a powerful 90 day run and sits at the edge of a sentiment shift. Short term traders appear reluctant to chase further, while the earnings release emphasizes one clear story: profit momentum. Long term holders...",
+      "symbols": [
+        "CBZ"
+      ],
+      "sector": "Industrials",
+      "industry": "Specialty Business Services"
+    },
+    {
+      "title": "Eagle Materials Schedules Second Quarter Fiscal 2027 Earnings Release and Conference Call",
+      "url": "https://www.businesswire.com/newsroom/industry/construction-property/residential-real-estate",
+      "published_at": "2026-10-20T22:01:59+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Eagle Materials Inc. announced it will release its financial results for the second quarter of fiscal year 2027 on November 4, 2026.",
+      "symbols": [
+        "EXP"
+      ],
+      "sector": "Basic Materials",
+      "industry": "Building Materials"
+    },
+    {
+      "title": "Hagerty, Inc. Announces Third Quarter 2026 Earnings Release Date",
+      "url": "https://www.morningstar.com/news/pr-newswire/20261020de75950/hagerty-to-report-third-quarter-2026-results-and-host-conference-call-on-tuesday-november-3-2026",
+      "published_at": "2026-10-20T21:32:09+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Hagerty, Inc. has scheduled the release of its third quarter 2026 financial results for the morning of November 3, 2026.",
+      "symbols": [
+        "HGTY"
+      ],
+      "sector": "Financial Services",
+      "industry": "Insurance - Property & Casualty"
+    },
+    {
+      "title": "Nextdoor Holdings, Inc. Mentioned in Industry Commentary on AI Agent Market Trends",
+      "url": "https://www.prnewswire.com/news-releases/ten-million-downloads-in-six-weeks-the-fight-for-the-ai-agent-in-your-pocket-has-started-302914496.html",
+      "published_at": "2026-10-20T21:31:54+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Nextdoor Holdings, Inc. is identified as one of the companies actively developing AI agent features as the market for personal AI assistants evolves.",
+      "symbols": [
+        "NXDR"
+      ],
+      "sector": "Communication Services",
+      "industry": "Internet Content & Information"
+    },
+    {
+      "title": "Wall Street Analysts Believe Precision Drilling (PDS) Could Rally 26.28%: Here's is How to Trade",
+      "url": "https://finnhub.io/api/news?id=5d66f7166917e6bfee0fe491507d5e9b809691468b06fc8b4f9c5c37fd879d19",
+      "published_at": "2026-10-20T12:55:02+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "The mean of analysts' price targets for Precision Drilling (PDS) points to a 26.3% upside in the stock. While this highly sought-after metric has not proven reasonably effective, strong agreement among analysts in raising earnings estimates does indicate an upside in the stock.",
+      "symbols": [
+        "PDS"
+      ],
+      "sector": "Energy",
+      "industry": "Oil & Gas Drilling"
+    },
+    {
+      "title": "Shoals Technologies Group (SHLS) Stock Looks Undervalued Despite Its 72% Five Year Fall",
+      "url": "https://finnhub.io/api/news?id=e87c8584caad2793c471e595191e076e738426c8329267121655fc00e955db0f",
+      "published_at": "2026-10-20T00:20:36+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Shoals Technologies Group has seen its share price fall sharply in recent years, which puts the focus squarely on whether the current valuation still lines up with the cash the business is expected to generate. After such a drawn out slide, the key issue for readers is whether the stock price now reasonably reflects those cash flows or still implies a very different future. The share price has declined 71.8% over the past 5 years, which raises questions about how much long term cash flow...",
+      "symbols": [
+        "SHLS"
+      ],
+      "sector": "Technology",
+      "industry": "Solar"
+    },
+    {
+      "title": "City Therapeutics Announces Closing of $230.0 Million Upsized Initial Public Offering, Including Full Exercise of Underwriters\u2019 Option to Purchase Additional Shares",
+      "url": "https://finnhub.io/api/news?id=ee397ae651993920f2cc289c2b2a8af44caee957d3c09a81c02b21e0a69af53c",
+      "published_at": "2026-10-19T20:01:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "CAMBRIDGE, Mass., Oct. 19, 2026 (GLOBE NEWSWIRE) -- City Therapeutics, Inc. (Nasdaq: CTY) (\u201cCity\u201d or \u201cCity Therapeutics\u201d), a clinical-stage biotechnology company developing the next generation of RNA interference (RNAi) therapeutics, today announced the closing of its upsized initial public offering of 12,777,777 shares of its common stock at a public offering price of $18.00 per share, which includes 1,666,666 shares issued upon the exercise in full by the underwriters of their option to purcha",
+      "symbols": [
+        "CTY"
+      ],
+      "sector": "",
+      "industry": ""
+    },
+    {
+      "title": "Is Exponent (EXPO) Stock Outpacing Its Business Services Peers This Year?",
+      "url": "https://finnhub.io/api/news?id=146eec5f85d2c3c3cbf6dbd5181204bbc971dbaa894cbfd77c8b43a04c997231",
+      "published_at": "2026-10-19T12:40:03+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Here is how Exponent (EXPO) and NTT (NTTYY) have performed compared to their sector so far this year.",
+      "symbols": [
+        "EXPO"
+      ],
+      "sector": "Industrials",
+      "industry": "Engineering & Construction"
+    },
+    {
+      "title": "Smart Sand names James Young CFO: Q2 revenue reaches USD 115.05 million for Smart Sand stock",
+      "url": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/smart-sand-names-james-young-cfo-q2-revenue-reaches-usd-115-05-million-for-smart-sand-stock/70353501",
+      "published_at": "2026-10-18",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "SND"
+      ],
+      "sector": "Energy",
+      "industry": "Oil & Gas Equipment & Services"
+    },
+    {
+      "title": "Did Share Count Update Just Shift TOP Financial Group's (TOP) Investment Narrative?",
+      "url": "https://finnhub.io/api/news?id=f7a19ffa98000ca28175d01ef84f3663e63ffd1ba93ef0f04ab95f9ec106bbf0",
+      "published_at": "2026-10-18T09:19:14+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "TOP Financial Group expanded its board from five to seven members, adding independent director Dean Huge to all key committees and appointing executive director Yuli Yan. The company also closed a US$1.47b shelf registration covering 98,179,613 Class A ordinary shares. By pairing a larger, more experienced board with clear disclosure of 123,706,506 outstanding shares and 100,867,842 free float shares, TOP Financial Group is giving investors more visibility into both its governance structure...",
+      "symbols": [
+        "TOP"
+      ],
+      "sector": "Financial Services",
+      "industry": "Capital Markets"
+    },
+    {
+      "title": "Green Dot Study: 91% Plan More Embedded Finance | GDOT Stock News",
+      "url": "https://www.stocktitan.net/news/GDOT/embedded-finance-investments-climb-despite-rising-risks-and-7d5q5tn8f6my.html",
+      "published_at": "2026-10-15",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "GDOT"
+      ],
+      "sector": "Financial Services",
+      "industry": "Credit Services"
+    },
+    {
+      "title": "Digi Power X secures $200m in debt financing for Alabama data center project - DCD",
+      "url": "https://www.datacenterdynamics.com/en/news/digi-power-x-secures-200m-in-debt-financing-for-alabama-data-center-project",
+      "published_at": "2026-10-15",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "DGXX"
+      ],
+      "sector": "Utilities",
+      "industry": "Utilities - Independent Power Producers"
+    },
+    {
+      "title": "Why Is QuantumScape (QS) Stock Trending After Hours",
+      "url": "https://www.benzinga.com/markets/equities/26/10/62402851/quantumscape-shares-after-hours-analyst-target-cuts-q3-earnings",
+      "published_at": "2026-10-16T03:09:09+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "QuantumScape shares rise 0.33% after hours as investors weigh analyst price target cuts ahead of third-quarter earnings.",
+      "symbols": [
+        "QS"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Auto Parts"
+    },
+    {
+      "title": "Site Centers to voluntarily de-list its common shares",
+      "url": "https://markets.businessinsider.com/news/stocks/site-centers-to-voluntarily-de-list-its-common-shares-1036632575",
+      "published_at": "2026-10-15T23:10:18+00:00",
+      "publication_precision": "timestamp",
+      "source": "gnews",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Site Centers (SITC) announced its intention to provide notice to the New York Stock Exchange of its plan to voluntarily de-list its common share...",
+      "symbols": [
+        "SITC"
+      ],
+      "sector": "Real Estate",
+      "industry": "REIT - Retail"
+    },
+    {
+      "title": "nCino, Appian, Autodesk, The Trade Desk, and AppLovin Stocks Trade Up, What You Need To Know",
+      "url": "https://finnhub.io/api/news?id=e34fe0fbac46d0063186f7bef1062f8233a7e2125fc0250a3452c461aa17067c",
+      "published_at": "2026-10-15T20:03:09+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "A number of stocks jumped in the afternoon session after software-as-a-service and broader technology equities rebounded as falling Treasury yields attracted dip-buyers back into the market following a sharp, AI-driven sell-off in previous sessions.",
+      "symbols": [
+        "NCNO"
+      ],
+      "sector": "Technology",
+      "industry": "Software - Application"
+    },
+    {
+      "title": "Herbalife (HLF) Is Up 12.2% After Announcing US$250 Million Buyback Program And Transformation Update \u2013 Has The Bull Case Changed?",
+      "url": "https://finnhub.io/api/news?id=2022a6482304f2d8601a04ed071ee5811c1ffe73d414d4a27b1f513b598078ee",
+      "published_at": "2026-10-15T12:13:34+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "In September, Herbalife Ltd. authorized a US$250 million share repurchase program and, earlier this month, presented at the Maxim Growth Summit 2026 in New York, where Senior VP of Finance & Transformation Scott Schaefer discussed the company\u2019s initiatives. This combination of capital return plans and public communication about Herbalife\u2019s transformation efforts adds fresh context to how investors may view its longer-term positioning. We\u2019ll now examine how Herbalife\u2019s new US$250 million...",
+      "symbols": [
+        "HLF"
+      ],
+      "sector": "Consumer Defensive",
+      "industry": "Packaged Foods"
+    },
+    {
+      "title": "Deutsche Bank Upgrades Fortrea Holdings to Buy, Raises Price Target to $25",
+      "url": "https://www.benzinga.com/news/26/10/62375747/deutsche-bank-upgrades-fortrea-holdings-buy-raises-price-target-25",
+      "published_at": "2026-10-15T10:34:09+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "FTRE"
+      ],
+      "sector": "Healthcare",
+      "industry": "Biotechnology"
+    },
+    {
+      "title": "H&R Block (HRB) Could Be 11% Undervalued Following Chiefs Partnership",
+      "url": "https://finnhub.io/api/news?id=219ad1e5237a3277f83fbd1bac15a36998b8dab1341f5ed083cd75e953a47758",
+      "published_at": "2026-10-15T06:18:03+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "H&R Block (HRB) just signed a multiyear deal with the Kansas City Chiefs that makes it the team\u2019s Exclusive Tax Preparation Partner through 2030, tying tax services directly to fan engagement. Recent trading points to building momentum in H&R Block, with a 1-day share price return of 5.0%, a 7-day move of 6.63%, and a 90-day gain of 9.96%. This comes even though the 1-year total shareholder return declined 6.16%, while the 5-year total shareholder return sits at 120.63%. Capitalize on the...",
+      "symbols": [
+        "HRB"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Personal Services"
+    },
+    {
+      "title": "News & Events :: Mammoth Energy Services, Inc. (TUSK)",
+      "url": "https://ir.mammothenergy.com/news-events",
+      "published_at": "2026-10-14",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "TUSK"
+      ],
+      "sector": "Industrials",
+      "industry": "Conglomerates"
+    },
+    {
+      "title": "Nubank, Carlyle, StepStone Group, Cohen & Steers, and Houlihan Lokey Shares Plummet, What You Need To Know",
+      "url": "https://finnhub.io/api/news?id=00e822f273fb0b715d55db827b47a0cad8b840b4249a7d01e393f68ea6c2d12e",
+      "published_at": "2026-10-14T19:16:07+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "A number of stocks fell in the afternoon session after September consumer price inflation accelerated to 3.7% and core inflation topped estimates, reigniting concerns over Federal Reserve interest rate hikes.",
+      "symbols": [
+        "HLI"
+      ],
+      "sector": "Financial Services",
+      "industry": "Capital Markets"
+    },
+    {
+      "title": "Intuitive Machines (LUNR) Could Be 47% Undervalued Despite Recent Share Price Pressure",
+      "url": "https://finnhub.io/api/news?id=b4b77dd69df8b4ec6754589cf191aef4ac2981f54282606b04252bfb629b66fc",
+      "published_at": "2026-10-14T18:15:43+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Intuitive Machines (LUNR) is back in focus after recent trading pressure, with the share price closing at US$12.18 and short term returns turning negative over the past week and month. Short term momentum for Intuitive Machines has clearly cooled, with the share price down 19.1% over the past week and 31.9% year to date. However, the three year total shareholder return of about 2.4x still points to a very strong earlier run that continues to frame how investors gauge both growth potential and...",
+      "symbols": [
+        "LUNR"
+      ],
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense"
+    },
+    {
+      "title": "Vir Biotechnology, Gilead Strike Deal for Novel Tumor Treatments",
+      "url": "https://www.benzinga.com/markets/biotech/26/10/62362938/vir-biotechnology-gilead-strike-deal-for-novel-tumor-treatments",
+      "published_at": "2026-10-14T16:58:37+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Vir Biotechnology and Gilead collaborate on novel T-cell engagers for solid tumors in a deal worth up to $1.87 billion, plus royalties.",
+      "symbols": [
+        "VIR"
+      ],
+      "sector": "Healthcare",
+      "industry": "Biotechnology"
+    },
+    {
+      "title": "Aktis Oncology: Padcev Is Building The Market It Wants",
+      "url": "https://finnhub.io/api/news?id=bcbc10c8f90af474db000632c6c109fad38fe6832cc3d1079dc7606804a41bda",
+      "published_at": "2026-10-14T16:27:19+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Aktis Oncology is undervalued, trading below IPO price despite robust cash reserves and two independent clinical programs. Read more on AKTS stock here.",
+      "symbols": [
+        "AKTS"
+      ],
+      "sector": "Healthcare",
+      "industry": "Biotechnology"
+    },
+    {
+      "title": "Banner (BANR) Reports Next Week: Wall Street Expects Earnings Growth",
+      "url": "https://finnhub.io/api/news?id=b767d1dd7a0e1d8ead65400bf4099aa02a5efcaf5a34746235d0da3ac7ee8c76",
+      "published_at": "2026-10-14T13:00:14+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Banner (BANR) doesn't possess the right combination of the two key ingredients for a likely earnings beat in its upcoming report. Get prepared with the key expectations.",
+      "symbols": [
+        "BANR"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "Palmer Square Capital BDC Inc. Announces Third Quarter 2026 Earnings Release and Conference Call",
+      "url": "https://finnhub.io/api/news?id=42893d247168174713e6f120067fec3d3118c7b67f1b6e3001ccd824e7b0ff96",
+      "published_at": "2026-10-14T11:00:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "MISSION WOODS, Kan., October 14, 2026--Palmer Square Capital BDC Inc. (NYSE: PSBD) (\"Palmer Square\" or the \"Company\"), an externally managed business development company, today announced that it will release its financial results for the third quarter ended September 30, 2026, before the market opens on Wednesday, November 4, 2026. Palmer Square will host a conference call at 1:00 pm ET that day to review its financial performance and conduct a question-and-answer session.",
+      "symbols": [
+        "PSBD"
+      ],
+      "sector": "Financial Services",
+      "industry": "Asset Management"
+    },
+    {
+      "title": "Should Value Investors Buy JAKKS Pacific (JAKK) Stock?",
+      "url": "https://finnhub.io/api/news?id=01ca5ba2d5c71346f63f354a47aac32dc519475c9a9f3779d82dfb477dceaec6",
+      "published_at": "2026-10-13T12:40:07+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Here at Zacks, our focus is on the proven Zacks Rank system, which emphasizes earnings estimates and estimate revisions to find great stocks. Nevertheless, we are always paying attention to the latest value, growth, and momentum trends to underscore strong picks.",
+      "symbols": [
+        "JAKK"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Leisure"
+    },
+    {
+      "title": "Ondas Says European Aviation Regulator Certified Its Missile Protection System On Bombardier Global 7500 Jet",
+      "url": "https://www.benzinga.com/quote/ONDS",
+      "published_at": "2026-10-13T12:34:26+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "ONDS"
+      ],
+      "sector": "Technology",
+      "industry": "Communication Equipment"
+    },
+    {
+      "title": "Mineralys Therapeutics (MLYS) Shares New Lorundrostat Data, Is The Stock A Bargain?",
+      "url": "https://finnhub.io/api/news?id=4441b776f9e0150db825360dd637590953c0cb7b7cb1206a42cab8ea2c013e0e",
+      "published_at": "2026-10-12T23:26:55+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "New lorundrostat data puts Mineralys Therapeutics in focus Mineralys Therapeutics (MLYS) has drawn fresh attention after sharing new analyses from its Phase 3 Launch-HTN and Phase 2 Explore-OSA trials, highlighting lorundrostat's performance in uncontrolled hypertension and sleep apnea. The company reported that 46% of lorundrostat treated participants in Launch-HTN reached the AHA/ACC recommended office systolic blood pressure target at Week 12. This is a key clinical outcome for patients...",
+      "symbols": [
+        "MLYS"
+      ],
+      "sector": "Healthcare",
+      "industry": "Biotechnology"
+    },
+    {
+      "title": "Acuity Brands (AYI): Buy, Sell, or Hold Post Q3 Earnings?",
+      "url": "https://finnhub.io/api/news?id=f5b0715efc052aa6dd22f8b8fb7b424e328943810f31205e5f7c7f581ea8fa2f",
+      "published_at": "2026-10-12T17:43:03+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Although Acuity Brands (currently trading at $298.23 per share) has gained 5.7% over the last six months, it has trailed the S&P 500\u2019s 12.8% return during that period. This might have investors contemplating their next move.",
+      "symbols": [
+        "AYI"
+      ],
+      "sector": "Industrials",
+      "industry": "Electrical Equipment & Parts"
+    },
+    {
+      "title": "Will First Busey (BUSE) Beat Estimates Again in Its Next Earnings Report?",
+      "url": "https://finnhub.io/api/news?id=06e7e26f56851d4d0dc989eddeb1d7c2a1054d52d99fed03543cdaaeeb2556cf",
+      "published_at": "2026-10-12T15:10:04+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "First Busey (BUSE) has an impressive earnings surprise history and currently possesses the right combination of the two key ingredients for a likely beat in its next quarterly report.",
+      "symbols": [
+        "BUSE"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "FuelCell Energy Appoints Manufacturing Executive to Lead Expansion Toward 500 MW Annual Capacity",
+      "url": "https://finnhub.io/api/news?id=7e1f2168e745b05e2f78edb75633132944be574316a7f08ad35d11e686926817",
+      "published_at": "2026-10-12T15:07:12+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "FuelCell Energy has appointed John Dansby to oversee manufacturing scale-up at its Connecticut facility, targeting 500 megawatts of annual production capacity as the company prepares to meet demand for distributed power systems. Key Investor TakeawaysFuelCell Energy (NASDAQ:FCEL) has appointed John Dansby as Senior Vice President, Scale Up Manufacturing, to lead its production expansion strategy.",
+      "symbols": [
+        "FCEL"
+      ],
+      "sector": "Industrials",
+      "industry": "Electrical Equipment & Parts"
+    },
+    {
+      "title": "Quantum (QMCO) Shares Climbed, What Is Behind The Fresh Attention?",
+      "url": "https://finnhub.io/api/news?id=6af43c95b6198913ad0f7348600c619f4aae3b8130d8d3cb451bf74606ffde90",
+      "published_at": "2026-10-10T07:11:19+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Quantum (QMCO) drew investor attention after appointing industry veteran James C. Clancy as Chief Operating Officer, shifting him from the board into a more hands-on role focused on execution and ongoing transformation efforts. Recent trading has been volatile for Quantum, with a 1-day share price return of 4.27% and a 7-day share price return that declined 11.81%. However, a 90-day share price return of 203.64% and a 1-year total shareholder return of 177.60% point to strong momentum that...",
+      "symbols": [
+        "QMCO"
+      ],
+      "sector": "Technology",
+      "industry": "Computer Hardware"
+    },
+    {
+      "title": "Exponent (EXPO) Stock Looks Reasonable Against Its Cash Flow Value",
+      "url": "https://finnhub.io/api/news?id=060af8c756a62ca69ee95d0cd0876ac876619db612af54802af0a99f5f6b0b9f",
+      "published_at": "2026-10-10T03:17:41+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Exponent has had a mixed share price journey in recent years, and that uneven path puts the spotlight squarely on whether the current US$69.81 price is supported by the cash the business can generate. With a Discounted Cash Flow (DCF) intrinsic value estimate available, the question is how closely that market tag lines up with the cash flow outlook investors are effectively paying for today. Over the past 5 years the stock has declined 32.9%, which makes the gap between long term share...",
+      "symbols": [
+        "EXPO"
+      ],
+      "sector": "Industrials",
+      "industry": "Engineering & Construction"
+    },
+    {
+      "title": "Elmet Group (ELMT) Stock Sees Fair Value Lift After Analyst Backing For Growth Projects",
+      "url": "https://finnhub.io/api/news?id=76aec60ff520b3745223335e9e99110e98c65bef3cfd7f246517e2bde375d84b",
+      "published_at": "2026-10-09T23:12:26+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Elmet Group\u2019s analyst fair value target has shifted from US$23 to US$25, which provides a fresh reference point for thinking about where the stock might be valued today. Research updates link this change to new government funding commitments, capacity projects and the Elmet Refining & Trading segment. Analysts see these factors as important components of the company\u2019s long term story. Read on to see what is driving these revised assumptions and how to keep track of the evolving Elmet Group...",
+      "symbols": [
+        "ELMT"
+      ],
+      "sector": "Industrials",
+      "industry": "Aerospace & Defense"
+    },
+    {
+      "title": "Should Value Investors Buy Plains Group (PAGP) Stock?",
+      "url": "https://finnhub.io/api/news?id=6fce4426f22b99f6dc920502de681082d626a1f23b57fe70a7f13596397c6c13",
+      "published_at": "2026-10-09T12:40:03+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Here at Zacks, our focus is on the proven Zacks Rank system, which emphasizes earnings estimates and estimate revisions to find great stocks. Nevertheless, we are always paying attention to the latest value, growth, and momentum trends to underscore strong picks.",
+      "symbols": [
+        "PAGP"
+      ],
+      "sector": "Energy",
+      "industry": "Oil & Gas Midstream"
+    },
+    {
+      "title": "Full Transcript: Compass Minerals Intl Q3 2026 Earnings Call",
+      "url": "https://www.benzinga.com/news/26/10/62266158/full-transcript-compass-minerals-intl-q3-2026-earnings-call",
+      "published_at": "2026-10-09T09:47:01+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Compass Minerals Intl (NYSE:CMP) reported third-quarter financial results on Thursday. The transcript from the company&#39;s third-quarter earnings call has been provided below.\nBenzinga APIs provide real-time access to",
+      "symbols": [
+        "CMP"
+      ],
+      "sector": "Basic Materials",
+      "industry": "Other Industrial Metals & Mining"
+    },
+    {
+      "title": "NPK International: Recent Sell-Off = Good Buying Opportunity For This Datacenter Related Stock",
+      "url": "https://finnhub.io/api/news?id=95f6c039f317cc190135497d211b7de26e44d953f1e7e243a9b0745cc6edfabb",
+      "published_at": "2026-10-09T04:52:38+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "NPK International is a buy, trading at a 35% discount to its recent peak, with compelling valuation and robust sector tailwinds. Read more on NPKI stock here.",
+      "symbols": [
+        "NPKI"
+      ],
+      "sector": "Industrials",
+      "industry": "Building Products & Equipment"
+    },
+    {
+      "title": "Itron (ITRI) After Its Grid Reliability Launch And The Undervalued Narrative",
+      "url": "https://finnhub.io/api/news?id=d985dc1a77a528b35760103f0d0d55b6041c0f228b2684f1017ab8c3bae3dc82",
+      "published_at": "2026-10-09T03:18:51+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Itron stock: why the AGR expansion matters now Itron (ITRI) has just broadened its Advanced Grid Reliability platform with new Outage Awareness and Fault Prevention bundles, now available in North America, putting real time grid data and analytics at the center of its pitch to utilities. Despite the AGR expansion and a new grid reliability offering unveiled in early October, Itron\u2019s share price has slid about 12.8% over the past month and is down roughly 10.8% year to date, while the 1 year...",
+      "symbols": [
+        "ITRI"
+      ],
+      "sector": "Technology",
+      "industry": "Scientific & Technical Instruments"
+    },
+    {
+      "title": "Palantir Technologies, Doximity, Snowflake, and Teradata Shares Skyrocket, What You Need To Know",
+      "url": "https://finnhub.io/api/news?id=29c86b547f0f7ad6ac488669abb883e65d3136f44a32e451de24eae58c70e3fb",
+      "published_at": "2026-10-08T22:16:09+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "A number of stocks jumped in the afternoon session after a comprehensive industry report revealed that infrastructure service spending surged by more than double in the third quarter thanks to accelerating artificial intelligence adoption.",
+      "symbols": [
+        "DOCS"
+      ],
+      "sector": "Healthcare",
+      "industry": "Health Information Services"
+    },
+    {
+      "title": "Stocks making big moves yesterday: Champion Homes, Strategy, Penguin Solutions, Cognex, and FuelCell Energy",
+      "url": "https://finnhub.io/api/news?id=896c7232f15a3d7b8be6b93f3214206ecfc6b08bc0d288199db3de2796fc44a5",
+      "published_at": "2026-10-08T19:20:09+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Check out the companies making headlines yesterday:",
+      "symbols": [
+        "FCEL"
+      ],
+      "sector": "Industrials",
+      "industry": "Electrical Equipment & Parts"
+    },
+    {
+      "title": "Do Options Traders Know Something About ArcBest Stock We Don't?",
+      "url": "https://finnhub.io/api/news?id=8059bd7a2c2d1cba843afee5c41f686c7aecefe8fed4e9e6f691ffd6cc3c1db3",
+      "published_at": "2026-10-08T19:15:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Investors need to pay close attention to ARCB stock based on the movements in the options market lately.",
+      "symbols": [
+        "ARCB"
+      ],
+      "sector": "Industrials",
+      "industry": "Trucking"
+    },
+    {
+      "title": "Acuity (AYI) Flags Robust Intelligent Spaces Acquisition Pipeline On Earnings Call",
+      "url": "https://finnhub.io/api/news?id=dc3734d22a1ab9de8b7ddf9303da061c96e88c322934ae16e579b0b39f61ae11",
+      "published_at": "2026-10-08T17:17:22+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Acuity Brands (NYSE: AYI) told investors on its latest earnings call that it is actively pursuing acquisitions for its Intelligent Spaces segment. Management highlighted a sizeable pipeline of potential Intelligent Spaces targets that it described as focused on high quality businesses. The firm framed these potential deals as a way to accelerate the growth of Intelligent Spaces and reshape its long term business mix. The push to buy Intelligent Spaces assets is only one piece of what is...",
+      "symbols": [
+        "AYI"
+      ],
+      "sector": "Industrials",
+      "industry": "Electrical Equipment & Parts"
+    },
+    {
+      "title": "Full Transcript: Hagerty Q2 2026 Earnings Call",
+      "url": "https://www.benzinga.com/news/26/10/62250441/full-transcript-hagerty-q2-2026-earnings-call",
+      "published_at": "2026-10-08T15:17:15+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "On Wednesday, Hagerty (NYSE:HGTY) discussed second-quarter financial results during its earnings call. The full transcript is provided below.\nBenzinga APIs provide real-time access to earnings call transcripts and",
+      "symbols": [
+        "HGTY"
+      ],
+      "sector": "Financial Services",
+      "industry": "Insurance - Property & Casualty"
+    },
+    {
+      "title": "nCino Announces Partnership With Parlay To Resell Its AI Loan Intake Software To SBA Lenders",
+      "url": "https://www.benzinga.com/quote/INBK",
+      "published_at": "2026-10-08T13:04:28+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "NCNO"
+      ],
+      "sector": "Technology",
+      "industry": "Software - Application"
+    },
+    {
+      "title": "Vishay Precision Group Announces Date for its Third Quarter Fiscal 2026 Earnings Conference Call",
+      "url": "https://finnhub.io/api/news?id=184c87e52c687e09c534a6ccea50658243cf1ce4876f6fefe5b233b252b42b63",
+      "published_at": "2026-10-08T12:30:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "CHESTERBROOK, Pa., Oct. 08, 2026 (GLOBE NEWSWIRE) -- Vishay Precision Group, Inc. (NYSE: VPG), a leader in precision measurement and sensing technologies, will release its financial results for the third quarter of fiscal 2026 before the opening of the market on Wednesday, November 4, 2026. Ziv Shoshani, chief executive officer, and Bill Clancy, chief financial officer, will host a conference call that day (Wednesday, November 4, 2026) at 9:00 a.m. U.S. eastern time. To access the conference cal",
+      "symbols": [
+        "VPG"
+      ],
+      "sector": "Technology",
+      "industry": "Scientific & Technical Instruments"
+    },
+    {
+      "title": "First Internet Bancorp shares are trading lower after the company reported worse-than-expected Q3 financial results.",
+      "url": "https://finnhub.io/api/news?id=bf7c826e00fc707ba8d55f5dbe091d0ff17f27dce15671669d5d9387286b25f8",
+      "published_at": "2026-10-08T09:04:28+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "TBBK"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "Quantum Corp. (QMCO) is a Great Momentum Stock: Should You Buy?",
+      "url": "https://finnhub.io/api/news?id=b38fe479fa3aa105255331f0922255e09560a86ba840edb50f7c038657467cbf",
+      "published_at": "2026-10-07T15:00:02+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Does Quantum Corp. (QMCO) have what it takes to be a top stock pick for momentum investors? Let's find out.",
+      "symbols": [
+        "QMCO"
+      ],
+      "sector": "Technology",
+      "industry": "Computer Hardware"
+    },
+    {
+      "title": "NovelVox Achieves Five9 Select ISV Partner Status to Accelerate CX Transformation in Banking, Credit Unions, and Healthcare",
+      "url": "https://finnhub.io/api/news?id=cf6a10a7328f68fbdcd825f46e03f83f2dfc014f84d80d6e05e4159cfce3b460",
+      "published_at": "2026-10-07T13:00:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "NovelVox, the execution layer for AI and unified agent experiences in regulated industries, today announced that it has achieved Select ISV Partner status with Five9 (NASDAQ: FIVN), provider of the Intelligent CX Platform. The elevated designation builds on NovelVox's existing Accreditation as a Five9 ISV partner and establishes a formal reseller relationship between the two companies, enabling a direct offer of NovelVox's Agent Accelerator solutions for banking, credit unions, and healthcare ve",
+      "symbols": [
+        "FIVN"
+      ],
+      "sector": "Technology",
+      "industry": "Software - Infrastructure"
+    },
+    {
+      "title": "Ondas Receives Over $165M Orders During Second Half Of August Through Oct. 1",
+      "url": "https://www.benzinga.com/news/26/10/62214509/ondas-receives-over-165m-orders-during-second-half-august-through-oct-1",
+      "published_at": "2026-10-07T12:34:34+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "ONDS"
+      ],
+      "sector": "Technology",
+      "industry": "Communication Equipment"
+    },
+    {
+      "title": "Ondas Secures Over $165 Million in New Orders Since Last Order Update",
+      "url": "https://www.ondas.com/post/ondas-secures-over-165-million-in-new-orders-since-last-order-update",
+      "published_at": "2026-10-07T12:32:43.303000+00:00",
+      "publication_precision": "timestamp",
+      "source": "saved source",
+      "provenance": "source_supplied_not_publisher_checked",
+      "summary": "",
+      "symbols": [
+        "ONDS"
+      ],
+      "sector": "",
+      "industry": ""
+    },
+    {
+      "title": "UTime signs agreements to grant 1M shares for services | FXHO SEC Filing - Form 6-K",
+      "url": "https://www.stocktitan.net/sec-filings/FXHO/6-k-u-time-ltd-current-report-foreign-issuer-37a3c44ae187.html",
+      "published_at": "2026-10-06",
+      "publication_precision": "date",
+      "source": "parallel",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "",
+      "symbols": [
+        "FXHO"
+      ],
+      "sector": "Technology",
+      "industry": "Consumer Electronics"
+    },
+    {
+      "title": "CubeSmart Announces the Date of Its Third Quarter 2026 Earnings Release and Conference Call",
+      "url": "https://finnhub.io/api/news?id=1487c70fbf48c9e9d1e656d87f6a60c07bea3b9c16e239f76c78c8ebe554997d",
+      "published_at": "2026-10-06T20:15:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "MALVERN, Pa., Oct. 06, 2026 (GLOBE NEWSWIRE) -- CubeSmart (NYSE: CUBE) today announced that the Company will release financial results for the three-month period ended September 30, 2026 after the market close on Thursday, October 29, 2026. An accompanying conference call will be held at 11:00 a.m. ET on Friday, October 30, 2026. A live webcast of the conference call will be available online from the investor relations page of the Company\u2019s corporate website at investors.cubesmart.com. Telephone",
+      "symbols": [
+        "CUBE"
+      ],
+      "sector": "Real Estate",
+      "industry": "REIT - Industrial"
+    },
+    {
+      "title": "Can Medifast's Better Client Retention Support Revenue Stabilization?",
+      "url": "https://finnhub.io/api/news?id=d0a714541c8d5bd91a919af8b7d5719cba3390c4770716679f21b309e9f0cdb8",
+      "published_at": "2026-10-06T15:00:00+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "MED's revenue is stabilizing as coach productivity and client retention improve, though a shrinking coach base continues to weigh on results.",
+      "symbols": [
+        "MED"
+      ],
+      "sector": "Consumer Cyclical",
+      "industry": "Personal Services"
+    },
+    {
+      "title": "HomeTrust Bancshares, Inc.'s Equity Buyback announced on August 4, 2026, has closed with 832,000 shares, representing 5.02% for $39.69 million.",
+      "url": "https://www.marketscreener.com/news/hometrust-bancshares-inc-s-equity-buyback-announced-on-august-4-2026-has-closed-with-832-000-sha-ce785dd8dd8bf622",
+      "published_at": "2026-10-05T21:21:52+00:00",
+      "publication_precision": "timestamp",
+      "source": "gnews",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "The company closed its plan on October 5, 2026....",
+      "symbols": [
+        "HTB"
+      ],
+      "sector": "Financial Services",
+      "industry": "Banks - Regional"
+    },
+    {
+      "title": "AppLovin Rallies 6% as Ad-Tech Cluster Splits Three Ways; Digital Turbine Edges Higher, Trade Desk Lags",
+      "url": "https://finnhub.io/api/news?id=23c3dc5b26b9e8ab6ab0116b8af4ec329ac6048954104ad427660aa3d26198b2",
+      "published_at": "2026-10-05T15:41:08+00:00",
+      "publication_precision": "timestamp",
+      "source": "finnhub",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "AppLovin surges while its ad-tech peers move in opposite directions, raising a question that a single morning rally cannot answer: whether a stock down 58% for the year has finally found its floor or is simply catching its breath.",
+      "symbols": [
+        "APPS"
+      ],
+      "sector": "Technology",
+      "industry": "Software - Application"
+    },
+    {
+      "title": "Ondas Receives $56 Million Order in Precision Strike Business for Electronic Safe & Arm Devices Supporting European Loitering Munition Program",
+      "url": "https://www.ondas.com/post/ondas-receives-56-million-order-in-precision-strike-business-for-electronic-safe-arm-devices-supp",
+      "published_at": "2026-10-05T12:30:02+00:00",
+      "publication_precision": "timestamp",
+      "source": "saved source",
+      "provenance": "source_supplied_not_publisher_checked",
+      "summary": "",
+      "symbols": [
+        "ONDS"
+      ],
+      "sector": "",
+      "industry": ""
+    },
+    {
+      "title": "Transcript: Victory Capital Holdings Q2 2026 Earnings Conference Call",
+      "url": "https://www.benzinga.com/news/26/10/62158534/transcript-victory-capital-holdings-q2-2026-earnings-conference-call",
+      "published_at": "2026-10-05T11:55:42+00:00",
+      "publication_precision": "timestamp",
+      "source": "alpaca",
+      "provenance": "api_supplied_publisher_not_checked",
+      "summary": "Victory Capital Holdings (NASDAQ:VCTR) released second-quarter financial results and hosted an earnings call on Thursday. Read the complete transcript below.\nBenzinga APIs provide real-time access to earnings call",
+      "symbols": [
+        "VCTR"
+      ],
+      "sector": "Financial Services",
+      "industry": "Asset Management"
+    }
+  ],
+  "usable_stories": 204,
+  "broad_stories": 9
+}

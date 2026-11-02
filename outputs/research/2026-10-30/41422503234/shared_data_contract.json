@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "collection_scope": {
+    "min_market_cap": null,
+    "min_month_performance_pct": null,
+    "min_price": null,
+    "max_market_cap": null,
+    "max_float": null,
+    "min_float": null,
+    "min_week_performance_pct": null,
+    "min_average_volume": null,
+    "min_relative_volume": null,
+    "exchanges": [
+      "NASDAQ",
+      "NYSE"
+    ],
+    "country": "USA",
+    "allow_missing_float": true
+  },
+  "discovery_filters": {
+    "min_market_cap": 100000000,
+    "min_month_performance_pct": null,
+    "min_price": 2,
+    "max_market_cap": 10000000000,
+    "max_float": null,
+    "min_float": null,
+    "min_week_performance_pct": null,
+    "min_average_volume": 100000,
+    "min_relative_volume": null,
+    "exchanges": [
+      "NASDAQ",
+      "NYSE"
+    ],
+    "country": "USA",
+    "allow_missing_float": true
+  },
+  "profiles": {
+    "short_hold": {
+      "enabled": true,
+      "filters": {
+        "min_market_cap": 100000000,
+        "min_month_performance_pct": null,
+        "min_price": 2,
+        "max_market_cap": 10000000000,
+        "max_float": null,
+        "min_float": null,
+        "min_week_performance_pct": null,
+        "min_average_volume": 100000,
+        "min_relative_volume": null,
+        "exchanges": [
+          "NASDAQ",
+          "NYSE"
+        ],
+        "country": "USA",
+        "allow_missing_float": true
+      },
+      "output": "screener.csv",
+      "selection": "Existing selection unchanged; capped research runs use the saved stable sample"
+    },
+    "long_hold": {
+      "enabled": false,
+      "filters": null,
+      "output": null
+    }
+  },
+  "files": {
+    "basic_all.csv": "Discovery-filtered basic facts only",
+    "extended.csv": "Selected detailed rows with source metadata",
+    "tradingview_snapshot.json.gz": "Optional broad raw provider snapshot before numeric filters"
+  },
+  "stage_status": {
+    "basic_all.csv": "BASIC_QUOTE_ONLY",
+    "extended.csv": "PER_ROW_STATUS_REQUIRED"
+  },
+  "retention": "Proposal only: deduplicate shared news by evidence identity, compress immutable raw receipts, choose retention before expansion. No deletion or storage change enabled."
+}
