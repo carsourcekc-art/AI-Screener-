@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "updated": "2026-11-02",
+  "current_document": "docs/SCREENER_CURRENT.md",
+  "tested_baseline_code": "55c250529aeadabc9fccfe92b306f641c826d603",
+  "latest_live_run": "41385691186",
+  "features": [
+    {
+      "id": "finviz_display",
+      "status": "IMPLEMENTED_LIVE_UPDATE_PENDING",
+      "caller": "scripts/run_research.py source_delivery",
+      "outputs": [
+        "finviz.csv",
+        "screener_details.csv"
+      ],
+      "next": "Validate new85column display in next authorized run"
+    },
+    {
+      "id": "weekly_news_digests",
+      "status": "IMPLEMENTED_LIVE_VALIDATION_PENDING",
+      "caller": "scripts/enrich_research.py and scripts/finish_full_screener_run.py",
+      "outputs": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w",
+        "Digest 1w",
+        "Digest 2w",
+        "Digest 3w",
+        "Digest 4w"
+      ],
+      "next": "Measure per bucket coverage and shared Gemini attempts"
+    },
+    {
+      "id": "market_reports",
+      "status": "IMPLEMENTED_LIVE_VALIDATION_PENDING",
+      "caller": "scripts/enrich_research.py",
+      "outputs": [
+        "market_report_daily.md",
+        "market_report_weekly.md",
+        "market_report_monthly.md",
+        "market_news.json",
+        "market_data.json"
+      ],
+      "next": "Measure bounded source attempts and partial historical coverage"
+    },
+    {
+      "id": "finviz_transactions",
+      "status": "LIVE_VALIDATED_WITH_GAPS",
+      "caller": "src/screener/finviz_backup.py final retained rows",
+      "outputs": [
+        "Insider Transactions",
+        "Institutional Transactions"
+      ],
+      "next": "Run41385691186 each24of25; period unknown; retain provenance"
+    },
+    {
+      "id": "five_year_ranges",
+      "status": "LIVE_VALIDATED_WITH_GAPS",
+      "caller": "collectors/smcolab_extended.py",
+      "outputs": [
+        "5-Year High",
+        "5-Year Low"
+      ],
+      "next": "Run41385691186 each24of25; retain dates and history reasons"
+    },
+    {
+      "id": "calculation_compatibility",
+      "status": "PARTIAL",
+      "caller": "collectors/smcolab_extended.py and collectors/field_enrichment.py",
+      "outputs": [
+        "docs/evidence/finviz_comparison_2026-11-02.json"
+      ],
+      "next": "Verify annual inclusive window and quarterly EPS correction; investigate SITC adjustment, intraday volume and fundamental periods"
+    },
+    {
+      "id": "offering_dilution_flag",
+      "status": "IMPLEMENTED_NEWS_SIGNAL_ONLY",
+      "caller": "collectors/smcolab_extended.py",
+      "outputs": [
+        "Offering/Dilution Flag"
+      ],
+      "next": "Keyword signal does not establish issued shares"
+    },
+    {
+      "id": "structured_dilution",
+      "status": "PLANNED",
+      "caller": null,
+      "outputs": [],
+      "next": "Add dated shelf/ATM capacity, offering announced/priced/completed, actual issuance and share count changes separately"
+    },
+    {
+      "id": "official_event_filings",
+      "status": "PLANNED",
+      "caller": null,
+      "outputs": [],
+      "next": "Structured8K and relevantEX99 evidence with dates and links"
+    },
+    {
+      "id": "beneficial_holder_filings",
+      "status": "PLANNED",
+      "caller": null,
+      "outputs": [],
+      "next": "13D/13G named holders, amendments, filing/event dates; not complete institutional totals"
+    },
+    {
+      "id": "cash_runway",
+      "status": "PROPOSED_NEW_FIELD",
+      "caller": null,
+      "outputs": [],
+      "next": "No recovered original request; define cash and operating burn periods before adding"
+    },
+    {
+      "id": "short_interest_coverage",
+      "status": "PARTIAL",
+      "caller": "collectors/field_enrichment.py and collectors/short_history_fields.py",
+      "outputs": [
+        "Short Interest",
+        "Short Float",
+        "Short Ratio"
+      ],
+      "next": "Audit listed versus OTC scope; separate monthly positions from daily short sale volume"
+    },
+    {
+      "id": "source_quotas",
+      "status": "IMPLEMENTED_CREDIT_METER_PARTIAL",
+      "caller": "collectors/news_api_budget.py and collectors/news_provider_discovery.py",
+      "outputs": [
+        "news_api_usage.json",
+        "run_summary.json"
+      ],
+      "next": "Useful fills and account allowances guide caps; actual tokens/credits incompletely metered"
+    },
+    {
+      "id": "groq_nvidia",
+      "status": "COMPARISON_ONLY",
+      "caller": "scripts/compare_saved_ai.py",
+      "outputs": [],
+      "next": "Groq browser blocked; production routing requires separate bounded design"
+    },
+    {
+      "id": "bulk_discovery",
+      "status": "OPTIONAL_NOT_DEFAULT",
+      "caller": "scripts/run_research.py",
+      "outputs": [
+        "bulk_discovery_report.json"
+      ],
+      "next": "Compare TradingView versus Yahoo coverage and time before changing default"
+    },
+    {
+      "id": "long_hold_profile",
+      "status": "PLANNED_DISABLED",
+      "caller": null,
+      "outputs": [],
+      "next": "Reuse shared sources then add separate filters/output after short hold reliability"
+    }
+  ]
+}

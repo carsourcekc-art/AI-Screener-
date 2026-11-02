@@ -167,7 +167,7 @@ def test_gemini_still_runs_if_market_and_web_fail_and_checkpoints_rows(tmp_path)
     checkpoints = []
     out, report = module.enrich(pd.DataFrame({"Ticker": ["AAA"]}), session="2026-10-15", cutoff=CUTOFF,
         destination=tmp_path, cache_dir=tmp_path / "cache", settings=runtime_settings({}),
-        benchmark_fetcher=fail, web_enricher=fail, digest_enricher=digest,
+        benchmark_fetcher=fail, web_enricher=fail, digest_enricher=digest, market_news_collector=fail,
         on_checkpoint=lambda f: checkpoints.append(f.copy()))
     assert calls and checkpoints and out["Ticker"].tolist() == ["AAA"]
     assert report["stages"]["gemini"] == {"OK": 1}

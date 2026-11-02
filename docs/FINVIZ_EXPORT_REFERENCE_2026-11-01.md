@@ -1,3 +1,24 @@
+# November2 comparison and current display
+
+Current status is in `SCREENER_CURRENT.md`. The numeric comparison of seven
+overlapping tickers is saved in `evidence/finviz_comparison_2026-11-02.json`.
+Annual performance now uses252 observations inclusive of the current bar,
+equivalent to251 return intervals, based on saved reference replay matching
+six of seven tickers. Earlier252 interval claims below are historical.
+SITC has unresolved adjustment differences across several longer windows.
+Quarterly EPS now excludes Yahoo total earnings growth; that separate measure
+is retained in details. Quarterly sales/EPS are comparisons with the same
+quarter of the preceding year, as Finviz defines them.
+
+New primary files keep69 nonnews columns and display four weekly groups for
+headline, publication date, age and Gemini digest, giving85 total columns.
+The reference schema and original72 column helper remain historical contracts.
+The original annual EPS negative denominator policy is unchanged pending
+better evidence of Finviz treatment for negative bases.
+
+
+## Historical reference contract
+
 # Finviz-compatible export reference — 2026-11-01
 
 Current range decision: Mike confirmed five year high and low replace the

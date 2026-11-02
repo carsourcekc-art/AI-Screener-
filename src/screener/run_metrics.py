@@ -317,6 +317,30 @@ def _cache_counts(rows):
             "note": "Counts use saved field status labels; they do not count every internal cache lookup."}
 
 
+def _feature_delivery(output, rows):
+    """Describe actual delivered outputs, independently of planned feature status."""
+    weekly = {}
+    for week in range(1, 5):
+        news = "News Title" if week == 1 else f"News {week}w"
+        digest = f"Digest {week}w"
+        weekly[str(week)] = {
+            "news_rows": sum(_present(row.get(news)) for row in rows),
+            "digest_rows": sum(_present(row.get(digest, row.get("Daily Digest") if week == 1 else None)) for row in rows),
+            "rows": len(rows),
+        }
+    artifacts = {f"market_report_{period}.md": (output / f"market_report_{period}.md").is_file()
+                 for period in ("daily", "weekly", "monthly")}
+    primary = _csv(output / "finviz.csv")
+    columns = list(primary[0]) if primary else []
+    counts = {field: sum(_present(row.get(field)) for row in primary) for field in columns}
+    return {"weekly_news_and_digests": weekly, "market_reports": artifacts,
+            "missing_market_reports": [name for name, present in artifacts.items() if not present],
+            "primary_display": {"rows": len(primary), "columns": len(columns),
+                "populated_cells": sum(counts.values()), "possible_cells": len(primary) * len(columns),
+                "field_counts": counts},
+            "interpretation": "Output presence and nonblank counts establish delivery, not factual accuracy or complete source coverage."}
+
+
 def build_run_summary(output_directory, health: dict[str, Any] | None = None):
     """Summarize only already-saved reports. Makes no network or model calls."""
     output = Path(output_directory)
@@ -371,6 +395,7 @@ def build_run_summary(output_directory, health: dict[str, Any] | None = None):
         "collection_complete": health.get("collector_completed"),
         "source_cache": health.get("source_cache", {"mode": "NOT_RECORDED"}),
         "field_counts": field_counts,
+        "feature_delivery": _feature_delivery(output, final_rows),
         "key_gaps": key_gaps,
         "provider_usage": usage,
         "cache_usage": _cache_counts(final_rows),

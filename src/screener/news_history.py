@@ -30,6 +30,15 @@ NEWS_HISTORY_COLUMNS = tuple(dict.fromkeys(column for bucket in NEWS_BUCKETS
                                                         bucket["source"], bucket["provenance"], bucket["status"])))
 
 
+# Display names are explicit; internal first-week fields remain legacy aliases.
+WEEKLY_DIGEST_COLUMNS = tuple(
+    f"Digest {week}w{suffix}" for week in range(1, 5)
+    for suffix in ("", " Method", " Provider", " AI Status", " Evidence JSON", " Cutoff"))
+WEEKLY_DISPLAY_COLUMNS = tuple(
+    column for week in range(1, 5)
+    for column in (f"News {week}w", f"News {week}w Date", f"News {week}w Days Old", f"Digest {week}w"))
+
+
 def publication_value(value, precision=None):
     """Parse a genuine date or timezone-aware timestamp, without inventing time."""
     if isinstance(value, datetime):
@@ -225,12 +234,27 @@ def rebucket_news_frame(frame, cutoff):
                 if "News Rejected Associations" not in out:
                     out["News Rejected Associations"] = None
                 out.at[index, "News Rejected Associations"] = json.dumps(rejected, default=str)
-                # A digest made from rejected stories cannot survive a merge.
-                for column in ("Daily Digest", "Daily Digest Method", "Daily Digest Provider"):
-                    if column in out:
-                        out.at[index, column] = None
-                if "Daily Digest AI Status" in out:
-                    out.at[index, "Daily Digest AI Status"] = "NEWS_ASSOCIATION_REJECTED"
+                # Invalidate only summaries that could use the rejected story.
+                # A rejected older bucket must not erase a valid first-week digest.
+                rejected_titles = {story["title"] for story in rejected}
+                for week, bucket in enumerate(NEWS_BUCKETS, 1):
+                    titles = [row.get(bucket["title"])]
+                    if week == 1:
+                        titles.extend(row.get("News Title" + suffix) for suffix in (" 2", " 3"))
+                    if not any(isinstance(title, str) and title in rejected_titles for title in titles):
+                        continue
+                    prefix = f"Digest {week}w"
+                    columns = [column for column in WEEKLY_DIGEST_COLUMNS
+                               if column == prefix or column.startswith(prefix + " ")]
+                    if week == 1:
+                        columns += ["Daily Digest", "Daily Digest Method", "Daily Digest Provider",
+                                    "News Evidence JSON"]
+                    for column in columns:
+                        if column in out:
+                            out.at[index, column] = None
+                    status = "Daily Digest AI Status" if week == 1 else prefix + " AI Status"
+                    if status in out:
+                        out.at[index, status] = "NEWS_ASSOCIATION_REJECTED"
         unresolved = unresolved_candidates(stories, cutoff, row.get("News Unresolved Candidates"))
         if unresolved:
             if "News Unresolved Candidates" not in out:
@@ -255,6 +279,24 @@ def rebucket_news_frame(frame, cutoff):
         latest = publication_value(current[0]["published_at"]) if current else None
         fields["News Time"] = (latest.astimezone(NEWS_TIMEZONE).strftime("%Y-%m-%d %I:%M %p ET")
                                if isinstance(latest, datetime) else latest.isoformat() if latest else None)
+        for week, bucket in enumerate(NEWS_BUCKETS, 1):
+            def text(value):
+                return value.strip() if isinstance(value, str) else ""
+            inputs = [bucket[key] for key in ("title", "url", "published", "summary", "source", "provenance")]
+            if week == 1:
+                inputs.extend(base + suffix for suffix in (" 2", " 3")
+                              for base in ("News Title", "News URL", "News Published At",
+                                           "News Summary", "News Source", "News Provenance"))
+            if any(text(row.get(column)) != text(fields.get(column)) for column in inputs):
+                prefix = f"Digest {week}w"
+                for column in WEEKLY_DIGEST_COLUMNS:
+                    if column in out and (column == prefix or column.startswith(prefix + " ")):
+                        out.at[index, column] = None
+                if week == 1:
+                    for column in ("Daily Digest", "Daily Digest Method", "Daily Digest Provider",
+                                   "Daily Digest AI Status", "News Evidence JSON"):
+                        if column in out:
+                            out.at[index, column] = None
         for column, value in fields.items():
             if column not in out:
                 out[column] = None

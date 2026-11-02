@@ -2,7 +2,7 @@
   "goal_sha256": "73399f493cc9d70f30e0050a4d2126f50387169c0c17ae96bddf1ad2d5c49b0e",
   "reference_sha256": "558303142d61d48ec17726ab227597f77ccc149ca9e448243b47da959c2a6770",
   "base_code_commit": "25ab267f9afca54dbdfdb70f5dc29f772200ad02",
-  "current_task": "Deliver the saved CSV and report any partial data or failed stages",
+  "current_task": "Weekly digests, market reports, calculation audit and credit safeguards",
   "completed_tasks": [
     "T1",
     "T2"
@@ -21,11 +21,11 @@
     "T5_news_budget_test_clock_fix": "e3823fd9703d0168132cfe4fd1e49c3c5fcb86b3",
     "T5_deadline_test_expectations": "2bdc6b6bba70cb8982916e72077f7dd6c0f3bdff"
   },
-  "latest_output": "outputs/research/2026-10-30/41339682868/screener.csv",
+  "latest_output": "outputs/research/2026-10-30/41385691186/finviz.csv",
   "running_job": null,
   "last_real_progress_utc": "2026-10-26T09:19:20.559Z",
   "blocked": [],
-  "next_command": "Deliver the saved CSV and report any partial data or failed stages",
+  "next_command": "Read SCREENER_CURRENT.md and feature registry; propose manually started100ticker validation after offline checks; no automatic launch",
   "status": "GPT_DISABLED",
   "implementation_commit": "e0ece6345d85dfc5484c4de4f67b4db74a2add9a",
   "review": {
@@ -147,16 +147,13 @@
     }
   ],
   "latest_test_result": {
-    "run_id": "41339682868",
-    "url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41339682868",
-    "required_checks": "passed",
-    "result": "Saved fresh source test, complete with optional data gaps; no new run in current repair",
-    "runtime_seconds": 650.326,
+    "run_id": "41385691186",
+    "url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41385691186",
+    "result": "Complete source collection with optional gaps; predates November2 code changes",
+    "runtime_seconds": 718.486,
     "exported_rows": 25,
     "fresh_sources": true,
-    "output_path": "outputs/research/2026-10-30/41339682868/screener.csv",
-    "report": "docs/FRESH_SOURCE_VALIDATION_2026-11-01.md",
-    "news_quality": "Quote/profile page defect fixed after collection; live revalidation pending"
+    "output_path": "outputs/research/2026-10-30/41385691186/finviz.csv"
   },
   "latest_plugin_pilot": {
     "date": "2026-10-14",
@@ -231,14 +228,14 @@
   "current_goal_document": "docs/SCREENER_GOALS.md",
   "goal_updated_local": "2026-10-15T18:15:17-05:00",
   "goal_precedence": "SCREENER_GOALS.md supersedes exact Finviz replication, old file-size filter requirements and discarding useful partial records. Existing goal_sha256/reference_sha256 remain historical provenance, not hashes of the new description.",
-  "updated_utc": "2026-11-01T21:23:06.728833+00:00",
+  "updated_utc": "2026-11-02T08:32:56.280Z",
   "latest_test_output": {
-    "run_id": "41339682868",
+    "run_id": "41385691186",
     "rows": 25,
     "status": "PARTIAL",
     "test_only": true,
-    "path": "outputs/research/2026-10-30/41339682868",
-    "csv": "outputs/research/2026-10-30/41339682868/screener.csv",
+    "path": "outputs/research/2026-10-30/41385691186",
+    "csv": "outputs/research/2026-10-30/41385691186/finviz.csv",
     "production_output": false
   },
   "output_retention_policy": {
@@ -1729,49 +1726,30 @@
     "target": 25,
     "gpt_research": false,
     "automatic_schedules": false,
-    "authorization": "User asked to correct the next batch, run one test of 50, inspect errors and suggest changes, then wait for approval.",
-    "future_runs_require_user_start": true,
-    "offline_checks": {
-      "focused_tests": 143,
-      "subtests": 55,
-      "frozen_files": 8
-    },
-    "status": "COLLECTION_RUNNING",
-    "run_id": "41167578142",
-    "test_started_once": true,
-    "reruns": 0,
-    "next_test_target": 25,
-    "next_test_authorized": true,
-    "request_id": "manual25-20261031T041108Z",
-    "monitoring": false
+    "status": "SOURCE_COMPLETE_PARTIAL",
+    "run_id": "41385691186",
+    "monitoring": false,
+    "future_runs_require_user_start": true
   },
   "latest_manual_test": {
-    "run_id": "41339682868",
-    "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41339682868",
+    "run_id": "41385691186",
+    "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41385691186",
     "status": "SOURCE_COMPLETE_PARTIAL_FRESH_SOURCES",
     "rows": 25,
-    "discovered_rows": 2622,
-    "source_directory": "outputs/research/2026-10-30/41339682868",
-    "csv": "outputs/research/2026-10-30/41339682868/screener.csv",
-    "sha256": "8a6c0971f9a628cd3cae92022606041b2c6ef44d209e81e682cb84dc32aa2fec",
+    "source_directory": "outputs/research/2026-10-30/41385691186",
+    "csv": "outputs/research/2026-10-30/41385691186/finviz.csv",
     "source_cache_mode": "FRESH_SOURCES",
-    "runtime_seconds": 650.326,
-    "comparison": {
-      "baseline_run": "41277256276",
-      "same_tickers": 25,
-      "core_fields": 72,
-      "core_pairs_gained": 7,
-      "core_pairs_lost": 1,
-      "all_common_pairs_gained": 36,
-      "all_common_pairs_lost": 33,
-      "daily_digest_before": 22,
-      "daily_digest_after": 24,
-      "news_title_before": 22,
-      "news_title_after": 24
-    },
-    "finding": "Parallel returned dated quote/profile pages as news for CMP, QMCO, SB and BOW; title filter fixed offline",
-    "focused_tests": "42 passed, 1 warning",
-    "next_action": "Review fixed generic title filter at next explicitly started fresh test"
+    "runtime_seconds": 718.486,
+    "primary_columns": 72,
+    "primary_populated_cells": 1707,
+    "primary_possible_cells": 1800,
+    "news_title": 23,
+    "daily_digest": 21,
+    "gemini_attempts": 2,
+    "insider_transactions": 24,
+    "institutional_transactions": 24,
+    "five_year_high": 24,
+    "five_year_low": 24
   },
   "finishing_repair": {
     "failed_run_id": "41155423976",
@@ -2016,20 +1994,26 @@
       "live_run_started": false
     }
   },
-  "latest_output_kind": "source_csv",
+  "latest_output_kind": "finviz_source_csv",
   "current_implementation_status": {
     "status": "OFFLINE_IMPLEMENTED_LIVE_VALIDATION_PENDING",
     "branch": "planning/api-improvements-20261029-oul8h6",
-    "implementation": "Exact 72 column display, full raw details, guarded direct Finviz transaction reports, quota pacing/reservations, Gemini failure policy and launch link instructions are implemented offline.",
-    "latest_saved_source_run": "41339682868",
-    "validation_limit": "Run 41339682868 verified fresh-source cache behavior but predates the generic title-filter repair.",
-    "offline_regression": "Final combined focused suites: 240 tests and 48 subtests passed; eight frozen files verified; no new live validation",
+    "latest_saved_source_run": "41385691186",
+    "current_document": "docs/SCREENER_CURRENT.md",
+    "feature_registry": "config/screener_features.json",
+    "primary_columns_next_run": 85,
+    "known_calculation_limits": [
+      "SITC adjustment basis",
+      "annual EPS negative denominator",
+      "intraday relative volume",
+      "fundamental/ownership periods"
+    ],
     "no_new_run_started": true,
-    "report": "docs/FINVIZ_API_DELIVERY_2026-11-01.md"
+    "verification": "210 focused tests and16subtests passed; eight frozen prompts verified; installed runtime preflight and compilation passed; independent review fixes checked"
   },
   "pending_live_validation": {
-    "status": "WAITING_FOR_EXPLICIT_USER_START",
-    "purpose": "Validate source news title filtering, Finviz transaction coverage, five year display delivery and shared quota changes in one explicitly started fresh collection",
+    "status": "WAITING_FOR_USER_START",
+    "purpose": "Proposed100ticker validation of weekly digests, market reports, EPS correction and annual window. Readiness question did not launch it",
     "authorization": false,
     "run_id": null,
     "run_url": null,
@@ -2064,5 +2048,38 @@
     "artifact_id": 11956199990,
     "path": "outputs/compact/tests/2026-10-14-38701607876",
     "production_output": false
+  },
+  "historical_manual_test_cycle_before_20261102": {
+    "target": 25,
+    "gpt_research": false,
+    "automatic_schedules": false,
+    "authorization": "User asked to correct the next batch, run one test of 50, inspect errors and suggest changes, then wait for approval.",
+    "future_runs_require_user_start": true,
+    "offline_checks": {
+      "focused_tests": 143,
+      "subtests": 55,
+      "frozen_files": 8
+    },
+    "status": "COLLECTION_RUNNING",
+    "run_id": "41167578142",
+    "test_started_once": true,
+    "reruns": 0,
+    "next_test_target": 25,
+    "next_test_authorized": true,
+    "request_id": "manual25-20261031T041108Z",
+    "monitoring": false
+  },
+  "current_feature_batch": {
+    "date": "2026-11-02",
+    "status": "OFFLINE_IMPLEMENTED_LIVE_VALIDATION_PENDING",
+    "primary_columns": 85,
+    "tests_passed": 210,
+    "subtests_passed": 16,
+    "frozen_prompts_verified": 8,
+    "new_live_run_started": false,
+    "registry": "config/screener_features.json",
+    "preview": "outputs/format_previews/2026-11-02/41385691186",
+    "groq_browser_search": "DISABLED_UNBOUNDED_BROWSER",
+    "model_api_calls": 0
   }
 }

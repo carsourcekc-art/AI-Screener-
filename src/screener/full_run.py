@@ -114,6 +114,19 @@ def _preserved(source, output, report, digest_tickers=()):
     weekly_applied = {(item["ticker"], item["field"]) for item in report["applied"] if item["field"] in NEWS_FIELDS[1:]}
     for old, new in zip(before, after):
         for field in old_columns:
+            if old["Ticker"] in digest_tickers:
+                # Weekly Gemini results may fill failed/source-only summaries
+                # and update provenance/status, but never replace a prior
+                # successful Gemini sentence.
+                prefix = next((f"Digest {week}w" for week in range(1, 5)
+                               if field == f"Digest {week}w" or field.startswith(f"Digest {week}w ")), None)
+                if prefix and field != prefix:
+                    continue
+                if prefix and old.get(prefix + " Method") != "gemini_headline_digest":
+                    continue
+                if (field == "Daily Digest" and old.get("Daily Digest Method") != "gemini_headline_digest"
+                        and new.get("Daily Digest Method") == "gemini_headline_digest"):
+                    continue
             if (old["Ticker"] in digest_tickers and field == "Daily Digest"
                     and old.get("Daily Digest Method") == "headline_roundup_fallback"
                     and new.get("Daily Digest AI Status") in {"OK", "SOURCE_SUMMARY", "CHATGPT_REVIEWED_HEADLINE_ONLY"}):

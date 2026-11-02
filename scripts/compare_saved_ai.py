@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import time
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 
 import requests
 
@@ -17,6 +18,61 @@ REQUEST = json.loads((ROOT / os.environ['COMPARISON_REQUEST']).read_text())
 SOURCE = ROOT / REQUEST['source_directory']
 OUT = ROOT / 'outputs/ai_comparisons' / REQUEST['request_id']
 OUT.mkdir(parents=True, exist_ok=True)
+
+GROQ_BROWSER_SEARCH_STATUS = 'DISABLED_UNBOUNDED_BROWSER'
+GROQ_BROWSER_SEARCH_REASON = (
+    'Disabled until provider-enforced limits on internal search calls and retrieved '
+    'input are verified. Prompt limits and max_completion_tokens do not bound those costs.'
+)
+
+
+def _header(headers, name):
+    return next((value for key, value in headers.items() if key.lower() == name.lower()), None)
+
+
+def _duration_seconds(value):
+    """Parse Retry-After seconds/HTTP date and common rate-limit reset durations."""
+    if value is None:
+        return None
+    value = str(value).strip()
+    if not value:
+        return None
+    try:
+        return max(0.0, float(value))
+    except ValueError:
+        pass
+    try:
+        reset_at = parsedate_to_datetime(value)
+        if reset_at.tzinfo is None:
+            reset_at = reset_at.replace(tzinfo=timezone.utc)
+        return max(0.0, (reset_at - datetime.now(timezone.utc)).total_seconds())
+    except (TypeError, ValueError, OverflowError):
+        pass
+
+    parts = list(re.finditer(r'(\d+(?:\.\d+)?)\s*(ms|s|m|h|d)', value.lower()))
+    if not parts:
+        return None
+    units = {'ms': 0.001, 's': 1, 'm': 60, 'h': 3600, 'd': 86400}
+    consumed = ''.join(part.group(0) for part in parts)
+    if re.sub(r'[\s,]+', '', consumed) != re.sub(r'[\s,]+', '', value.lower()):
+        return None
+    return sum(float(part.group(1)) * units[part.group(2)] for part in parts)
+
+
+def _token_quota_scope(error):
+    text = str(error or '').lower()
+    if re.search(r'\btpd\b|tokens?\s+per\s+day|daily\s+token\s+(?:limit|quota)', text):
+        return 'TPD'
+    if re.search(r'\btpm\b|tokens?\s+per\s+minute|per-minute\s+token\s+(?:limit|quota)', text):
+        return 'TPM'
+    return None
+
+
+def _token_reset_wait(rate_limits):
+    retry_after = _duration_seconds(_header(rate_limits, 'retry-after'))
+    token_reset = _duration_seconds(_header(rate_limits, 'x-ratelimit-reset-tokens'))
+    values = [value for value in (retry_after, token_reset) if value is not None]
+    return max(values) if values else 8.0
 
 
 def save(name, obj):
@@ -45,9 +101,16 @@ class Provider:
         self.name, self.model, self.key, self.url = name, model, key, url
         self.spacing, self.last = spacing, 0
         self.receipts = []
+        self.daily_token_quota_blocked = False
         self.deadline = time.monotonic() + min(650, int(REQUEST.get('provider_budget_seconds', 650)))
 
     def call(self, prompt, label, search=False):
+        if self.name == 'groq' and search:
+            return {'status': GROQ_BROWSER_SEARCH_STATUS, 'text': '',
+                    'reason': GROQ_BROWSER_SEARCH_REASON}
+        if self.daily_token_quota_blocked:
+            return {'status': 'DAILY_TOKEN_QUOTA_EXHAUSTED', 'text': '',
+                    'quota_scope': 'TPD', 'retry_decision': 'BLOCKED_AFTER_DAILY_QUOTA'}
         if not self.key:
             return {'status': 'KEY_MISSING', 'text': ''}
         final = {'status': 'TIME_BUDGET_EXHAUSTED', 'text': ''}
@@ -58,6 +121,7 @@ class Provider:
             time.sleep(delay)
             self.last = time.monotonic()
             start = self.last
+            retry_delay = None
             rec = {'provider': self.name, 'model': self.model, 'task': label,
                    'attempt': attempt + 1, 'started_utc': datetime.now(timezone.utc).isoformat()}
             try:
@@ -68,14 +132,10 @@ class Provider:
                 else:
                     payload = {'model': self.model, 'messages': [{'role': 'user', 'content': prompt}],
                                'temperature': 0.2, 'stream': False,
-                               'max_completion_tokens' if self.name == 'groq' else 'max_tokens': 4096 if search else 2048}
+                               'max_completion_tokens' if self.name == 'groq' else 'max_tokens': 2048}
                     if self.name == 'groq':
-                        payload['reasoning_effort'] = 'medium' if search else 'low'
-                        if search:
-                            payload['tools'] = [{'type': 'browser_search'}]
-                            payload['tool_choice'] = 'required'
-                        else:
-                            payload['response_format'] = {'type': 'json_object'}
+                        payload['reasoning_effort'] = 'low'
+                        payload['response_format'] = {'type': 'json_object'}
                     else:
                         payload['response_format'] = {'type': 'json_object'}
                         if self.model == 'openai/gpt-oss-20b':
@@ -105,22 +165,51 @@ class Provider:
                     for secret in [self.key]:
                         error = error.replace(secret, '[REDACTED]')
                     rec.update(status='HTTP_' + str(response.status_code), text='', error=error)
+                    if response.status_code == 429:
+                        quota_scope = _token_quota_scope(error)
+                        if quota_scope == 'TPD':
+                            self.daily_token_quota_blocked = True
+                            rec.update(status='DAILY_TOKEN_QUOTA_EXHAUSTED', quota_scope='TPD',
+                                       retry_decision='TERMINAL_FOR_PROVIDER_RUN', retry_after_ignored=True)
+                        elif quota_scope == 'TPM':
+                            rec.update(status='TOKEN_RATE_LIMITED_TPM', quota_scope='TPM')
+                            retry_delay = _token_reset_wait(rec['rate_limits'])
+                            if attempt == 0 and time.monotonic() + retry_delay + 65 <= self.deadline:
+                                rec['retry_decision'] = 'RETRY_AFTER_TPM_RESET'
+                            else:
+                                retry_delay = None
+                                rec['retry_decision'] = ('RESET_EXCEEDS_PROVIDER_BUDGET' if attempt == 0
+                                                         else 'RETRY_LIMIT_REACHED')
             except Exception as exc:
                 rec.update(status=type(exc).__name__, text='', error=str(exc).replace(self.key, '[REDACTED]')[:1000])
+            if rec['status'] != 'OK' and rec.get('quota_scope') not in ('TPD', 'TPM'):
+                retryable = (rec.get('http_status') in (429, 500, 502, 503, 504) or
+                             rec['status'] in ('ReadTimeout', 'ConnectTimeout'))
+                if retryable and attempt == 0:
+                    wait = _duration_seconds(_header(rec.get('rate_limits', {}), 'retry-after'))
+                    retry_delay = min(60, max(8, wait if wait is not None else 8))
+                    rec['retry_decision'] = 'RETRY_TRANSIENT'
+                else:
+                    rec['retry_decision'] = 'RETRY_LIMIT_REACHED' if retryable else 'NOT_RETRYABLE'
             rec['seconds'] = round(time.monotonic() - start, 3)
             self.receipts.append(rec)
             save(self.name + '_receipts.json', self.receipts)
             final = rec
             if rec['status'] == 'OK':
                 break
-            if rec.get('http_status') not in (429, 500, 502, 503, 504) and rec['status'] not in ('ReadTimeout', 'ConnectTimeout'):
+            if rec.get('quota_scope') == 'TPD':
                 break
-            if attempt == 0:
-                try:
-                    wait = min(60, max(8, float(rec.get('rate_limits', {}).get('retry-after', 8))))
-                except ValueError:
-                    wait = 8
-                time.sleep(wait)
+            if rec.get('quota_scope') == 'TPM':
+                if retry_delay is not None:
+                    time.sleep(retry_delay)
+                    continue
+                break
+            retryable = (rec.get('http_status') in (429, 500, 502, 503, 504) or
+                         rec['status'] in ('ReadTimeout', 'ConnectTimeout'))
+            if retryable and retry_delay is not None:
+                time.sleep(retry_delay)
+                continue
+            break
         return final
 
 
@@ -160,18 +249,13 @@ def benchmark(provider, evidence, research_rows):
         save(provider.name + '_digests.json', rows)
     search_results = []
     if provider.name == 'groq':
-        for offset in range(0, len(research_rows), 3):
-            batch = research_rows[offset:offset + 3]
-            prompt = ('Search the web for ONLY the requested missing fields for these companies. Cover multiple missing fields per company search. '
-                      'Use at most 3 sources per company with up to 2 backup sources. Use only information available by ' + REQUEST['cutoff'] + '. '
-                      'For news use original dated company associated articles, ages 0 to 7 days for News Title, 8 to 14 for News 2w, 15 to 21 for News 3w, 22 to 28 for News 4w as of the cutoff New York calendar date. '
-                      'Read at most the first 300 words of each news article. Include its direct URL, title and original date. '
-                      'Financial fields require exact definitions and matching reporting periods. Revenue Surprise % requires actual versus consensus revenue for the same period and currency, (actual minus consensus)/absolute(consensus)*100. '
-                      'Do not substitute estimates for exact ownership changes or calculate facts from incomplete inputs. Return no result when unavailable. '
-                      'Return JSON text with results array entries containing ticker, field, value, source_url, published_date, reporting_period, supporting_excerpt. '
-                      'Include a separate no_result array listing unresolved ticker/field pairs. These are unverified research candidates for review, not final data. Assignments: ' + json.dumps(batch))
-            rec = provider.call(prompt, 'search_' + str(offset // 3 + 1), search=True)
-            search_results.append({'assignments': batch, 'response': rec})
+        groups = [research_rows[offset:offset + 3] for offset in range(0, len(research_rows), 3)] or [[]]
+        for batch in groups:
+            search_results.append({
+                'assignments': batch,
+                'response': {'status': GROQ_BROWSER_SEARCH_STATUS,
+                             'text': '', 'reason': GROQ_BROWSER_SEARCH_REASON},
+            })
             save('groq_research_candidates.json', search_results)
     summary = {'provider': provider.name, 'model': provider.model,
                'eligible_tickers': len(evidence), 'digests_with_valid_format_and_refs': sum(bool(r['digest']) for r in rows),
@@ -179,6 +263,8 @@ def benchmark(provider, evidence, research_rows):
                'requests': len(provider.receipts), 'http_successes': sum(r.get('http_status') == 200 for r in provider.receipts),
                'seconds': round(time.monotonic() - start, 2),
                'search_company_assignments': len(research_rows) if provider.name == 'groq' else 0,
+               'web_research_status': GROQ_BROWSER_SEARCH_STATUS if provider.name == 'groq' else 'NOT_APPLICABLE',
+               'web_research_reason': GROQ_BROWSER_SEARCH_REASON if provider.name == 'groq' else '',
                'quality_note': 'Reference and format validation is automatic. Factual support and usefulness require review; omitted news is not automatically an error.'}
     save(provider.name + '_summary.json', summary)
     return summary, rows

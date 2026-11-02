@@ -57,7 +57,7 @@ def test_primary_five_year_distances_preserve_raw_price_levels():
          "From All-Time High %": -50, "All-Time High/Low Period": "lifetime"},
     ])
     primary = finviz_frame(raw)
-    assert len(primary.columns) == 72
+    assert len(primary.columns) == 85
     assert primary["5-Year High"].tolist() == ["-20.00%", "-20.00%", ""]
     assert primary["5-Year Low"].tolist() == ["300.00%", "300.00%", ""]
     pd.testing.assert_frame_equal(details_frame(raw), raw)
@@ -82,7 +82,10 @@ def test_dates_show_reference_format_and_keep_unknown_times_date_only():
     ])
     primary = finviz_frame(frame)
     assert primary["Earnings Date"].tolist() == ["11/4/2026 4:30:00 PM", "11/4/2026", ""]
-    assert primary["News Time"].tolist() == ["2026-10-27 15:12:24", "2026-10-27", ""]
+    assert "News Time" not in primary
+    from screener.finviz_export import finviz_compatible_exports
+    legacy = finviz_compatible_exports(frame)[0]
+    assert legacy["News Time"].tolist() == ["2026-10-27 15:12:24", "2026-10-27", ""]
     assert details_frame(frame).at[0, "News Published At"] == "2026-10-27T19:12:24Z"
 
 
@@ -98,7 +101,7 @@ def test_detail_csv_preserves_every_original_column_and_precision(tmp_path):
     pd.testing.assert_frame_equal(raw, before)
     assert finviz_frame(raw).at[0, "Insider Transactions"] == ""
     report = json.loads((tmp_path / "finviz_export_report.json").read_text())
-    assert report["columns"] == 72 and report["rows"] == 1
+    assert report["columns"] == 85 and report["rows"] == 1
     assert report["sha256"][details.name] == hashlib.sha256(details.read_bytes()).hexdigest()
 
 

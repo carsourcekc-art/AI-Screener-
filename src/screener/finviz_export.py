@@ -379,6 +379,32 @@ def finviz_frame(frame: pd.DataFrame, *, input_format: str = "raw") -> pd.DataFr
                 distance = 100 * (price / level - 1)
             values.append(f"{distance:.2f}%" if pd.notna(distance) and math.isfinite(distance) else "")
         primary[field] = values
+    # Only the primary delivery changes; the reference/legacy export above
+    # retains News Time, News Title and Daily Digest for existing consumers.
+    primary = primary.drop(columns=["News Time", "News Title", "Daily Digest"])
+    from .news_history import NEWS_BUCKETS
+    for week, bucket in enumerate(NEWS_BUCKETS, 1):
+        for target, source in ((f"News {week}w", bucket["title"]),
+                               (f"News {week}w Date", bucket["date"]),
+                               (f"News {week}w Days Old", bucket["days"]),
+                               (f"Digest {week}w", "Daily Digest" if week == 1 else f"Digest {week}w")):
+            values = _source_values(frame, source)
+            if target == f"Digest {week}w":
+                prefix = f"Digest {week}w"
+                method = _source_values(frame, prefix + " Method").fillna("").astype(str).str.strip()
+                provider = _source_values(frame, prefix + " Provider").fillna("").astype(str).str.strip().str.lower()
+                valid_explicit = method.eq("gemini_headline_digest") & provider.isin({"", "gemini"})
+                explicit = _source_values(frame, prefix).where(valid_explicit, "")
+                values = explicit
+            if week == 1 and target == "Digest 1w":
+                method = _source_values(frame, "Daily Digest Method").fillna("").astype(str).str.strip()
+                provider = _source_values(frame, "Daily Digest Provider").fillna("").astype(str).str.strip().str.lower()
+                # An API source summary or an untagged old sentence cannot be
+                # displayed under a Gemini digest heading when Gemini is off.
+                valid_legacy = method.eq("gemini_headline_digest") & provider.isin({"", "gemini"})
+                legacy = _source_values(frame, "Daily Digest")
+                values = explicit.where(~explicit.map(_is_missing), legacy.where(valid_legacy, ""))
+            primary[target] = values.map(lambda value: "" if _is_missing(value) else value)
     return primary
 
 
@@ -393,7 +419,7 @@ def details_frame(frame: pd.DataFrame) -> pd.DataFrame:
 
 def write_finviz_exports(directory, frame: pd.DataFrame, *, immutable: bool = True,
                         input_format: str = "raw") -> tuple[Path, Path]:
-    """Write the 72-field `finviz.csv` and Ticker-keyed `screener_details.csv`.
+    """Write the weekly-news `finviz.csv` and Ticker-keyed `screener_details.csv`.
 
     Immutable writes use the compact export's no-overwrite helper; mutable
     writes use a flushed temporary file followed by atomic replacement.

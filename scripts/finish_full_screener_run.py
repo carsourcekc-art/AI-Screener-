@@ -62,7 +62,7 @@ def _write_digest_updates(stage, updates):
             writer.writerows(data)
 
 
-def _signature(row, cutoff):
+def _signature(row, cutoff, *, weekly=False):
     names = ["Ticker", "News Source Method", "News Publication Precision",
              "News Published Date"]
     for suffix in ("", " 2", " 3"):
@@ -70,6 +70,9 @@ def _signature(row, cutoff):
         names.extend("News " + field + suffix for field in
                      ("Summary", "Source", "Provenance", "Source Description")
                      if not blank(row.get("News " + field + suffix)))
+    if weekly:
+        from screener.news_history import NEWS_HISTORY_COLUMNS
+        names.extend(NEWS_HISTORY_COLUMNS)
     value = {"cutoff": cutoff, "evidence": {name: row.get(name, "") for name in names}}
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
@@ -113,12 +116,25 @@ def restore_digest_successes(stage, cutoff, checkpoint_path):
     _, rows = read_csv(Path(stage) / "extended_chatgpt_reviewed.csv")
     updates = {}
     for row in rows:
-        if _is_gemini_digest(row):
+        if _is_gemini_digest(row) and saved.get("version") != 2:
             continue
         entry = saved["successes"].get(row["Ticker"], {})
         entry = entry if isinstance(entry, dict) else {}
         fields = entry.get("fields", {})
         fields = fields if isinstance(fields, dict) else {}
+        if saved.get("version") == 2 and entry.get("signature") == _signature(row, cutoff, weekly=True):
+            weekly = {}
+            for week in range(1, 5):
+                prefix = f"Digest {week}w"
+                valid = (not blank(fields.get(prefix)) and fields.get(prefix + " Method") == "gemini_headline_digest"
+                         and fields.get(prefix + " Provider") in {None, "", "gemini"})
+                existing = (not blank(row.get(prefix)) and row.get(prefix + " Method") == "gemini_headline_digest")
+                if valid and not existing and not (week == 1 and _is_gemini_digest(row)):
+                    weekly.update({name: value for name, value in fields.items()
+                                   if name == prefix or name.startswith(prefix + " ")})
+            if weekly:
+                updates[row["Ticker"]] = weekly
+            continue
         if (entry.get("signature") == _signature(row, cutoff)
                 and _is_gemini_success(fields)
                 and ("News Evidence JSON" not in fields
@@ -134,12 +150,79 @@ def restore_digest_successes(stage, cutoff, checkpoint_path):
     return updates, None
 
 
+
+def _weekly_gemini_followup(stage, cutoff, symbols, checkpoint_path):
+    """Complete missing calendar buckets with one shared Gemini request budget."""
+    import pandas as pd
+    from screener.news_digest import enrich_news_frame
+    from screener.news_history import WEEKLY_DIGEST_COLUMNS, NEWS_BUCKETS
+    _, rows = read_csv(stage / "extended_chatgpt_reviewed.csv")
+    checkpoint_path = Path(checkpoint_path) if checkpoint_path else None
+    restored, warning = restore_digest_successes(stage, cutoff, checkpoint_path)
+    if restored:
+        _, rows = read_csv(stage / "extended_chatgpt_reviewed.csv")
+    request_limit = int(os.getenv("SCREENER_GEMINI_REQUEST_BUDGET", "16"))
+    if not 1 <= request_limit <= 32:
+        raise ValueError("Gemini request budget must be between 1 and 32")
+    disabled = os.getenv("SCREENER_SKIP_GEMINI", "").lower() in {"1", "true", "yes"}
+    key = None if disabled else os.getenv("GEMINI_API_KEY")
+    updates, saved = {}, {}
+    def accept(enhanced):
+        for row in enhanced.to_dict("records"):
+            symbol = row["Ticker"]
+            fields = {field: ("" if blank(row.get(field)) else row[field]) for field in
+                (*WEEKLY_DIGEST_COLUMNS, "Daily Digest", "Daily Digest Method", "Daily Digest Provider",
+                 "Daily Digest AI Status", "News Evidence JSON")}
+            if disabled:
+                for week in range(1, 5):
+                    if blank(fields[f"Digest {week}w"]):
+                        fields[f"Digest {week}w AI Status"] = "SKIPPED_BY_REQUEST"
+                fields["Daily Digest AI Status"] = fields["Digest 1w AI Status"]
+            updates[symbol] = fields
+            # Cache successful buckets only, never promote source text or a
+            # failed model attempt to a successful checkpoint.
+            success = {}
+            for week in range(1, 5):
+                prefix = f"Digest {week}w"
+                if fields[prefix] and fields[prefix + " Method"] == "gemini_headline_digest":
+                    success.update({field: value for field, value in fields.items()
+                                    if field == prefix or field.startswith(prefix + " ")})
+            if success:
+                original = next(item for item in rows if item["Ticker"] == symbol)
+                saved[symbol] = {"signature": _signature(original, cutoff, weekly=True), "fields": success}
+        _write_digest_updates(stage, updates)
+        if checkpoint_path:
+            from screener.compact import atomic_json
+            atomic_json(checkpoint_path, {"version": 2, "cutoff": cutoff, "successes": saved})
+    run_root = checkpoint_path.parent.parent if checkpoint_path and checkpoint_path.parent.name == "chatgpt" else stage
+    with digest_run_budget(run_root, cutoff, request_limit):
+        enhanced = enrich_news_frame(pd.DataFrame(rows), gemini_key=key,
+            now=timestamp(cutoff), lookback_days=7, max_requests=request_limit,
+            priority_tickers=set(symbols), on_checkpoint=accept)
+    accept(enhanced)
+    outcomes = enhanced.attrs.get("gemini_bucket_outcomes", {})
+    bucket_counts = {f"{week}w": int(enhanced[f"Digest {week}w"].fillna("").astype(str).str.strip().ne("").sum())
+                     for week in range(1, 5)}
+    result = {"status": "SKIPPED_BY_REQUEST" if disabled else "ATTEMPTED" if key else "GEMINI_API_KEY_MISSING",
+              "eligible": len(rows), "new_digests": bucket_counts["1w"],
+              "newly_generated_digests": sum(value == "OK" for value in outcomes.values()),
+              "reused_checkpoint_digests": len(restored), "digests_by_bucket": bucket_counts,
+              "remaining_digests": sum(value != "OK" for value in outcomes.values()),
+              "gemini_request_attempts": enhanced.attrs.get("gemini_request_count", 0),
+              "gemini_request_budget": request_limit, "updated_tickers": list(updates),
+              "bucket_outcomes": outcomes, "batches": enhanced.attrs.get("gemini_batch_reports", [])}
+    if warning:
+        result["checkpoint_warning"] = warning
+    return result
+
 def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_days=4):
     """Retry missing summaries independently; failures cannot discard good batches.
 
     Checkpoints cache successful summaries only and are bound to the exact dated
     headline evidence and cutoff. They never cache a failed attempt as success.
     """
+    if lookback_days == 7:
+        return _weekly_gemini_followup(stage, cutoff, symbols, checkpoint_path)
     _, rows = read_csv(stage / "extended_chatgpt_reviewed.csv")
     selected = [
         row for row in rows if not _is_gemini_digest(row)

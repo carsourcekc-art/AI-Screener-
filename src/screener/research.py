@@ -107,23 +107,42 @@ def merge_useful(base, newer):
     for ticker in left.index.intersection(right.index):
         current_changed = False
         for title, url, stamp, columns in slots:
-            changed = any(field in right and pd.notna(right.at[ticker, field])
-                          and str(right.at[ticker, field]) != str(left.at[ticker, field] if field in left else "")
-                          for field in (title, url, stamp))
-            if not changed:
+            def changed(fields):
+                return any(field in right and pd.notna(right.at[ticker, field])
+                           and str(right.at[ticker, field]) != str(left.at[ticker, field] if field in left else "")
+                           for field in fields)
+            identity_changed = changed((title, url, stamp))
+            # Summary/source/provenance edits change Gemini's evidence even
+            # when the article identity remains the same. Preserve the article
+            # group for a metadata-only partial update, but invalidate its digest.
+            digest_inputs = [field for field in columns if field not in {
+                "News Time", "News Date", "News Days Old"} and not field.endswith((" Date", " Days Old", " Status"))]
+            if not changed(digest_inputs):
                 continue
-            for field in columns:
-                if field not in merged:
-                    merged[field] = None
-                merged.at[ticker, field] = right.at[ticker, field] if field in right else None
+            if identity_changed:
+                for field in columns:
+                    if field not in merged:
+                        merged[field] = None
+                    merged.at[ticker, field] = right.at[ticker, field] if field in right else None
+            from .news_history import WEEKLY_DIGEST_COLUMNS
+            week = next((i for i, bucket in enumerate(NEWS_BUCKETS, 1) if bucket["title"] == title), 1)
+            prefix = f"Digest {week}w"
+            fresh_digest = changed((prefix, prefix + " Evidence JSON"))
+            for field in WEEKLY_DIGEST_COLUMNS:
+                if field == prefix or field.startswith(prefix + " "):
+                    if field in merged:
+                        merged.at[ticker, field] = right.at[ticker, field] if fresh_digest and field in right else None
             current_changed |= title.startswith("News Title")
         if current_changed:
             # Preserve a digest explicitly supplied alongside the new evidence;
             # never resurrect an older digest through combine_first.
+            fresh_legacy = any(field in right and pd.notna(right.at[ticker, field])
+                               and str(right.at[ticker, field]) != str(left.at[ticker, field] if field in left else "")
+                               for field in ("Daily Digest", "News Evidence JSON"))
             for field in ("Daily Digest", "Daily Digest Method", "Daily Digest Provider",
                           "Daily Digest AI Status", "News Evidence JSON"):
                 if field in merged:
-                    merged.at[ticker, field] = right.at[ticker, field] if field in right else None
+                    merged.at[ticker, field] = right.at[ticker, field] if fresh_legacy and field in right else None
     return merged.sort_index().reset_index()
 
 

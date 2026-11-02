@@ -56,7 +56,7 @@ def test_direct_preserver_keeps_selected_rows_and_emits_download(tmp_path, finis
     assert github_output.read_text().strip() == "csv_path=outputs/research/2026-10-30/123/download/" + expected_download
     if not finished:
         display = pd.read_csv(output / "finviz.csv")
-        assert len(display.columns) == 72 and len(display) == 25
+        assert len(display.columns) == 85 and len(display) == 25
         assert display.loc[0, "Price"] == 5.0
         assert (output / "download/screener_details.csv").read_bytes() == (output / "screener_details.csv").read_bytes()
     with (output / receipt["csv"]).open(newline="") as handle:

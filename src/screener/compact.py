@@ -268,7 +268,7 @@ def strict_view(frame, profile, session):
 def export_frame(frame, reference):
     """Percent-distance technicals already use percentage points; do not rescale."""
     out = pd.DataFrame(index=frame.index)
-    from .news_history import NEWS_USER_COLUMNS, NEWS_BUCKETS
+    from .news_history import NEWS_USER_COLUMNS, NEWS_BUCKETS, WEEKLY_DIGEST_COLUMNS
     pct_fields = set(reference["percent_columns"])
     provenance_columns = [bucket[field] for bucket in NEWS_BUCKETS
                           for field in ("url", "source", "provenance")]
@@ -285,7 +285,7 @@ def export_frame(frame, reference):
     estimates = ['Insider Form4 Net P/S Activity % Est', 'Institutional Holder Sample Transactions % Est']
     provenance_columns += [name for name in estimates if name in frame]
     pct_fields.update(estimates)
-    columns = list(dict.fromkeys(list(reference["columns"]) + list(NEWS_USER_COLUMNS) + provenance_columns))
+    columns = list(dict.fromkeys(list(reference["columns"]) + list(NEWS_USER_COLUMNS) + list(WEEKLY_DIGEST_COLUMNS) + provenance_columns))
     for field in columns:
         if field == "No.":
             out[field] = range(1, len(frame) + 1)

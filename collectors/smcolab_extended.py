@@ -505,6 +505,25 @@ def migrate_yahoo_label_cache(cache):
         record["label_schema_version"] = 1
     return cache
 
+
+def migrate_yahoo_quarterly_eps_cache_record(record):
+    """Separate legacy Yahoo earnings growth from the per-share EPS field.
+
+    This cache contains only fetch_company_bundle Yahoo inputs. Explicit EPS
+    candidates from later TradingView/SEC enrichment are not stored here.
+    """
+    if not isinstance(record, dict) or not isinstance(record.get("data"), dict):
+        return False
+    if record.get("quarterly_eps_definition_version") == 1:
+        return False
+    data = record["data"]
+    data.setdefault("Earnings Growth Quarter YoY", data.get("EPS Growth Quarter Over Quarter", np.nan))
+    data["Earnings Growth Quarter YoY Source"] = "Yahoo earningsQuarterlyGrowth; total earnings, not per-share EPS"
+    data["EPS Growth Quarter Over Quarter"] = np.nan
+    record["quarterly_eps_definition_version"] = 1
+    return True
+
+
 def verified_yahoo_extended_volume(values):
     """Yahoo zero-filled extended bars do not verify a zero-volume session."""
     total = pd.to_numeric(values, errors="coerce").sum(min_count=1)
@@ -1303,7 +1322,9 @@ def technical_snapshot(frame, symbol, price_source="Yahoo"):
         "Performance (Quarter)": pct_change_from_latest(close, 63),
         "Performance (Half Year)": pct_change_from_latest(close, 126),
         "Performance (YTD)": ytd_performance,
-        "Performance (Year)": pct_change_from_latest(close, 252 if globals().get("COMPACT_MODE", False) else 251),
+        # A 252-observation inclusive window matches six of seven same-session
+        # reference values; the seventh has an unresolved distribution basis.
+        "Performance (Year)": pct_change_from_latest(close, 251),
         "Average True Range": safe_number(atr14.iloc[-1]),
         "ATR %": (
             current_atr / current_price * 100
@@ -2668,9 +2689,13 @@ def fetch_company_bundle(symbol):
                 "Sales Growth Quarter Over Quarter": safe_percent(
                     info.get("revenueGrowth")
                 ),
-                "EPS Growth Quarter Over Quarter": safe_percent(
+                # Yahoo's aggregate earnings growth is not diluted EPS growth.
+                # Explicit per-share candidates may fill EPS during enrichment.
+                "EPS Growth Quarter Over Quarter": np.nan,
+                "Earnings Growth Quarter YoY": safe_percent(
                     info.get("earningsQuarterlyGrowth")
                 ),
+                "Earnings Growth Quarter YoY Source": "Yahoo earningsQuarterlyGrowth; total earnings, not per-share EPS",
                 "Sales": safe_number(info.get("totalRevenue")),
                 "EV/EBITDA": safe_number(info.get("enterpriseToEbitda")),
                 "P/E": safe_number(info.get("trailingPE")),
@@ -2769,6 +2794,7 @@ fundamental_cache = load_pickle_file(
 primary_cache_migrated = False
 for cached_record in fundamental_cache.values():
     primary_cache_migrated = migrate_primary_debt_equity_cache_record(cached_record) or primary_cache_migrated
+    primary_cache_migrated = migrate_yahoo_quarterly_eps_cache_record(cached_record) or primary_cache_migrated
 if primary_cache_migrated:
     save_pickle_file(FUNDAMENTAL_CACHE_FILE, fundamental_cache)
 fundamental_cache = migrate_yahoo_label_cache(fundamental_cache)
@@ -2853,6 +2879,7 @@ if fundamental_fetch_symbols:
                     if not data.get("Compact Metadata Deferred"):
                         fundamental_cache[symbol] = {
                             "debt_equity_unit_version": 2,
+                            "quarterly_eps_definition_version": 1,
                             "updated_at": utc_now_iso(),
                             "data": {
                                 key: value

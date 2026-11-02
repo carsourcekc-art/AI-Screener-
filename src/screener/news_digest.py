@@ -191,13 +191,15 @@ def _gemini_digest_batch(
         separators=(",", ":"),
     )
     prompt = (
-        "Write one factual, concise sentence for each ticker, summarizing only the dated "
+        "Write one factual, concise sentence for each supplied ticker key, summarizing only the dated "
         "headlines and source-supplied summaries/descriptions provided. Use a supplied summary "
         "when useful. You have no article text beyond that supplied summary: do not imply "
         "you read linked articles, add outside facts, forecasts, sentiment, or investment "
         "advice. Use at most 300 characters including references. Keep the evidence ID for each supported statement in brackets, such as "
         "[XYZ-1]. Return JSON with a top-level digests array; each entry has string fields "
-        "ticker and digest. Omit a ticker if its headlines do not support a useful summary.\n\n"
+        "ticker and digest. Echo each ticker key exactly, including a bucket suffix if present. "
+        "Each suffixed key is a separate time bucket; never combine evidence between keys. "
+        "Omit a ticker key if its headlines do not support a useful summary.\n\n"
         f"Headline evidence JSON:\n{data}"
     )
     started = time.monotonic()
@@ -402,6 +404,137 @@ def _gemini_digests(
     return digests, statuses, overall, calls
 
 
+
+def _weekly_records(row, symbol, now, week):
+    """Dated evidence from this bucket only, at the saved New York cutoff."""
+    from .news_history import NEWS_BUCKETS, calendar_age, publication_eligible
+    if week == 1:
+        records = _headline_records(row, symbol, now, lookback_days=7, strict_cutoff=True)
+    else:
+        bucket = NEWS_BUCKETS[week - 1]
+        raw = row.get(bucket["published"])
+        age = calendar_age(raw, now)
+        if (age is None or not bucket["min_age"] <= age <= bucket["max_age"]
+                or not publication_eligible(raw, now)):
+            return []
+        # Reuse current article association and source checks without changing
+        # the original date precision or borrowing another bucket's metadata.
+        source_row = {"Ticker": symbol, "Company": row.get("Company")}
+        for key, field in (("title", "News Title"), ("url", "News URL"),
+                           ("published", "News Published At"), ("summary", "News Summary"),
+                           ("source", "News Source"), ("provenance", "News Provenance")):
+            source_row[field] = row.get(bucket[key])
+        records = _headline_records(pd.Series(source_row), symbol, now,
+                                    lookback_days=29, strict_cutoff=True)
+        for item in records:
+            item["evidence_id"] = f"{symbol}-{week}w-1"
+    for item in records:
+        item.update(ticker=symbol, bucket=f"{week}w", cutoff=now.isoformat())
+    return records
+
+
+def _enrich_weekly_frame(frame, *, gemini_key, now, priority_tickers, max_requests, on_checkpoint):
+    """Batch ticker/bucket items through the one atomic run request ledger."""
+    from .news_history import NEWS_BUCKETS, WEEKLY_DIGEST_COLUMNS
+    out = frame.copy()
+    legacy = ("Daily Digest", "Daily Digest Method", "Daily Digest Provider", "Daily Digest AI Status",
+              "News Evidence JSON")
+    for column in (*WEEKLY_DIGEST_COLUMNS, *legacy, "News Status"):
+        out[column] = out[column].astype(object) if column in out else ""
+    if "Ticker" not in out:
+        for week in range(1, 5):
+            out[f"Digest {week}w AI Status"] = "TICKER_COLUMN_MISSING"
+        out["Daily Digest AI Status"] = "SKIPPED"
+        return out
+    normalized = out["Ticker"].map(_ticker)
+    duplicates = normalized[normalized.ne("") & normalized.duplicated(keep=False)]
+    if not duplicates.empty:
+        raise ValueError("Duplicate normalized digest tickers: " + ", ".join(sorted(set(duplicates))))
+    now = now or datetime.now(timezone.utc)
+    retained, records_by_item, row_items = {}, {}, {}
+    def completed(row, prefix):
+        return (not _blank(row.get(prefix)) and row.get(prefix + " Method") == "gemini_headline_digest"
+                and (_blank(row.get(prefix + " Provider")) or str(row.get(prefix + " Provider")).lower() == "gemini"))
+    for index, row in out.iterrows():
+        symbol = _ticker(row.get("Ticker"))
+        for week in range(1, 5):
+            prefix = f"Digest {week}w"
+            # The first bucket and Daily Digest are the same summary.
+            if week == 1 and not completed(row, prefix) and _is_gemini_digest(row):
+                for suffix in ("", " Method", " Provider", " AI Status"):
+                    out.at[index, prefix + suffix] = row.get("Daily Digest" + suffix, "")
+            keep = completed(out.loc[index], prefix)
+            retained[index, week] = keep
+            records = _weekly_records(row, symbol, now, week) if symbol else []
+            key = symbol if week == 1 else f"{symbol}:{week}W"
+            row_items[index, week] = (key, records)
+            if not keep or _blank(out.at[index, prefix + " Evidence JSON"]):
+                out.at[index, prefix + " Evidence JSON"] = json.dumps(records, ensure_ascii=False)
+            if not keep or _blank(out.at[index, prefix + " Cutoff"]):
+                out.at[index, prefix + " Cutoff"] = now.isoformat()
+            if not keep:
+                for suffix in ("", " Method", " Provider"):
+                    out.at[index, prefix + suffix] = ""
+                if records:
+                    records_by_item[key] = records
+    def sync_aliases():
+        for suffix in ("", " Method", " Provider", " AI Status"):
+            out["Daily Digest" + suffix] = out["Digest 1w" + suffix]
+        out["News Evidence JSON"] = out["Digest 1w Evidence JSON"]
+    default_status = "GEMINI_API_KEY_MISSING" if not gemini_key else "NO_QUALIFYING_NEWS"
+    def apply_results(successes, statuses):
+        for (index, week), (key, records) in row_items.items():
+            prefix = f"Digest {week}w"
+            if retained[index, week]:
+                out.at[index, prefix + " AI Status"] = "EXISTING_DIGEST"
+            elif key in successes:
+                out.at[index, prefix] = successes[key]
+                out.at[index, prefix + " Method"] = "gemini_headline_digest"
+                out.at[index, prefix + " Provider"] = "gemini"
+                out.at[index, prefix + " AI Status"] = "OK"
+            else:
+                news_status = out.at[index, NEWS_BUCKETS[week - 1]["status"]] if NEWS_BUCKETS[week - 1]["status"] in out else ""
+                out.at[index, prefix + " AI Status"] = (statuses.get(key, default_status) if records
+                    else news_status if news_status in UNAVAILABLE_NEWS_STATUSES else "NO_QUALIFYING_NEWS")
+        sync_aliases()
+    apply_results({}, {})
+    calls = 0
+    checkpoint_error = False
+    def checkpoint(successes, statuses, request_count):
+        nonlocal calls, checkpoint_error
+        calls = request_count
+        apply_results(successes, statuses)
+        out.attrs["gemini_request_count"] = calls
+        out.attrs["gemini_batch_reports"] = list(getattr(successes, "batch_reports", []))
+        out.attrs["gemini_bucket_outcomes"] = dict(statuses)
+        out.attrs["gemini_ticker_outcomes"] = {key: status for key, status in statuses.items() if ":" not in key}
+        if on_checkpoint:
+            try:
+                on_checkpoint(out.copy())
+            except Exception:
+                checkpoint_error = True
+                raise
+    if gemini_key and records_by_item:
+        priority = ({key for key in records_by_item if key.rsplit(":", 1)[0] in priority_tickers}
+                    if priority_tickers is not None else None)
+        try:
+            successes, statuses, overall, calls = _gemini_digests(records_by_item, gemini_key,
+                priority_tickers=priority, max_requests=max_requests, on_batch=checkpoint)
+            checkpoint(successes, statuses, calls)
+        except Exception as exc:
+            # Already checkpointed successes survive a later batch/write error.
+            for index, week in row_items:
+                field = f"Digest {week}w AI Status"
+                if out.at[index, field] not in {"OK", "EXISTING_DIGEST", "NO_QUALIFYING_NEWS"}:
+                    out.at[index, field] = "GEMINI_ERROR_" + type(exc).__name__.upper()
+            sync_aliases()
+    out.attrs["gemini_request_count"] = calls
+    if checkpoint_error:
+        out.attrs["digest_checkpoint_error"] = True
+    elif on_checkpoint:
+        on_checkpoint(out)
+    return out
+
 def enrich_news_frame(
     frame: pd.DataFrame,
     *,
@@ -417,6 +550,9 @@ def enrich_news_frame(
     Existing headline fields and digests are preserved. Gemini receives bounded
     batches containing only headlines, their collector dates, source method, and URLs.
     """
+    if lookback_days == 7:
+        return _enrich_weekly_frame(frame, gemini_key=gemini_key, now=now,
+            priority_tickers=priority_tickers, max_requests=max_requests, on_checkpoint=on_checkpoint)
     out = frame.copy()
     columns = [
         "News Status", "News Evidence JSON", "Daily Digest AI Status",

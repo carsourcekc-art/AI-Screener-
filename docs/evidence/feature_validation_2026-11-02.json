@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-02",
+  "tests_passed": 210,
+  "subtests_passed": 16,
+  "suites": 20,
+  "warnings": 101,
+  "runtime_seconds": 20.27,
+  "frozen_files_verified": 8,
+  "compilation": "PASS",
+  "source_runtime_preflight": "PASS",
+  "provider_calls": 0,
+  "model_calls": 0,
+  "new_workflow_launches": 0,
+  "agents": {
+    "calculation_audit": "gpt-6.1-sol high; capacity interruption after partial implementation",
+    "weekly_news_build": "gpt-6.1-sol high",
+    "market_reports_build": "gpt-6.1-sol high",
+    "field_continuity": "gpt-6-luna max",
+    "github_approvals": "gpt-6-luna max",
+    "integration_review": "gpt-6-luna max"
+  },
+  "independent_review_repairs": [
+    "Full digest input changes invalidate old summaries",
+    "Reject duplicate normalized ticker identifiers before model calls",
+    "Require Gemini provenance for displayed weekly digests"
+  ],
+  "live_validation": "PENDING_EXPLICIT_USER_START"
+}
