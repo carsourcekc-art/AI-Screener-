@@ -117,13 +117,16 @@ actual account allowance supports the increase.
 
 ## Next validation
 
-The latest successful 25 row version is a preserved baseline. New weekly
-digests, reports, EPS correction and annual alignment require live validation.
-After combined offline checks, propose one manually started 100 ticker run.
-Require all selected rows, the primary display, details, four digest coverage
-counts, three market report artifacts, source attempt/fill receipts and
-explicit skipped reasons. Review unresolved source and adjustment differences
-before enabling 500 stocks or schedules. Do not extrapolate 25 row duration.
+Read docs/SCREENER_TEST_PLAN_2026-11-03.md for the current plan. Start with ten
+fixed tickers, saved news and a digest provider comparison after explicit
+authorization. Complete the source directory with search/URL capabilities,
+verified allowances, reset periods and actual usage. Compare all suitable high
+allowance sources and track unique gap fills, not just general coverage.
+
+Later tests target missing or incorrect fields. Reuse saved inputs, integrate
+proven solutions in small batches and confirm the actual production caller/output.
+The earlier proposal for an immediate 100 ticker run is superseded. A larger run
+requires accumulated updates and Mike's confirmation.
 
 Do not start another collection from a planning or audit request. On an
 explicit launch, confirm the actual child run URL and give it to Mike. Stop
