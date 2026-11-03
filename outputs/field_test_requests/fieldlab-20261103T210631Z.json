@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "enabled": true,
+  "test_id": "fieldlab-20261103T210631Z",
+  "authorization": "compare_saved_data",
+  "input_file": "config/field_lab/inputs/finviz_20261030_ten.json",
+  "input_sha256": "da6bded7e4e41ffc3093f55ba4cb93adcb6f9573afb902d03a1e0bce8941876c",
+  "cutoff": "2026-10-30T23:59:59-04:00",
+  "tickers": [
+    "ABG",
+    "AYI",
+    "BV",
+    "HLI",
+    "ITRI",
+    "JAKK",
+    "LCII",
+    "PSBD",
+    "SITC",
+    "TUSK"
+  ],
+  "fields": [
+    "Digest 1w",
+    "Digest 2w",
+    "Digest 3w",
+    "Digest 4w"
+  ],
+  "providers": [
+    "nvidia",
+    "groq"
+  ],
+  "provider_settings": {
+    "nvidia": {
+      "max_requests": 12,
+      "max_attempts_per_call": 2,
+      "max_input_chars": 14000,
+      "max_output_tokens": 2048,
+      "max_total_tokens": 100000,
+      "timeout_seconds": 120,
+      "provider_deadline_seconds": 1800,
+      "model": "openai/gpt-oss-20b",
+      "endpoint": "https://integrate.api.nvidia.com/v1/chat/completions",
+      "key_env": "NVIDIA_API_KEY",
+      "min_interval_seconds": 4
+    },
+    "groq": {
+      "max_requests": 12,
+      "max_attempts_per_call": 2,
+      "max_input_chars": 14000,
+      "max_output_tokens": 2048,
+      "max_total_tokens": 100000,
+      "timeout_seconds": 55,
+      "provider_deadline_seconds": 1800,
+      "model": "openai/gpt-oss-20b",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "key_env": "GROQ_API_KEY",
+      "min_interval_seconds": 65
+    }
+  },
+  "output_directory": "outputs/field_tests/fieldlab-20261103T210631Z",
+  "source_run_id": "41422503234",
+  "source_directory": "outputs/research/2026-10-30/41422503234",
+  "max_tickers": 10
+}
