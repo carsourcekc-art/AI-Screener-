@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "test_id": "fieldlab-20261103T210631Z",
+  "status": "FINISHED_WITH_ERRORS",
+  "live": true,
+  "source_run_id": "41422503234",
+  "cutoff": "2026-10-30T23:59:59-04:00",
+  "source_metadata_verification": "PENDING_PUBLISHER_RECHECK",
+  "factual_support_review": "PENDING",
+  "ticker_count": 10,
+  "field_count": 4,
+  "providers": {
+    "nvidia": {
+      "status": "FINISHED_WITH_ERRORS",
+      "completed": true,
+      "work_complete": true,
+      "terminal_case_count": 40,
+      "case_count": 40,
+      "call_count": 10,
+      "http_attempt_count": 10,
+      "actual_usage_tokens": 0,
+      "reserved_token_upper_bound": 59420,
+      "blocked_status": null,
+      "cooldown_until_epoch": 0.0,
+      "provider_ledger_status": "AVAILABLE",
+      "delivered_case_count": 0,
+      "failed_case_count": 30,
+      "accepted_case_count": 0,
+      "format_valid_count": 0,
+      "format_invalid_count": 0,
+      "factual_support_review": "PENDING",
+      "status_counts": {
+        "REQUEST_OUTCOME_UNKNOWN": 30,
+        "NO_SOURCE_EVIDENCE": 10
+      }
+    },
+    "groq": {
+      "status": "FINISHED_WITH_ERRORS",
+      "completed": true,
+      "work_complete": true,
+      "terminal_case_count": 40,
+      "case_count": 40,
+      "call_count": 10,
+      "http_attempt_count": 10,
+      "actual_usage_tokens": 13200,
+      "reserved_token_upper_bound": 59420,
+      "blocked_status": null,
+      "cooldown_until_epoch": 0.0,
+      "provider_ledger_status": "AVAILABLE",
+      "delivered_case_count": 30,
+      "failed_case_count": 11,
+      "accepted_case_count": 10,
+      "format_valid_count": 10,
+      "format_invalid_count": 11,
+      "factual_support_review": "PENDING",
+      "status_counts": {
+        "FORMAT_INVALID_REFERENCES": 11,
+        "FORMAT_VALID": 10,
+        "MODEL_OMITTED_FIELD": 9,
+        "NO_SOURCE_EVIDENCE": 10
+      }
+    }
+  },
+  "github_run_id": "41718845557",
+  "github_server_url": "https://github.com",
+  "github_repository": "carsourcekc-art/AI-Screener-",
+  "github_run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41718845557"
+}

@@ -220,3 +220,24 @@ Reservations are local spending guards, not measured provider credits. Source ac
 Detailed results: outputs/field_tests/fieldlab-20261103T143536Z/REPORT.md and results.csv. Raw responses and quota headers are saved beside them.
 No field is marked resolved or completed by this automated record.
 <!-- /field-lab -->
+
+<!-- field-lab:fieldlab-20261103T210631Z -->
+## Isolated digest comparison fieldlab-20261103T210631Z
+
+Recorded UTC: 2026-11-03T21:27:14.135167+00:00
+Run: https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41718845557
+Status: FINISHED_WITH_ERRORS
+Stage: Isolated test. Production integration and factual quality review are pending.
+Tickers: ABG, AYI, BV, HLI, ITRI, JAKK, LCII, PSBD, SITC, TUSK
+Fields: Digest 1w, Digest 2w, Digest 3w, Digest 4w
+Saved source run: 41422503234; input SHA256: da6bded7e4e41ffc3093f55ba4cb93adcb6f9573afb902d03a1e0bce8941876c
+
+| Provider | Case outcomes | Format valid | HTTP attempts | Reserved token upper bound |
+| --- | --- | --- | --- | --- |
+| nvidia | {"NO_SOURCE_EVIDENCE": 10, "REQUEST_OUTCOME_UNKNOWN": 30} | 0 | 10 | 59420 |
+| groq | {"FORMAT_INVALID_REFERENCES": 11, "FORMAT_VALID": 10, "MODEL_OMITTED_FIELD": 9, "NO_SOURCE_EVIDENCE": 10} | 10 | 10 | 59420 |
+
+Reservations are local spending guards, not measured provider credits. Source account allowance remains separately documented.
+Detailed results: outputs/field_tests/fieldlab-20261103T210631Z/REPORT.md and results.csv. Raw responses and quota headers are saved beside them.
+No field is marked resolved or completed by this automated record.
+<!-- /field-lab -->
