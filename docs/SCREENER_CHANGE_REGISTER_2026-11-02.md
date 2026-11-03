@@ -4,6 +4,10 @@ Working branch: planning/api-improvements-20261029-oul8h6
 
 This is the durable source of truth for screener field changes, isolated tests, API status, credits and future suggestions. Read it at the start of every screener continuation. Append test results; do not erase failed attempts.
 
+## Current testing plan
+
+Read docs/SCREENER_TEST_PLAN_2026-11-03.md before new work. Start with ten fixed tickers and digest, compare all suitable high allowance sources, and measure unique gap fills as well as overall quality. Other fields target previous blanks or incorrect values. This supersedes the earlier five ticker start and financial first order. Build and provider tests await explicit start.
+
 ## Status meanings
 
 | Status | Meaning |
@@ -18,7 +22,7 @@ Keep tested, resolved and completed separate. Record live run validation separat
 
 ## Work and credit rules
 
-1. Prefer an isolated test over a full test screener. Use up to25 tickers from the latest Finviz file and only the fields being evaluated.
+1. Use an isolated test with ten fixed tickers and only the selected fields/sources. Use the supplied October 30 Finviz file until a new reference is available. Repeat only for a specific repair or unanswered question. Compare all suitable high allowance sources, including those useful only for remaining blanks.
 2. Call only APIs relevant to those fields. Group fields served by the same request. Reuse valid saved responses. Repeat a test only if the earlier result was invalid, the source changed, or a named question remains unanswered.
 3. Each test records date, test ID, input file/hash, tickers, field, API/source, local cap, verified provider allowance, observed quota headers, attempts/retries, formula version, values returned and accepted, missing count, source dates, result, strengths, weaknesses and next step.
 4. Keep provider allowance, observed response limit, local cap and actual use as separate values. Write UNKNOWN when not verified. Request counts are not credits.
@@ -28,7 +32,7 @@ Keep tested, resolved and completed separate. Record live run validation separat
 
 ## Small test screener design
 
-Build or use a dedicated test workflow that takes a pinned Finviz CSV, up to25 selected tickers, an explicit field list, an explicit API/source list and one fixed cutoff. It must skip discovery and unrelated collectors. Save field by field comparisons, source dates, returned/accepted values, missing counts, source receipts and quota use. Test results go into this register. They change production only after review, then enter the next production batch. No isolated test was launched while creating this policy.
+Build or use a dedicated test workflow that takes a pinned Finviz CSV, ten selected tickers, an explicit field list, an explicit API/source list and one fixed cutoff. It must skip discovery and unrelated collectors. Save field by field comparisons, source dates, returned/accepted values, missing counts, source receipts and quota use. Test results go into this register. They change production only after review, then enter the next production batch. No isolated test was launched while creating this policy.
 
 **Implementation status:** design only; the small test workflow has not been built. The current CLI accepts an input CSV, run type and repository root but exposes no field or source filters. A small isolated runner or test-only filter path is needed before these tests can avoid the full collector set. Build it only after the user confirms that code task.
 
@@ -121,13 +125,13 @@ The run summary lists76 Finnhub and17 Alpha Vantage priority financial requests,
 | Offering/Dilution Flag | Present in the screener, signal only | Current caller is `collectors/smcolab_extended.py`. Keyword/news signal does not prove shares issued or dilution amount. |
 | Structured dilution and ATM data | Planned; not implemented | Add dated shelf/ATM capacity, offerings announced/priced/completed, actual share issuance, and share count changes as separate fields with SEC/source dates. |
 | API allowance and spend tracking | Partially implemented | Current usage and observed headers are recorded, but user account entitlements and some tokens/credits are unknown or unmetered. Keep confirmed allowance, observed headers, local cap and actual use separate. |
-| Isolated field/source test mode | Design recorded; not built | Requires pinned Finviz input, up to25 tickers, selected fields/APIs and fixed cutoff; current CLI lacks field/source filters. A code task needs user confirmation before implementation. |
+| Isolated field/source test mode | Design recorded; not built | Requires pinned Finviz input, ten tickers, selected fields/APIs and fixed cutoff; current CLI lacks field/source filters. A code task needs user confirmation before implementation. |
 
 All dates above refer to observed screener integration or saved run evidence. Statuses for new fixes remain open until they are actually added to the production caller; isolated test results alone do not complete them.
 
-## Proposed batches
+## Earlier proposed field batches
 
-These are a queue only; none was started by this document. When a test resolves a field, record the evidence and queue it for the next real screener update. Batch1:
+The current plan starts with digest on ten tickers. The earlier financial first queue below is retained as history; use docs/SCREENER_TEST_PLAN_2026-11-03.md for the current order. None was started by this document. When a test resolves a field, record the evidence and queue it for the next real screener update. Batch1:
 1. Revenue Surprise
 2. EPS Next Q
 3. EPS Surprise
