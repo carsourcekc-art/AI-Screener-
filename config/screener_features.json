@@ -1,23 +1,23 @@
 {
   "version": 1,
-  "updated": "2026-11-02",
+  "updated": "2026-11-03",
   "current_document": "docs/SCREENER_CURRENT.md",
   "tested_baseline_code": "55c250529aeadabc9fccfe92b306f641c826d603",
-  "latest_live_run": "41385691186",
+  "latest_live_run": "41422503234",
   "features": [
     {
       "id": "finviz_display",
-      "status": "IMPLEMENTED_LIVE_UPDATE_PENDING",
+      "status": "LIVE_VALIDATED_WITH_GAPS",
       "caller": "scripts/run_research.py source_delivery",
       "outputs": [
         "finviz.csv",
         "screener_details.csv"
       ],
-      "next": "Validate new85column display in next authorized run"
+      "next": "100 rows and85 columns emitted in run41422503234; review field coverage and Finviz comparisons in current register"
     },
     {
       "id": "weekly_news_digests",
-      "status": "IMPLEMENTED_LIVE_VALIDATION_PENDING",
+      "status": "IMPLEMENTED_LIVE_VALIDATION_FAILED",
       "caller": "scripts/enrich_research.py and scripts/finish_full_screener_run.py",
       "outputs": [
         "News Title",
@@ -29,11 +29,11 @@
         "Digest 3w",
         "Digest 4w"
       ],
-      "next": "Measure per bucket coverage and shared Gemini attempts"
+      "next": "Run41422503234 saved0/100 digests in all four buckets despite16 Gemini attempts; inspect per request status before further calls"
     },
     {
       "id": "market_reports",
-      "status": "IMPLEMENTED_LIVE_VALIDATION_PENDING",
+      "status": "LIVE_VALIDATED_WITH_GAPS",
       "caller": "scripts/enrich_research.py",
       "outputs": [
         "market_report_daily.md",
@@ -42,7 +42,7 @@
         "market_news.json",
         "market_data.json"
       ],
-      "next": "Measure bounded source attempts and partial historical coverage"
+      "next": "Run41422503234 saved daily, weekly and monthly reports; review evidence coverage and source attribution"
     },
     {
       "id": "finviz_transactions",
@@ -71,7 +71,7 @@
       "outputs": [
         "docs/evidence/finviz_comparison_2026-11-02.json"
       ],
-      "next": "Verify annual inclusive window and quarterly EPS correction; investigate SITC adjustment, intraday volume and fundamental periods"
+      "next": "Run41422503234:23 shared tickers,877/1380 exact numeric pairs. Annual formula matches20/23; investigate residual high impact gaps per dated change register."
     },
     {
       "id": "offering_dilution_flag",
