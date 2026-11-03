@@ -45,3 +45,21 @@ Official references:
 ## Next comparison proposal
 
 Start with Summarize.Free as a candidate, using the same 10 tickers and the same saved articles. Count API calls before launch because one call per article could use much of a 100-request daily allowance. Check whether the service returns citations linked to each summary and verify a sample against the actual publisher page. Keep it marked “tested” only; do not mark the production screener field complete unless the adapter is added to the main screener and validated.
+
+## Additional options: ApyHub and Hugging Face
+
+Added after the November 3 discussion. Neither option has been tested in the screener.
+
+| Option | What the official docs confirm | Assessment |
+| --- | --- | --- |
+| ApyHub AI Summarize API | Accepts raw text or a web page URL and returns a summary. Free Starter tier lists 3,000 atoms/month, one API key, and 5 requests/second; no card required. | Promising API candidate. The number of summaries covered by 3,000 atoms is not established here; confirm endpoint atom cost and account usage before the test. |
+| Hugging Face Inference API | Has a summarization task; free user allowance is $0.10/month, subject to change. Requests beyond included credits require purchased credits. | Easy to connect, but the free allowance is small. Keep spending blocked after the included credits; not a high-volume option. |
+| Free summarizer websites | GitHub Actions can call an official HTTPS API. A website without an API would need browser automation or scraping, which can break on login walls, CAPTCHAs, layout changes, or usage terms. | Prefer a documented API over automating the website UI. |
+
+Official references:
+- ApyHub summarizer: https://beta.apyhub.com/apyhub/service/ai-summarize-api
+- ApyHub pricing: https://beta.apyhub.com/pricing
+- Hugging Face summarization: https://huggingface.co/docs/inference-providers/tasks/summarization
+- Hugging Face credits and billing: https://huggingface.co/docs/inference-providers/pricing
+
+Suggested next step: compare ApyHub first using the same saved 10 tickers and dated news. Before any live call, determine atom cost per request and cap the test within the free account allowance. Consider Hugging Face only as a tiny sample because its free allowance is $0.10/month.
