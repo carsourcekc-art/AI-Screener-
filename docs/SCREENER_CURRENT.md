@@ -28,13 +28,15 @@ matches20/23 values exactly; SITC remains31.88 percentage points different.
 dates. The full dated register is
 docs/SCREENER_CHANGE_REGISTER_2026-11-02.md.
 
-Financial source receipts in this run show76 Finnhub and17 Alpha Vantage
-priority financial requests, and100 Finviz backup attempts. Those are
-aggregate counts. The run summary does not map Revenue Surprise or quarterly
-EPS growth fills to a specific provider. It records six new EPS Surprise
-fills and one Analyst Recom fill, but not provider names. Treat those source
-assignments as UNKNOWN until a receipt identifies ticker, field, accepted
-value, source and date.
+The code routes Revenue Surprise, EPS Growth Quarter, EPS Next Q, EPS Surprise,
+and Analyst Recom through TradingView scanner fields. EPS Next Q can fall back
+to Finnhub calendar/earnings `epsEstimate`; EPS Surprise can fall back to Alpha
+Vantage `EARNINGS.surprisePercentage`; Analyst Recom can fall back to Finnhub
+`stock/recommendation`. Saved receipts identify six accepted Alpha Vantage EPS
+Surprise fills and one Finnhub Analyst Recom fill for SITC. Revenue Surprise
+output explicitly reports TradingView matched actual/consensus. Most retained
+values still lack per ticker source/date receipts, so keep those rows marked
+UNKNOWN. See the dated register for mappings and limitations.
 
 
 ## Latest live evidence
