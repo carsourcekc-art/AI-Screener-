@@ -1,5 +1,5 @@
 # Screener Change Register and Test Policy
-Updated: November 2, 2026
+Updated: November 3, 2026
 Working branch: planning/api-improvements-20261029-oul8h6
 
 This is the durable source of truth for screener field changes, isolated tests, API status, credits and future suggestions. Read it at the start of every screener continuation. Append test results; do not erase failed attempts.
@@ -30,19 +30,21 @@ Keep tested, resolved and completed separate. Record live run validation separat
 
 Build or use a dedicated test workflow that takes a pinned Finviz CSV, up to25 selected tickers, an explicit field list, an explicit API/source list and one fixed cutoff. It must skip discovery and unrelated collectors. Save field by field comparisons, source dates, returned/accepted values, missing counts, source receipts and quota use. Test results go into this register. They change production only after review, then enter the next production batch. No isolated test was launched while creating this policy.
 
+**Implementation status:** design only; the small test workflow has not been built. The current CLI accepts an input CSV, run type and repository root but exposes no field or source filters. A small isolated runner or test-only filter path is needed before these tests can avoid the full collector set. Build it only after the user confirms that code task.
+
 ## Field register from 100 ticker run 41422503234
 
 Reference: supplied Finviz CSV for October30 after close. Run cutoff: October30,2026 close. Twenty three tickers overlapped. The run retained100/100 rows and completed collection, but health was PARTIAL. Of1,380 paired numeric values,877 matched exactly at display precision (63.6%). Exact match is strict; the differences below are in percentage points for percent fields and native units otherwise.
 
-| Field | Status as of Nov 2 | Results and next action |
+| Field | Status as of Nov 3 | Results and next action |
 | --- | --- | --- |
 | 50-Day High | Accepted for now | In production,99/100 populated. EXPO: Finviz +1.52%, screener -3.51%, a 5.03 percentage point gap. Mike accepts this for now. |
-| Revenue Surprise | Open | 76/100 populated;22/22 paired values exact. Coverage is the issue. Run report does not map accepted values to provider. |
-| EPS Next Q | Open | 80/100 populated;20/21 paired values exact; remaining difference0.01. Improve fill coverage. |
-| EPS Surprise | Open | 88/100 populated;13/21 exact, max difference0.13. Six accepted new fills, provider not identified in summary. |
-| Analyst Recom | Open | 82/100 populated;21/22 exact. One accepted new fill, provider not identified in summary. |
+| Revenue Surprise | Open | 76/100 populated;22/22 paired values exact. TradingView provides matched reported and consensus revenue; the output includes actual, estimate, period and release date. |
+| EPS Next Q | Open | 80/100 populated;20/21 paired values exact; remaining difference0.01. TradingView is the primary route; Finnhub calendar EPS estimate is an implemented fallback. Per ticker source attribution is missing in this run. |
+| EPS Surprise | Open | 88/100 populated;13/21 exact, max difference0.13. TradingView is primary; Alpha Vantage EARNINGS.surprisePercentage supplied six accepted fallback fills. Other retained values lack per ticker source attribution. |
+| Analyst Recom | Open | 82/100 populated;21/22 exact. TradingView recommendation_mark is rescaled to 1–5; Finnhub recommendation counts supplied one accepted fallback fill for SITC. Other retained values lack per ticker source attribution. |
 | EPS Growth This Year | Open | 81/100 populated; max paired gap92.74 percentage points. Align estimate period and source. |
-| EPS Growth Quarter | Open | 71/100 populated;20/22 exact, one gap35.33 points. Preserve same quarter year over year meaning. |
+| EPS Growth Quarter | Open | 71/100 populated;20/22 exact, one gap35.33 points. TradingView maps earnings_per_share_diluted_yoy_growth_fq. Preserve same quarter year over year meaning; per ticker source attribution is absent from the export. |
 | Sales Growth Quarter | Open | 91/100 populated; most close, max gap17.10 points. Review outlier tickers and periods. |
 | Float % | Open | 98/100 populated; HLI differs22.08 points. Check share class and float basis. |
 | Insider Ownership | Open | 100/100 populated; median gap0.32 points, max23.13. Align source dates and denominator. |
@@ -67,13 +69,13 @@ Reference: supplied Finviz CSV for October30 after close. Run cutoff: October30,
 | Trades | Open | 96/100 populated; median relative difference about72.5%. Sources are not comparable yet. |
 | After-Hours Volume | Open | 99/100 populated; median relative difference about622%. Source/session definition is incompatible so far. |
 | News 1w/2w/3w/4w | Open | Coverage89/64/60/60. Verify publisher, issuer match, original date/time, duplication and Finviz overlap. Save evidence per article. |
-| Digest 1w/2w/3w/4w | Open | 0/100 in each bucket despite16 Gemini attempts. Earlier25 ticker run had21/25 legacy daily digests. Inspect each saved request status before another model call. |
+| Digest 1w/2w/3w/4w | Open | 0/100 in each bucket. Saved statuses show 1w:88 GEMINI_ERROR_503,1 GEMINI_ERROR_429,11 NEWS_SOURCE_PARTIAL_NO_MATCH; 2w:29 GEMINI_ERROR_429,35 stopped after 429,36 no qualifying news; 3w and 4w:60 stopped after 429 and40 no qualifying news each. Earlier25 ticker daily run had21/25 digests. |
 
 Good for now in this sample: Shares Float, Short Interest, RSI14, ATR, Price, Change, Prev Close, Open, High, Low, Performance Week and Month, 20-Day SMA, 50-Day SMA, 50-Day Low, Change from Open and Gap. Regular and Relative Volume differences were small; accept provisionally with source timing noted. Five year ranges replace Finviz lifetime ranges and are not directly comparable.
 
 ## Digest provider status
 
-Gemini is the only production digest provider. Run41422503234 recorded16 attempts and zero saved digests. The receipt does not establish whether the requests failed, returned invalid text, or were rejected by provenance checks. Diagnose the saved statuses before spending more credits.
+Gemini is the only production digest provider. Run41422503234 recorded16 attempts and zero saved digests. Per ticker saved statuses confirm provider failures, primarily HTTP 503 for 1w and HTTP 429 followed by the provider stop for longer windows. This explains the empty output in this run; it does not prove why the earlier daily digest run succeeded or whether the same provider quota was available then. The evidence points to provider availability/rate limiting, rather than a digest merge failure.
 
 NVIDIA passed only a small saved data comparison and is not in production. It can be considered for bounded text only digests after evidence and output checks. Groq is not used to search screener fields. Its unbounded browser route stays disabled. A bounded text only Groq digest fallback could be tested separately with strict per ticker and per run call limits, input/output limits, shared evidence only and recorded token/quota use. Neither provider is enabled in production.
 
@@ -101,9 +103,13 @@ The source report does not prove field by field attribution for every field. Lim
 | Groq | No production calls in run | Provider allowance UNKNOWN | Comparison only; unbounded web search disabled. Not used for field searching. |
 | NVIDIA | No production calls in run | Provider minute allowance not verified here | Comparison only; not wired into production. |
 
-### Field source attribution not present
+### Field source attribution and verified routes
 
-The run summary lists76 Finnhub and17 Alpha Vantage priority financial requests, plus100 Finviz backup requests. Those are aggregate counts, not a field source map. Revenue Surprise and EPS Growth Quarter lack per provider accepted fill counts. EPS Surprise has six accepted new fills and Analyst Recom one, but provider names are absent. Until receipts map ticker, field, returned value, chosen source, source date and acceptance, mark provider as UNKNOWN.
+The production code maps Revenue Surprise to TradingView `revenue_surprise_percent_fq`; the saved screener output labels its source `TradingView reported vs consensus` and carries matched actual, estimate, period and release date for populated values. EPS Growth Quarter maps to TradingView `earnings_per_share_diluted_yoy_growth_fq`. EPS Next Q maps to TradingView `earnings_per_share_forecast_next_fq`, with Finnhub calendar/earnings `epsEstimate` as a fallback. The output does not carry per ticker source receipts for these TradingView values, so row level attribution is still incomplete.
+
+EPS Surprise maps to TradingView `eps_surprise_percent_fq`; the receipt proves six accepted fallback fills from Alpha Vantage `EARNINGS.surprisePercentage`. Analyst Recom maps TradingView `recommendation_mark` to a 1–5 scale; the receipt proves one Finnhub `stock/recommendation` fallback fill for SITC, period 2026-10-01. Most retained values in those fields have no per ticker provider receipt.
+
+The run summary lists76 Finnhub and17 Alpha Vantage priority financial requests, plus100 Finviz backup requests. These aggregate request counts do not establish which provider supplied each retained value. Preserve UNKNOWN for any row without a source receipt.
 
 ## Proposed batches
 
