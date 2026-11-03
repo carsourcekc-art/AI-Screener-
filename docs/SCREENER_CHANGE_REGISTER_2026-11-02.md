@@ -1,0 +1,170 @@
+# Screener Change Register and Test Policy
+Updated: November 2, 2026
+Working branch: planning/api-improvements-20261029-oul8h6
+
+This is the durable source of truth for screener field changes, isolated tests, API status, credits and future suggestions. Read it at the start of every screener continuation. Append test results; do not erase failed attempts.
+
+## Status meanings
+
+| Status | Meaning |
+| --- | --- |
+| Open | Needs research or repair. |
+| Isolated test | Tested separately. Production has not changed. |
+| Resolved for integration | Evidence supports a source or formula. Record exact method, sample, coverage and gaps. Queue for the next actual screener update. |
+| Completed in screener | Added to the real working screener branch. Record date, commit and production caller. A test, preview or local patch never counts. |
+| Accepted for now | Existing production field is close enough for current use. State evidence and limits; do not retest without a specific reason. |
+
+Keep tested, resolved and completed separate. Record live run validation separately from implementation.
+
+## Work and credit rules
+
+1. Prefer an isolated test over a full test screener. Use up to25 tickers from the latest Finviz file and only the fields being evaluated.
+2. Call only APIs relevant to those fields. Group fields served by the same request. Reuse valid saved responses. Repeat a test only if the earlier result was invalid, the source changed, or a named question remains unanswered.
+3. Each test records date, test ID, input file/hash, tickers, field, API/source, local cap, verified provider allowance, observed quota headers, attempts/retries, formula version, values returned and accepted, missing count, source dates, result, strengths, weaknesses and next step.
+4. Keep provider allowance, observed response limit, local cap and actual use as separate values. Write UNKNOWN when not verified. Request counts are not credits.
+5. Once resolved, queue the field for the next grouped update to the real screener. Mark Completed in screener only after confirming its production caller on the working branch. Save commit and date.
+6. Use Luna for simple reviews and documentation. Use Sol when difficult code changes require it. Avoid paid APIs and GPT API. Keep schedules off. Confirm large new tasks before starting.
+7. After starting a run, provide its confirmed child run link, then stop monitoring until Mike asks or reports completion.
+
+## Small test screener design
+
+Build or use a dedicated test workflow that takes a pinned Finviz CSV, up to25 selected tickers, an explicit field list, an explicit API/source list and one fixed cutoff. It must skip discovery and unrelated collectors. Save field by field comparisons, source dates, returned/accepted values, missing counts, source receipts and quota use. Test results go into this register. They change production only after review, then enter the next production batch. No isolated test was launched while creating this policy.
+
+## Field register from 100 ticker run 41422503234
+
+Reference: supplied Finviz CSV for October30 after close. Run cutoff: October30,2026 close. Twenty three tickers overlapped. The run retained100/100 rows and completed collection, but health was PARTIAL. Of1,380 paired numeric values,877 matched exactly at display precision (63.6%). Exact match is strict; the differences below are in percentage points for percent fields and native units otherwise.
+
+| Field | Status as of Nov 2 | Results and next action |
+| --- | --- | --- |
+| 50-Day High | Accepted for now | In production,99/100 populated. EXPO: Finviz +1.52%, screener -3.51%, a 5.03 percentage point gap. Mike accepts this for now. |
+| Revenue Surprise | Open | 76/100 populated;22/22 paired values exact. Coverage is the issue. Run report does not map accepted values to provider. |
+| EPS Next Q | Open | 80/100 populated;20/21 paired values exact; remaining difference0.01. Improve fill coverage. |
+| EPS Surprise | Open | 88/100 populated;13/21 exact, max difference0.13. Six accepted new fills, provider not identified in summary. |
+| Analyst Recom | Open | 82/100 populated;21/22 exact. One accepted new fill, provider not identified in summary. |
+| EPS Growth This Year | Open | 81/100 populated; max paired gap92.74 percentage points. Align estimate period and source. |
+| EPS Growth Quarter | Open | 71/100 populated;20/22 exact, one gap35.33 points. Preserve same quarter year over year meaning. |
+| Sales Growth Quarter | Open | 91/100 populated; most close, max gap17.10 points. Review outlier tickers and periods. |
+| Float % | Open | 98/100 populated; HLI differs22.08 points. Check share class and float basis. |
+| Insider Ownership | Open | 100/100 populated; median gap0.32 points, max23.13. Align source dates and denominator. |
+| Institutional Ownership | Open | 100/100 populated; median gap2.12 points, max25.71. Align reporting period and denominator. |
+| Institutional Transactions | Open | 92/100 populated; max gap2.48 points. Verify source definition and window. |
+| Short Float | Open | 99/100 populated; max gap26.60 points. Verify source date and listed versus OTC scope. |
+| Short Ratio | Open | 99/100 populated; max gap1.40. Verify denominator and source date. |
+| Performance 4 Hours | Open | 95/100 populated; median gap0.48 points, max1.78. Align observation times and price source. |
+| Performance Half Year | Open | 98/100 populated; SITC gap20.45 points. Check adjusted prices and distributions. |
+| Performance YTD | Open | 96/100 populated; SITC gap17.71 points. Check adjusted prices and distributions. |
+| Performance Year | Open | 96/100 populated;20/23 paired values exact after formula correction. SITC remains31.88 points off; investigate adjustment. |
+| 52-Week High | Open | 99/100 populated; SITC max gap28.14 points. Check adjusted history. |
+| 200-Day SMA | Open | 97/100 populated; max gap17.86 points. Inspect outlier history and split adjustment. |
+| Profit Margin | Open | 99/100 populated; max gap48.09 points, including TUSK and PSBD. Check sign and period handling. |
+| Gross Margin | Open | 99/100 populated; max gap6.98 points. Inspect unmatched periods. |
+| Operating Margin | Open | 99/100 populated; max gap10.76 points. Inspect unmatched periods. |
+| EV/EBITDA | Open | 88/100 populated; SITC max gap3.75. Check negative EBITDA and value period. |
+| Current Ratio | Open | 93/100 populated; max gap1.77. Inspect SITC and PSBD. |
+| Quick Ratio | Open | 93/100 populated; max gap1.87. Inspect SITC and TUSK. |
+| LT Debt/Equity | Open | 89/100 populated; max gap0.20. Verify input period. |
+| Total Debt/Equity | Open | 89/100 populated; max gap0.69. Verify debt and denominator definitions. |
+| Trades | Open | 96/100 populated; median relative difference about72.5%. Sources are not comparable yet. |
+| After-Hours Volume | Open | 99/100 populated; median relative difference about622%. Source/session definition is incompatible so far. |
+| News 1w/2w/3w/4w | Open | Coverage89/64/60/60. Verify publisher, issuer match, original date/time, duplication and Finviz overlap. Save evidence per article. |
+| Digest 1w/2w/3w/4w | Open | 0/100 in each bucket despite16 Gemini attempts. Earlier25 ticker run had21/25 legacy daily digests. Inspect each saved request status before another model call. |
+
+Good for now in this sample: Shares Float, Short Interest, RSI14, ATR, Price, Change, Prev Close, Open, High, Low, Performance Week and Month, 20-Day SMA, 50-Day SMA, 50-Day Low, Change from Open and Gap. Regular and Relative Volume differences were small; accept provisionally with source timing noted. Five year ranges replace Finviz lifetime ranges and are not directly comparable.
+
+## Digest provider status
+
+Gemini is the only production digest provider. Run41422503234 recorded16 attempts and zero saved digests. The receipt does not establish whether the requests failed, returned invalid text, or were rejected by provenance checks. Diagnose the saved statuses before spending more credits.
+
+NVIDIA passed only a small saved data comparison and is not in production. It can be considered for bounded text only digests after evidence and output checks. Groq is not used to search screener fields. Its unbounded browser route stays disabled. A bounded text only Groq digest fallback could be tested separately with strict per ticker and per run call limits, input/output limits, shared evidence only and recorded token/quota use. Neither provider is enabled in production.
+
+## Source/API ledger for run 41422503234
+
+The source report does not prove field by field attribution for every field. Limits below are observed receipts, not verified account entitlements. UNKNOWN means the account allowance was not established.
+
+| API or source | Run usage | Limit evidence | Status, strengths and weaknesses |
+| --- | --- | --- | --- |
+| Yahoo screener and detail/history | Discovery13:12 HTTP200,1 404; details/history706 HTTP200 | Account allowance UNKNOWN | Broad keyless list and data; one lookup failed; provider definitions may differ from Finviz. |
+| Alpaca historical SIP | 4 HTTP200 | Not recorded | Fast batched bars; some ticker histories were partial. |
+| Alpaca News | 11 HTTP200 | One response showed limit200, remaining199 | Dated news; eligible records still need issuer and article verification. |
+| Finnhub News | 91 HTTP200 | One response showed limit60, remaining16; calls span resets | Broad news and financial fallback; pacing needed; accepted field fills not fully mapped. |
+| GNews | 66 HTTP200 | No quota header recorded | News search; accepted field contribution not mapped. |
+| Marketaux | 14 HTTP200 | One response showed limit30, remaining16 | News search; result relevance and contribution need tracking. |
+| NewsData | 9 HTTP200 | One response showed limit60, remaining51 and Retry-After657 seconds | Respect retry delay; daily credit entitlement UNKNOWN. |
+| Parallel | 65 HTTP200 | No limit header recorded | Broad search; verify results and accepted fills. |
+| Tavily | 19 HTTP200; run marked quota budget | Allowance UNKNOWN | Attempts recorded; accepted field contribution not mapped. |
+| Linkup | 0; credential missing | Not applicable until configured | Not working in this run. |
+| Alpha Vantage | 17 HTTP200 in priority financial stage | Account allowance UNKNOWN; local budget is separate | Financial fallback was called; field specific accepted fills are not mapped. |
+| FMP | 0; not configured | Not applicable until configured | Not working in this run. |
+| Finviz | 100 calls in missing field backup | Per call response status absent | Useful comparison/fallback; period and per field fill attribution need receipts. |
+| Gemini | 16 digest attempts; zero saved digests | Local run budget16; provider limit UNKNOWN | Production attempt failed to deliver output. |
+| TradingView scanner | 1 HTTP200 | Not recorded | Call succeeded; actual accepted field fills were not separately counted. |
+| Groq | No production calls in run | Provider allowance UNKNOWN | Comparison only; unbounded web search disabled. Not used for field searching. |
+| NVIDIA | No production calls in run | Provider minute allowance not verified here | Comparison only; not wired into production. |
+
+### Field source attribution not present
+
+The run summary lists76 Finnhub and17 Alpha Vantage priority financial requests, plus100 Finviz backup requests. Those are aggregate counts, not a field source map. Revenue Surprise and EPS Growth Quarter lack per provider accepted fill counts. EPS Surprise has six accepted new fills and Analyst Recom one, but provider names are absent. Until receipts map ticker, field, returned value, chosen source, source date and acceptance, mark provider as UNKNOWN.
+
+## Proposed batches
+
+These are a queue only; none was started by this document. When a test resolves a field, record the evidence and queue it for the next real screener update. Batch1:
+1. Revenue Surprise
+2. EPS Next Q
+3. EPS Surprise
+4. Analyst Recom
+5. EPS Growth This Year
+
+Batch2:
+1. News 1w
+2. News 2w
+3. News 3w
+4. News 4w
+5. Digest 1w
+
+Batch3:
+1. Digest 2w
+2. Digest 3w
+3. Digest 4w
+4. Earnings Date
+5. Performance 4 Hours
+
+Batch4:
+1. EPS Growth Quarter
+2. Sales Growth Quarter
+3. Float %
+4. Insider Ownership
+5. Institutional Ownership
+
+Batch5:
+1. Institutional Transactions
+2. Short Float
+3. Short Ratio
+4. Performance Half Year
+5. Performance YTD
+
+Batch6:
+1. Performance Year
+2. 52-Week High
+3. 200-Day SMA
+4. Profit Margin
+5. EV/EBITDA
+
+Batch7:
+1. Current Ratio
+2. Quick Ratio
+3. LT Debt/Equity
+4. Total Debt/Equity
+5. Trades
+
+Batch8:
+1. After-Hours Volume
+2. Gross Margin
+3. Operating Margin
+4. EPS (TTM)
+5. Market Cap
+
+Fields already accepted for now are not retested without a new specific discrepancy. 50-Day High is accepted and excluded from future batches.
+
+## Handoff checklist
+
+At each continuation, read this file, AGENTS.md, SCREENER_CURRENT.md, the feature registry and latest run summary/evidence. State the next batch and what is still unknown. Never mark a field complete based only on a test. Record date, commit and production caller after it is added to the actual screener. Do not make API calls merely to recreate a report that saved receipts can answer.
