@@ -1,5 +1,7 @@
 # Current operating instructions
 
+Read docs/SCREENER_CHANGE_REGISTER_2026-11-02.md first for field status, isolated test rules, API limits/receipts and batch queue. Completed means added to the real screener branch, never only tested.
+
 Read docs/SCREENER_CURRENT.md, config/screener_features.json, then
 docs/SCREENER_STATE.json and the actual current run receipt. These override
 historical plans. Older guidance is preserved in
