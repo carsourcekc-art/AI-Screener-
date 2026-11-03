@@ -1,6 +1,6 @@
 # Current screener
 
-Updated November 2, 2026. Start each continuation here, then read
+Updated November 3, 2026. Start each continuation here, then read
 `config/screener_features.json` and the current run receipt in
 `docs/SCREENER_STATE.json`. Older plans are historical context.
 
@@ -8,6 +8,34 @@ Use Car Source, account carsourcekc-art, connection
 `link_6adca345fa148191aa0c54cf8bbe0fac`. Work only on
 `planning/api-improvements-20261029-oul8h6`. The original backup remains
 `backup/pre-api-main-20261029-oul8h6`.
+
+
+## Latest 100 ticker run
+
+Run41422503234 is the latest completed collection and supersedes the 25 ticker
+run below for current coverage. All100 selected rows were retained; collection
+took2618.862 seconds. Health is PARTIAL. The primary display has85 columns and
+7459 populated cells out of8500 including identifiers. Basic quote fields
+were complete. The saved comparison with the supplied October30 Finviz file
+has23 shared tickers and1380 paired numeric values;877 were exact at displayed
+precision. This is a comparison sample, not an accuracy percentage.
+
+The annual formula correction is reflected in this run: Performance Year
+matches20/23 values exactly; SITC remains31.88 percentage points different.
+50-Day High is accepted by Mike for now. Digest1w through Digest4w each saved
+0/100 despite16 Gemini attempts. Headline coverage was89/64/60/60 for weeks
+1 through4. Earnings Date populated97/100 but matched none of the23 Finviz
+dates. The full dated register is
+docs/SCREENER_CHANGE_REGISTER_2026-11-02.md.
+
+Financial source receipts in this run show76 Finnhub and17 Alpha Vantage
+priority financial requests, and100 Finviz backup attempts. Those are
+aggregate counts. The run summary does not map Revenue Surprise or quarterly
+EPS growth fills to a specific provider. It records six new EPS Surprise
+fills and one Analyst Recom fill, but not provider names. Treat those source
+assignments as UNKNOWN until a receipt identifies ticker, field, accepted
+value, source and date.
+
 
 ## Latest live evidence
 
