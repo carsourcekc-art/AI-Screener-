@@ -68,8 +68,8 @@ Reference: supplied Finviz CSV for October30 after close. Run cutoff: October30,
 | Total Debt/Equity | Open | 89/100 populated; max gap0.69. Verify debt and denominator definitions. |
 | Trades | Open | 96/100 populated; median relative difference about72.5%. Sources are not comparable yet. |
 | After-Hours Volume | Open | 99/100 populated; median relative difference about622%. Source/session definition is incompatible so far. |
-| News 1w/2w/3w/4w | Open | Coverage89/64/60/60. Verify publisher, issuer match, original date/time, duplication and Finviz overlap. Save evidence per article. |
-| Digest 1w/2w/3w/4w | Open | 0/100 in each bucket. Saved statuses show 1w:88 GEMINI_ERROR_503,1 GEMINI_ERROR_429,11 NEWS_SOURCE_PARTIAL_NO_MATCH; 2w:29 GEMINI_ERROR_429,35 stopped after 429,36 no qualifying news; 3w and 4w:60 stopped after 429 and40 no qualifying news each. Earlier25 ticker daily run had21/25 digests. |
+| News 1w/2w/3w/4w | Open | Present in screener output by run41422503234 (code commit19e9257). Coverage89/64/60/60. Article legitimacy/date/issuer and Finviz headline matching have not yet been audited; save URL, publisher, issuer match, publication timestamp/time zone, duplicate status and Finviz match per article. |
+| Digest 1w/2w/3w/4w | Open | Digest columns and provider path are in the screener by run41422503234 (code commit19e9257), but live validation failed:0/100 saved in each bucket. Saved statuses show 1w:88 GEMINI_ERROR_503,1 GEMINI_ERROR_429,11 NEWS_SOURCE_PARTIAL_NO_MATCH; 2w:29 GEMINI_ERROR_429,35 stopped after 429,36 no qualifying news; 3w and 4w:60 stopped after 429 and40 no qualifying news each. Earlier25 ticker daily run had21/25 digests. |
 
 Good for now in this sample: Shares Float, Short Interest, RSI14, ATR, Price, Change, Prev Close, Open, High, Low, Performance Week and Month, 20-Day SMA, 50-Day SMA, 50-Day Low, Change from Open and Gap. Regular and Relative Volume differences were small; accept provisionally with source timing noted. Five year ranges replace Finviz lifetime ranges and are not directly comparable.
 
@@ -99,7 +99,7 @@ The source report does not prove field by field attribution for every field. Lim
 | FMP | 0; not configured | Not applicable until configured | Not working in this run. |
 | Finviz | 100 calls in missing field backup | Per call response status absent | Useful comparison/fallback; period and per field fill attribution need receipts. |
 | Gemini | 16 digest attempts; zero saved digests | Local run budget16; provider limit UNKNOWN | Production attempt failed to deliver output. |
-| TradingView scanner | 1 HTTP200 | Not recorded | Call succeeded; actual accepted field fills were not separately counted. |
+| TradingView scanner | 1 HTTP200; local chunk size200 tickers | Provider allowance UNKNOWN | Working in run. Mapped to Revenue Surprise, EPS Growth Quarter, EPS Next Q, EPS Surprise and Analyst Recom, among other fields. Revenue Surprise output includes matched actual/estimate/period/date. Per ticker accepted fill receipts remain incomplete. |
 | Groq | No production calls in run | Provider allowance UNKNOWN | Comparison only; unbounded web search disabled. Not used for field searching. |
 | NVIDIA | No production calls in run | Provider minute allowance not verified here | Comparison only; not wired into production. |
 
@@ -110,6 +110,20 @@ The production code maps Revenue Surprise to TradingView `revenue_surprise_perce
 EPS Surprise maps to TradingView `eps_surprise_percent_fq`; the receipt proves six accepted fallback fills from Alpha Vantage `EARNINGS.surprisePercentage`. Analyst Recom maps TradingView `recommendation_mark` to a 1–5 scale; the receipt proves one Finnhub `stock/recommendation` fallback fill for SITC, period 2026-10-01. Most retained values in those fields have no per ticker provider receipt.
 
 The run summary lists76 Finnhub and17 Alpha Vantage priority financial requests, plus100 Finviz backup requests. These aggregate request counts do not establish which provider supplied each retained value. Preserve UNKNOWN for any row without a source receipt.
+
+## Feature integration and follow-up register
+
+| Item | Integration status | Evidence and remaining work |
+| --- | --- | --- |
+| News headlines, weeks1–4 | Present in the screener by run41422503234, code commit19e9257; validation open | Coverage89/64/60/60. Audit URLs and publishers, ticker/issuer match, publication dates and time zones, duplication/syndication, and headline/date overlap with Finviz. |
+| News digests, weeks1–4 | Present in the screener by run41422503234, code commit19e9257; live validation failed | All four buckets saved0/100 due to recorded Gemini503/429 and post429 stop statuses. Keep repair open; do not claim working from code presence alone. |
+| Daily, weekly and monthly market reports | Present in the screener and generated in run41422503234 by code commit19e9257 | Files recorded: `market_report_daily.md`, `market_report_weekly.md`, `market_report_monthly.md`. Review ticker/sector/market event coverage and citations; implementation exists, evidence quality review remains open. |
+| Offering/Dilution Flag | Present in the screener, signal only | Current caller is `collectors/smcolab_extended.py`. Keyword/news signal does not prove shares issued or dilution amount. |
+| Structured dilution and ATM data | Planned; not implemented | Add dated shelf/ATM capacity, offerings announced/priced/completed, actual share issuance, and share count changes as separate fields with SEC/source dates. |
+| API allowance and spend tracking | Partially implemented | Current usage and observed headers are recorded, but user account entitlements and some tokens/credits are unknown or unmetered. Keep confirmed allowance, observed headers, local cap and actual use separate. |
+| Isolated field/source test mode | Design recorded; not built | Requires pinned Finviz input, up to25 tickers, selected fields/APIs and fixed cutoff; current CLI lacks field/source filters. A code task needs user confirmation before implementation. |
+
+All dates above refer to observed screener integration or saved run evidence. Statuses for new fixes remain open until they are actually added to the production caller; isolated test results alone do not complete them.
 
 ## Proposed batches
 
