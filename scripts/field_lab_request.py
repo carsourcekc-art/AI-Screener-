@@ -46,7 +46,7 @@ def validate_request(root: Path, relative: str) -> dict:
     floors = {"nvidia": 2, "groq": 65, "gemini": 7}
     ceilings = {"max_requests": 12, "max_attempts_per_call": 2,
                 "max_input_chars": 14000, "max_output_tokens": 4096,
-                "max_total_tokens": 100000, "timeout_seconds": 60,
+                "max_total_tokens": 100000, "timeout_seconds": 180,
                 "provider_deadline_seconds": 1800}
     for name in providers:
         settings = config.get("provider_settings", {}).get(name, {})

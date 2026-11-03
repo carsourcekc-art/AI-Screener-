@@ -283,7 +283,7 @@ class Provider:
             "max_input_chars": _safe_int(settings.get("max_input_chars"), 14000),
             "max_output_tokens": max(1, _safe_int(settings.get("max_output_tokens"), 2048, 1)),
             "max_total_tokens": _safe_int(settings.get("max_total_tokens"), 100000),
-            "timeout_seconds": min(60.0, _safe_number(settings.get("timeout_seconds"), 60.0, 1.0)),
+                "timeout_seconds": min(180.0, _safe_number(settings.get("timeout_seconds"), 60.0, 1.0)),
             "provider_deadline_seconds": min(
                 1800.0, _safe_number(settings.get("provider_deadline_seconds"), 1800.0, 1.0)
             ),
@@ -384,7 +384,11 @@ class Provider:
                 elif key == "min_interval_seconds":
                     old[key] = max(_safe_number(old[key], requested), requested)
                 else:
-                    old[key] = min(_safe_number(old[key], requested), requested)
+                    bounded = min(_safe_number(old[key], requested), requested)
+                    old[key] = int(bounded) if key in {
+                        "max_requests", "max_attempts_per_call", "max_input_chars",
+                        "max_output_tokens", "max_total_tokens",
+                    } else bounded
             return state
         except (OSError, UnicodeError, json.JSONDecodeError, TypeError, ValueError):
             return None

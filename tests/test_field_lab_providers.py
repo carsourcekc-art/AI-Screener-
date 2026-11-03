@@ -1,4 +1,5 @@
 import json
+import time
 from pathlib import Path
 
 import pytest
@@ -102,6 +103,37 @@ def test_openai_style_provider_uses_only_plain_text_json_payload_and_persists_su
     assert ledger["reserved_token_upper_bound"] == len("Summarize evidence [ABC-1]") + 20
     assert ledger["actual_usage_tokens"] == 9
     assert "fixture-secret" not in (tmp_path / "provider_usage_nvidia.json").read_text()
+
+
+def test_groq_completion_limit_is_integer_even_when_resumed_ledger_has_float(tmp_path, monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", "fixture-secret")
+    session = FakeSession([chat_response()])
+    ledger = {
+        "version": 1,
+        "provider": "groq",
+        "run_started_epoch": time.time(),
+        "deadline_epoch": time.time() + 1800,
+        "effective_local_caps": {**settings("groq", max_output_tokens=2048), "min_interval_seconds": 65.0, "timeout_seconds": 55.0,
+                                 "max_output_tokens": 2048.0},
+        "request_attempts": 0,
+        "reserved_token_upper_bound": 0,
+        "actual_usage_tokens": 0,
+        "calls": {},
+        "attempt_receipts": [],
+    }
+    (tmp_path / "provider_usage_groq.json").write_text(json.dumps(ledger))
+    provider = Provider("groq", settings("groq", timeout_seconds=120, max_output_tokens=2048), tmp_path, session=session)
+    result = provider.call("Summarize evidence [ABC-1]", "ABC")
+    assert result["status"] == "OK"
+    payload = session.calls[0][1]["json"]
+    assert payload["max_completion_tokens"] == 2048
+    assert type(payload["max_completion_tokens"]) is int
+    assert read_ledger(tmp_path, "groq")["effective_local_caps"]["max_output_tokens"] == 2048
+
+
+def test_provider_timeout_can_be_extended_for_nvidia(tmp_path):
+    provider = Provider("nvidia", settings(timeout_seconds=120), tmp_path)
+    assert provider._requested_limits["timeout_seconds"] == 120
 
 
 def test_resume_returns_saved_output_without_another_http_attempt(tmp_path, monkeypatch):
