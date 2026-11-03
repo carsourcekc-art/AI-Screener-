@@ -149,3 +149,9 @@ All eight frozen prompt files verified. Compilation and the installed source
 runtime preflight passed. Checks used saved data and fake HTTP responses.
 No new live run or model request was made. Known pandas warnings remain.
 The saved preview uses old source data and does not validate new live coverage.
+
+## Isolated field comparison implementation, November 3
+
+The small comparison framework is implemented separately in src/screener/field_lab.py and field_lab_providers.py. Its workflow is field-lab.yml. See docs/FIELD_LAB_README.md for settings, inputs, safe restart rules and outputs. Source capabilities, public limits, account unknowns and evidence are consolidated in docs/SCREENER_SOURCE_DIRECTORY.md.
+
+Mike authorized one ten ticker digest comparison using saved run41422503234. Ten pinned reference tickers supply40 weekly cases,30 populated, shared identically between NVIDIA, Groq and Gemini. The main screener and production digest provider remain unchanged. Test outcomes do not count as production repair. The actual launch request and saved run receipt establish whether the authorized comparison started or finished.

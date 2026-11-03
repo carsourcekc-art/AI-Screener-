@@ -1,6 +1,6 @@
 # Screener improvement plan
 Date: November 3, 2026
-Status: plan saved; framework build and source tests await explicit start
+Status: framework build and one ten ticker digest comparison explicitly authorized November 3, 2026
 
 ## Goal
 
@@ -80,4 +80,4 @@ Reuse data, batch compatible calls and record useful fills as well as usage. Kee
 
 ## Current status
 
-Plan and records only. No framework build, source collection, provider comparison or model API request was started by saving this document. Next proposed work is the source inventory and ten ticker framework build, followed by a separately authorized digest comparison.
+The user explicitly authorized the framework build and one ten ticker digest comparison on November 3. Luna agents built core/provider modules and the source directory; Sol inspects the final code before launch. See docs/FIELD_LAB_README.md and outputs/field_test_requests for the exact authorized settings and status. No production digest source is promoted by this comparison.

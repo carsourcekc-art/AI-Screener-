@@ -6,7 +6,7 @@ This is the durable source of truth for screener field changes, isolated tests, 
 
 ## Current testing plan
 
-Read docs/SCREENER_TEST_PLAN_2026-11-03.md before new work. Start with ten fixed tickers and digest, compare all suitable high allowance sources, and measure unique gap fills as well as overall quality. Other fields target previous blanks or incorrect values. This supersedes the earlier five ticker start and financial first order. Build and provider tests await explicit start.
+Read docs/SCREENER_TEST_PLAN_2026-11-03.md before new work. Start with ten fixed tickers and digest, compare all suitable high allowance sources, and measure unique gap fills as well as overall quality. Other fields target previous blanks or incorrect values. This supersedes the earlier five ticker start and financial first order. Mike explicitly authorized the framework build and one ten ticker digest comparison on November 3. Check saved launch requests and receipts before another launch.
 
 ## Status meanings
 
@@ -34,7 +34,7 @@ Keep tested, resolved and completed separate. Record live run validation separat
 
 Build or use a dedicated test workflow that takes a pinned Finviz CSV, ten selected tickers, an explicit field list, an explicit API/source list and one fixed cutoff. It must skip discovery and unrelated collectors. Save field by field comparisons, source dates, returned/accepted values, missing counts, source receipts and quota use. Test results go into this register. They change production only after review, then enter the next production batch. No isolated test was launched while creating this policy.
 
-**Implementation status:** design only; the small test workflow has not been built. The current CLI accepts an input CSV, run type and repository root but exposes no field or source filters. A small isolated runner or test-only filter path is needed before these tests can avoid the full collector set. Build it only after the user confirms that code task.
+**Implementation status:** small comparison tool implemented in src/screener/field_lab.py and field_lab_providers.py, with workflow field-lab.yml. It uses config/field_lab/digest_ten_template.json and a pinned evidence file. Four weekly digest windows and three text providers are implemented first. Other fields require explicit adapters. See docs/FIELD_LAB_README.md and docs/SCREENER_SOURCE_DIRECTORY.md. Mike authorized one ten ticker digest comparison; production digest repair remains open until quality review and actual integration.
 
 ## Field register from 100 ticker run 41422503234
 
@@ -125,7 +125,7 @@ The run summary lists76 Finnhub and17 Alpha Vantage priority financial requests,
 | Offering/Dilution Flag | Present in the screener, signal only | Current caller is `collectors/smcolab_extended.py`. Keyword/news signal does not prove shares issued or dilution amount. |
 | Structured dilution and ATM data | Planned; not implemented | Add dated shelf/ATM capacity, offerings announced/priced/completed, actual share issuance, and share count changes as separate fields with SEC/source dates. |
 | API allowance and spend tracking | Partially implemented | Current usage and observed headers are recorded, but user account entitlements and some tokens/credits are unknown or unmetered. Keep confirmed allowance, observed headers, local cap and actual use separate. |
-| Isolated field/source test mode | Design recorded; not built | Requires pinned Finviz input, ten tickers, selected fields/APIs and fixed cutoff; current CLI lacks field/source filters. A code task needs user confirmation before implementation. |
+| Isolated field/source test mode | Implemented comparison tool; main field repairs remain open | Settings select ten pinned tickers, digest fields and NVIDIA/Groq/Gemini. Extend with explicit field/source adapters. One comparison authorized November 3. See FIELD_LAB_README.md; tests alone do not complete production repairs. |
 
 All dates above refer to observed screener integration or saved run evidence. Statuses for new fixes remain open until they are actually added to the production caller; isolated test results alone do not complete them.
 
@@ -192,3 +192,9 @@ Fields already accepted for now are not retested without a new specific discrepa
 ## Handoff checklist
 
 At each continuation, read this file, AGENTS.md, SCREENER_CURRENT.md, the feature registry and latest run summary/evidence. State the next batch and what is still unknown. Never mark a field complete based only on a test. Record date, commit and production caller after it is added to the actual screener. Do not make API calls merely to recreate a report that saved receipts can answer.
+
+## November 3 field comparison build
+
+User authorized Luna build agents and Sol final review, followed by one ten ticker digest comparison. Ten tickers: ABG, AYI, BV, HLI, ITRI, JAKK, LCII, PSBD, SITC and TUSK. All overlap the supplied Finviz file. Saved source run41422503234 contains40 selected weekly cases,30 with evidence. The pinned source and input hashes are checked before calls. Source directory: docs/SCREENER_SOURCE_DIRECTORY.md. Main screener digest repair remains Open; this tool only records comparisons. The workflow appends the actual provider outcomes and run URL below when it ends.
+
+Build integration receipt: docs/diagnostics/FIELD_LAB_BUILD_2026-11-03.md. Isolated tool code commit 9336f3a79e9326ed34e8721e1ed07549842fc665. Sol review GO;36 focused offline checks passed. Authorized pending request fieldlab-20261103T143536Z. This completes only the testing tool build; production digest repair remains Open.

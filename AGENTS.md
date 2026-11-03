@@ -84,3 +84,11 @@ Provide the actual child collection URL and stop monitoring after confirmation.
 If truly blocked, report the observed tool error and saved request status.
 Do not claim controls are unavailable merely because a direct dispatch tool
 is missing. This procedure is durable handoff context for future conversations.
+
+## Small field comparison tool
+
+Read docs/FIELD_LAB_README.md and docs/SCREENER_SOURCE_DIRECTORY.md for the implemented small test tool and source capabilities/limits. Settings are config/field_lab/digest_ten_template.json. First implemented adapters are the four weekly digest windows and NVIDIA/Groq/Gemini plain text models; other field adapters are explicit future work.
+
+Mike authorized the build and one ten ticker digest comparison on November 3, 2026. Preserve this authorization across handoffs. Check outputs/field_test_requests and matching outputs/field_tests before any launch to avoid duplicates. The new .github/workflows/field-lab.yml accepts one new authorized outputs/field_test_requests/fieldlab_TIMESTAMP.json in its own commit. Build/docs commits must not include a live request. This is distinct from the main source collection launcher above.
+
+Provide the confirmed field lab Actions URL after launch, then stop monitoring. Successful and failed case results, token reservations and actual usage are saved; the workflow appends outcomes to the existing change register. Format valid references do not certify factual quality. No production digest source is changed by a provider comparison.

@@ -153,6 +153,19 @@
       "caller": null,
       "outputs": [],
       "next": "Reuse shared sources then add separate filters/output after short hold reliability"
+    },
+    {
+      "id": "isolated_field_lab",
+      "status": "IMPLEMENTED_TEST_ONLY_OFFLINE_VALIDATED_LIVE_PENDING",
+      "caller": "src/screener/field_lab.py via .github/workflows/field-lab.yml",
+      "outputs": [
+        "outputs/field_tests/TEST_ID/results.csv",
+        "outputs/field_tests/TEST_ID/summary.json",
+        "outputs/field_tests/TEST_ID/run_receipt.json"
+      ],
+      "next": "Authorized test fieldlab-20261103T143536Z; results and factual quality review pending. Production digest remains unchanged.",
+      "implementation_commit": "9336f3a79e9326ed34e8721e1ed07549842fc665",
+      "offline_validation": "36 focused tests; compilation and actual pinned input preflight passed"
     }
   ]
 }
