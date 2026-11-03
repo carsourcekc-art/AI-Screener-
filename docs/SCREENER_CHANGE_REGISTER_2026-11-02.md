@@ -198,3 +198,25 @@ At each continuation, read this file, AGENTS.md, SCREENER_CURRENT.md, the featur
 User authorized Luna build agents and Sol final review, followed by one ten ticker digest comparison. Ten tickers: ABG, AYI, BV, HLI, ITRI, JAKK, LCII, PSBD, SITC and TUSK. All overlap the supplied Finviz file. Saved source run41422503234 contains40 selected weekly cases,30 with evidence. The pinned source and input hashes are checked before calls. Source directory: docs/SCREENER_SOURCE_DIRECTORY.md. Main screener digest repair remains Open; this tool only records comparisons. The workflow appends the actual provider outcomes and run URL below when it ends.
 
 Build integration receipt: docs/diagnostics/FIELD_LAB_BUILD_2026-11-03.md. Isolated tool code commit 9336f3a79e9326ed34e8721e1ed07549842fc665. Sol review GO;36 focused offline checks passed. Authorized pending request fieldlab-20261103T143536Z. This completes only the testing tool build; production digest repair remains Open.
+
+<!-- field-lab:fieldlab-20261103T143536Z -->
+## Isolated digest comparison fieldlab-20261103T143536Z
+
+Recorded UTC: 2026-11-03T14:58:56.039307+00:00
+Run: https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41655395572
+Status: FINISHED_WITH_ERRORS
+Stage: Isolated test. Production integration and factual quality review are pending.
+Tickers: ABG, AYI, BV, HLI, ITRI, JAKK, LCII, PSBD, SITC, TUSK
+Fields: Digest 1w, Digest 2w, Digest 3w, Digest 4w
+Saved source run: 41422503234; input SHA256: da6bded7e4e41ffc3093f55ba4cb93adcb6f9573afb902d03a1e0bce8941876c
+
+| Provider | Case outcomes | Format valid | HTTP attempts | Reserved token upper bound |
+| --- | --- | --- | --- | --- |
+| nvidia | {"NO_SOURCE_EVIDENCE": 10, "REQUEST_OUTCOME_UNKNOWN": 30} | 0 | 10 | 59420 |
+| groq | {"FORMAT_VALID": 3, "HTTP_400": 26, "MODEL_OMITTED_FIELD": 1, "NO_SOURCE_EVIDENCE": 10} | 3 | 10 | 59420 |
+| gemini | {"HTTP_503": 21, "NO_SOURCE_EVIDENCE": 10, "REQUEST_BUDGET_EXHAUSTED": 9} | 0 | 12 | 78190 |
+
+Reservations are local spending guards, not measured provider credits. Source account allowance remains separately documented.
+Detailed results: outputs/field_tests/fieldlab-20261103T143536Z/REPORT.md and results.csv. Raw responses and quota headers are saved beside them.
+No field is marked resolved or completed by this automated record.
+<!-- /field-lab -->

@@ -1,0 +1,473 @@
+{
+  "actual_usage_tokens": 1382,
+  "attempt_receipts": [
+    {
+      "attempt": 1,
+      "attempt_id": "3bec07b414a9490396781ac572f17f2f",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-20261103T143536Z:groq:ABG:20261103T144611Z-bc711b130910-d0a2ebb8",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "999",
+        "x-ratelimit-remaining-tokens": "6265",
+        "x-ratelimit-reset-requests": "1m26.4s",
+        "x-ratelimit-reset-tokens": "13.012s"
+      },
+      "reserved_tokens": 6468,
+      "seconds": 0.854,
+      "started_epoch": 1793717171.9649951,
+      "started_utc": "2026-11-03T14:46:11.964995Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 158,
+        "prompt_tokens": 1224,
+        "total_tokens": 1382
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "f0ae3c0de0054604ba62399e3bd5c5a5",
+      "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+      "finish_reason": "",
+      "http_status": 400,
+      "label": "fieldlab-20261103T143536Z:groq:AYI:20261103T144612Z-45dce7f18254-16981e2f",
+      "rate_limits": {},
+      "reserved_tokens": 6546,
+      "seconds": 0.061,
+      "started_epoch": 1793717236.968397,
+      "started_utc": "2026-11-03T14:47:16.968397Z",
+      "status": "HTTP_400",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "eb9f49cad054415b8c66366bd83ac300",
+      "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+      "finish_reason": "",
+      "http_status": 400,
+      "label": "fieldlab-20261103T143536Z:groq:BV:20261103T144717Z-df58e29fd7b3-cbf7dd46",
+      "rate_limits": {},
+      "reserved_tokens": 5209,
+      "seconds": 0.06,
+      "started_epoch": 1793717301.9716542,
+      "started_utc": "2026-11-03T14:48:21.971654Z",
+      "status": "HTTP_400",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "63445860429d41879fb8da7c64f8ecf6",
+      "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+      "finish_reason": "",
+      "http_status": 400,
+      "label": "fieldlab-20261103T143536Z:groq:HLI:20261103T144822Z-783c9abc2b87-8220ddad",
+      "rate_limits": {},
+      "reserved_tokens": 7090,
+      "seconds": 0.059,
+      "started_epoch": 1793717366.9750116,
+      "started_utc": "2026-11-03T14:49:26.975012Z",
+      "status": "HTTP_400",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "c41a8b6036034b6b912a5eff04114e64",
+      "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+      "finish_reason": "",
+      "http_status": 400,
+      "label": "fieldlab-20261103T143536Z:groq:ITRI:20261103T144927Z-73513e75d142-55c2dd18",
+      "rate_limits": {},
+      "reserved_tokens": 6977,
+      "seconds": 0.066,
+      "started_epoch": 1793717431.9787953,
+      "started_utc": "2026-11-03T14:50:31.978795Z",
+      "status": "HTTP_400",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "50c91c7ca2bd40779d687b22d9c49974",
+      "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+      "finish_reason": "",
+      "http_status": 400,
+      "label": "fieldlab-20261103T143536Z:groq:JAKK:20261103T145032Z-867926d02866-84681af0",
+      "rate_limits": {},
+      "reserved_tokens": 6805,
+      "seconds": 0.063,
+      "started_epoch": 1793717496.9821723,
+      "started_utc": "2026-11-03T14:51:36.982172Z",
+      "status": "HTTP_400",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "c893b45e65c64698bd250d5ebe2fe9e7",
+      "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+      "finish_reason": "",
+      "http_status": 400,
+      "label": "fieldlab-20261103T143536Z:groq:LCII:20261103T145137Z-80a3a376be50-486c6033",
+      "rate_limits": {},
+      "reserved_tokens": 5850,
+      "seconds": 0.073,
+      "started_epoch": 1793717561.9858208,
+      "started_utc": "2026-11-03T14:52:41.985821Z",
+      "status": "HTTP_400",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "02e2148bbc024b2fb4a976daee537318",
+      "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+      "finish_reason": "",
+      "http_status": 400,
+      "label": "fieldlab-20261103T143536Z:groq:PSBD:20261103T145242Z-c51d37e205dc-7f96bcec",
+      "rate_limits": {},
+      "reserved_tokens": 5717,
+      "seconds": 0.063,
+      "started_epoch": 1793717626.9891388,
+      "started_utc": "2026-11-03T14:53:46.989139Z",
+      "status": "HTTP_400",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "f38ef5cb2db344d3894b8c4813f0e388",
+      "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+      "finish_reason": "",
+      "http_status": 400,
+      "label": "fieldlab-20261103T143536Z:groq:SITC:20261103T145347Z-d0e684acb0a1-aa049423",
+      "rate_limits": {},
+      "reserved_tokens": 4106,
+      "seconds": 0.064,
+      "started_epoch": 1793717691.992993,
+      "started_utc": "2026-11-03T14:54:51.992993Z",
+      "status": "HTTP_400",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "64413c2fab0f43479c7c41f9bf0c1597",
+      "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+      "finish_reason": "",
+      "http_status": 400,
+      "label": "fieldlab-20261103T143536Z:groq:TUSK:20261103T145452Z-363eda060544-aed6b9a4",
+      "rate_limits": {},
+      "reserved_tokens": 4652,
+      "seconds": 0.059,
+      "started_epoch": 1793717756.996969,
+      "started_utc": "2026-11-03T14:55:56.996969Z",
+      "status": "HTTP_400",
+      "usage": {}
+    }
+  ],
+  "blocked_status": null,
+  "calls": {
+    "0fe32772434857a68031c5f81d3ef274c9cb159503a77765af56a31fd5fca69f": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261103T143536Z:groq:BV:20261103T144717Z-df58e29fd7b3-cbf7dd46",
+      "last_attempt_epoch": 1793717301.9716542,
+      "last_result": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "HTTP_400",
+      "prompt_sha256": "df58e29fd7b33c38120b1627895515865851c32d84ccf2e89a4d0a852a8df0a7",
+      "response": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "168020586e0a3608edb2a7a166dd9feeb4826c8f46b4170f33dd7aa8ddf1d6a9": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261103T143536Z:groq:SITC:20261103T145347Z-d0e684acb0a1-aa049423",
+      "last_attempt_epoch": 1793717691.992993,
+      "last_result": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "HTTP_400",
+      "prompt_sha256": "d0e684acb0a1043360bb140dd5dda554414b9845f3b63cc1a12383cb126912df",
+      "response": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "307a2159ff6c16a8a33b999d8c0083914a1c9c0ccd8283a1d4a0fc96ab0e5bdd": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261103T143536Z:groq:LCII:20261103T145137Z-80a3a376be50-486c6033",
+      "last_attempt_epoch": 1793717561.9858208,
+      "last_result": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "HTTP_400",
+      "prompt_sha256": "80a3a376be50d56166d38dbd80ad3d2f4a5992bfe844f6c6753e7cf197fea02a",
+      "response": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "41962719e42d5e898d8b15e7c32bb701ece8a7b02305734df48b59e2ddac6fad": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261103T143536Z:groq:JAKK:20261103T145032Z-867926d02866-84681af0",
+      "last_attempt_epoch": 1793717496.9821723,
+      "last_result": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "HTTP_400",
+      "prompt_sha256": "867926d02866d8bf797030036b26acee3434b50b372f2e6da9bc63deb20bbb97",
+      "response": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "4a7e3ea814490d02bc92a09c4c96d3dd2e5dea82b69f4b3ef6f8f0d94a6ec8ff": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261103T143536Z:groq:ABG:20261103T144611Z-bc711b130910-d0a2ebb8",
+      "last_attempt_epoch": 1793717171.9649951,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "999",
+          "x-ratelimit-remaining-tokens": "6265",
+          "x-ratelimit-reset-requests": "1m26.4s",
+          "x-ratelimit-reset-tokens": "13.012s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"ABG\",\"field\":\"Digest 1w\",\"digest\":\"Barclays lowered ABG price target to $220 while keeping equal‑weight rating. [ABG-1]\"},{\"ticker\":\"ABG\",\"field\":\"Digest 2w\",\"digest\":\"ABG sold its Kia of Owings Mills dealership and real estate to Stivers Automotive Group. [ABG-2w-1]\"},{\"ticker\":\"ABG\",\"field\":\"Digest 3w\",\"digest\":\"ABG opened a 200,000‑sq‑ft Herb Chambers Toyota dealership in Medford, adding 37 service bays and 570‑vehicle parking. [ABG-3w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 158,
+          "prompt_tokens": 1224,
+          "total_tokens": 1382
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "bc711b13091097d91f8d000e6c2aca077e7b1babcd491295cf21cd530d0ccf9a",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "999",
+          "x-ratelimit-remaining-tokens": "6265",
+          "x-ratelimit-reset-requests": "1m26.4s",
+          "x-ratelimit-reset-tokens": "13.012s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"ABG\",\"field\":\"Digest 1w\",\"digest\":\"Barclays lowered ABG price target to $220 while keeping equal‑weight rating. [ABG-1]\"},{\"ticker\":\"ABG\",\"field\":\"Digest 2w\",\"digest\":\"ABG sold its Kia of Owings Mills dealership and real estate to Stivers Automotive Group. [ABG-2w-1]\"},{\"ticker\":\"ABG\",\"field\":\"Digest 3w\",\"digest\":\"ABG opened a 200,000‑sq‑ft Herb Chambers Toyota dealership in Medford, adding 37 service bays and 570‑vehicle parking. [ABG-3w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 158,
+          "prompt_tokens": 1224,
+          "total_tokens": 1382
+        }
+      },
+      "state": "finished"
+    },
+    "667946f9b41d5986d86bf5f4eb79900b83cbd0591dfa2070515e3c37be417575": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261103T143536Z:groq:TUSK:20261103T145452Z-363eda060544-aed6b9a4",
+      "last_attempt_epoch": 1793717756.996969,
+      "last_result": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "HTTP_400",
+      "prompt_sha256": "363eda0605446f4b728ca5a20a72db75fa2825e68447c5574e5bdf48eb2d9bbe",
+      "response": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "8a197e784dd82d9157df25e45104606c37c7ccbfaa818d4ecbf498c96c2dfee6": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261103T143536Z:groq:PSBD:20261103T145242Z-c51d37e205dc-7f96bcec",
+      "last_attempt_epoch": 1793717626.9891388,
+      "last_result": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "HTTP_400",
+      "prompt_sha256": "c51d37e205dca2b833257e417e312aeafb7fa50c8c1af01520055ec837f84824",
+      "response": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "96f5c0107ab3ea15ed10181546410733cfbcb72a8168b0a43ea1e5701f154d57": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261103T143536Z:groq:ITRI:20261103T144927Z-73513e75d142-55c2dd18",
+      "last_attempt_epoch": 1793717431.9787953,
+      "last_result": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "HTTP_400",
+      "prompt_sha256": "73513e75d142fbaa8218fafb4f18affce2c15dd277f1f2f8df2ca8cef3b17b68",
+      "response": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "bcf7e05371b5236020ea5ae869844e4d5a64781214812bbf36b8c911df62e914": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261103T143536Z:groq:HLI:20261103T144822Z-783c9abc2b87-8220ddad",
+      "last_attempt_epoch": 1793717366.9750116,
+      "last_result": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "HTTP_400",
+      "prompt_sha256": "783c9abc2b87809969457066c9b962d6f5bd4c54765a86721f8b3d21dcb09a40",
+      "response": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "cbcbb4b3d4777ed0550b13d12b8d713e489cb3ece3d7cd085a8bcd6395616a68": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261103T143536Z:groq:AYI:20261103T144612Z-45dce7f18254-16981e2f",
+      "last_attempt_epoch": 1793717236.968397,
+      "last_result": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "HTTP_400",
+      "prompt_sha256": "45dce7f182548e34c5f03dd2890eeeba8883ea808e595d83022789b4ece2f0b2",
+      "response": {
+        "error": "{\"error\": {\"message\": \"`max_completion_tokens` has type number 2048.0, but it should be a positive integer\", \"type\": \"invalid_request_error\"}}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    }
+  },
+  "cooldown_kind": null,
+  "cooldown_until_epoch": 0.0,
+  "created_utc": "2026-11-03T14:46:11.965126Z",
+  "deadline_epoch": 1793718971.9651258,
+  "effective_local_caps": {
+    "max_attempts_per_call": 2.0,
+    "max_input_chars": 14000.0,
+    "max_output_tokens": 2048.0,
+    "max_requests": 12.0,
+    "max_total_tokens": 100000.0,
+    "min_interval_seconds": 65.0,
+    "provider_deadline_seconds": 1800.0,
+    "timeout_seconds": 55.0
+  },
+  "last_request_started_epoch": 1793717756.996969,
+  "next_allowed_epoch": 1793717821.996969,
+  "provider": "groq",
+  "request_attempts": 10,
+  "reserved_token_upper_bound": 59420,
+  "run_started_epoch": 1793717171.9651258,
+  "updated_utc": "2026-11-03T14:55:57.056670Z",
+  "version": 1
+}

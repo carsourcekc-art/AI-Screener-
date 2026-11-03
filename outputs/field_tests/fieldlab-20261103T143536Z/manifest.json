@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "test_id": "fieldlab-20261103T143536Z",
+  "authorization": "compare_saved_data",
+  "config_sha256": "6e02a7350025d71cc0ff911e5a4b7258bb760cb93db419115328a4553106d5f8",
+  "input_sha256": "da6bded7e4e41ffc3093f55ba4cb93adcb6f9573afb902d03a1e0bce8941876c",
+  "source_sha256": "8e5d88ec7a6b69c21e4818983023fc5acff2b4332e81db663253ebb68a3ae084",
+  "source_file": "outputs/research/2026-10-30/41422503234/screener.csv",
+  "source_file_sha256": "564658570e1c8725368390e190c3937124b5bfba722b3296757236fd8bb76fb2",
+  "source_run_id": "41422503234",
+  "source_directory": "outputs/research/2026-10-30/41422503234",
+  "cutoff": "2026-10-30T23:59:59-04:00",
+  "tickers": [
+    "ABG",
+    "AYI",
+    "BV",
+    "HLI",
+    "ITRI",
+    "JAKK",
+    "LCII",
+    "PSBD",
+    "SITC",
+    "TUSK"
+  ],
+  "fields": [
+    "Digest 1w",
+    "Digest 2w",
+    "Digest 3w",
+    "Digest 4w"
+  ],
+  "providers": [
+    "nvidia",
+    "groq",
+    "gemini"
+  ],
+  "provider_models": {
+    "nvidia": "openai/gpt-oss-20b",
+    "groq": "openai/gpt-oss-20b",
+    "gemini": "gemini-3.1-flash-lite"
+  },
+  "source_metadata_verification": "PENDING_PUBLISHER_RECHECK",
+  "factual_support_review": "PENDING",
+  "created_at": "2026-11-03T14:36:59Z",
+  "updated_at": "2026-11-03T14:36:59Z",
+  "github_run_id": "41655395572",
+  "github_server_url": "https://github.com",
+  "github_repository": "carsourcekc-art/AI-Screener-",
+  "github_run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41655395572",
+  "retry_plan": {
+    "cases": [],
+    "reason": "",
+    "requested_at": null
+  }
+}
