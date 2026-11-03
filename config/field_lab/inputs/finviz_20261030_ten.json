@@ -1,0 +1,691 @@
+{
+  "version": 1,
+  "source_run_id": "41422503234",
+  "source_directory": "outputs/research/2026-10-30/41422503234",
+  "source_file": "outputs/research/2026-10-30/41422503234/screener.csv",
+  "source_file_sha256": "564658570e1c8725368390e190c3937124b5bfba722b3296757236fd8bb76fb2",
+  "reference_file": "1030smuni.csv",
+  "reference_sha256": "5ad774aee17cd014d9ebda38d3d9fd34bb04b7f207a64f9d09353bf52b74c766",
+  "cutoff": "2026-10-30T23:59:59-04:00",
+  "tickers": [
+    "ABG",
+    "AYI",
+    "BV",
+    "HLI",
+    "ITRI",
+    "JAKK",
+    "LCII",
+    "PSBD",
+    "SITC",
+    "TUSK"
+  ],
+  "selection_reason": "All ten overlap supplied Finviz reference; varied substantive and weak news plus known PSBD transactions, SITC EPS/history, HLI float and TUSK estimate gaps. Weak news is retained to test supported abstention.",
+  "cases": [
+    {
+      "ticker": "ABG",
+      "field": "Digest 1w",
+      "evidence": [
+        {
+          "evidence_id": "ABG-1",
+          "title": "Barclays Maintains Equal-Weight on Asbury Automotive Group, Lowers Price Target to $220",
+          "url": "https://www.benzinga.com/news/26/10/62702214/barclays-maintains-equal-weight-asbury-automotive-group-lowers-price-target-220",
+          "published_at_utc": "2026-10-29T14:54:35+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "ABG-2",
+          "title": "Asbury Automotive Group Named to U.S. News & World Report's 2026-2027 Best Companies to Work For List",
+          "url": "https://www.businesswire.com/newsroom/industry/automotive",
+          "published_at_utc": "2026-10-29T13:32:39+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "Asbury Automotive Group, Inc. has been recognized by U.S. News & World Report as one of the 2026-2027 Best Companies to Work For in the manufacturing and agriculture sector and in the South.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "ABG-3",
+          "title": "Asbury Automotive Group Named in Best Companies to Work For List by U.S. News & World Report",
+          "url": "https://finnhub.io/api/news?id=a70f86c5e7231b56dd1515c553d25c40d8460502bc30be30f210cdf0d11df6ac",
+          "published_at_utc": "2026-10-29T12:00:00+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "ATLANTA, October 29, 2026--Asbury Automotive Group, Inc. (NYSE: ABG), one of the largest automotive retail and service companies in the U.S., announced that it has been named by U.S. News & World Report as one of the 2026-2027 Best Companies to Work For in two categories – Best Companies to Work For in Manufacturing and Agriculture and Best Companies to Work For in the South. Asbury was rated among the top 25% across 14 industries on factors contributing to outstanding workplace culture, employe",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "ABG",
+      "field": "Digest 2w",
+      "evidence": [
+        {
+          "evidence_id": "ABG-2w-1",
+          "title": "Asbury Automotive Group Sells Kia of Owings Mills to Stivers Automotive Group",
+          "url": "https://www.businesswire.com/newsroom/industry/retail",
+          "published_at_utc": "2026-10-21T13:33:15+00:00",
+          "source_method": "alpaca",
+          "source_summary": "Asbury Automotive Group, Inc. has completed the sale of its Kia of Owings Mills dealership and associated real estate to Stivers Automotive Group.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "ABG",
+      "field": "Digest 3w",
+      "evidence": [
+        {
+          "evidence_id": "ABG-3w-1",
+          "title": "Is Asbury Automotive (ABG) Using Mega-Dealership Investments To Redefine Its Competitive Edge?",
+          "url": "https://finnhub.io/api/news?id=d98ff942d48704b2c3ca3bd61ab787d57a5569e689d37a454bde98ab2a9f56b3",
+          "published_at_utc": "2026-10-09T20:09:55+00:00",
+          "source_method": "finnhub",
+          "source_summary": "Asbury Automotive Group recently marked the grand opening of its redeveloped Herb Chambers Toyota dealership in Medford, converting a former five-acre office campus into a more than 200,000-square-foot facility with expanded showroom, parking for over 570 vehicles, and 37 service bays. This multi-year project, completed just over a year after the Herb Chambers acquisition, adds around 100 local jobs and significantly boosts service capacity, underlining Asbury’s focus on higher-throughput,...",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "ABG",
+      "field": "Digest 4w",
+      "evidence": [
+        {
+          "evidence_id": "ABG-4w-1",
+          "title": "UBS Maintains Neutral on Asbury Automotive Group, Lowers Price Target to $193",
+          "url": "https://www.benzinga.com/news/26/10/62233879/ubs-maintains-neutral-asbury-automotive-group-lowers-price-target-193",
+          "published_at_utc": "2026-10-07T20:43:18+00:00",
+          "source_method": "alpaca",
+          "source_summary": "",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "AYI",
+      "field": "Digest 1w",
+      "evidence": [
+        {
+          "evidence_id": "AYI-1",
+          "title": "Acuity Inc. to Acquire Parameter Technologies for $675 Million",
+          "url": "https://www.globenewswire.com/news-release/2026/10/26/3388087/28689/en/acuity-announces-agreement-to-acquire-parameter-technologies.html",
+          "published_at_utc": "2026-10-26T13:32:10+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "Acuity Inc. has entered into a definitive agreement to acquire Parameter Technologies, a provider of monitoring solutions for data centers and critical infrastructure, for $675 million.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "AYI-2",
+          "title": "Acuity (NYSE:AYI): A Growth-at-a-Reasonable-Price Candidate With Durable Earnings",
+          "url": "https://finnhub.io/api/news?id=ec7c9ee8034c2f5e663c1cedbec8fadeb4d5d06925af6b3e3b71d8d2df4e00b2",
+          "published_at_utc": "2026-10-26T13:21:01+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "Acuity (AYI) fits a Peter Lynch screen with solid EPS growth, a PEG near 1, strong returns and low debt, though forward growth looks modest.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "AYI-3",
+          "title": "Parameter Technologies Announces Agreement to Be Acquired by Acuity Inc. as Part of Distech Controls™",
+          "url": "https://finnhub.io/api/news?id=3e51699ad5bc69fc1a4b0b2f253d72be12c2123a019ec7e7ac8488e38b466753",
+          "published_at_utc": "2026-10-26T12:35:00+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "FORT COLLINS, Colo., October 26, 2026--Parameter Technologies (\"Parameter\") today announced that it has entered into a definitive agreement to be acquired by Acuity Inc. (NYSE: AYI) (\"Acuity\") for a purchase price of $675 million. Upon closing, Parameter will become part of Distech Controls within the Acuity Intelligent Spaces business segment.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "AYI",
+      "field": "Digest 2w",
+      "evidence": [
+        {
+          "evidence_id": "AYI-2w-1",
+          "title": "Morgan Stanley Maintains Overweight on Acuity, Lowers Price Target to $380",
+          "url": "https://www.benzinga.com/news/26/10/62477992/morgan-stanley-maintains-overweight-acuity-lowers-price-target-380",
+          "published_at_utc": "2026-10-20T18:06:36+00:00",
+          "source_method": "alpaca",
+          "source_summary": "",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "AYI",
+      "field": "Digest 3w",
+      "evidence": [
+        {
+          "evidence_id": "AYI-3w-1",
+          "title": "Acuity Brands (AYI): Buy, Sell, or Hold Post Q3 Earnings?",
+          "url": "https://finnhub.io/api/news?id=f5b0715efc052aa6dd22f8b8fb7b424e328943810f31205e5f7c7f581ea8fa2f",
+          "published_at_utc": "2026-10-12T17:43:03+00:00",
+          "source_method": "finnhub",
+          "source_summary": "Although Acuity Brands (currently trading at $298.23 per share) has gained 5.7% over the last six months, it has trailed the S&P 500’s 12.8% return during that period. This might have investors contemplating their next move.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "AYI",
+      "field": "Digest 4w",
+      "evidence": [
+        {
+          "evidence_id": "AYI-4w-1",
+          "title": "Acuity (AYI) Flags Robust Intelligent Spaces Acquisition Pipeline On Earnings Call",
+          "url": "https://finnhub.io/api/news?id=dc3734d22a1ab9de8b7ddf9303da061c96e88c322934ae16e579b0b39f61ae11",
+          "published_at_utc": "2026-10-08T17:17:22+00:00",
+          "source_method": "finnhub",
+          "source_summary": "Acuity Brands (NYSE: AYI) told investors on its latest earnings call that it is actively pursuing acquisitions for its Intelligent Spaces segment. Management highlighted a sizeable pipeline of potential Intelligent Spaces targets that it described as focused on high quality businesses. The firm framed these potential deals as a way to accelerate the growth of Intelligent Spaces and reshape its long term business mix. The push to buy Intelligent Spaces assets is only one piece of what is...",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "BV",
+      "field": "Digest 1w",
+      "evidence": [
+        {
+          "evidence_id": "BV-1",
+          "title": "BrightView Holdings, Inc. Announces Fourth Quarter and Fiscal Year 2026 Earnings Release Date",
+          "url": "https://www.businesswire.com/newsroom/industry/construction-property/landscape",
+          "published_at_utc": "2026-10-29T13:02:33+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "BrightView Holdings, Inc. has scheduled the release of its fourth quarter and fiscal year 2026 financial results for November 10, 2026.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "BV-2",
+          "title": "BrightView Holdings, Inc. Announces Fourth Quarter and Fiscal Year 2026 Earnings Release Date, Conference Call and Webcast",
+          "url": "https://finnhub.io/api/news?id=2ae96bef1f5dbb4d7c055c349a248892db2e737d5ec2c6a23376d2af52b5cf87",
+          "published_at_utc": "2026-10-28T20:15:00+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "BLUE BELL, Pa., October 28, 2026--BrightView Holdings, Inc. (NYSE: BV) will release its earnings results for the fourth quarter and fiscal year 2026 after the market closes on Tuesday, November 10, 2026. BrightView will hold a conference call to discuss its results the following morning, Wednesday, November 11, 2026, at 8:30 a.m. EST. Instructions to join the conference call and webcast are provided below:",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "BV-3",
+          "title": "BrightView (BV) Stock Looks Cheap Even After A 61% Run",
+          "url": "https://finnhub.io/api/news?id=7f43df2826358ad278b68a644394760f6f753af04a952f0428ba22407e67b68e",
+          "published_at_utc": "2026-10-28T20:13:27+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "BrightView Holdings has seen its share price move around in recent years, which raises a simple question for you as an investor. Is the current US$10.84 price properly supported by the revenue this commercial landscaping business generates, or is the stock asking too much of its sales base? Over the past 3 years the stock has returned 60.8%, which puts real pressure on the question of whether the underlying sales performance can carry that kind of share price change. The business model leans...",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "BV",
+      "field": "Digest 2w",
+      "evidence": []
+    },
+    {
+      "ticker": "BV",
+      "field": "Digest 3w",
+      "evidence": []
+    },
+    {
+      "ticker": "BV",
+      "field": "Digest 4w",
+      "evidence": []
+    },
+    {
+      "ticker": "HLI",
+      "field": "Digest 1w",
+      "evidence": [
+        {
+          "evidence_id": "HLI-1",
+          "title": "JP Morgan Maintains Neutral Rating and Raises Price Target for Houlihan Lokey",
+          "url": "https://www.tradingview.com/news/tradingview:56f58570f03f8:0-jp-morgan-maintains-houlihan-lokey-at-neutral-raises-price-target-to-153-from-147/",
+          "published_at_utc": "2026-10-29T22:01:52+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "JP Morgan has updated its outlook on Houlihan Lokey, maintaining a Neutral rating while increasing the price target from $147 to $153.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "HLI-2",
+          "title": "Earnings Beat Might Change The Case For Investing In Houlihan Lokey Stock (HLI)",
+          "url": "https://finnhub.io/api/news?id=f439e32ad39e9b2ebf8a7bbd8eae6f560c669de21c2367e756431565819a6975",
+          "published_at_utc": "2026-10-29T16:15:28+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "Houlihan Lokey reported fiscal Q2 2027 revenue of US$692 million and adjusted EPS of US$1.85, both above analyst estimates, and the board approved a regular US$0.70 quarterly dividend payable on December 15, 2026 to holders of Class A and Class B shares on record as of December 1. Corporate Finance activity produced higher revenue despite fewer completed deals, while management highlighted a more active Financial Restructuring pipeline and continued build out of Capital Solutions through...",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "HLI-3",
+          "title": "Analysts Raise 12-Month Price Target for Houlihan Lokey, Inc.",
+          "url": "https://www.tradingview.com/news/tradingview:608090ce1cc90:0-houlihan-lokey-inc-stock-12-month-price-target-raised-to-159-22-implies-16-upside/",
+          "published_at_utc": "2026-10-29T13:32:16+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "Analysts have increased the average 12-month price target for Houlihan Lokey, Inc. to $159.22, reflecting a potential upside of approximately 16%.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "HLI",
+      "field": "Digest 2w",
+      "evidence": [
+        {
+          "evidence_id": "HLI-2w-1",
+          "title": "Brown Advisory Buys Houlihan Lokey, Inc. (HLI) After a Share-Price Decline",
+          "url": "https://finnhub.io/api/news?id=50d7869246286977f766d49be2a20aac3fa7625214eab02a777b56b885be9908",
+          "published_at_utc": "2026-10-22T13:44:06+00:00",
+          "source_method": "finnhub",
+          "source_summary": "Brown Advisory, an investment management company, released its “Mid-Cap Growth Strategy” Q3 2026 investor letter. A copy of the letter can be downloaded here. The strategy outperformed its benchmark in the third quarter of 2026, as sharp market volatility and a reversal in investor sentiment toward artificial intelligence infrastructure created opportunities for active stock selection. […]",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "HLI",
+      "field": "Digest 3w",
+      "evidence": [
+        {
+          "evidence_id": "HLI-3w-1",
+          "title": "Nubank, Carlyle, StepStone Group, Cohen & Steers, and Houlihan Lokey Shares Plummet, What You Need To Know",
+          "url": "https://finnhub.io/api/news?id=00e822f273fb0b715d55db827b47a0cad8b840b4249a7d01e393f68ea6c2d12e",
+          "published_at_utc": "2026-10-14T19:16:07+00:00",
+          "source_method": "finnhub",
+          "source_summary": "A number of stocks fell in the afternoon session after September consumer price inflation accelerated to 3.7% and core inflation topped estimates, reigniting concerns over Federal Reserve interest rate hikes.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "HLI",
+      "field": "Digest 4w",
+      "evidence": [
+        {
+          "evidence_id": "HLI-4w-1",
+          "title": "Houlihan Lokey (HLI) Recasts Its Leadership With Two Senior Hires And A Board Exit",
+          "url": "https://finnhub.io/api/news?id=6afcd4ec69e7502bb914f158b7a33c0ef791ef95aacf40e26c8669e91c23bab1",
+          "published_at_utc": "2026-10-08T18:13:29+00:00",
+          "source_method": "finnhub",
+          "source_summary": "Houlihan Lokey (NYSE:HLI) named Jane Ma as Managing Director in its Financial Services Group, focusing on alternative asset management. Chris McMillan joined as Managing Director in the FinTech Group, bringing added focus on digital assets and related advisory work. Board member Todd J. Carter resigned from Houlihan Lokey's board, creating a fresh opening in the firm's governance structure. The mix of new Managing Directors in finance and fintech, plus Carter's board exit, only tells part of...",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "ITRI",
+      "field": "Digest 1w",
+      "evidence": [
+        {
+          "evidence_id": "ITRI-1",
+          "title": "5 revealing analyst questions from Itron’s Q3 earnings call",
+          "url": "https://finnhub.io/api/news?id=75a9fc83aad915b094f637cdc4a24d2a16a14ffe54c370238beb93a11d12910f",
+          "published_at_utc": "2026-10-30T11:39:29+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "Itron’s third quarter results were met positively by the market, reflecting the company’s focus on recurring software-based revenue and operational efficiencies. Management attributed year-over-year growth to expanded adoption of Outcomes and Resiliency Solutions, as well as strong execution in utility modernization projects. CEO Thomas Deitrich emphasized, “Our applications software, analytics, and services portfolio drove annual recurring revenue growth to approximately 25% year over year,” un",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "ITRI-2",
+          "title": "Zacks.com featured highlights include Suzano, Marathon Petroleum, Micron Technology and Itron",
+          "url": "https://finnhub.io/api/news?id=b8809d8ba5f37cef1aa9fa11414c180f2e82f5260a226ade020495f32d708a5d",
+          "published_at_utc": "2026-10-30T09:52:00+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "Suzano, Marathon Petroleum, Micron and Itron stand out as value stocks with attractive PEG ratios and strong earnings growth potential.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "ITRI-3",
+          "title": "Itron Announces Participation at Upcoming Investor Conferences",
+          "url": "https://www.globenewswire.com/news-release/2026/10/29/3391827/0/en/itron-announces-participation-at-upcoming-investor-conferences.html",
+          "published_at_utc": "2026-10-29T22:02:24+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "Itron, Inc. announced that company executives will participate in fireside chats and investor meetings at two upcoming industry conferences in November 2026.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "ITRI",
+      "field": "Digest 2w",
+      "evidence": [
+        {
+          "evidence_id": "ITRI-2w-1",
+          "title": "Roth Capital Partners Reiterates Buy Rating on Itron Ahead of Q3 Results",
+          "url": "https://www.cantechletter.com/2026/10/itron-is-an-undervalued-stock-this-analyst-says/",
+          "published_at_utc": "2026-10-21T22:02:25+00:00",
+          "source_method": "alpaca",
+          "source_summary": "Analyst Chip Moore of Roth Capital Partners has maintained a 'Buy' rating and a $136.00 price target for Itron, citing strong demand for grid modernization.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "ITRI",
+      "field": "Digest 3w",
+      "evidence": [
+        {
+          "evidence_id": "ITRI-3w-1",
+          "title": "Itron (ITRI) Could Benefit From Growing Demand for Smarter, More Efficient Power Grids",
+          "url": "https://finnhub.io/api/news?id=727254cdd320cf15ad73742f036566acd45ba6f9bb7ce7409639c4750404a81a",
+          "published_at_utc": "2026-10-15T15:47:41+00:00",
+          "source_method": "finnhub",
+          "source_summary": "Guinness Global Investors recently released its “Guinness Sustainable Energy Fund” Q3 2026 investor letter. A copy of the letter can be downloaded here. The fund faced a challenging third-quarter 2026 investment environment as rising interest rates, persistent inflation, and a rotation away from growth stocks weighed on renewable-energy and electrification shares. The Fund declined 8.1% […]",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "ITRI",
+      "field": "Digest 4w",
+      "evidence": [
+        {
+          "evidence_id": "ITRI-4w-1",
+          "title": "Itron (ITRI) After Its Grid Reliability Launch And The Undervalued Narrative",
+          "url": "https://finnhub.io/api/news?id=d985dc1a77a528b35760103f0d0d55b6041c0f228b2684f1017ab8c3bae3dc82",
+          "published_at_utc": "2026-10-09T03:18:51+00:00",
+          "source_method": "finnhub",
+          "source_summary": "Itron stock: why the AGR expansion matters now Itron (ITRI) has just broadened its Advanced Grid Reliability platform with new Outage Awareness and Fault Prevention bundles, now available in North America, putting real time grid data and analytics at the center of its pitch to utilities. Despite the AGR expansion and a new grid reliability offering unveiled in early October, Itron’s share price has slid about 12.8% over the past month and is down roughly 10.8% year to date, while the 1 year...",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "JAKK",
+      "field": "Digest 1w",
+      "evidence": [
+        {
+          "evidence_id": "JAKK-1",
+          "title": "Unlocking Jakks (JAKK) International Revenues: Trends, Surprises, and Prospects",
+          "url": "https://finnhub.io/api/news?id=33570687e4f95d0d1dc75a9b72df5ed57b4e312a7e8753a8d287664ff1b42270",
+          "published_at_utc": "2026-10-26T12:15:03+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "Explore how Jakks' (JAKK) revenue from international markets is changing and the resulting impact on Wall Street's predictions and the stock's prospects.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "JAKK-2",
+          "title": "JAKKS Pacific (JAKK) Stock Climbs As Q3 Earnings Sharpen Margin Focus",
+          "url": "https://finnhub.io/api/news?id=d438cf14d3bef4254c5764e4beeb5d07ab914b33fff366c90155e39d15c059f1",
+          "published_at_utc": "2026-10-24T03:11:47+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "JAKKS Pacific stock closed at US$30.52 on Friday, up 3.3% on the day and riding strong short term gains over the past month. The move came after the toymaker reported Q3 2026 earnings with basic EPS of US$2.61 on US$254.2m in sales. On a one day chart that pop looks like the story. On a multi year lens the more important angle is profitability. Trailing net profit margin is 4.2% versus 1.1% a year earlier, and a trailing P/E of 13.4x against far richer peers is what long term holders are...",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "JAKK-3",
+          "title": "Maxim Group Maintains Buy on Jakks Pacific, Raises Price Target to $57",
+          "url": "https://www.benzinga.com/news/26/10/62575899/maxim-group-maintains-buy-jakks-pacific-raises-price-target-57",
+          "published_at_utc": "2026-10-23T20:59:28+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "JAKK",
+      "field": "Digest 2w",
+      "evidence": [
+        {
+          "evidence_id": "JAKK-2w-1",
+          "title": "What JAKKS Pacific (JAKK) Said on Its Q3 Earnings Call",
+          "url": "https://finnhub.io/api/news?id=da69cdaea3bce0b0d73f03035998b62de23a7d53b4287ce5c42f6f8c4ae997c2",
+          "published_at_utc": "2026-10-22T23:04:08+00:00",
+          "source_method": "finnhub",
+          "source_summary": "JAKKS Pacific (NASDAQ:JAKK) reported third-quarter net sales of $254 million for the period ended Sept. 30, 2026, up 20% from the prior-year quarter, as growth in North America, Disney-related products and Nintendo merchandise offset a softer international quarter. Chairman and Chief Executive Offi",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "JAKK",
+      "field": "Digest 3w",
+      "evidence": [
+        {
+          "evidence_id": "JAKK-3w-1",
+          "title": "Should Value Investors Buy JAKKS Pacific (JAKK) Stock?",
+          "url": "https://finnhub.io/api/news?id=01ca5ba2d5c71346f63f354a47aac32dc519475c9a9f3779d82dfb477dceaec6",
+          "published_at_utc": "2026-10-13T12:40:07+00:00",
+          "source_method": "finnhub",
+          "source_summary": "Here at Zacks, our focus is on the proven Zacks Rank system, which emphasizes earnings estimates and estimate revisions to find great stocks. Nevertheless, we are always paying attention to the latest value, growth, and momentum trends to underscore strong picks.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "JAKK",
+      "field": "Digest 4w",
+      "evidence": [
+        {
+          "evidence_id": "JAKK-4w-1",
+          "title": "JAKKS Pacific to Debut Doll Haus of Dread™ at New York Comic Con; Horror's Most Iconic Fiends Dressed to Kill",
+          "url": "https://finnhub.io/api/news?id=797fd5b1850038422856c69f9a5ebaa15854c6775566c984d55e14470a81b6c3",
+          "published_at_utc": "2026-10-05T13:00:00+00:00",
+          "source_method": "finnhub",
+          "source_summary": "Ghost Face, Billy the Puppet, Jason Voorhees, and Pinhead get a fashion-forward makeover this spooky season SANTA MONICA, Calif., Oct. 05, 2026 (GLOBE NEWSWIRE) -- JAKKS Pacific, Inc. (NASDAQ: JAKK), a leading global designer, manufacturer and marketer of toys and consumer products, is debuting Doll Haus of Dread™, a bold new collector fashion doll line that transforms horror’s most feared figures into high-style, display-worthy collectibles. Launching exclusively at Walmart and Walmart.com in F",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "LCII",
+      "field": "Digest 1w",
+      "evidence": [
+        {
+          "evidence_id": "LCII-1",
+          "title": "LCI Industries Board Unanimously Rejects Proposed $101 Per Share Acquisition Offer From Monomoy Capital Partners; Remains On Track To Complete Merger With Patrick Industries In H1 2027",
+          "url": "https://www.benzinga.com/news/26/10/62733579/lci-industries-board-unanimously-rejects-proposed-101-share-acquisition-offer-monomoy-capital-partne",
+          "published_at_utc": "2026-10-30T11:32:06+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "LCII-2",
+          "title": "LCI Industries Pops On An Unlikely Buyout Offer (Upgrade) (NYSE:LCII)",
+          "url": "https://seekingalpha.com/article/4958894-lci-industries-pops-on-an-unlikely-buyout-offer-upgrade",
+          "published_at_utc": "2026-10-28T22:05:15+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "LCI Industries is rated a Buy, received a $101/share buyout offer from Monomoy Capital, representing a 12.4% premium. Read more on LCII stock here.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "LCII-3",
+          "title": "LCI Industries Pops On An Unlikely Buyout Offer (Upgrade)",
+          "url": "https://finnhub.io/api/news?id=a4229b7db1ee1d59a196c52603c356be74294092778e1e9b8b4301fb802a1eec",
+          "published_at_utc": "2026-10-28T18:05:15+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "LCI Industries is rated a Buy, received a $101/share buyout offer from Monomoy Capital, representing a 12.4% premium. Read more on LCII stock here.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "LCII",
+      "field": "Digest 2w",
+      "evidence": [
+        {
+          "evidence_id": "LCII-2w-1",
+          "title": "LCI Industries Announces Third Quarter 2026 Earnings Conference Call",
+          "url": "https://www.moomoo.com/news/post/1002021724/press-release-lci-industries-third-quarter-2026-conference-call-scheduled",
+          "published_at_utc": "2026-10-22T22:02:24+00:00",
+          "source_method": "alpaca",
+          "source_summary": "LCI Industries has scheduled the release of its third quarter 2026 financial results and an accompanying conference call for November 5, 2026.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "LCII",
+      "field": "Digest 3w",
+      "evidence": [
+        {
+          "evidence_id": "LCII-3w-1",
+          "title": "What Investors Got Wrong About LCI Industries Before The Drop",
+          "url": "https://finnhub.io/api/news?id=9a6940a2a1edb52356be5c8a5a602384532b7a2ffd1a1408a6e492b49eace879",
+          "published_at_utc": "2026-10-15T07:12:34+00:00",
+          "source_method": "finnhub",
+          "source_summary": "LCI Industries ended the period with headlines about a proposed all stock merger with Patrick Industries and fresh scrutiny over whether the agreed terms treat existing holders fairly. Investors who held LCI Industries from the start of the year are down 35.2%, including dividends. If you were weighing that position on 1 January, with both bullish and cautious analyst narratives already on record, how should this merger ratio and board scrutiny shape what you expect from the combined supplier...",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "LCII",
+      "field": "Digest 4w",
+      "evidence": []
+    },
+    {
+      "ticker": "PSBD",
+      "field": "Digest 1w",
+      "evidence": [
+        {
+          "evidence_id": "PSBD-1",
+          "title": "Palmer Square Capital BDC (PSBD) Projected to Release Quarterly Earnings on Wednesday",
+          "url": "https://www.dailypolitical.com/2026/10/28/palmer-square-capital-bdc-psbd-projected-to-release-quarterly-earnings-on-wednesday.html",
+          "published_at_utc": "2026-10-28T12:57:44+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "Palmer Square Capital BDC (NYSE:PSBD – Get Free Report) will likely be announcing its Q3 2026 results before the market opens on Wednesday, November 4th. Analysts expect the company to announce earnings of $0.38 per share and revenue of $26.69 million for the quarter. Interested persons may visit the company’s upcoming Q3 2026 earnings summary […]",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "PSBD-2",
+          "title": "Palmer Square Capital BDC (PSBD) Expected to Release Earnings on Wednesday",
+          "url": "https://zolmax.com/investing/palmer-square-capital-bdc-psbd-expected-to-release-earnings-on-wednesday/12051581.html",
+          "published_at_utc": "2026-10-28T12:57:11+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "Palmer Square Capital BDC (NYSE:PSBD – Get Free Report) is anticipated to announce its Q3 2026 results before the market opens on Wednesday, November 4th. Analysts expect the company to post earnings of $0.38 per share and revenue of $26.69 million for the quarter. Investors are encouraged to explore the company’s upcoming Q3 2026 earnings […]",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "PSBD-3",
+          "title": "Palmer Square Capital BDC Inc.: Performances & Cotations, Cours PSBD Bourse NYSE",
+          "url": "https://ch.zonebourse.com/cours/action/PALMER-SQUARE-CAPITAL-BDC-164508060/cotations/",
+          "published_date": "2026-10-26",
+          "publication_precision": "date",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "PSBD",
+      "field": "Digest 2w",
+      "evidence": []
+    },
+    {
+      "ticker": "PSBD",
+      "field": "Digest 3w",
+      "evidence": [
+        {
+          "evidence_id": "PSBD-3w-1",
+          "title": "Palmer Square Capital BDC Inc. Announces Third Quarter 2026 Earnings Release and Conference Call",
+          "url": "https://finnhub.io/api/news?id=42893d247168174713e6f120067fec3d3118c7b67f1b6e3001ccd824e7b0ff96",
+          "published_at_utc": "2026-10-14T11:00:00+00:00",
+          "source_method": "finnhub",
+          "source_summary": "MISSION WOODS, Kan., October 14, 2026--Palmer Square Capital BDC Inc. (NYSE: PSBD) (\"Palmer Square\" or the \"Company\"), an externally managed business development company, today announced that it will release its financial results for the third quarter ended September 30, 2026, before the market opens on Wednesday, November 4, 2026. Palmer Square will host a conference call at 1:00 pm ET that day to review its financial performance and conduct a question-and-answer session.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "PSBD",
+      "field": "Digest 4w",
+      "evidence": []
+    },
+    {
+      "ticker": "SITC",
+      "field": "Digest 1w",
+      "evidence": []
+    },
+    {
+      "ticker": "SITC",
+      "field": "Digest 2w",
+      "evidence": [
+        {
+          "evidence_id": "SITC-2w-1",
+          "title": "SITE Centers Sells Stake In 10-Property Shopping Center Portfolio Valued At $644M To Pine Tree",
+          "url": "https://www.benzinga.com/news/26/10/62472519/site-centers-sells-stake-10-property-shopping-center-portfolio-valued-644m-pine-tree",
+          "published_at_utc": "2026-10-20T15:34:09+00:00",
+          "source_method": "alpaca",
+          "source_summary": "",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "SITC",
+      "field": "Digest 3w",
+      "evidence": [
+        {
+          "evidence_id": "SITC-3w-1",
+          "title": "Site Centers to voluntarily de-list its common shares",
+          "url": "https://markets.businessinsider.com/news/stocks/site-centers-to-voluntarily-de-list-its-common-shares-1036632575",
+          "published_at_utc": "2026-10-15T23:10:18+00:00",
+          "source_method": "gnews",
+          "source_summary": "Site Centers (SITC) announced its intention to provide notice to the New York Stock Exchange of its plan to voluntarily de-list its common share...",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "SITC",
+      "field": "Digest 4w",
+      "evidence": []
+    },
+    {
+      "ticker": "TUSK",
+      "field": "Digest 1w",
+      "evidence": [
+        {
+          "evidence_id": "TUSK-1",
+          "title": "Mammoth Energy Services, Inc. Q3 2026 Earnings Call Summary",
+          "url": "https://finnhub.io/api/news?id=da479ff6c0c1e315949936f300dda890544dd7ef90027be6adce27a76a3ba29e",
+          "published_at_utc": "2026-10-30T21:15:32+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "Moby summary of Mammoth Energy Services, Inc.'s Q3 2026 earnings call",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "TUSK-2",
+          "title": "Mammoth Energy (TUSK) Q3 2026 Earnings Call Transcript",
+          "url": "https://finnhub.io/api/news?id=c6966f9ea6f1ad7974bbe2b1f846316702c0c21bc9d52d1f3d97cc74327dbd97",
+          "published_at_utc": "2026-10-30T20:58:48+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "Aviation leasing drove profitability ahead of schedule with margins expanding to 27.2%.",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        },
+        {
+          "evidence_id": "TUSK-3",
+          "title": "Mammoth Energy Services, Inc. (TUSK) Q3 2026 Earnings Call Transcript",
+          "url": "https://seekingalpha.com/article/4960330-mammoth-energy-services-inc-tusk-q3-2026-earnings-call-transcript",
+          "published_at_utc": "2026-10-30T18:58:36+00:00",
+          "source_method": "PRNewswire public RSS, alpaca bounded discovery, finnhub bounded discovery, marketaux bounded discovery, gnews bounded d",
+          "source_summary": "Mammoth Energy Services, Inc. (TUSK) Q3 2026 Earnings Call October 30, 2026 11:00 AM EDTCompany ParticipantsMark Layton - CFO & Company SecretaryBernard...",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "TUSK",
+      "field": "Digest 2w",
+      "evidence": []
+    },
+    {
+      "ticker": "TUSK",
+      "field": "Digest 3w",
+      "evidence": [
+        {
+          "evidence_id": "TUSK-3w-1",
+          "title": "News & Events :: Mammoth Energy Services, Inc. (TUSK)",
+          "url": "https://ir.mammothenergy.com/news-events",
+          "published_date": "2026-10-14",
+          "publication_precision": "date",
+          "source_method": "parallel",
+          "source_summary": "",
+          "verification_status": "SAVED_SOURCE_METADATA_ONLY_PUBLISHER_NOT_RECHECKED"
+        }
+      ]
+    },
+    {
+      "ticker": "TUSK",
+      "field": "Digest 4w",
+      "evidence": []
+    }
+  ],
+  "excluded_evidence": [],
+  "factual_support_review": "PENDING"
+}
