@@ -1,5 +1,7 @@
 # Current operating instructions
 
+Read docs/SCREENER_TEST_PLAN_2026-11-03.md for the current ten ticker digest first source comparison plan. It supersedes the earlier five ticker start, financial first test order and immediate 100 ticker validation proposal. Compare overall source quality and unique gap fills. Build and provider tests need an explicit user start.
+
 Read docs/SCREENER_CHANGE_REGISTER_2026-11-02.md first for field status, isolated test rules, API limits/receipts and batch queue. Completed means added to the real screener branch, never only tested.
 
 Read docs/SCREENER_CURRENT.md, config/screener_features.json, then
