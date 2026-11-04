@@ -63,3 +63,32 @@ Official references:
 - Hugging Face credits and billing: https://huggingface.co/docs/inference-providers/pricing
 
 Suggested next step: compare ApyHub first using the same saved 10 tickers and dated news. Before any live call, determine atom cost per request and cap the test within the free account allowance. Consider Hugging Face only as a tiny sample because its free allowance is $0.10/month.
+
+## Free provider pool suggestions: verified November 4
+
+### Actual test volume
+
+The saved 10 ticker, four week input contains 48 distinct article URLs, or 2 to 6 per ticker across the full four weeks. It is not 48 per day. Groq processed 10 ticker requests and reported 13,200 total tokens. A linear 100 ticker estimate is about 480 articles and 132,000 tokens, only a rough estimate.
+
+### Provider checks
+
+| Provider | Verified facts | Decision |
+| --- | --- | --- |
+| Cerebras | Official page confirms $0 Free tier with “lower rate limits” and 8,192 context. It does not publish the claimed 1 million tokens/day. | Test after checking the account dashboard. Do not budget around 1 million/day. |
+| Mistral | Free mode allows API keys without a card, with included usage and limits shown in the account console. Public docs did not confirm $10/month or 1B tokens/month. | Candidate only if the account console shows useful free usage. Keep pay as you go off. |
+| Cloudflare Workers AI | 10,000 free Neurons/day, reset at 00:00 UTC. Neurons are not requests. Its BART summarization model is marked deprecated. | Consider only after confirming a currently supported model and measuring neuron use. |
+| OpenRouter free models | 20 requests/minute and 50 requests/day. The 1,000/day level requires buying $10 in credits. | Potential small free backup only. Do not buy credits. |
+| GitHub Models | Official docs say the service was retired July 30, 2026. | Remove from candidate list. |
+| llmbuffet | Project changelog says it was renamed freellmpool. It claims provider failover and quota tracking, but is a new community project and its provider catalog includes retired GitHub Models. | Inspect its code, quota tracking, provider freshness and secret handling before trusting it. Its architecture may inform our own. |
+
+Official references:
+- Cerebras: https://inference-docs.cerebras.ai/support/pricing
+- Mistral: https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key and https://docs.mistral.ai/admin/billing-usage/usage-limits
+- Cloudflare: https://developers.cloudflare.com/workers-ai/platform/pricing/ and https://developers.cloudflare.com/workers-ai/models/
+- OpenRouter: https://openrouter.ai/collections/free-models
+- GitHub Models retirement: https://docs.github.com/en/github-models
+- freellmpool changelog: https://github.com/0xzr/freellmpool/blob/main/CHANGELOG.md
+
+### Useful design ideas
+
+Cache each article by URL or content hash, summarize it once, and reuse it across overlapping weekly windows. Send only unresolved items to the next provider. Preserve exact source IDs in summaries. Retry temporary 503 errors with capped backoff, then fail over; do not automatically replay timed out requests with unknown outcomes. Treat a local extractive fallback such as Sumy as lower confidence and label it clearly. Keep schedules off until a manual run confirms cost, quality, and resume behavior.
