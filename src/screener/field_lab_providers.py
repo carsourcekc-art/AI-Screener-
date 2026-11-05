@@ -563,7 +563,7 @@ class Provider:
                 self.endpoint,
                 headers=headers,
                 json=payload,
-                timeout=max(0.1, min(float(timeout), 60.0)),
+                timeout=max(0.1, min(float(timeout), 180.0)),
                 allow_redirects=False,
             )
         except requests.exceptions.Timeout as exc:
