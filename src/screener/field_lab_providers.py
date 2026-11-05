@@ -47,6 +47,30 @@ _PROVIDERS = {
         "model": "gemini-3.1-flash-lite",
         "min_interval_seconds": 15.0,
     },
+    "cerebras": {
+        "key_env": "CEREBRAS_API_KEY",
+        "host": "api.cerebras.ai",
+        "path": "/v1/chat/completions",
+        "model": "qwen-3.8-27b",
+        "endpoint": "https://api.cerebras.ai/v1/chat/completions",
+        "min_interval_seconds": 4.0,
+    },
+    "mistral": {
+        "key_env": "MISTRAL_API_KEY",
+        "host": "api.mistral.ai",
+        "path": "/v1/chat/completions",
+        "model": "mistral-small-latest",
+        "endpoint": "https://api.mistral.ai/v1/chat/completions",
+        "min_interval_seconds": 4.0,
+    },
+    "openrouter": {
+        "key_env": "OPENROUTER_API_KEY",
+        "host": "openrouter.ai",
+        "path": "/api/v1/chat/completions",
+        "model": "openrouter/free",
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "min_interval_seconds": 4.0,
+    },
 }
 
 _RATE_HEADER_PREFIXES = ("x-ratelimit-", "ratelimit-", "nvidia-ratelimit-")
@@ -260,7 +284,7 @@ class Provider:
     ) -> None:
         self.name = str(name).lower()
         if self.name not in _PROVIDERS:
-            raise ValueError("Provider must be one of: nvidia, groq, gemini")
+            raise ValueError("Unsupported provider")
         if not isinstance(settings, dict):
             raise ValueError("Provider settings must be a dictionary")
         if any(str(key).lower() in {"key", "api_key", "token", "credential", "secret"} for key in settings):
@@ -327,8 +351,10 @@ class Provider:
                 return "Gemini endpoint must match the configured model and approved generateContent path."
         elif parts.path != self._defaults["path"]:
             return "Configured endpoint path is not approved for this provider."
-        if self.name in {"nvidia", "groq"} and not re.fullmatch(r"[A-Za-z0-9._/-]+", self.model):
+        if self.name != "gemini" and not re.fullmatch(r"[A-Za-z0-9._/:-]+", self.model):
             return "Configured model name is invalid."
+        if self.name == "openrouter" and not (self.model == "openrouter/free" or self.model.endswith(":free")):
+            return "OpenRouter is restricted to explicitly free models."
         return ""
 
     def _now(self) -> float:
@@ -615,6 +641,32 @@ class Provider:
                 "retry_delay": None,
             }
 
+        if self.name == "nvidia" and status_code == 202:
+            # Accept only a UUID from documented request ID locations. Never
+            # accept a provider supplied polling URL.
+            pending_id = _header(getattr(response, "headers", {}), "nvcf-reqid")
+            if not pending_id:
+                try:
+                    body = response.json()
+                    pending_id = (body.get("requestId") or body.get("reqId") or body.get("request_id")) if isinstance(body, dict) else None
+                except (ValueError, TypeError):
+                    pending_id = None
+            try:
+                pending_id = str(uuid.UUID(str(pending_id))) if pending_id else None
+            except (ValueError, TypeError, AttributeError):
+                pending_id = None
+            return {
+                "status": "NVIDIA_PENDING" if pending_id else "NVIDIA_PENDING_UNSUPPORTED",
+                "usage": {},
+                "text": "",
+                "error": "NVIDIA returned a pending result." if pending_id else "NVIDIA returned a pending result without a valid request ID.",
+                "rate_limits": rate_limits,
+                "http_status": status_code,
+                "retry_kind": "NONE",
+                "retry_delay": None,
+                "pending_id": pending_id,
+            }
+
         if 200 <= status_code < 300:
             try:
                 raw = response.json()
@@ -683,6 +735,69 @@ class Provider:
             "retry_delay": retry_delay,
             "quota_scope": quota_scope,
         }
+
+    def _poll_nvidia(self, pending_id: str, secret: str, deadline: float) -> tuple[dict[str, Any], int]:
+        """Poll a known NVIDIA invocation with every GET reserved durably.
+
+        The original POST remains in flight until this returns, so a crash or
+        unknown outcome cannot silently cause that POST to be repeated.
+        """
+        try:
+            pending_id = str(uuid.UUID(str(pending_id)))
+        except (ValueError, TypeError, AttributeError):
+            return {"status": "NVIDIA_PENDING_UNSUPPORTED", "error": "Invalid NVIDIA request ID.", "retry_kind": "NONE", "http_status": 202}, 0
+        url = f"https://integrate.api.nvidia.com/v1/status/{pending_id}"
+        polls = 0
+        last_headers = {}
+        for _ in range(3):
+            while True:
+                now = self._now()
+                with self._locked_ledger() as state:
+                    if state is None:
+                        return {"status": "USAGE_LEDGER_INVALID", "error": "Cannot reserve a poll.", "retry_kind": "NONE", "rate_limits": last_headers}, polls
+                    caps = state["effective_local_caps"]
+                    deadline = min(deadline, _safe_number(state.get("deadline_epoch"), deadline))
+                    if now >= deadline:
+                        return {"status": "NVIDIA_PENDING_TIMEOUT", "error": "Polling deadline reached.", "retry_kind": "NONE", "rate_limits": last_headers}, polls
+                    if state["request_attempts"] >= caps["max_requests"]:
+                        return {"status": "REQUEST_BUDGET_EXHAUSTED", "error": "No request budget remains for NVIDIA polling.", "retry_kind": "NONE", "rate_limits": last_headers}, polls
+                    wait = max(0.0, _safe_number(state.get("next_allowed_epoch"), 0.0) - now,
+                               _safe_number(state.get("cooldown_until_epoch"), 0.0) - now)
+                    if wait <= 0:
+                        poll_id = uuid.uuid4().hex
+                        state["request_attempts"] += 1
+                        state["last_request_started_epoch"] = now
+                        state["next_allowed_epoch"] = now + max(1.0, caps["min_interval_seconds"])
+                        state["attempt_receipts"].append({"attempt_id": poll_id, "method": "GET", "label": "nvidia_pending_poll", "started_utc": _utc_iso(now), "started_epoch": now, "status": "IN_FLIGHT", "reserved_tokens": 0, "rate_limits": {}, "usage": {}})
+                        break
+                if wait >= max(0.0, deadline - self._now()):
+                    return {"status": "NVIDIA_PENDING_TIMEOUT", "error": "Polling wait exceeds the deadline.", "retry_kind": "NONE", "rate_limits": last_headers}, polls
+                self._sleep(wait)
+            polls += 1
+            try:
+                response = self._session.get(url, headers={"Authorization": "Bearer " + secret, "Content-Type": "application/json"}, timeout=max(0.1, min(30.0, deadline - self._now())), allow_redirects=False)
+                code = getattr(response, "status_code", None)
+                last_headers = _safe_rate_headers(getattr(response, "headers", {}), secret)
+                if code == 200:
+                    raw = response.json()
+                    status, usage, text, error = self._extract_success(raw)
+                    result = {"status": status, "usage": usage, "text": _redact(text, secret, limit=100000), "error": _redact(error, secret), "http_status": code, "finish_reason": self._finish_reason(raw), "rate_limits": last_headers, "retry_kind": "NONE"}
+                elif code == 202:
+                    result = {"status": "NVIDIA_PENDING", "usage": {}, "text": "", "error": "NVIDIA result remains pending.", "http_status": code, "rate_limits": last_headers, "retry_kind": "NONE"}
+                else:
+                    result = {"status": "UNKNOWN_429_STOPPED" if code == 429 else f"NVIDIA_POLL_HTTP_{code}", "usage": {}, "text": "", "error": "NVIDIA poll did not return a completed result.", "http_status": code, "rate_limits": last_headers, "retry_kind": "NONE"}
+            except Exception as exc:
+                result = {"status": "NVIDIA_POLL_OUTCOME_UNKNOWN", "usage": {}, "text": "", "error": _redact(exc, secret), "http_status": None, "rate_limits": last_headers, "retry_kind": "NONE"}
+            with self._locked_ledger() as state:
+                if state is None:
+                    return {"status": "USAGE_LEDGER_INVALID", "error": "Poll result could not be recorded.", "retry_kind": "NONE", "rate_limits": last_headers}, polls
+                receipt = next((row for row in reversed(state["attempt_receipts"]) if row.get("attempt_id") == poll_id), None)
+                if receipt is None:
+                    return {"status": "USAGE_LEDGER_INVALID", "error": "Poll reservation is missing.", "retry_kind": "NONE", "rate_limits": last_headers}, polls
+                receipt.update(status=result["status"], http_status=result.get("http_status"), rate_limits=last_headers, seconds=round(max(0.0, self._now() - receipt["started_epoch"]), 3))
+            if result["status"] != "NVIDIA_PENDING":
+                return result, polls
+        return {"status": "NVIDIA_PENDING_POLL_LIMIT", "usage": {}, "text": "", "error": "NVIDIA remained pending after three polls.", "http_status": 202, "rate_limits": last_headers, "retry_kind": "NONE"}, polls
 
     def _finish_reason(self, raw: dict[str, Any]) -> str:
         if self.name == "gemini":
@@ -970,6 +1085,9 @@ class Provider:
             )
             attempt_result = self._http_attempt(prompt, reserve_info["caps"], secret, timeout)
             attempts_this_call += 1
+            if self.name == "nvidia" and attempt_result.get("status") == "NVIDIA_PENDING":
+                attempt_result, poll_count = self._poll_nvidia(attempt_result["pending_id"], secret, reserve_info["deadline"])
+                attempts_this_call += poll_count
             latest_rate_limits = attempt_result.get("rate_limits", {})
             latest_error = attempt_result.get("error", "")
             latest_status = attempt_result.get("status", "UNKNOWN")

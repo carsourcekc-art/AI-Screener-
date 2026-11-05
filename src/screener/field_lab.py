@@ -26,16 +26,21 @@ from zoneinfo import ZoneInfo
 NEW_YORK = ZoneInfo("America/New_York")
 MAX_TICKERS = 10
 MAX_DIGEST_CHARS = 300
-SUPPORTED_PROVIDERS = {"nvidia", "groq", "gemini"}
+SUPPORTED_PROVIDERS = {"nvidia", "groq", "gemini", "cerebras", "mistral", "summarize", "openrouter", "github"}
 KEY_ENV_BY_PROVIDER = {
     "nvidia": "NVIDIA_API_KEY",
     "groq": "GROQ_API_KEY",
     "gemini": "GEMINI_API_KEY",
+    "cerebras": "CEREBRAS_API_KEY",
+    "mistral": "MISTRAL_API_KEY",
+    "summarize": "SUMMARIZE_API_KEY",
+    "openrouter": "OPENROUTER_API_KEY",
+    "github": "",
 }
 _TICKER_RE = re.compile(r"^[A-Z0-9][A-Z0-9.\-]{0,14}$")
 _TEST_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 _EVIDENCE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$")
-_MODEL_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$")
+_MODEL_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/:-]{0,127}$")
 _SECRET_SETTING_RE = re.compile(r"(?:api[_-]?key|secret|password|token|credential)", re.I)
 _SAFE_TOKEN_BUDGET_SETTINGS = {
     "max_tokens", "max_output_tokens", "max_input_tokens", "max_total_tokens", "max_completion_tokens",
@@ -186,7 +191,7 @@ def _validate_provider_settings(config: dict[str, Any]) -> None:
     if not isinstance(providers, list) or not providers:
         raise FieldLabError("providers must be a non-empty list")
     if any(not isinstance(name, str) or name not in SUPPORTED_PROVIDERS for name in providers):
-        raise FieldLabError("providers must use a supported adapter: nvidia, groq, or gemini")
+        raise FieldLabError("providers must use a supported adapter")
     if len(set(providers)) != len(providers):
         raise FieldLabError("providers contains duplicates")
     if not isinstance(settings_map, dict):
@@ -212,6 +217,8 @@ def _validate_provider_settings(config: dict[str, Any]) -> None:
         model = settings.get("model")
         if not isinstance(model, str) or not _MODEL_RE.fullmatch(model) or ".." in model:
             raise FieldLabError(f"provider_settings.{name}.model is invalid")
+        if name == "openrouter" and not model.endswith(":free"):
+            raise FieldLabError("OpenRouter comparison only permits free model variants")
         endpoint = settings.get("endpoint")
         if endpoint is not None:
             if not isinstance(endpoint, str):
@@ -219,7 +226,17 @@ def _validate_provider_settings(config: dict[str, Any]) -> None:
             parsed = urlparse(endpoint)
             if parsed.scheme != "https" or parsed.query or parsed.fragment or parsed.username or parsed.password:
                 raise FieldLabError(f"provider_settings.{name}.endpoint must be an approved HTTPS endpoint")
-            if name == "nvidia":
+            if name == "github":
+                ok = False
+            elif name == "summarize":
+                ok = parsed.netloc == "summarize.free" and parsed.path == "/api/v1/summarize/"
+            elif name == "cerebras":
+                ok = parsed.netloc == "api.cerebras.ai" and parsed.path == "/v1/chat/completions"
+            elif name == "mistral":
+                ok = parsed.netloc == "api.mistral.ai" and parsed.path == "/v1/chat/completions"
+            elif name == "openrouter":
+                ok = parsed.netloc == "openrouter.ai" and parsed.path == "/api/v1/chat/completions"
+            elif name == "nvidia":
                 ok = parsed.netloc == "integrate.api.nvidia.com" and parsed.path == "/v1/chat/completions"
             elif name == "groq":
                 ok = parsed.netloc == "api.groq.com" and parsed.path == "/openai/v1/chat/completions"
@@ -607,7 +624,7 @@ def _safe_provider_result(value: Any, secrets: list[str]) -> dict[str, Any]:
     if not isinstance(value, dict):
         value = {"status": "UNKNOWN_PROVIDER_RESULT", "text": "", "error": "provider returned a non-object result"}
     result: dict[str, Any] = {}
-    for key in ("status", "text", "usage", "seconds", "attempts", "rate_limits", "error"):
+    for key in ("status", "text", "usage", "seconds", "attempts", "rate_limits", "error", "details"):
         if key not in value:
             continue
         item = value[key]
@@ -1004,6 +1021,9 @@ def _make_manifest(config: dict[str, Any], input_hash: str, source_hash: str | N
 
 
 def _default_provider_factory(name: str, settings: dict[str, Any], output_directory: Path):
+    if name in {"summarize", "github"}:
+        from .field_lab_summary import LocalSummaryProvider, SummarizeFreeProvider
+        return (LocalSummaryProvider if name == "github" else SummarizeFreeProvider)(settings, output_directory)
     from .field_lab_providers import Provider
 
     return Provider(name, settings, output_directory)
@@ -1126,7 +1146,7 @@ def run(
     for provider in config["providers"]:
         provider_settings = config["provider_settings"][provider]
         expected_key = KEY_ENV_BY_PROVIDER[provider]
-        provider_key_available = bool(os.environ.get(expected_key))
+        provider_key_available = provider == "github" or bool(os.environ.get(expected_key))
         if source_missing:
             skip_status = "SOURCE_DIRECTORY_MISSING"
         elif not provider_key_available:
@@ -1274,6 +1294,16 @@ def run(
                 response_text, ticker, request_fields,
                 {field: cases[(ticker, field)]["evidence"] for field in request_fields},
             )
+            if provider in {"github", "summarize"}:
+                try:
+                    failures = json.loads(response_text).get("field_failures", {})
+                except (ValueError, TypeError, AttributeError):
+                    failures = {}
+                if isinstance(failures, dict):
+                    for field in request_fields:
+                        reason = failures.get(field)
+                        if parsed[field]["status"] == "MODEL_OMITTED_FIELD" and isinstance(reason, str):
+                            parsed[field]["status"] = reason[:100]
             for field in request_fields:
                 parsed_case = parsed[field]
                 record = results[_result_key(provider, ticker, field)]

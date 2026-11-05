@@ -241,3 +241,12 @@ Reservations are local spending guards, not measured provider credits. Source ac
 Detailed results: outputs/field_tests/fieldlab-20261103T210631Z/REPORT.md and results.csv. Raw responses and quota headers are saved beside them.
 No field is marked resolved or completed by this automated record.
 <!-- /field-lab -->
+
+
+## November 5, 2026: isolated digest comparison preparation
+
+Status: isolated test preparation only. No provider or live comparison was run, and no production digest field is resolved or completed.
+
+The disabled ten ticker template now selects NVIDIA, Groq, Gemini, Cerebras, Mistral, Summarize.Free, OpenRouter and a GitHub local extractive summary. NVIDIA supports bounded pending response polling and a 120 second configured timeout. Provider request caps, token reservations, pacing and no blind replay are documented in docs/FIELD_LAB_README.md. OpenRouter is restricted to free model IDs. Account tiers and balances are unknown; free account status must be confirmed before live use. The local option records whether it used article text, a snippet or a headline. Summarize.Free is limited to 30 URL requests and stops on quota or authentication errors. Other chat APIs use saved headline/snippet evidence rather than full article bodies, so comparison results must state this difference. Per-test caches do not establish a persistent production article cache.
+
+Offline verification: 50 focused checks passed, including provider and summary behavior; an eight provider ten ticker preflight passed without API requests. GitHub secret names and provider account access have not been verified. No paid API is authorized. An explicit user start remains required for the live comparison. Successful solutions must be reviewed, then added to the actual screener before marking completed.

@@ -16,7 +16,7 @@ concurrency:
 jobs:
   compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,12 +46,16 @@ jobs:
           PYTHONPATH: src
         run: python -m screener.field_lab --config "$FIELD_LAB_CONFIG"
       - name: Compare saved news with selected providers
-        timeout-minutes: 35
+        timeout-minutes: 90
         env:
           PYTHONPATH: src
           GROQ_API_KEY: ${{ secrets.groq_api || secrets.GROQ_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.Nvidia_api || secrets.NVIDIA_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY || secrets.cerebras_api }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY || secrets.mistral_api }}
+          SUMMARIZE_API_KEY: ${{ secrets.SUMMARIZE_API_KEY || secrets.summarize_api }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.openrouter_api }}
         run: python -m screener.field_lab --config "$FIELD_LAB_CONFIG" --live
       - name: Record outcomes in the change register
         if: always() && steps.prepare.outcome == 'success'
