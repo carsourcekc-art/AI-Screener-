@@ -92,3 +92,21 @@ Official references:
 ### Useful design ideas
 
 Cache each article by URL or content hash, summarize it once, and reuse it across overlapping weekly windows. Send only unresolved items to the next provider. Preserve exact source IDs in summaries. Retry temporary 503 errors with capped backoff, then fail over; do not automatically replay timed out requests with unknown outcomes. Treat a local extractive fallback such as Sumy as lower confidence and label it clearly. Keep schedules off until a manual run confirms cost, quality, and resume behavior.
+
+
+## November 4 follow-up: requirements and code findings
+
+Status: open. No implementation or live test was performed for these findings. Do not mark a field completed until it is integrated into the actual screener and validated.
+
+- Preserve the complete source headline in the export and digest input. The current Gemini evidence builder truncates titles at 500 characters.
+- Cache article summaries with article identity and publication date. Reuse summaries when articles move between the four calendar-age buckets; refresh only when evidence changes. Keep brief summaries and source links.
+- Consider extracting article text using Trafilatura and a local Sumy or TextRank summary as a labeled fallback. Remove page clutter such as navigation and ads where possible.
+- Current Gemini digest code receives headlines, URLs and source snippets as text. It does not enable URL Context or Google Search. Evaluate URL Context for direct article reading and search for missing sources.
+- NVIDIA test adapter: configured 120 second timeout is capped at 60 seconds by the HTTP call. The code does not handle an HTTP 202 pending response by polling its request ID. Previous timeouts did not establish whether a 202 was returned. Fix and verify the applicable NVIDIA endpoint behavior before drawing a conclusion. The test template allows 12 requests per provider with NVIDIA pacing of 4 seconds.
+- The isolated test adapter and workflow currently support only NVIDIA, Groq and Gemini. User says Cerebras, Mistral, Summarize and OpenRouter were added; credentials and balances are not visible here. These providers still need adapters and workflow wiring, and must be tested before production integration.
+- Keep NVIDIA and other previously selected providers in the comparison. OpenRouter promotional credit amount and expiry are unverified; treat any balance as limited and respect free model and account limits. Do not assume a recurring allowance or enable paid usage.
+- Consider Jina Reader for article extraction, GDELT for news discovery and SEC EDGAR for filing events. Existing public feed code includes PRNewswire, GlobeNewswire and issuer feed discovery.
+- The built-in Gemini request default is 16 with a hard cap of 64. A fully populated 500 ticker, four period workload can require at least 50 batches at 40 items each, before retries or input size constraints. Check actual run settings and use caching and batching.
+- Preserve the complete test record: provider, model, limits, articles supplied, success and failure reasons, credit usage and factual review. Mark resolved after evidence supports the solution, completed only after actual screener integration and validation.
+
+User requested approval before another live test. Do not dispatch a test until approved.
