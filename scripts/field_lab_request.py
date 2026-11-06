@@ -41,11 +41,11 @@ def validate_request(root: Path, relative: str) -> dict:
     if config.get("max_tickers") != 10 or len(config.get("tickers", [])) != 10:
         raise ValueError("This authorized test is limited to ten tickers")
     providers = config.get("providers", [])
-    supported = {"nvidia", "groq", "gemini", "cerebras", "mistral", "summarize", "openrouter", "github"}
+    supported = {"nvidia", "groq", "gemini", "cerebras", "mistral", "summarize", "openrouter", "github", "sumy"}
     if not providers or len(set(providers)) != len(providers) or not set(providers) <= supported:
         raise ValueError("Unsupported provider selection")
     floors = {"nvidia": 2, "groq": 65, "gemini": 7, "cerebras": 4,
-              "mistral": 4, "summarize": 2, "openrouter": 4, "github": 1}
+              "mistral": 4, "summarize": 2, "openrouter": 4, "github": 1, "sumy": 1}
     ceilings = {"max_requests": 12, "max_attempts_per_call": 2,
                 "max_input_chars": 14000, "max_output_tokens": 4096,
                 "max_total_tokens": 100000, "timeout_seconds": 180,
@@ -55,7 +55,7 @@ def validate_request(root: Path, relative: str) -> dict:
         provider_ceilings = dict(ceilings)
         if name == "nvidia":
             provider_ceilings.update(max_requests=40)
-        if name in {"summarize", "github"}:
+        if name in {"summarize", "github", "sumy"}:
             provider_ceilings.update(max_requests=30, max_attempts_per_call=1)
         if name in {"groq", "gemini", "cerebras", "mistral", "openrouter"}:
             provider_ceilings.update(max_total_tokens=70000, max_output_tokens=1024)
@@ -65,7 +65,7 @@ def validate_request(root: Path, relative: str) -> dict:
                 raise ValueError(f"Invalid local spending cap: {name}.{key}")
         if type(settings.get("min_interval_seconds")) not in (int, float) or settings["min_interval_seconds"] < floors[name]:
             raise ValueError(f"Provider pacing is below the local floor: {name}")
-        if name == "openrouter" and str(settings.get("model", "")) != "openrouter/free" and not str(settings.get("model", "")).endswith(":free"):
+        if name == "openrouter" and settings.get("model") != "openrouter/free" and not str(settings.get("model", "")).endswith(":free"):
             raise ValueError("OpenRouter comparison requires a free model")
     return config
 
