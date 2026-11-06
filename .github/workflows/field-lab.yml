@@ -40,7 +40,9 @@ jobs:
             exit 1
           fi
       - name: Install HTTP dependency
-        run: python -m pip install 'requests>=2.31,<3'
+        run: |
+          python -m pip install 'requests>=2.31,<3' 'sumy>=0.13,<0.14'
+          python -m nltk.downloader punkt punkt_tab
       - name: Validate pinned evidence without provider calls
         env:
           PYTHONPATH: src
