@@ -1,0 +1,464 @@
+{
+  "actual_usage_tokens": 2692,
+  "attempt_receipts": [
+    {
+      "attempt": 1,
+      "attempt_id": "a3b9987b8cb54decb05330ad797021a1",
+      "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+      "finish_reason": "",
+      "http_status": null,
+      "label": "fieldlab-20261105T205616Z:nvidia:ABG:20261106T043340Z-bc711b130910-45a00d2a",
+      "rate_limits": {},
+      "reserved_tokens": 6468,
+      "seconds": 120.181,
+      "started_epoch": 1793939620.368078,
+      "started_utc": "2026-11-06T04:33:40.368078Z",
+      "status": "REQUEST_OUTCOME_UNKNOWN",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "7d71f7dd6e204554a62a492fe3fb26d0",
+      "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+      "finish_reason": "",
+      "http_status": null,
+      "label": "fieldlab-20261105T205616Z:nvidia:AYI:20261106T043540Z-45dce7f18254-519e28f7",
+      "rate_limits": {},
+      "reserved_tokens": 6546,
+      "seconds": 120.17,
+      "started_epoch": 1793939740.5934143,
+      "started_utc": "2026-11-06T04:35:40.593414Z",
+      "status": "REQUEST_OUTCOME_UNKNOWN",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "5053512501664069be0e078c62dd1c5a",
+      "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+      "finish_reason": "",
+      "http_status": null,
+      "label": "fieldlab-20261105T205616Z:nvidia:BV:20261106T043740Z-df58e29fd7b3-84fe0225",
+      "rate_limits": {},
+      "reserved_tokens": 5209,
+      "seconds": 120.164,
+      "started_epoch": 1793939860.816716,
+      "started_utc": "2026-11-06T04:37:40.816716Z",
+      "status": "REQUEST_OUTCOME_UNKNOWN",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "766e5d4844d84f5c822e0be8be9128be",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-20261105T205616Z:nvidia:HLI:20261106T043940Z-783c9abc2b87-4f9dba17",
+      "rate_limits": {},
+      "reserved_tokens": 7090,
+      "seconds": 13.599,
+      "started_epoch": 1793939981.0008347,
+      "started_utc": "2026-11-06T04:39:41.000835Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 163,
+        "prompt_tokens": 1387,
+        "total_tokens": 1550
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "01bc5f5be65b495dbfc28924da4b46d7",
+      "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+      "finish_reason": "",
+      "http_status": null,
+      "label": "fieldlab-20261105T205616Z:nvidia:ITRI:20261106T043954Z-73513e75d142-2d1c79b1",
+      "rate_limits": {},
+      "reserved_tokens": 6977,
+      "seconds": 120.095,
+      "started_epoch": 1793939994.6438522,
+      "started_utc": "2026-11-06T04:39:54.643852Z",
+      "status": "REQUEST_OUTCOME_UNKNOWN",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "af2c9ec14ac24918b077b5130745681e",
+      "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+      "finish_reason": "",
+      "http_status": null,
+      "label": "fieldlab-20261105T205616Z:nvidia:JAKK:20261106T044154Z-867926d02866-7fdf4e71",
+      "rate_limits": {},
+      "reserved_tokens": 6805,
+      "seconds": 120.131,
+      "started_epoch": 1793940114.7839456,
+      "started_utc": "2026-11-06T04:41:54.783946Z",
+      "status": "REQUEST_OUTCOME_UNKNOWN",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "f6860dd9da444177bf3af2428584a52b",
+      "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+      "finish_reason": "",
+      "http_status": null,
+      "label": "fieldlab-20261105T205616Z:nvidia:LCII:20261106T044354Z-80a3a376be50-44d09a9f",
+      "rate_limits": {},
+      "reserved_tokens": 5850,
+      "seconds": 120.131,
+      "started_epoch": 1793940234.9595902,
+      "started_utc": "2026-11-06T04:43:54.959590Z",
+      "status": "REQUEST_OUTCOME_UNKNOWN",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "55e2433ff3c748588c3b82a444f07cf5",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-20261105T205616Z:nvidia:PSBD:20261106T044555Z-c51d37e205dc-ad0224d6",
+      "rate_limits": {},
+      "reserved_tokens": 5717,
+      "seconds": 48.495,
+      "started_epoch": 1793940355.1289592,
+      "started_utc": "2026-11-06T04:45:55.128959Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 161,
+        "prompt_tokens": 981,
+        "total_tokens": 1142
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "7d9110d8e5e2461dbe99d049452a1796",
+      "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+      "finish_reason": "",
+      "http_status": null,
+      "label": "fieldlab-20261105T205616Z:nvidia:SITC:20261106T044643Z-d0e684acb0a1-b1711d1a",
+      "rate_limits": {},
+      "reserved_tokens": 4106,
+      "seconds": 120.099,
+      "started_epoch": 1793940403.6521907,
+      "started_utc": "2026-11-06T04:46:43.652191Z",
+      "status": "REQUEST_OUTCOME_UNKNOWN",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "43b6083c61dd456b9c7a8a49cadb4f29",
+      "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+      "finish_reason": "",
+      "http_status": null,
+      "label": "fieldlab-20261105T205616Z:nvidia:TUSK:20261106T044843Z-363eda060544-ecba0cdb",
+      "rate_limits": {},
+      "reserved_tokens": 4652,
+      "seconds": 120.168,
+      "started_epoch": 1793940523.780717,
+      "started_utc": "2026-11-06T04:48:43.780717Z",
+      "status": "REQUEST_OUTCOME_UNKNOWN",
+      "usage": {}
+    }
+  ],
+  "blocked_status": null,
+  "calls": {
+    "0b7b0f00009d099fc5ae2e7b4d8a03983bd100f9f6b2e2b594ce4fcab5797b9b": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261105T205616Z:nvidia:JAKK:20261106T044154Z-867926d02866-7fdf4e71",
+      "last_attempt_epoch": 1793940114.7839456,
+      "last_result": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "REQUEST_OUTCOME_UNKNOWN",
+      "prompt_sha256": "867926d02866d8bf797030036b26acee3434b50b372f2e6da9bc63deb20bbb97",
+      "response": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "238a06fc5ce9583ab3a5d956f70f7090650025710d2d6af7f5b220d25f16016f": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261105T205616Z:nvidia:ABG:20261106T043340Z-bc711b130910-45a00d2a",
+      "last_attempt_epoch": 1793939620.368078,
+      "last_result": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "REQUEST_OUTCOME_UNKNOWN",
+      "prompt_sha256": "bc711b13091097d91f8d000e6c2aca077e7b1babcd491295cf21cd530d0ccf9a",
+      "response": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "41e1a16fc00a708d6df5d481454392c83e580796c038e2bd15598580baf2d18d": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261105T205616Z:nvidia:HLI:20261106T043940Z-783c9abc2b87-4f9dba17",
+      "last_attempt_epoch": 1793939981.0008347,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {},
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"HLI\",\"field\":\"Digest 1w\",\"digest\":\"JP Morgan keeps Houlihan Lokey neutral, raises price target to $153 from $147. [HLI-1]\"},{\"ticker\":\"HLI\",\"field\":\"Digest 1w\",\"digest\":\"Houlihan Lokey Q2 2027 revenue $692M, adjusted EPS $1.85, beats estimates; board approved $0.70 quarterly dividend. [HLI-2]\"},{\"ticker\":\"HLI\",\"field\":\"Digest 1w\",\"digest\":\"Analysts lifted 12‑month price target to $159.22, ~16% upside. [HLI-3]\"}]}",
+        "usage": {
+          "completion_tokens": 163,
+          "prompt_tokens": 1387,
+          "total_tokens": 1550
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "783c9abc2b87809969457066c9b962d6f5bd4c54765a86721f8b3d21dcb09a40",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {},
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"HLI\",\"field\":\"Digest 1w\",\"digest\":\"JP Morgan keeps Houlihan Lokey neutral, raises price target to $153 from $147. [HLI-1]\"},{\"ticker\":\"HLI\",\"field\":\"Digest 1w\",\"digest\":\"Houlihan Lokey Q2 2027 revenue $692M, adjusted EPS $1.85, beats estimates; board approved $0.70 quarterly dividend. [HLI-2]\"},{\"ticker\":\"HLI\",\"field\":\"Digest 1w\",\"digest\":\"Analysts lifted 12‑month price target to $159.22, ~16% upside. [HLI-3]\"}]}",
+        "usage": {
+          "completion_tokens": 163,
+          "prompt_tokens": 1387,
+          "total_tokens": 1550
+        }
+      },
+      "state": "finished"
+    },
+    "45f290e2503565bf54b231bce56627ce02ed77dc4f368f608f9a406ad305aab1": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261105T205616Z:nvidia:ITRI:20261106T043954Z-73513e75d142-2d1c79b1",
+      "last_attempt_epoch": 1793939994.6438522,
+      "last_result": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "REQUEST_OUTCOME_UNKNOWN",
+      "prompt_sha256": "73513e75d142fbaa8218fafb4f18affce2c15dd277f1f2f8df2ca8cef3b17b68",
+      "response": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "6f990dedf0182950fec126b4629bf7705045064a5d346330bb68fdbb2584192a": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261105T205616Z:nvidia:BV:20261106T043740Z-df58e29fd7b3-84fe0225",
+      "last_attempt_epoch": 1793939860.816716,
+      "last_result": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "REQUEST_OUTCOME_UNKNOWN",
+      "prompt_sha256": "df58e29fd7b33c38120b1627895515865851c32d84ccf2e89a4d0a852a8df0a7",
+      "response": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "7e2138aaa7411a7a393e022f976920e09a67f5090c03b464b42c22d3f785781c": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261105T205616Z:nvidia:LCII:20261106T044354Z-80a3a376be50-44d09a9f",
+      "last_attempt_epoch": 1793940234.9595902,
+      "last_result": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "REQUEST_OUTCOME_UNKNOWN",
+      "prompt_sha256": "80a3a376be50d56166d38dbd80ad3d2f4a5992bfe844f6c6753e7cf197fea02a",
+      "response": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "817be6717c2d9e5c5eff28c9a908c4e14c0a17df5fe31649140bce23b94c583c": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261105T205616Z:nvidia:TUSK:20261106T044843Z-363eda060544-ecba0cdb",
+      "last_attempt_epoch": 1793940523.780717,
+      "last_result": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "REQUEST_OUTCOME_UNKNOWN",
+      "prompt_sha256": "363eda0605446f4b728ca5a20a72db75fa2825e68447c5574e5bdf48eb2d9bbe",
+      "response": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "834ce39353b9cef4a141147d9ca4cc13be914a0ac65ab7c6e42b33a2600a0622": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261105T205616Z:nvidia:PSBD:20261106T044555Z-c51d37e205dc-ad0224d6",
+      "last_attempt_epoch": 1793940355.1289592,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {},
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"PSBD\",\"field\":\"Digest 1w\",\"digest\":\"Palmer Square Capital BDC will likely announce Q3 2026 earnings before market open on Nov 4, projecting $0.38 EPS and $26.69 M revenue.\"},{\"ticker\":\"PSBD\",\"field\":\"Digest 3w\",\"digest\":\"Palmer Square Capital BDC announced it will release Q3 2026 results before market open on Nov 4 and host a conference call at 1:00 pm ET.\"}]}",
+        "usage": {
+          "completion_tokens": 161,
+          "prompt_tokens": 981,
+          "total_tokens": 1142
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "c51d37e205dca2b833257e417e312aeafb7fa50c8c1af01520055ec837f84824",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {},
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"PSBD\",\"field\":\"Digest 1w\",\"digest\":\"Palmer Square Capital BDC will likely announce Q3 2026 earnings before market open on Nov 4, projecting $0.38 EPS and $26.69 M revenue.\"},{\"ticker\":\"PSBD\",\"field\":\"Digest 3w\",\"digest\":\"Palmer Square Capital BDC announced it will release Q3 2026 results before market open on Nov 4 and host a conference call at 1:00 pm ET.\"}]}",
+        "usage": {
+          "completion_tokens": 161,
+          "prompt_tokens": 981,
+          "total_tokens": 1142
+        }
+      },
+      "state": "finished"
+    },
+    "b7915bc42862aea2708ba81335b45ee66dcc5939a61757eb5c2a3cfbb75f3023": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261105T205616Z:nvidia:SITC:20261106T044643Z-d0e684acb0a1-b1711d1a",
+      "last_attempt_epoch": 1793940403.6521907,
+      "last_result": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "REQUEST_OUTCOME_UNKNOWN",
+      "prompt_sha256": "d0e684acb0a1043360bb140dd5dda554414b9845f3b63cc1a12383cb126912df",
+      "response": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "e7f8e8132f9cfb2f5010dedfabee6de06e9eb8d25639462fdcfa3b3fa107e857": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261105T205616Z:nvidia:AYI:20261106T043540Z-45dce7f18254-519e28f7",
+      "last_attempt_epoch": 1793939740.5934143,
+      "last_result": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "REQUEST_OUTCOME_UNKNOWN",
+      "prompt_sha256": "45dce7f182548e34c5f03dd2890eeeba8883ea808e595d83022789b4ece2f0b2",
+      "response": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    }
+  },
+  "cooldown_kind": null,
+  "cooldown_until_epoch": 0.0,
+  "created_utc": "2026-11-06T04:33:40.368468Z",
+  "deadline_epoch": 1793941420.368468,
+  "effective_local_caps": {
+    "max_attempts_per_call": 2,
+    "max_input_chars": 14000,
+    "max_output_tokens": 2048,
+    "max_requests": 40,
+    "max_total_tokens": 100000,
+    "min_interval_seconds": 4.0,
+    "provider_deadline_seconds": 1800.0,
+    "timeout_seconds": 120.0
+  },
+  "last_request_started_epoch": 1793940523.780717,
+  "next_allowed_epoch": 1793940527.780717,
+  "provider": "nvidia",
+  "request_attempts": 10,
+  "reserved_token_upper_bound": 59420,
+  "run_started_epoch": 1793939620.368468,
+  "updated_utc": "2026-11-06T04:50:43.949432Z",
+  "version": 1
+}

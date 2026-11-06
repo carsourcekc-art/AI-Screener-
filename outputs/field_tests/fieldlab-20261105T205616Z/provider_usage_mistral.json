@@ -1,0 +1,81 @@
+{
+  "actual_usage_tokens": 0,
+  "attempt_receipts": [
+    {
+      "attempt": 1,
+      "attempt_id": "2f66dfe7b1be4b01a614ca39d13a8c91",
+      "error": "{\"object\": \"error\", \"message\": \"Rate limit exceeded\", \"type\": \"rate_limited\", \"param\": null, \"code\": \"1300\", \"raw_status_code\": 429}",
+      "finish_reason": "",
+      "http_status": 429,
+      "label": "fieldlab-20261105T205616Z:mistral:ABG:20261106T050321Z-bc711b130910-aba40dad",
+      "rate_limits": {
+        "x-ratelimit-limit-req-minute": "0",
+        "x-ratelimit-remaining-req-minute": "0"
+      },
+      "reserved_tokens": 5444,
+      "seconds": 0.285,
+      "started_epoch": 1793941401.72125,
+      "started_utc": "2026-11-06T05:03:21.721250Z",
+      "status": "UNKNOWN_429_STOPPED",
+      "usage": {}
+    }
+  ],
+  "blocked_at_utc": "2026-11-06T05:03:22.006492Z",
+  "blocked_status": "UNKNOWN_429_STOPPED",
+  "calls": {
+    "e2a9835e2fc28a61d1c4d072a73d901c7f5e2c74767da517d2903043c75edd9e": {
+      "attempt_count": 1,
+      "label": "fieldlab-20261105T205616Z:mistral:ABG:20261106T050321Z-bc711b130910-aba40dad",
+      "last_attempt_epoch": 1793941401.72125,
+      "last_result": {
+        "error": "{\"object\": \"error\", \"message\": \"Rate limit exceeded\", \"type\": \"rate_limited\", \"param\": null, \"code\": \"1300\", \"raw_status_code\": 429}",
+        "finish_reason": "",
+        "http_status": 429,
+        "rate_limits": {
+          "x-ratelimit-limit-req-minute": "0",
+          "x-ratelimit-remaining-req-minute": "0"
+        },
+        "status": "UNKNOWN_429_STOPPED",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "UNKNOWN_429_STOPPED",
+      "prompt_sha256": "bc711b13091097d91f8d000e6c2aca077e7b1babcd491295cf21cd530d0ccf9a",
+      "response": {
+        "error": "{\"object\": \"error\", \"message\": \"Rate limit exceeded\", \"type\": \"rate_limited\", \"param\": null, \"code\": \"1300\", \"raw_status_code\": 429}",
+        "finish_reason": "",
+        "http_status": 429,
+        "rate_limits": {
+          "x-ratelimit-limit-req-minute": "0",
+          "x-ratelimit-remaining-req-minute": "0"
+        },
+        "status": "UNKNOWN_429_STOPPED",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    }
+  },
+  "cooldown_kind": null,
+  "cooldown_until_epoch": 0.0,
+  "created_utc": "2026-11-06T05:03:21.721427Z",
+  "deadline_epoch": 1793943201.7214267,
+  "effective_local_caps": {
+    "max_attempts_per_call": 2,
+    "max_input_chars": 14000,
+    "max_output_tokens": 1024,
+    "max_requests": 12,
+    "max_total_tokens": 70000,
+    "min_interval_seconds": 4.0,
+    "provider_deadline_seconds": 1800.0,
+    "timeout_seconds": 55.0
+  },
+  "last_request_started_epoch": 1793941401.72125,
+  "next_allowed_epoch": 1793941405.72125,
+  "provider": "mistral",
+  "request_attempts": 1,
+  "reserved_token_upper_bound": 5444,
+  "run_started_epoch": 1793941401.7214267,
+  "updated_utc": "2026-11-06T05:03:22.471714Z",
+  "version": 1
+}

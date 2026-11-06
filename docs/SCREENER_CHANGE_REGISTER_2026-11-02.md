@@ -250,3 +250,30 @@ Status: isolated test preparation only. No provider or live comparison was run, 
 The disabled ten ticker template now selects NVIDIA, Groq, Gemini, Cerebras, Mistral, Summarize.Free, OpenRouter and a GitHub local extractive summary. NVIDIA supports bounded pending response polling and a 120 second configured timeout. Provider request caps, token reservations, pacing and no blind replay are documented in docs/FIELD_LAB_README.md. OpenRouter is restricted to free model IDs. Account tiers and balances are unknown; free account status must be confirmed before live use. The local option records whether it used article text, a snippet or a headline. Summarize.Free is limited to 30 URL requests and stops on quota or authentication errors. Other chat APIs use saved headline/snippet evidence rather than full article bodies, so comparison results must state this difference. Per-test caches do not establish a persistent production article cache.
 
 Offline verification: 50 focused checks passed, including provider and summary behavior; an eight provider ten ticker preflight passed without API requests. GitHub secret names and provider account access have not been verified. No paid API is authorized. An explicit user start remains required for the live comparison. Successful solutions must be reviewed, then added to the actual screener before marking completed.
+
+<!-- field-lab:fieldlab-20261105T205616Z -->
+## Isolated digest comparison fieldlab-20261105T205616Z
+
+Recorded UTC: 2026-11-06T05:04:20.548610+00:00
+Run: https://github.com/carsourcekc-art/AI-Screener-/actions/runs/42163192499
+Status: FINISHED_WITH_ERRORS
+Stage: Isolated test. Production integration and factual quality review are pending.
+Tickers: ABG, AYI, BV, HLI, ITRI, JAKK, LCII, PSBD, SITC, TUSK
+Fields: Digest 1w, Digest 2w, Digest 3w, Digest 4w
+Saved source run: 41422503234; input SHA256: da6bded7e4e41ffc3093f55ba4cb93adcb6f9573afb902d03a1e0bce8941876c
+
+| Provider | Case outcomes | Format valid | HTTP attempts | Reserved token upper bound |
+| --- | --- | --- | --- | --- |
+| nvidia | {"FORMAT_INVALID_REFERENCES": 2, "MODEL_DUPLICATE_FIELD": 1, "MODEL_OMITTED_FIELD": 3, "NO_SOURCE_EVIDENCE": 10, "REQUEST_OUTCOME_UNKNOWN": 24} | 0 | 10 | 59420 |
+| groq | {"FORMAT_INVALID_REFERENCES": 7, "FORMAT_VALID": 15, "MODEL_OMITTED_FIELD": 8, "NO_SOURCE_EVIDENCE": 10} | 15 | 10 | 49180 |
+| gemini | {"FORMAT_INVALID_REFERENCES": 7, "FORMAT_VALID": 17, "MODEL_OMITTED_FIELD": 6, "NO_SOURCE_EVIDENCE": 10} | 17 | 10 | 49180 |
+| cerebras | {"HTTP_401": 30, "NO_SOURCE_EVIDENCE": 10} | 0 | 10 | 49180 |
+| mistral | {"NO_SOURCE_EVIDENCE": 10, "UNKNOWN_429_STOPPED": 30} | 0 | 1 | 5444 |
+| summarize | {"MISSING_CREDENTIAL": 30, "NO_SOURCE_EVIDENCE": 10} | 0 | UNKNOWN | UNKNOWN |
+| openrouter | {"MISSING_CREDENTIAL": 30, "NO_SOURCE_EVIDENCE": 10} | 0 | UNKNOWN | UNKNOWN |
+| github | {"FORMAT_VALID": 30, "NO_SOURCE_EVIDENCE": 10} | 30 | 30 | 0 |
+
+Reservations are local spending guards, not measured provider credits. Source account allowance remains separately documented.
+Detailed results: outputs/field_tests/fieldlab-20261105T205616Z/REPORT.md and results.csv. Raw responses and quota headers are saved beside them.
+No field is marked resolved or completed by this automated record.
+<!-- /field-lab -->

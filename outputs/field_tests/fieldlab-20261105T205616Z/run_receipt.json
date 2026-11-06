@@ -1,0 +1,121 @@
+{
+  "test_id": "fieldlab-20261105T205616Z",
+  "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/42163192499",
+  "recorded_utc": "2026-11-06T05:04:20.548610+00:00",
+  "status": "FINISHED_WITH_ERRORS",
+  "input_file": "config/field_lab/inputs/finviz_20261030_ten.json",
+  "input_sha256": "da6bded7e4e41ffc3093f55ba4cb93adcb6f9573afb902d03a1e0bce8941876c",
+  "source_run_id": "41422503234",
+  "source_recollected": false,
+  "production_screener_modified": false,
+  "factual_support_review": "PENDING",
+  "provider_usage": {
+    "nvidia": {
+      "status": null,
+      "request_attempts": 10,
+      "reserved_token_upper_bound": 59420,
+      "actual_usage_tokens": 2692,
+      "effective_local_caps": {
+        "max_attempts_per_call": 2,
+        "max_input_chars": 14000,
+        "max_output_tokens": 2048,
+        "max_requests": 40,
+        "max_total_tokens": 100000,
+        "min_interval_seconds": 4.0,
+        "provider_deadline_seconds": 1800.0,
+        "timeout_seconds": 120.0
+      },
+      "blocked_status": null,
+      "cooldown_until_epoch": 0.0,
+      "next_allowed_epoch": 1793940527.780717
+    },
+    "groq": {
+      "status": null,
+      "request_attempts": 10,
+      "reserved_token_upper_bound": 49180,
+      "actual_usage_tokens": 12752,
+      "effective_local_caps": {
+        "max_attempts_per_call": 2,
+        "max_input_chars": 14000,
+        "max_output_tokens": 1024,
+        "max_requests": 12,
+        "max_total_tokens": 70000,
+        "min_interval_seconds": 65.0,
+        "provider_deadline_seconds": 1800.0,
+        "timeout_seconds": 55.0
+      },
+      "blocked_status": null,
+      "cooldown_until_epoch": 0.0,
+      "next_allowed_epoch": 1793941294.0186126
+    },
+    "gemini": {
+      "status": null,
+      "request_attempts": 10,
+      "reserved_token_upper_bound": 49180,
+      "actual_usage_tokens": 13852,
+      "effective_local_caps": {
+        "max_attempts_per_call": 2,
+        "max_input_chars": 14000,
+        "max_output_tokens": 1024,
+        "max_requests": 12,
+        "max_total_tokens": 70000,
+        "min_interval_seconds": 15.0,
+        "provider_deadline_seconds": 1800.0,
+        "timeout_seconds": 55.0
+      },
+      "blocked_status": null,
+      "cooldown_until_epoch": 0.0,
+      "next_allowed_epoch": 1793941379.6799886
+    },
+    "cerebras": {
+      "status": null,
+      "request_attempts": 10,
+      "reserved_token_upper_bound": 49180,
+      "actual_usage_tokens": 0,
+      "effective_local_caps": {
+        "max_attempts_per_call": 2,
+        "max_input_chars": 14000,
+        "max_output_tokens": 1024,
+        "max_requests": 12,
+        "max_total_tokens": 70000,
+        "min_interval_seconds": 4.0,
+        "provider_deadline_seconds": 1800.0,
+        "timeout_seconds": 55.0
+      },
+      "blocked_status": null,
+      "cooldown_until_epoch": 0.0,
+      "next_allowed_epoch": 1793941405.594867
+    },
+    "mistral": {
+      "status": null,
+      "request_attempts": 1,
+      "reserved_token_upper_bound": 5444,
+      "actual_usage_tokens": 0,
+      "effective_local_caps": {
+        "max_attempts_per_call": 2,
+        "max_input_chars": 14000,
+        "max_output_tokens": 1024,
+        "max_requests": 12,
+        "max_total_tokens": 70000,
+        "min_interval_seconds": 4.0,
+        "provider_deadline_seconds": 1800.0,
+        "timeout_seconds": 55.0
+      },
+      "blocked_status": "UNKNOWN_429_STOPPED",
+      "cooldown_until_epoch": 0.0,
+      "next_allowed_epoch": 1793941405.72125
+    },
+    "github": {
+      "status": null,
+      "request_attempts": 30,
+      "reserved_token_upper_bound": 0,
+      "actual_usage_tokens": 0,
+      "effective_local_caps": {
+        "max_requests": 30
+      },
+      "blocked_status": null,
+      "cooldown_until_epoch": null,
+      "next_allowed_epoch": null
+    }
+  }
+}
