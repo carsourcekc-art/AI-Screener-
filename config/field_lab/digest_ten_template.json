@@ -101,16 +101,16 @@
       "endpoint": "https://api.mistral.ai/v1/chat/completions"
     },
     "openrouter": {
-      "max_requests": 12,
+      "max_requests": 50,
       "max_attempts_per_call": 2,
       "max_input_chars": 14000,
       "max_output_tokens": 1024,
       "max_total_tokens": 70000,
       "timeout_seconds": 55,
       "provider_deadline_seconds": 1800,
-      "model": "meta-llama/llama-3.3-70b-instruct:free",
+      "model": "openrouter/free",
       "key_env": "OPENROUTER_API_KEY",
-      "min_interval_seconds": 4,
+      "min_interval_seconds": 3,
       "endpoint": "https://openrouter.ai/api/v1/chat/completions"
     },
     "summarize": {
