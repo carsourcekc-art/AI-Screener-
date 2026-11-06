@@ -332,8 +332,14 @@ def _fetch_pinned(url, timeout):
 
 class LocalSummaryProvider:
     """Get article text with bounded public requests, otherwise use saved source text."""
+    ledger_name = 'github'
+
     def __init__(self, settings, output_directory):
-        self.ledger = _Ledger('github', settings, output_directory)
+        self.ledger = _Ledger(self.ledger_name, settings, output_directory)
+        self.engine = 'sentence_extractive'
+
+    def _summarize_text(self, text):
+        return _short(text, 1200)
 
     def call(self, prompt, label):
         started = time.monotonic()
@@ -370,7 +376,7 @@ class LocalSummaryProvider:
                             elif len(extracted.strip()) < 120:
                                 status = 'ARTICLE_TEXT_UNAVAILABLE'
                             else:
-                                summary = _short(extracted, 1200)
+                                summary = self._summarize_text(extracted)
                                 status = 'OK' if summary else 'ARTICLE_TEXT_UNAVAILABLE'
                         self.ledger.finish(key, status, summary)
                         cached = {'status': status, 'text': summary}
@@ -387,7 +393,8 @@ class LocalSummaryProvider:
                 if not summary:
                     summary = str(item.get('title') or '').strip()
             details[field] = {'evidence_id': evidence_id, 'url': url, 'method': method,
-                              'fetch_status': cached.get('status', 'REQUEST_ERROR')}
+                              'fetch_status': cached.get('status', 'REQUEST_ERROR'),
+                              'summarizer': self.engine}
             summary = _short(summary, max(1, 298 - len(evidence_id)))
             if summary:
                 values.append({'ticker': data['ticker'], 'field': field,
@@ -396,3 +403,27 @@ class LocalSummaryProvider:
             else:
                 failures[field] = 'NO_USABLE_TEXT'
         return _wrap(data['ticker'], values, failures, started, attempts, counts, details)
+
+
+class SumySummaryProvider(LocalSummaryProvider):
+    """Local extractive summarizer; no external API or credential is used."""
+    ledger_name = 'sumy'
+
+    def __init__(self, settings, output_directory):
+        super().__init__(settings, output_directory)
+        self.engine = 'sumy_lexrank'
+        self.sumy_available = True
+
+    def _summarize_text(self, text):
+        try:
+            from sumy.nlp.tokenizers import Tokenizer
+            from sumy.parsers.plaintext import PlaintextParser
+            from sumy.summarizers.lex_rank import LexRankSummarizer
+            parser = PlaintextParser.from_string(text, Tokenizer('english'))
+            sentences = list(LexRankSummarizer()(parser.document, 3))
+            return _short(' '.join(str(sentence) for sentence in sentences), 1200)
+        except (ImportError, LookupError, ValueError):
+            # Missing Sumy or tokenizer data is recorded in the receipt while the
+            # normal source snippet/headline fallback remains available.
+            self.sumy_available = False
+            return ''
