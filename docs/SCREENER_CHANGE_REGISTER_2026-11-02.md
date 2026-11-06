@@ -277,3 +277,35 @@ Reservations are local spending guards, not measured provider credits. Source ac
 Detailed results: outputs/field_tests/fieldlab-20261105T205616Z/REPORT.md and results.csv. Raw responses and quota headers are saved beside them.
 No field is marked resolved or completed by this automated record.
 <!-- /field-lab -->
+
+
+## OpenRouter, digest samples and follow-up reminders (November 6, 2026)
+
+### OpenRouter correction
+
+The user provided https://openrouter.ai/openrouter/free. The previous test did NOT test this router: it used the fixed model ID meta-llama/llama-3.3-70b-instruct:free, and the run had no OpenRouter credential, so it made zero calls. Update the isolated test config to use model ID openrouter/free. Keep it free-model-only. Current user supplied limits: 20 requests/minute, 50/day, rising to 1,000/day after at least $10 credit purchase. Failed requests count toward daily quota. The user has not yet purchased the credits, so assume the 50/day cap until they confirm. A negative balance blocks free model use. Official OpenRouter free model docs confirm these limits and model ID. This does not authorize a live rerun or paid model calls.
+
+### Latest run recap
+
+Run fieldlab-20261105T205616Z completed FINISHED_WITH_ERRORS; production screener unchanged. 40 ticker/week cases, 30 had evidence. Format valid: GitHub local 30/30, Gemini 17/30, Groq 15/30. Gemini and Groq had 7 invalid references each; this is a format failure, not proof of factual error. NVIDIA had 24 unknown outcomes and zero format-valid; do not promote it. Cerebras had 30 HTTP_401 failures. Mistral stopped after one HTTP_429 response. Summarize.Free and OpenRouter each had 30 MISSING_CREDENTIAL and zero requests. Factual support remains pending. Report: outputs/field_tests/fieldlab-20261105T205616Z/REPORT.md.
+
+### Reminder list
+
+Use this as the standing follow-up/to-do list. Mark items complete only when the work is actually completed, and date each completion.
+
+- [ ] Verify news URLs, publishers, ticker match, publication dates/time zones, duplicates, and Finviz title matches.
+- [ ] Verify digest claims against source articles, including citation-invalid outputs; separate format errors from factual errors.
+- [ ] Produce five readable sample digests each for GitHub local, Gemini and Groq; add Summarize.Free and OpenRouter after credentials work.
+- [ ] Retest Summarize.Free and the correct OpenRouter free router after user confirms credentials; cap OpenRouter at 50/day unless $10 credits are confirmed.
+- [ ] Repair digest quality and citations; implement article caching and carry 1-week summaries forward into 2, 3 and 4-week digests in the actual screener.
+- [ ] Review daily, weekly and monthly market reports for source quality, coverage and citations.
+- [ ] Add structured dilution and ATM data: shelf capacity, announced/priced/completed offerings, actual issuance, share-count changes, SEC source and dates.
+- [ ] Track provider account allowance, observed rate headers, local cap and actual use separately; avoid paid API use.
+- [ ] Add row-level source attribution for financial fields.
+- [ ] Continue unresolved field fixes in batches of five; keep 50-Day High accepted for now.
+- [ ] Extend isolated test adapters to other fields and sources; queue proven fixes for the next actual screener update.
+- [ ] Keep schedules off. After a run starts, provide its link then stop monitoring unless the user asks.
+
+### Quick digest review status
+
+A first review of saved results found that Groq's seven FORMAT_INVALID_REFERENCES were citation-ID/format problems; available saved snippets generally support the claims, but publisher pages were not independently checked. Gemini's seven invalid cases appear to have citation-ID mismatches; only AYI $675M acquisition was confirmed against Acuity's official investor release so far. Do not describe the full requested 10+10+14 factual review as complete until individual cases have been reviewed. GitHub local format-valid is extractive and can include webpage boilerplate, so its 30 format passes are not an accuracy score.
