@@ -65,7 +65,7 @@ def validate_request(root: Path, relative: str) -> dict:
                 raise ValueError(f"Invalid local spending cap: {name}.{key}")
         if type(settings.get("min_interval_seconds")) not in (int, float) or settings["min_interval_seconds"] < floors[name]:
             raise ValueError(f"Provider pacing is below the local floor: {name}")
-        if name == "openrouter" and not str(settings.get("model", "")).endswith(":free"):
+        if name == "openrouter" and str(settings.get("model", "")) != "openrouter/free" and not str(settings.get("model", "")).endswith(":free"):
             raise ValueError("OpenRouter comparison requires a free model")
     return config
 
