@@ -309,3 +309,37 @@ Use this as the standing follow-up/to-do list. Mark items complete only when the
 ### Quick digest review status
 
 A first review of saved results found that Groq's seven FORMAT_INVALID_REFERENCES were citation-ID/format problems; available saved snippets generally support the claims, but publisher pages were not independently checked. Gemini's seven invalid cases appear to have citation-ID mismatches; only AYI $675M acquisition was confirmed against Acuity's official investor release so far. Do not describe the full requested 10+10+14 factual review as complete until individual cases have been reviewed. GitHub local format-valid is extractive and can include webpage boilerplate, so its 30 format passes are not an accuracy score.
+
+
+### Digest retention and provider comparison policy (November 6, 2026)
+
+- Preserve every generated daily digest, including outputs marked format-invalid or otherwise not passing checks. Do not delete or suppress a digest because of a citation/format issue unless Mike explicitly asks or the output creates a demonstrated problem. Keep the warning/status alongside the text so questionable output remains reviewable.
+- Compare providers on the same ticker and same week whenever examples are requested. Prefer showing multiple aligned samples from each API and GitHub local extraction.
+- Factual verification against saved result files and saved receipts makes no provider API calls and uses no provider credits. Fetching live publisher pages may use ordinary web access; it does not call the screener's model APIs unless the verifier explicitly invokes one.
+
+Matched samples from run fieldlab-20261105T205616Z:
+
+**ABG, Digest 1w**
+- Groq: Barclays lowered its price target for ABG to $220, maintaining an equal-weight rating. [ABG-1]
+- Gemini: Asbury Automotive Group was named to U.S. News & World Report's 2026-2027 Best Companies to Work For list; Barclays maintained Equal-Weight and lowered the target to $220. [Gemini used invalid IDs E1-E3]
+- GitHub local: Barclays Maintains Equal-Weight on Asbury Automotive Group, Lowers Price Target to $220 [ABG-1]
+
+**ABG, Digest 2w**
+- Groq: ABG sold its Kia of Owings Mills dealership and real estate to Stivers Automotive Group. [ABG-2w-1]
+- Gemini: Asbury completed the sale of its Kia dealership and associated real estate to Stivers. [Gemini used invalid ID E2w-1]
+- GitHub local: Asbury Automotive Group completed the sale of its Kia dealership and associated real estate to Stivers Automotive Group. [ABG-2w-1]
+
+**ABG, Digest 3w**
+- Groq: ABG opened a redeveloped Herb Chambers Toyota dealership in Medford, with 200,000 square feet, 37 service bays and 570-vehicle parking. [ABG-3w-1]
+- Gemini: Asbury opened the Medford facility, a 200,000-square-foot site with 37 service bays. [Gemini used invalid ID E3w-1]
+- GitHub local: Describes the former five-acre site, expanded showroom, 570-plus parking spaces and 37 service bays. [ABG-3w-1]
+
+**AYI, Digest 1w**
+- Groq: Acuity agreed to acquire Parameter Technologies for $675 million, adding monitoring solutions to Intelligent Spaces. [AYI-1][AYI-3]
+- Gemini: Acuity agreed to acquire Parameter for $675 million; integration into Distech Controls/Intelligent Spaces. [AYI-1][AYI-3]
+- GitHub local: Acuity agreed to acquire Parameter Technologies, a data-center and critical-infrastructure monitoring provider, for $675 million. [AYI-1]
+
+**AYI, Digest 2w**
+- Groq: Morgan Stanley kept an Overweight rating and lowered Acuity's target to $380. [AYI-2w-1]
+- Gemini: Same rating and target. [AYI-2w-1]
+- GitHub local: Morgan Stanley Maintains Overweight on Acuity, Lowers Price Target to $380 [AYI-2w-1]
