@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "enabled": true,
+  "test_id": "fieldlab-20261106T164750Z",
+  "authorization": "compare_saved_data",
+  "input_file": "config/field_lab/inputs/finviz_20261030_ten.json",
+  "input_sha256": "da6bded7e4e41ffc3093f55ba4cb93adcb6f9573afb902d03a1e0bce8941876c",
+  "cutoff": "2026-10-30T23:59:59-04:00",
+  "tickers": [
+    "ABG",
+    "AYI",
+    "BV",
+    "HLI",
+    "ITRI",
+    "JAKK",
+    "LCII",
+    "PSBD",
+    "SITC",
+    "TUSK"
+  ],
+  "fields": [
+    "Digest 1w",
+    "Digest 2w",
+    "Digest 3w",
+    "Digest 4w"
+  ],
+  "providers": [
+    "openrouter",
+    "summarize",
+    "sumy"
+  ],
+  "provider_settings": {
+    "openrouter": {
+      "max_requests": 12,
+      "max_attempts_per_call": 2,
+      "max_input_chars": 14000,
+      "max_output_tokens": 1024,
+      "max_total_tokens": 70000,
+      "timeout_seconds": 55,
+      "provider_deadline_seconds": 1800,
+      "model": "openrouter/free",
+      "key_env": "OPENROUTER_API_KEY",
+      "min_interval_seconds": 4,
+      "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+    },
+    "summarize": {
+      "max_requests": 30,
+      "max_attempts_per_call": 1,
+      "max_input_chars": 14000,
+      "max_output_tokens": 1024,
+      "max_total_tokens": 50000,
+      "timeout_seconds": 45,
+      "provider_deadline_seconds": 1800,
+      "model": "summarize-free",
+      "key_env": "SUMMARIZE_API_KEY",
+      "min_interval_seconds": 2,
+      "endpoint": "https://summarize.free/api/v1/summarize/"
+    },
+    "sumy": {
+      "max_requests": 30,
+      "max_attempts_per_call": 1,
+      "max_input_chars": 14000,
+      "max_output_tokens": 1024,
+      "max_total_tokens": 50000,
+      "timeout_seconds": 15,
+      "provider_deadline_seconds": 1800,
+      "model": "sumy-lexrank",
+      "key_env": "",
+      "min_interval_seconds": 1
+    }
+  },
+  "output_directory": "outputs/field_tests/fieldlab-20261106T164750Z",
+  "source_run_id": "41422503234",
+  "source_directory": "outputs/research/2026-10-30/41422503234",
+  "max_tickers": 10
+}
