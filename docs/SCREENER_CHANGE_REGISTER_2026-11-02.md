@@ -343,3 +343,25 @@ Matched samples from run fieldlab-20261105T205616Z:
 - Groq: Morgan Stanley kept an Overweight rating and lowered Acuity's target to $380. [AYI-2w-1]
 - Gemini: Same rating and target. [AYI-2w-1]
 - GitHub local: Morgan Stanley Maintains Overweight on Acuity, Lowers Price Target to $380 [AYI-2w-1]
+
+<!-- field-lab:fieldlab-20261106T164750Z -->
+## Isolated digest comparison fieldlab-20261106T164750Z
+
+Recorded UTC: 2026-11-06T16:52:12.105921+00:00
+Run: https://github.com/carsourcekc-art/AI-Screener-/actions/runs/42255699601
+Status: FINISHED_WITH_ERRORS
+Stage: Isolated test. Production integration and factual quality review are pending.
+Tickers: ABG, AYI, BV, HLI, ITRI, JAKK, LCII, PSBD, SITC, TUSK
+Fields: Digest 1w, Digest 2w, Digest 3w, Digest 4w
+Saved source run: 41422503234; input SHA256: da6bded7e4e41ffc3093f55ba4cb93adcb6f9573afb902d03a1e0bce8941876c
+
+| Provider | Case outcomes | Format valid | HTTP attempts | Reserved token upper bound |
+| --- | --- | --- | --- | --- |
+| openrouter | {"EMPTY_RESPONSE": 19, "FORMAT_VALID": 10, "MODEL_OMITTED_FIELD": 1, "NO_SOURCE_EVIDENCE": 10} | 10 | 10 | 49180 |
+| summarize | {"FORMAT_VALID": 18, "HTTP_422": 12, "NO_SOURCE_EVIDENCE": 10} | 18 | 30 | 0 |
+| sumy | {"FORMAT_VALID": 30, "NO_SOURCE_EVIDENCE": 10} | 30 | 30 | 0 |
+
+Reservations are local spending guards, not measured provider credits. Source account allowance remains separately documented.
+Detailed results: outputs/field_tests/fieldlab-20261106T164750Z/REPORT.md and results.csv. Raw responses and quota headers are saved beside them.
+No field is marked resolved or completed by this automated record.
+<!-- /field-lab -->

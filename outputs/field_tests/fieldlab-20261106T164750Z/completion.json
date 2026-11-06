@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "test_id": "fieldlab-20261106T164750Z",
+  "status": "FINISHED_WITH_ERRORS",
+  "completed": true,
+  "work_complete": true,
+  "updated_at": "2026-11-06T16:52:12Z",
+  "source_metadata_verification": "PENDING_PUBLISHER_RECHECK",
+  "factual_support_review": "PENDING",
+  "providers": {
+    "openrouter": {
+      "status": "FINISHED_WITH_ERRORS",
+      "completed": true,
+      "work_complete": true,
+      "terminal_case_count": 40,
+      "case_count": 40,
+      "call_count": 10,
+      "http_attempt_count": 10,
+      "actual_usage_tokens": 19436,
+      "reserved_token_upper_bound": 49180,
+      "blocked_status": null,
+      "cooldown_until_epoch": 0.0,
+      "provider_ledger_status": "AVAILABLE",
+      "delivered_case_count": 11,
+      "failed_case_count": 19,
+      "accepted_case_count": 10,
+      "format_valid_count": 10,
+      "format_invalid_count": 0,
+      "factual_support_review": "PENDING",
+      "status_counts": {
+        "EMPTY_RESPONSE": 19,
+        "FORMAT_VALID": 10,
+        "MODEL_OMITTED_FIELD": 1,
+        "NO_SOURCE_EVIDENCE": 10
+      }
+    },
+    "summarize": {
+      "status": "FINISHED_WITH_ERRORS",
+      "completed": true,
+      "work_complete": true,
+      "terminal_case_count": 40,
+      "case_count": 40,
+      "call_count": 10,
+      "http_attempt_count": 30,
+      "actual_usage_tokens": 0,
+      "reserved_token_upper_bound": 0,
+      "blocked_status": null,
+      "cooldown_until_epoch": null,
+      "provider_ledger_status": "AVAILABLE",
+      "delivered_case_count": 30,
+      "failed_case_count": 12,
+      "accepted_case_count": 18,
+      "format_valid_count": 18,
+      "format_invalid_count": 0,
+      "factual_support_review": "PENDING",
+      "status_counts": {
+        "HTTP_422": 12,
+        "FORMAT_VALID": 18,
+        "NO_SOURCE_EVIDENCE": 10
+      }
+    },
+    "sumy": {
+      "status": "COMPLETE",
+      "completed": true,
+      "work_complete": true,
+      "terminal_case_count": 40,
+      "case_count": 40,
+      "call_count": 10,
+      "http_attempt_count": 30,
+      "actual_usage_tokens": 0,
+      "reserved_token_upper_bound": 0,
+      "blocked_status": null,
+      "cooldown_until_epoch": null,
+      "provider_ledger_status": "AVAILABLE",
+      "delivered_case_count": 30,
+      "failed_case_count": 0,
+      "accepted_case_count": 30,
+      "format_valid_count": 30,
+      "format_invalid_count": 0,
+      "factual_support_review": "PENDING",
+      "status_counts": {
+        "FORMAT_VALID": 30,
+        "NO_SOURCE_EVIDENCE": 10
+      }
+    }
+  },
+  "github_run_id": "42255699601",
+  "github_server_url": "https://github.com",
+  "github_repository": "carsourcekc-art/AI-Screener-",
+  "github_run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/42255699601"
+}
