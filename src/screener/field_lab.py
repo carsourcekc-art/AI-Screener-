@@ -26,7 +26,7 @@ from zoneinfo import ZoneInfo
 NEW_YORK = ZoneInfo("America/New_York")
 MAX_TICKERS = 10
 MAX_DIGEST_CHARS = 300
-SUPPORTED_PROVIDERS = {"nvidia", "groq", "gemini", "cerebras", "mistral", "summarize", "openrouter", "github"}
+SUPPORTED_PROVIDERS = {"nvidia", "groq", "gemini", "cerebras", "mistral", "summarize", "openrouter", "github", "sumy"}
 KEY_ENV_BY_PROVIDER = {
     "nvidia": "NVIDIA_API_KEY",
     "groq": "GROQ_API_KEY",
@@ -36,6 +36,7 @@ KEY_ENV_BY_PROVIDER = {
     "summarize": "SUMMARIZE_API_KEY",
     "openrouter": "OPENROUTER_API_KEY",
     "github": "",
+    "sumy": "",
 }
 _TICKER_RE = re.compile(r"^[A-Z0-9][A-Z0-9.\-]{0,14}$")
 _TEST_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
@@ -217,7 +218,7 @@ def _validate_provider_settings(config: dict[str, Any]) -> None:
         model = settings.get("model")
         if not isinstance(model, str) or not _MODEL_RE.fullmatch(model) or ".." in model:
             raise FieldLabError(f"provider_settings.{name}.model is invalid")
-        if name == "openrouter" and not model.endswith(":free"):
+        if name == "openrouter" and model != "openrouter/free" and not model.endswith(":free"):
             raise FieldLabError("OpenRouter comparison only permits free model variants")
         endpoint = settings.get("endpoint")
         if endpoint is not None:
@@ -1021,9 +1022,10 @@ def _make_manifest(config: dict[str, Any], input_hash: str, source_hash: str | N
 
 
 def _default_provider_factory(name: str, settings: dict[str, Any], output_directory: Path):
-    if name in {"summarize", "github"}:
-        from .field_lab_summary import LocalSummaryProvider, SummarizeFreeProvider
-        return (LocalSummaryProvider if name == "github" else SummarizeFreeProvider)(settings, output_directory)
+    if name in {"summarize", "github", "sumy"}:
+        from .field_lab_summary import LocalSummaryProvider, SummarizeFreeProvider, SumySummaryProvider
+        return {"github": LocalSummaryProvider, "summarize": SummarizeFreeProvider,
+                "sumy": SumySummaryProvider}[name](settings, output_directory)
     from .field_lab_providers import Provider
 
     return Provider(name, settings, output_directory)
@@ -1146,7 +1148,7 @@ def run(
     for provider in config["providers"]:
         provider_settings = config["provider_settings"][provider]
         expected_key = KEY_ENV_BY_PROVIDER[provider]
-        provider_key_available = provider == "github" or bool(os.environ.get(expected_key))
+        provider_key_available = provider in {"github", "sumy"} or bool(os.environ.get(expected_key))
         if source_missing:
             skip_status = "SOURCE_DIRECTORY_MISSING"
         elif not provider_key_available:
@@ -1294,7 +1296,7 @@ def run(
                 response_text, ticker, request_fields,
                 {field: cases[(ticker, field)]["evidence"] for field in request_fields},
             )
-            if provider in {"github", "summarize"}:
+            if provider in {"github", "summarize", "sumy"}:
                 try:
                     failures = json.loads(response_text).get("field_failures", {})
                 except (ValueError, TypeError, AttributeError):
