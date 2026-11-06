@@ -365,3 +365,16 @@ Reservations are local spending guards, not measured provider credits. Source ac
 Detailed results: outputs/field_tests/fieldlab-20261106T164750Z/REPORT.md and results.csv. Raw responses and quota headers are saved beside them.
 No field is marked resolved or completed by this automated record.
 <!-- /field-lab -->
+
+
+## Digest review correction, November 6, 2026
+
+The Sumy run produced 30 format-valid results but its saved ledger shows zero successful article fetches. Outputs fell back to saved snippets or headlines, so Sumy was not demonstrated on article text. The earlier GitHub local run fetched 3 of 30 pages successfully and used fallback for 27. Formatting passes do not establish accuracy. Gemini/Groq/OpenRouter received saved titles and snippets, not full articles.
+
+Article spot checks: Acuity's Oct 26 Parameter release confirms $675m acquisition and adds expected closing, financing and forecast details missing from digests; HLI's SEC release confirms $692m revenue and $1.85 adjusted EPS; the Oct 15 LCII article adds revenue and margin details missing from digests. These spot checks do not establish overall accuracy. Article links: https://www.globenewswire.com/news-release/2026/10/26/3388087/28689/en/acuity-announces-agreement-to-acquire-parameter-technologies.html ; https://www.sec.gov/Archives/edgar/data/1302215/000130221526000071/a2q27-ex991.htm ; https://finance.yahoo.com/markets/stocks/articles/investors-got-wrong-lci-industries-071234191.html .
+
+Both test and production news digest have 300 character limits. Consider 400–600 where warranted, retaining titles and digest output with warnings, caching by article, reusing results across weekly windows and labeling headline-only fallback. Local adapters choose first article per period; improve article retrieval and priority. No production change completed.
+
+Candidate ordering for evaluation: Groq and Gemini first; Summarize.Free as URL backup; OpenRouter after investigating 7 of 10 calls exhausting output limit without visible text; local snippet or headline as labeled fallback. Sumy article-quality test remains outstanding. NVIDIA remains a future candidate; Cerebras returned 401 and Mistral 429. Groq, Gemini and OpenRouter median response times in these small runs were 0.47, 0.989 and 10.983 seconds; Groq and Gemini were deliberately paced 65 and 15 seconds between calls. Track caps separately from provider account allowances.
+
+For other missing fields, prioritize structured TradingView/Yahoo/Alpaca or SEC data; use bounded AI extraction from retrieved source text as a backup and record field, units, date and URL. Without a search/fetch tool a model cannot retrieve a website on its own. User policy: preserve all generated digest text even if format checks fail. No new test run.
