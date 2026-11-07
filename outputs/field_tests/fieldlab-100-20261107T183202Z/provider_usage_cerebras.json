@@ -1,0 +1,72 @@
+{
+  "actual_usage_tokens": 0,
+  "attempt_receipts": [
+    {
+      "attempt": 1,
+      "attempt_id": "5f229da1853a45d781c452adcb755521",
+      "error": "{\"message\": \"Wrong API Key\", \"type\": \"invalid_request_error\", \"param\": \"api_key\", \"code\": \"wrong_api_key\"}",
+      "finish_reason": "",
+      "http_status": 401,
+      "label": "fieldlab-100-20261107T183202Z-cerebras:cerebras:FIVN:20261107T183230Z-ef862bf027e0-2d6f37b6",
+      "rate_limits": {},
+      "reserved_tokens": 5959,
+      "seconds": 0.242,
+      "started_epoch": 1794076351.0222285,
+      "started_utc": "2026-11-07T18:32:31.022228Z",
+      "status": "HTTP_401",
+      "usage": {}
+    }
+  ],
+  "blocked_at_utc": "2026-11-07T18:32:31.264306Z",
+  "blocked_status": "HTTP_401",
+  "calls": {
+    "c7891a03222084332d8d70b406ba3f354c00c6e8174e5a9466eeddb9666f9da0": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-cerebras:cerebras:FIVN:20261107T183230Z-ef862bf027e0-2d6f37b6",
+      "last_attempt_epoch": 1794076351.0222285,
+      "last_result": {
+        "error": "{\"message\": \"Wrong API Key\", \"type\": \"invalid_request_error\", \"param\": \"api_key\", \"code\": \"wrong_api_key\"}",
+        "finish_reason": "",
+        "http_status": 401,
+        "rate_limits": {},
+        "status": "HTTP_401",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "HTTP_401",
+      "prompt_sha256": "ef862bf027e0f8d92583605a4f45283fe60290febb0ad70bebaede62ea5b43e1",
+      "response": {
+        "error": "{\"message\": \"Wrong API Key\", \"type\": \"invalid_request_error\", \"param\": \"api_key\", \"code\": \"wrong_api_key\"}",
+        "finish_reason": "",
+        "http_status": 401,
+        "rate_limits": {},
+        "status": "HTTP_401",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    }
+  },
+  "cooldown_kind": null,
+  "cooldown_until_epoch": 0.0,
+  "created_utc": "2026-11-07T18:32:31.032554Z",
+  "deadline_epoch": 1794078151.0325537,
+  "effective_local_caps": {
+    "max_attempts_per_call": 1,
+    "max_input_chars": 14000,
+    "max_output_tokens": 1024,
+    "max_requests": 10,
+    "max_total_tokens": 70000,
+    "min_interval_seconds": 4.0,
+    "provider_deadline_seconds": 1800.0,
+    "timeout_seconds": 55.0
+  },
+  "last_request_started_epoch": 1794076351.0222285,
+  "next_allowed_epoch": 1794076355.0222285,
+  "provider": "cerebras",
+  "request_attempts": 1,
+  "reserved_token_upper_bound": 5959,
+  "run_started_epoch": 1794076351.0325537,
+  "updated_utc": "2026-11-07T18:32:36.710333Z",
+  "version": 1
+}

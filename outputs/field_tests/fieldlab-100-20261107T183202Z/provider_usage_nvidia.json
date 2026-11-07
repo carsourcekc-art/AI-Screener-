@@ -1,0 +1,488 @@
+{
+  "actual_usage_tokens": 4976,
+  "attempt_receipts": [
+    {
+      "attempt": 1,
+      "attempt_id": "11989ac8481542c3b35582b28d5219cd",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:FIVN:20261107T183230Z-ef862bf027e0-05cf144d",
+      "rate_limits": {},
+      "reserved_tokens": 6983,
+      "seconds": 32.483,
+      "started_epoch": 1794076351.024492,
+      "started_utc": "2026-11-07T18:32:31.024492Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 332,
+        "prompt_tokens": 1428,
+        "total_tokens": 1760
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "e0943bf90a524356998b8b63ce46da4a",
+      "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+      "finish_reason": "",
+      "http_status": null,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:TUSK:20261107T183303Z-7e88859d3b08-daa30ee9",
+      "rate_limits": {},
+      "reserved_tokens": 4558,
+      "seconds": 120.094,
+      "started_epoch": 1794076383.5306318,
+      "started_utc": "2026-11-07T18:33:03.530632Z",
+      "status": "REQUEST_OUTCOME_UNKNOWN",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "ff60437d3f884a90a42d9197851669fd",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:BCAL:20261107T183503Z-6af18c62e9bf-d2ba715e",
+      "rate_limits": {},
+      "reserved_tokens": 3706,
+      "seconds": 48.557,
+      "started_epoch": 1794076503.6482878,
+      "started_utc": "2026-11-07T18:35:03.648288Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 112,
+        "prompt_tokens": 436,
+        "total_tokens": 548
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "65a95c1487db4151b93e4e30530725ea",
+      "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+      "finish_reason": "",
+      "http_status": null,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:LLYVK:20261107T183552Z-faaa7367ff00-e0bcfe9c",
+      "rate_limits": {},
+      "reserved_tokens": 3440,
+      "seconds": 120.052,
+      "started_epoch": 1794076552.251591,
+      "started_utc": "2026-11-07T18:35:52.251591Z",
+      "status": "REQUEST_OUTCOME_UNKNOWN",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "7cc0829e253542a0a49248c88615a4a5",
+      "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+      "finish_reason": "",
+      "http_status": null,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:ECVT:20261107T183752Z-0cba51f3d9a5-e573e937",
+      "rate_limits": {},
+      "reserved_tokens": 5059,
+      "seconds": 120.16,
+      "started_epoch": 1794076672.3271239,
+      "started_utc": "2026-11-07T18:37:52.327124Z",
+      "status": "REQUEST_OUTCOME_UNKNOWN",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "4e06ba3782674e59a4c6fdd6a26003d0",
+      "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+      "finish_reason": "",
+      "http_status": null,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:PHAT:20261107T183952Z-67ee1ecd25f1-626c6e85",
+      "rate_limits": {},
+      "reserved_tokens": 5842,
+      "seconds": 120.17,
+      "started_epoch": 1794076792.5115488,
+      "started_utc": "2026-11-07T18:39:52.511549Z",
+      "status": "REQUEST_OUTCOME_UNKNOWN",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "e0a2c24237034b2abbf5fac16f0cba07",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:PSBD:20261107T184152Z-7a4cea45d457-e36cd773",
+      "rate_limits": {},
+      "reserved_tokens": 5623,
+      "seconds": 29.815,
+      "started_epoch": 1794076912.7051349,
+      "started_utc": "2026-11-07T18:41:52.705135Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 186,
+        "prompt_tokens": 962,
+        "total_tokens": 1148
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "dd5229501b0648a09d881320ad85b44d",
+      "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+      "finish_reason": "",
+      "http_status": null,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:FCEL:20261107T184222Z-84aa9cf706b3-dade6c8b",
+      "rate_limits": {},
+      "reserved_tokens": 6281,
+      "seconds": 120.098,
+      "started_epoch": 1794076942.5428574,
+      "started_utc": "2026-11-07T18:42:22.542857Z",
+      "status": "REQUEST_OUTCOME_UNKNOWN",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "a53921954b7c4196919f2344a6e4c7cc",
+      "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+      "finish_reason": "",
+      "http_status": null,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:BDC:20261107T184422Z-514f8bd41cf0-7b6ba6b1",
+      "rate_limits": {},
+      "reserved_tokens": 5907,
+      "seconds": 120.169,
+      "started_epoch": 1794077062.664261,
+      "started_utc": "2026-11-07T18:44:22.664261Z",
+      "status": "REQUEST_OUTCOME_UNKNOWN",
+      "usage": {}
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "ec97fb958eb540ca8629f2c0d0c0d846",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:DOCS:20261107T184622Z-3c7786081700-ba35b1f1",
+      "rate_limits": {},
+      "reserved_tokens": 6344,
+      "seconds": 33.249,
+      "started_epoch": 1794077182.8569067,
+      "started_utc": "2026-11-07T18:46:22.856907Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 286,
+        "prompt_tokens": 1234,
+        "total_tokens": 1520
+      }
+    }
+  ],
+  "blocked_status": null,
+  "calls": {
+    "04d2afdbf38d5ffe5c30a103b18ae659cc0ca0d374f8cb66576e553116a15b04": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:BCAL:20261107T183503Z-6af18c62e9bf-d2ba715e",
+      "last_attempt_epoch": 1794076503.6482878,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {},
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"BCAL\",\"field\":\"Digest 1w\",\"digest\":\"California BanCorp reported net income of $14.0 million for its third quarter of 2026, as disclosed in its earnings release.\"}]}",
+        "usage": {
+          "completion_tokens": 112,
+          "prompt_tokens": 436,
+          "total_tokens": 548
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "6af18c62e9bf64492d625ff1f5d24e241342972422f13c90eaf066e3ade72e8e",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {},
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"BCAL\",\"field\":\"Digest 1w\",\"digest\":\"California BanCorp reported net income of $14.0 million for its third quarter of 2026, as disclosed in its earnings release.\"}]}",
+        "usage": {
+          "completion_tokens": 112,
+          "prompt_tokens": 436,
+          "total_tokens": 548
+        }
+      },
+      "state": "finished"
+    },
+    "422e65b31a8e22f8807a903fabc5e9b9129d2e53dbe27de5faf03f5cba271ce0": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:TUSK:20261107T183303Z-7e88859d3b08-daa30ee9",
+      "last_attempt_epoch": 1794076383.5306318,
+      "last_result": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "REQUEST_OUTCOME_UNKNOWN",
+      "prompt_sha256": "7e88859d3b08089eaa84aa6da4c82bbfc61b88d495b5827dc345c720fafffedf",
+      "response": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "427f814ab636ea439f46827a57ea817fd016283c4e8d6a2dad604692084bf0e5": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:DOCS:20261107T184622Z-3c7786081700-ba35b1f1",
+      "last_attempt_epoch": 1794077182.8569067,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {},
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"DOCS\",\"field\":\"Digest 1w\",\"digest\":\"Doximity closed the most recent trading day at $33.63, a 1.81% increase from the previous session. The company also launched DoseCheck, a free safety layer that instantly verifies AI‑generated medication dosing claims against a structured drug database to reduce treatment errors and improve patient safety.\"},{\"ticker\":\"DOCS\",\"field\":\"Digest 2w\",\"digest\":\"Analysts updated Doximity’s fair‑value estimate to $30.94, up from $29.67, reflecting a split view on the company’s AI‑driven growth, profitability, valuation, and widening spread in Street price targets.\"},{\"ticker\":\"DOCS\",\"field\":\"Digest 3w\",\"digest\":\"Doximity announced it will report fiscal second‑quarter 2027 results, covering the quarter ended September 30, 2026, after market close on November 5, 2026, with a conference call and webcast at 2:00 p.m. PT.\"},{\"ticker\":\"DOCS\",\"field\":\"Digest 4w\",\"digest\":\"Doximity shares jumped in the afternoon session after an industry report showed infrastructure service spending more than doubled in the third quarter, driven by accelerating artificial intelligence adoption.\"}]}",
+        "usage": {
+          "completion_tokens": 286,
+          "prompt_tokens": 1234,
+          "total_tokens": 1520
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "3c778608170009379f148a96e75376e78f1028a35b3414782552388563381e77",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {},
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"DOCS\",\"field\":\"Digest 1w\",\"digest\":\"Doximity closed the most recent trading day at $33.63, a 1.81% increase from the previous session. The company also launched DoseCheck, a free safety layer that instantly verifies AI‑generated medication dosing claims against a structured drug database to reduce treatment errors and improve patient safety.\"},{\"ticker\":\"DOCS\",\"field\":\"Digest 2w\",\"digest\":\"Analysts updated Doximity’s fair‑value estimate to $30.94, up from $29.67, reflecting a split view on the company’s AI‑driven growth, profitability, valuation, and widening spread in Street price targets.\"},{\"ticker\":\"DOCS\",\"field\":\"Digest 3w\",\"digest\":\"Doximity announced it will report fiscal second‑quarter 2027 results, covering the quarter ended September 30, 2026, after market close on November 5, 2026, with a conference call and webcast at 2:00 p.m. PT.\"},{\"ticker\":\"DOCS\",\"field\":\"Digest 4w\",\"digest\":\"Doximity shares jumped in the afternoon session after an industry report showed infrastructure service spending more than doubled in the third quarter, driven by accelerating artificial intelligence adoption.\"}]}",
+        "usage": {
+          "completion_tokens": 286,
+          "prompt_tokens": 1234,
+          "total_tokens": 1520
+        }
+      },
+      "state": "finished"
+    },
+    "568b6fc1000df124cd53ff60efc477be43090f5ee70b9adb01a98a75b0632ac1": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:FIVN:20261107T183230Z-ef862bf027e0-05cf144d",
+      "last_attempt_epoch": 1794076351.024492,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {},
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"FIVN\",\"field\":\"Digest 1w\",\"digest\":\"Polen Capital Management’s Q2 2026 investor letter noted a -14.1% return for its Polen 5Perspectives Small Growth Composite Portfolio in Q3 2026, lagging the Russell 2000 Growth Index’s -9.4%. Wells Fargo kept an equal‑weight rating on Five9 and raised its price target to $36. Five9 announced it will report Q3 2026 results on November 5, 2026. [FIVN-1][FIVN-2][FIVN-3]\"},{\"ticker\":\"FIVN\",\"field\":\"Digest 2w\",\"digest\":\"Five9 was named a Leader in the 2026 Gartner Magic Quadrant for Contact Center as a Service for the ninth time, recognized for its Completeness of Vision and Ability to Execute. [FIVN-2w-1]\"},{\"ticker\":\"FIVN\",\"field\":\"Digest 3w\",\"digest\":\"Fortune magazine and Great Place To Work® selected Five9 for the 2026 Fortune Best Workplaces in Technology list, marking the company’s fourth appearance on the list. [FIVN-3w-1]\"},{\"ticker\":\"FIVN\",\"field\":\"Digest 4w\",\"digest\":\"NovelVox achieved Five9 Select ISV Partner status, expanding its reseller relationship to offer Agent Accelerator solutions for banking, credit unions, and healthcare. [FIVN-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 332,
+          "prompt_tokens": 1428,
+          "total_tokens": 1760
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "ef862bf027e0f8d92583605a4f45283fe60290febb0ad70bebaede62ea5b43e1",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {},
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"FIVN\",\"field\":\"Digest 1w\",\"digest\":\"Polen Capital Management’s Q2 2026 investor letter noted a -14.1% return for its Polen 5Perspectives Small Growth Composite Portfolio in Q3 2026, lagging the Russell 2000 Growth Index’s -9.4%. Wells Fargo kept an equal‑weight rating on Five9 and raised its price target to $36. Five9 announced it will report Q3 2026 results on November 5, 2026. [FIVN-1][FIVN-2][FIVN-3]\"},{\"ticker\":\"FIVN\",\"field\":\"Digest 2w\",\"digest\":\"Five9 was named a Leader in the 2026 Gartner Magic Quadrant for Contact Center as a Service for the ninth time, recognized for its Completeness of Vision and Ability to Execute. [FIVN-2w-1]\"},{\"ticker\":\"FIVN\",\"field\":\"Digest 3w\",\"digest\":\"Fortune magazine and Great Place To Work® selected Five9 for the 2026 Fortune Best Workplaces in Technology list, marking the company’s fourth appearance on the list. [FIVN-3w-1]\"},{\"ticker\":\"FIVN\",\"field\":\"Digest 4w\",\"digest\":\"NovelVox achieved Five9 Select ISV Partner status, expanding its reseller relationship to offer Agent Accelerator solutions for banking, credit unions, and healthcare. [FIVN-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 332,
+          "prompt_tokens": 1428,
+          "total_tokens": 1760
+        }
+      },
+      "state": "finished"
+    },
+    "5a8f692ca2d1ba4c00109212519065c9648f0989605e213a3eafb7ca7780bb80": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:LLYVK:20261107T183552Z-faaa7367ff00-e0bcfe9c",
+      "last_attempt_epoch": 1794076552.251591,
+      "last_result": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "REQUEST_OUTCOME_UNKNOWN",
+      "prompt_sha256": "faaa7367ff000c1d13c6c70bb37e4813179bb9528a89a6e98e0de894de722d52",
+      "response": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "80a70fabc5c20ca7312e49002eaf6b8e827dae84002c1ef1b0e5b7d9af586897": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:FCEL:20261107T184222Z-84aa9cf706b3-dade6c8b",
+      "last_attempt_epoch": 1794076942.5428574,
+      "last_result": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "REQUEST_OUTCOME_UNKNOWN",
+      "prompt_sha256": "84aa9cf706b3f5cd39cdb6500cc57c892ec2738dc89b687b4c63555352a3f55d",
+      "response": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "888e49f8174a6eb7990ee9fc1b2a6b990308c53843ab91d85150218b115127da": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:BDC:20261107T184422Z-514f8bd41cf0-7b6ba6b1",
+      "last_attempt_epoch": 1794077062.664261,
+      "last_result": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "REQUEST_OUTCOME_UNKNOWN",
+      "prompt_sha256": "514f8bd41cf04cdcde9f86f795a967a70c4afe189e26f699c6de1271e27a468d",
+      "response": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "c7f10454207d042cd779f45008fe1236d4f0dde0b0ec80c3639fc35985bf86d2": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:ECVT:20261107T183752Z-0cba51f3d9a5-e573e937",
+      "last_attempt_epoch": 1794076672.3271239,
+      "last_result": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "REQUEST_OUTCOME_UNKNOWN",
+      "prompt_sha256": "0cba51f3d9a5257133ab194b6cd81d2593f20e4d2b6618033a2040265142a2d4",
+      "response": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "d51ccba238e90913fe13d6481cef8b30bd336a5e5085aee08fe0a0002bcdaac6": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:PHAT:20261107T183952Z-67ee1ecd25f1-626c6e85",
+      "last_attempt_epoch": 1794076792.5115488,
+      "last_result": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "REQUEST_OUTCOME_UNKNOWN",
+      "prompt_sha256": "67ee1ecd25f146e264c169f976be7cdc29dbfba1b9eef1fabc1de56f5b18e295",
+      "response": {
+        "error": "HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=120.0)",
+        "finish_reason": "",
+        "http_status": null,
+        "rate_limits": {},
+        "status": "REQUEST_OUTCOME_UNKNOWN",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "f2eef1082808c6d302bdfaa742d5dc4789d4c7a2167319a89fc1465882974c83": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-nvidia:nvidia:PSBD:20261107T184152Z-7a4cea45d457-e36cd773",
+      "last_attempt_epoch": 1794076912.7051349,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {},
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"PSBD\",\"field\":\"Digest 1w\",\"digest\":\"Palmer Square Capital BDC (NYSE:PSBD) is expected to release its Q3 2026 earnings before the market opens on Wednesday, November 4th. Analysts project earnings of $0.38 per share and revenue of $26.69 million for the quarter. [PSBD-1][PSBD-2]\"},{\"ticker\":\"PSBD\",\"field\":\"Digest 3w\",\"digest\":\"On October 14, 2026, Palmer Square Capital BDC announced it would release its third‑quarter 2026 financial results before the market opens on November 4, 2026, and host a conference call at 1:00 pm ET to discuss the performance. [PSBD-3w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 186,
+          "prompt_tokens": 962,
+          "total_tokens": 1148
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "7a4cea45d45720bea5b2d4c08579d1eef259f66c3f6a737d5eaa8202e255a257",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {},
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"PSBD\",\"field\":\"Digest 1w\",\"digest\":\"Palmer Square Capital BDC (NYSE:PSBD) is expected to release its Q3 2026 earnings before the market opens on Wednesday, November 4th. Analysts project earnings of $0.38 per share and revenue of $26.69 million for the quarter. [PSBD-1][PSBD-2]\"},{\"ticker\":\"PSBD\",\"field\":\"Digest 3w\",\"digest\":\"On October 14, 2026, Palmer Square Capital BDC announced it would release its third‑quarter 2026 financial results before the market opens on November 4, 2026, and host a conference call at 1:00 pm ET to discuss the performance. [PSBD-3w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 186,
+          "prompt_tokens": 962,
+          "total_tokens": 1148
+        }
+      },
+      "state": "finished"
+    }
+  },
+  "cooldown_kind": null,
+  "cooldown_until_epoch": 0.0,
+  "created_utc": "2026-11-07T18:32:31.028068Z",
+  "deadline_epoch": 1794078151.0280676,
+  "effective_local_caps": {
+    "max_attempts_per_call": 1,
+    "max_input_chars": 14000,
+    "max_output_tokens": 2048,
+    "max_requests": 10,
+    "max_total_tokens": 70000,
+    "min_interval_seconds": 4.0,
+    "provider_deadline_seconds": 1800.0,
+    "timeout_seconds": 120.0
+  },
+  "last_request_started_epoch": 1794077182.8569067,
+  "next_allowed_epoch": 1794077186.8569067,
+  "provider": "nvidia",
+  "request_attempts": 10,
+  "reserved_token_upper_bound": 53743,
+  "run_started_epoch": 1794076351.0280676,
+  "updated_utc": "2026-11-07T18:46:58.149329Z",
+  "version": 1
+}

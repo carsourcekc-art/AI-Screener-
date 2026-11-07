@@ -1,0 +1,1573 @@
+{
+  "actual_usage_tokens": 24631,
+  "attempt_receipts": [
+    {
+      "attempt": 1,
+      "attempt_id": "26432ed88807480ba112e973225e711d",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:FIVN:20261107T183230Z-ef862bf027e0-88026fc8",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "999",
+        "x-ratelimit-remaining-tokens": "5989",
+        "x-ratelimit-reset-requests": "1m26.4s",
+        "x-ratelimit-reset-tokens": "15.082s"
+      },
+      "reserved_tokens": 5959,
+      "seconds": 0.774,
+      "started_epoch": 1794076351.0195181,
+      "started_utc": "2026-11-07T18:32:31.019518Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 364,
+        "prompt_tokens": 1458,
+        "total_tokens": 1822
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "84426444553f4c1d9323ae4bf964f548",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:TUSK:20261107T183231Z-7e88859d3b08-dc561c67",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "998",
+        "x-ratelimit-remaining-tokens": "6179",
+        "x-ratelimit-reset-requests": "2m52.8s",
+        "x-ratelimit-reset-tokens": "13.657s"
+      },
+      "reserved_tokens": 3534,
+      "seconds": 0.44,
+      "started_epoch": 1794076361.0361903,
+      "started_utc": "2026-11-07T18:32:41.036190Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 169,
+        "prompt_tokens": 787,
+        "total_tokens": 956
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "da418bb8beab47408503c21cb6a77aa6",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:BCAL:20261107T183241Z-6af18c62e9bf-812b6a20",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "997",
+        "x-ratelimit-remaining-tokens": "6869",
+        "x-ratelimit-reset-requests": "4m19.2s",
+        "x-ratelimit-reset-tokens": "8.482s"
+      },
+      "reserved_tokens": 2682,
+      "seconds": 0.288,
+      "started_epoch": 1794076371.039427,
+      "started_utc": "2026-11-07T18:32:51.039427Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 101,
+        "prompt_tokens": 466,
+        "total_tokens": 567
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "1e40ac92e8c5438dbd2d7f8eb34a785c",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:LLYVK:20261107T183251Z-faaa7367ff00-43499d97",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "996",
+        "x-ratelimit-remaining-tokens": "7497",
+        "x-ratelimit-reset-requests": "5m45.6s",
+        "x-ratelimit-reset-tokens": "3.772s"
+      },
+      "reserved_tokens": 2416,
+      "seconds": 0.488,
+      "started_epoch": 1794076381.2916,
+      "started_utc": "2026-11-07T18:33:01.291600Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 72,
+        "prompt_tokens": 402,
+        "total_tokens": 474
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "7b6d0dcb1fba4c6e9b850ffaf068132f",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:ECVT:20261107T183301Z-0cba51f3d9a5-72834e62",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "995",
+        "x-ratelimit-remaining-tokens": "6930",
+        "x-ratelimit-reset-requests": "7m12s",
+        "x-ratelimit-reset-tokens": "8.025s"
+      },
+      "reserved_tokens": 4035,
+      "seconds": 0.46,
+      "started_epoch": 1794076391.294876,
+      "started_utc": "2026-11-07T18:33:11.294876Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 225,
+        "prompt_tokens": 901,
+        "total_tokens": 1126
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "ebee4a7e0bb9447b9e6c4e680c6028f8",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:PHAT:20261107T183311Z-67ee1ecd25f1-89ad0d03",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "994",
+        "x-ratelimit-remaining-tokens": "6451",
+        "x-ratelimit-reset-requests": "8m38.4s",
+        "x-ratelimit-reset-tokens": "11.617s"
+      },
+      "reserved_tokens": 4818,
+      "seconds": 0.526,
+      "started_epoch": 1794076401.2987604,
+      "started_utc": "2026-11-07T18:33:21.298760Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 286,
+        "prompt_tokens": 1095,
+        "total_tokens": 1381
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "d3840c5e2def41faae501faa73ff682d",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:PSBD:20261107T183321Z-7a4cea45d457-20a9aaf2",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "993",
+        "x-ratelimit-remaining-tokens": "6673",
+        "x-ratelimit-reset-requests": "10m4.8s",
+        "x-ratelimit-reset-tokens": "9.952s"
+      },
+      "reserved_tokens": 4599,
+      "seconds": 0.349,
+      "started_epoch": 1794076411.3024724,
+      "started_utc": "2026-11-07T18:33:31.302472Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 181,
+        "prompt_tokens": 992,
+        "total_tokens": 1173
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "1a4c9ac3e6af452cb520f2875c677de9",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:FCEL:20261107T183331Z-84aa9cf706b3-0456da86",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "992",
+        "x-ratelimit-remaining-tokens": "6522",
+        "x-ratelimit-reset-requests": "11m31.2s",
+        "x-ratelimit-reset-tokens": "11.085s"
+      },
+      "reserved_tokens": 5257,
+      "seconds": 0.579,
+      "started_epoch": 1794076421.3067007,
+      "started_utc": "2026-11-07T18:33:41.306701Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 333,
+        "prompt_tokens": 1192,
+        "total_tokens": 1525
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "81311d216cdf48719a6af319e0dbb462",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:BDC:20261107T183341Z-514f8bd41cf0-24eb3a5e",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "991",
+        "x-ratelimit-remaining-tokens": "6448",
+        "x-ratelimit-reset-requests": "12m57.599s",
+        "x-ratelimit-reset-tokens": "11.64s"
+      },
+      "reserved_tokens": 4883,
+      "seconds": 0.481,
+      "started_epoch": 1794076431.3140223,
+      "started_utc": "2026-11-07T18:33:51.314022Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 239,
+        "prompt_tokens": 1135,
+        "total_tokens": 1374
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "e37476807ca64d449afc2baa316c46dd",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:DOCS:20261107T183351Z-3c7786081700-b89ed154",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "990",
+        "x-ratelimit-remaining-tokens": "6171",
+        "x-ratelimit-reset-requests": "14m24s",
+        "x-ratelimit-reset-tokens": "13.717s"
+      },
+      "reserved_tokens": 5320,
+      "seconds": 0.564,
+      "started_epoch": 1794076441.319503,
+      "started_utc": "2026-11-07T18:34:01.319503Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 270,
+        "prompt_tokens": 1264,
+        "total_tokens": 1534
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "32e74a6ad59e439aacabee6b5ba3165e",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:AMC:20261107T183401Z-03ac9a9ec739-fdf6adca",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "989",
+        "x-ratelimit-remaining-tokens": "5897",
+        "x-ratelimit-reset-requests": "15m50.4s",
+        "x-ratelimit-reset-tokens": "15.772s"
+      },
+      "reserved_tokens": 6034,
+      "seconds": 0.533,
+      "started_epoch": 1794076451.3401191,
+      "started_utc": "2026-11-07T18:34:11.340119Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 279,
+        "prompt_tokens": 1431,
+        "total_tokens": 1710
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "d4ed73e6618a468884f52be458b37b39",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:AYI:20261107T183411Z-3e982d2bb2b9-e33dc2ee",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "988",
+        "x-ratelimit-remaining-tokens": "5832",
+        "x-ratelimit-reset-requests": "17m16.8s",
+        "x-ratelimit-reset-tokens": "16.26s"
+      },
+      "reserved_tokens": 5428,
+      "seconds": 0.492,
+      "started_epoch": 1794076461.3452594,
+      "started_utc": "2026-11-07T18:34:21.345259Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 302,
+        "prompt_tokens": 1283,
+        "total_tokens": 1585
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "a9b478ef864047498bcb19fc1d5df548",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:HLF:20261107T183421Z-53027cb21680-52945a78",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "987",
+        "x-ratelimit-remaining-tokens": "5867",
+        "x-ratelimit-reset-requests": "18m43.2s",
+        "x-ratelimit-reset-tokens": "15.997s"
+      },
+      "reserved_tokens": 5646,
+      "seconds": 0.587,
+      "started_epoch": 1794076471.3506746,
+      "started_utc": "2026-11-07T18:34:31.350675Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 339,
+        "prompt_tokens": 1305,
+        "total_tokens": 1644
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "db559b85cb074e8591c75e5774e1a203",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:HLI:20261107T183431Z-23487520ebce-82c32ce2",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "986",
+        "x-ratelimit-remaining-tokens": "5411",
+        "x-ratelimit-reset-requests": "20m9.6s",
+        "x-ratelimit-reset-tokens": "19.417s"
+      },
+      "reserved_tokens": 5972,
+      "seconds": 0.734,
+      "started_epoch": 1794076481.3575954,
+      "started_utc": "2026-11-07T18:34:41.357595Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 391,
+        "prompt_tokens": 1398,
+        "total_tokens": 1789
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "a5d9443380164f34910c9b40a6883276",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:DXPE:20261107T183442Z-98afb4396830-564ff95f",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "985",
+        "x-ratelimit-remaining-tokens": "5518",
+        "x-ratelimit-reset-requests": "21m36s",
+        "x-ratelimit-reset-tokens": "18.615s"
+      },
+      "reserved_tokens": 3817,
+      "seconds": 0.55,
+      "started_epoch": 1794076491.36344,
+      "started_utc": "2026-11-07T18:34:51.363440Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 207,
+        "prompt_tokens": 803,
+        "total_tokens": 1010
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "78d7ea005c1b4a438d60780c7a6b54e4",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:ANIK:20261107T183451Z-38ae50396a64-dd2e2050",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "984",
+        "x-ratelimit-remaining-tokens": "6481",
+        "x-ratelimit-reset-requests": "23m2.4s",
+        "x-ratelimit-reset-tokens": "11.392s"
+      },
+      "reserved_tokens": 2567,
+      "seconds": 0.254,
+      "started_epoch": 1794076501.372137,
+      "started_utc": "2026-11-07T18:35:01.372137Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 73,
+        "prompt_tokens": 444,
+        "total_tokens": 517
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "9790917cb81149b39a453e44bf728720",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:TREX:20261107T183501Z-a2076e8015f9-d94743bf",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "983",
+        "x-ratelimit-remaining-tokens": "6817",
+        "x-ratelimit-reset-requests": "24m28.8s",
+        "x-ratelimit-reset-tokens": "8.872s"
+      },
+      "reserved_tokens": 3745,
+      "seconds": 0.488,
+      "started_epoch": 1794076511.3787477,
+      "started_utc": "2026-11-07T18:35:11.378748Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 201,
+        "prompt_tokens": 792,
+        "total_tokens": 993
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "cc0ab417a978447686859af848596f3c",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:WNC:20261107T183511Z-e9d078d8042c-fa02da00",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "982",
+        "x-ratelimit-remaining-tokens": "7177",
+        "x-ratelimit-reset-requests": "25m55.199s",
+        "x-ratelimit-reset-tokens": "6.172s"
+      },
+      "reserved_tokens": 3417,
+      "seconds": 0.367,
+      "started_epoch": 1794076521.3853765,
+      "started_utc": "2026-11-07T18:35:21.385376Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 110,
+        "prompt_tokens": 722,
+        "total_tokens": 832
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "63ef2672c8d34bf4a50a0466a5707eca",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:FTRE:20261107T183521Z-0c5ed3c4e666-38dabd76",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "981",
+        "x-ratelimit-remaining-tokens": "6690",
+        "x-ratelimit-reset-requests": "27m21.6s",
+        "x-ratelimit-reset-tokens": "9.825s"
+      },
+      "reserved_tokens": 4068,
+      "seconds": 0.791,
+      "started_epoch": 1794076531.3963583,
+      "started_utc": "2026-11-07T18:35:31.396358Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 248,
+        "prompt_tokens": 919,
+        "total_tokens": 1167
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "9d9a4a30faec43939f0e5f9c2f34c366",
+      "error": "",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:MED:20261107T183532Z-c6f066bcb476-93a7d820",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "980",
+        "x-ratelimit-remaining-tokens": "6679",
+        "x-ratelimit-reset-requests": "28m48s",
+        "x-ratelimit-reset-tokens": "9.907s"
+      },
+      "reserved_tokens": 5390,
+      "seconds": 0.548,
+      "started_epoch": 1794076541.4034212,
+      "started_utc": "2026-11-07T18:35:41.403421Z",
+      "status": "OK",
+      "usage": {
+        "completion_tokens": 241,
+        "prompt_tokens": 1211,
+        "total_tokens": 1452
+      }
+    },
+    {
+      "attempt": 1,
+      "attempt_id": "403673377dcb4e639587493ef7cae23c",
+      "error": "{\"error\": {\"message\": \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", \"type\": \"invalid_request_error\", \"code\": \"json_validate_failed\", \"failed_generation\": \"{\\\"digests\\\":[{\\\"ticker\\\":\\\"LUNR\\\",\\\"field\\\":\\\"Digest 1w\\\",\\\"digest\\\":\\\"Intuitive Machines stock fell over 25% in October 2026, with analysts debating its future direction. The company scheduled its Q3 2026 financial results for November 12, 2026, and will hold a conference call that day at 8:30 am ET. [LUNR-1][LUNR-2][LUNR-3]\\\"},{\\\"ticker\\\":\\\"LUNR\\\",\\\"field\\\":\\\"Digest 2w\\\",\\\"digest\\\":\\\"On October 22, 2026, Intuitive Machines appointed Dr. Christopher Scolese to its Board of Directors, effective immediately, while board member Michael Blitzer resigned. [LUNR-2w-1]\\\"},{\\\"ticker\\\":\\\"LUNR\\\",\\\"field\\\":\\\"Digest 3w\\\",\\\"digest\\\":\\\"By October 14, 2026, Intuitive Machines shares were down 19.1% in the prior week and 31.9% YTD, closing at $12.18, though its three‑year shareholder return remain",
+      "finish_reason": "",
+      "http_status": 400,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:LUNR:20261107T183541Z-b2766876cdcd-37f51886",
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "979",
+        "x-ratelimit-remaining-tokens": "6075",
+        "x-ratelimit-reset-requests": "30m14.4s",
+        "x-ratelimit-reset-tokens": "14.437s"
+      },
+      "reserved_tokens": 6012,
+      "seconds": 0.714,
+      "started_epoch": 1794076551.4308624,
+      "started_utc": "2026-11-07T18:35:51.430862Z",
+      "status": "HTTP_400",
+      "usage": {}
+    }
+  ],
+  "blocked_at_utc": "2026-11-07T18:35:52.144945Z",
+  "blocked_status": "HTTP_400",
+  "calls": {
+    "0142c01e6ae8b19e8dd3a6863b72c4281d1ddebb93c8ac15f8751d1ba8132142": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:FIVN:20261107T183230Z-ef862bf027e0-88026fc8",
+      "last_attempt_epoch": 1794076351.0195181,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "999",
+          "x-ratelimit-remaining-tokens": "5989",
+          "x-ratelimit-reset-requests": "1m26.4s",
+          "x-ratelimit-reset-tokens": "15.082s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"FIVN\",\"field\":\"Digest 1w\",\"digest\":\"Polen Capital’s Q2 2026 investor letter noted a -14.1% return for its Small Growth Composite Portfolio in Q3 2026, lagging the Russell 2000 Growth Index’s -9.4%. Wells Fargo maintained an equal‑weight rating on Five9 and raised its price target to $36. Five9 announced it will report Q3 2026 results on November 5, 2026. [FIVN-1][FIVN-2][FIVN-3]\"},{\"ticker\":\"FIVN\",\"field\":\"Digest 2w\",\"digest\":\"Five9 was named a Leader in the 2026 Gartner Magic Quadrant for Contact Center as a Service, marking its ninth time receiving this designation for completeness of vision and ability to execute. [FIVN-2w-1]\"},{\"ticker\":\"FIVN\",\"field\":\"Digest 3w\",\"digest\":\"Fortune magazine and Great Place To Work® selected Five9 for the 2026 Fortune Best Workplaces in Technology list, its fourth inclusion, recognizing it as one of the best U.S. companies to work for. [FIVN-3w-1]\"},{\"ticker\":\"FIVN\",\"field\":\"Digest 4w\",\"digest\":\"NovelVox achieved Five9 Select ISV Partner status, expanding its formal reseller relationship to offer Agent Accelerator solutions for banking, credit unions, and healthcare. [FIVN-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 364,
+          "prompt_tokens": 1458,
+          "total_tokens": 1822
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "ef862bf027e0f8d92583605a4f45283fe60290febb0ad70bebaede62ea5b43e1",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "999",
+          "x-ratelimit-remaining-tokens": "5989",
+          "x-ratelimit-reset-requests": "1m26.4s",
+          "x-ratelimit-reset-tokens": "15.082s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"FIVN\",\"field\":\"Digest 1w\",\"digest\":\"Polen Capital’s Q2 2026 investor letter noted a -14.1% return for its Small Growth Composite Portfolio in Q3 2026, lagging the Russell 2000 Growth Index’s -9.4%. Wells Fargo maintained an equal‑weight rating on Five9 and raised its price target to $36. Five9 announced it will report Q3 2026 results on November 5, 2026. [FIVN-1][FIVN-2][FIVN-3]\"},{\"ticker\":\"FIVN\",\"field\":\"Digest 2w\",\"digest\":\"Five9 was named a Leader in the 2026 Gartner Magic Quadrant for Contact Center as a Service, marking its ninth time receiving this designation for completeness of vision and ability to execute. [FIVN-2w-1]\"},{\"ticker\":\"FIVN\",\"field\":\"Digest 3w\",\"digest\":\"Fortune magazine and Great Place To Work® selected Five9 for the 2026 Fortune Best Workplaces in Technology list, its fourth inclusion, recognizing it as one of the best U.S. companies to work for. [FIVN-3w-1]\"},{\"ticker\":\"FIVN\",\"field\":\"Digest 4w\",\"digest\":\"NovelVox achieved Five9 Select ISV Partner status, expanding its formal reseller relationship to offer Agent Accelerator solutions for banking, credit unions, and healthcare. [FIVN-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 364,
+          "prompt_tokens": 1458,
+          "total_tokens": 1822
+        }
+      },
+      "state": "finished"
+    },
+    "0a62fdd731e9cfccb2cd27a90f72f3ea435f0ea116ba2e3796da5387ac1d9ed7": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:WNC:20261107T183511Z-e9d078d8042c-fa02da00",
+      "last_attempt_epoch": 1794076521.3853765,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "982",
+          "x-ratelimit-remaining-tokens": "7177",
+          "x-ratelimit-reset-requests": "25m55.199s",
+          "x-ratelimit-reset-tokens": "6.172s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"WNC\",\"field\":\"Digest 1w\",\"digest\":\"Wabash National Corporation’s Q3 2026 earnings call was held on October 29, 2026, with participants including CEO Brent Yeagy. The company reported adjusted earnings per share below consensus estimates, leading to a 2.5% drop in its stock price that afternoon. [WNC-1][WNC-2][WNC-3]\"}]}",
+        "usage": {
+          "completion_tokens": 110,
+          "prompt_tokens": 722,
+          "total_tokens": 832
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "e9d078d8042c99dfea5719a4fd164aff5c49a08b7ba6551074f5e4da113dab95",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "982",
+          "x-ratelimit-remaining-tokens": "7177",
+          "x-ratelimit-reset-requests": "25m55.199s",
+          "x-ratelimit-reset-tokens": "6.172s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"WNC\",\"field\":\"Digest 1w\",\"digest\":\"Wabash National Corporation’s Q3 2026 earnings call was held on October 29, 2026, with participants including CEO Brent Yeagy. The company reported adjusted earnings per share below consensus estimates, leading to a 2.5% drop in its stock price that afternoon. [WNC-1][WNC-2][WNC-3]\"}]}",
+        "usage": {
+          "completion_tokens": 110,
+          "prompt_tokens": 722,
+          "total_tokens": 832
+        }
+      },
+      "state": "finished"
+    },
+    "14e8e6efd8a2373082038fc85e101e1a944288cfc3dae43b6274c912ed6bff0d": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:HLF:20261107T183421Z-53027cb21680-52945a78",
+      "last_attempt_epoch": 1794076471.3506746,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "987",
+          "x-ratelimit-remaining-tokens": "5867",
+          "x-ratelimit-reset-requests": "18m43.2s",
+          "x-ratelimit-reset-tokens": "15.997s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"HLF\",\"field\":\"Digest 1w\",\"digest\":\"The global weight‑loss market was valued at USD 97.50 billion in 2025 and is projected to reach USD 113.00 billion in 2026, with growth driven by oral and multi‑pathway drugs, telehealth, and direct‑to‑patient channels. Herbalife renewed a $1 million in‑kind commitment of protein products to the American Red Cross Blood Saves Lives program. [HLF-1][HLF-2]\"},{\"ticker\":\"HLF\",\"field\":\"Digest 2w\",\"digest\":\"Herbalife will be honored for its longstanding contributions to the nonprofit A Place Called Home at the organization’s 2026 Homecoming Gala. [HLF-2w-1]\"},{\"ticker\":\"HLF\",\"field\":\"Digest 3w\",\"digest\":\"In September, Herbalife authorized a US$250 million share repurchase program and, earlier this month, presented its transformation initiatives at the Maxim Growth Summit 2026 in New York. [HLF-3w-1]\"},{\"ticker\":\"HLF\",\"field\":\"Digest 4w\",\"digest\":\"Scott Schaefer, SVP of Finance and Transformation and incoming CFO, will participate in one‑on‑one meetings at the Maxim Growth Summit in New York on October 14, 2026. [HLF-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 339,
+          "prompt_tokens": 1305,
+          "total_tokens": 1644
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "53027cb2168043dd38e465ba160f25cf6a1cc6b76d88df2ac484a6018356176b",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "987",
+          "x-ratelimit-remaining-tokens": "5867",
+          "x-ratelimit-reset-requests": "18m43.2s",
+          "x-ratelimit-reset-tokens": "15.997s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"HLF\",\"field\":\"Digest 1w\",\"digest\":\"The global weight‑loss market was valued at USD 97.50 billion in 2025 and is projected to reach USD 113.00 billion in 2026, with growth driven by oral and multi‑pathway drugs, telehealth, and direct‑to‑patient channels. Herbalife renewed a $1 million in‑kind commitment of protein products to the American Red Cross Blood Saves Lives program. [HLF-1][HLF-2]\"},{\"ticker\":\"HLF\",\"field\":\"Digest 2w\",\"digest\":\"Herbalife will be honored for its longstanding contributions to the nonprofit A Place Called Home at the organization’s 2026 Homecoming Gala. [HLF-2w-1]\"},{\"ticker\":\"HLF\",\"field\":\"Digest 3w\",\"digest\":\"In September, Herbalife authorized a US$250 million share repurchase program and, earlier this month, presented its transformation initiatives at the Maxim Growth Summit 2026 in New York. [HLF-3w-1]\"},{\"ticker\":\"HLF\",\"field\":\"Digest 4w\",\"digest\":\"Scott Schaefer, SVP of Finance and Transformation and incoming CFO, will participate in one‑on‑one meetings at the Maxim Growth Summit in New York on October 14, 2026. [HLF-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 339,
+          "prompt_tokens": 1305,
+          "total_tokens": 1644
+        }
+      },
+      "state": "finished"
+    },
+    "2cb53f4c13ca81d001c57c6e1dd3547418af886f6ad2a558871225b96517ba22": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:TREX:20261107T183501Z-a2076e8015f9-d94743bf",
+      "last_attempt_epoch": 1794076511.3787477,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "983",
+          "x-ratelimit-remaining-tokens": "6817",
+          "x-ratelimit-reset-requests": "24m28.8s",
+          "x-ratelimit-reset-tokens": "8.872s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"TREX\",\"field\":\"Digest 1w\",\"digest\":\"Trex Company (TREX) is expected to beat earnings estimates in its upcoming report, with analysts noting a favorable combination of key factors that could support a positive earnings surprise. The company’s rising earnings estimates are highlighted as potentially beneficial for shareholders. [TREX-1][TREX-2]\"},{\"ticker\":\"TREX\",\"field\":\"Digest 2w\",\"digest\":\"Trex’s share price of US$48.83 is being evaluated against its cash flow generation\", \"with analysts suggesting the stock may be undervalued by about 29% based on cash flow metrics. The company\":\"s share price has fallen 52.5% over five years\", \"prompting scrutiny of whether current valuations align with expected shareholder returns.\": [\"TREX-2w-1\"]}]}",
+        "usage": {
+          "completion_tokens": 201,
+          "prompt_tokens": 792,
+          "total_tokens": 993
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "a2076e8015f92ad09e3d0cfe844f9a7b514854d6ae64886f0962348d889de6d6",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "983",
+          "x-ratelimit-remaining-tokens": "6817",
+          "x-ratelimit-reset-requests": "24m28.8s",
+          "x-ratelimit-reset-tokens": "8.872s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"TREX\",\"field\":\"Digest 1w\",\"digest\":\"Trex Company (TREX) is expected to beat earnings estimates in its upcoming report, with analysts noting a favorable combination of key factors that could support a positive earnings surprise. The company’s rising earnings estimates are highlighted as potentially beneficial for shareholders. [TREX-1][TREX-2]\"},{\"ticker\":\"TREX\",\"field\":\"Digest 2w\",\"digest\":\"Trex’s share price of US$48.83 is being evaluated against its cash flow generation\", \"with analysts suggesting the stock may be undervalued by about 29% based on cash flow metrics. The company\":\"s share price has fallen 52.5% over five years\", \"prompting scrutiny of whether current valuations align with expected shareholder returns.\": [\"TREX-2w-1\"]}]}",
+        "usage": {
+          "completion_tokens": 201,
+          "prompt_tokens": 792,
+          "total_tokens": 993
+        }
+      },
+      "state": "finished"
+    },
+    "322a09de721a86e7f50f496a363745694818b7dc7075fee197650c7c5af04121": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:PHAT:20261107T183311Z-67ee1ecd25f1-89ad0d03",
+      "last_attempt_epoch": 1794076401.2987604,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "994",
+          "x-ratelimit-remaining-tokens": "6451",
+          "x-ratelimit-reset-requests": "8m38.4s",
+          "x-ratelimit-reset-tokens": "11.617s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"PHAT\",\"field\":\"Digest 1w\",\"digest\":\"Phathom Pharmaceuticals reported Q3 2026 net revenue of $84.7 million and a net loss of $13.9 million, and confirmed FY2026 sales guidance of $310–$325 million. [PHAT-2][PHAT-3]\"},{\"ticker\":\"PHAT\",\"field\":\"Digest 2w\",\"digest\":\"The company scheduled a live webcast on October 29, 2026 to discuss its Q3 2026 financial results and provide a business update. [PHAT-2w-1]\"},{\"ticker\":\"PHAT\",\"field\":\"Digest 3w\",\"digest\":\"Phathom will present new cost‑effectiveness data for VOQUEZNA at the American College of Gastroenterology meeting, October 9‑14, 2026. [PHAT-3w-1]\"},{\"ticker\":\"PHAT\",\"field\":\"Digest 4w\",\"digest\":\"Phathom plans to present three VOQUEZNA GERD analyses at the ACG 2026 Annual Meeting, October 9‑14, 2026. [PHAT-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 286,
+          "prompt_tokens": 1095,
+          "total_tokens": 1381
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "67ee1ecd25f146e264c169f976be7cdc29dbfba1b9eef1fabc1de56f5b18e295",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "994",
+          "x-ratelimit-remaining-tokens": "6451",
+          "x-ratelimit-reset-requests": "8m38.4s",
+          "x-ratelimit-reset-tokens": "11.617s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"PHAT\",\"field\":\"Digest 1w\",\"digest\":\"Phathom Pharmaceuticals reported Q3 2026 net revenue of $84.7 million and a net loss of $13.9 million, and confirmed FY2026 sales guidance of $310–$325 million. [PHAT-2][PHAT-3]\"},{\"ticker\":\"PHAT\",\"field\":\"Digest 2w\",\"digest\":\"The company scheduled a live webcast on October 29, 2026 to discuss its Q3 2026 financial results and provide a business update. [PHAT-2w-1]\"},{\"ticker\":\"PHAT\",\"field\":\"Digest 3w\",\"digest\":\"Phathom will present new cost‑effectiveness data for VOQUEZNA at the American College of Gastroenterology meeting, October 9‑14, 2026. [PHAT-3w-1]\"},{\"ticker\":\"PHAT\",\"field\":\"Digest 4w\",\"digest\":\"Phathom plans to present three VOQUEZNA GERD analyses at the ACG 2026 Annual Meeting, October 9‑14, 2026. [PHAT-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 286,
+          "prompt_tokens": 1095,
+          "total_tokens": 1381
+        }
+      },
+      "state": "finished"
+    },
+    "4c064bb523ecff40be1c0ffa03216bb7f33858207c7439989d28bdde840fe8ab": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:LLYVK:20261107T183251Z-faaa7367ff00-43499d97",
+      "last_attempt_epoch": 1794076381.2916,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "996",
+          "x-ratelimit-remaining-tokens": "7497",
+          "x-ratelimit-reset-requests": "5m45.6s",
+          "x-ratelimit-reset-tokens": "3.772s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"LLYVK\",\"field\":\"Digest 1w\",\"digest\":\"Liberty Live Holdings, Inc. (LLYVK) stock was reported in after‑hours trading on 2026‑10‑29. [LLYVK-1]\"}]}",
+        "usage": {
+          "completion_tokens": 72,
+          "prompt_tokens": 402,
+          "total_tokens": 474
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "faaa7367ff000c1d13c6c70bb37e4813179bb9528a89a6e98e0de894de722d52",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "996",
+          "x-ratelimit-remaining-tokens": "7497",
+          "x-ratelimit-reset-requests": "5m45.6s",
+          "x-ratelimit-reset-tokens": "3.772s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"LLYVK\",\"field\":\"Digest 1w\",\"digest\":\"Liberty Live Holdings, Inc. (LLYVK) stock was reported in after‑hours trading on 2026‑10‑29. [LLYVK-1]\"}]}",
+        "usage": {
+          "completion_tokens": 72,
+          "prompt_tokens": 402,
+          "total_tokens": 474
+        }
+      },
+      "state": "finished"
+    },
+    "5532878ec5faecf71b3f5d5ac5856124bb07edf722e83c856a99eb56f3305657": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:BDC:20261107T183341Z-514f8bd41cf0-24eb3a5e",
+      "last_attempt_epoch": 1794076431.3140223,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "991",
+          "x-ratelimit-remaining-tokens": "6448",
+          "x-ratelimit-reset-requests": "12m57.599s",
+          "x-ratelimit-reset-tokens": "11.64s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"BDC\",\"field\":\"Digest 1w\",\"digest\":\"Belden (BDC) reported record Q3 2026 revenue and orders, driven by double‑digit organic growth in Automation and Smart Buildings and the July acquisition of RUCKUS Networks. The company also raised its expected AI data center business for 2027. [BDC-1]\"},{\"ticker\":\"BDC\",\"field\":\"Digest 3w\",\"digest\":\"Belden Inc. will announce its fiscal Q3 2026 results for the period ended September 27, 2026, before the market opens on October 29, 2026, with a conference call at 8:30 a.m. ET. [BDC-3w-1]\"},{\"ticker\":\"BDC\",\"field\":\"Digest 4w\",\"digest\":\"In early October 2026, Belden launched the Smart Factory Insights solution powered by AWS IoT SiteWise and began local manufacture of select RUCKUS ICX Ethernet switches at its Pune, India facility, expanding its global footprint. [BDC-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 239,
+          "prompt_tokens": 1135,
+          "total_tokens": 1374
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "514f8bd41cf04cdcde9f86f795a967a70c4afe189e26f699c6de1271e27a468d",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "991",
+          "x-ratelimit-remaining-tokens": "6448",
+          "x-ratelimit-reset-requests": "12m57.599s",
+          "x-ratelimit-reset-tokens": "11.64s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"BDC\",\"field\":\"Digest 1w\",\"digest\":\"Belden (BDC) reported record Q3 2026 revenue and orders, driven by double‑digit organic growth in Automation and Smart Buildings and the July acquisition of RUCKUS Networks. The company also raised its expected AI data center business for 2027. [BDC-1]\"},{\"ticker\":\"BDC\",\"field\":\"Digest 3w\",\"digest\":\"Belden Inc. will announce its fiscal Q3 2026 results for the period ended September 27, 2026, before the market opens on October 29, 2026, with a conference call at 8:30 a.m. ET. [BDC-3w-1]\"},{\"ticker\":\"BDC\",\"field\":\"Digest 4w\",\"digest\":\"In early October 2026, Belden launched the Smart Factory Insights solution powered by AWS IoT SiteWise and began local manufacture of select RUCKUS ICX Ethernet switches at its Pune, India facility, expanding its global footprint. [BDC-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 239,
+          "prompt_tokens": 1135,
+          "total_tokens": 1374
+        }
+      },
+      "state": "finished"
+    },
+    "55e1120e14ac897e86f9050412379764a6e57da5c0c0eaa3d5780eaf67852fea": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:DOCS:20261107T183351Z-3c7786081700-b89ed154",
+      "last_attempt_epoch": 1794076441.319503,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "990",
+          "x-ratelimit-remaining-tokens": "6171",
+          "x-ratelimit-reset-requests": "14m24s",
+          "x-ratelimit-reset-tokens": "13.717s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"DOCS\",\"field\":\"Digest 1w\",\"digest\":\"Doximity closed the most recent trading day at $33.63, up 1.81% from the previous session. The company also launched DoseCheck, a free safety layer that instantly verifies AI‑generated medication dosing claims against a structured drug database to reduce treatment errors and increase patient safety.\"},{\"ticker\":\"DOCS\",\"field\":\"Digest 2w\",\"digest\":\"Analysts updated Doximity’s fair‑value estimate to $30.94, up from $29.67, reflecting a split view on the company’s AI‑driven growth, profitability, and valuation.\"},{\"ticker\":\"DOCS\",\"field\":\"Digest 3w\",\"digest\":\"Doximity announced it will report fiscal second‑quarter 2027 results on November 5, 2026, with a conference call and webcast scheduled for 2:00 p.m. PT (5:00 p.m. ET).\"},{\"ticker\":\"DOCS\",\"field\":\"Digest 4w\",\"digest\":\"Doximity shares jumped in the afternoon session after an industry report showed infrastructure service spending more than doubled in Q3, driven by accelerating AI adoption.\"}]}",
+        "usage": {
+          "completion_tokens": 270,
+          "prompt_tokens": 1264,
+          "total_tokens": 1534
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "3c778608170009379f148a96e75376e78f1028a35b3414782552388563381e77",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "990",
+          "x-ratelimit-remaining-tokens": "6171",
+          "x-ratelimit-reset-requests": "14m24s",
+          "x-ratelimit-reset-tokens": "13.717s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"DOCS\",\"field\":\"Digest 1w\",\"digest\":\"Doximity closed the most recent trading day at $33.63, up 1.81% from the previous session. The company also launched DoseCheck, a free safety layer that instantly verifies AI‑generated medication dosing claims against a structured drug database to reduce treatment errors and increase patient safety.\"},{\"ticker\":\"DOCS\",\"field\":\"Digest 2w\",\"digest\":\"Analysts updated Doximity’s fair‑value estimate to $30.94, up from $29.67, reflecting a split view on the company’s AI‑driven growth, profitability, and valuation.\"},{\"ticker\":\"DOCS\",\"field\":\"Digest 3w\",\"digest\":\"Doximity announced it will report fiscal second‑quarter 2027 results on November 5, 2026, with a conference call and webcast scheduled for 2:00 p.m. PT (5:00 p.m. ET).\"},{\"ticker\":\"DOCS\",\"field\":\"Digest 4w\",\"digest\":\"Doximity shares jumped in the afternoon session after an industry report showed infrastructure service spending more than doubled in Q3, driven by accelerating AI adoption.\"}]}",
+        "usage": {
+          "completion_tokens": 270,
+          "prompt_tokens": 1264,
+          "total_tokens": 1534
+        }
+      },
+      "state": "finished"
+    },
+    "5e7220425bf7c2d5821dcaebd6d43948f649a27f0077e58e087bf6fdbd76b9f6": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:DXPE:20261107T183442Z-98afb4396830-564ff95f",
+      "last_attempt_epoch": 1794076491.36344,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "985",
+          "x-ratelimit-remaining-tokens": "5518",
+          "x-ratelimit-reset-requests": "21m36s",
+          "x-ratelimit-reset-tokens": "18.615s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"DXPE\",\"field\":\"Digest 1w\",\"digest\":\"DXP Enterprises, Inc. scheduled its third‑quarter 2026 earnings release for November 5, 2026, covering results for the quarter ended September 30, 2026. The company also announced a new share repurchase program authorizing up to $150 million or 1 million shares over the next 24 months. [DXPE-1][DXPE-2]\"},{\"ticker\":\"DXPE\",\"field\":\"Digest 2w\",\"digest\":\"On October 20, 2026, DXP Enterprises Inc. shares fell 4.7%, trading at $170.55, well above the reported GF value of $101.60. [DXPE-2w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 207,
+          "prompt_tokens": 803,
+          "total_tokens": 1010
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "98afb439683001a2cbff7e11f62dba86fb0591ead8cf502c91213917cb4802d6",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "985",
+          "x-ratelimit-remaining-tokens": "5518",
+          "x-ratelimit-reset-requests": "21m36s",
+          "x-ratelimit-reset-tokens": "18.615s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"DXPE\",\"field\":\"Digest 1w\",\"digest\":\"DXP Enterprises, Inc. scheduled its third‑quarter 2026 earnings release for November 5, 2026, covering results for the quarter ended September 30, 2026. The company also announced a new share repurchase program authorizing up to $150 million or 1 million shares over the next 24 months. [DXPE-1][DXPE-2]\"},{\"ticker\":\"DXPE\",\"field\":\"Digest 2w\",\"digest\":\"On October 20, 2026, DXP Enterprises Inc. shares fell 4.7%, trading at $170.55, well above the reported GF value of $101.60. [DXPE-2w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 207,
+          "prompt_tokens": 803,
+          "total_tokens": 1010
+        }
+      },
+      "state": "finished"
+    },
+    "5ffb6e4a042487659a7a77c5099c620451f5936509aa0f0b7ac0f06c89ec1872": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:FTRE:20261107T183521Z-0c5ed3c4e666-38dabd76",
+      "last_attempt_epoch": 1794076531.3963583,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "981",
+          "x-ratelimit-remaining-tokens": "6690",
+          "x-ratelimit-reset-requests": "27m21.6s",
+          "x-ratelimit-reset-tokens": "9.825s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"FTRE\",\"field\":\"Digest 1w\",\"digest\":\"Citigroup, Truist Securities, and Barclays all maintained positive ratings on Fortrea Holdings and raised their price targets to $27, $29, and $26 respectively on 2026-10-30. [FTRE-1][FTRE-2][FTRE-3]\"},{\"ticker\":\"FTRE\",\"field\":\"Digest 2w\",\"digest\":\"On 2026-10-20, UBS kept a neutral stance on Fortrea Holdings and increased its price target to $24. [FTRE-2w-1]\"},{\"ticker\":\"FTRE\",\"field\":\"Digest 3w\",\"digest\":\"Deutsche Bank upgraded Fortrea Holdings to a buy rating and raised its price target to $25 on 2026-10-15. [FTRE-3w-1]\"},{\"ticker\":\"FTRE\",\"field\":\"Digest 4w\",\"digest\":\"Barclays upgraded Fortrea Holdings to overweight and set a price target of $23 on 2026-10-06. [FTRE-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 248,
+          "prompt_tokens": 919,
+          "total_tokens": 1167
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "0c5ed3c4e6661e1031d2f1e0073f8a601cb1c3f6a08ae0b542404fc1def39d07",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "981",
+          "x-ratelimit-remaining-tokens": "6690",
+          "x-ratelimit-reset-requests": "27m21.6s",
+          "x-ratelimit-reset-tokens": "9.825s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"FTRE\",\"field\":\"Digest 1w\",\"digest\":\"Citigroup, Truist Securities, and Barclays all maintained positive ratings on Fortrea Holdings and raised their price targets to $27, $29, and $26 respectively on 2026-10-30. [FTRE-1][FTRE-2][FTRE-3]\"},{\"ticker\":\"FTRE\",\"field\":\"Digest 2w\",\"digest\":\"On 2026-10-20, UBS kept a neutral stance on Fortrea Holdings and increased its price target to $24. [FTRE-2w-1]\"},{\"ticker\":\"FTRE\",\"field\":\"Digest 3w\",\"digest\":\"Deutsche Bank upgraded Fortrea Holdings to a buy rating and raised its price target to $25 on 2026-10-15. [FTRE-3w-1]\"},{\"ticker\":\"FTRE\",\"field\":\"Digest 4w\",\"digest\":\"Barclays upgraded Fortrea Holdings to overweight and set a price target of $23 on 2026-10-06. [FTRE-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 248,
+          "prompt_tokens": 919,
+          "total_tokens": 1167
+        }
+      },
+      "state": "finished"
+    },
+    "6c324691f5bb30a1194da57982ac5e74d6ae3bf48eac7999b5321c3ee13974f5": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:AYI:20261107T183411Z-3e982d2bb2b9-e33dc2ee",
+      "last_attempt_epoch": 1794076461.3452594,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "988",
+          "x-ratelimit-remaining-tokens": "5832",
+          "x-ratelimit-reset-requests": "17m16.8s",
+          "x-ratelimit-reset-tokens": "16.26s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"AYI\",\"field\":\"Digest 1w\",\"digest\":\"Acuity Inc. entered a definitive agreement to acquire Parameter Technologies for $675 million, making Parameter part of Distech Controls within Acuity’s Intelligent Spaces segment. The deal was announced on 2026‑10‑26. [AYI-1][AYI-3]\"},{\"ticker\":\"AYI\",\"field\":\"Digest 2w\",\"digest\":\"Morgan Stanley maintained an overweight rating on Acuity and lowered its price target to $380 per share as of 2026‑10‑20. [AYI-2w-1]\"},{\"ticker\":\"AYI\",\"field\":\"Digest 3w\",\"digest\":\"Acuity Brands’ share price had risen 5.7% over six months, lagging the S&P 500’s 12.8% return, prompting investors to consider buying, selling, or holding. [AYI-3w-1]\"},{\"ticker\":\"AYI\",\"field\":\"Digest 4w\",\"digest\":\"On its earnings call, Acuity highlighted a robust pipeline of Intelligent Spaces acquisition targets, describing them as high‑quality businesses aimed at accelerating growth and reshaping its long‑term mix. [AYI-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 302,
+          "prompt_tokens": 1283,
+          "total_tokens": 1585
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "3e982d2bb2b94909fabf48ca9925b6834112ed53dd5d057419c577da6e01ca0c",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "988",
+          "x-ratelimit-remaining-tokens": "5832",
+          "x-ratelimit-reset-requests": "17m16.8s",
+          "x-ratelimit-reset-tokens": "16.26s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"AYI\",\"field\":\"Digest 1w\",\"digest\":\"Acuity Inc. entered a definitive agreement to acquire Parameter Technologies for $675 million, making Parameter part of Distech Controls within Acuity’s Intelligent Spaces segment. The deal was announced on 2026‑10‑26. [AYI-1][AYI-3]\"},{\"ticker\":\"AYI\",\"field\":\"Digest 2w\",\"digest\":\"Morgan Stanley maintained an overweight rating on Acuity and lowered its price target to $380 per share as of 2026‑10‑20. [AYI-2w-1]\"},{\"ticker\":\"AYI\",\"field\":\"Digest 3w\",\"digest\":\"Acuity Brands’ share price had risen 5.7% over six months, lagging the S&P 500’s 12.8% return, prompting investors to consider buying, selling, or holding. [AYI-3w-1]\"},{\"ticker\":\"AYI\",\"field\":\"Digest 4w\",\"digest\":\"On its earnings call, Acuity highlighted a robust pipeline of Intelligent Spaces acquisition targets, describing them as high‑quality businesses aimed at accelerating growth and reshaping its long‑term mix. [AYI-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 302,
+          "prompt_tokens": 1283,
+          "total_tokens": 1585
+        }
+      },
+      "state": "finished"
+    },
+    "92de5127e3d79cbdc85c0fa25ae7c705eed422ba36142f284fca5131bc06613a": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:HLI:20261107T183431Z-23487520ebce-82c32ce2",
+      "last_attempt_epoch": 1794076481.3575954,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "986",
+          "x-ratelimit-remaining-tokens": "5411",
+          "x-ratelimit-reset-requests": "20m9.6s",
+          "x-ratelimit-reset-tokens": "19.417s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"HLI\",\"field\":\"Digest 1w\",\"digest\":\"JP Morgan maintains a Neutral rating for Houlihan Lokey and raises its price target from $147 to $153. Analysts also lifted the 12‑month target to $159.22, implying about 16% upside. Houlihan Lokey beat Q2 2027 earnings expectations with revenue of $692 million and adjusted EPS of $1.85, and approved a $0.70 quarterly dividend. [HLI-1][HLI-2][HLI-3]\"},{\"ticker\":\"HLI\",\"field\":\"Digest 2w\",\"digest\":\"Brown Advisory’s Mid‑Cap Growth Strategy Q3 2026 investor letter noted outperformance of its benchmark amid market volatility and a shift in sentiment toward AI infrastructure, prompting the firm to buy Houlihan Lokey shares after a recent price decline. [HLI-2w-1]\"},{\"ticker\":\"HLI\",\"field\":\"Digest 3w\",\"digest\":\"Houlihan Lokey shares fell in the afternoon session of 14 Oct 2026, along with several other stocks, after September consumer price inflation accelerated to 3.7% and core inflation topped estimates, raising concerns about potential Fed rate hikes. [HLI-3w-1]\"},{\"ticker\":\"HLI\",\"field\":\"Digest 4w\",\"digest\":\"Houlihan Lokey announced two senior hires: Jane Ma as Managing Director of its Financial Services Group and Chris McMillan as Managing Director of its FinTech Group. Board member Todd J. Carter resigned, creating a vacancy on the board. [HLI-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 391,
+          "prompt_tokens": 1398,
+          "total_tokens": 1789
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "23487520ebceb452ccfc2bab62b83d587d45a2b965dc81b490be36971f22ebe6",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "986",
+          "x-ratelimit-remaining-tokens": "5411",
+          "x-ratelimit-reset-requests": "20m9.6s",
+          "x-ratelimit-reset-tokens": "19.417s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"HLI\",\"field\":\"Digest 1w\",\"digest\":\"JP Morgan maintains a Neutral rating for Houlihan Lokey and raises its price target from $147 to $153. Analysts also lifted the 12‑month target to $159.22, implying about 16% upside. Houlihan Lokey beat Q2 2027 earnings expectations with revenue of $692 million and adjusted EPS of $1.85, and approved a $0.70 quarterly dividend. [HLI-1][HLI-2][HLI-3]\"},{\"ticker\":\"HLI\",\"field\":\"Digest 2w\",\"digest\":\"Brown Advisory’s Mid‑Cap Growth Strategy Q3 2026 investor letter noted outperformance of its benchmark amid market volatility and a shift in sentiment toward AI infrastructure, prompting the firm to buy Houlihan Lokey shares after a recent price decline. [HLI-2w-1]\"},{\"ticker\":\"HLI\",\"field\":\"Digest 3w\",\"digest\":\"Houlihan Lokey shares fell in the afternoon session of 14 Oct 2026, along with several other stocks, after September consumer price inflation accelerated to 3.7% and core inflation topped estimates, raising concerns about potential Fed rate hikes. [HLI-3w-1]\"},{\"ticker\":\"HLI\",\"field\":\"Digest 4w\",\"digest\":\"Houlihan Lokey announced two senior hires: Jane Ma as Managing Director of its Financial Services Group and Chris McMillan as Managing Director of its FinTech Group. Board member Todd J. Carter resigned, creating a vacancy on the board. [HLI-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 391,
+          "prompt_tokens": 1398,
+          "total_tokens": 1789
+        }
+      },
+      "state": "finished"
+    },
+    "9647d3fd64061294d0b499391790977b6534d014c7b6538ef2bd8a85b503bbb8": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:ANIK:20261107T183451Z-38ae50396a64-dd2e2050",
+      "last_attempt_epoch": 1794076501.372137,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "984",
+          "x-ratelimit-remaining-tokens": "6481",
+          "x-ratelimit-reset-requests": "23m2.4s",
+          "x-ratelimit-reset-tokens": "11.392s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"ANIK\",\"field\":\"Digest 2w\",\"digest\":\"Anika Therapeutics, Inc. announced it will release its third‑quarter 2026 financial results on November 6, 2026. [ANIK-2w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 73,
+          "prompt_tokens": 444,
+          "total_tokens": 517
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "38ae50396a64f4c1483c5d880e77fe525dd326a5e5c237f538038451971c6f66",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "984",
+          "x-ratelimit-remaining-tokens": "6481",
+          "x-ratelimit-reset-requests": "23m2.4s",
+          "x-ratelimit-reset-tokens": "11.392s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"ANIK\",\"field\":\"Digest 2w\",\"digest\":\"Anika Therapeutics, Inc. announced it will release its third‑quarter 2026 financial results on November 6, 2026. [ANIK-2w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 73,
+          "prompt_tokens": 444,
+          "total_tokens": 517
+        }
+      },
+      "state": "finished"
+    },
+    "9e5fad7a9ec84dd1ef312c3458f7c32f8d00ab02bcc6eedc5d4675ab86408f20": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:MED:20261107T183532Z-c6f066bcb476-93a7d820",
+      "last_attempt_epoch": 1794076541.4034212,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "980",
+          "x-ratelimit-remaining-tokens": "6679",
+          "x-ratelimit-reset-requests": "28m48s",
+          "x-ratelimit-reset-tokens": "9.907s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"MED\",\"field\":\"Digest 1w\",\"digest\":\"Medifast’s Q3 revenue slightly exceeded expectations, driven by the rollout of the Trilogy brand and improved coach productivity, while adjusted EBITDA excluding interest income rose to $1.9 million from $1.7 million a year earlier. Shares jumped 6.2% after the release. CEO Nick Johnson highlighted training and compensation investments. [MED-1][MED-3]\"},{\"ticker\":\"MED\",\"field\":\"Digest 3w\",\"digest\":\"Medifast announced it would release its third‑quarter results for the period ended September 30, 2026 on October 26, 2026, with a conference call to follow. CEO Nick Johnson and CFO Jim Maloney were slated to discuss the results. [MED-3w-1]\"},{\"ticker\":\"MED\",\"field\":\"Digest 4w\",\"digest\":\"Medifast’s revenue is stabilizing as coach productivity and client retention improve, though a shrinking coach base continues to weigh on results. [MED-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 241,
+          "prompt_tokens": 1211,
+          "total_tokens": 1452
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "c6f066bcb4760fcaf5942040bc5f6951273e2dc7193095b6043402f434a0a031",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "980",
+          "x-ratelimit-remaining-tokens": "6679",
+          "x-ratelimit-reset-requests": "28m48s",
+          "x-ratelimit-reset-tokens": "9.907s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"MED\",\"field\":\"Digest 1w\",\"digest\":\"Medifast’s Q3 revenue slightly exceeded expectations, driven by the rollout of the Trilogy brand and improved coach productivity, while adjusted EBITDA excluding interest income rose to $1.9 million from $1.7 million a year earlier. Shares jumped 6.2% after the release. CEO Nick Johnson highlighted training and compensation investments. [MED-1][MED-3]\"},{\"ticker\":\"MED\",\"field\":\"Digest 3w\",\"digest\":\"Medifast announced it would release its third‑quarter results for the period ended September 30, 2026 on October 26, 2026, with a conference call to follow. CEO Nick Johnson and CFO Jim Maloney were slated to discuss the results. [MED-3w-1]\"},{\"ticker\":\"MED\",\"field\":\"Digest 4w\",\"digest\":\"Medifast’s revenue is stabilizing as coach productivity and client retention improve, though a shrinking coach base continues to weigh on results. [MED-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 241,
+          "prompt_tokens": 1211,
+          "total_tokens": 1452
+        }
+      },
+      "state": "finished"
+    },
+    "b2b1e5ddc518e02b350365d11873187b0ea17f6b06d6b1568b6e3548d9efce13": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:AMC:20261107T183401Z-03ac9a9ec739-fdf6adca",
+      "last_attempt_epoch": 1794076451.3401191,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "989",
+          "x-ratelimit-remaining-tokens": "5897",
+          "x-ratelimit-reset-requests": "15m50.4s",
+          "x-ratelimit-reset-tokens": "15.772s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"AMC\",\"field\":\"Digest 1w\",\"digest\":\"AMC released Q3 2026 outlook, detailing key metric estimates beyond top‑line figures. The company’s stock closed at $3.06, up 2.17% from the prior day. Analysts adjusted AMC’s fair value estimate from $3.12 to $3.37 per share, reflecting cautious optimism amid leverage and box‑office concerns.\"} ,{\"ticker\":\"AMC\",\"field\":\"Digest 2w\",\"digest\":\"AMC announced it will report third‑quarter 2026 results on November 4, 2026, following a scheduled earnings webcast.\"} ,{\"ticker\":\"AMC\",\"field\":\"Digest 3w\",\"digest\":\"AMC is highlighted as a fast‑paced, momentum‑driven stock that remains reasonably priced, making it attractive for bargain hunters.\"} ,{\"ticker\":\"AMC\",\"field\":\"Digest 4w\",\"digest\":\"AMC completed a $3.97 billion debt refinancing, issuing $2 billion first‑lien notes due 2031 and securing an $850 million first‑lien term loan facility.\"}]}",
+        "usage": {
+          "completion_tokens": 279,
+          "prompt_tokens": 1431,
+          "total_tokens": 1710
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "03ac9a9ec7390a58b9fad8deb077a5cd7839254747dbd9bcfe1df1ffa9647439",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "989",
+          "x-ratelimit-remaining-tokens": "5897",
+          "x-ratelimit-reset-requests": "15m50.4s",
+          "x-ratelimit-reset-tokens": "15.772s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"AMC\",\"field\":\"Digest 1w\",\"digest\":\"AMC released Q3 2026 outlook, detailing key metric estimates beyond top‑line figures. The company’s stock closed at $3.06, up 2.17% from the prior day. Analysts adjusted AMC’s fair value estimate from $3.12 to $3.37 per share, reflecting cautious optimism amid leverage and box‑office concerns.\"} ,{\"ticker\":\"AMC\",\"field\":\"Digest 2w\",\"digest\":\"AMC announced it will report third‑quarter 2026 results on November 4, 2026, following a scheduled earnings webcast.\"} ,{\"ticker\":\"AMC\",\"field\":\"Digest 3w\",\"digest\":\"AMC is highlighted as a fast‑paced, momentum‑driven stock that remains reasonably priced, making it attractive for bargain hunters.\"} ,{\"ticker\":\"AMC\",\"field\":\"Digest 4w\",\"digest\":\"AMC completed a $3.97 billion debt refinancing, issuing $2 billion first‑lien notes due 2031 and securing an $850 million first‑lien term loan facility.\"}]}",
+        "usage": {
+          "completion_tokens": 279,
+          "prompt_tokens": 1431,
+          "total_tokens": 1710
+        }
+      },
+      "state": "finished"
+    },
+    "b714c18721b1b08d6cba823e83942ddad189b5962e881395f0eecdad7f27e9fb": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:TUSK:20261107T183231Z-7e88859d3b08-dc561c67",
+      "last_attempt_epoch": 1794076361.0361903,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "998",
+          "x-ratelimit-remaining-tokens": "6179",
+          "x-ratelimit-reset-requests": "2m52.8s",
+          "x-ratelimit-reset-tokens": "13.657s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"TUSK\",\"field\":\"Digest 1w\",\"digest\":\"Mammoth Energy Services, Inc. reported that aviation leasing drove profitability ahead of schedule, with margins expanding to 27.2% during Q3 2026. The earnings call summary and transcript were released on October 30, 2026. [TUSK-1][TUSK-2][TUSK-3]\"},{\"ticker\":\"TUSK\",\"field\":\"Digest 3w\",\"digest\":\"A news and events update for Mammoth Energy Services, Inc. was posted on October 14, 2026. [TUSK-3w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 169,
+          "prompt_tokens": 787,
+          "total_tokens": 956
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "7e88859d3b08089eaa84aa6da4c82bbfc61b88d495b5827dc345c720fafffedf",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "998",
+          "x-ratelimit-remaining-tokens": "6179",
+          "x-ratelimit-reset-requests": "2m52.8s",
+          "x-ratelimit-reset-tokens": "13.657s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"TUSK\",\"field\":\"Digest 1w\",\"digest\":\"Mammoth Energy Services, Inc. reported that aviation leasing drove profitability ahead of schedule, with margins expanding to 27.2% during Q3 2026. The earnings call summary and transcript were released on October 30, 2026. [TUSK-1][TUSK-2][TUSK-3]\"},{\"ticker\":\"TUSK\",\"field\":\"Digest 3w\",\"digest\":\"A news and events update for Mammoth Energy Services, Inc. was posted on October 14, 2026. [TUSK-3w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 169,
+          "prompt_tokens": 787,
+          "total_tokens": 956
+        }
+      },
+      "state": "finished"
+    },
+    "d61c58a9d3a8e7481258f1531d8448bec6b0d2c2d9526ef143860f52e45d964e": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:PSBD:20261107T183321Z-7a4cea45d457-20a9aaf2",
+      "last_attempt_epoch": 1794076411.3024724,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "993",
+          "x-ratelimit-remaining-tokens": "6673",
+          "x-ratelimit-reset-requests": "10m4.8s",
+          "x-ratelimit-reset-tokens": "9.952s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"PSBD\",\"field\":\"Digest 1w\",\"digest\":\"Palmer Square Capital BDC (PSBD) is expected to release its Q3 2026 earnings before the market opens on Wednesday, November 4th, with analysts projecting earnings of $0.38 per share and revenue of $26.69 million. [PSBD-1][PSBD-2]\"},{\"ticker\":\"PSBD\",\"field\":\"Digest 3w\",\"digest\":\"On October 14, 2026, Palmer Square Capital BDC announced it would release its third‑quarter 2026 financial results before the market opens on November 4, 2026, and host a conference call at 1:00 pm ET to discuss the performance. [PSBD-3w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 181,
+          "prompt_tokens": 992,
+          "total_tokens": 1173
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "7a4cea45d45720bea5b2d4c08579d1eef259f66c3f6a737d5eaa8202e255a257",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "993",
+          "x-ratelimit-remaining-tokens": "6673",
+          "x-ratelimit-reset-requests": "10m4.8s",
+          "x-ratelimit-reset-tokens": "9.952s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"PSBD\",\"field\":\"Digest 1w\",\"digest\":\"Palmer Square Capital BDC (PSBD) is expected to release its Q3 2026 earnings before the market opens on Wednesday, November 4th, with analysts projecting earnings of $0.38 per share and revenue of $26.69 million. [PSBD-1][PSBD-2]\"},{\"ticker\":\"PSBD\",\"field\":\"Digest 3w\",\"digest\":\"On October 14, 2026, Palmer Square Capital BDC announced it would release its third‑quarter 2026 financial results before the market opens on November 4, 2026, and host a conference call at 1:00 pm ET to discuss the performance. [PSBD-3w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 181,
+          "prompt_tokens": 992,
+          "total_tokens": 1173
+        }
+      },
+      "state": "finished"
+    },
+    "dd29b6e026f3e431496acb68c7d1165af2c6d12f74ee368a3a8ce31236cb3c0a": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:ECVT:20261107T183301Z-0cba51f3d9a5-72834e62",
+      "last_attempt_epoch": 1794076391.294876,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "995",
+          "x-ratelimit-remaining-tokens": "6930",
+          "x-ratelimit-reset-requests": "7m12s",
+          "x-ratelimit-reset-tokens": "8.025s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"ECVT\",\"field\":\"Digest 1w\",\"digest\":\"Ecovyst Inc. amended and restated its severance plan on October 22, 2026, and revised executive severance benefit rules in an 8‑K filing on October 28, 2026. The company also scheduled a third‑quarter earnings conference call for November 5, 2026, noting recent share price declines but a positive 1‑year total shareholder return. [ECVT-1][ECVT-2][ECVT-3]\"},{\"ticker\":\"ECVT\",\"field\":\"Digest 2w\",\"digest\":\"Ecovyst Inc. announced a third‑quarter 2026 earnings conference call and audio‑only webcast to be held on November 5, 2026 at 11:00 am ET. [ECVT-2w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 225,
+          "prompt_tokens": 901,
+          "total_tokens": 1126
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "0cba51f3d9a5257133ab194b6cd81d2593f20e4d2b6618033a2040265142a2d4",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "995",
+          "x-ratelimit-remaining-tokens": "6930",
+          "x-ratelimit-reset-requests": "7m12s",
+          "x-ratelimit-reset-tokens": "8.025s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"ECVT\",\"field\":\"Digest 1w\",\"digest\":\"Ecovyst Inc. amended and restated its severance plan on October 22, 2026, and revised executive severance benefit rules in an 8‑K filing on October 28, 2026. The company also scheduled a third‑quarter earnings conference call for November 5, 2026, noting recent share price declines but a positive 1‑year total shareholder return. [ECVT-1][ECVT-2][ECVT-3]\"},{\"ticker\":\"ECVT\",\"field\":\"Digest 2w\",\"digest\":\"Ecovyst Inc. announced a third‑quarter 2026 earnings conference call and audio‑only webcast to be held on November 5, 2026 at 11:00 am ET. [ECVT-2w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 225,
+          "prompt_tokens": 901,
+          "total_tokens": 1126
+        }
+      },
+      "state": "finished"
+    },
+    "dec53a81b39297f5339f0b1996912aae160153b683e1f6cd74661d617cd181ae": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:BCAL:20261107T183241Z-6af18c62e9bf-812b6a20",
+      "last_attempt_epoch": 1794076371.039427,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "997",
+          "x-ratelimit-remaining-tokens": "6869",
+          "x-ratelimit-reset-requests": "4m19.2s",
+          "x-ratelimit-reset-tokens": "8.482s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"BCAL\",\"field\":\"Digest 1w\",\"digest\":\"California BanCorp reported net income of $14.0 million for its third quarter of 2026. [BCAL-1]\"}]}",
+        "usage": {
+          "completion_tokens": 101,
+          "prompt_tokens": 466,
+          "total_tokens": 567
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "6af18c62e9bf64492d625ff1f5d24e241342972422f13c90eaf066e3ade72e8e",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "997",
+          "x-ratelimit-remaining-tokens": "6869",
+          "x-ratelimit-reset-requests": "4m19.2s",
+          "x-ratelimit-reset-tokens": "8.482s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"BCAL\",\"field\":\"Digest 1w\",\"digest\":\"California BanCorp reported net income of $14.0 million for its third quarter of 2026. [BCAL-1]\"}]}",
+        "usage": {
+          "completion_tokens": 101,
+          "prompt_tokens": 466,
+          "total_tokens": 567
+        }
+      },
+      "state": "finished"
+    },
+    "eb53a8014d05363ecbd5c39bbb2bdade30674797876603eb2e44adc22b1329a7": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:LUNR:20261107T183541Z-b2766876cdcd-37f51886",
+      "last_attempt_epoch": 1794076551.4308624,
+      "last_result": {
+        "error": "{\"error\": {\"message\": \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", \"type\": \"invalid_request_error\", \"code\": \"json_validate_failed\", \"failed_generation\": \"{\\\"digests\\\":[{\\\"ticker\\\":\\\"LUNR\\\",\\\"field\\\":\\\"Digest 1w\\\",\\\"digest\\\":\\\"Intuitive Machines stock fell over 25% in October 2026, with analysts debating its future direction. The company scheduled its Q3 2026 financial results for November 12, 2026, and will hold a conference call that day at 8:30 am ET. [LUNR-1][LUNR-2][LUNR-3]\\\"},{\\\"ticker\\\":\\\"LUNR\\\",\\\"field\\\":\\\"Digest 2w\\\",\\\"digest\\\":\\\"On October 22, 2026, Intuitive Machines appointed Dr. Christopher Scolese to its Board of Directors, effective immediately, while board member Michael Blitzer resigned. [LUNR-2w-1]\\\"},{\\\"ticker\\\":\\\"LUNR\\\",\\\"field\\\":\\\"Digest 3w\\\",\\\"digest\\\":\\\"By October 14, 2026, Intuitive Machines shares were down 19.1% in the prior week and 31.9% YTD, closing at $12.18, though its three‑year shareholder return remain",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "979",
+          "x-ratelimit-remaining-tokens": "6075",
+          "x-ratelimit-reset-requests": "30m14.4s",
+          "x-ratelimit-reset-tokens": "14.437s"
+        },
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "HTTP_400",
+      "prompt_sha256": "b2766876cdcddab00f6431ab05e35adbbdaedd051f5406c35e1a82825f8c3e34",
+      "response": {
+        "error": "{\"error\": {\"message\": \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", \"type\": \"invalid_request_error\", \"code\": \"json_validate_failed\", \"failed_generation\": \"{\\\"digests\\\":[{\\\"ticker\\\":\\\"LUNR\\\",\\\"field\\\":\\\"Digest 1w\\\",\\\"digest\\\":\\\"Intuitive Machines stock fell over 25% in October 2026, with analysts debating its future direction. The company scheduled its Q3 2026 financial results for November 12, 2026, and will hold a conference call that day at 8:30 am ET. [LUNR-1][LUNR-2][LUNR-3]\\\"},{\\\"ticker\\\":\\\"LUNR\\\",\\\"field\\\":\\\"Digest 2w\\\",\\\"digest\\\":\\\"On October 22, 2026, Intuitive Machines appointed Dr. Christopher Scolese to its Board of Directors, effective immediately, while board member Michael Blitzer resigned. [LUNR-2w-1]\\\"},{\\\"ticker\\\":\\\"LUNR\\\",\\\"field\\\":\\\"Digest 3w\\\",\\\"digest\\\":\\\"By October 14, 2026, Intuitive Machines shares were down 19.1% in the prior week and 31.9% YTD, closing at $12.18, though its three‑year shareholder return remain",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "979",
+          "x-ratelimit-remaining-tokens": "6075",
+          "x-ratelimit-reset-requests": "30m14.4s",
+          "x-ratelimit-reset-tokens": "14.437s"
+        },
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    },
+    "f094dd69baf3c47a930698660babc506527a256831a9f97ff227313727ca64a9": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261107T183202Z-groq:groq:FCEL:20261107T183331Z-84aa9cf706b3-0456da86",
+      "last_attempt_epoch": 1794076421.3067007,
+      "last_result": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "992",
+          "x-ratelimit-remaining-tokens": "6522",
+          "x-ratelimit-reset-requests": "11m31.2s",
+          "x-ratelimit-reset-tokens": "11.085s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"FCEL\",\"field\":\"Digest 1w\",\"digest\":\"FuelCell Energy completed the second tranche of a $49 million Export‑Import Bank financing, bringing the total package to $49 million to support a green‑energy project in South Korea. The financing was finalized on 2026‑10‑29. The company’s shares fell 12% on 2026‑10‑30 despite the funding, while competitors Bloom Energy and Plug Power also saw declines. [FCEL-1][FCEL-2][FCEL-3]\"},{\"ticker\":\"FCEL\",\"field\":\"Digest 2w\",\"digest\":\"On 2026‑10‑22, FuelCell Energy’s FuelCell Energy Block System received a 99.873% rating in the PJM Interconnection’s Effective Load Carrying Capability assessment, indicating high reliability of the system. [FCEL-2w-1]\"},{\"ticker\":\"FCEL\",\"field\":\"Digest 3w\",\"digest\":\"FuelCell Energy appointed John Dansby as Senior Vice President, Scale Up Manufacturing, to lead expansion of its Connecticut facility toward 500 MW of annual production capacity, aiming to meet growing demand for distributed power systems. [FCEL-3w-1]\"},{\"ticker\":\"FCEL\",\"field\":\"Digest 4w\",\"digest\":\"On 2026‑10‑08, FuelCell Energy was mentioned among companies highlighted for significant stock movements, alongside Champion Homes, Strategy, Penguin Solutions, and Cognex. [FCEL-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 333,
+          "prompt_tokens": 1192,
+          "total_tokens": 1525
+        }
+      },
+      "last_status": "OK",
+      "prompt_sha256": "84aa9cf706b3f5cd39cdb6500cc57c892ec2738dc89b687b4c63555352a3f55d",
+      "response": {
+        "error": "",
+        "finish_reason": "stop",
+        "http_status": 200,
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "992",
+          "x-ratelimit-remaining-tokens": "6522",
+          "x-ratelimit-reset-requests": "11m31.2s",
+          "x-ratelimit-reset-tokens": "11.085s"
+        },
+        "status": "OK",
+        "text": "{\"digests\":[{\"ticker\":\"FCEL\",\"field\":\"Digest 1w\",\"digest\":\"FuelCell Energy completed the second tranche of a $49 million Export‑Import Bank financing, bringing the total package to $49 million to support a green‑energy project in South Korea. The financing was finalized on 2026‑10‑29. The company’s shares fell 12% on 2026‑10‑30 despite the funding, while competitors Bloom Energy and Plug Power also saw declines. [FCEL-1][FCEL-2][FCEL-3]\"},{\"ticker\":\"FCEL\",\"field\":\"Digest 2w\",\"digest\":\"On 2026‑10‑22, FuelCell Energy’s FuelCell Energy Block System received a 99.873% rating in the PJM Interconnection’s Effective Load Carrying Capability assessment, indicating high reliability of the system. [FCEL-2w-1]\"},{\"ticker\":\"FCEL\",\"field\":\"Digest 3w\",\"digest\":\"FuelCell Energy appointed John Dansby as Senior Vice President, Scale Up Manufacturing, to lead expansion of its Connecticut facility toward 500 MW of annual production capacity, aiming to meet growing demand for distributed power systems. [FCEL-3w-1]\"},{\"ticker\":\"FCEL\",\"field\":\"Digest 4w\",\"digest\":\"On 2026‑10‑08, FuelCell Energy was mentioned among companies highlighted for significant stock movements, alongside Champion Homes, Strategy, Penguin Solutions, and Cognex. [FCEL-4w-1]\"}]}",
+        "usage": {
+          "completion_tokens": 333,
+          "prompt_tokens": 1192,
+          "total_tokens": 1525
+        }
+      },
+      "state": "finished"
+    }
+  },
+  "cooldown_kind": null,
+  "cooldown_until_epoch": 0.0,
+  "created_utc": "2026-11-07T18:32:31.022780Z",
+  "deadline_epoch": 1794078151.0227802,
+  "effective_local_caps": {
+    "max_attempts_per_call": 1,
+    "max_input_chars": 14000,
+    "max_output_tokens": 1024,
+    "max_requests": 100,
+    "max_total_tokens": 450000,
+    "min_interval_seconds": 10.0,
+    "provider_deadline_seconds": 1800.0,
+    "timeout_seconds": 55.0
+  },
+  "last_request_started_epoch": 1794076551.4308624,
+  "next_allowed_epoch": 1794076561.4308624,
+  "provider": "groq",
+  "request_attempts": 21,
+  "reserved_token_upper_bound": 95599,
+  "run_started_epoch": 1794076351.0227802,
+  "updated_utc": "2026-11-07T18:35:54.467075Z",
+  "version": 1
+}
