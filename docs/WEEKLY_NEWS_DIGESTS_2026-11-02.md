@@ -45,8 +45,11 @@ four-period Gemini adapter. Original four-day contracts retain their existing
 adapter. Requests batch several ticker/period items together, bounded by the
 existing item count and input-character limits. Every item's evidence includes
 the company, period, saved cutoff, original publication precision, URL,
-source summary, source and provenance. Evidence IDs are validated separately
-for each item, so a citation from another period is rejected.
+source summary, source and provenance. Each digest is requested at up to 600
+characters including references. Evidence IDs are checked against each item's
+own bucket. Returned text with missing, invalid or cross-bucket references
+or excessive length is kept intact. The primary CSV shows the warning with
+the text; the details CSV keeps the original text and a separate status.
 
 All four periods share the existing atomic saved-run Gemini attempt ledger.
 Every attempt, including a transient retry, reserves from that same budget;
@@ -57,11 +60,11 @@ silently raise the approved budget. Provider failures, model omissions,
 invalid citations and unavailable keys remain explicit per-period statuses.
 API summaries are Gemini inputs only and never stand in for generated text.
 
-Previously successful Gemini summaries are retained independently per period.
-Batch checkpoints save each completed period immediately. Completion can
-restore later-period successes even when Daily Digest already exists, bound
-to the same saved evidence and cutoff. Article merges and rebucketing clear
-only affected summaries rather than attaching old text to new stories.
+Previously returned Gemini summaries and their warnings are retained
+independently per period. Batch checkpoints save them immediately, bound to the
+same evidence and cutoff. Completion can restore later periods even when Daily
+Digest already exists. Article merges and rebucketing clear only affected
+summaries rather than attaching old text to new stories.
 
 No live provider request, Gemini call, collection, workflow dispatch, resume or
 schedule change was performed for this implementation. Offline fake-provider

@@ -32,12 +32,13 @@
     "mistral",
     "summarize",
     "openrouter",
-    "github"
+    "github",
+    "sumy"
   ],
   "provider_settings": {
     "nvidia": {
       "max_requests": 40,
-      "max_attempts_per_call": 2,
+      "max_attempts_per_call": 1,
       "max_input_chars": 14000,
       "max_output_tokens": 2048,
       "max_total_tokens": 100000,
@@ -50,7 +51,7 @@
     },
     "groq": {
       "max_requests": 12,
-      "max_attempts_per_call": 2,
+      "max_attempts_per_call": 1,
       "max_input_chars": 14000,
       "max_output_tokens": 1024,
       "max_total_tokens": 70000,
@@ -59,11 +60,11 @@
       "model": "openai/gpt-oss-20b",
       "endpoint": "https://api.groq.com/openai/v1/chat/completions",
       "key_env": "GROQ_API_KEY",
-      "min_interval_seconds": 65
+      "min_interval_seconds": 10
     },
     "gemini": {
       "max_requests": 12,
-      "max_attempts_per_call": 2,
+      "max_attempts_per_call": 1,
       "max_input_chars": 14000,
       "max_output_tokens": 1024,
       "max_total_tokens": 70000,
@@ -76,7 +77,7 @@
     },
     "cerebras": {
       "max_requests": 12,
-      "max_attempts_per_call": 2,
+      "max_attempts_per_call": 1,
       "max_input_chars": 14000,
       "max_output_tokens": 1024,
       "max_total_tokens": 70000,
@@ -89,7 +90,7 @@
     },
     "mistral": {
       "max_requests": 12,
-      "max_attempts_per_call": 2,
+      "max_attempts_per_call": 1,
       "max_input_chars": 14000,
       "max_output_tokens": 1024,
       "max_total_tokens": 70000,
@@ -101,8 +102,8 @@
       "endpoint": "https://api.mistral.ai/v1/chat/completions"
     },
     "openrouter": {
-      "max_requests": 50,
-      "max_attempts_per_call": 2,
+      "max_requests": 12,
+      "max_attempts_per_call": 1,
       "max_input_chars": 14000,
       "max_output_tokens": 1024,
       "max_total_tokens": 70000,
@@ -110,7 +111,7 @@
       "provider_deadline_seconds": 1800,
       "model": "openrouter/free",
       "key_env": "OPENROUTER_API_KEY",
-      "min_interval_seconds": 3,
+      "min_interval_seconds": 4,
       "endpoint": "https://openrouter.ai/api/v1/chat/completions"
     },
     "summarize": {
@@ -135,6 +136,18 @@
       "timeout_seconds": 15,
       "provider_deadline_seconds": 1800,
       "model": "local-extractive",
+      "key_env": "",
+      "min_interval_seconds": 1
+    },
+    "sumy": {
+      "max_requests": 30,
+      "max_attempts_per_call": 1,
+      "max_input_chars": 14000,
+      "max_output_tokens": 1024,
+      "max_total_tokens": 50000,
+      "timeout_seconds": 15,
+      "provider_deadline_seconds": 1800,
+      "model": "sumy-lexrank",
       "key_env": "",
       "min_interval_seconds": 1
     }

@@ -27,7 +27,14 @@ MAX_GEMINI_INPUT_CHARS = 24_000
 # including bounded retry room. The run coordinator may pass a smaller remainder.
 MAX_GEMINI_BATCHES = 16
 MAX_GEMINI_REQUESTS = 64
-MAX_DIGEST_CHARS = 300
+MAX_DIGEST_CHARS = 600
+MAX_OUTPUT_TOKENS_PER_TICKER = 256
+DIGEST_WARNING_LABELS = {
+    "INVALID_EVIDENCE_REFERENCE": "Unverified: missing or invalid evidence references",
+    "DIGEST_TOO_LONG": f"Over {MAX_DIGEST_CHARS} characters",
+    "INVALID_EVIDENCE_REFERENCE_AND_TOO_LONG": (
+        f"Unverified: missing or invalid evidence references; over {MAX_DIGEST_CHARS} characters"),
+}
 
 # Collector statuses that mean the feed could not establish an observed zero.
 # Keep these outcomes visible when there is no dated evidence for Gemini.
@@ -167,10 +174,10 @@ def _news_slot_text(row: pd.Series, bases: tuple[str, ...], slot: int, limit: in
 
 
 class DigestResults(dict):
-    """Keep per-ticker rejection reasons without changing the batch interface."""
+    """Keep the returned text and its independent validation outcome."""
     def __init__(self):
         super().__init__()
-        self.rejection_statuses = {}
+        self.ticker_outcomes = {}
         self.batch_reports = []
 
 
@@ -191,11 +198,12 @@ def _gemini_digest_batch(
         separators=(",", ":"),
     )
     prompt = (
-        "Write one factual, concise sentence for each supplied ticker key, summarizing only the dated "
+        "Write a concise factual digest for each supplied ticker key, summarizing only the dated "
         "headlines and source-supplied summaries/descriptions provided. Use a supplied summary "
         "when useful. You have no article text beyond that supplied summary: do not imply "
         "you read linked articles, add outside facts, forecasts, sentiment, or investment "
-        "advice. Use at most 300 characters including references. Keep the evidence ID for each supported statement in brackets, such as "
+        f"advice. Use at most {MAX_DIGEST_CHARS} characters including references. "
+        "Keep the evidence ID for each supported statement in brackets, such as "
         "[XYZ-1]. Return JSON with a top-level digests array; each entry has string fields "
         "ticker and digest. Echo each ticker key exactly, including a bucket suffix if present. "
         "Each suffixed key is a separate time bucket; never combine evidence between keys. "
@@ -210,7 +218,8 @@ def _gemini_digest_batch(
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {
                 "responseMimeType": "application/json",
-                "maxOutputTokens": min(6400, max(1024, len(grouped) * 160)),
+                "maxOutputTokens": max(1024, min(MAX_GEMINI_TICKERS, len(grouped))
+                                       * MAX_OUTPUT_TOKENS_PER_TICKER),
             },
         },
         timeout=(5, 45),
@@ -218,40 +227,62 @@ def _gemini_digest_batch(
     response.raise_for_status()
     payload = response.json()
     text = payload["candidates"][0]["content"]["parts"][0]["text"]
-    parsed = json.loads(text)
-    if not isinstance(parsed, dict) or not isinstance(parsed.get("digests"), list):
-        raise ValueError("Gemini response has no digest array")
+    digests = DigestResults()
+    report = {"tickers_submitted": len(grouped), "input_characters": len(data),
+              "http_seconds": round(time.monotonic() - started, 3),
+              "usage": payload.get("usageMetadata", {}),
+              "finish_reason": payload.get("candidates", [{}])[0].get("finishReason")}
+    digests.batch_reports.append(report)
+    try:
+        parsed = json.loads(text)
+        if not isinstance(parsed, dict) or not isinstance(parsed.get("digests"), list):
+            raise ValueError("Gemini response has no digest array")
+    except (TypeError, ValueError) as exc:
+        # There is no safe ticker mapping for this text; retain it in the receipt.
+        status = "GEMINI_ERROR_" + type(exc).__name__.upper()
+        report.update(outcome=status, unparsed_response=text, accepted=0, retained_with_warnings=0)
+        return digests, status
     valid = {symbol for symbol, _ in grouped}
     valid_evidence = {
         symbol: {article["evidence_id"] for article in articles}
         for symbol, articles in grouped
     }
-    digests = DigestResults()
-    digests.rejection_statuses = {symbol: "MODEL_OMITTED_TICKER" for symbol in valid}
+    digests.ticker_outcomes = {symbol: "MODEL_OMITTED_TICKER" for symbol, _ in grouped}
+    unmatched_digests = []
     for entry in parsed.get("digests", []):
         if not isinstance(entry, dict):
             continue
         symbol = _ticker(entry.get("ticker"))
-        digest = re.sub(r"\s+", " ", str(entry.get("digest") or "")).strip()
-        citations = _citation_ids(digest)
+        digest = entry.get("digest")
+        if not isinstance(digest, str) or not digest.strip():
+            continue
         if symbol not in valid:
+            unmatched_digests.append({"ticker": symbol, "digest": digest,
+                                      "outcome": "UNEXPECTED_TICKER"})
             continue
-        if len(digest) > MAX_DIGEST_CHARS:
-            digests.rejection_statuses[symbol] = "DIGEST_TOO_LONG"
-            continue
-        if symbol in valid and digest and citations and citations.issubset(valid_evidence[symbol]):
-            digests[symbol] = digest
-            digests.rejection_statuses.pop(symbol, None)
-        else:
-            digests.rejection_statuses[symbol] = "INVALID_EVIDENCE_REFERENCE"
-    digests.batch_reports.append({"tickers_submitted": len(grouped), "input_characters": len(data),
-        "http_seconds": round(time.monotonic() - started, 3), "accepted": len(digests),
-        "ticker_outcomes": {symbol: "OK" if symbol in digests else digests.rejection_statuses[symbol] for symbol in valid},
-        "usage": payload.get("usageMetadata", {}),
-        "finish_reason": payload.get("candidates", [{}])[0].get("finishReason")})
+        citations = _citation_ids(digest)
+        invalid_reference = not citations or not citations.issubset(valid_evidence[symbol])
+        too_long = len(digest) > MAX_DIGEST_CHARS
+        status = ("INVALID_EVIDENCE_REFERENCE_AND_TOO_LONG" if invalid_reference and too_long
+                  else "INVALID_EVIDENCE_REFERENCE" if invalid_reference
+                  else "DIGEST_TOO_LONG" if too_long else "OK")
+        if symbol in digests:
+            # Keep every alternate in the receipt; prefer a valid digest in the CSV.
+            if digests.ticker_outcomes[symbol] == "OK" or status != "OK":
+                unmatched_digests.append({"ticker": symbol, "digest": digest, "outcome": status,
+                                          "reason": "DUPLICATE_TICKER"})
+                continue
+            unmatched_digests.append({"ticker": symbol, "digest": digests[symbol],
+                                      "outcome": digests.ticker_outcomes[symbol],
+                                      "reason": "DUPLICATE_TICKER"})
+        digests[symbol] = digest
+        digests.ticker_outcomes[symbol] = status
+    accepted = sum(status == "OK" for status in digests.ticker_outcomes.values())
+    report.update(accepted=accepted, retained_with_warnings=len(digests) - accepted,
+                  unmatched_digests=unmatched_digests, ticker_outcomes=digests.ticker_outcomes)
     if not digests:
         return digests, "NO_VALID_DIGESTS"
-    return digests, "OK" if len(digests) == len(grouped) else "PARTIAL"
+    return digests, "OK" if accepted == len(grouped) else "PARTIAL"
 
 
 def _gemini_digests(
@@ -386,18 +417,16 @@ def _gemini_digests(
         digests.update(batch_digests)
         digests.batch_reports.extend(getattr(batch_digests, "batch_reports", []))
         for symbol, _ in batch:
-            statuses[symbol] = (
-                "OK" if symbol in batch_digests
-                else (getattr(batch_digests, "rejection_statuses", {}).get(symbol)
-                      or ("NO_DIGEST_RETURNED" if batch_status == "PARTIAL" else batch_status))
-            )
+            outcome = getattr(batch_digests, "ticker_outcomes", {}).get(symbol)
+            statuses[symbol] = outcome or ("OK" if symbol in batch_digests
+                else "NO_DIGEST_RETURNED" if batch_status == "PARTIAL" else batch_status)
         if on_batch is not None:
             on_batch(digests, dict(statuses), calls)
 
     successes = sum(status == "OK" for status in statuses.values())
     if successes == len(statuses) and len(statuses) == len(grouped):
         overall = "OK"
-    elif successes:
+    elif digests:
         overall = "PARTIAL"
     else:
         overall = next(iter(statuses.values()), "NO_VALID_DIGESTS")
@@ -486,12 +515,14 @@ def _enrich_weekly_frame(frame, *, gemini_key, now, priority_tickers, max_reques
         for (index, week), (key, records) in row_items.items():
             prefix = f"Digest {week}w"
             if retained[index, week]:
-                out.at[index, prefix + " AI Status"] = "EXISTING_DIGEST"
+                status = out.at[index, prefix + " AI Status"]
+                if status not in DIGEST_WARNING_LABELS:
+                    out.at[index, prefix + " AI Status"] = "EXISTING_DIGEST"
             elif key in successes:
                 out.at[index, prefix] = successes[key]
                 out.at[index, prefix + " Method"] = "gemini_headline_digest"
                 out.at[index, prefix + " Provider"] = "gemini"
-                out.at[index, prefix + " AI Status"] = "OK"
+                out.at[index, prefix + " AI Status"] = statuses.get(key, "OK")
             else:
                 news_status = out.at[index, NEWS_BUCKETS[week - 1]["status"]] if NEWS_BUCKETS[week - 1]["status"] in out else ""
                 out.at[index, prefix + " AI Status"] = (statuses.get(key, default_status) if records
@@ -525,7 +556,8 @@ def _enrich_weekly_frame(frame, *, gemini_key, now, priority_tickers, max_reques
             # Already checkpointed successes survive a later batch/write error.
             for index, week in row_items:
                 field = f"Digest {week}w AI Status"
-                if out.at[index, field] not in {"OK", "EXISTING_DIGEST", "NO_QUALIFYING_NEWS"}:
+                if (_blank(out.at[index, f"Digest {week}w"])
+                        and out.at[index, field] != "NO_QUALIFYING_NEWS"):
                     out.at[index, field] = "GEMINI_ERROR_" + type(exc).__name__.upper()
             sync_aliases()
     out.attrs["gemini_request_count"] = calls
@@ -599,8 +631,8 @@ def enrich_news_frame(
     providers: dict[str, str] = {}
     ai_status_by_ticker: dict[str, str] = {}
     ai_status = "GEMINI_API_KEY_MISSING" if not gemini_key else "NO_QUALIFYING_NEWS"
-    # API summaries are evidence for Gemini only. Failed, omitted or invalid
-    # model output stays blank with its reason preserved in AI status.
+    # API summaries are evidence for Gemini only. Missing model output stays
+    # blank; returned text is retained with any validation warning.
     gemini_records = dict(records_by_ticker)
     calls_used = 0
     request_count_seen = 0
@@ -611,6 +643,7 @@ def enrich_news_frame(
                 nonlocal request_count_seen, checkpoint_callback_failed
                 request_count_seen = request_count
                 digests.update(successes)
+                ai_status_by_ticker.update(statuses)
                 for successful_symbol in successes:
                     methods[successful_symbol] = "gemini_headline_digest"
                     providers[successful_symbol] = "gemini"
@@ -618,7 +651,7 @@ def enrich_news_frame(
                     symbol = _ticker(candidate.get("Ticker"))
                     if symbol in successes and _blank(candidate.get("Daily Digest")):
                         out.at[idx, "Daily Digest"] = successes[symbol]
-                        out.at[idx, "Daily Digest AI Status"] = "OK"
+                        out.at[idx, "Daily Digest AI Status"] = statuses.get(symbol, "OK")
                         out.at[idx, "Daily Digest Method"] = "gemini_headline_digest"
                         out.at[idx, "Daily Digest Provider"] = "gemini"
                 out.attrs["gemini_request_count"] = request_count
@@ -660,9 +693,11 @@ def enrich_news_frame(
             out.at[index, "Daily Digest"] = digests[symbol]
             out.at[index, "Daily Digest Method"] = methods.get(symbol, "")
             out.at[index, "Daily Digest Provider"] = providers.get(symbol, "")
+        saved_status = row.get("Daily Digest AI Status")
         out.at[index, "Daily Digest AI Status"] = (
-            "EXISTING_DIGEST" if original_digest_by_index.get(index, False)
-            else "OK" if symbol in digests and methods.get(symbol) == "gemini_headline_digest"
+            (saved_status if saved_status in DIGEST_WARNING_LABELS else "EXISTING_DIGEST")
+            if original_digest_by_index.get(index, False)
+            else ai_status_by_ticker.get(symbol, "OK") if symbol in digests
             else ai_status_by_ticker.get(symbol, ai_status) if records
             else str(out.at[index, "News Status"])
             if str(out.at[index, "News Status"]) in UNAVAILABLE_NEWS_STATUSES

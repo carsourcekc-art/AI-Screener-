@@ -198,7 +198,7 @@ def test_headlines_without_own_current_date_are_excluded(monkeypatch):
     assert result.loc[0, "Daily Digest AI Status"] == "OK"
 
 
-def test_gemini_digest_with_invalid_evidence_id_is_rejected(monkeypatch):
+def test_gemini_digest_with_invalid_evidence_id_is_retained(monkeypatch):
     def post(*args, **kwargs):
         return Response({"candidates": [{"content": {"parts": [{
             "text": json.dumps({"digests": [{
@@ -219,8 +219,8 @@ def test_gemini_digest_with_invalid_evidence_id_is_rejected(monkeypatch):
         gemini_key="gemini-test",
         now=datetime(2026, 10, 6, 18, tzinfo=timezone.utc),
     )
-    assert result.loc[0, "Daily Digest"] == ""
-    assert result.loc[0, "Daily Digest Method"] == ""
+    assert result.loc[0, "Daily Digest"] == "Unsupported claim [OTHER-1]."
+    assert result.loc[0, "Daily Digest Method"] == "gemini_headline_digest"
     assert result.loc[0, "Daily Digest AI Status"] == "INVALID_EVIDENCE_REFERENCE"
 
 
@@ -241,6 +241,39 @@ def test_missing_gemini_key_is_graceful_and_never_makes_request(monkeypatch):
     )
     assert result.loc[0, "Daily Digest AI Status"] == "GEMINI_API_KEY_MISSING"
     assert result.loc[0, "Daily Digest"] == ""
+
+
+def test_unmappable_model_output_is_retained_in_batch_receipt(monkeypatch):
+    from screener import news_digest
+    responses = iter([
+        json.dumps({"digests": [
+            {"ticker": "AAA", "digest": "First draft without citation"},
+            {"ticker": "BBB", "digest": "Returned for an unrequested ticker [BBB-1]"},
+            {"ticker": "AAA", "digest": "Supported draft [AAA-1]"},
+        ]}),
+        '{"digests": [{"ticker": "AAA", "digest": "Incomplete',
+    ])
+    raw_responses = []
+
+    def post(*args, **kwargs):
+        prompt = kwargs["json"]["contents"][0]["parts"][0]["text"]
+        assert "at most 600 characters including references" in prompt
+        text = next(responses)
+        raw_responses.append(text)
+        return Response({"candidates": [{"content": {"parts": [{"text": text}]}}]})
+
+    monkeypatch.setattr(news_digest.requests, "post", post)
+    grouped = [("AAA", [{"evidence_id": "AAA-1"}])]
+    digests, outcome = news_digest._gemini_digest_batch(grouped, "fixture")
+    assert outcome == "OK"
+    assert digests == {"AAA": "Supported draft [AAA-1]"}
+    assert {entry["digest"] for entry in digests.batch_reports[0]["unmatched_digests"]} == {
+        "First draft without citation", "Returned for an unrequested ticker [BBB-1]"}
+
+    digests, outcome = news_digest._gemini_digest_batch(grouped, "fixture")
+    assert not digests
+    assert outcome == "GEMINI_ERROR_JSONDECODEERROR"
+    assert digests.batch_reports[0]["unparsed_response"] == raw_responses[-1]
 
 
 def _bulk_news_frame(count, oversized_ticker=None):
@@ -349,7 +382,6 @@ def test_oversized_ticker_is_skipped_with_explicit_status(monkeypatch):
     assert [item["ticker"] for item in captured[0]] == ["T001"]
     assert result.loc[0, "Daily Digest AI Status"] == "AI_INPUT_LIMIT"
     assert result.loc[0, "Daily Digest"] == ""
-    assert len(result.loc[0, "Daily Digest"]) <= 300
     assert result.loc[1, "Daily Digest AI Status"] == "OK"
 
 

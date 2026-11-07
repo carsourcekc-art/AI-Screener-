@@ -1,0 +1,87 @@
+name: Isolated 100 Ticker Digest Comparison
+run-name: 100 ticker digest source comparison ${{ github.run_number }}
+
+on:
+  push:
+    branches: ['planning/api-improvements-20261029-oul8h6']
+    paths: ['outputs/field_test_requests_100/*.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: field-lab-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    # Never replay an interrupted provider attempt or reset its budget.
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate the unique request and pinned saved source
+        id: prepare
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: python -m screener.field_lab_100 prepare
+      - name: Install the local and HTTP dependencies
+        run: |
+          python -m pip install 'requests>=2.31,<3' 'sumy>=0.13,<0.14'
+          python -m nltk.downloader punkt punkt_tab
+          python -c "from sumy.nlp.tokenizers import Tokenizer; Tokenizer('english').to_sentences('The local summarizer is ready.')"
+      - name: Compare all sources independently
+        id: compare
+        timeout-minutes: 38
+        env:
+          GROQ_API_KEY: ${{ secrets.groq_api || secrets.GROQ_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.Nvidia_api || secrets.NVIDIA_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API || secrets.CEREBRAS_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API || secrets.MISTRAL_API_KEY }}
+          SUMMARIZE_API_KEY: ${{ secrets.SUMMARIZE_FREE || secrets.SUMMARIZE_API_KEY || secrets.summarize_api }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER || secrets.OPENROUTER_API_KEY || secrets.openrouter_api }}
+        run: python -m screener.field_lab_100 run --config "$FIELD_LAB_100_CONFIG"
+      - name: Retain partial data if the comparison stops early
+        if: always() && steps.compare.outcome == 'failure'
+        run: |
+          if test -f "$FIELD_LAB_100_OUTPUT/manifest.json"; then
+            python -m screener.field_lab_100 finalize --config "$FIELD_LAB_100_CONFIG"
+          fi
+      - name: Show the comparison report
+        if: always() && steps.prepare.outcome == 'success'
+        run: |
+          if test -f "$FIELD_LAB_100_OUTPUT/REPORT.md"; then
+            cat "$FIELD_LAB_100_OUTPUT/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Download comparison results
+        if: always() && steps.prepare.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: isolated-digest-100-${{ github.run_id }}
+          path: ${{ env.FIELD_LAB_100_OUTPUT }}/
+          retention-days: 7
+      - name: Save the isolated results on the working branch
+        if: always() && steps.prepare.outcome == 'success'
+        run: |
+          if ! test -f "$FIELD_LAB_100_OUTPUT/manifest.json"; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$FIELD_LAB_100_OUTPUT"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Save isolated 100 ticker digest comparison"
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+          done
+          exit 1

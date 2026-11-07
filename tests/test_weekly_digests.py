@@ -31,7 +31,7 @@ def frame():
     return pd.DataFrame(rows)
 
 
-def fake_http(monkeypatch, omit=None):
+def fake_http(monkeypatch, omit=None, warn=None):
     calls = []
     def post(url, **kwargs):
         prompt = kwargs["json"]["contents"][0]["parts"][0]["text"]
@@ -41,7 +41,9 @@ def fake_http(monkeypatch, omit=None):
             def raise_for_status(self): pass
             def json(self):
                 return {"candidates": [{"content": {"parts": [{"text": json.dumps({"digests": [
-                    {"ticker": item["ticker"], "digest": f'Development [{item["headlines"][0]["evidence_id"]}]'}
+                    {"ticker": item["ticker"], "digest": (
+                        "Development without a citation" if item["ticker"] == warn
+                        else f'Development [{item["headlines"][0]["evidence_id"]}]')}
                     for item in items if item["ticker"] != omit]})}]}}]}
         return Response()
     monkeypatch.setattr(news_digest.requests, "post", post)
@@ -131,8 +133,9 @@ def test_merge_and_rebucket_invalidate_only_changed_bucket_digest(monkeypatch):
     assert pd.isna(shifted.at[0, "Daily Digest"])
 
 
-def test_real_completion_persists_later_buckets_and_restores_checkpoint(monkeypatch, tmp_path):
-    calls = fake_http(monkeypatch)
+@pytest.mark.parametrize("warn", [None, "AAA:4W"])
+def test_real_completion_persists_later_buckets_and_restores_checkpoint(monkeypatch, tmp_path, warn):
+    calls = fake_http(monkeypatch, warn=warn)
     path = Path(__file__).parents[1] / "scripts/finish_full_screener_run.py"
     spec = importlib.util.spec_from_file_location("weekly_finish", path)
     module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
@@ -150,24 +153,39 @@ def test_real_completion_persists_later_buckets_and_restores_checkpoint(monkeypa
     saved = pd.read_csv(stage / "extended_chatgpt_reviewed.csv", keep_default_na=False)
     assert saved.at[0, "Daily Digest"] == "Previously complete [AAA-1]"
     assert saved.at[0, "Digest 4w"]
+    expected_status = "INVALID_EVIDENCE_REFERENCE" if warn else "OK"
+    assert saved.at[0, "Digest 4w AI Status"] == expected_status
+    assert result["retained_with_warnings"] == int(bool(warn))
     assert result["digests_by_bucket"] == {"1w": 1, "2w": 1, "3w": 1, "4w": 1}
     source.to_csv(stage / "extended_chatgpt_reviewed.csv", index=False)
     module.gemini_followup(stage, CUT.isoformat(), set(), checkpoint_path=checkpoint, lookback_days=7)
     assert len(calls) == 1  # Saved later buckets restored even when Daily Digest exists.
+    restored = pd.read_csv(stage / "extended_chatgpt_reviewed.csv", keep_default_na=False)
+    assert restored.at[0, "Digest 4w"] == saved.at[0, "Digest 4w"]
+    assert restored.at[0, "Digest 4w AI Status"] == (expected_status if warn else "EXISTING_DIGEST")
 
 
-def test_cross_bucket_citation_is_rejected(monkeypatch):
+def test_cross_bucket_digest_is_retained_and_warned_in_primary_export(monkeypatch):
+    digest = "Wrong bucket [AAA-3w-1]\n\nSecond paragraph with original spacing."
+
     def post(*args, **kwargs):
         class Response:
             def raise_for_status(self): pass
             def json(self):
                 return {"candidates": [{"content": {"parts": [{"text": json.dumps({"digests": [
-                    {"ticker": "AAA:2W", "digest": "Wrong bucket [AAA-3w-1]"}]})}]}}]}
+                    {"ticker": "AAA:2W", "digest": digest}]})}]}}]}
         return Response()
     monkeypatch.setattr(news_digest.requests, "post", post)
     result = news_digest.enrich_news_frame(frame().iloc[:1], gemini_key="fixture", now=CUT, lookback_days=7)
-    assert result.at[0, "Digest 2w"] == ""
+    assert result.at[0, "Digest 2w"] == digest
     assert result.at[0, "Digest 2w AI Status"] == "INVALID_EVIDENCE_REFERENCE"
+    assert finviz_frame(result).at[0, "Digest 2w"] == (
+        "[Unverified: missing or invalid evidence references] " + digest)
+    assert details_frame(result).at[0, "Digest 2w"] == digest
+
+    replay = news_digest.enrich_news_frame(result, now=CUT, lookback_days=7)
+    assert replay.at[0, "Digest 2w"] == digest
+    assert replay.at[0, "Digest 2w AI Status"] == "INVALID_EVIDENCE_REFERENCE"
 
 
 def test_real_source_optional_stage_runs_all_four_buckets(monkeypatch, tmp_path):

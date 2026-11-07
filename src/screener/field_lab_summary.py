@@ -27,6 +27,7 @@ import urllib3
 ENDPOINT = 'https://summarize.free/api/v1/summarize/'
 _MARKER = '\n\nEvidence JSON:\n'
 _MAX_BYTES = 1024 * 1024
+_MAX_REDIRECTS = 3
 
 
 def _payload(prompt):
@@ -50,8 +51,6 @@ def _short(text, limit):
         if len(candidate) > limit:
             break
         kept = candidate
-        if len(kept) >= 90:
-            break
     if kept:
         return kept
     return text[:limit].rsplit(' ', 1)[0].rstrip(' ,;:') + '…' if len(text) > limit else text
@@ -69,7 +68,7 @@ class _Ledger:
         self.path = Path(output_directory) / f'provider_usage_{name}.json'
         self.lock = self.path.with_suffix('.lock')
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.maximum = max(1, min(100, int(settings.get('max_requests', 30))))
+        self.maximum = max(1, min(600, int(settings.get('max_requests', 30))))
         self.delay = max(0, float(settings.get('min_interval_seconds', 1)))
         self.timeout = max(1, min(180, float(settings.get('timeout_seconds', 45))))
         self.deadline = max(1, min(1800, float(settings.get('provider_deadline_seconds', 1800))))
@@ -125,7 +124,10 @@ class _Ledger:
     def finish(self, key, status, text='', extra=None):
         with self._locked() as state:
             state['items'][key] = {'status': status, 'text': text, **(extra or {})}
-            if status in {'QUOTA_EXHAUSTED', 'HTTP_401', 'HTTP_403'} and self.name == 'summarize':
+            http_status = int(status[5:]) if re.fullmatch(r'HTTP_\d{3}', status) else 0
+            if self.name == 'summarize' and (
+                status == 'QUOTA_EXHAUSTED' or http_status in {401, 402, 403, 429} or http_status >= 500
+            ):
                 state['blocked_status'] = status
 
 
@@ -140,7 +142,9 @@ def _wrap(ticker, values, failures, started, attempts, method_counts, details):
     result = _result(json.dumps({'digests': values, 'field_failures': failures}, ensure_ascii=False),
                      attempts=attempts, started=started,
                      error='; '.join(f'{k}:{v}' for k, v in method_counts.items())[:950],
-                     usage={'requests': attempts})
+                     usage={'requests': attempts, 'url_fetch_attempts': attempts,
+                            'http_hops': sum(int(item.get('http_hops', 0) or 0)
+                                             for item in details.values())})
     result['details'] = details
     return result
 
@@ -192,7 +196,7 @@ class SummarizeFreeProvider:
                         else:
                             raw = response.json()
                             summary = raw.get('summary') if isinstance(raw, dict) and raw.get('ok') is True else ''
-                            summary = _short(summary, max(1, 298 - len(evidence_id)))
+                            summary = _short(summary, max(1, 598 - len(evidence_id)))
                             if not summary:
                                 self.ledger.finish(key, 'EMPTY_RESPONSE')
                                 cached = {'status': 'EMPTY_RESPONSE'}
@@ -206,7 +210,7 @@ class SummarizeFreeProvider:
                 if cached.get('status') != 'OK':
                     failures[field] = cached.get('status', 'REQUEST_ERROR')
                     continue
-                summary = _short(cached.get('text', ''), max(1, 298 - len(evidence_id)))
+                summary = _short(cached.get('text', ''), max(1, 598 - len(evidence_id)))
                 if summary:
                     values.append({'ticker': data['ticker'], 'field': field,
                                    'digest': f'{summary} [{evidence_id}]'})
@@ -219,34 +223,60 @@ class SummarizeFreeProvider:
 
 
 class _ArticleParser(HTMLParser):
+    _BLOCKED = {'script', 'style', 'noscript', 'nav', 'header', 'footer', 'aside', 'form', 'svg', 'template'}
+    _CONTENT_MARKERS = ('article-body', 'article-content', 'story-body', 'story-content',
+                        'post-content', 'entry-content', 'article__body', 'story__body')
+
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.blocked = 0
         self.article_depth = 0
+        self.semantic_depth = 0
         self.title_depth = 0
+        self.blocked_tags = []
+        self.element_stack = []
         self.article = []
+        self.semantic = []
         self.body = []
         self.title = []
 
     def handle_starttag(self, tag, attrs):
-        if tag in {'script', 'style', 'noscript', 'nav', 'header', 'footer', 'aside', 'form', 'svg'}:
+        attrs = dict(attrs)
+        if tag in self._BLOCKED:
             self.blocked += 1
+            self.blocked_tags.append(tag)
         if tag in {'article', 'main'}:
             self.article_depth += 1
+        marker = ' '.join((attrs.get('class', ''), attrs.get('id', ''))).lower()
+        marked = any(value in marker for value in self._CONTENT_MARKERS)
+        if marked:
+            self.semantic_depth += 1
+        if tag not in {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
+                       'meta', 'param', 'source', 'track', 'wbr'}:
+            self.element_stack.append((tag, marked))
         if tag == 'title':
             self.title_depth += 1
         if tag in {'p', 'br', 'li', 'h1', 'h2', 'h3'}:
             self.body.append(' ')
             if self.article_depth:
                 self.article.append(' ')
+            if self.semantic_depth:
+                self.semantic.append(' ')
 
     def handle_endtag(self, tag):
-        if tag in {'script', 'style', 'noscript', 'nav', 'header', 'footer', 'aside', 'form', 'svg'} and self.blocked:
+        if tag in self._BLOCKED and tag in self.blocked_tags:
+            self.blocked_tags.remove(tag)
             self.blocked -= 1
         if tag in {'article', 'main'} and self.article_depth:
             self.article_depth -= 1
         if tag == 'title' and self.title_depth:
             self.title_depth -= 1
+        for index in range(len(self.element_stack) - 1, -1, -1):
+            if self.element_stack[index][0] == tag:
+                removed = self.element_stack[index:]
+                self.semantic_depth = max(0, self.semantic_depth - sum(marked for _, marked in removed))
+                del self.element_stack[index:]
+                break
 
     def handle_data(self, data):
         if self.title_depth:
@@ -255,6 +285,8 @@ class _ArticleParser(HTMLParser):
             self.body.append(data + ' ')
             if self.article_depth:
                 self.article.append(data + ' ')
+            if self.semantic_depth:
+                self.semantic.append(data + ' ')
 
 
 def _words(text):
@@ -269,6 +301,8 @@ def _looks_matching(expected, title):
 
 
 def _public_endpoint(url):
+    if not isinstance(url, str) or len(url) > 4096 or any(ord(ch) < 32 for ch in url):
+        raise ValueError('INVALID_URL')
     parsed = urlsplit(url)
     if parsed.scheme not in {'http', 'https'} or not parsed.hostname or parsed.username or parsed.password:
         raise ValueError('INVALID_URL')
@@ -290,44 +324,69 @@ def _public_endpoint(url):
 
 
 def _fetch_pinned(url, timeout):
-    parsed, host, ip = _public_endpoint(url)
-    port = parsed.port or (443 if parsed.scheme == 'https' else 80)
-    options = {'timeout': urllib3.Timeout(connect=min(timeout, 5), read=timeout), 'retries': False}
-    if parsed.scheme == 'https':
-        pool = urllib3.HTTPSConnectionPool(ip, port, cert_reqs='CERT_REQUIRED', ca_certs=certifi.where(),
-                                         assert_hostname=host, server_hostname=host, **options)
-    else:
-        pool = urllib3.HTTPConnectionPool(ip, port, **options)
-    path = parsed.path or '/'
-    if parsed.query:
-        path += '?' + parsed.query
-    try:
-        response = pool.urlopen('GET', path, headers={'Host': host, 'User-Agent': 'AI-Screener/1.0',
-                                  'Accept': 'text/html', 'Accept-Encoding': 'identity'},
-                                redirect=False, preload_content=False, retries=False)
+    current = url
+    seen = set()
+    http_hops = 0
+    for hop in range(_MAX_REDIRECTS + 1):
+        if current in seen:
+            return 310, current, '', http_hops
+        seen.add(current)
+        parsed, host, ip = _public_endpoint(current)
+        port = parsed.port or (443 if parsed.scheme == 'https' else 80)
+        options = {'timeout': urllib3.Timeout(connect=min(timeout, 5), read=timeout), 'retries': False}
+        if parsed.scheme == 'https':
+            pool = urllib3.HTTPSConnectionPool(ip, port, cert_reqs='CERT_REQUIRED', ca_certs=certifi.where(),
+                                             assert_hostname=host, server_hostname=host, **options)
+        else:
+            pool = urllib3.HTTPConnectionPool(ip, port, **options)
+        path = parsed.path or '/'
+        if parsed.query:
+            path += '?' + parsed.query
         try:
-            status = response.status
-            if status in {301, 302, 303, 307, 308}:
-                return status, response.headers.get('Location', ''), ''
-            if status != 200:
-                return status, '', ''
-            content_type = response.headers.get('Content-Type', '').lower()
-            if 'text/html' not in content_type and 'application/xhtml+xml' not in content_type:
-                return 415, '', ''
-            chunks, size = [], 0
-            while True:
-                chunk = response.read(65536, decode_content=True)
-                if not chunk:
-                    break
-                size += len(chunk)
-                if size > _MAX_BYTES:
-                    return 413, '', ''
-                chunks.append(chunk)
-            return status, '', b''.join(chunks).decode('utf-8', errors='replace')
+            http_hops += 1
+            response = pool.urlopen('GET', path, headers={'Host': host, 'User-Agent': 'AI-Screener/1.0',
+                                      'Accept': 'text/html', 'Accept-Encoding': 'identity'},
+                                    redirect=False, preload_content=False, retries=False)
+            try:
+                status = response.status
+                if status in {301, 302, 303, 307, 308}:
+                    location = response.headers.get('Location', '')
+                    if not location:
+                        return status, '', '', http_hops
+                    destination = urljoin(current, location)
+                    try:
+                        target = urlsplit(destination)
+                        if target.scheme not in {'http', 'https'} or not target.hostname or target.username or target.password:
+                            return 310, destination, '', http_hops
+                        if parsed.scheme == 'https' and target.scheme != 'https':
+                            return 311, destination, '', http_hops
+                        # Validate DNS and public address before following each hop.
+                        _public_endpoint(destination)
+                    except (ValueError, UnicodeError):
+                        return 310, destination, '', http_hops
+                    if hop >= _MAX_REDIRECTS:
+                        return 312, destination, '', http_hops
+                    current = destination
+                    continue
+                if status != 200:
+                    return status, current, '', http_hops
+                content_type = response.headers.get('Content-Type', '').lower()
+                if 'text/html' not in content_type and 'application/xhtml+xml' not in content_type:
+                    return 415, current, '', http_hops
+                chunks, size = [], 0
+                while True:
+                    chunk = response.read(65536, decode_content=True)
+                    if not chunk:
+                        break
+                    size += len(chunk)
+                    if size > _MAX_BYTES:
+                        return 413, current, '', http_hops
+                    chunks.append(chunk)
+                return status, current, b''.join(chunks).decode('utf-8', errors='replace'), http_hops
+            finally:
+                response.release_conn()
         finally:
-            response.release_conn()
-    finally:
-        pool.close()
+            pool.close()
 
 
 class LocalSummaryProvider:
@@ -354,6 +413,10 @@ class LocalSummaryProvider:
             url = item.get('url', '')
             key = hashlib.sha256(('fetch:' + url).encode()).hexdigest()
             summary, method = '', ''
+            extraction_method, redirect_location, final_url = '', '', ''
+            response_status, article_title, article_characters = None, '', 0
+            article_text_excerpt = ''
+            http_hops = 0
             try:
                 cached, allowed = self.ledger.reserve(key)
                 if allowed:
@@ -361,30 +424,81 @@ class LocalSummaryProvider:
                     # Redirects are deliberately not followed: each new destination
                     # needs fresh validation and its own separately reserved call.
                     try:
-                        code, location, html = _fetch_pinned(url, self.ledger.timeout)
-                        if code in {301, 302, 303, 307, 308} and location:
-                            status = 'REDIRECT_NOT_FOLLOWED'
+                        fetch_result = _fetch_pinned(url, self.ledger.timeout)
+                        if len(fetch_result) == 4:
+                            code, location, html, http_hops = fetch_result
+                        else:  # compatibility with injected three-value test adapters
+                            code, location, html = fetch_result
+                            http_hops = 1
+                        response_status = code
+                        if code in {301, 302, 303, 307, 308}:
+                            status = 'REDIRECT_NO_LOCATION'
+                            # Record the advertised destination for review only;
+                            # it is never fetched or trusted as article evidence.
+                            redirect_location = urljoin(url, location)
+                        elif code == 310:
+                            status = 'REDIRECT_DESTINATION_REJECTED'
+                            redirect_location = location
+                        elif code == 311:
+                            status = 'HTTPS_DOWNGRADE_BLOCKED'
+                            redirect_location = location
+                        elif code == 312:
+                            status = 'REDIRECT_LIMIT_EXCEEDED'
+                            redirect_location = location
                         elif code != 200:
                             status = f'HTTP_{code}'
+                            final_url = location or url
                         else:
+                            final_url = location or url
                             parser = _ArticleParser()
                             parser.feed(html)
                             actual_title = ' '.join(parser.title)
-                            extracted = ''.join(parser.article)
+                            article_title = _short(actual_title, 240)
+                            # Publisher templates often expose the story in a
+                            # named content container instead of <article>.
+                            # Prefer that, then semantic article/main, then the
+                            # page body after chrome has been removed.
+                            extracted = ''.join(parser.semantic).strip()
+                            extraction = 'NAMED_CONTENT'
+                            if len(extracted) < 120:
+                                extracted = ''.join(parser.article).strip()
+                                extraction = 'ARTICLE_OR_MAIN'
+                            if len(extracted) < 120:
+                                extracted = ''.join(parser.body).strip()
+                                extraction = 'CLEAN_BODY'
+                            article_characters = len(extracted)
+                            article_text_excerpt = _short(extracted, 5000)
                             if not _looks_matching(item.get('title'), actual_title):
                                 status = 'TITLE_MISMATCH'
                             elif len(extracted.strip()) < 120:
                                 status = 'ARTICLE_TEXT_UNAVAILABLE'
                             else:
                                 summary = self._summarize_text(extracted)
-                                status = 'OK' if summary else 'ARTICLE_TEXT_UNAVAILABLE'
-                        self.ledger.finish(key, status, summary)
-                        cached = {'status': status, 'text': summary}
+                                status = 'OK' if summary else 'SUMMARIZER_UNAVAILABLE'
+                        extra = {'extraction_method': extraction if code == 200 else '',
+                                 'redirect_location_not_followed': redirect_location,
+                                 'final_url': final_url,
+                                 'response_status': response_status,
+                                 'article_title': article_title,
+                                 'article_characters': article_characters,
+                                 'article_text_excerpt': article_text_excerpt,
+                                 'http_hops': http_hops}
+                        self.ledger.finish(key, status, summary, extra)
+                        cached = {'status': status, 'text': summary, **extra}
                     except (ValueError, OSError, urllib3.exceptions.HTTPError, socket.gaierror):
-                        self.ledger.finish(key, 'ARTICLE_FETCH_FAILED')
-                        cached = {'status': 'ARTICLE_FETCH_FAILED'}
+                        http_hops = 1
+                        self.ledger.finish(key, 'ARTICLE_FETCH_FAILED', extra={'http_hops': http_hops})
+                        cached = {'status': 'ARTICLE_FETCH_FAILED', 'http_hops': http_hops}
                 if cached.get('status') == 'OK':
                     summary, method = cached.get('text', ''), 'ARTICLE_TEXT'
+                extraction_method = cached.get('extraction_method', '')
+                redirect_location = cached.get('redirect_location_not_followed', redirect_location)
+                final_url = cached.get('final_url', '')
+                response_status = cached.get('response_status')
+                article_title = cached.get('article_title', '')
+                article_characters = cached.get('article_characters', 0)
+                article_text_excerpt = cached.get('article_text_excerpt', '')
+                http_hops = cached.get('http_hops', http_hops)
             except (ValueError, OSError, TypeError):
                 cached = {'status': 'LEDGER_INVALID'}
             if not summary:
@@ -392,10 +506,21 @@ class LocalSummaryProvider:
                 method = 'SOURCE_SNIPPET' if summary else 'HEADLINE_ONLY'
                 if not summary:
                     summary = str(item.get('title') or '').strip()
+            fallback_text = summary if method in {'SOURCE_SNIPPET', 'HEADLINE_ONLY'} else ''
             details[field] = {'evidence_id': evidence_id, 'url': url, 'method': method,
                               'fetch_status': cached.get('status', 'REQUEST_ERROR'),
-                              'summarizer': self.engine}
-            summary = _short(summary, max(1, 298 - len(evidence_id)))
+                              'extraction_method': extraction_method,
+                              'redirect_location_not_followed': redirect_location,
+                              'final_url': final_url,
+                              'response_status': response_status,
+                              'article_title': article_title,
+                              'article_characters': article_characters,
+                              'article_text_excerpt': article_text_excerpt,
+                              'fallback_text': fallback_text,
+                              'http_hops': http_hops,
+                              'summarizer': self.engine,
+                              'summarizer_available': getattr(self, 'sumy_available', True)}
+            summary = _short(summary, max(1, 598 - len(evidence_id)))
             if summary:
                 values.append({'ticker': data['ticker'], 'field': field,
                                'digest': f'{summary} [{evidence_id}]'})

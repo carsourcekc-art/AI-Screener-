@@ -245,7 +245,7 @@ def test_format_validation_checks_reference_structure_not_factual_support():
     evidence = {"Digest 1w": [{"evidence_id": "E-1"}]}
     valid = json.dumps({"digests": [{"ticker": "ABG", "field": "Digest 1w", "digest": "Title reports a change [E-1]."}]})
     invalid = json.dumps({"digests": [{"ticker": "ABG", "field": "Digest 1w", "digest": "Title reports [OTHER]."}]})
-    long = json.dumps({"digests": [{"ticker": "ABG", "field": "Digest 1w", "digest": "x" * 301 + " [E-1]"}]})
+    long = json.dumps({"digests": [{"ticker": "ABG", "field": "Digest 1w", "digest": "x" * 601 + " [E-1]"}]})
     assert field_lab._parse_model_text(valid, "ABG", ["Digest 1w"], evidence)["Digest 1w"]["status"] == "FORMAT_VALID"
     assert field_lab._parse_model_text(invalid, "ABG", ["Digest 1w"], evidence)["Digest 1w"]["status"] == "FORMAT_INVALID_REFERENCES"
     assert field_lab._parse_model_text(long, "ABG", ["Digest 1w"], evidence)["Digest 1w"]["status"] == "FORMAT_INVALID_LENGTH"

@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT))
 from screener.chatgpt_supplement import timestamp
 from screener.full_run import finalize, read_csv, blank
 from screener.chatgpt_supplement import apply_file
+from screener.news_digest import DIGEST_WARNING_LABELS
 
 
 @contextmanager
@@ -93,6 +94,11 @@ def _is_gemini_success(fields):
     return (_is_gemini_digest(fields)
             and fields.get("Daily Digest AI Status") in {"OK", "EXISTING_DIGEST"})
 
+def _is_checkpoint_digest(fields):
+    return (_is_gemini_digest(fields)
+            and (_is_gemini_success(fields)
+                 or fields.get("Daily Digest AI Status") in DIGEST_WARNING_LABELS))
+
 
 def _digest_failure(status):
     return {"Daily Digest": "", "Daily Digest Method": "",
@@ -100,7 +106,7 @@ def _digest_failure(status):
 
 
 def restore_digest_successes(stage, cutoff, checkpoint_path):
-    """Restore only exact-evidence successful Gemini digests, without a model call."""
+    """Restore exact-evidence Gemini output and any warning, without a model call."""
     if checkpoint_path is None:
         return {}, None
     checkpoint_path = Path(checkpoint_path)
@@ -136,7 +142,7 @@ def restore_digest_successes(stage, cutoff, checkpoint_path):
                 updates[row["Ticker"]] = weekly
             continue
         if (entry.get("signature") == _signature(row, cutoff)
-                and _is_gemini_success(fields)
+                and _is_checkpoint_digest(fields)
                 and ("News Evidence JSON" not in fields
                      or isinstance(fields["News Evidence JSON"], str))
                 ):
@@ -179,8 +185,7 @@ def _weekly_gemini_followup(stage, cutoff, symbols, checkpoint_path):
                         fields[f"Digest {week}w AI Status"] = "SKIPPED_BY_REQUEST"
                 fields["Daily Digest AI Status"] = fields["Digest 1w AI Status"]
             updates[symbol] = fields
-            # Cache successful buckets only, never promote source text or a
-            # failed model attempt to a successful checkpoint.
+            # Keep returned Gemini text and any warning bound to its evidence.
             success = {}
             for week in range(1, 5):
                 prefix = f"Digest {week}w"
@@ -207,7 +212,11 @@ def _weekly_gemini_followup(stage, cutoff, symbols, checkpoint_path):
               "eligible": len(rows), "new_digests": bucket_counts["1w"],
               "newly_generated_digests": sum(value == "OK" for value in outcomes.values()),
               "reused_checkpoint_digests": len(restored), "digests_by_bucket": bucket_counts,
-              "remaining_digests": sum(value != "OK" for value in outcomes.values()),
+              "remaining_digests": sum(value != "OK" and value not in DIGEST_WARNING_LABELS
+                                       for value in outcomes.values()),
+              "retained_with_warnings": sum(
+                  int(enhanced[f"Digest {week}w AI Status"].isin(DIGEST_WARNING_LABELS).sum())
+                  for week in range(1, 5)),
               "gemini_request_attempts": enhanced.attrs.get("gemini_request_count", 0),
               "gemini_request_budget": request_limit, "updated_tickers": list(updates),
               "bucket_outcomes": outcomes, "batches": enhanced.attrs.get("gemini_batch_reports", [])}
@@ -218,8 +227,8 @@ def _weekly_gemini_followup(stage, cutoff, symbols, checkpoint_path):
 def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_days=4):
     """Retry missing summaries independently; failures cannot discard good batches.
 
-    Checkpoints cache successful summaries only and are bound to the exact dated
-    headline evidence and cutoff. They never cache a failed attempt as success.
+    Checkpoints bind returned text and its status to the exact dated evidence
+    and cutoff. Provider failures without text are not cached as digests.
     """
     if lookback_days == 7:
         return _weekly_gemini_followup(stage, cutoff, symbols, checkpoint_path)
@@ -246,12 +255,13 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_da
             old_checkpoint = json.loads(checkpoint_path.read_text())
             if old_checkpoint.get("cutoff") == cutoff and isinstance(old_checkpoint.get("successes"), dict):
                 saved_successes = {ticker: entry for ticker, entry in old_checkpoint["successes"].items()
-                    if isinstance(entry, dict) and _is_gemini_success(entry.get("fields"))}
+                    if isinstance(entry, dict) and _is_checkpoint_digest(entry.get("fields"))}
         except (OSError, ValueError, AttributeError):
             pass
         updates = {row["Ticker"]: updates[row["Ticker"]] for row in selected
                    if row["Ticker"] in updates}
     reused = len(updates)
+    reused_successes = sum(_is_gemini_success(fields) for fields in updates.values())
 
     def summary_success(fields):
         return _is_gemini_success(fields)
@@ -263,7 +273,7 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_da
         successes = dict(saved_successes)
         for row in selected:
             fields = updates.get(row["Ticker"], {})
-            if summary_success(fields):
+            if _is_checkpoint_digest(fields):
                 successes[row["Ticker"]] = {
                     "signature": _signature(row, cutoff), "fields": fields}
         try:
@@ -370,7 +380,7 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_da
                         updates[symbol] = received.get(symbol, _digest_failure("GEMINI_ERROR_MISSING_ROW"))
                 except Exception as exc:
                     for row in pending:
-                        if not summary_success(updates.get(row["Ticker"], {})):
+                        if not _is_checkpoint_digest(updates.get(row["Ticker"], {})):
                             updates[row["Ticker"]] = _digest_failure(
                                 "GEMINI_ERROR_ADAPTER_" + type(exc).__name__.upper())
                 # A bad key/model cannot be repaired by repeating every ticker.
@@ -380,7 +390,7 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_da
                 if fatal:
                     permanent_failure = fatal[0]
                 retry = [row for row in pending
-                         if not summary_success(updates[row["Ticker"]])
+                         if not _is_checkpoint_digest(updates[row["Ticker"]])
                          and updates[row["Ticker"]]["Daily Digest AI Status"].startswith("GEMINI_ERROR_")]
                 save_successes()
                 _write_digest_updates(stage, updates)
@@ -399,9 +409,11 @@ def gemini_followup(stage, cutoff, symbols, checkpoint_path=None, *, lookback_da
         counts[outcome] = counts.get(outcome, 0) + 1
     result = {"status": status, "eligible": len(selected),
               "retried_existing": existing, "new_digests": success,
-              "newly_generated_digests": success - reused,
+              "newly_generated_digests": success - reused_successes,
               "reused_checkpoint_digests": reused,
-              "remaining_digests": len(selected) - success,
+              "remaining_digests": len(selected) - sum(_is_checkpoint_digest(value) for value in updates.values()),
+              "retained_with_warnings": sum(value.get("Daily Digest AI Status") in DIGEST_WARNING_LABELS
+                                            for value in updates.values()),
               "headline_roundup_fallbacks": fallback_count,
               "batch_invocations": invocations, "retried_after_error": retry_count,
               "gemini_request_attempts": requests_used, "gemini_request_budget": request_limit,

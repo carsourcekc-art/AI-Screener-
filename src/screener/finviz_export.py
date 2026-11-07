@@ -361,6 +361,8 @@ def _atomic_replace_csv(path: Path, frame: pd.DataFrame) -> None:
 
 def finviz_frame(frame: pd.DataFrame, *, input_format: str = "raw") -> pd.DataFrame:
     """Reference display with Mike's five-year range replacement."""
+    from .news_digest import DIGEST_WARNING_LABELS
+
     primary = finviz_compatible_exports(frame, input_format=input_format)[0]
     primary = primary.rename(columns={"All-Time High": "5-Year High",
                                       "All-Time Low": "5-Year Low"})
@@ -396,6 +398,7 @@ def finviz_frame(frame: pd.DataFrame, *, input_format: str = "raw") -> pd.DataFr
                 valid_explicit = method.eq("gemini_headline_digest") & provider.isin({"", "gemini"})
                 explicit = _source_values(frame, prefix).where(valid_explicit, "")
                 values = explicit
+                statuses = _source_values(frame, prefix + " AI Status")
             if week == 1 and target == "Digest 1w":
                 method = _source_values(frame, "Daily Digest Method").fillna("").astype(str).str.strip()
                 provider = _source_values(frame, "Daily Digest Provider").fillna("").astype(str).str.strip().str.lower()
@@ -403,8 +406,16 @@ def finviz_frame(frame: pd.DataFrame, *, input_format: str = "raw") -> pd.DataFr
                 # displayed under a Gemini digest heading when Gemini is off.
                 valid_legacy = method.eq("gemini_headline_digest") & provider.isin({"", "gemini"})
                 legacy = _source_values(frame, "Daily Digest")
-                values = explicit.where(~explicit.map(_is_missing), legacy.where(valid_legacy, ""))
-            primary[target] = values.map(lambda value: "" if _is_missing(value) else value)
+                has_explicit = ~explicit.map(_is_missing)
+                values = explicit.where(has_explicit, legacy.where(valid_legacy, ""))
+                statuses = statuses.where(has_explicit, _source_values(frame, "Daily Digest AI Status"))
+            if target == f"Digest {week}w":
+                primary[target] = [
+                    "" if _is_missing(value) else f"[{label}] {value}" if label else value
+                    for value, label in zip(values, statuses.map(DIGEST_WARNING_LABELS).fillna(""))
+                ]
+            else:
+                primary[target] = ["" if _is_missing(value) else value for value in values]
     return primary
 
 

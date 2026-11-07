@@ -44,9 +44,9 @@ def validate_request(root: Path, relative: str) -> dict:
     supported = {"nvidia", "groq", "gemini", "cerebras", "mistral", "summarize", "openrouter", "github", "sumy"}
     if not providers or len(set(providers)) != len(providers) or not set(providers) <= supported:
         raise ValueError("Unsupported provider selection")
-    floors = {"nvidia": 2, "groq": 65, "gemini": 7, "cerebras": 4,
+    floors = {"nvidia": 2, "groq": 10, "gemini": 15, "cerebras": 4,
               "mistral": 4, "summarize": 2, "openrouter": 4, "github": 1, "sumy": 1}
-    ceilings = {"max_requests": 12, "max_attempts_per_call": 2,
+    ceilings = {"max_requests": 12, "max_attempts_per_call": 1,
                 "max_input_chars": 14000, "max_output_tokens": 4096,
                 "max_total_tokens": 100000, "timeout_seconds": 180,
                 "provider_deadline_seconds": 1800}

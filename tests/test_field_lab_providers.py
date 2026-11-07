@@ -174,7 +174,7 @@ def test_request_and_token_caps_persist_across_provider_instances(tmp_path, monk
     assert not (token_dir / "provider_usage_nvidia.json").exists()
 
 
-def test_minute_429_waits_for_longer_reset_and_retries_once(tmp_path, monkeypatch):
+def test_minute_429_retains_the_longer_reset_for_a_different_call(tmp_path, monkeypatch):
     monkeypatch.setenv("NVIDIA_API_KEY", "fixture-secret")
     clock = FakeClock()
     session = FakeSession([
@@ -188,8 +188,10 @@ def test_minute_429_waits_for_longer_reset_and_retries_once(tmp_path, monkeypatc
 
     result = provider.call("bounded digest prompt", "ABC")
 
-    assert result["status"] == "OK"
-    assert result["attempts"] == 2
+    assert result["status"] == "RATE_LIMITED_MINUTE"
+    assert result["attempts"] == 1
+    assert len(session.calls) == 1
+    assert provider.call("bounded digest prompt", "XYZ")["status"] == "OK"
     assert len(session.calls) == 2
     assert 60 in clock.sleeps
     ledger = read_ledger(tmp_path)
@@ -231,7 +233,7 @@ def test_daily_quota_429_is_terminal_even_with_short_retry_after(tmp_path, monke
     assert clock.sleeps == []
 
 
-def test_transient_503_honors_retry_after_without_shortening_it(tmp_path, monkeypatch):
+def test_transient_503_retains_retry_after_for_a_different_call(tmp_path, monkeypatch):
     monkeypatch.setenv("NVIDIA_API_KEY", "fixture-secret")
     clock = FakeClock()
     session = FakeSession([
@@ -242,9 +244,25 @@ def test_transient_503_honors_retry_after_without_shortening_it(tmp_path, monkey
 
     result = provider.call("prompt", "ABC")
 
-    assert result["status"] == "OK"
-    assert result["attempts"] == 2
+    assert result["status"] == "HTTP_503"
+    assert result["attempts"] == 1
+    assert len(session.calls) == 1
+    assert provider.call("prompt", "XYZ")["status"] == "OK"
     assert 11 in clock.sleeps
+
+
+@pytest.mark.parametrize('status', [401, 403, 429, 503])
+def test_cohort_stops_after_first_http_error(status, tmp_path, monkeypatch):
+    monkeypatch.setenv("NVIDIA_API_KEY", "fixture-secret")
+    clock = FakeClock()
+    session = FakeSession([FakeResponse(status, {'error': {'message': 'minute rate limit'}}), chat_response()])
+    provider = Provider("nvidia", settings(), tmp_path, session=session, sleep=clock.sleep,
+                        clock=clock, stop_on_http_error=True)
+    first = provider.call("prompt", "ABC")
+    blocked = provider.call("another prompt", "XYZ")
+    assert first['status'] == blocked['status']
+    assert len(session.calls) == 1
+    assert read_ledger(tmp_path)['blocked_status'] == first['status']
 
 
 def test_groq_gpt_oss_payload_uses_low_reasoning_and_no_tools(tmp_path, monkeypatch):
@@ -302,7 +320,7 @@ def test_gemini_generate_content_is_host_and_model_bound_and_parses_usage(tmp_pa
     assert "tools" not in session.calls[0][1]["json"]
 
 
-def test_gemini_compact_minute_quota_id_waits_and_retries(tmp_path, monkeypatch):
+def test_gemini_compact_minute_quota_id_waits_before_a_different_call(tmp_path, monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "fixture-secret")
     clock = FakeClock()
     session = FakeSession([
@@ -323,7 +341,9 @@ def test_gemini_compact_minute_quota_id_waits_and_retries(tmp_path, monkeypatch)
 
     result = provider.call("bounded prompt", "ABC")
 
-    assert result["status"] == "OK"
+    assert result["status"] == "RATE_LIMITED_MINUTE"
+    assert len(session.calls) == 1
+    assert provider.call("another bounded prompt", "XYZ")["status"] == "OK"
     assert len(session.calls) == 2
     assert 4 in clock.sleeps
 

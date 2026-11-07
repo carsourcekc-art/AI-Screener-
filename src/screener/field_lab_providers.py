@@ -39,7 +39,7 @@ _PROVIDERS = {
         "path": "/openai/v1/chat/completions",
         "model": "openai/gpt-oss-20b",
         "endpoint": "https://api.groq.com/openai/v1/chat/completions",
-        "min_interval_seconds": 65.0,
+        "min_interval_seconds": 10.0,
     },
     "gemini": {
         "key_env": "GEMINI_API_KEY",
@@ -281,6 +281,7 @@ class Provider:
         session: Any = None,
         sleep: Any = None,
         clock: Any = None,
+        *, stop_on_http_error: bool = False,
     ) -> None:
         self.name = str(name).lower()
         if self.name not in _PROVIDERS:
@@ -297,10 +298,11 @@ class Provider:
             raise ValueError("Provider key_env does not match the approved environment variable")
         self.endpoint = str(settings.get("endpoint") or self._default_endpoint()).strip()
         self._configuration_error = self._validate_endpoint()
+        self._stop_on_http_error = stop_on_http_error
 
         self._requested_limits = {
             "max_requests": _safe_int(settings.get("max_requests"), 12),
-            "max_attempts_per_call": min(2, max(1, _safe_int(settings.get("max_attempts_per_call"), 2, 1))),
+            "max_attempts_per_call": 1,
             "min_interval_seconds": _safe_number(
                 settings.get("min_interval_seconds"), self._defaults["min_interval_seconds"]
             ),
@@ -871,6 +873,13 @@ class Provider:
                 state["blocked_at_utc"] = _utc_iso(now)
                 call["state"] = "finished"
                 retryable = False
+            elif attempt_result.get("http_status") in {401, 402, 403} or (
+                self._stop_on_http_error and (attempt_result.get("http_status") or 0) >= 300
+            ):
+                state["blocked_status"] = attempt_result["status"]
+                state["blocked_at_utc"] = _utc_iso(now)
+                call["state"] = "finished"
+                retryable = False
             if not retryable or call_attempt_count >= state["effective_local_caps"]["max_attempts_per_call"]:
                 call["state"] = "finished"
                 call["response"] = {
@@ -950,7 +959,7 @@ class Provider:
                     error = (
                         "Provider daily quota was exhausted; no more calls are allowed in this run."
                         if blocked == "DAILY_TOKEN_QUOTA_EXHAUSTED"
-                        else "An unclassified HTTP 429 stopped this provider for the run."
+                        else "The provider stopped after an HTTP error response."
                     )
                     return self._response(
                         str(blocked),

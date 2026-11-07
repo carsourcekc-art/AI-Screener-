@@ -49,15 +49,21 @@ def test_current_article_never_borrows_weekly_or_other_article_summary():
     ("Results [ACRS-1, OTHER-2].", False, "INVALID_EVIDENCE_REFERENCE"),
     ("Results [ACRS-1] and unknown [OTHER-1].", False, "INVALID_EVIDENCE_REFERENCE"),
     ("Results without evidence.", False, "INVALID_EVIDENCE_REFERENCE"),
-    ("x" * 300 + " [ACRS-1]", False, "DIGEST_TOO_LONG"),
+    ("x" * 591 + " [ACRS-1]", True, "OK"),
+    ("x" * 592 + " [ACRS-1]", False, "DIGEST_TOO_LONG"),
+    ("x" * 600 + " [OTHER-1]", False, "INVALID_EVIDENCE_REFERENCE_AND_TOO_LONG"),
 ])
 def test_response_reference_groups_validate_every_id(monkeypatch, digest, accepted, status):
     monkeypatch.setattr(module.requests, "post", lambda *a, **k: response([
         {"ticker": "ACRS", "digest": digest}]))
     result = module.enrich_news_frame(frame(), gemini_key="test", now=CUT, lookback_days=7)
-    assert (result.iloc[0]["Daily Digest Method"] == "gemini_headline_digest") is accepted
+    assert result.iloc[0]["Daily Digest"] == digest
+    assert result.iloc[0]["Daily Digest Method"] == "gemini_headline_digest"
+    assert result.iloc[0]["Daily Digest AI Status"] == status
     assert result.attrs["gemini_ticker_outcomes"]["ACRS"] == status
     assert result.attrs["gemini_request_count"] == 1
+    assert result.attrs["gemini_batch_reports"][0]["accepted"] == int(accepted)
+    assert result.attrs["gemini_batch_reports"][0]["retained_with_warnings"] == int(not accepted)
     assert result.attrs["gemini_batch_reports"][0]["usage"]["promptTokenCount"] == 80
 
 
