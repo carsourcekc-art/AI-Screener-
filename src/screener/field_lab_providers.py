@@ -270,6 +270,17 @@ def _text_content(value: Any) -> str:
     return ""
 
 
+def _request_specific_http_error(provider: str, result: dict[str, Any]) -> bool:
+    """Keep an identified bad prompt from blocking unrelated tickers."""
+    status = result.get("http_status")
+    if status == 413 and provider in {"groq", "openrouter"}:
+        return True
+    if status != 400 or provider not in {"groq", "openrouter"}:
+        return False
+    code = result.get("provider_error_code", "")
+    return code in {"json_validate_failed", "context_length_exceeded"}
+
+
 class Provider:
     """A text-only NVIDIA, Groq, or Gemini digest adapter with durable caps."""
 
@@ -696,8 +707,13 @@ class Provider:
                 "retry_delay": None,
             }
 
+        provider_error_code = ""
         try:
             body = response.json()
+            error_obj = body.get("error", {}) if isinstance(body, dict) else {}
+            raw_code = error_obj.get("code", "") if isinstance(error_obj, dict) else ""
+            if isinstance(raw_code, str) and re.fullmatch(r"[a-zA-Z0-9_]{1,80}", raw_code):
+                provider_error_code = raw_code
             error_text = json.dumps(body, ensure_ascii=False)
         except Exception:
             try:
@@ -736,6 +752,7 @@ class Provider:
             "retry_kind": retry_kind,
             "retry_delay": retry_delay,
             "quota_scope": quota_scope,
+            "provider_error_code": provider_error_code,
         }
 
     def _poll_nvidia(self, pending_id: str, secret: str, deadline: float) -> tuple[dict[str, Any], int]:
@@ -875,6 +892,7 @@ class Provider:
                 retryable = False
             elif attempt_result.get("http_status") in {401, 402, 403} or (
                 self._stop_on_http_error and (attempt_result.get("http_status") or 0) >= 300
+                and not _request_specific_http_error(self.name, attempt_result)
             ):
                 state["blocked_status"] = attempt_result["status"]
                 state["blocked_at_utc"] = _utc_iso(now)
