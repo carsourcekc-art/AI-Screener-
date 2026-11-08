@@ -1,0 +1,72 @@
+{
+  "actual_usage_tokens": 0,
+  "attempt_receipts": [
+    {
+      "attempt": 1,
+      "attempt_id": "4f0714bff8864ed4a14f54bc8d69ee03",
+      "error": "{\"object\": \"error\", \"message\": \"Invalid model: labs-mistral-small-creative\", \"type\": \"invalid_model\", \"param\": null, \"code\": \"1500\", \"raw_status_code\": 400}",
+      "finish_reason": "",
+      "http_status": 400,
+      "label": "fieldlab-100-20261108T082242Z-mistral:mistral:FIVN:20261108T082307Z-ef862bf027e0-8e05a84f",
+      "rate_limits": {},
+      "reserved_tokens": 5959,
+      "seconds": 0.413,
+      "started_epoch": 1794126187.6315122,
+      "started_utc": "2026-11-08T08:23:07.631512Z",
+      "status": "HTTP_400",
+      "usage": {}
+    }
+  ],
+  "blocked_at_utc": "2026-11-08T08:23:08.044973Z",
+  "blocked_status": "HTTP_400",
+  "calls": {
+    "ecb61cd14a2da0790e448e4fa5fd2f6b949c1298e06b96d148e14d7acbddd72b": {
+      "attempt_count": 1,
+      "label": "fieldlab-100-20261108T082242Z-mistral:mistral:FIVN:20261108T082307Z-ef862bf027e0-8e05a84f",
+      "last_attempt_epoch": 1794126187.6315122,
+      "last_result": {
+        "error": "{\"object\": \"error\", \"message\": \"Invalid model: labs-mistral-small-creative\", \"type\": \"invalid_model\", \"param\": null, \"code\": \"1500\", \"raw_status_code\": 400}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "last_status": "HTTP_400",
+      "prompt_sha256": "ef862bf027e0f8d92583605a4f45283fe60290febb0ad70bebaede62ea5b43e1",
+      "response": {
+        "error": "{\"object\": \"error\", \"message\": \"Invalid model: labs-mistral-small-creative\", \"type\": \"invalid_model\", \"param\": null, \"code\": \"1500\", \"raw_status_code\": 400}",
+        "finish_reason": "",
+        "http_status": 400,
+        "rate_limits": {},
+        "status": "HTTP_400",
+        "text": "",
+        "usage": {}
+      },
+      "state": "finished"
+    }
+  },
+  "cooldown_kind": null,
+  "cooldown_until_epoch": 0.0,
+  "created_utc": "2026-11-08T08:23:07.635599Z",
+  "deadline_epoch": 1794127987.635599,
+  "effective_local_caps": {
+    "max_attempts_per_call": 1,
+    "max_input_chars": 14000,
+    "max_output_tokens": 1024,
+    "max_requests": 10,
+    "max_total_tokens": 70000,
+    "min_interval_seconds": 4.0,
+    "provider_deadline_seconds": 1800.0,
+    "timeout_seconds": 55.0
+  },
+  "last_request_started_epoch": 1794126187.6315122,
+  "next_allowed_epoch": 1794126191.6315122,
+  "provider": "mistral",
+  "request_attempts": 1,
+  "reserved_token_upper_bound": 5959,
+  "run_started_epoch": 1794126187.635599,
+  "updated_utc": "2026-11-08T08:23:13.727262Z",
+  "version": 1
+}

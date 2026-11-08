@@ -1,0 +1,114 @@
+{
+  "evidenced_ticker_count": 93,
+  "evidenced_case_count": 273,
+  "total_case_count": 400,
+  "evidence_record_count": 397,
+  "cutoff_day_time_unknown_count": 6,
+  "providers": {
+    "nvidia": {
+      "chat_tickers_attempted": 10,
+      "tickers_with_format_valid_result": 0,
+      "case_status_REQUEST_OUTCOME_UNKNOWN": 27,
+      "chat_cases_attempted": 27,
+      "case_status_NO_SOURCE_EVIDENCE": 127,
+      "case_status_REQUEST_BUDGET_EXHAUSTED": 246
+    },
+    "groq": {
+      "chat_tickers_attempted": 14,
+      "tickers_with_format_valid_result": 10,
+      "case_status_FORMAT_VALID": 31,
+      "chat_cases_attempted": 43,
+      "format_valid_SAVED_NEWS_PROMPT": 31,
+      "case_status_FORMAT_INVALID_REFERENCES": 8,
+      "case_status_NO_SOURCE_EVIDENCE": 127,
+      "case_status_HTTP_400": 234
+    },
+    "gemini": {
+      "chat_tickers_attempted": 16,
+      "tickers_with_format_valid_result": 13,
+      "case_status_FORMAT_INVALID_REFERENCES": 8,
+      "chat_cases_attempted": 46,
+      "case_status_FORMAT_VALID": 37,
+      "format_valid_SAVED_NEWS_PROMPT": 37,
+      "case_status_NO_SOURCE_EVIDENCE": 127,
+      "case_status_HTTP_503": 228
+    },
+    "cerebras": {
+      "chat_tickers_attempted": 1,
+      "tickers_with_format_valid_result": 0,
+      "case_status_HTTP_401": 273,
+      "chat_cases_attempted": 4,
+      "case_status_NO_SOURCE_EVIDENCE": 127
+    },
+    "mistral": {
+      "chat_tickers_attempted": 1,
+      "tickers_with_format_valid_result": 0,
+      "case_status_HTTP_400": 273,
+      "chat_cases_attempted": 4,
+      "case_status_NO_SOURCE_EVIDENCE": 127
+    },
+    "summarize": {
+      "chat_tickers_attempted": 0,
+      "tickers_with_format_valid_result": 5,
+      "case_status_FORMAT_VALID": 11,
+      "fetch_status_OK": 11,
+      "format_valid_URL_SUMMARY_UNVERIFIED": 11,
+      "case_status_HTTP_422": 9,
+      "fetch_status_HTTP_422": 9,
+      "case_status_NO_SOURCE_EVIDENCE": 127,
+      "case_status_REQUEST_BUDGET_EXHAUSTED": 253,
+      "fetch_status_REQUEST_BUDGET_EXHAUSTED": 253
+    },
+    "openrouter": {
+      "chat_tickers_attempted": 50,
+      "tickers_with_format_valid_result": 42,
+      "case_status_FORMAT_VALID": 115,
+      "chat_cases_attempted": 146,
+      "format_valid_SAVED_NEWS_PROMPT": 115,
+      "case_status_NO_SOURCE_EVIDENCE": 127,
+      "case_status_EMPTY_RESPONSE": 20,
+      "case_status_FORMAT_INVALID_REFERENCES": 9,
+      "case_status_FORMAT_INVALID_LENGTH": 2,
+      "case_status_REQUEST_BUDGET_EXHAUSTED": 127
+    },
+    "github": {
+      "chat_tickers_attempted": 0,
+      "tickers_with_format_valid_result": 92,
+      "case_status_FORMAT_VALID": 264,
+      "publisher_http_hops": 412,
+      "fetch_status_OK": 138,
+      "format_valid_ARTICLE_TEXT": 137,
+      "fetch_status_TITLE_MISMATCH": 13,
+      "format_valid_SOURCE_SNIPPET": 72,
+      "case_status_NO_SOURCE_EVIDENCE": 127,
+      "fetch_status_HTTP_403": 101,
+      "format_valid_HEADLINE_ONLY": 55,
+      "case_status_FORMAT_INVALID_REFERENCES": 9,
+      "fetch_status_HTTP_413": 9,
+      "fetch_status_ARTICLE_FETCH_FAILED": 5,
+      "fetch_status_HTTP_202": 3,
+      "fetch_status_LEDGER_INVALID": 3,
+      "fetch_status_HTTP_401": 1
+    },
+    "sumy": {
+      "chat_tickers_attempted": 0,
+      "tickers_with_format_valid_result": 92,
+      "case_status_FORMAT_VALID": 264,
+      "publisher_http_hops": 412,
+      "fetch_status_OK": 136,
+      "format_valid_ARTICLE_TEXT": 135,
+      "fetch_status_TITLE_MISMATCH": 13,
+      "format_valid_SOURCE_SNIPPET": 74,
+      "case_status_NO_SOURCE_EVIDENCE": 127,
+      "fetch_status_HTTP_403": 102,
+      "format_valid_HEADLINE_ONLY": 55,
+      "case_status_FORMAT_INVALID_REFERENCES": 8,
+      "fetch_status_HTTP_413": 10,
+      "fetch_status_ARTICLE_FETCH_FAILED": 5,
+      "fetch_status_HTTP_202": 3,
+      "fetch_status_LEDGER_INVALID": 3,
+      "fetch_status_HTTP_401": 1,
+      "case_status_FORMAT_INVALID_LENGTH": 1
+    }
+  }
+}
