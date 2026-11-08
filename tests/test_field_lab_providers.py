@@ -456,3 +456,48 @@ def test_unfinished_http_attempt_is_not_replayed_after_resume(tmp_path, monkeypa
     assert resumed["status"] == "INTERRUPTED_REQUEST_OUTCOME_UNKNOWN"
     assert len(session.calls) == 1
 
+
+@pytest.mark.parametrize('code', ['json_validate_failed', 'context_length_exceeded'])
+def test_groq_bad_ticker_does_not_stop_next_ticker(code, tmp_path, monkeypatch):
+    monkeypatch.setenv('GROQ_API_KEY', 'fixture-secret')
+    clock = FakeClock()
+    session = FakeSession([FakeResponse(400, {'error': {'code': code, 'message': 'bad prompt'}}), chat_response()])
+    provider = Provider('groq', settings('groq'), tmp_path, session=session,
+                        sleep=clock.sleep, clock=clock, stop_on_http_error=True)
+    assert provider.call('prompt 1', 'ABC')['status'] == 'HTTP_400'
+    assert provider.call('prompt 2', 'XYZ')['status'] == 'OK'
+    assert len(session.calls) == 2
+    assert not read_ledger(tmp_path, 'groq').get('blocked_status')
+
+@pytest.mark.parametrize('code', ['invalid_api_key', 'model_not_found'])
+def test_groq_account_or_configuration_error_still_stops(code, tmp_path, monkeypatch):
+    monkeypatch.setenv('GROQ_API_KEY', 'fixture-secret')
+    clock = FakeClock()
+    session = FakeSession([FakeResponse(400, {'error': {'code': code}}), chat_response()])
+    provider = Provider('groq', settings('groq'), tmp_path, session=session,
+                        sleep=clock.sleep, clock=clock, stop_on_http_error=True)
+    assert provider.call('prompt 1', 'ABC')['status'] == 'HTTP_400'
+    assert provider.call('prompt 2', 'XYZ')['status'] == 'HTTP_400'
+    assert len(session.calls) == 1
+    assert read_ledger(tmp_path, 'groq')['blocked_status'] == 'HTTP_400'
+
+def test_openrouter_large_prompt_does_not_stop_other_tickers(tmp_path, monkeypatch):
+    monkeypatch.setenv('OPENROUTER_API_KEY', 'fixture-secret')
+    clock = FakeClock()
+    session = FakeSession([FakeResponse(413, {'error': {'message': 'too large'}}), chat_response()])
+    provider = Provider('openrouter', {'model':'openrouter/free','min_interval_seconds':0}, tmp_path,
+                        session=session, sleep=clock.sleep, clock=clock, stop_on_http_error=True)
+    assert provider.call('prompt 1','ABC')['status'] == 'HTTP_413'
+    assert provider.call('prompt 2','XYZ')['status'] == 'OK'
+    assert len(session.calls) == 2
+
+def test_groq_json_error_with_long_generated_text_is_still_request_scoped(tmp_path, monkeypatch):
+    monkeypatch.setenv('GROQ_API_KEY', 'fixture-secret')
+    clock = FakeClock()
+    error = {'error': {'code': 'json_validate_failed', 'failed_generation': 'x' * 5000}}
+    session = FakeSession([FakeResponse(400, error), chat_response()])
+    provider = Provider('groq', settings('groq'), tmp_path, session=session,
+                        sleep=clock.sleep, clock=clock, stop_on_http_error=True)
+    assert provider.call('prompt 1', 'ABC')['status'] == 'HTTP_400'
+    assert provider.call('prompt 2', 'XYZ')['status'] == 'OK'
+    assert len(session.calls) == 2
