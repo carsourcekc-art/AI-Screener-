@@ -21,7 +21,7 @@ on:
         required: true
         type: string
       digest_provider:
-        description: Use reviewed ChatGPT evidence, available Gemini, or skip summaries
+        description: Use free production digests, Gemini, reviewed evidence, or skip
         required: false
         type: choice
         default: auto
@@ -57,6 +57,10 @@ jobs:
       - name: Confirm new screener branch
         id: version
         run: python scripts/screener_branch.py
+      - name: Refresh saved source and completion checkpoints
+        run: |
+          git fetch origin "$SCREENER_BRANCH"
+          git merge --ff-only "origin/$SCREENER_BRANCH"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -67,6 +71,17 @@ jobs:
         env:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -p test_full_run_contract.py
+      - name: Restore digest content cache
+        id: digest-state
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/production_digest
+          key: production-digest-v2-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: production-digest-v2-${{ runner.os }}-
+      - name: Reserve durable digest quota ownership
+        if: inputs.digest_provider != 'chatgpt' && inputs.digest_provider != 'skip'
+        id: digest-quota
+        run: python scripts/publish_research_outputs.py --run-id "$GITHUB_RUN_ID" --digest-quota begin
       - name: Import reviewed evidence and finish chosen digests
         env:
           SOURCE_DIRECTORY: ${{ inputs.source_directory }}
@@ -76,6 +91,9 @@ jobs:
           DIGEST_PROVIDER: ${{ inputs.digest_provider || 'auto' }}
           DIGEST_EVIDENCE_PATH: ${{ inputs.digest_evidence_path }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.groq_api || secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER || secrets.OPENROUTER_API_KEY || secrets.openrouter_api }}
+          SUMMARIZE_API_KEY: ${{ secrets.SUMMARIZE_FREE || secrets.SUMMARIZE_API_KEY || secrets.summarize_api }}
           SCREENER_NEWS_LEDGER_PATH: ${{ github.workspace }}/state/rolling_news_v1.json
         run: |
           digest_args=(--digest-provider "$DIGEST_PROVIDER")
@@ -85,6 +103,15 @@ jobs:
           python scripts/finish_full_screener_run.py \
             --run-directory "$SOURCE_DIRECTORY" --evidence "$EVIDENCE_PATH" \
             --research-log "$RESEARCH_LOG_PATH" --output "$OUTPUT_DIRECTORY" "${digest_args[@]}"
+      - name: Save durable digest quotas even after failure
+        if: always() && steps.digest-quota.outcome == 'success'
+        run: python scripts/publish_research_outputs.py --run-id "$GITHUB_RUN_ID" --digest-quota save
+      - name: Save digest content cache
+        if: always() && steps.digest-state.outcome == 'success' && hashFiles('.cache/production_digest/**') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/production_digest
+          key: production-digest-v2-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Save the combined run in GitHub
         if: always() && steps.version.outcome == 'success'
         env:
@@ -101,6 +128,7 @@ jobs:
           allowed = root / 'outputs/research'
           candidates = [Path(os.environ['OUTPUT_DIRECTORY']),
               Path(os.environ['SOURCE_DIRECTORY']) / 'chatgpt/gemini_checkpoint.json',
+              Path(os.environ['SOURCE_DIRECTORY']) / 'chatgpt/production_digest_checkpoint.json',
               Path(os.environ['SOURCE_DIRECTORY']) / 'gemini_request_usage.json']
           paths = []
           for path in candidates:

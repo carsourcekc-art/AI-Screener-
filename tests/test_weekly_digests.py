@@ -189,7 +189,21 @@ def test_cross_bucket_digest_is_retained_and_warned_in_primary_export(monkeypatc
 
 
 def test_real_source_optional_stage_runs_all_four_buckets(monkeypatch, tmp_path):
+    import sys
+    from types import SimpleNamespace
+
     calls = fake_http(monkeypatch)
+
+    def production_fixture(frame, *, now, on_checkpoint, **kwargs):
+        assert kwargs["max_gemini_requests"] == 16
+        assert kwargs["run_id"] == tmp_path.name
+        result = news_digest.enrich_news_frame(frame, now=now, lookback_days=7, gemini_key="fixture")
+        result.attrs["production_digest_receipt"] = {"fixture": True}
+        on_checkpoint(result)
+        return result
+
+    monkeypatch.setitem(sys.modules, "screener.digest_dispatch",
+                        SimpleNamespace(enrich_production_digests=production_fixture))
     path = Path(__file__).parents[1] / "scripts/enrich_research.py"
     spec = importlib.util.spec_from_file_location("weekly_enrich_source", path)
     module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
@@ -197,7 +211,8 @@ def test_real_source_optional_stage_runs_all_four_buckets(monkeypatch, tmp_path)
     result, report = module.enrich(frame().iloc[:1], session="2026-11-02", cutoff=CUT,
         destination=tmp_path, cache_dir=tmp_path / "cache",
         settings={"gpt_research_enabled": False, "gemini_enabled": True},
-        benchmark_fetcher=lambda *args: ({}, {"status": "FIXTURE"}))
+        benchmark_fetcher=lambda *args: ({}, {"status": "FIXTURE"}),
+        market_news_collector=lambda *args, **kwargs: ([], {"status": "FIXTURE"}))
     assert len(calls) == 1 and len(calls[0]) == 4
     assert result.at[0, "Digest 4w"]
     assert report["stages"]["gemini_by_bucket"]["4w"] == {"OK": 1}
@@ -270,9 +285,9 @@ def test_explicit_primary_digest_requires_gemini_provenance(week):
 @pytest.mark.parametrize("method,provider,expected", [
     ("", "", ""), ("source_summary", "news_api", ""),
     ("gemini_headline_digest", "news_api", ""),
-    ("gemini_headline_digest", "gemini", "Legacy text"),
-    ("gemini_headline_digest", "", "Legacy text")])
-def test_primary_first_digest_fallback_requires_gemini_provenance(method, provider, expected):
+    ("gemini_headline_digest", "gemini", ""),
+    ("gemini_headline_digest", "", "")])
+def test_primary_first_digest_does_not_promote_legacy_text(method, provider, expected):
     source = pd.DataFrame([{"Ticker": "AAA", "Daily Digest": "Legacy text", "Digest 1w": "",
                            "Daily Digest Method": method, "Daily Digest Provider": provider,
                            "News Summary": "Original API summary"}])

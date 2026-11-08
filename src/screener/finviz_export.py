@@ -362,6 +362,7 @@ def _atomic_replace_csv(path: Path, frame: pd.DataFrame) -> None:
 def finviz_frame(frame: pd.DataFrame, *, input_format: str = "raw") -> pd.DataFrame:
     """Reference display with Mike's five-year range replacement."""
     from .news_digest import DIGEST_WARNING_LABELS
+    from .digest_runtime import FALLBACK_LABELS, digest_provenance
 
     primary = finviz_compatible_exports(frame, input_format=input_format)[0]
     primary = primary.rename(columns={"All-Time High": "5-Year High",
@@ -386,33 +387,26 @@ def finviz_frame(frame: pd.DataFrame, *, input_format: str = "raw") -> pd.DataFr
     primary = primary.drop(columns=["News Time", "News Title", "Daily Digest"])
     from .news_history import NEWS_BUCKETS
     for week, bucket in enumerate(NEWS_BUCKETS, 1):
+        prefix = f"Digest {week}w"
         for target, source in ((f"News {week}w", bucket["title"]),
                                (f"News {week}w Date", bucket["date"]),
                                (f"News {week}w Days Old", bucket["days"]),
-                               (f"Digest {week}w", "Daily Digest" if week == 1 else f"Digest {week}w")):
+                               (prefix, prefix)):
             values = _source_values(frame, source)
-            if target == f"Digest {week}w":
-                prefix = f"Digest {week}w"
-                method = _source_values(frame, prefix + " Method").fillna("").astype(str).str.strip()
-                provider = _source_values(frame, prefix + " Provider").fillna("").astype(str).str.strip().str.lower()
-                valid_explicit = method.eq("gemini_headline_digest") & provider.isin({"", "gemini"})
-                explicit = _source_values(frame, prefix).where(valid_explicit, "")
-                values = explicit
+            if target == prefix:
+                # A legacy Daily Digest may have used a different lookback.
+                # Only explicitly bucketed generated/extractive text belongs here.
+                methods = _source_values(frame, prefix + " Method")
+                providers = _source_values(frame, prefix + " Provider")
+                valid = pd.Series([digest_provenance(method, provider)
+                                   for method, provider in zip(methods, providers)],
+                                  index=values.index, dtype=bool)
+                values = values.where(valid, "")
                 statuses = _source_values(frame, prefix + " AI Status")
-            if week == 1 and target == "Digest 1w":
-                method = _source_values(frame, "Daily Digest Method").fillna("").astype(str).str.strip()
-                provider = _source_values(frame, "Daily Digest Provider").fillna("").astype(str).str.strip().str.lower()
-                # An API source summary or an untagged old sentence cannot be
-                # displayed under a Gemini digest heading when Gemini is off.
-                valid_legacy = method.eq("gemini_headline_digest") & provider.isin({"", "gemini"})
-                legacy = _source_values(frame, "Daily Digest")
-                has_explicit = ~explicit.map(_is_missing)
-                values = explicit.where(has_explicit, legacy.where(valid_legacy, ""))
-                statuses = statuses.where(has_explicit, _source_values(frame, "Daily Digest AI Status"))
-            if target == f"Digest {week}w":
+                labels = {**DIGEST_WARNING_LABELS, **FALLBACK_LABELS}
                 primary[target] = [
                     "" if _is_missing(value) else f"[{label}] {value}" if label else value
-                    for value, label in zip(values, statuses.map(DIGEST_WARNING_LABELS).fillna(""))
+                    for value, label in zip(values, statuses.map(labels).fillna(""))
                 ]
             else:
                 primary[target] = ["" if _is_missing(value) else value for value in values]

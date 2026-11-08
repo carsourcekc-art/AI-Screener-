@@ -55,6 +55,7 @@ def preserve(root, run_id):
             from screener.compact import export_frame
             from screener.research import atomic_frame, merge_useful
             from screener.news_history import rebucket_news_frame
+            from screener.digest_runtime import RECEIPT, overlay_digest_fields
             reference = json.loads((root / "docs/reference/research_export_schema.json").read_text())
             retained = pd.DataFrame()
             # Keep every selected stock even if the collector only finished a
@@ -65,8 +66,15 @@ def preserve(root, run_id):
             for source in sources:
                 if source.is_file():
                     retained = merge_useful(retained, pd.read_csv(source, low_memory=False))
+            enhanced_path = root / ".cache/research_run" / run_id / "results/enhanced.csv"
+            enhanced = pd.read_csv(enhanced_path, low_memory=False) if enhanced_path.is_file() else None
+            if enhanced is not None:
+                retained = merge_useful(retained, enhanced)
             if health.get("cutoff"):
-                retained = rebucket_news_frame(retained, datetime.fromisoformat(health["cutoff"]))
+                cutoff = datetime.fromisoformat(health["cutoff"])
+                retained = rebucket_news_frame(retained, cutoff)
+                if enhanced is not None and (output / RECEIPT).is_file():
+                    retained = overlay_digest_fields(retained, enhanced, cutoff)
             atomic_frame(output / "partial_screener.csv",
                          export_frame(retained, reference))
             selected_path = output / "selected_basic.csv"

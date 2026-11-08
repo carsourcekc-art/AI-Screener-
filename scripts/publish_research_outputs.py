@@ -16,6 +16,90 @@ def git(root, *args):
     return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.STDOUT)
 
 
+def publish_digest_quota(root, run_id, attempt, branch, *, begin):
+    """Acquire a repository guard before calls; release only with saved ledgers.
+
+    This is independent of source CSV validation and output publication. A killed
+    runner or failed push leaves the guard set so a new runner cannot reuse quota.
+    """
+    from screener.digest_runtime import (QUOTA_DIRECTORY, QUOTA_FILES, QUOTA_MANIFEST,
+        quota_manifest, quota_owner, quota_snapshot)
+
+    root = Path(root).resolve()
+    owner = quota_owner(run_id, attempt)
+    local_dir = root / QUOTA_DIRECTORY
+    ref = "origin/" + branch
+    git(root, "check-ref-format", "refs/heads/" + branch)
+    if begin:
+        quota_paths = [str(QUOTA_DIRECTORY / name) for name in sorted(QUOTA_FILES | {QUOTA_MANIFEST})]
+        if git(root, "status", "--porcelain", "--", *quota_paths):
+            raise ValueError("Cannot acquire digest quotas over local quota edits")
+    else:
+        local = quota_manifest(local_dir)
+        if local["active_run"] != owner:
+            raise ValueError("This workflow cannot save another run's digest quotas")
+        files = quota_snapshot(local_dir)
+        if not local["files"].keys() <= files.keys():
+            raise ValueError("A durable digest quota ledger disappeared during this run")
+
+    with tempfile.TemporaryDirectory(prefix="screener-digest-quota-") as temporary:
+        work = Path(temporary) / "checkout"
+        git(root, "fetch", "origin", branch)
+        git(root, "worktree", "add", "--detach", str(work), ref)
+        try:
+            git(work, "config", "user.name", "github-actions[bot]")
+            git(work, "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+            remote_dir = work / QUOTA_DIRECTORY
+            for retry in range(3):
+                git(work, "fetch", "origin", branch)
+                git(work, "reset", "--hard", ref)
+                remote = quota_manifest(remote_dir)
+                if quota_snapshot(remote_dir) != remote["files"]:
+                    raise ValueError("Committed digest quotas do not match their saved inventory")
+                if begin:
+                    if remote["active_run"] is not None:
+                        previous = remote["active_run"]
+                        raise ValueError("Digest quota guard still held by GitHub run "
+                                         + previous["run_id"] + " attempt " + previous["attempt"]
+                                         + "; provider calls are blocked until quota recovery")
+                    remote["active_run"] = owner
+                    paths = [QUOTA_DIRECTORY / QUOTA_MANIFEST]
+                else:
+                    if remote != local:
+                        raise ValueError("Committed digest quota ownership or baseline changed during this run")
+                    remote.update(active_run=None, files=files)
+                    paths = [QUOTA_DIRECTORY / QUOTA_MANIFEST]
+                    for name in files:
+                        shutil.copyfile(local_dir / name, remote_dir / name)
+                        paths.append(QUOTA_DIRECTORY / name)
+                    if quota_snapshot(remote_dir) != files:
+                        raise ValueError("Digest quota files changed while being saved")
+                (remote_dir / QUOTA_MANIFEST).write_text(json.dumps(remote, indent=2, sort_keys=True) + "\n")
+                git(work, "add", "-f", "--", *map(str, paths))
+                action = "Reserve" if begin else "Save"
+                git(work, "commit", "-m", f"{action} digest quotas for run {run_id} attempt {attempt} [skip ci]")
+                try:
+                    git(work, "push", "origin", "HEAD:" + branch)
+                    break
+                except subprocess.CalledProcessError:
+                    if retry == 2:
+                        raise
+        finally:
+            git(root, "worktree", "remove", "--force", str(work))
+
+    if not begin:
+        # The data is already saved. Clear only our quota edits so completion's
+        # separate output commit can fast-forward/rebase without dropping them.
+        git(root, "restore", "--source=HEAD", "--worktree", "--", str(QUOTA_DIRECTORY))
+        for name in files.keys() - local["files"].keys():
+            (local_dir / name).unlink(missing_ok=True)
+    git(root, "fetch", "origin", branch)
+    git(root, "merge", "--ff-only", ref)
+    observed = quota_manifest(local_dir)
+    if observed != remote or quota_snapshot(local_dir) != observed["files"]:
+        raise ValueError("Digest quota publication readback mismatch")
+
+
 def validate_run_owner(work, state, run_id, branch):
     """Allow a pending request only when its saved dispatch names this run."""
     for old in (state.get("active_run"), state.get("full_run_process", {}).get("active_run")):
@@ -268,6 +352,12 @@ def publish(root, run_id, branch):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-id", required=True)
+    parser.add_argument("--digest-quota", choices=("begin", "save"))
     args = parser.parse_args()
     from screener_branch import target_branch
-    print(json.dumps(publish(Path(__file__).resolve().parents[1], args.run_id, target_branch())))
+    root = Path(__file__).resolve().parents[1]
+    if args.digest_quota:
+        publish_digest_quota(root, args.run_id, os.getenv("GITHUB_RUN_ATTEMPT"), target_branch(),
+                             begin=args.digest_quota == "begin")
+    else:
+        print(json.dumps(publish(root, args.run_id, target_branch())))

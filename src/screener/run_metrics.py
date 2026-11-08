@@ -249,8 +249,15 @@ def _provider_usage(output: Path, health: dict[str, Any]):
         sources.append(_usage_row("missing-field backup", "Finviz",
                                   finviz["attempted"], {**finviz, "requests": finviz.get("attempts", [])}))
 
+    production = _json(output / "production_digest_receipt.json")
+    providers = production.get("providers")
+    if isinstance(providers, dict):
+        for provider, details in sorted(providers.items()):
+            if isinstance(details, dict) and isinstance(details.get("requests"), int):
+                sources.append(_usage_row("weekly digest dispatcher", provider, details["requests"], details))
+
     gemini = _json(output / "gemini_request_usage.json")
-    if isinstance(gemini.get("requests"), int):
+    if isinstance(gemini.get("requests"), int) and not (isinstance(providers, dict) and "gemini" in providers):
         sources.append({"source": "daily digest", "provider": "Gemini", "requests": gemini["requests"],
                         "failures": None, "retries": None, "rate_limit_wait_seconds": None,
                         "quota_headers": {}, "http_status_counts": {},
@@ -323,9 +330,12 @@ def _feature_delivery(output, rows):
     for week in range(1, 5):
         news = "News Title" if week == 1 else f"News {week}w"
         digest = f"Digest {week}w"
+        delivered = [row for row in rows if _present(row.get(digest))]
         weekly[str(week)] = {
             "news_rows": sum(_present(row.get(news)) for row in rows),
-            "digest_rows": sum(_present(row.get(digest, row.get("Daily Digest") if week == 1 else None)) for row in rows),
+            "digest_rows": len(delivered),
+            "digest_providers": _status_counts([row.get(digest + " Provider") or "UNREPORTED" for row in delivered]),
+            "digest_statuses": _status_counts([row.get(digest + " AI Status") or "UNREPORTED" for row in rows]),
             "rows": len(rows),
         }
     artifacts = {f"market_report_{period}.md": (output / f"market_report_{period}.md").is_file()
@@ -334,6 +344,8 @@ def _feature_delivery(output, rows):
     columns = list(primary[0]) if primary else []
     counts = {field: sum(_present(row.get(field)) for row in primary) for field in columns}
     return {"weekly_news_and_digests": weekly, "market_reports": artifacts,
+            "digest_dispatch_receipt": "production_digest_receipt.json"
+                if (output / "production_digest_receipt.json").is_file() else None,
             "missing_market_reports": [name for name, present in artifacts.items() if not present],
             "primary_display": {"rows": len(primary), "columns": len(columns),
                 "populated_cells": sum(counts.values()), "possible_cells": len(primary) * len(columns),

@@ -20,7 +20,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: resume-saved-screener-run-${{ github.ref_name }}
+  group: compact-daily-screener-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -35,6 +35,10 @@ jobs:
       - name: Confirm new screener branch
         id: version
         run: python scripts/screener_branch.py
+      - name: Refresh saved source and completion checkpoints
+        run: |
+          git fetch origin "$SCREENER_BRANCH"
+          git merge --ff-only "origin/$SCREENER_BRANCH"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -61,14 +65,38 @@ jobs:
           python -m unittest discover -s tests -p test_gemini_resume.py
           python -m unittest discover -s tests -p test_parallel_research.py
           python -m unittest discover -s tests -p test_verify_committed_screener_run.py
+      - name: Restore digest content cache
+        if: steps.request.outputs.skip != 'true' && steps.request.outputs.action == 'finish'
+        id: digest-state
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/production_digest
+          key: production-digest-v2-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: production-digest-v2-${{ runner.os }}-
+      - name: Reserve durable digest quota ownership
+        if: steps.request.outputs.digest_quota_required == 'true'
+        id: digest-quota
+        run: python scripts/publish_research_outputs.py --run-id "$GITHUB_RUN_ID" --digest-quota begin
       - name: Complete existing run or record synthetic test
         if: steps.request.outputs.skip != 'true'
         id: execute
         env:
           PYTHONPATH: src
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.groq_api || secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER || secrets.OPENROUTER_API_KEY || secrets.openrouter_api }}
+          SUMMARIZE_API_KEY: ${{ secrets.SUMMARIZE_FREE || secrets.SUMMARIZE_API_KEY || secrets.summarize_api }}
         run: python scripts/screener_request.py execute
-      - name: Preserve output and successful Gemini checkpoints
+      - name: Save durable digest quotas even after failure
+        if: always() && steps.digest-quota.outcome == 'success'
+        run: python scripts/publish_research_outputs.py --run-id "$GITHUB_RUN_ID" --digest-quota save
+      - name: Save digest content cache
+        if: always() && steps.digest-state.outcome == 'success' && hashFiles('.cache/production_digest/**') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/production_digest
+          key: production-digest-v2-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Preserve output and digest checkpoints
         if: always() && steps.request.outcome == 'success' && steps.request.outputs.skip != 'true' && steps.execute.outcome != 'skipped'
         id: saved
         run: python scripts/screener_request.py publish

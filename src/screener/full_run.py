@@ -15,6 +15,7 @@ import tempfile
 from .chatgpt_supplement import (apply_file, timestamp, NEWS_FIELDS, NEWS_CONTRACT_KEYS,
                                  news_contract_metadata, validate_news_contract)
 from .news_history import NEWS_BUCKETS
+from .digest_runtime import LEGACY_FIELDS, digest_provenance
 from .research_quality import assess_research_quality, plugin_tested, source_health
 
 FIELDS = (*NEWS_FIELDS, "Earnings Date", "Revenue Surprise %",
@@ -95,7 +96,7 @@ def prepare(run_directory, cutoff, *, coverage_policy_version=2, news_contract_v
     return result
 
 
-def _preserved(source, output, report, digest_tickers=()):
+def _preserved(source, output, report, digest_tickers=(), *, production_digests=False):
     old_columns, before = read_csv(source)
     _, after = read_csv(output)
     if [row["Ticker"] for row in before] != [row["Ticker"] for row in after]:
@@ -115,11 +116,19 @@ def _preserved(source, output, report, digest_tickers=()):
     for old, new in zip(before, after):
         for field in old_columns:
             if old["Ticker"] in digest_tickers:
-                # Weekly Gemini results may fill failed/source-only summaries
-                # and update provenance/status, but never replace a prior
-                # successful Gemini sentence.
                 prefix = next((f"Digest {week}w" for week in range(1, 5)
                                if field == f"Digest {week}w" or field.startswith(f"Digest {week}w ")), None)
+                if production_digests and (prefix or field in LEGACY_FIELDS):
+                    if prefix == field and not blank(old.get(prefix)):
+                        exact_saved = (not blank(old.get(prefix + " Cutoff"))
+                            and not blank(old.get(prefix + " Evidence JSON"))
+                            and old.get(prefix + " Cutoff") == new.get(prefix + " Cutoff")
+                            and old.get(prefix + " Evidence JSON") == new.get(prefix + " Evidence JSON")
+                            and digest_provenance(old.get(prefix + " Method"), old.get(prefix + " Provider")))
+                        if exact_saved and old.get(prefix) != new.get(prefix):
+                            raise ValueError("A digest bound to unchanged evidence was replaced: " + prefix)
+                    continue
+                # The explicit legacy Gemini path keeps its historical contract.
                 if prefix and field != prefix:
                     continue
                 if prefix and old.get(prefix + " Method") != "gemini_headline_digest":
@@ -243,8 +252,11 @@ def finalize(run_directory, evidence_path, research_log_path, output_directory, 
                 entry["reason"] = (entry.get("reason", "") +
                     "; evidence was rejected by importer and flagged; remaining run continued").strip("; ")
         digest_tickers = digest_result.get("updated_tickers", [])
-        _preserved(root / "extended.csv", stage / "extended_chatgpt_reviewed.csv", full, digest_tickers)
-        _preserved(root / "screener.csv", stage / "screener_chatgpt_reviewed.csv", short, digest_tickers)
+        production_digests = digest_result.get("provider") == "production"
+        _preserved(root / "extended.csv", stage / "extended_chatgpt_reviewed.csv", full, digest_tickers,
+                   production_digests=production_digests)
+        _preserved(root / "screener.csv", stage / "screener_chatgpt_reviewed.csv", short, digest_tickers,
+                   production_digests=production_digests)
         with (stage / "field_coverage.csv").open("w", newline="") as handle:
             writer = csv.writer(handle)
             writer.writerow(["Export", "Exact field title", "After sources", "After ChatGPT", "Total rows"])

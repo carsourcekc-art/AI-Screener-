@@ -290,6 +290,7 @@ def _gemini_digests(
     priority_tickers: set[str] | None = None,
     max_requests: int | None = None,
     on_batch=None,
+    account_quota=None,
 ) -> tuple[dict[str, str], dict[str, str], str, int]:
     """Send bounded batches while retaining each ticker's independent outcome."""
     grouped = [(symbol, articles) for symbol, articles in records.items() if articles]
@@ -360,6 +361,12 @@ def _gemini_digests(
             ledger.used()  # Validate the shared state before any provider call.
         except Exception:
             ledger_error = True
+    if account_quota is not None:
+        if ledger is None:
+            ledger_error = True
+        else:
+            # Reserve the per-run attempt within the account-wide atomic guard.
+            account_quota.gemini_budget = ledger
     for batch in batches:
         if provider_stop:
             statuses.update({symbol: provider_stop for symbol, _ in batch})
@@ -380,7 +387,19 @@ def _gemini_digests(
         # One retry for a transient server failure, counted inside the approved
         # run request budget. The current batch keeps priority over later batches.
         for attempt in range(2):
-            if ledger is not None:
+            reservation = None
+            if account_quota is not None:
+                # Byte length plus generous prompt/object overhead bounds input
+                # tokens without needing a provider tokenizer or extra call.
+                input_bytes = len(json.dumps(batch, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+                output_tokens = max(1024, min(MAX_GEMINI_TICKERS, len(batch)) * MAX_OUTPUT_TOKENS_PER_TICKER)
+                blocked, reservation = account_quota.reserve(input_bytes + 2048 + 32 * len(batch) + output_tokens,
+                                                               account_quota.run_deadline)
+                if blocked:
+                    provider_stop = blocked
+                    statuses.update({symbol: blocked for symbol, _ in batch})
+                    break
+            elif ledger is not None:
                 try:
                     if not ledger.reserve():
                         statuses.update({symbol: "GEMINI_REQUEST_BUDGET_EXHAUSTED" for symbol, _ in batch})
@@ -392,11 +411,18 @@ def _gemini_digests(
             calls += 1
             try:
                 batch_digests, batch_status = _gemini_digest_batch(batch, api_key)
+                if account_quota is not None:
+                    reports = getattr(batch_digests, "batch_reports", [])
+                    account_quota.finish(reservation, {"usage": reports[0].get("usage", {}) if reports else {}})
                 break
             except Exception as exc:
-                code = getattr(getattr(exc, "response", None), "status_code", None)
+                response = getattr(exc, "response", None)
+                code = getattr(response, "status_code", None)
                 failure = f"GEMINI_ERROR_{code or type(exc).__name__.upper()}"
-                retry_after = getattr(getattr(exc, "response", None), "headers", {}).get("Retry-After")
+                headers = getattr(response, "headers", {})
+                retry_after = headers.get("Retry-After")
+                if account_quota is not None:
+                    account_quota.finish(reservation, {"http_status": code, "rate_limits": headers})
                 digests.batch_reports.append({"request_number": calls, "tickers_submitted": len(batch),
                     "outcome": failure, "retry_after": retry_after})
                 try:
@@ -576,6 +602,7 @@ def enrich_news_frame(
     lookback_days: int = 4,
     max_requests: int | None = None,
     on_checkpoint=None,
+    account_quota=None,
 ) -> pd.DataFrame:
     """Summarize current dated collector headlines without fetching another news feed.
 
@@ -662,14 +689,15 @@ def enrich_news_frame(
                     except Exception:
                         checkpoint_callback_failed = True
                         raise
+            quota_options = {} if account_quota is None else {"account_quota": account_quota}
             if priority_tickers is None:
                 ai_digests, ai_status_by_ticker, ai_status, calls_used = _gemini_digests(
                     gemini_records, gemini_key, max_requests=max_requests,
-                    on_batch=checkpoint_batch)
+                    on_batch=checkpoint_batch, **quota_options)
             else:
                 ai_digests, ai_status_by_ticker, ai_status, calls_used = _gemini_digests(
                     gemini_records, gemini_key, priority_tickers, max_requests,
-                    on_batch=checkpoint_batch)
+                    on_batch=checkpoint_batch, **quota_options)
             digests.update(ai_digests)
             out.attrs["gemini_batch_reports"] = list(getattr(ai_digests, "batch_reports", []))
             for symbol in ai_digests:

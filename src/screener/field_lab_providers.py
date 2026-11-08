@@ -273,12 +273,15 @@ def _text_content(value: Any) -> str:
 def _request_specific_http_error(provider: str, result: dict[str, Any]) -> bool:
     """Keep an identified bad prompt from blocking unrelated tickers."""
     status = result.get("http_status")
-    if status == 413 and provider in {"groq", "openrouter"}:
+    if status in {413, 422}:
         return True
-    if status != 400 or provider not in {"groq", "openrouter"}:
+    if status != 400:
         return False
     code = result.get("provider_error_code", "")
-    return code in {"json_validate_failed", "context_length_exceeded"}
+    return code.lower() not in {
+        "api_key_invalid", "invalid_api_key", "model_not_found", "invalid_model",
+        "model_decommissioned", "organization_restricted", "account_deactivated",
+    }
 
 
 class Provider:
@@ -292,7 +295,8 @@ class Provider:
         session: Any = None,
         sleep: Any = None,
         clock: Any = None,
-        *, stop_on_http_error: bool = False,
+        *, stop_on_http_error: bool = False, before_attempt=None, after_attempt=None,
+        invocation_deadline=None,
     ) -> None:
         self.name = str(name).lower()
         if self.name not in _PROVIDERS:
@@ -310,6 +314,9 @@ class Provider:
         self.endpoint = str(settings.get("endpoint") or self._default_endpoint()).strip()
         self._configuration_error = self._validate_endpoint()
         self._stop_on_http_error = stop_on_http_error
+        self._before_attempt = before_attempt
+        self._after_attempt = after_attempt
+        self._invocation_deadline = invocation_deadline
 
         self._requested_limits = {
             "max_requests": _safe_int(settings.get("max_requests"), 12),
@@ -332,6 +339,7 @@ class Provider:
         self._session = session if session is not None else requests.Session()
         self._sleep = sleep if sleep is not None else time.sleep
         self._clock = clock if clock is not None else time.time
+        self._invocation_started = self._now()
 
     def _default_endpoint(self) -> str:
         if self.name == "gemini":
@@ -417,6 +425,12 @@ class Provider:
             # A resumed run may tighten a cap, but cannot raise one or extend its
             # original deadline by changing configuration.
             old = state["effective_local_caps"]
+            if self._invocation_deadline is not None and state.get("blocked_status") in {
+                "UNKNOWN_429_STOPPED", "RATE_LIMITED_MINUTE", "HTTP_500", "HTTP_502", "HTTP_503",
+                "HTTP_504", "REQUEST_ERROR", "REQUEST_OUTCOME_UNKNOWN", "KEY_MISSING",
+            } and _safe_number(state.get("blocked_epoch"), 0) < self._invocation_started:
+                # Fresh authorized invocation; shared quota ledger retains any cooldown.
+                state["blocked_status"] = None
             for key, requested in self._requested_limits.items():
                 if key not in old:
                     old[key] = requested
@@ -714,6 +728,10 @@ class Provider:
             raw_code = error_obj.get("code", "") if isinstance(error_obj, dict) else ""
             if isinstance(raw_code, str) and re.fullmatch(r"[a-zA-Z0-9_]{1,80}", raw_code):
                 provider_error_code = raw_code
+            details = error_obj.get("details", []) if isinstance(error_obj, dict) else []
+            for detail in details if isinstance(details, list) else []:
+                if isinstance(detail, dict) and detail.get("reason") == "API_KEY_INVALID":
+                    provider_error_code = "API_KEY_INVALID"
             error_text = json.dumps(body, ensure_ascii=False)
         except Exception:
             try:
@@ -893,12 +911,18 @@ class Provider:
             elif attempt_result.get("http_status") in {401, 402, 403} or (
                 self._stop_on_http_error and (attempt_result.get("http_status") or 0) >= 300
                 and not _request_specific_http_error(self.name, attempt_result)
+            ) or (
+                self._stop_on_http_error and attempt_result["status"] in {
+                    "REQUEST_ERROR", "REQUEST_OUTCOME_UNKNOWN",
+                }
             ):
                 state["blocked_status"] = attempt_result["status"]
                 state["blocked_at_utc"] = _utc_iso(now)
                 call["state"] = "finished"
                 retryable = False
             if not retryable or call_attempt_count >= state["effective_local_caps"]["max_attempts_per_call"]:
+                if state.get("blocked_status"):
+                    state["blocked_epoch"] = now
                 call["state"] = "finished"
                 call["response"] = {
                     "status": attempt_result["status"],
@@ -908,21 +932,22 @@ class Provider:
                     "error": attempt_result.get("error", ""),
                     "http_status": attempt_result.get("http_status"),
                     "finish_reason": attempt_result.get("finish_reason", ""),
+                    "provider_paused": bool(state.get("blocked_status")),
                 }
                 retryable = False
             return call.get("response") if not retryable else None, retryable
 
-    def call(self, prompt: str, label: str) -> dict:
+    def call(self, prompt: str, label: str, *, output_tokens: int | None = None) -> dict:
         """Fail closed on local bookkeeping errors instead of breaking a run."""
         try:
-            return self._call(prompt, label)
+            return self._call(prompt, label, output_tokens=output_tokens)
         except Exception as exc:
             return self._response(
                 "ADAPTER_ERROR",
                 error=_redact(f"{type(exc).__name__}: {exc}"),
             )
 
-    def _call(self, prompt: str, label: str) -> dict:
+    def _call(self, prompt: str, label: str, *, output_tokens: int | None = None) -> dict:
         """Call one provider with text-only input and durable local limits."""
         started = self._now()
         if self._configuration_error:
@@ -939,7 +964,9 @@ class Provider:
                 error=f"Prompt exceeds the local {max_input_chars} character limit.",
             )
         input_reservation = len(prompt.encode("utf-8"))
-        attempt_reservation = input_reservation + self._requested_limits["max_output_tokens"]
+        requested_output = min(self._requested_limits["max_output_tokens"],
+                               _safe_int(output_tokens, self._requested_limits["max_output_tokens"], 1))
+        attempt_reservation = input_reservation + requested_output
         if attempt_reservation > self._requested_limits["max_total_tokens"]:
             return self._response("TOKEN_BUDGET_EXHAUSTED", error="Worst-case request reservation exceeds the local token cap.")
 
@@ -961,6 +988,8 @@ class Provider:
                         error="Provider usage ledger is unreadable; calls are blocked to preserve the budget.",
                     )
                 caps = state["effective_local_caps"]
+                caps = {**caps, "max_output_tokens": min(requested_output, caps["max_output_tokens"])}
+                attempt_reservation = input_reservation + caps["max_output_tokens"]
                 call = state["calls"].get(fingerprint)
                 if isinstance(call, dict):
                     saved_response = call.get("response")
@@ -985,9 +1014,10 @@ class Provider:
                         attempts=attempts_this_call,
                         rate_limits=latest_rate_limits,
                         error=error,
+                        provider_paused=True,
                     )
 
-                deadline = _safe_number(state.get("deadline_epoch"), now)
+                deadline = self._deadline(state, now)
                 remaining = deadline - now
                 if remaining <= 0:
                     return self._response(
@@ -1040,6 +1070,22 @@ class Provider:
                 next_allowed = _safe_number(state.get("next_allowed_epoch"), 0.0)
                 wait_seconds = max(0.0, cooldown_until - now, next_allowed - now)
                 if wait_seconds <= 0:
+                    secret = os.environ.get(self.key_env, "")
+                    if not secret:
+                        return self._response(
+                            "KEY_MISSING", seconds=self._now() - started,
+                            attempts=attempts_this_call,
+                            error=f"Environment variable {self.key_env} is not configured.",
+                        )
+                    reservation = None
+                    if self._before_attempt is not None:
+                        denied, reservation = self._before_attempt(attempt_reservation, deadline)
+                        if denied:
+                            return self._response(
+                                denied, seconds=self._now() - started,
+                                attempts=attempts_this_call, provider_paused=True,
+                            )
+                    now = self._now()
                     call["attempt_count"] = int(call.get("attempt_count", 0)) + 1
                     call["state"] = "in_flight"
                     call["last_attempt_epoch"] = now
@@ -1066,6 +1112,7 @@ class Provider:
                         "call_attempt": call["attempt_count"],
                         "caps": dict(caps),
                         "deadline": deadline,
+                        "reservation": reservation,
                     }
                 else:
                     retry_after_seconds = wait_seconds
@@ -1094,18 +1141,6 @@ class Provider:
                     )
                 continue
 
-            secret = os.environ.get(self.key_env, "")
-            if not secret:
-                # Release the in-flight reservation since no HTTP attempt was
-                # made; request caps count only attempts sent to the client.
-                self._undo_unstarted_attempt(fingerprint, reserve_info["attempt_id"], attempt_reservation)
-                return self._response(
-                    "KEY_MISSING",
-                    seconds=self._now() - started,
-                    attempts=attempts_this_call,
-                    error=f"Environment variable {self.key_env} is not configured.",
-                )
-
             timeout = min(
                 reserve_info["caps"]["timeout_seconds"],
                 max(0.1, reserve_info["deadline"] - self._now()),
@@ -1124,6 +1159,8 @@ class Provider:
                 attempt_result,
                 reserve_info["call_attempt"],
             )
+            if self._after_attempt is not None:
+                self._after_attempt(reserve_info["reservation"], attempt_result)
             if stored is None and self.ledger_path.exists() is False:
                 return self._response(
                     "USAGE_LEDGER_INVALID",
@@ -1209,7 +1246,11 @@ class Provider:
         with self._locked_ledger() as state:
             if state is None:
                 return 0.0
-            return max(0.0, _safe_number(state.get("deadline_epoch"), self._now()) - self._now())
+            return max(0.0, self._deadline(state, self._now()) - self._now())
+
+    def _deadline(self, state, now):
+        return (_safe_number(state.get("deadline_epoch"), now) if self._invocation_deadline is None
+                else self._invocation_deadline)
 
     def _last_cooldown_kind(self) -> str | None:
         with self._locked_ledger() as state:

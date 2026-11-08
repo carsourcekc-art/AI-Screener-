@@ -30,6 +30,7 @@ from screener.full_run import prepare as prepare_full_run
 from screener.news_history import rebucket_news_frame, NEWS_BUCKETS
 from screener.run_metrics import save_run_summary
 from screener.finviz_backup import enrich_retained_finviz
+from screener.digest_runtime import RECEIPT, overlay_digest_fields
 from screener.source_cache import source_cache_paths, fresh_source_option
 from screener.finviz_export import write_finviz_exports
 
@@ -281,7 +282,7 @@ def main():
     retained = add_trade_count_fields(
         retained, output / "source_current_bars.json.gz", accepted_vwap_tickers, session,
     )
-    # Optional web, market and Gemini work runs under its own watchdog. Every
+    # Optional web, market and digest work runs under its own watchdog. Every
     # completed phase saves a working copy; old immutable runs are never edited.
     extras_input, extras_output = results / "extras_input.csv", results / "enhanced.csv"
     atomic_frame(extras_input, retained)
@@ -300,12 +301,16 @@ def main():
         health["extras_completed"] = False
         health["extras_error"] = type(exc).__name__
         record_phase("extras", extras_started, "STOPPED")
+    enhanced = None
     if extras_output.exists():
         from screener.research import merge_useful
-        retained = merge_useful(retained, pd.read_csv(extras_output, low_memory=False))
+        enhanced = pd.read_csv(extras_output, low_memory=False)
+        retained = merge_useful(retained, enhanced)
     # Every stage uses the same saved cutoff. An extras/checkpoint merge must
     # not restore an old headline to the primary recent-news field.
     retained = rebucket_news_frame(retained, cutoff)
+    if enhanced is not None and (output / RECEIPT).is_file():
+        retained = overlay_digest_fields(retained, enhanced, cutoff)
     lifetime_fields = [
         "All-Time High", "All-Time Low", "All-Time High Date", "All-Time Low Date",
         "All-Time High/Low Period", "All-Time High/Low Source",

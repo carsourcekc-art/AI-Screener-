@@ -101,7 +101,11 @@ class _Ledger:
                 if os.path.exists(tmp):
                     os.unlink(tmp)
 
-    def reserve(self, key):
+    def peek(self, key):
+        with self._locked() as state:
+            return state['items'].get(key)
+
+    def reserve(self, key, before_attempt=None):
         while True:
             with self._locked() as state:
                 previous = state['items'].get(key)
@@ -115,6 +119,10 @@ class _Ledger:
                     return {'status': 'REQUEST_BUDGET_EXHAUSTED'}, False
                 wait = max(0, float(state.get('last_request', 0)) + self.delay - time.time())
                 if wait <= 0:
+                    if before_attempt is not None:
+                        denied = before_attempt()
+                        if denied:
+                            return {'status': denied}, False
                     state['request_attempts'] += 1
                     state['last_request'] = time.time()
                     state['items'][key] = {'status': 'REQUEST_OUTCOME_UNKNOWN'}
@@ -151,10 +159,12 @@ def _wrap(ticker, values, failures, started, attempts, method_counts, details):
 
 class SummarizeFreeProvider:
     """One URL request per field. No retries after a request may have started."""
-    def __init__(self, settings, output_directory, session=None):
+    def __init__(self, settings, output_directory, session=None, *, before_attempt=None, after_attempt=None):
         self.ledger = _Ledger('summarize', settings, output_directory)
         self.session = session or requests.Session()
         self.session.trust_env = False
+        self.before_attempt = before_attempt
+        self.after_attempt = after_attempt
         self.key_env = settings.get('key_env', 'SUMMARIZE_API_KEY')
         if self.key_env != 'SUMMARIZE_API_KEY' or settings.get('endpoint', ENDPOINT) != ENDPOINT:
             raise ValueError('Unexpected summary provider configuration')
@@ -175,20 +185,23 @@ class SummarizeFreeProvider:
             evidence_id = _id_for(item)
             url = item.get('url', '')
             details[field] = {'evidence_id': evidence_id, 'url': url, 'method': 'URL_SUMMARY_UNVERIFIED'}
-            if not isinstance(url, str) or urlsplit(url).scheme not in ('http', 'https') or not urlsplit(url).hostname:
+            if not _public_url_shape(url):
                 failures[field] = 'INVALID_ARTICLE_URL'
                 continue
             key = hashlib.sha256(('url:' + url).encode()).hexdigest()
             try:
-                cached, allowed = self.ledger.reserve(key)
+                cached, allowed = self.ledger.reserve(key, self.before_attempt)
                 if allowed:
                     attempts += 1
+                    status_code = None
+                    headers = {}
                     try:
                         response = self.session.post(ENDPOINT, headers={'Authorization': 'Bearer ' + token,
                                                      'Content-Type': 'application/json'},
                             json={'kind': 'url', 'mode': 'tldr', 'lang': 'en', 'input': url},
                             timeout=self.ledger.timeout, allow_redirects=False)
                         status_code = response.status_code
+                        headers = getattr(response, 'headers', {})
                         if status_code != 200:
                             status = 'QUOTA_EXHAUSTED' if status_code == 429 else f'HTTP_{status_code}'
                             self.ledger.finish(key, status)
@@ -206,6 +219,9 @@ class SummarizeFreeProvider:
                     except (requests.RequestException, ValueError, TypeError):
                         self.ledger.finish(key, 'REQUEST_OUTCOME_UNKNOWN')
                         cached = {'status': 'REQUEST_OUTCOME_UNKNOWN'}
+                    finally:
+                        if self.after_attempt:
+                            self.after_attempt(status_code, headers)
                 details[field]['status'] = cached.get('status', 'REQUEST_ERROR')
                 if cached.get('status') != 'OK':
                     failures[field] = cached.get('status', 'REQUEST_ERROR')
@@ -323,17 +339,38 @@ def _public_endpoint(url):
     return parsed, host, ips[0]
 
 
+def _public_url_shape(url):
+    if not isinstance(url, str) or len(url) > 4096 or any(ord(ch) < 32 for ch in url):
+        return False
+    try:
+        parts = urlsplit(url)
+        host = (parts.hostname or '').lower().rstrip('.')
+        if (parts.scheme not in {'http', 'https'} or not host or parts.username or parts.password
+                or parts.port not in (None, 80 if parts.scheme == 'http' else 443)):
+            return False
+        try:
+            return ipaddress.ip_address(host).is_global
+        except ValueError:
+            return '.' in host and not host.endswith(('.local', '.localhost', '.internal'))
+    except ValueError:
+        return False
+
+
 def _fetch_pinned(url, timeout):
     current = url
     seen = set()
     http_hops = 0
+    deadline = time.monotonic() + timeout
     for hop in range(_MAX_REDIRECTS + 1):
         if current in seen:
             return 310, current, '', http_hops
         seen.add(current)
         parsed, host, ip = _public_endpoint(current)
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return 408, current, '', http_hops
         port = parsed.port or (443 if parsed.scheme == 'https' else 80)
-        options = {'timeout': urllib3.Timeout(connect=min(timeout, 5), read=timeout), 'retries': False}
+        options = {'timeout': urllib3.Timeout(total=remaining, connect=min(remaining, 5)), 'retries': False}
         if parsed.scheme == 'https':
             pool = urllib3.HTTPSConnectionPool(ip, port, cert_reqs='CERT_REQUIRED', ca_certs=certifi.where(),
                                              assert_hostname=host, server_hostname=host, **options)
@@ -360,8 +397,7 @@ def _fetch_pinned(url, timeout):
                             return 310, destination, '', http_hops
                         if parsed.scheme == 'https' and target.scheme != 'https':
                             return 311, destination, '', http_hops
-                        # Validate DNS and public address before following each hop.
-                        _public_endpoint(destination)
+                        # The next hop resolves DNS and pins the public IP before its request.
                     except (ValueError, UnicodeError):
                         return 310, destination, '', http_hops
                     if hop >= _MAX_REDIRECTS:
@@ -375,6 +411,8 @@ def _fetch_pinned(url, timeout):
                     return 415, current, '', http_hops
                 chunks, size = [], 0
                 while True:
+                    if time.monotonic() >= deadline:
+                        return 408, current, '', http_hops
                     chunk = response.read(65536, decode_content=True)
                     if not chunk:
                         break
@@ -393,9 +431,14 @@ class LocalSummaryProvider:
     """Get article text with bounded public requests, otherwise use saved source text."""
     ledger_name = 'github'
 
-    def __init__(self, settings, output_directory):
+    def __init__(self, settings, output_directory, *, allow_source_fallback=True, prior_fetches=None,
+                 before_attempt=None, simple_tokenizer=False):
         self.ledger = _Ledger(self.ledger_name, settings, output_directory)
         self.engine = 'sentence_extractive'
+        self.allow_source_fallback = allow_source_fallback
+        self.prior_fetches = prior_fetches
+        self.before_attempt = before_attempt
+        self.simple_tokenizer = simple_tokenizer
 
     def _summarize_text(self, text):
         return _short(text, 1200)
@@ -418,11 +461,19 @@ class LocalSummaryProvider:
             article_text_excerpt = ''
             http_hops = 0
             try:
-                cached, allowed = self.ledger.reserve(key)
+                previous = self.prior_fetches.peek(key) if self.prior_fetches else None
+                if previous is not None:
+                    cached, allowed = previous, False
+                    if previous.get('status') in {'OK', 'SUMMARIZER_UNAVAILABLE'}:
+                        source_text = previous.get('article_text_excerpt', '')
+                        summary = self._summarize_text(source_text) if source_text else ''
+                        cached = {**previous, 'status': 'OK' if summary else 'SUMMARIZER_UNAVAILABLE',
+                                  'text': summary, 'http_hops': 0}
+                else:
+                    cached, allowed = self.ledger.reserve(key, self.before_attempt)
                 if allowed:
                     attempts += 1
-                    # Redirects are deliberately not followed: each new destination
-                    # needs fresh validation and its own separately reserved call.
+                    # Each bounded redirect gets fresh validation and is counted as an HTTP hop.
                     try:
                         fetch_result = _fetch_pinned(url, self.ledger.timeout)
                         if len(fetch_result) == 4:
@@ -501,7 +552,7 @@ class LocalSummaryProvider:
                 http_hops = cached.get('http_hops', http_hops)
             except (ValueError, OSError, TypeError):
                 cached = {'status': 'LEDGER_INVALID'}
-            if not summary:
+            if not summary and self.allow_source_fallback:
                 summary = str(item.get('source_summary') or '').strip()
                 method = 'SOURCE_SNIPPET' if summary else 'HEADLINE_ONLY'
                 if not summary:
@@ -530,21 +581,33 @@ class LocalSummaryProvider:
         return _wrap(data['ticker'], values, failures, started, attempts, counts, details)
 
 
+class _SimpleEnglishTokenizer:
+    def to_sentences(self, text):
+        return tuple(value for value in re.split(r'(?<=[.!?])\s+', text.strip()) if value)
+
+    def to_words(self, text):
+        return tuple(re.findall(r"[^\W_]+(?:['’-][^\W_]+)*", text, flags=re.UNICODE))
+
+
 class SumySummaryProvider(LocalSummaryProvider):
     """Local extractive summarizer; no external API or credential is used."""
     ledger_name = 'sumy'
 
-    def __init__(self, settings, output_directory):
-        super().__init__(settings, output_directory)
+    def __init__(self, settings, output_directory, **options):
+        super().__init__(settings, output_directory, **options)
         self.engine = 'sumy_lexrank'
         self.sumy_available = True
 
     def _summarize_text(self, text):
         try:
-            from sumy.nlp.tokenizers import Tokenizer
             from sumy.parsers.plaintext import PlaintextParser
             from sumy.summarizers.lex_rank import LexRankSummarizer
-            parser = PlaintextParser.from_string(text, Tokenizer('english'))
+            if self.simple_tokenizer:
+                tokenizer = _SimpleEnglishTokenizer()
+            else:
+                from sumy.nlp.tokenizers import Tokenizer
+                tokenizer = Tokenizer('english')
+            parser = PlaintextParser.from_string(text, tokenizer)
             sentences = list(LexRankSummarizer()(parser.document, 3))
             return _short(' '.join(str(sentence) for sentence in sentences), 1200)
         except (ImportError, LookupError, ValueError):

@@ -132,17 +132,22 @@ def prepare():
             request["_resume_commit"] = run("git", "log", "-1", "--format=%H",
                                              "origin/" + branch, "--", result_path,
                                              capture_output=True).stdout.strip()
-        elif prior.get("status") == "FAILED":
-            checkpoint = request["source_directory"] + "/chatgpt/gemini_checkpoint.json"
-            saved = subprocess.run(["git", "show", "origin/" + branch + ":" + checkpoint],
-                                   text=True, capture_output=True)
-            if saved.returncode == 0:
-                Path(checkpoint).parent.mkdir(parents=True, exist_ok=True)
-                Path(checkpoint).write_text(saved.stdout)
+        elif prior.get("status") == "FAILED" and request["action"] == "finish":
+            for suffix in ("/chatgpt/gemini_checkpoint.json",
+                           "/chatgpt/production_digest_checkpoint.json", "/gemini_request_usage.json"):
+                checkpoint = request["source_directory"] + suffix
+                saved = subprocess.run(["git", "show", "origin/" + branch + ":" + checkpoint],
+                                       text=True, capture_output=True)
+                if saved.returncode == 0:
+                    Path(checkpoint).parent.mkdir(parents=True, exist_ok=True)
+                    Path(checkpoint).write_text(saved.stdout)
     PREPARED.write_text(json.dumps(request, indent=2) + "\n")
     output(action=request["action"], request_id=request["request_id"], run_id=request["run_id"],
            source_directory=request["source_directory"], output_directory=request.get("output_directory", ""),
-           result_path=result_path, skip=skip)
+           result_path=result_path, skip=skip,
+           digest_quota_required=(not skip and request["action"] == "finish"
+                and not request.get("_resume_commit") and not request.get("skip_gemini")
+                and request.get("digest_provider", "auto") in {"auto", "gemini"}))
     print("Validated request", request["request_id"], "(already complete)" if skip else "")
 
 
@@ -190,6 +195,7 @@ def publish(receipt=False):
         paths += ["outputs/research/full_runs/" + request["run_id"] + ".json", "docs/SCREENER_STATE.json"]
     elif request["action"] == "finish":
         paths += [request["output_directory"], request["source_directory"] + "/chatgpt/gemini_checkpoint.json",
+                  request["source_directory"] + "/chatgpt/production_digest_checkpoint.json",
                   request["source_directory"] + "/gemini_request_usage.json"]
     paths = [p for p in paths if Path(p).exists()]
     if not paths:

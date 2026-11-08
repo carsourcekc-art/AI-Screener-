@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-03",
+  "updated": "2026-11-08",
   "current_document": "docs/SCREENER_CURRENT.md",
   "tested_baseline_code": "55c250529aeadabc9fccfe92b306f641c826d603",
   "latest_live_run": "41422503234",
@@ -17,8 +17,8 @@
     },
     {
       "id": "weekly_news_digests",
-      "status": "IMPLEMENTED_LIVE_VALIDATION_FAILED",
-      "caller": "scripts/enrich_research.py and scripts/finish_full_screener_run.py",
+      "status": "IMPLEMENTED_OFFLINE_VALIDATED_LIVE_PENDING",
+      "caller": "scripts/enrich_research.py and scripts/finish_full_screener_run.py via screener.digest_dispatch",
       "outputs": [
         "News Title",
         "News 2w",
@@ -29,8 +29,8 @@
         "Digest 3w",
         "Digest 4w"
       ],
-      "offline_validation": "600 character request target; preserve returned text with a warning through the CSV and exact-evidence checkpoint",
-      "next": "Run41422503234 saved0/100 digests in all four buckets despite16 Gemini attempts; compare provider performance in the separate authorized test before considering a provider change"
+      "offline_validation": "Parallel provider, evidence cache, resume, durable quota and 500 ticker simulations passed with mocked providers; no live accuracy validation",
+      "next": "Validate actual production output and account limits in a bounded live run before marking complete"
     },
     {
       "id": "market_reports",
@@ -134,10 +134,10 @@
     },
     {
       "id": "groq_nvidia",
-      "status": "COMPARISON_ONLY",
-      "caller": "scripts/compare_saved_ai.py",
+      "status": "GROQ_DIGEST_IMPLEMENTED_NVIDIA_COMPARISON_ONLY",
+      "caller": "screener.digest_dispatch for Groq text digest; scripts/compare_saved_ai.py for NVIDIA",
       "outputs": [],
-      "next": "Groq browser blocked; production routing requires separate bounded design"
+      "next": "Validate Groq text digest in actual screener; no Groq browser search; NVIDIA remains comparison only"
     },
     {
       "id": "bulk_discovery",
