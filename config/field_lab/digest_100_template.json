@@ -192,11 +192,11 @@
       "endpoint": "https://api.mistral.ai/v1/chat/completions"
     },
     "openrouter": {
-      "max_requests": 20,
+      "max_requests": 50,
       "max_attempts_per_call": 1,
       "max_input_chars": 14000,
-      "max_output_tokens": 2048,
-      "max_total_tokens": 150000,
+      "max_output_tokens": 4096,
+      "max_total_tokens": 450000,
       "timeout_seconds": 55,
       "provider_deadline_seconds": 1800,
       "model": "openrouter/free",
