@@ -1,20 +1,19 @@
 # Screener Change Register and Test Policy
-Updated: November 3, 2026
+Updated: November 8, 2026
 Working branch: planning/api-improvements-20261029-oul8h6
 
-## Provider stack plan, November 8, 2026
+## Production digest dispatcher, November 8, 2026
 
-**Status: planned and draft only.** No provider stack is integrated into the production screener and no item below is complete.
+**Status: integrated in the actual screener on this working branch.** Commit: [8badc8e](https://github.com/carsourcekc-art/AI-Screener-/commit/8badc8e53495cd746b2d40187ec08b7e9e23aa80).
 
-- Keep Gemini as the separately tracked production primary. Treat backup providers as an independent ordered pool and rotate eligible backups round-robin after primary failure or quota stop. Preserve per-provider ledgers and stop on observed quota or cooldown signals.
-- Cache successful digest work by ticker, evidence identity and cutoff so overlapping weekly windows and reruns can reuse it without repeating provider calls. Keep source/article retrieval cache separate from generated digest cache.
-- Design for a 500-ticker run with bounded request, input, output and elapsed-time budgets. Validate the full-run budget and resume behavior before any live run.
-- Retain every returned digest, including unverified text, with its provider, evidence links, cutoff and an explicit validation warning. Formatting checks do not certify factual accuracy; provider failures remain explicit.
-- Keep each provider's local cap, observed response headers, actual request/token use, documented account allowance and unknown allowance separate. Existing API ledgers and run receipts remain the record of source-specific limits and unknowns; never infer account quota from a local cap or request count.
-- Summarize.Free's published allowance is 100 API requests per day; the 20-request value in the isolated comparison is only a local cap. Account remaining quota and reset timing are unknown. Source: https://summarize.free/pricing/ .
-- Mistral is removed from future test templates because of the user's cost concern. This does not assert that Mistral has no free API tier or universally requires payment. Prior test outputs and historical provider receipts remain unchanged.
+- Gemini, Groq and free OpenRouter share work in parallel. Missing digests move through other providers, then Summarize.Free, GitHub article extraction, Sumy and saved snippets or headlines.
+- A ticker or provider error does not stop unrelated work. Returned text is retained with its status and warnings.
+- Digest results are reused by matching ticker, article evidence and cutoff. Daily quota records are kept outside the temporary cache and fail closed if an interrupted run leaves an active marker.
+- Local request caps are guards, not account entitlements: Gemini up to 64 requests per local day (also limited by the source run budget), Groq 100 requests and 200,000 tokens per rolling 24 hours, OpenRouter 50 requests per rolling 24 hours, Summarize.Free 100 requests per rolling 24 hours, and up to 300 local URL fetches each for GitHub and Sumy. Actual account balances, external use, 500 ticker runtime and full coverage are unknown.
+- Model APIs summarize saved headlines and previews. GitHub and Sumy attempt article text. The offline checks passed, including a simulated 500 ticker by four week run. **No live provider test has been run through this integrated path.** Accuracy and live coverage remain unverified, so Digest is integrated but not marked complete.
+- Mistral is excluded from future comparisons. This does not claim it has no free plan. NVIDIA remains comparison only after prior timeouts.
 
-Next step: review the design against saved receipts, then implement and validate it in the actual production caller. Until that happens, keep provider-stack and 500-ticker statuses planned/open and do not start a new comparison or collection from this record.
+This supersedes older sections below that describe the dispatcher as planned, Gemini-only, or not integrated. Historical run results remain unchanged.
 
 This is the durable source of truth for screener field changes, isolated tests, API status, credits and future suggestions. Read it at the start of every screener continuation. Append test results; do not erase failed attempts.
 
@@ -48,7 +47,7 @@ Keep tested, resolved and completed separate. Record live run validation separat
 
 Build or use a dedicated test workflow that takes a pinned Finviz CSV, ten selected tickers, an explicit field list, an explicit API/source list and one fixed cutoff. It must skip discovery and unrelated collectors. Save field by field comparisons, source dates, returned/accepted values, missing counts, source receipts and quota use. Test results go into this register. They change production only after review, then enter the next production batch. No isolated test was launched while creating this policy.
 
-**Implementation status:** small comparison tool implemented in src/screener/field_lab.py and field_lab_providers.py, with workflow field-lab.yml. It uses config/field_lab/digest_ten_template.json and a pinned evidence file. Four weekly digest windows and three text providers are implemented first. Other fields require explicit adapters. See docs/FIELD_LAB_README.md and docs/SCREENER_SOURCE_DIRECTORY.md. Mike authorized one ten ticker digest comparison; production digest repair remains open until quality review and actual integration.
+**Implementation status:** small comparison tool implemented in src/screener/field_lab.py and field_lab_providers.py, with workflow field-lab.yml. It uses config/field_lab/digest_ten_template.json and a pinned evidence file. Four weekly digest windows and three text providers are implemented first. Other fields require explicit adapters. See docs/FIELD_LAB_README.md and docs/SCREENER_SOURCE_DIRECTORY.md. Mike authorized one ten ticker digest comparison; the production dispatcher is integrated as documented above; live validation and quality review remain open.
 
 ## Field register from 100 ticker run 41422503234
 
@@ -91,11 +90,11 @@ Reference: supplied Finviz CSV for October30 after close. Run cutoff: October30,
 
 Good for now in this sample: Shares Float, Short Interest, RSI14, ATR, Price, Change, Prev Close, Open, High, Low, Performance Week and Month, 20-Day SMA, 50-Day SMA, 50-Day Low, Change from Open and Gap. Regular and Relative Volume differences were small; accept provisionally with source timing noted. Five year ranges replace Finviz lifetime ranges and are not directly comparable.
 
-## Digest provider status
+## Historical digest provider status at run 41422503234
 
-Gemini is the only production digest provider. Run41422503234 recorded16 attempts and zero saved digests. Per ticker saved statuses confirm provider failures, primarily HTTP 503 for 1w and HTTP 429 followed by the provider stop for longer windows. This explains the empty output in this run; it does not prove why the earlier daily digest run succeeded or whether the same provider quota was available then. The evidence points to provider availability/rate limiting, rather than a digest merge failure.
+At the time of this run, Gemini was the only production digest provider. Run41422503234 recorded16 attempts and zero saved digests. Per ticker saved statuses confirm provider failures, primarily HTTP 503 for 1w and HTTP 429 followed by the provider stop for longer windows. This explains the empty output in this run; it does not prove why the earlier daily digest run succeeded or whether the same provider quota was available then. The evidence points to provider availability/rate limiting, rather than a digest merge failure.
 
-NVIDIA passed only a small saved data comparison and is not in production. It can be considered for bounded text only digests after evidence and output checks. Groq is not used to search screener fields. Its unbounded browser route stays disabled. A bounded text only Groq digest fallback could be tested separately with strict per ticker and per run call limits, input/output limits, shared evidence only and recorded token/quota use. Neither provider is enabled in production.
+NVIDIA passed only a small saved data comparison and is not in the current production digest stack. It can be reconsidered after evidence and output checks. Groq is not used to search screener fields. Its unbounded browser route stays disabled. Groq was not enabled in production at that time. The current dispatcher now uses Groq for bounded digest work; NVIDIA remains comparison only.
 
 ## Source/API ledger for run 41422503234
 
@@ -134,7 +133,7 @@ The run summary lists76 Finnhub and17 Alpha Vantage priority financial requests,
 | Item | Integration status | Evidence and remaining work |
 | --- | --- | --- |
 | News headlines, weeks1–4 | Present in the screener by run41422503234, code commit19e9257; validation open | Coverage89/64/60/60. Audit URLs and publishers, ticker/issuer match, publication dates and time zones, duplication/syndication, and headline/date overlap with Finviz. |
-| News digests, weeks1–4 | Present in the screener by run41422503234, code commit19e9257; live validation failed | All four buckets saved0/100 due to recorded Gemini503/429 and post429 stop statuses. Keep repair open; do not claim working from code presence alone. |
+| News digests, weeks1–4 | Dispatcher integrated in production caller by commit8badc8e; live validation open | Run41422503234 saved0/100 under the earlier Gemini-only path. The integrated multi-provider repair has only passed offline checks; live coverage and factual quality are still unverified. |
 | Daily, weekly and monthly market reports | Present in the screener and generated in run41422503234 by code commit19e9257 | Files recorded: `market_report_daily.md`, `market_report_weekly.md`, `market_report_monthly.md`. Review ticker/sector/market event coverage and citations; implementation exists, evidence quality review remains open. |
 | Offering/Dilution Flag | Present in the screener, signal only | Current caller is `collectors/smcolab_extended.py`. Keyword/news signal does not prove shares issued or dilution amount. |
 | Structured dilution and ATM data | Planned; not implemented | Add dated shelf/ATM capacity, offerings announced/priced/completed, actual share issuance, and share count changes as separate fields with SEC/source dates. |
@@ -396,7 +395,7 @@ For other missing fields, prioritize structured TradingView/Yahoo/Alpaca or SEC 
 
 ## Digest source comparison preparation, November 7, 2026
 
-User authorized a 100 ticker isolated digest comparison using the saved October 30 screener data. The 600 character target and preservation of returned unverified text with warning are added to the existing Gemini screener path, pending live validation. No provider stack is integrated or marked complete. Groq starts at 10 seconds and Gemini at 15 seconds with quota guards; one attempt per comparison call. All nine providers are compared separately, with caps of 100 for Groq/Gemini, 10 for NVIDIA/Cerebras/Mistral, 20 for OpenRouter/Summarize and 300 source URLs each for the local GitHub and Sumy options. Local URL caps exclude redirect hops; those are reported separately. OpenRouter is restricted to free models. Results record actual article text, saved source previews, headline fallbacks and provider errors separately. Format checks do not verify factual accuracy. Six date-only records are retained with unknown-time warnings. The comparison uses saved news rather than a fresh collection; account limits and daily availability can be lower than local caps. The user requested no continuous monitoring. Review results before constructing a provider stack and do not mark daily digest complete from this comparison.
+User authorized a 100 ticker isolated digest comparison using the saved October 30 screener data. The 600 character target and preservation of returned unverified text with warning are added to the existing Gemini screener path, pending live validation. This was the November 7 pre-integration snapshot and is superseded by the November 8 status above. Groq starts at 10 seconds and Gemini at 15 seconds with quota guards; one attempt per comparison call. All nine providers are compared separately, with caps of 100 for Groq/Gemini, 10 for NVIDIA/Cerebras/Mistral, 20 for OpenRouter/Summarize and 300 source URLs each for the local GitHub and Sumy options. Local URL caps exclude redirect hops; those are reported separately. OpenRouter is restricted to free models. Results record actual article text, saved source previews, headline fallbacks and provider errors separately. Format checks do not verify factual accuracy. Six date-only records are retained with unknown-time warnings. The comparison uses saved news rather than a fresh collection; account limits and daily availability can be lower than local caps. The user requested no continuous monitoring. Review results before constructing a provider stack and do not mark daily digest complete from this comparison.
 
 
 ## Production digest dispatcher, November 8, 2026
