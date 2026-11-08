@@ -28,13 +28,12 @@ MAX_TICKERS = 10
 COHORT_TICKERS = 100
 COHORT_AUTHORIZATION = "compare_saved_data_100"
 MAX_DIGEST_CHARS = 600
-SUPPORTED_PROVIDERS = {"nvidia", "groq", "gemini", "cerebras", "mistral", "summarize", "openrouter", "github", "sumy"}
+SUPPORTED_PROVIDERS = {"nvidia", "groq", "gemini", "cerebras", "summarize", "openrouter", "github", "sumy"}
 KEY_ENV_BY_PROVIDER = {
     "nvidia": "NVIDIA_API_KEY",
     "groq": "GROQ_API_KEY",
     "gemini": "GEMINI_API_KEY",
     "cerebras": "CEREBRAS_API_KEY",
-    "mistral": "MISTRAL_API_KEY",
     "summarize": "SUMMARIZE_API_KEY",
     "openrouter": "OPENROUTER_API_KEY",
     "github": "",
@@ -235,8 +234,6 @@ def _validate_provider_settings(config: dict[str, Any]) -> None:
                 ok = parsed.netloc == "summarize.free" and parsed.path == "/api/v1/summarize/"
             elif name == "cerebras":
                 ok = parsed.netloc == "api.cerebras.ai" and parsed.path == "/v1/chat/completions"
-            elif name == "mistral":
-                ok = parsed.netloc == "api.mistral.ai" and parsed.path == "/v1/chat/completions"
             elif name == "openrouter":
                 ok = parsed.netloc == "openrouter.ai" and parsed.path == "/api/v1/chat/completions"
             elif name == "nvidia":
