@@ -31,7 +31,6 @@ LIMITS = {
     "groq": (100, 1024, 450_000, 10),
     "gemini": (100, 1024, 450_000, 15),
     "cerebras": (10, 1024, 70_000, 4),
-    "mistral": (10, 1024, 70_000, 4),
     "summarize": (20, 1024, 50_000, 2),
     "openrouter": (50, 4096, 450_000, 4),
     "github": (300, 1024, 50_000, 1),
@@ -143,7 +142,7 @@ def _source_stats(cases: dict) -> dict:
 
 def _coverage(output: Path, config: dict, rows: dict, stats: dict) -> dict:
     methods = {'nvidia': 'SAVED_NEWS_PROMPT', 'groq': 'SAVED_NEWS_PROMPT', 'gemini': 'SAVED_NEWS_PROMPT',
-               'cerebras': 'SAVED_NEWS_PROMPT', 'mistral': 'SAVED_NEWS_PROMPT', 'openrouter': 'SAVED_NEWS_PROMPT'}
+               'cerebras': 'SAVED_NEWS_PROMPT', 'openrouter': 'SAVED_NEWS_PROMPT'}
     receipts = {}
     counts = {name: Counter() for name in config['providers']}
     contacted = {name: set() for name in config['providers']}
