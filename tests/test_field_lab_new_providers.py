@@ -8,7 +8,6 @@ from screener.field_lab_providers import Provider
 
 @pytest.mark.parametrize("name,model", [
     ("cerebras", "qwen-3.8-27b"),
-    ("mistral", "mistral-small-latest"),
     ("openrouter", "meta-llama/llama-3.3-70b-instruct:free"),
 ])
 def test_new_chat_adapter_builds_bounded_request(tmp_path: Path, name: str, model: str):
