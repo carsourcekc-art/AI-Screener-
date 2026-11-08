@@ -2,6 +2,20 @@
 Updated: November 3, 2026
 Working branch: planning/api-improvements-20261029-oul8h6
 
+## Provider stack plan, November 8, 2026
+
+**Status: planned and draft only.** No provider stack is integrated into the production screener and no item below is complete.
+
+- Keep Gemini as the separately tracked production primary. Treat backup providers as an independent ordered pool and rotate eligible backups round-robin after primary failure or quota stop. Preserve per-provider ledgers and stop on observed quota or cooldown signals.
+- Cache successful digest work by ticker, evidence identity and cutoff so overlapping weekly windows and reruns can reuse it without repeating provider calls. Keep source/article retrieval cache separate from generated digest cache.
+- Design for a 500-ticker run with bounded request, input, output and elapsed-time budgets. Validate the full-run budget and resume behavior before any live run.
+- Retain every returned digest, including unverified text, with its provider, evidence links, cutoff and an explicit validation warning. Formatting checks do not certify factual accuracy; provider failures remain explicit.
+- Keep each provider's local cap, observed response headers, actual request/token use, documented account allowance and unknown allowance separate. Existing API ledgers and run receipts remain the record of source-specific limits and unknowns; never infer account quota from a local cap or request count.
+- Summarize.Free's published allowance is 100 API requests per day; the 20-request value in the isolated comparison is only a local cap. Account remaining quota and reset timing are unknown. Source: https://summarize.free/pricing/ .
+- Mistral is removed from future test templates because of the user's cost concern. This does not assert that Mistral has no free API tier or universally requires payment. Prior test outputs and historical provider receipts remain unchanged.
+
+Next step: review the design against saved receipts, then implement and validate it in the actual production caller. Until that happens, keep provider-stack and 500-ticker statuses planned/open and do not start a new comparison or collection from this record.
+
 This is the durable source of truth for screener field changes, isolated tests, API status, credits and future suggestions. Read it at the start of every screener continuation. Append test results; do not erase failed attempts.
 
 ## Current testing plan
