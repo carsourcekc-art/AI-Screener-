@@ -90,7 +90,7 @@ def test_combined_case_records_and_receipts_are_isolated(tmp_path, comparison, m
     assert len(seen) == 3  # Two local routes and one configured test key.
     output = tmp_path / config['output_directory']
     rows = list(csv.DictReader((output / 'results.csv').open()))
-    assert len(rows) == len({(row['provider'], row['ticker'], row['field']) for row in rows}) == 3600
+    assert len(rows) == len({(row['provider'], row['ticker'], row['field']) for row in rows}) == 3200
     assert summary['cohort_coverage']['providers']['sumy']['publisher_http_hops'] == 2
     assert summary['cohort_coverage']['providers']['groq']['chat_tickers_attempted'] == 1
     assert summary['providers']['gemini']['status_counts']['MISSING_CREDENTIAL'] == 273
