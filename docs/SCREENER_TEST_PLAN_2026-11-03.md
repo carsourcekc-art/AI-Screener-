@@ -32,26 +32,29 @@ Give every suitable source with verified minute only or unrestricted free allowa
 
 Use ten fixed tickers from the October 30 Finviz file, weighted toward the six fields' blanks and largest mismatches. Keep the same tickers and cutoff for every source. Do not test digest in this field lab.
 
-The older model field lab is digest only and is not used for this batch. The new financial CSV comparator uses the same ten tickers and Finviz reference for every candidate source file. It makes no API calls. Add bounded API adapters that export candidate CSVs before live source testing. Reuse saved API receipts first; save per field values, sources, dates, missing counts and quota use.
+The older model field lab is digest only and is not used for this batch. The financial CSV comparator uses the same ten tickers and Finviz reference for candidate source files. Its initial six-field batch has now been narrowed to two remaining investigations. It makes no API calls. Add bounded API adapters that export candidate CSVs before live source testing. Reuse saved API receipts first; save per field values, sources, dates, missing counts and quota use.
 
 ## 4. Digest is complete in the screener
 
 The production digest stack was added on November 8, commit 8badc8e. It is checked off as integrated. Do not include digest in the next field lab. Live provider and factual quality review remain separate follow up work and do not reopen digest development unless a concrete defect appears.
 
-## 5. Next six fields
+## 5. Remaining field work
 
-Test these six fields together against the same ten tickers:
+The original six-field queue was too broad. It carried forward older flags before the matched comparison was reviewed. Based on the saved October 30 comparison, four fields are accepted for now and are removed from the fix queue:
 
-1. Revenue Surprise
-2. EPS Next Q
-3. EPS Surprise
-4. Analyst Recom
-5. EPS Growth This Year
-6. EPS Growth Quarter
+- Revenue Surprise
+- EPS Next Q
+- EPS Surprise
+- Analyst Recom
 
-Use saved provider receipts before making new calls. Start with the existing TradingView, Finnhub, Alpha Vantage, Yahoo and Finviz paths where applicable. Record field level sources and fiscal periods. Test blanks and outliers first; do not spend calls rechecking close matches without a specific question.
+Focus remaining work on:
 
-Show attempted and filled counts, values side by side with Finviz, missing cases, average and worst difference, and distinct gap fills per source. Keep percentages in percentage points and EPS estimates in dollars. Retain usable existing values unless evidence supports a correction. The test alone does not change production; queue proven fixes for the next real screener update.
+1. **EPS Growth This Year:** compare the estimate period/definition and resolve the large mismatches.
+2. **EPS Growth Quarter:** investigate only the known large outlier from the 100 ticker run; the ten ticker sample matched 7/7 paired values.
+
+Use saved provider receipts before making new calls. Keep the October 30 cutoff, and record field level sources and fiscal periods. Do not spend calls rechecking accepted close matches without a specific ticker-level question.
+
+Show attempted and filled counts, values side by side with Finviz, missing cases, average and worst difference, and distinct gap fills per source. Keep percentages in percentage points and EPS estimates in dollars. Retain usable existing values unless evidence supports a correction. The test alone does not change production; queue only proven fixes for the next real screener update.
 
 ## Current status
 
