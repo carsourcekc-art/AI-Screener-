@@ -38,6 +38,19 @@ These six are therefore **Accepted for now** as output comparisons and removed f
 
 Do not start a new test on these six until a field-wide issue is demonstrated across multiple tickers or a broad coverage gap exists relative to Finviz. Pick the next screener batch from aggregate field-level evidence.
 
+## Next correction batch selected, November 9, 2026
+
+These are the next five fields to investigate at the screener level. Selection uses field-wide differences or repeated missing/inconsistent coverage, not a single ticker outlier. This is a test queue only; no field has been corrected yet.
+
+1. **Insider Transactions**: 0/25 populated in both the previous and latest snapshots of the November 1 source-recovery comparison. Field-wide missingness.
+2. **Institutional Transactions**: 0/25 in the November 1 source-recovery comparison, but 92/100 populated in the October 30 final output. Route and coverage are inconsistent between runs.
+3. **After-Hours Volume**: 99/100 populated, but median relative difference was about 622%; the session/source definition does not match Finviz.
+4. **Trades**: 96/100 populated, but median relative difference was about 72.5%; source definitions are not comparable.
+5. **Institutional Ownership**: 100/100 populated, median absolute difference was 2.12 percentage points across the sample.
+
+For this batch, compare screener-wide coverage and value distributions, source definitions, and source receipts. Do not make ticker-specific corrections. If field-level evidence shows a value was only copied from Finviz, record that as output parity rather than independent source validation.
+
+
 
 **Saved CSV baseline comparison, November 9, 2026:** Test `financial-six-baseline-20261109`, ten tickers `ULCC, FTRE, HTB, ABG, BUSE, SB, UGP, ACRS, AMC, SITC`, cutoff October 30 after close. Compared Finviz with saved production run41422503234. API calls:0. Revenue Surprise 9/9 paired display matches; EPS Next Q 9/9, worst gap $0.004833; EPS Surprise 10/10; Analyst Recom 10/10, worst gap0.003846; EPS Growth This Year 4/9 display matches, mean gap0.216667 and worst0.79 percentage points; EPS Growth Quarter 7/7. UGP and SB had blank EPS Growth Quarter values; UGP also had other missing fields. This is a saved source-level baseline, not a live API test. It conflicts with the final CSV comparison; the six fields remain Accepted for now at the output level, while source provenance is unresolved. Full rows: `outputs/field_tests/financial-six-baseline-20261109/results.csv`.
 
