@@ -53,7 +53,17 @@ No field from the initial six is confirmed as needing a screener-wide calculatio
 
 Mark these six **Accepted for now** for output comparability. The run used a Finviz missing-field backup, so this does not prove independent calculation accuracy. A separate ten ticker saved-source comparison differs on some values; reconcile that source/provenance conflict before considering more tests. Do not prioritize a field because of one ticker. A field returns to the fix list only if multiple tickers show a meaningful mismatch or field-wide coverage is worse than Finviz.
 
-There is no new field test batch designated yet. Choose the next batch from field-wide mismatch and coverage rates in the saved run, not isolated outliers.
+## 6. Next correction batch
+
+Investigate these five fields at the screener level. Do not fix individual tickers:
+
+1. Insider Transactions: 0/25 populated in both snapshots of the November 1 source-recovery comparison.
+2. Institutional Transactions: 0/25 in that comparison, versus 92/100 in the October 30 final output; resolve the route/coverage inconsistency.
+3. After-Hours Volume: median relative difference about 622% across the full comparison.
+4. Trades: median relative difference about 72.5% across the full comparison.
+5. Institutional Ownership: median absolute gap 2.12 percentage points across the full comparison.
+
+These five have field-wide missingness, inconsistent coverage, or aggregate differences. The batch is selected, not tested. Use a pinned ten ticker sample chosen from the field-wide missing/outlier distribution, compare same-cutoff Finviz values, reuse saved receipts, and record per-field sources and limits before any production change.
 
 ## Current status
 
