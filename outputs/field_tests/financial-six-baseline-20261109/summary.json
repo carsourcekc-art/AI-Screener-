@@ -1,0 +1,103 @@
+{
+  "test_id": "financial-six-baseline-20261109",
+  "cutoff": "2026-10-30T23:59:59-04:00",
+  "tickers": [
+    "ULCC",
+    "FTRE",
+    "HTB",
+    "ABG",
+    "BUSE",
+    "SB",
+    "UGP",
+    "ACRS",
+    "AMC",
+    "SITC"
+  ],
+  "fields": [
+    "Revenue Surprise",
+    "EPS Next Q",
+    "EPS Surprise",
+    "Analyst Recom",
+    "EPS Growth This Year",
+    "EPS Growth Quarter"
+  ],
+  "reference_file": "config/field_lab/inputs/financial_six_reference_10.csv",
+  "reference_sha256": "97eab0eca81fec4a2e493bcfe32c323664ff2e968174db35b4662624f79a744a",
+  "candidate_sources": [
+    {
+      "name": "production_run_41422503234",
+      "csv": "outputs/research/2026-10-30/41422503234/screener.csv",
+      "sha256": "564658570e1c8725368390e190c3937124b5bfba722b3296757236fd8bb76fb2"
+    }
+  ],
+  "api_calls": 0,
+  "created_at_utc": "2026-11-09T10:00:06.510496+00:00",
+  "results": {
+    "Revenue Surprise": {
+      "production_run_41422503234": {
+        "reference_values": 9,
+        "candidate_values": 9,
+        "paired_values": 9,
+        "display_matches": 9,
+        "display_match_rate": 1.0,
+        "mean_absolute_gap": 0.0,
+        "max_absolute_gap": 0.0
+      }
+    },
+    "EPS Next Q": {
+      "production_run_41422503234": {
+        "reference_values": 9,
+        "candidate_values": 9,
+        "paired_values": 9,
+        "display_matches": 9,
+        "display_match_rate": 1.0,
+        "mean_absolute_gap": 0.001924,
+        "max_absolute_gap": 0.004833
+      }
+    },
+    "EPS Surprise": {
+      "production_run_41422503234": {
+        "reference_values": 10,
+        "candidate_values": 10,
+        "paired_values": 10,
+        "display_matches": 10,
+        "display_match_rate": 1.0,
+        "mean_absolute_gap": 0.0,
+        "max_absolute_gap": 0.0
+      }
+    },
+    "Analyst Recom": {
+      "production_run_41422503234": {
+        "reference_values": 10,
+        "candidate_values": 10,
+        "paired_values": 10,
+        "display_matches": 10,
+        "display_match_rate": 1.0,
+        "mean_absolute_gap": 0.001766,
+        "max_absolute_gap": 0.003846
+      }
+    },
+    "EPS Growth This Year": {
+      "production_run_41422503234": {
+        "reference_values": 9,
+        "candidate_values": 9,
+        "paired_values": 9,
+        "display_matches": 4,
+        "display_match_rate": 0.4444,
+        "mean_absolute_gap": 0.216667,
+        "max_absolute_gap": 0.79
+      }
+    },
+    "EPS Growth Quarter": {
+      "production_run_41422503234": {
+        "reference_values": 9,
+        "candidate_values": 7,
+        "paired_values": 7,
+        "display_matches": 7,
+        "display_match_rate": 1.0,
+        "mean_absolute_gap": 0.0,
+        "max_absolute_gap": 0.0
+      }
+    }
+  }
+}
