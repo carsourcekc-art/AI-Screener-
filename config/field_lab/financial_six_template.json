@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "test_id": "financial-six-baseline-20261109",
+  "cutoff": "2026-10-30T23:59:59-04:00",
+  "reference_csv": "config/field_lab/inputs/financial_six_reference_10.csv",
+  "reference_sha256": "97eab0eca81fec4a2e493bcfe32c323664ff2e968174db35b4662624f79a744a",
+  "tickers": [
+    "ULCC",
+    "FTRE",
+    "HTB",
+    "ABG",
+    "BUSE",
+    "SB",
+    "UGP",
+    "ACRS",
+    "AMC",
+    "SITC"
+  ],
+  "fields": [
+    "Revenue Surprise",
+    "EPS Next Q",
+    "EPS Surprise",
+    "Analyst Recom",
+    "EPS Growth This Year",
+    "EPS Growth Quarter"
+  ],
+  "candidate_sources": [
+    {
+      "name": "production_run_41422503234",
+      "csv": "outputs/research/2026-10-30/41422503234/screener.csv"
+    }
+  ],
+  "output_directory": "outputs/field_tests/financial-six-baseline-20261109"
+}
