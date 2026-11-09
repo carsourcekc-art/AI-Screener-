@@ -1,6 +1,6 @@
 # Screener improvement plan
 Date: November 9, 2026
-Status: digest marked complete in the production screener. The test screener now targets the next six financial fields; its financial adapters must be built before a live field test.
+Status: digest marked complete in the production screener. An offline CSV comparison tool for the next six financial fields is added. Direct API source testing remains open.
 
 ## Goal
 
@@ -32,7 +32,7 @@ Give every suitable source with verified minute only or unrestricted free allowa
 
 Use ten fixed tickers from the October 30 Finviz file, weighted toward the six fields' blanks and largest mismatches. Keep the same tickers and cutoff for every source. Do not test digest in this field lab.
 
-The current field lab has digest adapters only. Add explicit financial field adapters before any live API calls. Select the six fields and sources in one settings file, reuse saved financial API receipts first, and save per field values, sources, dates, missing counts and quota use. Never treat an unsupported field as tested.
+The older model field lab is digest only and is not used for this batch. The new financial CSV comparator uses the same ten tickers and Finviz reference for every candidate source file. It makes no API calls. Add bounded API adapters that export candidate CSVs before live source testing. Reuse saved API receipts first; save per field values, sources, dates, missing counts and quota use.
 
 ## 4. Digest is complete in the screener
 
@@ -55,4 +55,4 @@ Show attempted and filled counts, values side by side with Finviz, missing cases
 
 ## Current status
 
-Digest integration is complete in the production caller. The next work is extending the test screener to the six financial fields above. The existing field lab is digest only, so it must not be launched for this batch until financial adapters and offline checks are added. No new field API calls have been made.
+Digest integration is complete in the production caller. The new offline six field comparator is at scripts/compare_financial_fields.py with a pinned ten ticker input. The saved baseline comparison used zero API calls. Next add bounded extraction for TradingView, Yahoo, Finnhub and Alpha Vantage as needed; do not launch the digest lab for this batch.
