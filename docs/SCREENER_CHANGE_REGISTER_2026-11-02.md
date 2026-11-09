@@ -19,20 +19,22 @@ This is the durable source of truth for screener field changes, isolated tests, 
 
 ## Current testing plan
 
-Read docs/SCREENER_TEST_PLAN_2026-11-03.md before new work. Digest testing is closed. The next test screener target is the six queued earnings fields, using ten fixed tickers selected for blanks and outliers. The current digest only test workflow must be extended before any field API calls. Reuse saved receipts first and record field level gap fills.
+Read docs/SCREENER_TEST_PLAN_2026-11-03.md before new work. Digest testing is closed. The next test screener target is EPS Growth This Year plus the single known EPS Growth Quarter outlier. Four other initial candidates were accepted for now after the saved comparison. The current digest only test workflow must be extended before any field API calls. Reuse saved receipts first and record field level gap fills.
 
-## Next six fields requested, November 9, 2026
+## Financial field status correction, November 9, 2026
 
-Status: saved CSV baseline comparison completed November 9. Live source testing remains open. No field is resolved or complete.
+The six fields below were placed in the initial test queue because the older 100 ticker comparison had flagged them or lacked source attribution. That queue was not a claim that all six were materially wrong. The newer matched ten ticker saved-output comparison shows five fields are close to Finviz and should not remain labeled “needing fixed.” This comparison used saved data only and made zero API calls.
 
-1. Revenue Surprise: 76/100 populated; 22/22 paired values matched.
-2. EPS Next Q: 80/100 populated; 20/21 paired values matched.
-3. EPS Surprise: 88/100 populated; maximum paired difference 0.13.
-4. Analyst Recom: 82/100 populated; 21/22 paired values matched.
-5. EPS Growth This Year: 81/100 populated; maximum difference 92.74 percentage points.
-6. EPS Growth Quarter: 71/100 populated; 20/22 paired values matched, with one 35.33 point difference.
+- **Accepted for now:** Revenue Surprise (9/9 paired values match in the ten ticker sample; earlier 100 ticker sample was 22/22).
+- **Accepted for now:** EPS Next Q (9/9 match at display precision; worst numeric gap $0.004833/share; earlier sample was 20/21 with a $0.01 difference).
+- **Accepted for now:** EPS Surprise (10/10 match in the ten ticker sample; earlier 100 ticker sample had 13/21 exact and maximum difference 0.13).
+- **Accepted for now:** Analyst Recom (10/10 match; worst gap 0.003846; earlier sample was 21/22).
+- **Needs correction review:** EPS Growth This Year (4/9 display matches in the ten ticker sample; worst gap 0.79 percentage points; earlier 100 ticker sample had a much larger outlier).
+- **Targeted outlier review only:** EPS Growth Quarter (7/7 paired values match in the ten ticker sample, but the earlier 100 ticker sample had one 35.33 point outlier and two unpaired values). Do not treat the whole field as broadly broken.
 
-The first five follow the existing earnings and estimates priority. EPS Growth Quarter is added as the sixth because its coverage is low and it has a large outlier. Use the October 30 Finviz reference and a fixed ten ticker sample weighted toward blanks and mismatches. A new offline CSV comparator supports these six fields and accepts additional source result CSVs. It makes no API calls. The older model field lab remains digest only and is not part of this batch. Live API extraction adapters are still needed. Reuse saved source responses first and record field level attribution. Group proven production changes and mark them complete only when integrated.
+Therefore, the next field work should focus on EPS Growth This Year and the specific EPS Growth Quarter outlier. The other four are accepted for now and should be removed from the fix queue. Accepted means the current values are close enough for use; it does not mean a new source adapter or code change is required. Reopen only if a specific ticker-level defect appears.
+
+The 100 ticker comparison and ten ticker baseline use different paired subsets, so their counts are not directly interchangeable. Full ten ticker report: `outputs/field_tests/financial-six-baseline-20261109/REPORT.md`.
 
 
 **Saved CSV baseline comparison, November 9, 2026:** Test `financial-six-baseline-20261109`, ten tickers `ULCC, FTRE, HTB, ABG, BUSE, SB, UGP, ACRS, AMC, SITC`, cutoff October 30 after close. Compared Finviz with saved production run41422503234. API calls:0. Revenue Surprise 9/9 paired display matches; EPS Next Q 9/9, worst gap $0.004833; EPS Surprise 10/10; Analyst Recom 10/10, worst gap0.003846; EPS Growth This Year 4/9 display matches, mean gap0.216667 and worst0.79 percentage points; EPS Growth Quarter 7/7. UGP and SB had blank EPS Growth Quarter values; UGP also had other missing fields. This is a saved output baseline, not a live source test and does not resolve any field. Full rows: `outputs/field_tests/financial-six-baseline-20261109/results.csv`.
@@ -332,7 +334,7 @@ Use this as the standing follow-up/to-do list. Mark items complete only when the
 - [ ] Track provider account allowance, observed rate headers, local cap and actual use separately; avoid paid API use.
 - [ ] Add row-level source attribution for financial fields.
 - [ ] Continue unresolved field fixes in batches of five; keep 50-Day High accepted for now.
-- [x] Add the offline six field CSV comparator and pinned ten ticker input. Completed November 9; zero API calls.\n- [ ] Add bounded source adapters for the six financial fields, using saved receipts first.
+- [x] Add the offline six field CSV comparator and pinned ten ticker input. Completed November 9; zero API calls.\n- [ ] Add bounded source adapters only for EPS Growth This Year and the EPS Growth Quarter outlier, using saved receipts first.
 - [ ] Keep schedules off. After a run starts, provide its link then stop monitoring unless the user asks.
 
 ### Quick digest review status
