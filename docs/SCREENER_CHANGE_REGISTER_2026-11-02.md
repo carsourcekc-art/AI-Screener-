@@ -39,7 +39,7 @@ These six are therefore **Accepted for now** as output comparisons and removed f
 Do not start a new test on these six until a field-wide issue is demonstrated across multiple tickers or a broad coverage gap exists relative to Finviz. Pick the next screener batch from aggregate field-level evidence.
 
 
-**Saved CSV baseline comparison, November 9, 2026:** Test `financial-six-baseline-20261109`, ten tickers `ULCC, FTRE, HTB, ABG, BUSE, SB, UGP, ACRS, AMC, SITC`, cutoff October 30 after close. Compared Finviz with saved production run41422503234. API calls:0. Revenue Surprise 9/9 paired display matches; EPS Next Q 9/9, worst gap $0.004833; EPS Surprise 10/10; Analyst Recom 10/10, worst gap0.003846; EPS Growth This Year 4/9 display matches, mean gap0.216667 and worst0.79 percentage points; EPS Growth Quarter 7/7. UGP and SB had blank EPS Growth Quarter values; UGP also had other missing fields. This is a saved output baseline, not a live source test and does not resolve any field. Full rows: `outputs/field_tests/financial-six-baseline-20261109/results.csv`.
+**Saved CSV baseline comparison, November 9, 2026:** Test `financial-six-baseline-20261109`, ten tickers `ULCC, FTRE, HTB, ABG, BUSE, SB, UGP, ACRS, AMC, SITC`, cutoff October 30 after close. Compared Finviz with saved production run41422503234. API calls:0. Revenue Surprise 9/9 paired display matches; EPS Next Q 9/9, worst gap $0.004833; EPS Surprise 10/10; Analyst Recom 10/10, worst gap0.003846; EPS Growth This Year 4/9 display matches, mean gap0.216667 and worst0.79 percentage points; EPS Growth Quarter 7/7. UGP and SB had blank EPS Growth Quarter values; UGP also had other missing fields. This is a saved source-level baseline, not a live API test. It conflicts with the final CSV comparison; the six fields remain Accepted for now at the output level, while source provenance is unresolved. Full rows: `outputs/field_tests/financial-six-baseline-20261109/results.csv`.
 
 ## Status meanings
 
@@ -69,7 +69,9 @@ Build or use a dedicated test workflow that takes a pinned Finviz CSV, ten selec
 
 **Implementation status:** small comparison tool implemented in src/screener/field_lab.py and field_lab_providers.py, with workflow field-lab.yml. It uses config/field_lab/digest_ten_template.json and a pinned evidence file. Four weekly digest windows and three text providers are implemented first. Other fields require explicit adapters. See docs/FIELD_LAB_README.md and docs/SCREENER_SOURCE_DIRECTORY.md. Mike authorized one ten ticker digest comparison; the production dispatcher is integrated as documented above; live validation and quality review remain open.
 
-## Field register from 100 ticker run 41422503234
+## Historical field register from 100 ticker run 41422503234
+
+The statuses in this November 3 snapshot are historical and are superseded for the six earnings fields by the November 9 correction above.
 
 Reference: supplied Finviz CSV for October30 after close. Run cutoff: October30,2026 close. Twenty three tickers overlapped. The run retained100/100 rows and completed collection, but health was PARTIAL. Of1,380 paired numeric values,877 matched exactly at display precision (63.6%). Exact match is strict; the differences below are in percentage points for percent fields and native units otherwise.
 
