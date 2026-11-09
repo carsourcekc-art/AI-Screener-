@@ -21,6 +21,19 @@ This is the durable source of truth for screener field changes, isolated tests, 
 
 Read docs/SCREENER_TEST_PLAN_2026-11-03.md before new work. Start with ten fixed tickers and digest, compare all suitable high allowance sources, and measure unique gap fills as well as overall quality. Other fields target previous blanks or incorrect values. This supersedes the earlier five ticker start and financial first order. Mike explicitly authorized the framework build and one ten ticker digest comparison on November 3. Check saved launch requests and receipts before another launch.
 
+## Next six fields requested, November 9, 2026
+
+Status: queued for focused work. No new source test has been run and none is marked resolved or complete.
+
+1. Revenue Surprise: 76/100 populated; 22/22 paired values matched.
+2. EPS Next Q: 80/100 populated; 20/21 paired values matched.
+3. EPS Surprise: 88/100 populated; maximum paired difference 0.13.
+4. Analyst Recom: 82/100 populated; 21/22 paired values matched.
+5. EPS Growth This Year: 81/100 populated; maximum difference 92.74 percentage points.
+6. EPS Growth Quarter: 71/100 populated; 20/22 paired values matched, with one 35.33 point difference.
+
+The first five follow the existing earnings and estimates priority. EPS Growth Quarter is added as the sixth because its coverage is low and it has a large outlier. Use the October 30 Finviz reference and a fixed ten ticker sample weighted toward blanks and mismatches. The current isolated test tool supports digest only; build and review field specific adapters before calling APIs for this batch. Reuse existing source responses where possible and record field level source attribution. Group any validated production changes, then mark completed only after integration and live output confirmation.
+
 ## Status meanings
 
 | Status | Meaning |
