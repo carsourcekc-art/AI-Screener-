@@ -19,22 +19,24 @@ This is the durable source of truth for screener field changes, isolated tests, 
 
 ## Current testing plan
 
-Read docs/SCREENER_TEST_PLAN_2026-11-03.md before new work. Digest testing is closed. The next test screener target is EPS Growth This Year plus the single known EPS Growth Quarter outlier. Four other initial candidates were accepted for now after the saved comparison. The current digest only test workflow must be extended before any field API calls. Reuse saved receipts first and record field level gap fills.
+Read docs/SCREENER_TEST_PLAN_2026-11-03.md before new work. Digest testing is closed. No new test fields are designated yet. The initial six-field batch is accepted for output-level Finviz comparability; reconcile the saved source snapshot before any retest, then choose the next batch from field-wide gaps. The current digest only test workflow must be extended before any field API calls. Reuse saved receipts first and record field level gap fills.
 
 ## Financial field status correction, November 9, 2026
 
-The six fields below were placed in the initial test queue because the older 100 ticker comparison had flagged them or lacked source attribution. That queue was not a claim that all six were materially wrong. The newer matched ten ticker saved-output comparison shows five fields are close to Finviz and should not remain labeled “needing fixed.” This comparison used saved data only and made zero API calls.
+**Current decision: none of these six fields is confirmed as needing a screener-wide calculation fix.** I previously mixed a ten ticker saved-source comparison with the final 100 ticker screener CSV and incorrectly promoted an individual outlier as field-wide work.
 
-- **Accepted for now:** Revenue Surprise (9/9 paired values match in the ten ticker sample; earlier 100 ticker sample was 22/22).
-- **Accepted for now:** EPS Next Q (9/9 match at display precision; worst numeric gap $0.004833/share; earlier sample was 20/21 with a $0.01 difference).
-- **Accepted for now:** EPS Surprise (10/10 match in the ten ticker sample; earlier 100 ticker sample had 13/21 exact and maximum difference 0.13).
-- **Accepted for now:** Analyst Recom (10/10 match; worst gap 0.003846; earlier sample was 21/22).
-- **Needs correction review:** EPS Growth This Year (4/9 display matches in the ten ticker sample; worst gap 0.79 percentage points; earlier 100 ticker sample had a much larger outlier).
-- **Targeted outlier review only:** EPS Growth Quarter (7/7 paired values match in the ten ticker sample, but the earlier 100 ticker sample had one 35.33 point outlier and two unpaired values). Do not treat the whole field as broadly broken.
+A direct comparison of the final 100 ticker `screener.csv` against its matching Finviz CSV shows all populated values for these six fields match at displayed precision, and the same rows are blank in both files:
 
-Therefore, the next field work should focus on EPS Growth This Year and the specific EPS Growth Quarter outlier. The other four are accepted for now and should be removed from the fix queue. Accepted means the current values are close enough for use; it does not mean a new source adapter or code change is required. Reopen only if a specific ticker-level defect appears.
+- Revenue Surprise: 76/76 populated rows match.
+- EPS Next Q: 80/80 match at displayed precision.
+- EPS Surprise: 88/88 match.
+- Analyst Recom: 82/82 match at displayed precision.
+- EPS Growth This Year: 81/81 match.
+- EPS Growth Quarter: 71/71 match.
 
-The 100 ticker comparison and ten ticker baseline use different paired subsets, so their counts are not directly interchangeable. Full ten ticker report: `outputs/field_tests/financial-six-baseline-20261109/REPORT.md`.
+These six are therefore **Accepted for now** as output comparisons and removed from the formula-fix queue. This does not establish that values were calculated independently of Finviz; the run included a Finviz missing-field backup. The saved ten ticker source-level comparison reports different candidate values for some fields. That conflict is now a source-snapshot/provenance question, not a reason to label an entire field broken or to fix individual tickers.
+
+Do not start a new test on these six until a field-wide issue is demonstrated across multiple tickers or a broad coverage gap exists relative to Finviz. Pick the next screener batch from aggregate field-level evidence.
 
 
 **Saved CSV baseline comparison, November 9, 2026:** Test `financial-six-baseline-20261109`, ten tickers `ULCC, FTRE, HTB, ABG, BUSE, SB, UGP, ACRS, AMC, SITC`, cutoff October 30 after close. Compared Finviz with saved production run41422503234. API calls:0. Revenue Surprise 9/9 paired display matches; EPS Next Q 9/9, worst gap $0.004833; EPS Surprise 10/10; Analyst Recom 10/10, worst gap0.003846; EPS Growth This Year 4/9 display matches, mean gap0.216667 and worst0.79 percentage points; EPS Growth Quarter 7/7. UGP and SB had blank EPS Growth Quarter values; UGP also had other missing fields. This is a saved output baseline, not a live source test and does not resolve any field. Full rows: `outputs/field_tests/financial-six-baseline-20261109/results.csv`.
@@ -334,7 +336,7 @@ Use this as the standing follow-up/to-do list. Mark items complete only when the
 - [ ] Track provider account allowance, observed rate headers, local cap and actual use separately; avoid paid API use.
 - [ ] Add row-level source attribution for financial fields.
 - [ ] Continue unresolved field fixes in batches of five; keep 50-Day High accepted for now.
-- [x] Add the offline six field CSV comparator and pinned ten ticker input. Completed November 9; zero API calls.\n- [ ] Add bounded source adapters only for EPS Growth This Year and the EPS Growth Quarter outlier, using saved receipts first.
+- [x] Add the offline six field CSV comparator and pinned ten ticker input. Completed November 9; zero API calls.\n- [ ] Reconcile final CSV matches with the separate saved-source comparison before deciding whether any of these six fields needs source work.
 - [ ] Keep schedules off. After a run starts, provide its link then stop monitoring unless the user asks.
 
 ### Quick digest review status
