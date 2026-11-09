@@ -23,7 +23,7 @@ Read docs/SCREENER_TEST_PLAN_2026-11-03.md before new work. Digest testing is cl
 
 ## Next six fields requested, November 9, 2026
 
-Status: queued for focused work. No new source test has been run and none is marked resolved or complete.
+Status: saved CSV baseline comparison completed November 9. Live source testing remains open. No field is resolved or complete.
 
 1. Revenue Surprise: 76/100 populated; 22/22 paired values matched.
 2. EPS Next Q: 80/100 populated; 20/21 paired values matched.
@@ -32,7 +32,10 @@ Status: queued for focused work. No new source test has been run and none is mar
 5. EPS Growth This Year: 81/100 populated; maximum difference 92.74 percentage points.
 6. EPS Growth Quarter: 71/100 populated; 20/22 paired values matched, with one 35.33 point difference.
 
-The first five follow the existing earnings and estimates priority. EPS Growth Quarter is added as the sixth because its coverage is low and it has a large outlier. Use the October 30 Finviz reference and a fixed ten ticker sample weighted toward blanks and mismatches. The current isolated test tool supports digest only; build and review field specific adapters before calling APIs for this batch. Reuse existing source responses where possible and record field level source attribution. Group any validated production changes, then mark completed only after integration and live output confirmation.
+The first five follow the existing earnings and estimates priority. EPS Growth Quarter is added as the sixth because its coverage is low and it has a large outlier. Use the October 30 Finviz reference and a fixed ten ticker sample weighted toward blanks and mismatches. A new offline CSV comparator supports these six fields and accepts additional source result CSVs. It makes no API calls. The older model field lab remains digest only and is not part of this batch. Live API extraction adapters are still needed. Reuse saved source responses first and record field level attribution. Group proven production changes and mark them complete only when integrated.
+
+
+**Saved CSV baseline comparison, November 9, 2026:** Test `financial-six-baseline-20261109`, ten tickers `ULCC, FTRE, HTB, ABG, BUSE, SB, UGP, ACRS, AMC, SITC`, cutoff October 30 after close. Compared Finviz with saved production run41422503234. API calls:0. Revenue Surprise 9/9 paired display matches; EPS Next Q 9/9, worst gap $0.004833; EPS Surprise 10/10; Analyst Recom 10/10, worst gap0.003846; EPS Growth This Year 4/9 display matches, mean gap0.216667 and worst0.79 percentage points; EPS Growth Quarter 7/7. UGP and SB had blank EPS Growth Quarter values; UGP also had other missing fields. This is a saved output baseline, not a live source test and does not resolve any field. Full rows: `outputs/field_tests/financial-six-baseline-20261109/results.csv`.
 
 ## Status meanings
 
@@ -151,7 +154,7 @@ The run summary lists76 Finnhub and17 Alpha Vantage priority financial requests,
 | Offering/Dilution Flag | Present in the screener, signal only | Current caller is `collectors/smcolab_extended.py`. Keyword/news signal does not prove shares issued or dilution amount. |
 | Structured dilution and ATM data | Planned; not implemented | Add dated shelf/ATM capacity, offerings announced/priced/completed, actual share issuance, and share count changes as separate fields with SEC/source dates. |
 | API allowance and spend tracking | Partially implemented | Current usage and observed headers are recorded, but user account entitlements and some tokens/credits are unknown or unmetered. Keep confirmed allowance, observed headers, local cap and actual use separate. |
-| Isolated field/source test mode | Implemented comparison tool; main field repairs remain open | Settings select ten pinned tickers, digest fields and NVIDIA/Groq/Gemini. Extend with explicit field/source adapters. One comparison authorized November 3. See FIELD_LAB_README.md; tests alone do not complete production repairs. |
+| Isolated field/source test mode | Digest comparison tool retained; financial CSV comparator added November 9 | New comparator covers the six queued fields and accepts source CSVs, but does not call APIs. Add and cap field specific source adapters before live tests. No field changes are marked resolved. |
 
 All dates above refer to observed screener integration or saved run evidence. Statuses for new fixes remain open until they are actually added to the production caller; isolated test results alone do not complete them.
 
@@ -329,7 +332,7 @@ Use this as the standing follow-up/to-do list. Mark items complete only when the
 - [ ] Track provider account allowance, observed rate headers, local cap and actual use separately; avoid paid API use.
 - [ ] Add row-level source attribution for financial fields.
 - [ ] Continue unresolved field fixes in batches of five; keep 50-Day High accepted for now.
-- [ ] Extend isolated test adapters to other fields and sources; queue proven fixes for the next actual screener update.
+- [x] Add the offline six field CSV comparator and pinned ten ticker input. Completed November 9; zero API calls.\n- [ ] Add bounded source adapters for the six financial fields, using saved receipts first.
 - [ ] Keep schedules off. After a run starts, provide its link then stop monitoring unless the user asks.
 
 ### Quick digest review status
