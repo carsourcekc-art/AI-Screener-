@@ -40,31 +40,20 @@ The production digest stack was added on November 8, commit 8badc8e. It is check
 
 ## 5. Current field status
 
-No field from the initial six is confirmed as needing a screener-wide calculation fix. The final 100 ticker screener CSV matches the corresponding Finviz values at displayed precision on every populated row for all six fields; blanks align as well:
+Correction dated November 11: the earlier claim that six fields matched Finviz on every populated row came from comparing the screener CSV with a Finviz-formatted export generated from the same screener frame. That was not an independent benchmark. Do not rely on that claim. The independent reference is the supplied October 30 file, 1030smuni.csv, with 710 tickers; run 41422503234 overlaps on 23. Full correction and evidence: docs/FIELD_INVESTIGATION_CORRECTIONS_2026-11-11.md.
 
-| Field | Populated values matching Finviz |
-| --- | ---: |
-| Revenue Surprise | 76/76 |
-| EPS Next Q | 80/80 |
-| EPS Surprise | 88/88 |
-| Analyst Recom | 82/82 |
-| EPS Growth This Year | 81/81 |
-| EPS Growth Quarter | 71/71 |
+The separate ten-ticker saved-source comparison remains useful as a source-level snapshot, but it does not validate every ticker. Keep the initial six fields accepted provisionally for output comparability; independent field-wide validation remains limited.
 
-Mark these six **Accepted for now** for output comparability. The run used a Finviz missing-field backup, so this does not prove independent calculation accuracy. A separate ten ticker saved-source comparison differs on some values; reconcile that source/provenance conflict before considering more tests. Do not prioritize a field because of one ticker. A field returns to the fix list only if multiple tickers show a meaningful mismatch or field-wide coverage is worse than Finviz.
+## 6. Status of the selected correction batch
 
-## 6. Next correction batch
+1. Insider Transactions: the October 30 output had 93/100 values from the existing Finviz quote-field fallback. The SEC Form 4 collector already has a User-Agent and collects raw P/S trades; that is not the same definition as Finviz’s derived percentage change in insider holdings. Do not label this a missing-User-Agent fix or treat SEC raw trades as a direct Finviz match.
+2. Institutional Transactions: 92/100 values in the October 30 output came from the existing Finviz “Inst Trans” fallback. They are comparable to Finviz because they use Finviz’s displayed value, not because an independent provider reproduced it. The earlier 0/25 source-recovery result came from a different test path; its exact cause is unknown.
+3. After-Hours Volume: candidate correction is on the working branch. It excludes the 4 p.m. closing-auction trade from displayed after-hours volume and keeps odd-lot extended trades. Replay on 23 overlapping tickers reduced median relative error from 622% to 0.42%; 22/23 were within 5%. Three offline regression tests passed. This is not yet a live production validation, so do not mark completed.
+4. Trades: still open; the earlier aggregate comparison showed about 72.5% median relative difference.
+5. Institutional Ownership: still open; the earlier aggregate comparison showed about a 2.12 percentage-point median gap.
 
-Investigate these five fields at the screener level. Do not fix individual tickers:
-
-1. Insider Transactions: 0/25 populated in both snapshots of the November 1 source-recovery comparison.
-2. Institutional Transactions: 0/25 in that comparison, versus 92/100 in the October 30 final output; resolve the route/coverage inconsistency.
-3. After-Hours Volume: median relative difference about 622% across the full comparison.
-4. Trades: median relative difference about 72.5% across the full comparison.
-5. Institutional Ownership: median absolute gap 2.12 percentage points across the full comparison.
-
-These five have field-wide missingness, inconsistent coverage, or aggregate differences. The batch is selected, not tested. Use a pinned ten ticker sample chosen from the field-wide missing/outlier distribution, compare same-cutoff Finviz values, reuse saved receipts, and record per-field sources and limits before any production change.
+Do not promote a field based on one ticker. Use a pinned sample and same-date independent Finviz values. Reuse saved receipts and record source, date, units, missing count and quota use. The three investigations above do not change the remaining fields’ priority.
 
 ## Current status
 
-Digest integration is complete in the production caller. The new offline six field comparator is at scripts/compare_financial_fields.py with a pinned ten ticker input. The saved baseline comparison used zero API calls. Next add bounded extraction for TradingView, Yahoo, Finnhub and Alpha Vantage as needed; do not launch the digest lab for this batch.
+Digest integration is complete and excluded from field testing. The After-Hours Volume correction is committed to the working branch, not the default branch; live confirmation is pending. Insider and Institutional Transactions currently have Finviz-comparable values through the existing fallback. The stale six-field match claim has been corrected. Continue with the remaining batch using the independent October 30 CSV, and do not use the digest lab.
