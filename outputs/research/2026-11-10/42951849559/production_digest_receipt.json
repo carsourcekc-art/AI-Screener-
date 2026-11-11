@@ -1,0 +1,2271 @@
+{
+  "version": 1,
+  "cutoff": "2026-11-11T03:19:00.051878+00:00",
+  "providers": {
+    "gemini": {
+      "requests": 14,
+      "batches": 14,
+      "fields": 277,
+      "retained": 277,
+      "paused": null,
+      "outcomes": {
+        "OK": 14
+      }
+    },
+    "groq": {
+      "requests": 6,
+      "batches": 6,
+      "fields": 34,
+      "retained": 34,
+      "paused": null,
+      "outcomes": {
+        "OK": 6
+      }
+    },
+    "openrouter": {
+      "requests": 3,
+      "batches": 3,
+      "fields": 43,
+      "retained": 0,
+      "paused": null,
+      "outcomes": {
+        "EMPTY_RESPONSE": 2,
+        "OUTPUT_TRUNCATED": 1
+      }
+    },
+    "summarize": {
+      "requests": 0,
+      "batches": 0,
+      "fields": 0,
+      "retained": 0,
+      "paused": null,
+      "outcomes": {}
+    },
+    "github": {
+      "requests": 0,
+      "batches": 0,
+      "fields": 0,
+      "retained": 0,
+      "paused": null,
+      "outcomes": {}
+    },
+    "sumy": {
+      "requests": 0,
+      "batches": 0,
+      "fields": 0,
+      "retained": 0,
+      "paused": null,
+      "outcomes": {}
+    },
+    "source": {
+      "requests": 0,
+      "batches": 0,
+      "fields": 0,
+      "retained": 0,
+      "paused": null,
+      "outcomes": {}
+    }
+  },
+  "batches": [
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:8c175bbbd76fed0760a75b3b9428cd027f7c28dd1d962577",
+      "status": "OK",
+      "output_tokens": 5632,
+      "attempts": 1,
+      "window_statuses": {
+        "ABG:1W": "OK",
+        "ABG:2W": "OK",
+        "ABG:3W": "OK",
+        "ACRE:1W": "OK",
+        "ACRS:1W": "OK",
+        "ACRS:2W": "OK",
+        "ACRS:3W": "OK",
+        "ACRS:4W": "OK",
+        "AKTS:1W": "OK",
+        "AKTS:2W": "OK",
+        "AKTS:3W": "OK",
+        "AKTS:4W": "OK",
+        "ALLT:1W": "OK",
+        "ALLT:2W": "OK",
+        "ALV:1W": "OK",
+        "ALV:2W": "OK",
+        "ALV:3W": "OK",
+        "ALV:4W": "OK",
+        "AMC:1W": "OK",
+        "AMC:2W": "OK",
+        "AMC:3W": "OK",
+        "AMC:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 6034,
+        "candidatesTokenCount": 1543,
+        "totalTokenCount": 7577
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "ABG:1W",
+        "ABG:2W",
+        "ABG:3W",
+        "ACRE:1W",
+        "ACRS:1W",
+        "ACRS:2W",
+        "ACRS:3W",
+        "ACRS:4W",
+        "AKTS:1W",
+        "AKTS:2W",
+        "AKTS:3W",
+        "AKTS:4W",
+        "ALLT:1W",
+        "ALLT:2W",
+        "ALV:1W",
+        "ALV:2W",
+        "ALV:3W",
+        "ALV:4W",
+        "AMC:1W",
+        "AMC:2W",
+        "AMC:3W",
+        "AMC:4W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 1,
+      "label": "production:f2fbfd243ef68ac8de5a821ef9076797abbbb7709e4a852b",
+      "status": "OK",
+      "output_tokens": 1792,
+      "attempts": 1,
+      "window_statuses": {
+        "ANIK:1W": "OK",
+        "ANIK:3W": "OK",
+        "ANIK:4W": "OK",
+        "APPS:1W": "OK",
+        "APPS:2W": "OK",
+        "APPS:3W": "OK",
+        "APPS:4W": "OK"
+      },
+      "usage": {
+        "prompt_tokens": 1815,
+        "completion_tokens": 476,
+        "total_tokens": 2291
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "ANIK:1W",
+        "ANIK:3W",
+        "ANIK:4W",
+        "APPS:1W",
+        "APPS:2W",
+        "APPS:3W",
+        "APPS:4W"
+      ]
+    },
+    {
+      "provider": "openrouter",
+      "pass": 1,
+      "label": "production:a9b29fea2787989ca3a79aa34247112121ebc3574122e3df",
+      "status": "EMPTY_RESPONSE",
+      "output_tokens": 3584,
+      "attempts": 1,
+      "window_statuses": {
+        "ARCB:1W": "EMPTY_RESPONSE",
+        "ARCB:2W": "EMPTY_RESPONSE",
+        "ARCB:3W": "EMPTY_RESPONSE",
+        "ARCB:4W": "EMPTY_RESPONSE",
+        "AWF:3W": "EMPTY_RESPONSE",
+        "AYI:1W": "EMPTY_RESPONSE",
+        "AYI:2W": "EMPTY_RESPONSE",
+        "AYI:3W": "EMPTY_RESPONSE",
+        "AYI:4W": "EMPTY_RESPONSE",
+        "BANR:1W": "EMPTY_RESPONSE",
+        "BANR:3W": "EMPTY_RESPONSE",
+        "BANR:4W": "EMPTY_RESPONSE",
+        "BCAL:1W": "EMPTY_RESPONSE",
+        "BCAL:2W": "EMPTY_RESPONSE"
+      },
+      "usage": {
+        "prompt_tokens": 2754,
+        "completion_tokens": 3584,
+        "total_tokens": 6338
+      },
+      "parse_status": "NO_MODEL_TEXT",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "length",
+      "keys": [
+        "ARCB:1W",
+        "ARCB:2W",
+        "ARCB:3W",
+        "ARCB:4W",
+        "AWF:3W",
+        "AYI:1W",
+        "AYI:2W",
+        "AYI:3W",
+        "AYI:4W",
+        "BANR:1W",
+        "BANR:3W",
+        "BANR:4W",
+        "BCAL:1W",
+        "BCAL:2W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 1,
+      "label": "production:d848725ce8eaece6018373c3d7479be82f07b64c1abd9597",
+      "status": "OK",
+      "output_tokens": 1792,
+      "attempts": 1,
+      "window_statuses": {
+        "BDC:1W": "OK",
+        "BDC:2W": "OK",
+        "BDC:3W": "OK",
+        "BDC:4W": "OK",
+        "BIOA:1W": "OK",
+        "BIOA:2W": "OK",
+        "BIOA:4W": "OK"
+      },
+      "usage": {
+        "prompt_tokens": 1572,
+        "completion_tokens": 485,
+        "total_tokens": 2057
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "BDC:1W",
+        "BDC:2W",
+        "BDC:3W",
+        "BDC:4W",
+        "BIOA:1W",
+        "BIOA:2W",
+        "BIOA:4W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:b8dd789c7c12ce69721a0dd878ffe8994bad0e35d85ae08d",
+      "status": "OK",
+      "output_tokens": 5376,
+      "attempts": 1,
+      "window_statuses": {
+        "BOW:1W": "OK",
+        "BOW:2W": "OK",
+        "BOW:4W": "OK",
+        "BUSE:1W": "OK",
+        "BUSE:2W": "OK",
+        "BUSE:3W": "OK",
+        "BUSE:4W": "OK",
+        "BV:1W": "OK",
+        "BV:2W": "OK",
+        "CEPL:1W": "OK",
+        "CEPL:2W": "OK",
+        "CEPL:3W": "OK",
+        "CEPL:4W": "OK",
+        "CMP:1W": "OK",
+        "CTY:1W": "OK",
+        "CTY:2W": "OK",
+        "CTY:3W": "OK",
+        "CTY:4W": "OK",
+        "DGXX:1W": "OK",
+        "DGXX:2W": "OK",
+        "DGXX:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 5285,
+        "candidatesTokenCount": 1811,
+        "totalTokenCount": 7096
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "BOW:1W",
+        "BOW:2W",
+        "BOW:4W",
+        "BUSE:1W",
+        "BUSE:2W",
+        "BUSE:3W",
+        "BUSE:4W",
+        "BV:1W",
+        "BV:2W",
+        "CEPL:1W",
+        "CEPL:2W",
+        "CEPL:3W",
+        "CEPL:4W",
+        "CMP:1W",
+        "CTY:1W",
+        "CTY:2W",
+        "CTY:3W",
+        "CTY:4W",
+        "DGXX:1W",
+        "DGXX:2W",
+        "DGXX:4W"
+      ]
+    },
+    {
+      "provider": "openrouter",
+      "pass": 1,
+      "label": "production:0ac03d4173e808efe644de4d9d4b3475d1b625dfade6105a",
+      "status": "EMPTY_RESPONSE",
+      "output_tokens": 3584,
+      "attempts": 1,
+      "window_statuses": {
+        "DOCS:1W": "EMPTY_RESPONSE",
+        "DOCS:2W": "EMPTY_RESPONSE",
+        "DOCS:3W": "EMPTY_RESPONSE",
+        "DOCS:4W": "EMPTY_RESPONSE",
+        "DXPE:1W": "EMPTY_RESPONSE",
+        "DXPE:2W": "EMPTY_RESPONSE",
+        "DXPE:3W": "EMPTY_RESPONSE",
+        "ECVT:1W": "EMPTY_RESPONSE",
+        "ECVT:2W": "EMPTY_RESPONSE",
+        "ECVT:3W": "EMPTY_RESPONSE",
+        "EFOR:1W": "EMPTY_RESPONSE",
+        "EFOR:2W": "EMPTY_RESPONSE",
+        "EFOR:3W": "EMPTY_RESPONSE",
+        "EFOR:4W": "EMPTY_RESPONSE"
+      },
+      "usage": {
+        "prompt_tokens": 3886,
+        "completion_tokens": 3584,
+        "total_tokens": 7470
+      },
+      "parse_status": "NO_MODEL_TEXT",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "length",
+      "keys": [
+        "DOCS:1W",
+        "DOCS:2W",
+        "DOCS:3W",
+        "DOCS:4W",
+        "DXPE:1W",
+        "DXPE:2W",
+        "DXPE:3W",
+        "ECVT:1W",
+        "ECVT:2W",
+        "ECVT:3W",
+        "EFOR:1W",
+        "EFOR:2W",
+        "EFOR:3W",
+        "EFOR:4W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:ac780189bd45efa01293e5353f48c70f2967178bb294f2e8",
+      "status": "OK",
+      "output_tokens": 5376,
+      "attempts": 1,
+      "window_statuses": {
+        "ELMT:1W": "OK",
+        "ELMT:3W": "OK",
+        "ELMT:4W": "OK",
+        "ESOA:1W": "OK",
+        "ESOA:3W": "OK",
+        "EXP:1W": "OK",
+        "EXP:2W": "OK",
+        "EXP:3W": "OK",
+        "EXP:4W": "OK",
+        "EXPO:1W": "OK",
+        "EXPO:2W": "OK",
+        "EXPO:3W": "OK",
+        "EXPO:4W": "OK",
+        "FCEL:1W": "OK",
+        "FCEL:2W": "OK",
+        "FCEL:3W": "OK",
+        "FCEL:4W": "OK",
+        "FIG:1W": "OK",
+        "FIG:2W": "OK",
+        "FIG:3W": "OK",
+        "FIG:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 5700,
+        "candidatesTokenCount": 1833,
+        "totalTokenCount": 7533
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "ELMT:1W",
+        "ELMT:3W",
+        "ELMT:4W",
+        "ESOA:1W",
+        "ESOA:3W",
+        "EXP:1W",
+        "EXP:2W",
+        "EXP:3W",
+        "EXP:4W",
+        "EXPO:1W",
+        "EXPO:2W",
+        "EXPO:3W",
+        "EXPO:4W",
+        "FCEL:1W",
+        "FCEL:2W",
+        "FCEL:3W",
+        "FCEL:4W",
+        "FIG:1W",
+        "FIG:2W",
+        "FIG:3W",
+        "FIG:4W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:de1a2c72f2a9243414c6e81067b0bb80a74c0c1812b94fef",
+      "status": "OK",
+      "output_tokens": 5888,
+      "attempts": 1,
+      "window_statuses": {
+        "FIVN:1W": "OK",
+        "FIVN:2W": "OK",
+        "FIVN:3W": "OK",
+        "FIVN:4W": "OK",
+        "FLOC:1W": "OK",
+        "FLOC:2W": "OK",
+        "FLOC:3W": "OK",
+        "FLOC:4W": "OK",
+        "FTRE:1W": "OK",
+        "FTRE:2W": "OK",
+        "FTRE:3W": "OK",
+        "FTRE:4W": "OK",
+        "FUL:1W": "OK",
+        "FUL:2W": "OK",
+        "FUL:3W": "OK",
+        "FUL:4W": "OK",
+        "FXHO:2W": "OK",
+        "GDOT:1W": "OK",
+        "GDOT:3W": "OK",
+        "HGTY:1W": "OK",
+        "HGTY:2W": "OK",
+        "HGTY:3W": "OK",
+        "HGTY:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 5873,
+        "candidatesTokenCount": 2025,
+        "totalTokenCount": 7898
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "FIVN:1W",
+        "FIVN:2W",
+        "FIVN:3W",
+        "FIVN:4W",
+        "FLOC:1W",
+        "FLOC:2W",
+        "FLOC:3W",
+        "FLOC:4W",
+        "FTRE:1W",
+        "FTRE:2W",
+        "FTRE:3W",
+        "FTRE:4W",
+        "FUL:1W",
+        "FUL:2W",
+        "FUL:3W",
+        "FUL:4W",
+        "FXHO:2W",
+        "GDOT:1W",
+        "GDOT:3W",
+        "HGTY:1W",
+        "HGTY:2W",
+        "HGTY:3W",
+        "HGTY:4W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:3bd980c1aedf612020bd441cc9274a9388caf989424684a6",
+      "status": "OK",
+      "output_tokens": 5376,
+      "attempts": 1,
+      "window_statuses": {
+        "HLF:1W": "OK",
+        "HLF:2W": "OK",
+        "HLF:3W": "OK",
+        "HLF:4W": "OK",
+        "HLIO:1W": "OK",
+        "HLIO:2W": "OK",
+        "HLIO:3W": "OK",
+        "HLIO:4W": "OK",
+        "HRB:1W": "OK",
+        "HRB:2W": "OK",
+        "HRB:3W": "OK",
+        "HRB:4W": "OK",
+        "HSHP:1W": "OK",
+        "HSHP:3W": "OK",
+        "HSHP:4W": "OK",
+        "HTB:1W": "OK",
+        "HTB:2W": "OK",
+        "HTB:3W": "OK",
+        "IRT:1W": "OK",
+        "IRT:2W": "OK",
+        "IRT:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 5882,
+        "candidatesTokenCount": 1799,
+        "totalTokenCount": 7681
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "HLF:1W",
+        "HLF:2W",
+        "HLF:3W",
+        "HLF:4W",
+        "HLIO:1W",
+        "HLIO:2W",
+        "HLIO:3W",
+        "HLIO:4W",
+        "HRB:1W",
+        "HRB:2W",
+        "HRB:3W",
+        "HRB:4W",
+        "HSHP:1W",
+        "HSHP:3W",
+        "HSHP:4W",
+        "HTB:1W",
+        "HTB:2W",
+        "HTB:3W",
+        "IRT:1W",
+        "IRT:2W",
+        "IRT:4W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 1,
+      "label": "production:cebac75892e18ca36b0b24d27aac1d5d54e775a08f82140c",
+      "status": "OK",
+      "output_tokens": 1024,
+      "attempts": 1,
+      "window_statuses": {
+        "ITRI:1W": "OK",
+        "ITRI:2W": "OK",
+        "ITRI:3W": "OK",
+        "ITRI:4W": "OK"
+      },
+      "usage": {
+        "prompt_tokens": 873,
+        "completion_tokens": 283,
+        "total_tokens": 1156
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "ITRI:1W",
+        "ITRI:2W",
+        "ITRI:3W",
+        "ITRI:4W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 1,
+      "label": "production:4515f347b2c17bf3aea4a0f13780700c10cf86d0d4d9b9f4",
+      "status": "OK",
+      "output_tokens": 1536,
+      "attempts": 1,
+      "window_statuses": {
+        "JAKK:1W": "OK",
+        "JAKK:2W": "OK",
+        "JAKK:3W": "OK",
+        "JAKK:4W": "OK",
+        "KXIN:3W": "OK",
+        "KXIN:4W": "OK"
+      },
+      "usage": {
+        "prompt_tokens": 1371,
+        "completion_tokens": 369,
+        "total_tokens": 1740
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "JAKK:1W",
+        "JAKK:2W",
+        "JAKK:3W",
+        "JAKK:4W",
+        "KXIN:3W",
+        "KXIN:4W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:4f1ae933a4bd2215a940b8d38df009aea132132a458cfb4a",
+      "status": "OK",
+      "output_tokens": 5888,
+      "attempts": 1,
+      "window_statuses": {
+        "LCII:1W": "OK",
+        "LCII:2W": "OK",
+        "LCII:3W": "OK",
+        "LCII:4W": "OK",
+        "LCLN:1W": "OK",
+        "LCLN:2W": "OK",
+        "LCLN:4W": "OK",
+        "LGN:1W": "OK",
+        "LGN:2W": "OK",
+        "LGN:3W": "OK",
+        "LGN:4W": "OK",
+        "LOB:1W": "OK",
+        "LOB:2W": "OK",
+        "LOB:3W": "OK",
+        "LOB:4W": "OK",
+        "LUNR:1W": "OK",
+        "LUNR:2W": "OK",
+        "LUNR:3W": "OK",
+        "LUNR:4W": "OK",
+        "MCHB:1W": "OK",
+        "MCHB:2W": "OK",
+        "MCHB:3W": "OK",
+        "MCHB:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 5921,
+        "candidatesTokenCount": 2108,
+        "totalTokenCount": 8029
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "LCII:1W",
+        "LCII:2W",
+        "LCII:3W",
+        "LCII:4W",
+        "LCLN:1W",
+        "LCLN:2W",
+        "LCLN:4W",
+        "LGN:1W",
+        "LGN:2W",
+        "LGN:3W",
+        "LGN:4W",
+        "LOB:1W",
+        "LOB:2W",
+        "LOB:3W",
+        "LOB:4W",
+        "LUNR:1W",
+        "LUNR:2W",
+        "LUNR:3W",
+        "LUNR:4W",
+        "MCHB:1W",
+        "MCHB:2W",
+        "MCHB:3W",
+        "MCHB:4W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:935fcac416ae7a72d6235d1408c9c2de7a71e6e4de97bb12",
+      "status": "OK",
+      "output_tokens": 5376,
+      "attempts": 1,
+      "window_statuses": {
+        "MED:1W": "OK",
+        "MED:2W": "OK",
+        "MED:3W": "OK",
+        "MED:4W": "OK",
+        "MLYS:1W": "OK",
+        "MLYS:2W": "OK",
+        "MLYS:3W": "OK",
+        "MLYS:4W": "OK",
+        "MPLT:1W": "OK",
+        "MPLT:4W": "OK",
+        "MSA:1W": "OK",
+        "MSA:2W": "OK",
+        "MSA:3W": "OK",
+        "MWA:1W": "OK",
+        "MWA:2W": "OK",
+        "MWA:3W": "OK",
+        "MWA:4W": "OK",
+        "NCNO:1W": "OK",
+        "NCNO:2W": "OK",
+        "NCNO:3W": "OK",
+        "NCNO:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 5926,
+        "candidatesTokenCount": 1740,
+        "totalTokenCount": 7666
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "MED:1W",
+        "MED:2W",
+        "MED:3W",
+        "MED:4W",
+        "MLYS:1W",
+        "MLYS:2W",
+        "MLYS:3W",
+        "MLYS:4W",
+        "MPLT:1W",
+        "MPLT:4W",
+        "MSA:1W",
+        "MSA:2W",
+        "MSA:3W",
+        "MWA:1W",
+        "MWA:2W",
+        "MWA:3W",
+        "MWA:4W",
+        "NCNO:1W",
+        "NCNO:2W",
+        "NCNO:3W",
+        "NCNO:4W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:c69625b3d9ac01ac69d365170452ff3df694949941d396cd",
+      "status": "OK",
+      "output_tokens": 5120,
+      "attempts": 1,
+      "window_statuses": {
+        "NFJ:3W": "OK",
+        "NFJ:4W": "OK",
+        "NGVC:2W": "OK",
+        "NNNN:1W": "OK",
+        "NNNN:3W": "OK",
+        "NPKI:1W": "OK",
+        "NPKI:2W": "OK",
+        "NPKI:4W": "OK",
+        "NTSK:1W": "OK",
+        "NTSK:2W": "OK",
+        "NTSK:4W": "OK",
+        "NXDR:1W": "OK",
+        "NXDR:2W": "OK",
+        "NXDR:3W": "OK",
+        "NXDR:4W": "OK",
+        "ONDS:1W": "OK",
+        "ONDS:2W": "OK",
+        "ONDS:3W": "OK",
+        "ONDS:4W": "OK",
+        "PAGP:1W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 5835,
+        "candidatesTokenCount": 1844,
+        "totalTokenCount": 7679
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "NFJ:3W",
+        "NFJ:4W",
+        "NGVC:2W",
+        "NNNN:1W",
+        "NNNN:3W",
+        "NPKI:1W",
+        "NPKI:2W",
+        "NPKI:4W",
+        "NTSK:1W",
+        "NTSK:2W",
+        "NTSK:4W",
+        "NXDR:1W",
+        "NXDR:2W",
+        "NXDR:3W",
+        "NXDR:4W",
+        "ONDS:1W",
+        "ONDS:2W",
+        "ONDS:3W",
+        "ONDS:4W",
+        "PAGP:1W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:b7e6142913dfcb7c06b9e944fdc2f929eb42a8aa1c5bea8e",
+      "status": "OK",
+      "output_tokens": 4864,
+      "attempts": 1,
+      "window_statuses": {
+        "PAX:1W": "OK",
+        "PAX:2W": "OK",
+        "PAX:3W": "OK",
+        "PDS:1W": "OK",
+        "PDS:2W": "OK",
+        "PDS:3W": "OK",
+        "PDS:4W": "OK",
+        "PHAT:1W": "OK",
+        "PHAT:2W": "OK",
+        "PHAT:3W": "OK",
+        "PHAT:4W": "OK",
+        "PHK:1W": "OK",
+        "PHK:2W": "OK",
+        "PRVA:1W": "OK",
+        "PRVA:2W": "OK",
+        "PRVA:3W": "OK",
+        "PSBD:1W": "OK",
+        "PSBD:2W": "OK",
+        "PSBD:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 5488,
+        "candidatesTokenCount": 1840,
+        "totalTokenCount": 7328
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "PAX:1W",
+        "PAX:2W",
+        "PAX:3W",
+        "PDS:1W",
+        "PDS:2W",
+        "PDS:3W",
+        "PDS:4W",
+        "PHAT:1W",
+        "PHAT:2W",
+        "PHAT:3W",
+        "PHAT:4W",
+        "PHK:1W",
+        "PHK:2W",
+        "PRVA:1W",
+        "PRVA:2W",
+        "PRVA:3W",
+        "PSBD:1W",
+        "PSBD:2W",
+        "PSBD:4W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 1,
+      "label": "production:52c1e7043dce60c0da69247424b7151b33e5a72346efc477",
+      "status": "OK",
+      "output_tokens": 1792,
+      "attempts": 1,
+      "window_statuses": {
+        "QMCO:1W": "OK",
+        "QMCO:2W": "OK",
+        "QMCO:3W": "OK",
+        "QMCO:4W": "OK",
+        "QS:1W": "OK",
+        "QS:3W": "OK",
+        "QS:4W": "OK"
+      },
+      "usage": {
+        "prompt_tokens": 1774,
+        "completion_tokens": 503,
+        "total_tokens": 2277
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "QMCO:1W",
+        "QMCO:2W",
+        "QMCO:3W",
+        "QMCO:4W",
+        "QS:1W",
+        "QS:3W",
+        "QS:4W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:1a26e1091cc10ef6dcc0186b1cb7ae4301c993e671877215",
+      "status": "OK",
+      "output_tokens": 5376,
+      "attempts": 1,
+      "window_statuses": {
+        "SAIA:1W": "OK",
+        "SAIA:2W": "OK",
+        "SAIA:3W": "OK",
+        "SB:1W": "OK",
+        "SB:2W": "OK",
+        "SB:3W": "OK",
+        "SB:4W": "OK",
+        "SHLS:1W": "OK",
+        "SHLS:2W": "OK",
+        "SHLS:3W": "OK",
+        "SHLS:4W": "OK",
+        "SLS:1W": "OK",
+        "SLS:2W": "OK",
+        "SND:1W": "OK",
+        "SND:2W": "OK",
+        "SND:4W": "OK",
+        "SSL:1W": "OK",
+        "SSL:2W": "OK",
+        "SSL:3W": "OK",
+        "SSL:4W": "OK",
+        "SUPX:1W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 5723,
+        "candidatesTokenCount": 1768,
+        "totalTokenCount": 7491
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "SAIA:1W",
+        "SAIA:2W",
+        "SAIA:3W",
+        "SB:1W",
+        "SB:2W",
+        "SB:3W",
+        "SB:4W",
+        "SHLS:1W",
+        "SHLS:2W",
+        "SHLS:3W",
+        "SHLS:4W",
+        "SLS:1W",
+        "SLS:2W",
+        "SND:1W",
+        "SND:2W",
+        "SND:4W",
+        "SSL:1W",
+        "SSL:2W",
+        "SSL:3W",
+        "SSL:4W",
+        "SUPX:1W"
+      ]
+    },
+    {
+      "provider": "openrouter",
+      "pass": 1,
+      "label": "production:c8c59587d685ef834fa0489dbb4b74202899b080c79c945e",
+      "status": "OUTPUT_TRUNCATED",
+      "output_tokens": 3840,
+      "attempts": 1,
+      "window_statuses": {
+        "TBBK:1W": "OUTPUT_TRUNCATED",
+        "TBBK:2W": "OUTPUT_TRUNCATED",
+        "TBBK:3W": "OUTPUT_TRUNCATED",
+        "TBBK:4W": "OUTPUT_TRUNCATED",
+        "TOP:1W": "OUTPUT_TRUNCATED",
+        "TOP:2W": "OUTPUT_TRUNCATED",
+        "TOP:3W": "OUTPUT_TRUNCATED",
+        "TOP:4W": "OUTPUT_TRUNCATED",
+        "TREX:1W": "OUTPUT_TRUNCATED",
+        "TREX:2W": "OUTPUT_TRUNCATED",
+        "TREX:3W": "OUTPUT_TRUNCATED",
+        "TUSK:1W": "OUTPUT_TRUNCATED",
+        "TUSK:2W": "OUTPUT_TRUNCATED",
+        "TUSK:3W": "OUTPUT_TRUNCATED",
+        "TUSK:4W": "OUTPUT_TRUNCATED"
+      },
+      "usage": {
+        "prompt_tokens": 4608,
+        "completion_tokens": 3840,
+        "total_tokens": 8448
+      },
+      "parse_status": "MODEL_INVALID_JSON",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "length",
+      "unparsed_response": "{\n  \"digests\": [\n    {\n      \"ticker\": \"TBBK\",\n      \"field\": \"Digest 1w\",\n      \"digest\": \"Piper Sandler reiterates overweight on Bancorp, lowering price target to $62 [TBBK-1]; California BanCorp expands its share repurchase program, authorizing an additional 1.6\u202fmillion shares [TBBK-2] and announces a",
+      "keys": [
+        "TBBK:1W",
+        "TBBK:2W",
+        "TBBK:3W",
+        "TBBK:4W",
+        "TOP:1W",
+        "TOP:2W",
+        "TOP:3W",
+        "TOP:4W",
+        "TREX:1W",
+        "TREX:2W",
+        "TREX:3W",
+        "TUSK:1W",
+        "TUSK:2W",
+        "TUSK:3W",
+        "TUSK:4W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:4f1617777105942ea167e911fb736008df8e895344837ff3",
+      "status": "OK",
+      "output_tokens": 5888,
+      "attempts": 1,
+      "window_statuses": {
+        "UCTT:1W": "OK",
+        "UCTT:2W": "OK",
+        "UCTT:3W": "OK",
+        "UCTT:4W": "OK",
+        "UGP:2W": "OK",
+        "UGP:3W": "OK",
+        "UGP:4W": "OK",
+        "ULCC:1W": "OK",
+        "ULCC:2W": "OK",
+        "ULCC:3W": "OK",
+        "ULCC:4W": "OK",
+        "VCTR:1W": "OK",
+        "VCTR:2W": "OK",
+        "VCTR:3W": "OK",
+        "VCTR:4W": "OK",
+        "VIR:1W": "OK",
+        "VIR:2W": "OK",
+        "VIR:3W": "OK",
+        "VIR:4W": "OK",
+        "VPG:1W": "OK",
+        "VPG:2W": "OK",
+        "WNC:1W": "OK",
+        "WNC:2W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 5627,
+        "candidatesTokenCount": 1998,
+        "totalTokenCount": 7625
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "UCTT:1W",
+        "UCTT:2W",
+        "UCTT:3W",
+        "UCTT:4W",
+        "UGP:2W",
+        "UGP:3W",
+        "UGP:4W",
+        "ULCC:1W",
+        "ULCC:2W",
+        "ULCC:3W",
+        "ULCC:4W",
+        "VCTR:1W",
+        "VCTR:2W",
+        "VCTR:3W",
+        "VCTR:4W",
+        "VIR:1W",
+        "VIR:2W",
+        "VIR:3W",
+        "VIR:4W",
+        "VPG:1W",
+        "VPG:2W",
+        "WNC:1W",
+        "WNC:2W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 2,
+      "label": "production:a8afefb6f0964727ac5267ddb5ff7125cb47887f1cb09144",
+      "status": "OK",
+      "output_tokens": 5120,
+      "attempts": 1,
+      "window_statuses": {
+        "ZJYL:1W": "OK",
+        "ZJYL:2W": "OK",
+        "ARCB:1W": "OK",
+        "ARCB:2W": "OK",
+        "ARCB:3W": "OK",
+        "ARCB:4W": "OK",
+        "AWF:3W": "OK",
+        "AYI:1W": "OK",
+        "AYI:2W": "OK",
+        "AYI:3W": "OK",
+        "AYI:4W": "OK",
+        "BANR:1W": "OK",
+        "BANR:3W": "OK",
+        "BANR:4W": "OK",
+        "BCAL:1W": "OK",
+        "BCAL:2W": "OK",
+        "DOCS:1W": "OK",
+        "DOCS:2W": "OK",
+        "DOCS:3W": "OK",
+        "DOCS:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 5401,
+        "candidatesTokenCount": 1789,
+        "totalTokenCount": 7190
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "ZJYL:1W",
+        "ZJYL:2W",
+        "ARCB:1W",
+        "ARCB:2W",
+        "ARCB:3W",
+        "ARCB:4W",
+        "AWF:3W",
+        "AYI:1W",
+        "AYI:2W",
+        "AYI:3W",
+        "AYI:4W",
+        "BANR:1W",
+        "BANR:3W",
+        "BANR:4W",
+        "BCAL:1W",
+        "BCAL:2W",
+        "DOCS:1W",
+        "DOCS:2W",
+        "DOCS:3W",
+        "DOCS:4W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 2,
+      "label": "production:6c98a32ce2cbc8cfe9ddf567dfaa451c87062605d50b226f",
+      "status": "OK",
+      "output_tokens": 4608,
+      "attempts": 1,
+      "window_statuses": {
+        "DXPE:1W": "OK",
+        "DXPE:2W": "OK",
+        "DXPE:3W": "OK",
+        "ECVT:1W": "OK",
+        "ECVT:2W": "OK",
+        "ECVT:3W": "OK",
+        "EFOR:1W": "OK",
+        "EFOR:2W": "OK",
+        "EFOR:3W": "OK",
+        "EFOR:4W": "OK",
+        "TBBK:1W": "OK",
+        "TBBK:2W": "OK",
+        "TBBK:3W": "OK",
+        "TBBK:4W": "OK",
+        "TOP:1W": "OK",
+        "TOP:2W": "OK",
+        "TOP:3W": "OK",
+        "TOP:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 5730,
+        "candidatesTokenCount": 1695,
+        "totalTokenCount": 7425
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "DXPE:1W",
+        "DXPE:2W",
+        "DXPE:3W",
+        "ECVT:1W",
+        "ECVT:2W",
+        "ECVT:3W",
+        "EFOR:1W",
+        "EFOR:2W",
+        "EFOR:3W",
+        "EFOR:4W",
+        "TBBK:1W",
+        "TBBK:2W",
+        "TBBK:3W",
+        "TBBK:4W",
+        "TOP:1W",
+        "TOP:2W",
+        "TOP:3W",
+        "TOP:4W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 2,
+      "label": "production:8f9c16870fd1e250d9659e8e90a56d5407140404339d0037",
+      "status": "OK",
+      "output_tokens": 768,
+      "attempts": 1,
+      "window_statuses": {
+        "TREX:1W": "OK",
+        "TREX:2W": "OK",
+        "TREX:3W": "OK"
+      },
+      "usage": {
+        "prompt_tokens": 1199,
+        "completion_tokens": 299,
+        "total_tokens": 1498
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "TREX:1W",
+        "TREX:2W",
+        "TREX:3W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 2,
+      "label": "production:23be1e521944d1cfb21442101a6c18b2a0485f9381615245",
+      "status": "OK",
+      "output_tokens": 1024,
+      "attempts": 1,
+      "window_statuses": {
+        "TUSK:1W": "OK",
+        "TUSK:2W": "OK",
+        "TUSK:3W": "OK",
+        "TUSK:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 904,
+        "candidatesTokenCount": 379,
+        "totalTokenCount": 1283
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "TUSK:1W",
+        "TUSK:2W",
+        "TUSK:3W",
+        "TUSK:4W"
+      ]
+    }
+  ],
+  "window_outcomes": {
+    "ANIK:1W": {
+      "groq": "OK"
+    },
+    "ANIK:3W": {
+      "groq": "OK"
+    },
+    "ANIK:4W": {
+      "groq": "OK"
+    },
+    "APPS:1W": {
+      "groq": "OK"
+    },
+    "APPS:2W": {
+      "groq": "OK"
+    },
+    "APPS:3W": {
+      "groq": "OK"
+    },
+    "APPS:4W": {
+      "groq": "OK"
+    },
+    "ABG:1W": {
+      "gemini": "OK"
+    },
+    "ABG:2W": {
+      "gemini": "OK"
+    },
+    "ABG:3W": {
+      "gemini": "OK"
+    },
+    "ACRE:1W": {
+      "gemini": "OK"
+    },
+    "ACRS:1W": {
+      "gemini": "OK"
+    },
+    "ACRS:2W": {
+      "gemini": "OK"
+    },
+    "ACRS:3W": {
+      "gemini": "OK"
+    },
+    "ACRS:4W": {
+      "gemini": "OK"
+    },
+    "AKTS:1W": {
+      "gemini": "OK"
+    },
+    "AKTS:2W": {
+      "gemini": "OK"
+    },
+    "AKTS:3W": {
+      "gemini": "OK"
+    },
+    "AKTS:4W": {
+      "gemini": "OK"
+    },
+    "ALLT:1W": {
+      "gemini": "OK"
+    },
+    "ALLT:2W": {
+      "gemini": "OK"
+    },
+    "ALV:1W": {
+      "gemini": "OK"
+    },
+    "ALV:2W": {
+      "gemini": "OK"
+    },
+    "ALV:3W": {
+      "gemini": "OK"
+    },
+    "ALV:4W": {
+      "gemini": "OK"
+    },
+    "AMC:1W": {
+      "gemini": "OK"
+    },
+    "AMC:2W": {
+      "gemini": "OK"
+    },
+    "AMC:3W": {
+      "gemini": "OK"
+    },
+    "AMC:4W": {
+      "gemini": "OK"
+    },
+    "ARCB:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "ARCB:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "ARCB:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "ARCB:4W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "AWF:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "AYI:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "AYI:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "AYI:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "AYI:4W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "BANR:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "BANR:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "BANR:4W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "BCAL:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "BCAL:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "BOW:1W": {
+      "gemini": "OK"
+    },
+    "BOW:2W": {
+      "gemini": "OK"
+    },
+    "BOW:4W": {
+      "gemini": "OK"
+    },
+    "BUSE:1W": {
+      "gemini": "OK"
+    },
+    "BUSE:2W": {
+      "gemini": "OK"
+    },
+    "BUSE:3W": {
+      "gemini": "OK"
+    },
+    "BUSE:4W": {
+      "gemini": "OK"
+    },
+    "BV:1W": {
+      "gemini": "OK"
+    },
+    "BV:2W": {
+      "gemini": "OK"
+    },
+    "CEPL:1W": {
+      "gemini": "OK"
+    },
+    "CEPL:2W": {
+      "gemini": "OK"
+    },
+    "CEPL:3W": {
+      "gemini": "OK"
+    },
+    "CEPL:4W": {
+      "gemini": "OK"
+    },
+    "CMP:1W": {
+      "gemini": "OK"
+    },
+    "CTY:1W": {
+      "gemini": "OK"
+    },
+    "CTY:2W": {
+      "gemini": "OK"
+    },
+    "CTY:3W": {
+      "gemini": "OK"
+    },
+    "CTY:4W": {
+      "gemini": "OK"
+    },
+    "DGXX:1W": {
+      "gemini": "OK"
+    },
+    "DGXX:2W": {
+      "gemini": "OK"
+    },
+    "DGXX:4W": {
+      "gemini": "OK"
+    },
+    "ELMT:1W": {
+      "gemini": "OK"
+    },
+    "ELMT:3W": {
+      "gemini": "OK"
+    },
+    "ELMT:4W": {
+      "gemini": "OK"
+    },
+    "ESOA:1W": {
+      "gemini": "OK"
+    },
+    "ESOA:3W": {
+      "gemini": "OK"
+    },
+    "EXP:1W": {
+      "gemini": "OK"
+    },
+    "EXP:2W": {
+      "gemini": "OK"
+    },
+    "EXP:3W": {
+      "gemini": "OK"
+    },
+    "EXP:4W": {
+      "gemini": "OK"
+    },
+    "EXPO:1W": {
+      "gemini": "OK"
+    },
+    "EXPO:2W": {
+      "gemini": "OK"
+    },
+    "EXPO:3W": {
+      "gemini": "OK"
+    },
+    "EXPO:4W": {
+      "gemini": "OK"
+    },
+    "FCEL:1W": {
+      "gemini": "OK"
+    },
+    "FCEL:2W": {
+      "gemini": "OK"
+    },
+    "FCEL:3W": {
+      "gemini": "OK"
+    },
+    "FCEL:4W": {
+      "gemini": "OK"
+    },
+    "FIG:1W": {
+      "gemini": "OK"
+    },
+    "FIG:2W": {
+      "gemini": "OK"
+    },
+    "FIG:3W": {
+      "gemini": "OK"
+    },
+    "FIG:4W": {
+      "gemini": "OK"
+    },
+    "FIVN:1W": {
+      "gemini": "OK"
+    },
+    "FIVN:2W": {
+      "gemini": "OK"
+    },
+    "FIVN:3W": {
+      "gemini": "OK"
+    },
+    "FIVN:4W": {
+      "gemini": "OK"
+    },
+    "FLOC:1W": {
+      "gemini": "OK"
+    },
+    "FLOC:2W": {
+      "gemini": "OK"
+    },
+    "FLOC:3W": {
+      "gemini": "OK"
+    },
+    "FLOC:4W": {
+      "gemini": "OK"
+    },
+    "FTRE:1W": {
+      "gemini": "OK"
+    },
+    "FTRE:2W": {
+      "gemini": "OK"
+    },
+    "FTRE:3W": {
+      "gemini": "OK"
+    },
+    "FTRE:4W": {
+      "gemini": "OK"
+    },
+    "FUL:1W": {
+      "gemini": "OK"
+    },
+    "FUL:2W": {
+      "gemini": "OK"
+    },
+    "FUL:3W": {
+      "gemini": "OK"
+    },
+    "FUL:4W": {
+      "gemini": "OK"
+    },
+    "FXHO:2W": {
+      "gemini": "OK"
+    },
+    "GDOT:1W": {
+      "gemini": "OK"
+    },
+    "GDOT:3W": {
+      "gemini": "OK"
+    },
+    "HGTY:1W": {
+      "gemini": "OK"
+    },
+    "HGTY:2W": {
+      "gemini": "OK"
+    },
+    "HGTY:3W": {
+      "gemini": "OK"
+    },
+    "HGTY:4W": {
+      "gemini": "OK"
+    },
+    "BDC:1W": {
+      "groq": "OK"
+    },
+    "BDC:2W": {
+      "groq": "OK"
+    },
+    "BDC:3W": {
+      "groq": "OK"
+    },
+    "BDC:4W": {
+      "groq": "OK"
+    },
+    "BIOA:1W": {
+      "groq": "OK"
+    },
+    "BIOA:2W": {
+      "groq": "OK"
+    },
+    "BIOA:4W": {
+      "groq": "OK"
+    },
+    "ITRI:1W": {
+      "groq": "OK"
+    },
+    "ITRI:2W": {
+      "groq": "OK"
+    },
+    "ITRI:3W": {
+      "groq": "OK"
+    },
+    "ITRI:4W": {
+      "groq": "OK"
+    },
+    "HLF:1W": {
+      "gemini": "OK"
+    },
+    "HLF:2W": {
+      "gemini": "OK"
+    },
+    "HLF:3W": {
+      "gemini": "OK"
+    },
+    "HLF:4W": {
+      "gemini": "OK"
+    },
+    "HLIO:1W": {
+      "gemini": "OK"
+    },
+    "HLIO:2W": {
+      "gemini": "OK"
+    },
+    "HLIO:3W": {
+      "gemini": "OK"
+    },
+    "HLIO:4W": {
+      "gemini": "OK"
+    },
+    "HRB:1W": {
+      "gemini": "OK"
+    },
+    "HRB:2W": {
+      "gemini": "OK"
+    },
+    "HRB:3W": {
+      "gemini": "OK"
+    },
+    "HRB:4W": {
+      "gemini": "OK"
+    },
+    "HSHP:1W": {
+      "gemini": "OK"
+    },
+    "HSHP:3W": {
+      "gemini": "OK"
+    },
+    "HSHP:4W": {
+      "gemini": "OK"
+    },
+    "HTB:1W": {
+      "gemini": "OK"
+    },
+    "HTB:2W": {
+      "gemini": "OK"
+    },
+    "HTB:3W": {
+      "gemini": "OK"
+    },
+    "IRT:1W": {
+      "gemini": "OK"
+    },
+    "IRT:2W": {
+      "gemini": "OK"
+    },
+    "IRT:4W": {
+      "gemini": "OK"
+    },
+    "LCII:1W": {
+      "gemini": "OK"
+    },
+    "LCII:2W": {
+      "gemini": "OK"
+    },
+    "LCII:3W": {
+      "gemini": "OK"
+    },
+    "LCII:4W": {
+      "gemini": "OK"
+    },
+    "LCLN:1W": {
+      "gemini": "OK"
+    },
+    "LCLN:2W": {
+      "gemini": "OK"
+    },
+    "LCLN:4W": {
+      "gemini": "OK"
+    },
+    "LGN:1W": {
+      "gemini": "OK"
+    },
+    "LGN:2W": {
+      "gemini": "OK"
+    },
+    "LGN:3W": {
+      "gemini": "OK"
+    },
+    "LGN:4W": {
+      "gemini": "OK"
+    },
+    "LOB:1W": {
+      "gemini": "OK"
+    },
+    "LOB:2W": {
+      "gemini": "OK"
+    },
+    "LOB:3W": {
+      "gemini": "OK"
+    },
+    "LOB:4W": {
+      "gemini": "OK"
+    },
+    "LUNR:1W": {
+      "gemini": "OK"
+    },
+    "LUNR:2W": {
+      "gemini": "OK"
+    },
+    "LUNR:3W": {
+      "gemini": "OK"
+    },
+    "LUNR:4W": {
+      "gemini": "OK"
+    },
+    "MCHB:1W": {
+      "gemini": "OK"
+    },
+    "MCHB:2W": {
+      "gemini": "OK"
+    },
+    "MCHB:3W": {
+      "gemini": "OK"
+    },
+    "MCHB:4W": {
+      "gemini": "OK"
+    },
+    "MED:1W": {
+      "gemini": "OK"
+    },
+    "MED:2W": {
+      "gemini": "OK"
+    },
+    "MED:3W": {
+      "gemini": "OK"
+    },
+    "MED:4W": {
+      "gemini": "OK"
+    },
+    "MLYS:1W": {
+      "gemini": "OK"
+    },
+    "MLYS:2W": {
+      "gemini": "OK"
+    },
+    "MLYS:3W": {
+      "gemini": "OK"
+    },
+    "MLYS:4W": {
+      "gemini": "OK"
+    },
+    "MPLT:1W": {
+      "gemini": "OK"
+    },
+    "MPLT:4W": {
+      "gemini": "OK"
+    },
+    "MSA:1W": {
+      "gemini": "OK"
+    },
+    "MSA:2W": {
+      "gemini": "OK"
+    },
+    "MSA:3W": {
+      "gemini": "OK"
+    },
+    "MWA:1W": {
+      "gemini": "OK"
+    },
+    "MWA:2W": {
+      "gemini": "OK"
+    },
+    "MWA:3W": {
+      "gemini": "OK"
+    },
+    "MWA:4W": {
+      "gemini": "OK"
+    },
+    "NCNO:1W": {
+      "gemini": "OK"
+    },
+    "NCNO:2W": {
+      "gemini": "OK"
+    },
+    "NCNO:3W": {
+      "gemini": "OK"
+    },
+    "NCNO:4W": {
+      "gemini": "OK"
+    },
+    "NFJ:3W": {
+      "gemini": "OK"
+    },
+    "NFJ:4W": {
+      "gemini": "OK"
+    },
+    "NGVC:2W": {
+      "gemini": "OK"
+    },
+    "NNNN:1W": {
+      "gemini": "OK"
+    },
+    "NNNN:3W": {
+      "gemini": "OK"
+    },
+    "NPKI:1W": {
+      "gemini": "OK"
+    },
+    "NPKI:2W": {
+      "gemini": "OK"
+    },
+    "NPKI:4W": {
+      "gemini": "OK"
+    },
+    "NTSK:1W": {
+      "gemini": "OK"
+    },
+    "NTSK:2W": {
+      "gemini": "OK"
+    },
+    "NTSK:4W": {
+      "gemini": "OK"
+    },
+    "NXDR:1W": {
+      "gemini": "OK"
+    },
+    "NXDR:2W": {
+      "gemini": "OK"
+    },
+    "NXDR:3W": {
+      "gemini": "OK"
+    },
+    "NXDR:4W": {
+      "gemini": "OK"
+    },
+    "ONDS:1W": {
+      "gemini": "OK"
+    },
+    "ONDS:2W": {
+      "gemini": "OK"
+    },
+    "ONDS:3W": {
+      "gemini": "OK"
+    },
+    "ONDS:4W": {
+      "gemini": "OK"
+    },
+    "PAGP:1W": {
+      "gemini": "OK"
+    },
+    "JAKK:1W": {
+      "groq": "OK"
+    },
+    "JAKK:2W": {
+      "groq": "OK"
+    },
+    "JAKK:3W": {
+      "groq": "OK"
+    },
+    "JAKK:4W": {
+      "groq": "OK"
+    },
+    "KXIN:3W": {
+      "groq": "OK"
+    },
+    "KXIN:4W": {
+      "groq": "OK"
+    },
+    "PAX:1W": {
+      "gemini": "OK"
+    },
+    "PAX:2W": {
+      "gemini": "OK"
+    },
+    "PAX:3W": {
+      "gemini": "OK"
+    },
+    "PDS:1W": {
+      "gemini": "OK"
+    },
+    "PDS:2W": {
+      "gemini": "OK"
+    },
+    "PDS:3W": {
+      "gemini": "OK"
+    },
+    "PDS:4W": {
+      "gemini": "OK"
+    },
+    "PHAT:1W": {
+      "gemini": "OK"
+    },
+    "PHAT:2W": {
+      "gemini": "OK"
+    },
+    "PHAT:3W": {
+      "gemini": "OK"
+    },
+    "PHAT:4W": {
+      "gemini": "OK"
+    },
+    "PHK:1W": {
+      "gemini": "OK"
+    },
+    "PHK:2W": {
+      "gemini": "OK"
+    },
+    "PRVA:1W": {
+      "gemini": "OK"
+    },
+    "PRVA:2W": {
+      "gemini": "OK"
+    },
+    "PRVA:3W": {
+      "gemini": "OK"
+    },
+    "PSBD:1W": {
+      "gemini": "OK"
+    },
+    "PSBD:2W": {
+      "gemini": "OK"
+    },
+    "PSBD:4W": {
+      "gemini": "OK"
+    },
+    "DOCS:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "DOCS:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "DOCS:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "DOCS:4W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "DXPE:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "DXPE:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "DXPE:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "ECVT:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "ECVT:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "ECVT:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "EFOR:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "EFOR:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "EFOR:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "EFOR:4W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "OK"
+    },
+    "SAIA:1W": {
+      "gemini": "OK"
+    },
+    "SAIA:2W": {
+      "gemini": "OK"
+    },
+    "SAIA:3W": {
+      "gemini": "OK"
+    },
+    "SB:1W": {
+      "gemini": "OK"
+    },
+    "SB:2W": {
+      "gemini": "OK"
+    },
+    "SB:3W": {
+      "gemini": "OK"
+    },
+    "SB:4W": {
+      "gemini": "OK"
+    },
+    "SHLS:1W": {
+      "gemini": "OK"
+    },
+    "SHLS:2W": {
+      "gemini": "OK"
+    },
+    "SHLS:3W": {
+      "gemini": "OK"
+    },
+    "SHLS:4W": {
+      "gemini": "OK"
+    },
+    "SLS:1W": {
+      "gemini": "OK"
+    },
+    "SLS:2W": {
+      "gemini": "OK"
+    },
+    "SND:1W": {
+      "gemini": "OK"
+    },
+    "SND:2W": {
+      "gemini": "OK"
+    },
+    "SND:4W": {
+      "gemini": "OK"
+    },
+    "SSL:1W": {
+      "gemini": "OK"
+    },
+    "SSL:2W": {
+      "gemini": "OK"
+    },
+    "SSL:3W": {
+      "gemini": "OK"
+    },
+    "SSL:4W": {
+      "gemini": "OK"
+    },
+    "SUPX:1W": {
+      "gemini": "OK"
+    },
+    "UCTT:1W": {
+      "gemini": "OK"
+    },
+    "UCTT:2W": {
+      "gemini": "OK"
+    },
+    "UCTT:3W": {
+      "gemini": "OK"
+    },
+    "UCTT:4W": {
+      "gemini": "OK"
+    },
+    "UGP:2W": {
+      "gemini": "OK"
+    },
+    "UGP:3W": {
+      "gemini": "OK"
+    },
+    "UGP:4W": {
+      "gemini": "OK"
+    },
+    "ULCC:1W": {
+      "gemini": "OK"
+    },
+    "ULCC:2W": {
+      "gemini": "OK"
+    },
+    "ULCC:3W": {
+      "gemini": "OK"
+    },
+    "ULCC:4W": {
+      "gemini": "OK"
+    },
+    "VCTR:1W": {
+      "gemini": "OK"
+    },
+    "VCTR:2W": {
+      "gemini": "OK"
+    },
+    "VCTR:3W": {
+      "gemini": "OK"
+    },
+    "VCTR:4W": {
+      "gemini": "OK"
+    },
+    "VIR:1W": {
+      "gemini": "OK"
+    },
+    "VIR:2W": {
+      "gemini": "OK"
+    },
+    "VIR:3W": {
+      "gemini": "OK"
+    },
+    "VIR:4W": {
+      "gemini": "OK"
+    },
+    "VPG:1W": {
+      "gemini": "OK"
+    },
+    "VPG:2W": {
+      "gemini": "OK"
+    },
+    "WNC:1W": {
+      "gemini": "OK"
+    },
+    "WNC:2W": {
+      "gemini": "OK"
+    },
+    "TBBK:1W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "gemini": "OK"
+    },
+    "TBBK:2W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "gemini": "OK"
+    },
+    "TBBK:3W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "gemini": "OK"
+    },
+    "TBBK:4W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "gemini": "OK"
+    },
+    "TOP:1W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "gemini": "OK"
+    },
+    "TOP:2W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "gemini": "OK"
+    },
+    "TOP:3W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "gemini": "OK"
+    },
+    "TOP:4W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "gemini": "OK"
+    },
+    "TREX:1W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "groq": "OK"
+    },
+    "TREX:2W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "groq": "OK"
+    },
+    "TREX:3W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "groq": "OK"
+    },
+    "TUSK:1W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "gemini": "OK"
+    },
+    "TUSK:2W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "gemini": "OK"
+    },
+    "TUSK:3W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "gemini": "OK"
+    },
+    "TUSK:4W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "gemini": "OK"
+    },
+    "ZJYL:1W": {
+      "gemini": "OK"
+    },
+    "ZJYL:2W": {
+      "gemini": "OK"
+    },
+    "QMCO:1W": {
+      "groq": "OK"
+    },
+    "QMCO:2W": {
+      "groq": "OK"
+    },
+    "QMCO:3W": {
+      "groq": "OK"
+    },
+    "QMCO:4W": {
+      "groq": "OK"
+    },
+    "QS:1W": {
+      "groq": "OK"
+    },
+    "QS:3W": {
+      "groq": "OK"
+    },
+    "QS:4W": {
+      "groq": "OK"
+    }
+  },
+  "totals": {
+    "eligible": 311,
+    "retained": 311,
+    "cache_hits": 0,
+    "pending": 0
+  },
+  "source_basis": "Saved headlines and source snippets for models; fallback provenance is per field."
+}

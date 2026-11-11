@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "stages": [
+    {
+      "stage": "prices",
+      "started_utc": "2026-11-11T03:19:19.447870+00:00",
+      "stage_budget_seconds": 1200,
+      "ended_utc": "2026-11-11T03:19:27.763643+00:00",
+      "duration_seconds": 8.316,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "fundamentals",
+      "started_utc": "2026-11-11T03:19:27.763631+00:00",
+      "stage_budget_seconds": 480,
+      "ended_utc": "2026-11-11T03:26:04.072455+00:00",
+      "duration_seconds": 396.309,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "bulk_filters_and_cached_fallbacks",
+      "started_utc": "2026-11-11T03:26:04.072446+00:00",
+      "stage_budget_seconds": 240,
+      "ended_utc": "2026-11-11T03:26:05.246458+00:00",
+      "duration_seconds": 1.174,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "verified_news",
+      "started_utc": "2026-11-11T03:26:05.246450+00:00",
+      "stage_budget_seconds": 5460,
+      "ended_utc": "2026-11-11T03:50:43.547039+00:00",
+      "duration_seconds": 1478.301,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "insiders",
+      "started_utc": "2026-11-11T03:50:43.547031+00:00",
+      "stage_budget_seconds": 240,
+      "ended_utc": "2026-11-11T03:52:36.302014+00:00",
+      "duration_seconds": 112.755,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "advanced_fields",
+      "started_utc": "2026-11-11T03:52:36.302006+00:00",
+      "stage_budget_seconds": 360,
+      "ended_utc": "2026-11-11T03:52:36.310862+00:00",
+      "duration_seconds": 0.009,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "five_year_ranges",
+      "started_utc": "2026-11-11T03:52:36.310855+00:00",
+      "stage_budget_seconds": 1800,
+      "ended_utc": "2026-11-11T03:55:54.591339+00:00",
+      "duration_seconds": 198.28,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "intraday_performance",
+      "started_utc": "2026-11-11T03:55:54.591332+00:00",
+      "stage_budget_seconds": 1800,
+      "ended_utc": "2026-11-11T03:57:40.713158+00:00",
+      "duration_seconds": 106.122,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "financial_fields",
+      "started_utc": "2026-11-11T03:57:40.713150+00:00",
+      "stage_budget_seconds": 660,
+      "ended_utc": "2026-11-11T04:04:42.568800+00:00",
+      "duration_seconds": 421.856,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "final_fields_and_exports",
+      "started_utc": "2026-11-11T04:04:42.568792+00:00",
+      "stage_budget_seconds": 180,
+      "ended_utc": "2026-11-11T04:04:43.481438+00:00",
+      "duration_seconds": 0.913,
+      "status": "COMPLETED"
+    },
+    {
+      "stage": "export",
+      "started_utc": "2026-11-11T04:04:43.481430+00:00",
+      "stage_budget_seconds": 120,
+      "ended_utc": "2026-11-11T04:04:43.730320+00:00",
+      "duration_seconds": 0.249,
+      "status": "COMPLETED"
+    }
+  ],
+  "current_stage": null
+}

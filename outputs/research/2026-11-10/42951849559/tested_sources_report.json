@@ -1,0 +1,95 @@
+{
+  "providers": {
+    "TradingView scanner": {
+      "requests": 1,
+      "http_statuses": [
+        200
+      ],
+      "failures": 0,
+      "duration_seconds": 0.153
+    },
+    "Alpaca field adapter": {
+      "requests": 8,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "failures": 0,
+      "duration_seconds": 3.461
+    }
+  },
+  "requests": [
+    {
+      "provider": "TradingView scanner",
+      "source": "tradingview_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.153
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_0_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.765
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_60_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.449
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_0_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.611
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_60_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.463
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_0_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.357
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_25_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.389
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_50_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.25
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_75_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.177
+    }
+  ],
+  "capture_id": "20261111T032604506778Z",
+  "source_date": null,
+  "source_date_note": "Retrieval time is not a historical source date."
+}
