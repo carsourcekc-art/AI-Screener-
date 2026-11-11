@@ -119,7 +119,7 @@ def _missing(value):
 
 
 def enrich_retained_finviz(frame, session, destination, *, fetcher=None, current_session=None,
-                           seconds=120, clock=time.monotonic, sleep=time.sleep):
+                           seconds=900, clock=time.monotonic, sleep=time.sleep):
     """Visit all final selected rows, preserve values, and record bounded gaps."""
     from .compact import atomic_json
     from .calendar import latest_completed_session
