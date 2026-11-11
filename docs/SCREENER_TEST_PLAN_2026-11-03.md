@@ -57,3 +57,11 @@ Do not promote a field based on one ticker. Use a pinned sample and same-date in
 ## Current status
 
 Digest integration is complete and excluded from field testing. The After-Hours Volume correction is committed to the working branch, not the default branch; live confirmation is pending. Insider and Institutional Transactions currently have Finviz-comparable values through the existing fallback. The stale six-field match claim has been corrected. Continue with the remaining batch using the independent October 30 CSV, and do not use the digest lab.
+
+## Finviz coverage and next sample, November 10, 2026
+
+Mike wants a sample of about 100 tickers and wants news and digest included in that sample. This overrides the older instruction in this document excluding digest from a future sample. Keep the production digest integration and existing quota guards; no repeated provider comparison is implied.
+
+The existing Finviz quote backup handles seven fields only, and only fills missing values. It has not been expanded into a primary source for all Finviz fields. The working-branch time allowance was raised from 120 seconds to 900 seconds in commit c6f6629ec8a31c5d1cf0219256834f27cf1941fa. The existing one-second spacing and stop on blocks or rate limits remain. Faster request spacing is unverified. The higher allowance permits extra time but cannot guarantee all requests will succeed.
+
+Old comparison notes use only 23 overlapping tickers against the supplied October 30 Finviz export. Treat outliers as review items, not proven screener-wide defects. For a current run, use a current independent Finviz export with matching tickers and cutoff to measure accuracy. The Finviz-formatted file produced by the screener is not an independent reference.
