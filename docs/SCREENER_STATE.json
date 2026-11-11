@@ -569,48 +569,42 @@
     "source_workflow": ".github/workflows/research-screener.yml",
     "completion_workflow": ".github/workflows/complete-research-run.yml",
     "active_run": {
-      "run_id": "41422503234",
+      "run_id": "42951849559",
       "code_branch": "planning/api-improvements-20261029-oul8h6",
       "status": "GPT_DISABLED",
-      "source_commit": "19e92574b4a7a35771f1ee44627c2f40517c9f44",
-      "source_directory": "outputs/research/2026-10-30/41422503234",
-      "csv": "outputs/research/2026-10-30/41422503234/screener.csv",
-      "csv_sha256": "564658570e1c8725368390e190c3937124b5bfba722b3296757236fd8bb76fb2",
+      "source_commit": "c63000397e7d08b82a1f6b90cf357d2440d64dd9",
+      "source_directory": "outputs/research/2026-11-10/42951849559",
+      "csv": "outputs/research/2026-11-10/42951849559/screener.csv",
+      "csv_sha256": "662a1649c3a2845e7a1aec182b7ac4a98d4d7b628c596570d47342a9a3d3f885",
       "rows": 100,
       "source_readback_verified": true,
       "gpt_research_enabled": false,
       "queue": null,
-      "queued_tickers": 70,
-      "queued_fields": 184,
-      "cutoff": "2026-10-30T23:59:59-04:00",
+      "queued_tickers": 56,
+      "queued_fields": 147,
+      "cutoff": "2026-11-11T03:19:00.051878+00:00",
       "complete": true,
       "next_action": "Deliver the saved CSV and report any partial data or failed stages",
       "automatic_chatgpt_execution": false,
-      "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41422503234",
-      "csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/19e92574b4a7a35771f1ee44627c2f40517c9f44/outputs/research/2026-10-30/41422503234/screener.csv",
-      "csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/19e92574b4a7a35771f1ee44627c2f40517c9f44/outputs/research/2026-10-30/41422503234/screener.csv",
-      "primary_csv": "outputs/research/2026-10-30/41422503234/finviz.csv",
-      "primary_csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/19e92574b4a7a35771f1ee44627c2f40517c9f44/outputs/research/2026-10-30/41422503234/finviz.csv",
-      "primary_csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/19e92574b4a7a35771f1ee44627c2f40517c9f44/outputs/research/2026-10-30/41422503234/finviz.csv",
-      "details_csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/19e92574b4a7a35771f1ee44627c2f40517c9f44/outputs/research/2026-10-30/41422503234/screener_details.csv",
-      "run_summary_path": "outputs/research/2026-10-30/41422503234/run_summary.json",
-      "run_summary_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/19e92574b4a7a35771f1ee44627c2f40517c9f44/outputs/research/2026-10-30/41422503234/run_summary.json",
+      "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/42951849559",
+      "csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/c63000397e7d08b82a1f6b90cf357d2440d64dd9/outputs/research/2026-11-10/42951849559/screener.csv",
+      "csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/c63000397e7d08b82a1f6b90cf357d2440d64dd9/outputs/research/2026-11-10/42951849559/screener.csv",
+      "primary_csv": "outputs/research/2026-11-10/42951849559/finviz.csv",
+      "primary_csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/c63000397e7d08b82a1f6b90cf357d2440d64dd9/outputs/research/2026-11-10/42951849559/finviz.csv",
+      "primary_csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/c63000397e7d08b82a1f6b90cf357d2440d64dd9/outputs/research/2026-11-10/42951849559/finviz.csv",
+      "details_csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/c63000397e7d08b82a1f6b90cf357d2440d64dd9/outputs/research/2026-11-10/42951849559/screener_details.csv",
+      "run_summary_path": "outputs/research/2026-11-10/42951849559/run_summary.json",
+      "run_summary_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/c63000397e7d08b82a1f6b90cf357d2440d64dd9/outputs/research/2026-11-10/42951849559/run_summary.json",
       "run_summary": {
         "rows_retained": 100,
-        "collection_runtime_seconds": 2618.862,
-        "known_requests_lower_bound": 1986,
+        "collection_runtime_seconds": 3062.442,
+        "known_requests_lower_bound": 2035,
         "request_total_status": "PARTIAL_TOTAL",
         "key_gaps": [
           {
-            "field": "Daily Digest",
-            "filled": 0,
-            "missing": 100,
-            "rows": 100
-          },
-          {
             "field": "Revenue Surprise",
-            "filled": 76,
-            "missing": 24,
+            "filled": 73,
+            "missing": 27,
             "rows": 100
           },
           {
@@ -627,59 +621,65 @@
           },
           {
             "field": "EPS Surprise",
-            "filled": 88,
-            "missing": 12,
+            "filled": 87,
+            "missing": 13,
             "rows": 100
           },
           {
-            "field": "LT Debt/Equity",
+            "field": "Daily Digest",
             "filled": 89,
             "missing": 11,
             "rows": 100
           },
           {
             "field": "News Title",
-            "filled": 89,
-            "missing": 11,
+            "filled": 90,
+            "missing": 10,
             "rows": 100
           },
           {
             "field": "Total Debt/Equity",
-            "filled": 89,
-            "missing": 11,
+            "filled": 90,
+            "missing": 10,
+            "rows": 100
+          },
+          {
+            "field": "Institutional Transactions",
+            "filled": 92,
+            "missing": 8,
             "rows": 100
           }
         ],
         "slowest_stages": [
           {
             "stage": "verified_news",
-            "seconds": 1254.46,
-            "status": "COMPLETED"
-          },
-          {
-            "stage": "fundamentals",
-            "seconds": 396.313,
+            "seconds": 1478.301,
             "status": "COMPLETED"
           },
           {
             "stage": "financial_fields",
-            "seconds": 362.517,
+            "seconds": 421.856,
+            "status": "COMPLETED"
+          },
+          {
+            "stage": "fundamentals",
+            "seconds": 396.309,
+            "status": "COMPLETED"
+          },
+          {
+            "stage": "extras",
+            "seconds": 215.029,
             "status": "COMPLETED"
           },
           {
             "stage": "five_year_ranges",
-            "seconds": 195.192,
-            "status": "COMPLETED"
-          },
-          {
-            "stage": "insiders",
-            "seconds": 107.13,
+            "seconds": 198.28,
             "status": "COMPLETED"
           }
         ]
       },
       "source_quality": {
-        "run_id": "41422503234",
+        "run_id": "42951849559",
         "rows": 100,
         "selected_rows": 100,
         "quote_field_counts": {
@@ -759,48 +759,42 @@
     "parallel_system_repair": "docs/diagnostics/PARALLEL_SYSTEM_REPAIR_2026-10-20.json"
   },
   "active_run": {
-    "run_id": "41422503234",
+    "run_id": "42951849559",
     "code_branch": "planning/api-improvements-20261029-oul8h6",
     "status": "GPT_DISABLED",
-    "source_commit": "19e92574b4a7a35771f1ee44627c2f40517c9f44",
-    "source_directory": "outputs/research/2026-10-30/41422503234",
-    "csv": "outputs/research/2026-10-30/41422503234/screener.csv",
-    "csv_sha256": "564658570e1c8725368390e190c3937124b5bfba722b3296757236fd8bb76fb2",
+    "source_commit": "c63000397e7d08b82a1f6b90cf357d2440d64dd9",
+    "source_directory": "outputs/research/2026-11-10/42951849559",
+    "csv": "outputs/research/2026-11-10/42951849559/screener.csv",
+    "csv_sha256": "662a1649c3a2845e7a1aec182b7ac4a98d4d7b628c596570d47342a9a3d3f885",
     "rows": 100,
     "source_readback_verified": true,
     "gpt_research_enabled": false,
     "queue": null,
-    "queued_tickers": 70,
-    "queued_fields": 184,
-    "cutoff": "2026-10-30T23:59:59-04:00",
+    "queued_tickers": 56,
+    "queued_fields": 147,
+    "cutoff": "2026-11-11T03:19:00.051878+00:00",
     "complete": true,
     "next_action": "Deliver the saved CSV and report any partial data or failed stages",
     "automatic_chatgpt_execution": false,
-    "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/41422503234",
-    "csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/19e92574b4a7a35771f1ee44627c2f40517c9f44/outputs/research/2026-10-30/41422503234/screener.csv",
-    "csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/19e92574b4a7a35771f1ee44627c2f40517c9f44/outputs/research/2026-10-30/41422503234/screener.csv",
-    "primary_csv": "outputs/research/2026-10-30/41422503234/finviz.csv",
-    "primary_csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/19e92574b4a7a35771f1ee44627c2f40517c9f44/outputs/research/2026-10-30/41422503234/finviz.csv",
-    "primary_csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/19e92574b4a7a35771f1ee44627c2f40517c9f44/outputs/research/2026-10-30/41422503234/finviz.csv",
-    "details_csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/19e92574b4a7a35771f1ee44627c2f40517c9f44/outputs/research/2026-10-30/41422503234/screener_details.csv",
-    "run_summary_path": "outputs/research/2026-10-30/41422503234/run_summary.json",
-    "run_summary_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/19e92574b4a7a35771f1ee44627c2f40517c9f44/outputs/research/2026-10-30/41422503234/run_summary.json",
+    "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/42951849559",
+    "csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/c63000397e7d08b82a1f6b90cf357d2440d64dd9/outputs/research/2026-11-10/42951849559/screener.csv",
+    "csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/c63000397e7d08b82a1f6b90cf357d2440d64dd9/outputs/research/2026-11-10/42951849559/screener.csv",
+    "primary_csv": "outputs/research/2026-11-10/42951849559/finviz.csv",
+    "primary_csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/c63000397e7d08b82a1f6b90cf357d2440d64dd9/outputs/research/2026-11-10/42951849559/finviz.csv",
+    "primary_csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/c63000397e7d08b82a1f6b90cf357d2440d64dd9/outputs/research/2026-11-10/42951849559/finviz.csv",
+    "details_csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/c63000397e7d08b82a1f6b90cf357d2440d64dd9/outputs/research/2026-11-10/42951849559/screener_details.csv",
+    "run_summary_path": "outputs/research/2026-11-10/42951849559/run_summary.json",
+    "run_summary_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/c63000397e7d08b82a1f6b90cf357d2440d64dd9/outputs/research/2026-11-10/42951849559/run_summary.json",
     "run_summary": {
       "rows_retained": 100,
-      "collection_runtime_seconds": 2618.862,
-      "known_requests_lower_bound": 1986,
+      "collection_runtime_seconds": 3062.442,
+      "known_requests_lower_bound": 2035,
       "request_total_status": "PARTIAL_TOTAL",
       "key_gaps": [
         {
-          "field": "Daily Digest",
-          "filled": 0,
-          "missing": 100,
-          "rows": 100
-        },
-        {
           "field": "Revenue Surprise",
-          "filled": 76,
-          "missing": 24,
+          "filled": 73,
+          "missing": 27,
           "rows": 100
         },
         {
@@ -817,59 +811,65 @@
         },
         {
           "field": "EPS Surprise",
-          "filled": 88,
-          "missing": 12,
+          "filled": 87,
+          "missing": 13,
           "rows": 100
         },
         {
-          "field": "LT Debt/Equity",
+          "field": "Daily Digest",
           "filled": 89,
           "missing": 11,
           "rows": 100
         },
         {
           "field": "News Title",
-          "filled": 89,
-          "missing": 11,
+          "filled": 90,
+          "missing": 10,
           "rows": 100
         },
         {
           "field": "Total Debt/Equity",
-          "filled": 89,
-          "missing": 11,
+          "filled": 90,
+          "missing": 10,
+          "rows": 100
+        },
+        {
+          "field": "Institutional Transactions",
+          "filled": 92,
+          "missing": 8,
           "rows": 100
         }
       ],
       "slowest_stages": [
         {
           "stage": "verified_news",
-          "seconds": 1254.46,
-          "status": "COMPLETED"
-        },
-        {
-          "stage": "fundamentals",
-          "seconds": 396.313,
+          "seconds": 1478.301,
           "status": "COMPLETED"
         },
         {
           "stage": "financial_fields",
-          "seconds": 362.517,
+          "seconds": 421.856,
+          "status": "COMPLETED"
+        },
+        {
+          "stage": "fundamentals",
+          "seconds": 396.309,
+          "status": "COMPLETED"
+        },
+        {
+          "stage": "extras",
+          "seconds": 215.029,
           "status": "COMPLETED"
         },
         {
           "stage": "five_year_ranges",
-          "seconds": 195.192,
-          "status": "COMPLETED"
-        },
-        {
-          "stage": "insiders",
-          "seconds": 107.13,
+          "seconds": 198.28,
           "status": "COMPLETED"
         }
       ]
     },
     "source_quality": {
-      "run_id": "41422503234",
+      "run_id": "42951849559",
       "rows": 100,
       "selected_rows": 100,
       "quote_field_counts": {
