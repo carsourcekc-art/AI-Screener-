@@ -440,3 +440,46 @@ User authorized a 100 ticker isolated digest comparison using the saved October 
 ## Production digest dispatcher, November 8, 2026
 
 The dispatcher is integrated on the working screener branch, with Gemini, Groq and free OpenRouter sharing work in parallel; missing results move to other providers, then Summarize.Free, GitHub article extraction, Sumy and saved previews or headlines. Returned text is retained with warnings. Model summaries use saved headlines and source previews, not full article text; local extractors attempt article retrieval. Evidence matched digest cache reuses results between weekly buckets and reruns. Daily quotas are kept in a branch backed ledger independent of the optional source cache, with a run marker that stops further calls after an interrupted ledger save until recovery. Default local maximums: Groq 100 requests and 200000 tokens in 24 hours, OpenRouter 50 requests in 24 hours, Summarize.Free 100 requests in 24 hours, Gemini up to 64 requests per local day subject to its source run budget and account quota; actual remaining account allowances and external usage remain unknown. Mistral removed from future comparisons; NVIDIA comparison only. Offline mock checks include 500 tickers across four periods, failure isolation, cache reuse, concurrent handoffs and quota recovery. Real provider calls, accuracy, 500 ticker runtime and credit availability remain unverified. Digest is marked Completed in screener as of November 8, commit8badc8e. Keep live production results and quality review open until checked. Frozen prompts and historical outputs remain untouched.
+
+
+## Finviz only coverage test, November 11, 2026
+
+User approved one isolated test of 100 symbols from the supplied October 30 Finviz export. Run https://github.com/carsourcekc-art/AI-Screener-/actions/runs/43005019659 completed successfully. Finviz quote pages returned for 100/100 tickers in 136.1 seconds, with no request failures. The 30 data fields filled 2,286 of 3,000 cells; four nonoverlapping weekly news windows filled 108 of 400 cells. Four digest fields were excluded at user direction. These are availability counts, not accuracy or independent validation. The script checked the quote page and its mapped labels: a field missing there may exist elsewhere on Finviz or need a different parser. Trades returned an empty value on all 100 pages; this does not establish whether the site provides the field in a different way or at another time. Full saved results and headlines are in the run artifact, expiring December 11, 2026. No production field was changed or marked complete.
+
+```csv
+Field,Filled,Finviz Blank,Not Found on Page,No Headline in Window,News Table Missing,Request Failed
+After-Hours Volume,0,0,100,0,0,0
+Insider Transactions,100,0,0,0,0,0
+Institutional Transactions,100,0,0,0,0,0
+Institutional Ownership,100,0,0,0,0,0
+Trades,0,100,0,0,0,0
+EPS Next Q,99,1,0,0,0,0
+Analyst Recom,99,1,0,0,0,0
+EPS Growth Quarter Over Quarter,99,1,0,0,0,0
+Revenue Surprise,0,0,100,0,0,0
+EPS Growth This Year,98,2,0,0,0,0
+EPS Surprise,0,0,100,0,0,0
+LT Debt/Equity,94,6,0,0,0,0
+Total Debt/Equity,94,6,0,0,0,0
+Sales Growth Quarter Over Quarter,97,3,0,0,0,0
+EV/EBITDA,66,34,0,0,0,0
+Current Ratio,100,0,0,0,0,0
+Quick Ratio,76,24,0,0,0,0
+Gross Margin,71,29,0,0,0,0
+Operating Margin,97,3,0,0,0,0
+Profit Margin,97,3,0,0,0,0
+Short Ratio,100,0,0,0,0,0
+Insider Ownership,100,0,0,0,0,0
+Float %,0,0,100,0,0,0
+Short Float,100,0,0,0,0,0
+Performance (4 Hours),0,0,100,0,0,0
+200-Day Simple Moving Average,100,0,0,0,0,0
+52-Week High,100,0,0,0,0,0
+Performance (Half Year),100,0,0,0,0,0
+Performance (YTD),100,0,0,0,0,0
+Performance (Year),99,1,0,0,0,0
+News 1w,26,0,0,74,0,0
+News 2w,32,0,0,68,0,0
+News 3w,24,0,0,76,0,0
+News 4w,26,0,0,74,0,0
+```
