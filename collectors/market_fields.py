@@ -1,4 +1,4 @@
-"""Candidate SIP after-hours calculations. Promotion requires benchmark pass."""
+"""Alpaca SIP after-hours calculations."""
 from datetime import datetime
 _PRICE_EXCLUDE={'P','W','U','M','Q','9','C','H','N','R','V','Z','4','7','G'}
 _VOLUME_EXCLUDE={'M','Q','9'}
@@ -22,7 +22,7 @@ def summarize_sip_after_hours(trades, session_close, session_end, regular_close,
         if 'T' in conditions and not conditions&_PRICE_EXCLUDE and t['p']>0:
             price_trade=(stamp,t)
     close=price_trade[1]['p'] if price_trade else None
-    return {'close':close,'change_pct':100*(close/regular_close-1) if close is not None and regular_close and regular_close>0 else None,'volume':sum(t['s'] for stamp,t in records if not set(t.get('c',[]))&_VOLUME_EXCLUDE),'extended_volume':extended_volume,'closing_auction_volume':closing_volume,'price_asof':price_trade[0].isoformat() if price_trade else None,'status':'OK' if price_trade else 'NO_ELIGIBLE_EXTENDED_PRICE','definition':'post-close-SIP-volume-including-auction; last-T-price-including-odd-lots','source':'Alpaca historical SIP trades'}
+    return {'close':close,'change_pct':100*(close/regular_close-1) if close is not None and regular_close and regular_close>0 else None,'volume':extended_volume,'extended_volume':extended_volume,'closing_auction_volume':closing_volume,'price_asof':price_trade[0].isoformat() if price_trade else None,'status':'OK' if price_trade else 'NO_ELIGIBLE_EXTENDED_PRICE','definition':'post-close-SIP-extended-T/U-volume-excluding-auction; odd-lot extended trades included; last-T-price-including-odd-lots','source':'Alpaca historical SIP trades'}
 
 def apply_sip_after_hours(frame, client, *, max_seconds=35, max_requests=12):
     """Bounded existing-client requests. Incomplete symbol batches never applied."""
@@ -65,7 +65,7 @@ def apply_sip_after_hours(frame, client, *, max_seconds=35, max_requests=12):
         if not complete:
             for t in batch:failed[t]={'source':'Alpaca historical SIP trades','status':'INCOMPLETE_PAGINATION','request_pages':pages}
             continue
-        for t in batch:by_symbol[t]=(records.get(t,[]),{'source':'Alpaca historical SIP trades','source_asof':end.isoformat(),'request_pages':pages,'session_close':close.isoformat(),'session_end':session_end.isoformat(),'includes_odd_lot_trades':True,'includes_closing_auction_volume':True,'complete_pagination':True,'session_complete':end>=session_end})
+        for t in batch:by_symbol[t]=(records.get(t,[]),{'source':'Alpaca historical SIP trades','source_asof':end.isoformat(),'request_pages':pages,'session_close':close.isoformat(),'session_end':session_end.isoformat(),'includes_odd_lot_trades':True,'source_response_contains_closing_auction_trades':True,'display_volume_excludes_closing_auction':True,'complete_pagination':True,'session_complete':end>=session_end})
     for index,row in frame.iterrows():
         t=str(row.get('Ticker') or row.get('Yahoo Ticker') or '').upper().replace('-','.')
         if t not in by_symbol:
@@ -79,7 +79,7 @@ def apply_sip_after_hours(frame, client, *, max_seconds=35, max_requests=12):
         for field,keyname,unit in [('After-Hours Volume','volume','shares'),('After-Hours Close','close','USD'),('After-Hours Change','change_pct','percentage_points')]:
             candidate=summary[keyname]
             if field!='After-Hours Volume' and candidate is None:continue
-            definition='sip_postclose_volume_including_auction_v1' if field=='After-Hours Volume' else 'sip_last_extended_T_price_including_odd_lots_v1' if field=='After-Hours Close' else 'sip_last_extended_T_price_vs_regular_close_v1'
+            definition='sip_postclose_extended_TU_volume_excluding_auction_v2' if field=='After-Hours Volume' else 'sip_last_extended_T_price_including_odd_lots_v1' if field=='After-Hours Close' else 'sip_last_extended_T_price_vs_regular_close_v1'
             client.replace(frame,index,t,field,candidate,{**meta,'unit':unit,'last_price_timestamp':summary['price_asof'],'regular_close':regular_close,'volume_components':{'closing_auction':summary['closing_auction_volume'],'extended':summary['extended_volume']}},definition,period_end=str(client.target))
-        frame.loc[index,'After-Hours Source']='Alpaca historical SIP trades (odd lots included; volume includes closing auction)'
+        frame.loc[index,'After-Hours Source']='Alpaca historical SIP extended hours T/U trades (odd lots included; closing auction excluded)'
     return frame
