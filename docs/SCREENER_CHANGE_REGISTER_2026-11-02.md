@@ -5,6 +5,8 @@ Working branch: planning/api-improvements-20261029-oul8h6
 
 ## Finviz primary fields and weekly articles, November 12, 2026
 
+Production implementation commit: [42e1bfe](https://github.com/carsourcekc-art/AI-Screener-/commit/42e1bfe820a91eb81b691366bd12fd4bb956e7c8).
+
 The full screener prefers Finviz public quote page values for the 24 fields that matched the supplied November 11 Finviz CSV in the 100 ticker comparison. `scripts/run_research.py` calls `enrich_retained_finviz`, and keeps prior source values when Finviz is missing. The checklist records each field as completed in the screener. Six uncaptured fields remain open: After-Hours Volume, Trades, Revenue Surprise, EPS Surprise, Float %, and Performance (4 Hours).
 
 Finviz is a backup for news titles and links. Four articles per ticker are retained in each weekly bucket and displayed with links, dates and age in the main CSV. Existing digest code accepts up to four articles per bucket and keeps its provider limits and caching. Offline checks only; a live 500 ticker run and actual provider coverage remain unverified. No run was started as part of this update.

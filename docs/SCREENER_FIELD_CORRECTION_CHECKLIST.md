@@ -9,6 +9,8 @@ Filled and blank counts are from [November 10 run 42951849559](https://github.co
 
 ## Finviz production update, November 12, 2026
 
+Production implementation commit: [42e1bfe](https://github.com/carsourcekc-art/AI-Screener-/commit/42e1bfe820a91eb81b691366bd12fd4bb956e7c8).
+
 The 24 fields marked Completed below use the Finviz public quote page as the preferred source in the full screener. The caller is `scripts/run_research.py` through `enrich_retained_finviz`; missing values retain other sources. The 100 ticker Finviz-only comparison found exact displayed matches where both the quote page and the supplied Finviz CSV had values. This establishes output parity, not independent calculation accuracy. Offline checks cover mapping, source priority, fallback and weekly article retention; live 500 ticker coverage is not yet verified.
 
 The six fields left open from this comparison are After-Hours Volume, Trades, Revenue Surprise, EPS Surprise, Float %, and Performance (4 Hours): the Finviz-only test did not capture them. News and digest quality remain separate open reviews. Finviz quote pages are a news title and URL backup; up to four articles are retained for each of four weekly periods. Existing weekly digest processing uses the retained articles and existing cache and provider budgets.
