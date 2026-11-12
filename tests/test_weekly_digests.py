@@ -68,7 +68,7 @@ def test_all_buckets_share_one_batch_with_exact_provenance(monkeypatch):
     assert result["Daily Digest"].equals(result["Digest 1w"])
     primary = finviz_frame(result)
     assert list(primary.columns[-16:]) == list(WEEKLY_DISPLAY_COLUMNS)
-    assert len(primary.columns) == 85
+    assert len(primary.columns) == 137
     assert not {"News Time", "News Title", "Daily Digest"} & set(primary)
     pd.testing.assert_frame_equal(details_frame(source), source)
     legacy = export_frame(result, {"columns": ["Ticker", "News Title", "Daily Digest"], "percent_columns": []})

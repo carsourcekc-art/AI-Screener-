@@ -1,7 +1,8 @@
 """Bounded current Finviz snapshots for compatible missing fields."""
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo
 import json
 import math
 from pathlib import Path
@@ -15,14 +16,23 @@ import pandas as pd
 _SYMBOL = re.compile(r"^[A-Z0-9][A-Z0-9.-]{0,11}$")
 _MULTIPLIER = {"K": 1_000, "M": 1_000_000, "B": 1_000_000_000, "T": 1_000_000_000_000}
 TRANSACTION_STATUS = "FINVIZ_REPORTED_OWNERSHIP_CHANGE_PERIOD_UNKNOWN"
-SOURCE = "Finviz (finvizfinance scraper)"
+SOURCE = "Finviz (public quote page)"
 DEFINITION_URL = "https://finviz.com/help/screener"
 TRANSACTION_FIELDS = {
     "Insider Transactions": ("Insider Trans", "Percent change in total insider ownership"),
     "Institutional Transactions": ("Inst Trans", "Percent change in total institutional ownership"),
 }
-FIELDS = ("Shares Float", "Insider Ownership", "Institutional Ownership", "Short Float", "Short Ratio",
-          *TRANSACTION_FIELDS)
+PRIMARY_FIELDS = {
+    "Inst Own": "Institutional Ownership", "EPS next Q": "EPS Next Q", "Recom": "Analyst Recom",
+    "EPS Q/Q": "EPS Growth Quarter Over Quarter", "EPS this Y": "EPS Growth This Year",
+    "LT Debt/Eq": "LT Debt/Equity", "Debt/Eq": "Total Debt/Equity", "Sales Q/Q": "Sales Growth Quarter Over Quarter",
+    "EV/EBITDA": "EV/EBITDA", "Current Ratio": "Current Ratio", "Quick Ratio": "Quick Ratio",
+    "Gross Margin": "Gross Margin", "Oper. Margin": "Operating Margin", "Profit Margin": "Profit Margin",
+    "Short Ratio": "Short Ratio", "Insider Own": "Insider Ownership", "Short Float": "Short Float",
+    "SMA200": "200-Day Simple Moving Average", "52W High": "52-Week High",
+    "Perf Half Y": "Performance (Half Year)", "Perf YTD": "Performance (YTD)", "Perf Year": "Performance (Year)",
+}
+FIELDS = ("Shares Float", *PRIMARY_FIELDS.values(), *TRANSACTION_FIELDS)
 
 
 def parse_number(value, *, shares=False):
@@ -41,17 +51,19 @@ def parse_number(value, *, shares=False):
         result = float(text) * scale
     except (TypeError, ValueError):
         return None
-    return result if math.isfinite(result) and result >= 0 else None
+    return result if math.isfinite(result) and (not shares or result >= 0) else None
 
 
 def map_fundamentals(payload):
     if not isinstance(payload, dict):
         return {}
     result = {}
-    for source, target in (("Float", "Shares Float"), ("Insider Own", "Insider Ownership"),
-                           ("Inst Own", "Institutional Ownership"), ("Short Float", "Short Float"),
-                           ("Short Ratio", "Short Ratio")):
-        value = parse_number(payload.get(source), shares=target == "Shares Float")
+    for source, target in (("Float", "Shares Float"), *PRIMARY_FIELDS.items()):
+        raw = payload.get(source)
+        if source == "52W High" and isinstance(raw, str):
+            percentages = re.findall(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)\s*%", raw)
+            raw = percentages[-1] if percentages else None
+        value = parse_number(raw, shares=target == "Shares Float")
         if (value is not None and (target != "Shares Float" or value > 0)
                 and (target != "Insider Ownership" or value <= 100)):
             result[target] = value
@@ -71,14 +83,25 @@ def map_fundamentals(payload):
 def _inline(symbol, quote_factory=None):
     try:
         if quote_factory is None:
-            import finvizfinance.util
-            finvizfinance.util.MAX_RETRIES = 0
-            from finvizfinance.quote import finvizfinance as quote_factory
-        payload = quote_factory(symbol).ticker_fundament(raw=True, output_format="dict")
+            import requests
+            from .finviz_page import QuoteParser
+            response = requests.get("https://finviz.com/quote.ashx", params={"t": symbol, "p": "d"},
+                                    headers={"User-Agent": "Mozilla/5.0 (compatible; personal market research)",
+                                             "Accept": "text/html"}, timeout=15)
+            response.raise_for_status()
+            parser = QuoteParser()
+            parser.feed(response.text)
+            payload = parser.snapshot()
+            news_rows = parser.news_rows
+        else:
+            payload = quote_factory(symbol).ticker_fundament(raw=True, output_format="dict")
+            news_rows = []
         if isinstance(payload, dict) and payload.get("Ticker"):
             if str(payload["Ticker"]).strip().upper() != symbol:
                 return {}, "TICKER_MISMATCH"
         values = map_fundamentals(payload)
+        if news_rows:
+            values["__news__"] = _news_records(news_rows)
         return values, "OK" if values else "EMPTY_RESPONSE"
     except Exception as exc:
         if type(exc).__name__ == "FinvizBlockedError":
@@ -93,7 +116,39 @@ def _inline(symbol, quote_factory=None):
         return {}, "HTTP_" + str(status) if status else "SOURCE_FAILED_" + type(exc).__name__
 
 
-def fetch_finviz_fields(ticker, *, quote_factory=None, timeout_seconds=8):
+def _news_records(rows, now=None):
+    now = now or datetime.now(ZoneInfo("America/New_York"))
+    day = None
+    output = []
+    for row in rows:
+        if not row.get("cells") or not row.get("links"):
+            continue
+        parts = row["cells"][0].strip().split()
+        if not parts:
+            continue
+        first = parts[0]
+        try:
+            if first.lower() == "today":
+                day = now.date()
+            elif first.lower() == "yesterday":
+                day = now.date() - timedelta(days=1)
+            elif re.fullmatch(r"[A-Za-z]{3}-\d{1,2}-\d{2,4}", first):
+                day = datetime.strptime(first, "%b-%d-%Y" if len(first.split("-")[-1]) == 4 else "%b-%d-%y").date()
+            if day is None:
+                continue
+            clock = datetime.strptime(parts[-1], "%I:%M%p").time()
+            stamp = datetime.combine(day, clock, ZoneInfo("America/New_York"))
+        except ValueError:
+            continue
+        for link in row["links"]:
+            if link.get("title") and link.get("url", "").startswith(("https://", "http://")):
+                output.append({"title": link["title"], "url": link["url"], "published_at": stamp.isoformat(),
+                               "source": SOURCE, "provenance": "source_supplied_not_publisher_checked"})
+                break
+    return output
+
+
+def fetch_finviz_fields(ticker, *, quote_factory=None, timeout_seconds=20):
     symbol = str(ticker or "").strip().upper()
     if not _SYMBOL.fullmatch(symbol):
         return {}, "INVALID_TICKER"
@@ -119,8 +174,8 @@ def _missing(value):
 
 
 def enrich_retained_finviz(frame, session, destination, *, fetcher=None, current_session=None,
-                           seconds=900, clock=time.monotonic, sleep=time.sleep):
-    """Visit all final selected rows, preserve values, and record bounded gaps."""
+                           seconds=1200, clock=time.monotonic, sleep=time.sleep, cutoff=None):
+    """Prefer tested Finviz fields; keep other sources when Finviz is blank."""
     from .compact import atomic_json
     from .calendar import latest_completed_session
     output = Path(destination)
@@ -134,9 +189,8 @@ def enrich_retained_finviz(frame, session, destination, *, fetcher=None, current
     current_session = str(current_session or latest_completed_session().strftime("%Y-%m-%d"))
     eligible = []
     for index, row in result.iterrows():
-        wanted = [field for field in FIELDS if _missing(row.get(field))]
-        if wanted:
-            eligible.append((index, str(row.get("Ticker") or ""), wanted))
+        wanted = [field for field in FIELDS if field != "Shares Float" or _missing(row.get(field))]
+        eligible.append((index, str(row.get("Ticker") or ""), wanted))
     report["eligible_rows"] = len(eligible)
     def save():
         report["duration_seconds"] = round(clock() - started, 3)
@@ -166,7 +220,7 @@ def enrich_retained_finviz(frame, session, destination, *, fetcher=None, current
         if wait:
             sleep(wait)
         last = clock()
-        remaining = max(.05, min(8, deadline - clock()))
+        remaining = max(.05, min(20, deadline - clock()))
         values, status = fetcher(ticker, timeout_seconds=remaining)
         report["attempted"] += 1
         observed = datetime.now(timezone.utc).isoformat()
@@ -178,7 +232,7 @@ def enrich_retained_finviz(frame, session, destination, *, fetcher=None, current
                 report["unavailable"].append({"ticker": ticker, "field": field,
                     "reason": "FIELD_NOT_RETURNED_OR_INVALID" if status == "OK" else status})
                 continue
-            if not _missing(result.at[index, field]):
+            if field == "Shares Float" and not _missing(result.at[index, field]):
                 continue
             result.at[index, field] = value
             metadata = {"Source": SOURCE, "Status": "CURRENT_SNAPSHOT_SOURCE_DATE_UNKNOWN",
@@ -203,6 +257,43 @@ def enrich_retained_finviz(frame, session, destination, *, fetcher=None, current
                 result.at[index, "Float Source"] = metadata["Source"]
                 result.at[index, "Float Date"] = ""
             report["filled"].append({"ticker": ticker, "field": field, "value": value})
+        if values.get("__news__"):
+            from .news_history import NEWS_BUCKETS, news_slot, eligible_stories
+            end = cutoff or datetime.now(timezone.utc)
+            candidates = eligible_stories(values["__news__"], end, require_verified=False)
+            used_urls = set()
+            for bucket in NEWS_BUCKETS:
+                for number in range(1, 5):
+                    slot = news_slot(bucket, number)
+                    old = result.at[index, slot["url"]] if slot["url"] in result else None
+                    if not _missing(old):
+                        used_urls.add(str(old))
+                for number in range(1, 5):
+                    slot = news_slot(bucket, number)
+                    old = result.at[index, slot["title"]] if slot["title"] in result else None
+                    if not _missing(old):
+                        existing_url = result.at[index, slot["url"]] if slot["url"] in result else None
+                        match = next((item for item in candidates if str(item["title"]).strip().casefold() == str(old).strip().casefold()), None)
+                        if _missing(existing_url) and match is not None:
+                            if slot["url"] not in result:
+                                result[slot["url"]] = None
+                            result.at[index, slot["url"]] = match["url"]
+                            used_urls.add(match["url"])
+                        continue
+                    story = next((item for item in candidates if bucket["min_age"] <= item["age"] <= bucket["max_age"] and item["url"] not in used_urls), None)
+                    if story is None:
+                        break
+                    used_urls.add(story["url"])
+                    for key, value in {"title": story["title"], "url": story["url"], "published": story["published_at"],
+                                       "date": story["date"].strftime("%m/%d/%y"), "days": f'{story["age"]}d',
+                                       "source": SOURCE, "provenance": "source_supplied_not_publisher_checked",
+                                       "status": "DATED_SOURCE_HEADLINE"}.items():
+                        column = slot[key]
+                        if column not in result:
+                            result[column] = None
+                        if result[column].dtype.kind not in {"O", "U", "S"}:
+                            result[column] = result[column].astype(object)
+                        result.at[index, column] = value
         if status != "OK":
             report["errors"].append({"ticker": ticker, "status": status})
             if status in {"HTTP_401", "HTTP_403", "HTTP_429", "SOURCE_BLOCKED", "SOURCE_FAILED_ModuleNotFoundError"}:

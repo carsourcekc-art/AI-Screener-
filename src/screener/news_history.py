@@ -22,12 +22,18 @@ NEWS_BUCKETS = tuple(
         (1, "News Title", "News", 0, 7), (2, "News 2w", "News 2w", 8, 14),
         (3, "News 3w", "News 3w", 15, 21), (4, "News 4w", "News 4w", 22, 28))
 )
+def news_slot(bucket, number):
+    """Column names for one of four articles in a calendar bucket."""
+    suffix = "" if number == 1 else f" {number}"
+    return {key: bucket[key] + suffix for key in
+            ("title", "date", "days", "url", "published", "summary", "source", "provenance", "status")}
+
 NEWS_USER_COLUMNS = tuple(column for bucket in NEWS_BUCKETS
-                          for column in (bucket["title"], bucket["date"], bucket["days"]))
+                          for number in range(1, 5) for slot in [news_slot(bucket, number)]
+                          for column in (slot["title"], slot["date"], slot["days"], slot["url"]))
 NEWS_HISTORY_COLUMNS = tuple(dict.fromkeys(column for bucket in NEWS_BUCKETS
-                                         for column in (bucket["title"], bucket["date"], bucket["days"],
-                                                        bucket["url"], bucket["published"], bucket["summary"],
-                                                        bucket["source"], bucket["provenance"], bucket["status"])))
+                                         for number in range(1, 5) for slot in [news_slot(bucket, number)]
+                                         for column in slot.values()))
 
 
 # Display names are explicit; internal first-week fields remain legacy aliases.
@@ -156,14 +162,17 @@ def bucket_fields(stories, cutoff, empty_status="NEWS_SOURCE_UNVERIFIED", *, req
     distinct = eligible_stories(stories, cutoff, require_verified=require_verified)
     output = {column: None for column in NEWS_HISTORY_COLUMNS}
     for bucket in NEWS_BUCKETS:
-        story = next((row for row in distinct if bucket["min_age"] <= row["age"] <= bucket["max_age"]), None)
-        output[bucket["status"]] = (("VERIFIED_OBSERVED_HEADLINE" if story["publication_verified"]
+      matching = [row for row in distinct if bucket["min_age"] <= row["age"] <= bucket["max_age"]][:4]
+      for number in range(1, 5):
+        slot = news_slot(bucket, number)
+        story = matching[number - 1] if len(matching) >= number else None
+        output[slot["status"]] = (("VERIFIED_OBSERVED_HEADLINE" if story["publication_verified"]
                                      else "DATED_SOURCE_HEADLINE") if story else empty_status)
         if story:
-            output.update({bucket["title"]: story["title"], bucket["date"]: story["date"].strftime("%m/%d/%y"),
-                           bucket["days"]: f'{story["age"]}d', bucket["url"]: story["url"],
-                           bucket["published"]: story["published_at"], bucket["summary"]: story["summary"],
-                           bucket["source"]: story["source"], bucket["provenance"]: story["provenance"]})
+            output.update({slot["title"]: story["title"], slot["date"]: story["date"].strftime("%m/%d/%y"),
+                           slot["days"]: f'{story["age"]}d', slot["url"]: story["url"],
+                           slot["published"]: story["published_at"], slot["summary"]: story["summary"],
+                           slot["source"]: story["source"], slot["provenance"]: story["provenance"]})
     return output
 
 
@@ -213,10 +222,8 @@ def rebucket_news_frame(frame, cutoff):
     Dates without source precision stay empty rather than inherit a run clock.
     """
     out = ensure_news_columns(frame)
-    slots = [(bucket["title"], bucket["url"], bucket["published"], bucket["summary"], bucket["source"], bucket["provenance"]) for bucket in NEWS_BUCKETS]
-    slots += [("News Title" + suffix, "News URL" + suffix, "News Published At" + suffix,
-               "News Summary" + suffix, "News Source" + suffix, "News Provenance" + suffix)
-              for suffix in (" 2", " 3")]
+    slots = [(slot["title"], slot["url"], slot["published"], slot["summary"], slot["source"], slot["provenance"])
+             for bucket in NEWS_BUCKETS for number in range(1, 5) for slot in [news_slot(bucket, number)]]
     for index, row in out.iterrows():
         stories = [{"title": row.get(title), "url": row.get(url), "published_at": row.get(stamp),
                     "summary": row.get(summary), "source": row.get(source), "provenance": row.get(provenance),
@@ -226,10 +233,13 @@ def rebucket_news_frame(frame, cutoff):
         from .issuer_matching import direct_issuer_title
         ticker, company = str(row.get("Ticker") or row.get("Yahoo Ticker") or ""), row.get("Company")
         if isinstance(company, str) and company.strip() and company.lower() != "nan":
+            def associated(story):
+                return (story.get("source") == "Finviz (public quote page)" or
+                        direct_issuer_title(story["title"], ticker, company))
             rejected = [story for story in stories if isinstance(story.get("title"), str)
-                        and story["title"].strip() and not direct_issuer_title(story["title"], ticker, company)]
+                        and story["title"].strip() and not associated(story)]
             stories = [story for story in stories if isinstance(story.get("title"), str)
-                       and direct_issuer_title(story["title"], ticker, company)]
+                       and associated(story)]
             if rejected:
                 if "News Rejected Associations" not in out:
                     out["News Rejected Associations"] = None
@@ -240,7 +250,7 @@ def rebucket_news_frame(frame, cutoff):
                 for week, bucket in enumerate(NEWS_BUCKETS, 1):
                     titles = [row.get(bucket["title"])]
                     if week == 1:
-                        titles.extend(row.get("News Title" + suffix) for suffix in (" 2", " 3"))
+                        titles.extend(row.get("News Title" + suffix) for suffix in (" 2", " 3", " 4"))
                     if not any(isinstance(title, str) and title in rejected_titles for title in titles):
                         continue
                     prefix = f"Digest {week}w"
@@ -268,7 +278,7 @@ def rebucket_news_frame(frame, cutoff):
                         "EXISTING_SOURCE", "EXISTING_SOURCE_PARTIAL", "VERIFIED_OBSERVED_HEADLINE", "DATED_SOURCE_HEADLINE"}:
                     fields[bucket["status"]] = old_status
         current = [story for story in eligible_stories(stories, cutoff, require_verified=False) if story["age"] <= 7]
-        for slot, suffix in enumerate(("", " 2", " 3")):
+        for slot, suffix in enumerate(("", " 2", " 3", " 4")):
             story = current[slot] if len(current) > slot else None
             fields["News Title" + suffix] = story["title"] if story else None
             fields["News URL" + suffix] = story["url"] if story else None
@@ -282,11 +292,8 @@ def rebucket_news_frame(frame, cutoff):
         for week, bucket in enumerate(NEWS_BUCKETS, 1):
             def text(value):
                 return value.strip() if isinstance(value, str) else ""
-            inputs = [bucket[key] for key in ("title", "url", "published", "summary", "source", "provenance")]
-            if week == 1:
-                inputs.extend(base + suffix for suffix in (" 2", " 3")
-                              for base in ("News Title", "News URL", "News Published At",
-                                           "News Summary", "News Source", "News Provenance"))
+            inputs = [news_slot(bucket, number)[key] for number in range(1, 5)
+                      for key in ("title", "url", "published", "summary", "source", "provenance")]
             if any(text(row.get(column)) != text(fields.get(column)) for column in inputs):
                 prefix = f"Digest {week}w"
                 for column in WEEKLY_DIGEST_COLUMNS:

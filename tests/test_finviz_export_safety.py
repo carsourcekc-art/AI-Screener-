@@ -57,7 +57,7 @@ def test_primary_five_year_distances_preserve_raw_price_levels():
          "From All-Time High %": -50, "All-Time High/Low Period": "lifetime"},
     ])
     primary = finviz_frame(raw)
-    assert len(primary.columns) == 85
+    assert len(primary.columns) == 137
     assert primary["5-Year High"].tolist() == ["-20.00%", "-20.00%", ""]
     assert primary["5-Year Low"].tolist() == ["300.00%", "300.00%", ""]
     pd.testing.assert_frame_equal(details_frame(raw), raw)
@@ -101,7 +101,7 @@ def test_detail_csv_preserves_every_original_column_and_precision(tmp_path):
     pd.testing.assert_frame_equal(raw, before)
     assert finviz_frame(raw).at[0, "Insider Transactions"] == ""
     report = json.loads((tmp_path / "finviz_export_report.json").read_text())
-    assert report["columns"] == 85 and report["rows"] == 1
+    assert report["columns"] == 137 and report["rows"] == 1
     assert report["sha256"][details.name] == hashlib.sha256(details.read_bytes()).hexdigest()
 
 

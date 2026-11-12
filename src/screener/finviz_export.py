@@ -176,7 +176,7 @@ def transaction_values_supported(frame: pd.DataFrame, field: str) -> pd.Series:
     )
     direct = (
         status.eq(_FINVIZ_TRANSACTION_STATUS)
-        & source.eq(_FINVIZ_TRANSACTION_SOURCE)
+        & source.isin([_FINVIZ_TRANSACTION_SOURCE, "Finviz (public quote page)"])
         & definition.eq(expected_definition)
         & definition_url.eq(_FINVIZ_HELP_URL)
         & matching_quote
@@ -385,7 +385,16 @@ def finviz_frame(frame: pd.DataFrame, *, input_format: str = "raw") -> pd.DataFr
     # Only the primary delivery changes; the reference/legacy export above
     # retains News Time, News Title and Daily Digest for existing consumers.
     primary = primary.drop(columns=["News Time", "News Title", "Daily Digest"])
-    from .news_history import NEWS_BUCKETS
+    from .news_history import NEWS_BUCKETS, news_slot
+    for week, bucket in enumerate(NEWS_BUCKETS, 1):
+        for number in range(1, 5):
+            slot = news_slot(bucket, number)
+            label = f"News {week}w" + ("" if number == 1 else f" {number}")
+            for suffix, key in (("", "title"), (" URL", "url"), (" Date", "date"), (" Days Old", "days")):
+                if number == 1 and key != "url":
+                    continue
+                primary[label + suffix] = ["" if _is_missing(value) else value
+                                           for value in _source_values(frame, slot[key])]
     for week, bucket in enumerate(NEWS_BUCKETS, 1):
         prefix = f"Digest {week}w"
         for target, source in ((f"News {week}w", bucket["title"]),

@@ -92,18 +92,20 @@ def merge_useful(base, newer):
     merged = right.combine_first(left)
     # A headline, URL, date and summary describe one article. Cell-by-cell
     # recovery must not attach a previous article's summary to a newer title.
-    from .news_history import NEWS_BUCKETS
+    from .news_history import NEWS_BUCKETS, news_slot
     slots = [(bucket["title"], bucket["url"], bucket["published"],
               [bucket[key] for key in
                 ("title", "date", "days", "url", "published", "summary", "source", "provenance", "status")])
              for bucket in NEWS_BUCKETS]
     slots[0][3].extend(["News Article Summary", "News Time", "News Published Date",
                         "News Publication Precision", "News Source Method"])
-    slots += [("News Title" + suffix, "News URL" + suffix, "News Published At" + suffix,
-               [base + suffix for base in ("News Title", "News URL", "News Published At", "News Summary",
-                  "News Source", "News Provenance", "News Published Date", "News Publication Precision",
-                  "News Article Summary")])
-              for suffix in (" 2", " 3")]
+    slots += [(slot["title"], slot["url"], slot["published"], list(slot.values()))
+              for bucket in NEWS_BUCKETS for number in range(2, 5)
+              for slot in [news_slot(bucket, number)]]
+    for number in range(2, 5):
+        for title, url, stamp, columns in slots:
+            if title == f"News Title {number}":
+                columns.extend(f"{base} {number}" for base in ("News Published Date", "News Publication Precision", "News Article Summary"))
     for ticker in left.index.intersection(right.index):
         current_changed = False
         for title, url, stamp, columns in slots:
@@ -125,7 +127,8 @@ def merge_useful(base, newer):
                         merged[field] = None
                     merged.at[ticker, field] = right.at[ticker, field] if field in right else None
             from .news_history import WEEKLY_DIGEST_COLUMNS
-            week = next((i for i, bucket in enumerate(NEWS_BUCKETS, 1) if bucket["title"] == title), 1)
+            week = next((i for i, bucket in enumerate(NEWS_BUCKETS, 1)
+                         if any(news_slot(bucket, number)["title"] == title for number in range(1, 5))), 1)
             prefix = f"Digest {week}w"
             fresh_digest = changed((prefix, prefix + " Evidence JSON"))
             for field in WEEKLY_DIGEST_COLUMNS:

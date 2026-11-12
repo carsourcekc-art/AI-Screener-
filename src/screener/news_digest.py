@@ -20,7 +20,7 @@ GEMINI_URL = (
     f"{GEMINI_MODEL}:generateContent"
 )
 LOOKBACK = timedelta(days=4)
-MAX_ARTICLES_PER_TICKER = 3
+MAX_ARTICLES_PER_TICKER = 4
 MAX_GEMINI_TICKERS = 40
 MAX_GEMINI_INPUT_CHARS = 24_000
 # Default request allowance covers a 500 ticker run at 40 tickers per request,
@@ -127,7 +127,8 @@ def _headline_records(
         company = row.get("Company")
         if not _blank(company):
             from .issuer_matching import direct_issuer_title
-            if not direct_issuer_title(title, symbol, company):
+            slot_source = row.get(f"News Source{suffix}")
+            if not (isinstance(slot_source, str) and slot_source == "Finviz (public quote page)") and not direct_issuer_title(title, symbol, company):
                 continue
         dated = {}
         if published is not None:
@@ -462,27 +463,27 @@ def _gemini_digests(
 
 def _weekly_records(row, symbol, now, week):
     """Dated evidence from this bucket only, at the saved New York cutoff."""
-    from .news_history import NEWS_BUCKETS, calendar_age, publication_eligible
+    from .news_history import NEWS_BUCKETS, calendar_age, publication_eligible, news_slot
     if week == 1:
         records = _headline_records(row, symbol, now, lookback_days=7, strict_cutoff=True)
     else:
         bucket = NEWS_BUCKETS[week - 1]
-        raw = row.get(bucket["published"])
-        age = calendar_age(raw, now)
-        if (age is None or not bucket["min_age"] <= age <= bucket["max_age"]
-                or not publication_eligible(raw, now)):
-            return []
-        # Reuse current article association and source checks without changing
-        # the original date precision or borrowing another bucket's metadata.
         source_row = {"Ticker": symbol, "Company": row.get("Company")}
-        for key, field in (("title", "News Title"), ("url", "News URL"),
-                           ("published", "News Published At"), ("summary", "News Summary"),
-                           ("source", "News Source"), ("provenance", "News Provenance")):
-            source_row[field] = row.get(bucket[key])
+        for number in range(1, 5):
+            slot = news_slot(bucket, number)
+            raw = row.get(slot["published"])
+            age = calendar_age(raw, now)
+            if age is None or not bucket["min_age"] <= age <= bucket["max_age"] or not publication_eligible(raw, now):
+                continue
+            suffix = "" if number == 1 else f" {number}"
+            for key, field in (("title", "News Title"), ("url", "News URL"),
+                               ("published", "News Published At"), ("summary", "News Summary"),
+                               ("source", "News Source"), ("provenance", "News Provenance")):
+                source_row[field + suffix] = row.get(slot[key])
         records = _headline_records(pd.Series(source_row), symbol, now,
                                     lookback_days=29, strict_cutoff=True)
-        for item in records:
-            item["evidence_id"] = f"{symbol}-{week}w-1"
+        for number, item in enumerate(records, 1):
+            item["evidence_id"] = f"{symbol}-{week}w-{number}"
     for item in records:
         item.update(ticker=symbol, bucket=f"{week}w", cutoff=now.isoformat())
     return records

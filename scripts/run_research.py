@@ -256,8 +256,10 @@ def main():
         save("FAILED_NO_USEFUL_ROWS", collector_error=collector_error)
         raise RuntimeError("No useful research records to save")
     finviz_started = time.monotonic()
+    finviz_snapshot = None
     try:
-        retained, finviz_report = enrich_retained_finviz(retained, session, output)
+        retained, finviz_report = enrich_retained_finviz(retained, session, output, cutoff=cutoff)
+        finviz_snapshot = retained.copy()
     except Exception as exc:
         finviz_report = {"status": "OPTIONAL_STAGE_FAILED", "error_type": type(exc).__name__}
         atomic_json(output / "finviz_final_report.json", finviz_report)
@@ -311,6 +313,22 @@ def main():
     retained = rebucket_news_frame(retained, cutoff)
     if enhanced is not None and (output / RECEIPT).is_file():
         retained = overlay_digest_fields(retained, enhanced, cutoff)
+    # Preserve the selected Finviz values through the optional extras merge.
+    if finviz_snapshot is not None and "Ticker" in retained and "Ticker" in finviz_snapshot:
+        from screener.finviz_backup import PRIMARY_FIELDS, TRANSACTION_FIELDS, SOURCE
+        saved = finviz_snapshot.set_index("Ticker")
+        for field in (*PRIMARY_FIELDS.values(), *TRANSACTION_FIELDS):
+            source_column = field + " Source"
+            if field not in saved or source_column not in saved:
+                continue
+            for index, ticker in retained["Ticker"].items():
+                if ticker not in saved.index or saved.at[ticker, source_column] != SOURCE:
+                    continue
+                for column in saved.columns:
+                    if column == field or column.startswith(field + " "):
+                        if column not in retained:
+                            retained[column] = None
+                        retained.at[index, column] = saved.at[ticker, column]
     lifetime_fields = [
         "All-Time High", "All-Time Low", "All-Time High Date", "All-Time Low Date",
         "All-Time High/Low Period", "All-Time High/Low Source",
@@ -338,7 +356,8 @@ def main():
     durable_ledger = news_ledger
     if durable_ledger.exists():
         shutil.copy2(durable_ledger, output / "rolling_news_v1.json")
-    slot_columns = [bucket["title"] for bucket in NEWS_BUCKETS] + ["News Title 2", "News Title 3"]
+    from screener.news_history import news_slot
+    slot_columns = [news_slot(bucket, number)["title"] for bucket in NEWS_BUCKETS for number in range(1, 5)]
     health["saved_headline_slots"] = sum(
         int((retained.get(name, pd.Series(index=retained.index, dtype=object)).fillna("")
              .astype(str).str.strip().ne("")).sum()) for name in slot_columns)

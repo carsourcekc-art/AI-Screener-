@@ -114,7 +114,7 @@ def test_mixed_provider_checkpoint_survives_adapter_failure_and_replays_exact_bu
 def test_export_keeps_mixed_digests_and_marks_warnings_without_changing_details():
     enhanced = mixed_result(saved_source())
     export = finviz_frame(enhanced)
-    assert len(export.columns) == 85
+    assert len(export.columns) == 137
     assert export.at[0, "Digest 1w"].startswith("[Unverified:")
     assert export.at[0, "Digest 2w"] == "Returned 2 [openrouter]"
     assert export.at[0, "Digest 3w"] == "[Article extract] Returned 3 [sumy]"

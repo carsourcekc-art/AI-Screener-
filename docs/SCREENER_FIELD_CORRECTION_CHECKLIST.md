@@ -6,65 +6,72 @@ Difficulty is an estimate from 1 (easiest) to 5 (hardest). Batches follow priori
 
 Filled and blank counts are from [November 10 run 42951849559](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/42951849559). They measure coverage. Confirm accuracy using an independent Finviz export for the same session. The earlier independent comparison shared 23 tickers. Flag single ticker outliers for review and confirm a repeated problem before changing a formula. For blank earnings or news, check whether source data exists before calling it a defect.
 
+
+## Finviz production update, November 12, 2026
+
+The 24 fields marked Completed below use the Finviz public quote page as the preferred source in the full screener. The caller is `scripts/run_research.py` through `enrich_retained_finviz`; missing values retain other sources. The 100 ticker Finviz-only comparison found exact displayed matches where both the quote page and the supplied Finviz CSV had values. This establishes output parity, not independent calculation accuracy. Offline checks cover mapping, source priority, fallback and weekly article retention; live 500 ticker coverage is not yet verified.
+
+The six fields left open from this comparison are After-Hours Volume, Trades, Revenue Surprise, EPS Surprise, Float %, and Performance (4 Hours): the Finviz-only test did not capture them. News and digest quality remain separate open reviews. Finviz quote pages are a news title and URL backup; up to four articles are retained for each of four weekly periods. Existing weekly digest processing uses the retained articles and existing cache and provider budgets.
+
 ## Batch 1. Original priority fields
 
 | Field | Difficulty | Filled | Blank | Status | Evidence or next check |
 | --- | ---: | ---: | ---: | --- | --- |
 | After-Hours Volume | 1 | 99 | 1 | Fix on working branch; comparison pending | The saved replay improved median relative error from 622% to 0.42%. Compare with a Finviz export for the same session. |
-| Insider Transactions | 2 | 93 | 7 | Coverage gap | Finviz supplied 93 values. SEC Form 4 buys and sells measure a different quantity. |
-| Institutional Transactions | 2 | 92 | 8 | Coverage gap | Finviz supplied 92 values. Check why eight remain blank. |
-| Institutional Ownership | 3 | 100 | 0 | Accuracy review | Earlier median gap was 2.12 percentage points. Check source date and share basis. |
+| Insider Transactions | 2 | 93 | 7 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
+| Institutional Transactions | 2 | 92 | 8 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
+| Institutional Ownership | 3 | 100 | 0 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
 | Trades | 4 | 99 | 1 | Accuracy review | Earlier median relative gap was about 72.5%. Check feed coverage and what counts as a trade. |
 
 ## Batch 2. Largest earnings and analyst gaps
 
 | Field | Difficulty | Filled | Blank | Status | Evidence or next check |
 | --- | ---: | ---: | ---: | --- | --- |
-| EPS Next Q | 2 | 79 | 21 | Coverage gap | Check whether a next quarter estimate exists for the blank rows. |
-| Analyst Recom | 2 | 82 | 18 | Coverage gap | Check recommendation availability and scale. |
-| EPS Growth Quarter Over Quarter | 3 | 72 | 28 | Coverage gap | Check whether both comparable quarters are available. |
+| EPS Next Q | 2 | 79 | 21 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
+| Analyst Recom | 2 | 82 | 18 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
+| EPS Growth Quarter Over Quarter | 3 | 72 | 28 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
 | Revenue Surprise | 3 | 73 | 27 | Coverage gap | Check actual and consensus revenue for the same reporting period. |
-| EPS Growth This Year | 3 | 81 | 19 | Coverage and accuracy review | Check fiscal year and reported versus forecast EPS. |
+| EPS Growth This Year | 3 | 81 | 19 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
 
 ## Batch 3. Other earnings and financial gaps
 
 | Field | Difficulty | Filled | Blank | Status | Evidence or next check |
 | --- | ---: | ---: | ---: | --- | --- |
 | EPS Surprise | 2 | 87 | 13 | Coverage gap | Check reported EPS and consensus for the same quarter. |
-| LT Debt/Equity | 2 | 92 | 8 | Coverage and accuracy review | Align reporting periods and debt definitions. |
-| Total Debt/Equity | 2 | 90 | 10 | Coverage and accuracy review | Align reporting periods and debt definitions. |
-| Sales Growth Quarter Over Quarter | 2 | 90 | 10 | Coverage and accuracy review | Check the fiscal periods and confirm recurring differences. |
-| EV/EBITDA | 3 | 87 | 13 | Coverage and accuracy review | Check valuation date, reporting period and treatment of negative EBITDA. |
+| LT Debt/Equity | 2 | 92 | 8 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
+| Total Debt/Equity | 2 | 90 | 10 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
+| Sales Growth Quarter Over Quarter | 2 | 90 | 10 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
+| EV/EBITDA | 3 | 87 | 13 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
 
 ## Batch 4. Ratios and margins
 
 | Field | Difficulty | Filled | Blank | Status | Evidence or next check |
 | --- | ---: | ---: | ---: | --- | --- |
-| Current Ratio | 2 | 93 | 7 | Coverage and accuracy review | Compare balance sheet periods. |
-| Quick Ratio | 2 | 93 | 7 | Coverage and accuracy review | Compare periods and the assets included. |
-| Gross Margin | 2 | 99 | 1 | Accuracy review | Check for recurring period differences. |
-| Operating Margin | 2 | 99 | 1 | Accuracy review | Check for recurring period differences. |
-| Profit Margin | 3 | 99 | 1 | Accuracy review | Investigate the large prior gaps and confirm the period and sign. |
+| Current Ratio | 2 | 93 | 7 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
+| Quick Ratio | 2 | 93 | 7 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
+| Gross Margin | 2 | 99 | 1 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
+| Operating Margin | 2 | 99 | 1 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
+| Profit Margin | 3 | 99 | 1 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
 
 ## Batch 5. Ownership, float and short data
 
 | Field | Difficulty | Filled | Blank | Status | Evidence or next check |
 | --- | ---: | ---: | ---: | --- | --- |
-| Short Ratio | 2 | 100 | 0 | Accuracy review | Check volume basis and report date. |
-| Insider Ownership | 3 | 100 | 0 | Accuracy review | Check date and shares outstanding basis. |
+| Short Ratio | 2 | 100 | 0 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
+| Insider Ownership | 3 | 100 | 0 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
 | Float % | 3 | 98 | 2 | Accuracy review | Check share class and float denominator. |
-| Short Float | 3 | 100 | 0 | Accuracy review | Check the short interest report date and float used. |
+| Short Float | 3 | 100 | 0 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
 | Performance (4 Hours) | 3 | 92 | 8 | Coverage and accuracy review | Check observation times and source prices. |
 
 ## Batch 6. Price history and technical calculations
 
 | Field | Difficulty | Filled | Blank | Status | Evidence or next check |
 | --- | ---: | ---: | ---: | --- | --- |
-| 200-Day Simple Moving Average | 2 | 96 | 4 | Coverage and accuracy review | Check sufficient history and split adjustments. |
-| 52-Week High | 2 | 99 | 1 | Accuracy review | Check price history and adjustments. |
-| Performance (Half Year) | 3 | 97 | 3 | Accuracy review | Check adjustment for splits and distributions. |
-| Performance (YTD) | 3 | 95 | 5 | Accuracy review | Check starting price and adjustments. |
-| Performance (Year) | 3 | 95 | 5 | Accuracy review | Check adjustment for splits and distributions. |
+| 200-Day Simple Moving Average | 2 | 96 | 4 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
+| 52-Week High | 2 | 99 | 1 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
+| Performance (Half Year) | 3 | 97 | 3 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
+| Performance (YTD) | 3 | 95 | 5 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
+| Performance (Year) | 3 | 95 | 5 | Completed in screener | Finviz public quote page is primary; earlier source retained when missing. 100 ticker comparison matched where both were populated. |
 
 ## Batch 7. News and first digest window
 
