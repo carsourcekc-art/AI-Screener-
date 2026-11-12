@@ -84,11 +84,18 @@
       "next": "Keyword signal does not establish issued shares"
     },
     {
+      "id": "long_term_quote_fields",
+      "status": "IMPLEMENTED_PENDING_LIVE_COVERAGE",
+      "caller": "scripts/run_research.py through src/screener/finviz_backup.py",
+      "outputs": ["finviz.csv", "screener_details.csv", "finviz_final_report.json"],
+      "next": "Review field coverage on the next authorized full run. Uses the existing public quote request."
+    },
+    {
       "id": "structured_dilution",
-      "status": "PLANNED",
-      "caller": null,
-      "outputs": [],
-      "next": "Add dated shelf/ATM capacity, offering announced/priced/completed, actual issuance and share count changes separately"
+      "status": "IMPLEMENTED_PENDING_LIVE_COVERAGE",
+      "caller": "scripts/run_research.py through src/screener/share_supply.py",
+      "outputs": ["finviz.csv", "screener_details.csv", "sec_financing_events.csv", "sec_share_supply_report.json"],
+      "next": "Review coverage and filing matches on the next authorized full run. Scans are bounded and do not establish total issuance or remaining capacity."
     },
     {
       "id": "official_event_filings",

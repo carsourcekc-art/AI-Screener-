@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import gzip
 import hashlib
@@ -14,10 +15,13 @@ import sys
 import time
 
 import pandas as pd
+import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "collectors"))
+from sec_request_limiter import SecRequestClient
 from screener_branch import target_branch
 from screener.calendar import latest_completed_session
 from screener.collection_supervisor import run_supervised
@@ -29,7 +33,8 @@ from screener.market_report import field_guide, render_market_report
 from screener.full_run import prepare as prepare_full_run
 from screener.news_history import rebucket_news_frame, NEWS_BUCKETS
 from screener.run_metrics import save_run_summary
-from screener.finviz_backup import enrich_retained_finviz
+from screener.finviz_backup import LONG_TERM_FIELDS, PREFERRED_FIELDS, SOURCE, enrich_retained_finviz
+from screener.share_supply import SHARE_SUPPLY_FIELDS, enrich_share_supply
 from screener.digest_runtime import RECEIPT, overlay_digest_fields
 from screener.source_cache import source_cache_paths, fresh_source_option
 from screener.finviz_export import write_finviz_exports
@@ -257,13 +262,28 @@ def main():
         raise RuntimeError("No useful research records to save")
     finviz_started = time.monotonic()
     finviz_snapshot = None
-    try:
-        retained, finviz_report = enrich_retained_finviz(retained, session, output, cutoff=cutoff)
-        finviz_snapshot = retained.copy()
-    except Exception as exc:
-        finviz_report = {"status": "OPTIONAL_STAGE_FAILED", "error_type": type(exc).__name__}
-        atomic_json(output / "finviz_final_report.json", finviz_report)
-    record_phase("finviz_final_selected_rows", finviz_started, finviz_report["status"])
+    with ThreadPoolExecutor(max_workers=1) as sources:
+        sec_started = time.monotonic()
+        sec = sources.submit(enrich_share_supply, retained[["Ticker"]], cutoff, output,
+                             sec=SecRequestClient(requests), contact=os.getenv("SEC_CONTACT_EMAIL", "").strip())
+        try:
+            retained, finviz_report = enrich_retained_finviz(retained, session, output, cutoff=cutoff)
+            finviz_snapshot = retained.copy()
+        except Exception as exc:
+            finviz_report = {"status": "OPTIONAL_STAGE_FAILED", "error_type": type(exc).__name__}
+            atomic_json(output / "finviz_final_report.json", finviz_report)
+        record_phase("finviz_final_selected_rows", finviz_started, finviz_report["status"])
+        try:
+            sec_fields, sec_report = sec.result()
+            for column in retained.columns.intersection(sec_fields.columns):
+                retained[column] = sec_fields.pop(column).combine_first(retained[column])
+            retained = retained.join(sec_fields)
+        except Exception as exc:
+            sec_report = {"status": "OPTIONAL_STAGE_FAILED", "error_type": type(exc).__name__}
+            atomic_json(output / "sec_share_supply_report.json", sec_report)
+        record_phase("sec_share_supply", sec_started, sec_report["status"])
+    missing = [field for field in (*LONG_TERM_FIELDS, *SHARE_SUPPLY_FIELDS) if field not in retained]
+    retained = pd.concat([retained, pd.DataFrame(index=retained.index, columns=missing)], axis=1)
     atomic_frame(checkpoint, retained)
     source_delivery(output, retained, reference, run_id=run_id, cutoff=cutoff,
                     gpt_research=runtime["gpt_research_enabled"])
@@ -315,20 +335,17 @@ def main():
         retained = overlay_digest_fields(retained, enhanced, cutoff)
     # Preserve the selected Finviz values through the optional extras merge.
     if finviz_snapshot is not None and "Ticker" in retained and "Ticker" in finviz_snapshot:
-        from screener.finviz_backup import PRIMARY_FIELDS, TRANSACTION_FIELDS, SOURCE
         saved = finviz_snapshot.set_index("Ticker")
-        for field in (*PRIMARY_FIELDS.values(), *TRANSACTION_FIELDS):
+        for field in PREFERRED_FIELDS:
             source_column = field + " Source"
             if field not in saved or source_column not in saved:
                 continue
+            columns = [column for column in saved if column == field or column.startswith(field + " ")]
             for index, ticker in retained["Ticker"].items():
                 if ticker not in saved.index or saved.at[ticker, source_column] != SOURCE:
                     continue
-                for column in saved.columns:
-                    if column == field or column.startswith(field + " "):
-                        if column not in retained:
-                            retained[column] = None
-                        retained.at[index, column] = saved.at[ticker, column]
+                for column in columns:
+                    retained.at[index, column] = saved.at[ticker, column]
     lifetime_fields = [
         "All-Time High", "All-Time Low", "All-Time High Date", "All-Time Low Date",
         "All-Time High/Low Period", "All-Time High/Low Source",

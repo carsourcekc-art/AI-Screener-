@@ -32,7 +32,25 @@ PRIMARY_FIELDS = {
     "SMA200": "200-Day Simple Moving Average", "52W High": "52-Week High",
     "Perf Half Y": "Performance (Half Year)", "Perf YTD": "Performance (YTD)", "Perf Year": "Performance (Year)",
 }
-FIELDS = ("Shares Float", *PRIMARY_FIELDS.values(), *TRANSACTION_FIELDS)
+LONG_TERM_QUOTE_FIELDS = {
+    "PEG": "PEG", "P/C": "Price/Cash", "P/FCF": "Price/Free Cash Flow", "EV/Sales": "EV/Sales",
+    "ROIC": "ROIC", "EPS Y/Y TTM": "EPS Growth TTM", "Sales Y/Y TTM": "Sales Growth TTM",
+    "EPS next Y": "EPS Growth Next Year", "EPS next 5Y": "EPS Growth Next 5 Years",
+    "Payout": "Payout Ratio", "Perf 3Y": "Performance (3 Years)", "Perf 5Y": "Performance (5 Years)",
+}
+LONG_TERM_PAIRED_FIELDS = {
+    "EPS past 3/5Y": ("EPS Growth Past 3 Years", "EPS Growth Past 5 Years"),
+    "Sales past 3/5Y": ("Sales Growth Past 3 Years", "Sales Growth Past 5 Years"),
+    "Dividend Gr. 3/5Y": ("Dividend Growth (3 Years)", "Dividend Growth (5 Years)"),
+}
+LONG_TERM_RATIOS = ("PEG", "Price/Cash", "Price/Free Cash Flow", "EV/Sales")
+LONG_TERM_FIELDS = (*LONG_TERM_QUOTE_FIELDS.values(), "Dividend Yield",
+                    *(field for pair in LONG_TERM_PAIRED_FIELDS.values() for field in pair))
+LONG_TERM_PERCENT_FIELDS = tuple(field for field in LONG_TERM_FIELDS if field not in LONG_TERM_RATIOS)
+PREFERRED_FIELDS = (*PRIMARY_FIELDS.values(), *TRANSACTION_FIELDS, *LONG_TERM_FIELDS)
+FIELDS = ("Shares Float", *PREFERRED_FIELDS)
+_PERCENT = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)\s*%"
+_MISSING_PERCENT = r"[-–—]|N/?A"
 
 
 def parse_number(value, *, shares=False):
@@ -77,6 +95,26 @@ def map_fundamentals(payload):
             value = float(raw.strip().rstrip("%").strip())
             if math.isfinite(value) and value >= -100:
                 result[target] = value
+    for source, target in LONG_TERM_QUOTE_FIELDS.items():
+        raw = str(payload.get(source, "")).strip()
+        if target in LONG_TERM_PERCENT_FIELDS and not re.fullmatch(_PERCENT, raw):
+            continue
+        value = parse_number(raw)
+        if value is not None:
+            result[target] = value
+    for source, targets in LONG_TERM_PAIRED_FIELDS.items():
+        raw = str(payload.get(source, "")).strip()
+        match = re.fullmatch(fr"({_PERCENT}|{_MISSING_PERCENT})\s+({_PERCENT}|{_MISSING_PERCENT})", raw, re.I)
+        if match:
+            for target, part in zip(targets, match.groups()):
+                if part.endswith("%"):
+                    result[target] = parse_number(part)
+    for label in ("Dividend Est.", "Dividend TTM"):
+        match = re.search(fr"\(\s*({_PERCENT})\s*\)$", str(payload.get(label, "")).strip())
+        if match and (value := parse_number(match[1])) is not None and value >= 0:
+            result["Dividend Yield"] = value
+            result["__dividend_yield_basis__"] = label
+            break
     return result
 
 
@@ -203,9 +241,14 @@ def enrich_retained_finviz(frame, session, destination, *, fetcher=None, current
         report["skipped"] = [{"ticker": ticker, "reason": report["skipped_reason"]} for _, ticker, _ in eligible]
         save()
         return result, report
-    for field in FIELDS:
-        if field not in result:
-            result[field] = float("nan")
+    new_columns = {field: float("nan") for field in FIELDS if field not in result}
+    new_columns.update({
+        field + " " + suffix: None
+        for field in LONG_TERM_FIELDS
+        for suffix in ("Source", "Status", "Retrieved At", "Source Date", "Available At UTC", "Snapshot Basis", "Source URL")
+        if field + " " + suffix not in result
+    })
+    result = pd.concat([result, pd.DataFrame(new_columns, index=result.index)], axis=1).copy()
     fetcher = fetcher or fetch_finviz_fields
     stopped = None
     last = None
@@ -238,6 +281,10 @@ def enrich_retained_finviz(frame, session, destination, *, fetcher=None, current
             metadata = {"Source": SOURCE, "Status": "CURRENT_SNAPSHOT_SOURCE_DATE_UNKNOWN",
                         "Retrieved At": observed, "Source Date": "", "Available At UTC": observed,
                         "Snapshot Basis": report["snapshot_basis"]}
+            if field in LONG_TERM_FIELDS:
+                metadata["Source URL"] = "https://finviz.com/quote.ashx?t=" + ticker
+            if field == "Dividend Yield":
+                metadata["Snapshot Basis"] = values.get("__dividend_yield_basis__", report["snapshot_basis"])
             if field in TRANSACTION_FIELDS:
                 source_field, definition = TRANSACTION_FIELDS[field]
                 metadata.update({"Status": TRANSACTION_STATUS, "Source Field": source_field,

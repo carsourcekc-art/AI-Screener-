@@ -268,6 +268,7 @@ def strict_view(frame, profile, session):
 def export_frame(frame, reference):
     """Percent-distance technicals already use percentage points; do not rescale."""
     out = pd.DataFrame(index=frame.index)
+    from .finviz_export import long_term_display
     from .news_history import NEWS_USER_COLUMNS, NEWS_BUCKETS, WEEKLY_DIGEST_COLUMNS
     pct_fields = set(reference["percent_columns"])
     provenance_columns = [bucket[field] for bucket in NEWS_BUCKETS
@@ -302,7 +303,8 @@ def export_frame(frame, reference):
                 numbers = pd.to_numeric(values, errors="coerce")
                 values = numbers.map(lambda x: f"{x:.2f}%" if pd.notna(x) and math.isfinite(x) else "")
             out[field] = values.replace([float("inf"), float("-inf")], float("nan"))
-    return out
+    new_fields = long_term_display(frame).drop(columns=out.columns, errors="ignore")
+    return pd.concat([out, new_fields], axis=1)
 
 
 def immutable_csv(path, frame):

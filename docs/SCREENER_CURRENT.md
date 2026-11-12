@@ -54,8 +54,10 @@ Collection took 718.486 seconds. All saved source rows are retained.
 
 Keep the 69 existing nonnews primary columns, including five year range
 distances. Replace the former three news columns with four groups containing
-headline, date, age and digest. New primary files therefore have 85 columns.
-The legacy source contracts and old files retain their original columns.
+headline, date, age and digest. Those 85 columns form the base display.
+Current primary files also include additional weekly article slots and the
+longer term fields in the [field correction checklist](SCREENER_FIELD_CORRECTION_CHECKLIST.md).
+The legacy reference export and old files retain their original columns.
 Each weekly digest uses only evidence from its own saved calendar age bucket.
 See `WEEKLY_NEWS_DIGESTS_2026-11-02.md` for boundaries and execution controls.
 

@@ -17,6 +17,9 @@ from urllib.parse import parse_qs, urlparse
 
 import pandas as pd
 
+from .finviz_backup import LONG_TERM_FIELDS, LONG_TERM_PERCENT_FIELDS, LONG_TERM_RATIOS
+from .share_supply import DIVIDEND_GROWTH, EVENT_AMOUNT_FIELDS, REPORTED_SHARES, SHARE_CHANGE_FIELDS, SHARE_SUPPLY_FIELDS
+
 
 FINVIZ_COLUMNS = (
     "No.", "Ticker", "Company", "Sector", "Industry", "Market Cap",
@@ -43,6 +46,7 @@ FINVIZ_COLUMNS = (
 
 # The reference stores these values as percentage points with a percent sign.
 PERCENT_COLUMNS = frozenset({
+    *LONG_TERM_PERCENT_FIELDS, DIVIDEND_GROWTH, *SHARE_CHANGE_FIELDS.values(),
     "EPS Growth This Year", "Sales Growth Quarter Over Quarter",
     "EPS Growth Quarter Over Quarter", "EPS Surprise", "Revenue Surprise",
     "Float %", "Insider Ownership", "Insider Transactions",
@@ -68,14 +72,15 @@ SCALES = {
 }
 
 DECIMAL_2_COLUMNS = frozenset({
-    *SCALES,
+    *SCALES, *LONG_TERM_RATIOS,
     "EPS (ttm)", "EPS Next Q", "EV/EBITDA", "Short Ratio", "Current Ratio",
     "Quick Ratio", "LT Debt/Equity", "Total Debt/Equity", "Beta",
     "Average True Range", "Relative Strength Index (14)", "Analyst Recom",
     "Relative Volume", "Prev Close", "Open", "High", "Low", "Price",
     "After-Hours Close",
 })
-INTEGER_COLUMNS = frozenset({"Volume", "Trades", "After-Hours Volume"})
+INTEGER_COLUMNS = frozenset({"Volume", "Trades", "After-Hours Volume", REPORTED_SHARES,
+                             *EVENT_AMOUNT_FIELDS.values()})
 ALIASES = {"Revenue Surprise": ("Revenue Surprise %",)}
 OWNERSHIP_TRANSACTION_FIELDS = {
     "Insider Transactions": "Percent change in total insider ownership",
@@ -219,6 +224,14 @@ def _format_value(field: str, value, *, input_format: str = "raw"):
             return ""
         return str(int(number)) if number >= 0 and number.is_integer() else ""
     return "" if _is_missing(value) else value
+
+
+def long_term_display(frame):
+    """Append only fields carried by the current run, preserving old CSV contracts."""
+    return pd.DataFrame({
+        field: frame[field].map(lambda value: _format_value(field, value))
+        for field in (*LONG_TERM_FIELDS, *SHARE_SUPPLY_FIELDS) if field in frame
+    }, index=frame.index)
 
 
 def _date_display(value, *, news: bool = False) -> str:
@@ -419,7 +432,7 @@ def finviz_frame(frame: pd.DataFrame, *, input_format: str = "raw") -> pd.DataFr
                 ]
             else:
                 primary[target] = ["" if _is_missing(value) else value for value in values]
-    return primary
+    return pd.concat([primary, long_term_display(frame)], axis=1)
 
 
 def details_frame(frame: pd.DataFrame) -> pd.DataFrame:

@@ -15,6 +15,28 @@ The 24 fields marked Completed below use the Finviz public quote page as the pre
 
 The six fields left open from this comparison are After-Hours Volume, Trades, Revenue Surprise, EPS Surprise, Float %, and Performance (4 Hours): the Finviz-only test did not capture them. News and digest quality remain separate open reviews. Finviz quote pages are a news title and URL backup; up to four articles are retained for each of four weekly periods. Existing weekly digest processing uses the retained articles and existing cache and provider budgets.
 
+## Longer term fields and share supply, November 12, 2026
+
+Added to the full screener working branch. The final CSVs append the new values for the selected ticker rows. `screener_details.csv` retains source URLs, dates and available timestamps. The existing 72 column reference export and saved historical files keep their original format.
+
+| Fields | Source and definition |
+| --- | --- |
+| PEG, Price/Cash, Price/Free Cash Flow, EV/Sales | Finviz public quote table. Reported multiples. |
+| ROIC, EPS Growth TTM, Sales Growth TTM, EPS Growth Next Year, EPS Growth Next 5 Years | Finviz public quote table. TTM figures are reported growth. Future EPS figures are estimates. |
+| EPS Growth Past 3 Years, EPS Growth Past 5 Years, Sales Growth Past 3 Years, Sales Growth Past 5 Years | Finviz paired quote values. Each period keeps its own position when its partner is blank. |
+| Performance (3 Years), Performance (5 Years) | Finviz quote returns over the published 756 and 1,260 trading day windows. |
+| Dividend Yield, Payout Ratio, Dividend Growth (3 Years), Dividend Growth (5 Years) | Finviz quote. Yield uses the reported estimate, with trailing yield as fallback. |
+| Dividend Growth (1 Year) | SEC cash dividends declared per common share for consecutive fiscal years, when comparable reported values exist. |
+| SEC Reported Shares Outstanding, Shares Outstanding Change (3 Months), Shares Outstanding Change (6 Months), Shares Outstanding Change (12 Months) | SEC point in time issuer share counts with their filing and measurement dates. Each change uses the original count closest to the target horizon within 45 days. The latest count must be within 145 days of cutoff to calculate a change. Counts are as reported and can reflect splits, repurchases or other changes. |
+| Shelf Registration Filing Date, Shelf Registered Amount USD, ATM Program Filing Date, ATM Program Amount USD | Most recent matching SEC filing and stated amount when explicit. These amounts describe capacity disclosed in that filing. |
+| Offering Announced Filing Date, Offering Priced Filing Date, Offering Completed Filing Date, Warrant Filing Date, Actual Issuance Filing Date, Actual Shares Issued | Most recent matching SEC filing by event type. Actual Shares Issued is the explicitly disclosed count for that filing, when unambiguous. It is not a period total. |
+
+The new quote fields use the same request and source priority as the November 12 Finviz update. Missing values retain any existing source data. The Finviz report records incomplete requests and observation time. Use Finviz snapshots for backtests only after their saved observation time. [Finviz field definitions](https://finviz.com/help/screener)
+
+The SEC pass uses public EDGAR company facts, submissions, and selected filing documents. It prioritizes share facts for all selected tickers and shares one request limit across the SEC pass. The filing scan is limited to eight eligible recent documents per issuer over 365 days, one linked press release per eligible current report, and the stage budget. The report distinguishes partial scans, no matches in scanned filings and unavailable sources. Missing events and amounts remain blank. `sec_financing_events.csv` lists dated evidence by event type, with the filing accession and source URL. [SEC EDGAR data](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
+
+Live coverage across 500 tickers is pending. The existing news based offering flag stays separate from reported share counts and SEC events.
+
 ## Batch 1. Original priority fields
 
 | Field | Difficulty | Filled | Blank | Status | Evidence or next check |
@@ -99,7 +121,7 @@ The tracked batch fields all had some data. Analyst Target Mean and Analyst Targ
 
 Earnings Date (96 filled), EPS (TTM) (99 filled), and Market Cap (100 filled) were in the old proposed batches. Keep them parked pending evidence of a repeated issue. 50 Day High remains accepted at Mike's direction.
 
-Daily, weekly and monthly market reports exist and still need a quality review. Structured dilution, shelf capacity, ATM offerings and actual issuance remain planned additions. The existing offering flag is a signal only.
+Daily, weekly and monthly market reports exist and still need a quality review. See the November 12 section above for the SEC share supply fields and their coverage limits.
 
 ## Record progress
 
