@@ -12,6 +12,22 @@ DEFAULTS = {
 }
 
 
+def fundamental_stage_limits(detail_rows):
+    """Allow paced company lookups to finish before the stage watchdog fires.
+
+    Yahoo starts at most one request per second. The 480 second legacy stage
+    limit can kill a fresh 500 row run before its queued lookups finish.
+    The soft gate stops new requests early enough for in flight work to drain.
+    """
+    if type(detail_rows) is not int or detail_rows < 0:
+        raise ValueError("Invalid fundamental detail row count")
+    if detail_rows <= 100:
+        return 480, 420
+    if detail_rows <= 200:
+        return 720, 600
+    return 900, 720
+
+
 def runtime_settings(raw):
     values = dict(DEFAULTS, **raw.get("research_runtime", {}))
     for key, ceiling in (("collector_seconds", 7200), ("extras_seconds", 1200),
