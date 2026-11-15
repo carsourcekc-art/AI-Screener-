@@ -1,0 +1,5315 @@
+{
+  "version": 1,
+  "cutoff": "2026-11-13T23:59:59-05:00",
+  "providers": {
+    "gemini": {
+      "requests": 16,
+      "batches": 17,
+      "fields": 401,
+      "retained": 377,
+      "paused": "REQUEST_BUDGET_EXHAUSTED",
+      "outcomes": {
+        "OK": 16,
+        "REQUEST_BUDGET_EXHAUSTED": 1
+      }
+    },
+    "groq": {
+      "requests": 12,
+      "batches": 13,
+      "fields": 119,
+      "retained": 85,
+      "paused": "PACING_WAIT_EXCEEDS_BUDGET",
+      "outcomes": {
+        "OK": 11,
+        "HTTP_400": 1,
+        "PACING_WAIT_EXCEEDS_BUDGET": 1
+      }
+    },
+    "openrouter": {
+      "requests": 9,
+      "batches": 9,
+      "fields": 129,
+      "retained": 34,
+      "paused": null,
+      "outcomes": {
+        "OK": 2,
+        "EMPTY_RESPONSE": 6,
+        "OUTPUT_TRUNCATED": 1
+      }
+    },
+    "summarize": {
+      "requests": 34,
+      "batches": 22,
+      "fields": 35,
+      "retained": 27,
+      "paused": "PROVIDER_DEADLINE_EXCEEDED",
+      "outcomes": {
+        "OK": 21,
+        "PROVIDER_DEADLINE_EXCEEDED": 1
+      }
+    },
+    "github": {
+      "requests": 21,
+      "batches": 16,
+      "fields": 21,
+      "retained": 8,
+      "paused": null,
+      "outcomes": {
+        "OK": 16
+      }
+    },
+    "sumy": {
+      "requests": 0,
+      "batches": 12,
+      "fields": 13,
+      "retained": 0,
+      "paused": null,
+      "outcomes": {
+        "OK": 12
+      }
+    },
+    "source": {
+      "requests": 0,
+      "batches": 0,
+      "fields": 0,
+      "retained": 13,
+      "paused": null,
+      "outcomes": {}
+    }
+  },
+  "batches": [
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:dc59f2e0e7c41c3958a42f6ec4435ca01d666317079a0e32",
+      "status": "OK",
+      "output_tokens": 6144,
+      "attempts": 1,
+      "window_statuses": {
+        "AAL:1W": "OK",
+        "AAL:2W": "OK",
+        "AAL:3W": "OK",
+        "AAL:4W": "OK",
+        "ABEO:1W": "OK",
+        "ABG:2W": "OK",
+        "ABG:3W": "OK",
+        "ACAD:2W": "OK",
+        "ACDC:3W": "OK",
+        "ACI:1W": "OK",
+        "ACI:2W": "OK",
+        "ACI:3W": "OK",
+        "ACI:4W": "OK",
+        "ACLS:2W": "OK",
+        "ACRE:1W": "OK",
+        "ACRS:2W": "OK",
+        "ACRS:3W": "OK",
+        "ADT:2W": "OK",
+        "ADT:3W": "OK",
+        "AEIS:2W": "OK",
+        "AERO:3W": "OK",
+        "AFYA:1W": "OK",
+        "AGCO:3W": "OK",
+        "AGO:2W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 5567,
+        "candidatesTokenCount": 1968,
+        "totalTokenCount": 7535
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "AAL:1W",
+        "AAL:2W",
+        "AAL:3W",
+        "AAL:4W",
+        "ABEO:1W",
+        "ABG:2W",
+        "ABG:3W",
+        "ACAD:2W",
+        "ACDC:3W",
+        "ACI:1W",
+        "ACI:2W",
+        "ACI:3W",
+        "ACI:4W",
+        "ACLS:2W",
+        "ACRE:1W",
+        "ACRS:2W",
+        "ACRS:3W",
+        "ADT:2W",
+        "ADT:3W",
+        "AEIS:2W",
+        "AERO:3W",
+        "AFYA:1W",
+        "AGCO:3W",
+        "AGO:2W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 1,
+      "label": "production:9c8a7867eb06c13781956e29e17e98e07dfc980c2eac88a5",
+      "status": "OK",
+      "output_tokens": 2048,
+      "attempts": 1,
+      "window_statuses": {
+        "AHRT:2W": "DIGEST_NOT_RETURNED",
+        "AKTS:1W": "DIGEST_NOT_RETURNED",
+        "ALM:1W": "DIGEST_NOT_RETURNED",
+        "ALNT:2W": "DIGEST_NOT_RETURNED",
+        "ALRS:3W": "DIGEST_NOT_RETURNED",
+        "ALV:1W": "DIGEST_NOT_RETURNED",
+        "ALV:2W": "DIGEST_NOT_RETURNED",
+        "ALV:3W": "DIGEST_NOT_RETURNED"
+      },
+      "usage": {
+        "prompt_tokens": 1412,
+        "completion_tokens": 493,
+        "total_tokens": 1905
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "AHRT:2W",
+        "AKTS:1W",
+        "ALM:1W",
+        "ALNT:2W",
+        "ALRS:3W",
+        "ALV:1W",
+        "ALV:2W",
+        "ALV:3W"
+      ]
+    },
+    {
+      "provider": "openrouter",
+      "pass": 1,
+      "label": "production:864946f32eae07f6f64995ed5e9e1598959e249152782aea",
+      "status": "OK",
+      "output_tokens": 4096,
+      "attempts": 1,
+      "window_statuses": {
+        "AMC:1W": "OK",
+        "AMC:2W": "OK",
+        "AMC:3W": "OK",
+        "AMC:4W": "OK",
+        "ANGO:4W": "OK",
+        "ANIK:1W": "OK",
+        "ANRO:1W": "OK",
+        "ANRO:2W": "OK",
+        "APPS:1W": "OK",
+        "APPS:4W": "OK",
+        "ARCB:1W": "OK",
+        "ARCB:2W": "OK",
+        "ARE:3W": "OK",
+        "ARE:4W": "OK",
+        "ARRY:2W": "OK",
+        "ARTV:3W": "OK"
+      },
+      "usage": {
+        "prompt_tokens": 2987,
+        "completion_tokens": 4079,
+        "total_tokens": 7066
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "AMC:1W",
+        "AMC:2W",
+        "AMC:3W",
+        "AMC:4W",
+        "ANGO:4W",
+        "ANIK:1W",
+        "ANRO:1W",
+        "ANRO:2W",
+        "APPS:1W",
+        "APPS:4W",
+        "ARCB:1W",
+        "ARCB:2W",
+        "ARE:3W",
+        "ARE:4W",
+        "ARRY:2W",
+        "ARTV:3W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 1,
+      "label": "production:0863672c1980506c544179f34162b3cfede86de11a4f3f53",
+      "status": "HTTP_400",
+      "output_tokens": 2560,
+      "attempts": 1,
+      "window_statuses": {
+        "ATEX:1W": "HTTP_400",
+        "ATRO:1W": "HTTP_400",
+        "AUB:4W": "HTTP_400",
+        "AUGO:2W": "HTTP_400",
+        "AUGO:3W": "HTTP_400",
+        "AUNA:4W": "HTTP_400",
+        "AVNT:2W": "HTTP_400",
+        "BANR:4W": "HTTP_400",
+        "BBCP:2W": "HTTP_400",
+        "BBDC:2W": "HTTP_400"
+      },
+      "usage": {},
+      "parse_status": "NO_MODEL_TEXT",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 400,
+      "finish_reason": "",
+      "keys": [
+        "ATEX:1W",
+        "ATRO:1W",
+        "AUB:4W",
+        "AUGO:2W",
+        "AUGO:3W",
+        "AUNA:4W",
+        "AVNT:2W",
+        "BANR:4W",
+        "BBCP:2W",
+        "BBDC:2W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:29a57ac1e798550fbbea50bdaf32b90cd7870658d9898019",
+      "status": "OK",
+      "output_tokens": 5888,
+      "attempts": 1,
+      "window_statuses": {
+        "BDC:3W": "OK",
+        "BEAM:1W": "OK",
+        "BEAM:2W": "OK",
+        "BEAM:3W": "OK",
+        "BELFB:3W": "OK",
+        "BGC:2W": "OK",
+        "BHVN:4W": "OK",
+        "BILL:2W": "OK",
+        "BILL:4W": "OK",
+        "BIO:2W": "OK",
+        "BIO:3W": "OK",
+        "BLBD:3W": "OK",
+        "BLSH:1W": "OK",
+        "BLSH:2W": "OK",
+        "BLSH:4W": "OK",
+        "BOOM:3W": "OK",
+        "BORR:3W": "OK",
+        "BOW:2W": "OK",
+        "BPOP:4W": "OK",
+        "BRSP:3W": "OK",
+        "BRVE:2W": "OK",
+        "BTU:2W": "OK",
+        "BUSE:3W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 4309,
+        "candidatesTokenCount": 1735,
+        "totalTokenCount": 6044
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "BDC:3W",
+        "BEAM:1W",
+        "BEAM:2W",
+        "BEAM:3W",
+        "BELFB:3W",
+        "BGC:2W",
+        "BHVN:4W",
+        "BILL:2W",
+        "BILL:4W",
+        "BIO:2W",
+        "BIO:3W",
+        "BLBD:3W",
+        "BLSH:1W",
+        "BLSH:2W",
+        "BLSH:4W",
+        "BOOM:3W",
+        "BORR:3W",
+        "BOW:2W",
+        "BPOP:4W",
+        "BRSP:3W",
+        "BRVE:2W",
+        "BTU:2W",
+        "BUSE:3W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:7065a337ea372eb6138949dd0060d5e129e51fca318e4923",
+      "status": "OK",
+      "output_tokens": 5632,
+      "attempts": 1,
+      "window_statuses": {
+        "BV:1W": "OK",
+        "BV:3W": "OK",
+        "CADL:1W": "OK",
+        "CALX:1W": "OK",
+        "CALX:2W": "OK",
+        "CALX:4W": "OK",
+        "CAR:2W": "OK",
+        "CASK:2W": "OK",
+        "CASK:3W": "OK",
+        "CBIO:1W": "OK",
+        "CBNK:3W": "OK",
+        "CBRL:1W": "OK",
+        "CBRL:4W": "OK",
+        "CBSH:2W": "OK",
+        "CBSH:4W": "OK",
+        "CDZI:1W": "OK",
+        "CDZI:4W": "OK",
+        "CGEM:1W": "OK",
+        "CGEN:1W": "OK",
+        "CHDN:3W": "OK",
+        "CHH:1W": "OK",
+        "CHH:2W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 3866,
+        "candidatesTokenCount": 1654,
+        "totalTokenCount": 5520
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "BV:1W",
+        "BV:3W",
+        "CADL:1W",
+        "CALX:1W",
+        "CALX:2W",
+        "CALX:4W",
+        "CAR:2W",
+        "CASK:2W",
+        "CASK:3W",
+        "CBIO:1W",
+        "CBNK:3W",
+        "CBRL:1W",
+        "CBRL:4W",
+        "CBSH:2W",
+        "CBSH:4W",
+        "CDZI:1W",
+        "CDZI:4W",
+        "CGEM:1W",
+        "CGEN:1W",
+        "CHDN:3W",
+        "CHH:1W",
+        "CHH:2W"
+      ]
+    },
+    {
+      "provider": "openrouter",
+      "pass": 1,
+      "label": "production:7cd735a000510f9b0d1c438b7c9f5d5c0e011c721246c15c",
+      "status": "EMPTY_RESPONSE",
+      "output_tokens": 4096,
+      "attempts": 1,
+      "window_statuses": {
+        "CIGI:1W": "EMPTY_RESPONSE",
+        "CIGI:2W": "EMPTY_RESPONSE",
+        "CIGI:3W": "EMPTY_RESPONSE",
+        "CIGI:4W": "EMPTY_RESPONSE",
+        "CLMB:3W": "EMPTY_RESPONSE",
+        "CLOV:3W": "EMPTY_RESPONSE",
+        "CMRC:2W": "EMPTY_RESPONSE",
+        "CNMD:2W": "EMPTY_RESPONSE",
+        "CNMD:3W": "EMPTY_RESPONSE",
+        "CNXN:1W": "EMPTY_RESPONSE",
+        "CNXN:2W": "EMPTY_RESPONSE",
+        "CNXN:3W": "EMPTY_RESPONSE",
+        "CRML:4W": "EMPTY_RESPONSE",
+        "CRNT:2W": "EMPTY_RESPONSE",
+        "CRNT:3W": "EMPTY_RESPONSE",
+        "CRSP:1W": "EMPTY_RESPONSE"
+      },
+      "usage": {
+        "prompt_tokens": 2998,
+        "completion_tokens": 4096,
+        "total_tokens": 7094
+      },
+      "parse_status": "NO_MODEL_TEXT",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "length",
+      "keys": [
+        "CIGI:1W",
+        "CIGI:2W",
+        "CIGI:3W",
+        "CIGI:4W",
+        "CLMB:3W",
+        "CLOV:3W",
+        "CMRC:2W",
+        "CNMD:2W",
+        "CNMD:3W",
+        "CNXN:1W",
+        "CNXN:2W",
+        "CNXN:3W",
+        "CRML:4W",
+        "CRNT:2W",
+        "CRNT:3W",
+        "CRSP:1W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:8785e34d30a20eb04dc875fa9110006293ca7d0303edf1ca",
+      "status": "OK",
+      "output_tokens": 6144,
+      "attempts": 1,
+      "window_statuses": {
+        "CRTO:1W": "OK",
+        "CRTO:4W": "OK",
+        "CRVS:2W": "OK",
+        "CTVA:1W": "OK",
+        "CTVA:4W": "OK",
+        "CTY:3W": "OK",
+        "CTY:4W": "OK",
+        "CVBF:4W": "OK",
+        "CVEO:3W": "OK",
+        "CVI:2W": "OK",
+        "CVI:4W": "OK",
+        "CWBC:4W": "OK",
+        "DAN:1W": "OK",
+        "DCOM:4W": "OK",
+        "DCTH:1W": "OK",
+        "DFH:2W": "OK",
+        "DFH:3W": "OK",
+        "DFH:4W": "OK",
+        "DGXX:1W": "OK",
+        "DHF:4W": "OK",
+        "DIBS:1W": "OK",
+        "DIBS:2W": "OK",
+        "DK:1W": "OK",
+        "DK:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 4061,
+        "candidatesTokenCount": 1657,
+        "totalTokenCount": 5718
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "CRTO:1W",
+        "CRTO:4W",
+        "CRVS:2W",
+        "CTVA:1W",
+        "CTVA:4W",
+        "CTY:3W",
+        "CTY:4W",
+        "CVBF:4W",
+        "CVEO:3W",
+        "CVI:2W",
+        "CVI:4W",
+        "CWBC:4W",
+        "DAN:1W",
+        "DCOM:4W",
+        "DCTH:1W",
+        "DFH:2W",
+        "DFH:3W",
+        "DFH:4W",
+        "DGXX:1W",
+        "DHF:4W",
+        "DIBS:1W",
+        "DIBS:2W",
+        "DK:1W",
+        "DK:4W"
+      ]
+    },
+    {
+      "provider": "openrouter",
+      "pass": 1,
+      "label": "production:3d111e4e14ce74a7524d5cb6e95d0a4b4771751f59c5a7e4",
+      "status": "EMPTY_RESPONSE",
+      "output_tokens": 4096,
+      "attempts": 1,
+      "window_statuses": {
+        "DLO:1W": "EMPTY_RESPONSE",
+        "DOCS:1W": "EMPTY_RESPONSE",
+        "DOCS:2W": "EMPTY_RESPONSE",
+        "DOCS:4W": "EMPTY_RESPONSE",
+        "DOLE:1W": "EMPTY_RESPONSE",
+        "DOLE:2W": "EMPTY_RESPONSE",
+        "DRUG:1W": "EMPTY_RESPONSE",
+        "DRUG:2W": "EMPTY_RESPONSE",
+        "DTIL:2W": "EMPTY_RESPONSE",
+        "DXPE:2W": "EMPTY_RESPONSE",
+        "EDIT:1W": "EMPTY_RESPONSE",
+        "EFC:2W": "EMPTY_RESPONSE",
+        "EFOR:3W": "EMPTY_RESPONSE",
+        "EIG:3W": "EMPTY_RESPONSE",
+        "ELE:1W": "EMPTY_RESPONSE",
+        "ELE:3W": "EMPTY_RESPONSE"
+      },
+      "usage": {
+        "prompt_tokens": 3109,
+        "completion_tokens": 4096,
+        "total_tokens": 7205
+      },
+      "parse_status": "NO_MODEL_TEXT",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "length",
+      "keys": [
+        "DLO:1W",
+        "DOCS:1W",
+        "DOCS:2W",
+        "DOCS:4W",
+        "DOLE:1W",
+        "DOLE:2W",
+        "DRUG:1W",
+        "DRUG:2W",
+        "DTIL:2W",
+        "DXPE:2W",
+        "EDIT:1W",
+        "EFC:2W",
+        "EFOR:3W",
+        "EIG:3W",
+        "ELE:1W",
+        "ELE:3W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 1,
+      "label": "production:9a47d14f01d0b4ea42f0d40fdf7f36cffc8995b3738668a3",
+      "status": "OK",
+      "output_tokens": 2816,
+      "attempts": 1,
+      "window_statuses": {
+        "ELMT:3W": "OK",
+        "ENLT:3W": "OK",
+        "ENS:1W": "OK",
+        "ENS:3W": "OK",
+        "ENVA:3W": "OK",
+        "ENVA:4W": "OK",
+        "EVLV:1W": "OK",
+        "EVTC:2W": "OK",
+        "EVTC:4W": "OK",
+        "EWTX:2W": "OK",
+        "EXP:2W": "INVALID_EVIDENCE_REFERENCE"
+      },
+      "usage": {
+        "prompt_tokens": 1638,
+        "completion_tokens": 685,
+        "total_tokens": 2323
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "ELMT:3W",
+        "ENLT:3W",
+        "ENS:1W",
+        "ENS:3W",
+        "ENVA:3W",
+        "ENVA:4W",
+        "EVLV:1W",
+        "EVTC:2W",
+        "EVTC:4W",
+        "EWTX:2W",
+        "EXP:2W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:8438e490771f26763483048211d82331722b1e56ef414b86",
+      "status": "OK",
+      "output_tokens": 6144,
+      "attempts": 1,
+      "window_statuses": {
+        "EXPO:3W": "OK",
+        "FBP:2W": "OK",
+        "FCEL:3W": "OK",
+        "FCEL:4W": "OK",
+        "FF:1W": "OK",
+        "FIBK:4W": "OK",
+        "FIVN:1W": "OK",
+        "FIVN:2W": "OK",
+        "FLO:1W": "OK",
+        "FLO:3W": "OK",
+        "FLOC:2W": "OK",
+        "FLWS:2W": "OK",
+        "FLWS:4W": "OK",
+        "FMC:1W": "OK",
+        "FMC:3W": "OK",
+        "FMC:4W": "OK",
+        "FND:1W": "OK",
+        "FND:2W": "OK",
+        "FND:3W": "OK",
+        "FORM:1W": "OK",
+        "FORM:3W": "OK",
+        "FORR:3W": "OK",
+        "FORR:4W": "OK",
+        "FOSL:1W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 4603,
+        "candidatesTokenCount": 1882,
+        "totalTokenCount": 6485
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "EXPO:3W",
+        "FBP:2W",
+        "FCEL:3W",
+        "FCEL:4W",
+        "FF:1W",
+        "FIBK:4W",
+        "FIVN:1W",
+        "FIVN:2W",
+        "FLO:1W",
+        "FLO:3W",
+        "FLOC:2W",
+        "FLWS:2W",
+        "FLWS:4W",
+        "FMC:1W",
+        "FMC:3W",
+        "FMC:4W",
+        "FND:1W",
+        "FND:2W",
+        "FND:3W",
+        "FORM:1W",
+        "FORM:3W",
+        "FORR:3W",
+        "FORR:4W",
+        "FOSL:1W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:79e79992aff0d01d13b6bf0de54bee1f36ef3effff26372f",
+      "status": "OK",
+      "output_tokens": 6144,
+      "attempts": 1,
+      "window_statuses": {
+        "FPH:4W": "OK",
+        "FRPH:2W": "OK",
+        "FRT:2W": "OK",
+        "FSV:4W": "OK",
+        "FTDR:2W": "OK",
+        "FTHY:4W": "OK",
+        "FUL:2W": "OK",
+        "FUL:4W": "OK",
+        "FVRR:3W": "OK",
+        "GDOT:1W": "OK",
+        "GDYN:3W": "OK",
+        "GNL:1W": "OK",
+        "GNL:2W": "OK",
+        "GNW:2W": "OK",
+        "GOLF:2W": "OK",
+        "GOOD:2W": "OK",
+        "GRBK:3W": "OK",
+        "GRDN:2W": "OK",
+        "GTN:1W": "OK",
+        "GTX:3W": "OK",
+        "HAPN:1W": "OK",
+        "HAPN:3W": "OK",
+        "HCSG:4W": "OK",
+        "HDSN:3W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 3646,
+        "candidatesTokenCount": 1724,
+        "totalTokenCount": 5370
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "FPH:4W",
+        "FRPH:2W",
+        "FRT:2W",
+        "FSV:4W",
+        "FTDR:2W",
+        "FTHY:4W",
+        "FUL:2W",
+        "FUL:4W",
+        "FVRR:3W",
+        "GDOT:1W",
+        "GDYN:3W",
+        "GNL:1W",
+        "GNL:2W",
+        "GNW:2W",
+        "GOLF:2W",
+        "GOOD:2W",
+        "GRBK:3W",
+        "GRDN:2W",
+        "GTN:1W",
+        "GTX:3W",
+        "HAPN:1W",
+        "HAPN:3W",
+        "HCSG:4W",
+        "HDSN:3W"
+      ]
+    },
+    {
+      "provider": "openrouter",
+      "pass": 1,
+      "label": "production:c727cec0bd230122d76282e4bc54394219116478e47128b7",
+      "status": "EMPTY_RESPONSE",
+      "output_tokens": 4096,
+      "attempts": 1,
+      "window_statuses": {
+        "HE:1W": "EMPTY_RESPONSE",
+        "HGTY:1W": "EMPTY_RESPONSE",
+        "HLF:1W": "EMPTY_RESPONSE",
+        "HLI:2W": "EMPTY_RESPONSE",
+        "HLI:3W": "EMPTY_RESPONSE",
+        "HLIO:1W": "EMPTY_RESPONSE",
+        "HLIO:2W": "EMPTY_RESPONSE",
+        "HLIO:4W": "EMPTY_RESPONSE",
+        "HMN:2W": "EMPTY_RESPONSE",
+        "HMN:3W": "EMPTY_RESPONSE",
+        "HNRG:1W": "EMPTY_RESPONSE",
+        "HR:3W": "EMPTY_RESPONSE",
+        "HRB:1W": "EMPTY_RESPONSE",
+        "HRB:4W": "EMPTY_RESPONSE",
+        "HTB:4W": "EMPTY_RESPONSE",
+        "HTFL:1W": "EMPTY_RESPONSE"
+      },
+      "usage": {
+        "prompt_tokens": 2638,
+        "completion_tokens": 4096,
+        "total_tokens": 6734
+      },
+      "parse_status": "NO_MODEL_TEXT",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "length",
+      "keys": [
+        "HE:1W",
+        "HGTY:1W",
+        "HLF:1W",
+        "HLI:2W",
+        "HLI:3W",
+        "HLIO:1W",
+        "HLIO:2W",
+        "HLIO:4W",
+        "HMN:2W",
+        "HMN:3W",
+        "HNRG:1W",
+        "HR:3W",
+        "HRB:1W",
+        "HRB:4W",
+        "HTB:4W",
+        "HTFL:1W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:3b63e5f667b144bf6641c827cb9aafa4574eaea2d62d59bd",
+      "status": "OK",
+      "output_tokens": 5888,
+      "attempts": 1,
+      "window_statuses": {
+        "HY:2W": "OK",
+        "IBP:1W": "OK",
+        "IBP:2W": "OK",
+        "IBP:3W": "OK",
+        "IBP:4W": "OK",
+        "IMVT:1W": "OK",
+        "INGM:1W": "OK",
+        "INGM:3W": "OK",
+        "INMD:1W": "OK",
+        "INN:2W": "OK",
+        "IRT:2W": "OK",
+        "IRWD:2W": "OK",
+        "IRWD:4W": "OK",
+        "ITRI:3W": "OK",
+        "JAKK:4W": "OK",
+        "KFRC:2W": "OK",
+        "KFRC:3W": "OK",
+        "KIDS:3W": "OK",
+        "KRC:1W": "OK",
+        "KRC:4W": "OK",
+        "KREF:3W": "OK",
+        "KWR:3W": "OK",
+        "LAND:1W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 3473,
+        "candidatesTokenCount": 1575,
+        "totalTokenCount": 5048
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "HY:2W",
+        "IBP:1W",
+        "IBP:2W",
+        "IBP:3W",
+        "IBP:4W",
+        "IMVT:1W",
+        "INGM:1W",
+        "INGM:3W",
+        "INMD:1W",
+        "INN:2W",
+        "IRT:2W",
+        "IRWD:2W",
+        "IRWD:4W",
+        "ITRI:3W",
+        "JAKK:4W",
+        "KFRC:2W",
+        "KFRC:3W",
+        "KIDS:3W",
+        "KRC:1W",
+        "KRC:4W",
+        "KREF:3W",
+        "KWR:3W",
+        "LAND:1W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:16ac8483f3157e336d69cfe07b769e29c11fc4efbe9f0c19",
+      "status": "OK",
+      "output_tokens": 6144,
+      "attempts": 1,
+      "window_statuses": {
+        "LCII:1W": "OK",
+        "LCII:2W": "OK",
+        "LCII:3W": "OK",
+        "LCUT:2W": "OK",
+        "LEA:1W": "OK",
+        "LEA:2W": "OK",
+        "LFCR:2W": "OK",
+        "LGN:1W": "OK",
+        "LIFE:2W": "OK",
+        "LOB:4W": "OK",
+        "LOPE:2W": "OK",
+        "LPG:2W": "OK",
+        "LPG:3W": "OK",
+        "LUNR:1W": "OK",
+        "LUNR:2W": "OK",
+        "LUNR:4W": "OK",
+        "LXU:3W": "OK",
+        "LYCA:1W": "OK",
+        "LYCA:3W": "OK",
+        "LZ:2W": "OK",
+        "M:1W": "OK",
+        "M:2W": "OK",
+        "M:3W": "OK",
+        "M:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 4403,
+        "candidatesTokenCount": 1855,
+        "totalTokenCount": 6258
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "LCII:1W",
+        "LCII:2W",
+        "LCII:3W",
+        "LCUT:2W",
+        "LEA:1W",
+        "LEA:2W",
+        "LFCR:2W",
+        "LGN:1W",
+        "LIFE:2W",
+        "LOB:4W",
+        "LOPE:2W",
+        "LPG:2W",
+        "LPG:3W",
+        "LUNR:1W",
+        "LUNR:2W",
+        "LUNR:4W",
+        "LXU:3W",
+        "LYCA:1W",
+        "LYCA:3W",
+        "LZ:2W",
+        "M:1W",
+        "M:2W",
+        "M:3W",
+        "M:4W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 1,
+      "label": "production:bef23a471d253457feaa2bb9c7f17deac741b096eb1e24d3",
+      "status": "OK",
+      "output_tokens": 2816,
+      "attempts": 1,
+      "window_statuses": {
+        "MAC:1W": "OK",
+        "MAC:2W": "OK",
+        "MBC:1W": "OK",
+        "MBC:2W": "OK",
+        "MBC:3W": "OK",
+        "MBGL:1W": "OK",
+        "MBIN:3W": "OK",
+        "MCHB:3W": "OK",
+        "MCRI:3W": "OK",
+        "MEC:2W": "OK",
+        "MED:3W": "INVALID_EVIDENCE_REFERENCE"
+      },
+      "usage": {
+        "prompt_tokens": 1556,
+        "completion_tokens": 597,
+        "total_tokens": 2153
+      },
+      "parse_status": "OK",
+      "unmatched": [
+        {
+          "ticker": "MBGL",
+          "field": "Digest 1w",
+          "digest": "Mobility Global\u2019s Q3 earnings snapshot was published 2026\u201111\u201112. [MBGL-2]"
+        },
+        {
+          "ticker": "MCHB",
+          "field": "Digest 3w",
+          "digest": "Mechanics Bancorp released its third\u2011quarter 2026 results on 2026\u201110\u201128. [MCHB-3w-2]"
+        }
+      ],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "MAC:1W",
+        "MAC:2W",
+        "MBC:1W",
+        "MBC:2W",
+        "MBC:3W",
+        "MBGL:1W",
+        "MBIN:3W",
+        "MCHB:3W",
+        "MCRI:3W",
+        "MEC:2W",
+        "MED:3W"
+      ]
+    },
+    {
+      "provider": "openrouter",
+      "pass": 1,
+      "label": "production:c7e5c264d72c56d74a9110fb88078ce0859ab9e9e98f7449",
+      "status": "EMPTY_RESPONSE",
+      "output_tokens": 4096,
+      "attempts": 1,
+      "window_statuses": {
+        "MEOH:3W": "EMPTY_RESPONSE",
+        "MIRM:1W": "EMPTY_RESPONSE",
+        "MIRM:3W": "EMPTY_RESPONSE",
+        "MKTX:3W": "EMPTY_RESPONSE",
+        "MLYS:1W": "EMPTY_RESPONSE",
+        "MNRO:1W": "EMPTY_RESPONSE",
+        "MNRO:3W": "EMPTY_RESPONSE",
+        "MOS:1W": "EMPTY_RESPONSE",
+        "MOS:2W": "EMPTY_RESPONSE",
+        "MOS:3W": "EMPTY_RESPONSE",
+        "MP:1W": "EMPTY_RESPONSE",
+        "MP:2W": "EMPTY_RESPONSE",
+        "MP:3W": "EMPTY_RESPONSE",
+        "MPB:1W": "EMPTY_RESPONSE",
+        "MSA:2W": "EMPTY_RESPONSE",
+        "MSGE:2W": "EMPTY_RESPONSE"
+      },
+      "usage": {
+        "prompt_tokens": 2493,
+        "completion_tokens": 4096,
+        "total_tokens": 6589
+      },
+      "parse_status": "NO_MODEL_TEXT",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "length",
+      "keys": [
+        "MEOH:3W",
+        "MIRM:1W",
+        "MIRM:3W",
+        "MKTX:3W",
+        "MLYS:1W",
+        "MNRO:1W",
+        "MNRO:3W",
+        "MOS:1W",
+        "MOS:2W",
+        "MOS:3W",
+        "MP:1W",
+        "MP:2W",
+        "MP:3W",
+        "MPB:1W",
+        "MSA:2W",
+        "MSGE:2W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:2222a8142b06654fb08f2c613c0da07541e74c919410f002",
+      "status": "OK",
+      "output_tokens": 6144,
+      "attempts": 1,
+      "window_statuses": {
+        "MTRX:2W": "OK",
+        "MTUS:2W": "OK",
+        "MUX:1W": "OK",
+        "MWA:2W": "OK",
+        "NAVI:2W": "OK",
+        "NAVI:3W": "OK",
+        "NCNO:3W": "OK",
+        "NEO:1W": "OK",
+        "NEO:3W": "OK",
+        "NEOV:1W": "OK",
+        "NEXA:3W": "OK",
+        "NGVT:2W": "OK",
+        "NGVT:3W": "OK",
+        "NMIH:2W": "OK",
+        "NN:1W": "OK",
+        "NN:3W": "OK",
+        "NN:4W": "OK",
+        "NNI:2W": "OK",
+        "NRIX:2W": "OK",
+        "NSLR:2W": "OK",
+        "NVAX:2W": "OK",
+        "NVAX:4W": "OK",
+        "NVCR:1W": "OK",
+        "NVCR:3W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 4303,
+        "candidatesTokenCount": 1742,
+        "totalTokenCount": 6045
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "MTRX:2W",
+        "MTUS:2W",
+        "MUX:1W",
+        "MWA:2W",
+        "NAVI:2W",
+        "NAVI:3W",
+        "NCNO:3W",
+        "NEO:1W",
+        "NEO:3W",
+        "NEOV:1W",
+        "NEXA:3W",
+        "NGVT:2W",
+        "NGVT:3W",
+        "NMIH:2W",
+        "NN:1W",
+        "NN:3W",
+        "NN:4W",
+        "NNI:2W",
+        "NRIX:2W",
+        "NSLR:2W",
+        "NVAX:2W",
+        "NVAX:4W",
+        "NVCR:1W",
+        "NVCR:3W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:2f7feb34a6189a0d0f4006536a0f07e72dbad6ae7fd0d1c9",
+      "status": "OK",
+      "output_tokens": 6144,
+      "attempts": 1,
+      "window_statuses": {
+        "NVEC:2W": "OK",
+        "NVEC:4W": "OK",
+        "NXRT:2W": "OK",
+        "OFG:2W": "OK",
+        "OFG:4W": "OK",
+        "OII:4W": "OK",
+        "ONB:4W": "OK",
+        "ONDS:1W": "OK",
+        "ONDS:4W": "OK",
+        "OPY:1W": "OK",
+        "OPY:2W": "OK",
+        "OPY:3W": "OK",
+        "OPY:4W": "OK",
+        "ORC:2W": "OK",
+        "ORC:3W": "OK",
+        "ORC:4W": "OK",
+        "ORMP:1W": "OK",
+        "OSUR:1W": "OK",
+        "PAGP:1W": "OK",
+        "PAM:2W": "OK",
+        "PARR:2W": "OK",
+        "PAX:2W": "OK",
+        "PBF:3W": "OK",
+        "PBH:2W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 4336,
+        "candidatesTokenCount": 1723,
+        "totalTokenCount": 6059
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "NVEC:2W",
+        "NVEC:4W",
+        "NXRT:2W",
+        "OFG:2W",
+        "OFG:4W",
+        "OII:4W",
+        "ONB:4W",
+        "ONDS:1W",
+        "ONDS:4W",
+        "OPY:1W",
+        "OPY:2W",
+        "OPY:3W",
+        "OPY:4W",
+        "ORC:2W",
+        "ORC:3W",
+        "ORC:4W",
+        "ORMP:1W",
+        "OSUR:1W",
+        "PAGP:1W",
+        "PAM:2W",
+        "PARR:2W",
+        "PAX:2W",
+        "PBF:3W",
+        "PBH:2W"
+      ]
+    },
+    {
+      "provider": "openrouter",
+      "pass": 1,
+      "label": "production:956bf159f17d8d645a0de1b0fd0a2b7614fbe5bffc168cee",
+      "status": "OK",
+      "output_tokens": 4096,
+      "attempts": 1,
+      "window_statuses": {
+        "PD:2W": "OK",
+        "PDS:3W": "OK",
+        "PEB:2W": "OK",
+        "PEB:3W": "OK",
+        "PEB:4W": "OK",
+        "PEPG:1W": "OK",
+        "PFBC:3W": "OK",
+        "PHAT:3W": "OK",
+        "PL:1W": "OK",
+        "PL:2W": "OK",
+        "PL:3W": "OK",
+        "PL:4W": "OK",
+        "PMM:2W": "OK",
+        "POR:3W": "OK",
+        "PRI:2W": "OK",
+        "PRVA:2W": "OK"
+      },
+      "usage": {
+        "prompt_tokens": 2561,
+        "completion_tokens": 3859,
+        "total_tokens": 6420
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "PD:2W",
+        "PDS:3W",
+        "PEB:2W",
+        "PEB:3W",
+        "PEB:4W",
+        "PEPG:1W",
+        "PFBC:3W",
+        "PHAT:3W",
+        "PL:1W",
+        "PL:2W",
+        "PL:3W",
+        "PL:4W",
+        "PMM:2W",
+        "POR:3W",
+        "PRI:2W",
+        "PRVA:2W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:936e28518fbeba59d1f177333e2b8f430f840ad95e874c95",
+      "status": "OK",
+      "output_tokens": 6144,
+      "attempts": 1,
+      "window_statuses": {
+        "PSFE:1W": "OK",
+        "PSFE:2W": "OK",
+        "PSFE:3W": "OK",
+        "PSNY:4W": "OK",
+        "PTON:1W": "OK",
+        "PTON:2W": "OK",
+        "PURR:1W": "OK",
+        "PURR:2W": "OK",
+        "PURR:3W": "OK",
+        "PURR:4W": "OK",
+        "QMCO:1W": "OK",
+        "QMCO:2W": "OK",
+        "QMCO:4W": "OK",
+        "QS:4W": "OK",
+        "QUBT:1W": "OK",
+        "RCKT:1W": "OK",
+        "RDN:2W": "OK",
+        "RDN:3W": "OK",
+        "RDW:1W": "OK",
+        "RDW:2W": "OK",
+        "RDW:3W": "OK",
+        "RDW:4W": "OK",
+        "RES:3W": "OK",
+        "RLI:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 5001,
+        "candidatesTokenCount": 1752,
+        "totalTokenCount": 6753
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "PSFE:1W",
+        "PSFE:2W",
+        "PSFE:3W",
+        "PSNY:4W",
+        "PTON:1W",
+        "PTON:2W",
+        "PURR:1W",
+        "PURR:2W",
+        "PURR:3W",
+        "PURR:4W",
+        "QMCO:1W",
+        "QMCO:2W",
+        "QMCO:4W",
+        "QS:4W",
+        "QUBT:1W",
+        "RCKT:1W",
+        "RDN:2W",
+        "RDN:3W",
+        "RDW:1W",
+        "RDW:2W",
+        "RDW:3W",
+        "RDW:4W",
+        "RES:3W",
+        "RLI:4W"
+      ]
+    },
+    {
+      "provider": "openrouter",
+      "pass": 1,
+      "label": "production:03d41549c8be80783594999aa90225afdabfcfdc3f95e04c",
+      "status": "EMPTY_RESPONSE",
+      "output_tokens": 4096,
+      "attempts": 1,
+      "window_statuses": {
+        "RMBS:1W": "EMPTY_RESPONSE",
+        "RMBS:3W": "EMPTY_RESPONSE",
+        "RTSN:1W": "EMPTY_RESPONSE",
+        "RTSN:2W": "EMPTY_RESPONSE",
+        "RUM:1W": "EMPTY_RESPONSE",
+        "RWT:2W": "EMPTY_RESPONSE",
+        "RXO:1W": "EMPTY_RESPONSE",
+        "RXO:3W": "EMPTY_RESPONSE",
+        "RZLT:1W": "EMPTY_RESPONSE",
+        "SAFE:2W": "EMPTY_RESPONSE",
+        "SAIA:2W": "EMPTY_RESPONSE",
+        "SAIA:3W": "EMPTY_RESPONSE",
+        "SANA:2W": "EMPTY_RESPONSE",
+        "SANM:1W": "EMPTY_RESPONSE",
+        "SB:1W": "EMPTY_RESPONSE",
+        "SB:3W": "EMPTY_RESPONSE"
+      },
+      "usage": {
+        "prompt_tokens": 2726,
+        "completion_tokens": 4096,
+        "total_tokens": 6822
+      },
+      "parse_status": "NO_MODEL_TEXT",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "length",
+      "keys": [
+        "RMBS:1W",
+        "RMBS:3W",
+        "RTSN:1W",
+        "RTSN:2W",
+        "RUM:1W",
+        "RWT:2W",
+        "RXO:1W",
+        "RXO:3W",
+        "RZLT:1W",
+        "SAFE:2W",
+        "SAIA:2W",
+        "SAIA:3W",
+        "SANA:2W",
+        "SANM:1W",
+        "SB:1W",
+        "SB:3W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:430469b26664da095180f9c1e5053a6e64a73f80974eae88",
+      "status": "OK",
+      "output_tokens": 6144,
+      "attempts": 1,
+      "window_statuses": {
+        "SCM:1W": "OK",
+        "SDRL:2W": "OK",
+        "SDRL:4W": "OK",
+        "SECZ:1W": "OK",
+        "SECZ:2W": "OK",
+        "SECZ:3W": "OK",
+        "SECZ:4W": "OK",
+        "SFBS:4W": "OK",
+        "SHAK:1W": "OK",
+        "SHAK:2W": "OK",
+        "SHAK:3W": "OK",
+        "SHLS:1W": "OK",
+        "SHLS:2W": "OK",
+        "SI:3W": "OK",
+        "SIMO:1W": "OK",
+        "SIMO:2W": "OK",
+        "SIMO:3W": "OK",
+        "SJT:1W": "OK",
+        "SKT:2W": "OK",
+        "SKYH:1W": "OK",
+        "SLS:1W": "OK",
+        "SLS:2W": "OK",
+        "SLS:3W": "OK",
+        "SLS:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 6129,
+        "candidatesTokenCount": 1976,
+        "totalTokenCount": 8105
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "SCM:1W",
+        "SDRL:2W",
+        "SDRL:4W",
+        "SECZ:1W",
+        "SECZ:2W",
+        "SECZ:3W",
+        "SECZ:4W",
+        "SFBS:4W",
+        "SHAK:1W",
+        "SHAK:2W",
+        "SHAK:3W",
+        "SHLS:1W",
+        "SHLS:2W",
+        "SI:3W",
+        "SIMO:1W",
+        "SIMO:2W",
+        "SIMO:3W",
+        "SJT:1W",
+        "SKT:2W",
+        "SKYH:1W",
+        "SLS:1W",
+        "SLS:2W",
+        "SLS:3W",
+        "SLS:4W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 1,
+      "label": "production:803767067d890479720e17d514420b7df3d406f7dae14341",
+      "status": "OK",
+      "output_tokens": 1280,
+      "attempts": 1,
+      "window_statuses": {
+        "SND:1W": "OK",
+        "SNDR:2W": "OK",
+        "SNDR:3W": "OK",
+        "SNDR:4W": "OK",
+        "SOUN:1W": "OK"
+      },
+      "usage": {
+        "prompt_tokens": 1154,
+        "completion_tokens": 413,
+        "total_tokens": 1567
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "SND:1W",
+        "SNDR:2W",
+        "SNDR:3W",
+        "SNDR:4W",
+        "SOUN:1W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:e3291512ce74d3f3f1b54fbb7c3d04b5e2e32f7e149f3bcd",
+      "status": "OK",
+      "output_tokens": 6144,
+      "attempts": 1,
+      "window_statuses": {
+        "SPB:1W": "OK",
+        "SPB:2W": "OK",
+        "SPB:3W": "OK",
+        "SPT:2W": "OK",
+        "SRI:2W": "OK",
+        "SRI:3W": "OK",
+        "SRTA:3W": "OK",
+        "SSL:2W": "OK",
+        "STDN:1W": "OK",
+        "STRA:2W": "OK",
+        "STRL:1W": "OK",
+        "STRL:3W": "OK",
+        "SVC:1W": "OK",
+        "SVC:2W": "OK",
+        "SWMR:3W": "OK",
+        "SYBT:3W": "OK",
+        "TARA:1W": "OK",
+        "TBBK:1W": "OK",
+        "TBBK:3W": "OK",
+        "TDAY:1W": "OK",
+        "TDAY:3W": "OK",
+        "TDAY:4W": "OK",
+        "TG:1W": "OK",
+        "THG:3W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 3976,
+        "candidatesTokenCount": 1726,
+        "totalTokenCount": 5702
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "SPB:1W",
+        "SPB:2W",
+        "SPB:3W",
+        "SPT:2W",
+        "SRI:2W",
+        "SRI:3W",
+        "SRTA:3W",
+        "SSL:2W",
+        "STDN:1W",
+        "STRA:2W",
+        "STRL:1W",
+        "STRL:3W",
+        "SVC:1W",
+        "SVC:2W",
+        "SWMR:3W",
+        "SYBT:3W",
+        "TARA:1W",
+        "TBBK:1W",
+        "TBBK:3W",
+        "TDAY:1W",
+        "TDAY:3W",
+        "TDAY:4W",
+        "TG:1W",
+        "THG:3W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 1,
+      "label": "production:a222da9c589d385e554ca4bd310c37703584cfb43153608b",
+      "status": "OK",
+      "output_tokens": 2816,
+      "attempts": 1,
+      "window_statuses": {
+        "THO:4W": "OK",
+        "TIC:2W": "OK",
+        "TKC:1W": "OK",
+        "TLSI:3W": "OK",
+        "TNET:3W": "OK",
+        "TNL:3W": "OK",
+        "TPB:1W": "OK",
+        "TPG:1W": "OK",
+        "TPG:2W": "OK",
+        "TPG:3W": "OK",
+        "TR:1W": "INVALID_EVIDENCE_REFERENCE"
+      },
+      "usage": {
+        "prompt_tokens": 1408,
+        "completion_tokens": 531,
+        "total_tokens": 1939
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "THO:4W",
+        "TIC:2W",
+        "TKC:1W",
+        "TLSI:3W",
+        "TNET:3W",
+        "TNL:3W",
+        "TPB:1W",
+        "TPG:1W",
+        "TPG:2W",
+        "TPG:3W",
+        "TR:1W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:d36f69455dc6709a4af49d37d903cbfae33751cd145ca811",
+      "status": "OK",
+      "output_tokens": 6144,
+      "attempts": 1,
+      "window_statuses": {
+        "TRC:1W": "OK",
+        "TRC:2W": "OK",
+        "TREX:1W": "OK",
+        "TREX:2W": "OK",
+        "TREX:4W": "OK",
+        "TRTX:3W": "OK",
+        "TTD:1W": "OK",
+        "TTD:2W": "OK",
+        "TTD:3W": "OK",
+        "TTD:4W": "OK",
+        "TTI:2W": "OK",
+        "UA:1W": "OK",
+        "UA:2W": "OK",
+        "UA:3W": "OK",
+        "UA:4W": "OK",
+        "UCTT:3W": "OK",
+        "UFPI:3W": "OK",
+        "UFPT:2W": "OK",
+        "ULCC:1W": "OK",
+        "ULCC:2W": "OK",
+        "ULCC:3W": "OK",
+        "ULCC:4W": "OK",
+        "UNF:3W": "OK",
+        "UNF:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 5070,
+        "candidatesTokenCount": 1692,
+        "totalTokenCount": 6762
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "TRC:1W",
+        "TRC:2W",
+        "TREX:1W",
+        "TREX:2W",
+        "TREX:4W",
+        "TRTX:3W",
+        "TTD:1W",
+        "TTD:2W",
+        "TTD:3W",
+        "TTD:4W",
+        "TTI:2W",
+        "UA:1W",
+        "UA:2W",
+        "UA:3W",
+        "UA:4W",
+        "UCTT:3W",
+        "UFPI:3W",
+        "UFPT:2W",
+        "ULCC:1W",
+        "ULCC:2W",
+        "ULCC:3W",
+        "ULCC:4W",
+        "UNF:3W",
+        "UNF:4W"
+      ]
+    },
+    {
+      "provider": "openrouter",
+      "pass": 1,
+      "label": "production:d0710b4702e764bc647b719f3984d17bcf9b7d39a81fd10c",
+      "status": "OUTPUT_TRUNCATED",
+      "output_tokens": 3840,
+      "attempts": 1,
+      "window_statuses": {
+        "UPBD:3W": "OK",
+        "UPST:2W": "OK",
+        "UPST:3W": "OUTPUT_TRUNCATED",
+        "VAC:2W": "OUTPUT_TRUNCATED",
+        "VAC:4W": "OUTPUT_TRUNCATED",
+        "VCTR:1W": "OUTPUT_TRUNCATED",
+        "VCTR:2W": "OUTPUT_TRUNCATED",
+        "VEL:2W": "OUTPUT_TRUNCATED",
+        "VEL:4W": "OUTPUT_TRUNCATED",
+        "VFS:4W": "OUTPUT_TRUNCATED",
+        "VIAV:2W": "OUTPUT_TRUNCATED",
+        "VICR:4W": "OUTPUT_TRUNCATED",
+        "VIR:1W": "OUTPUT_TRUNCATED",
+        "VIR:2W": "OUTPUT_TRUNCATED",
+        "VIR:4W": "OUTPUT_TRUNCATED"
+      },
+      "usage": {
+        "prompt_tokens": 3219,
+        "completion_tokens": 3840,
+        "total_tokens": 7059
+      },
+      "parse_status": "MODEL_PARTIAL_JSON",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "length",
+      "unparsed_response": "{\"digests\": [{\"ticker\": \"UPBD\", \"field\": \"Digest 3w\", \"digest\": \"Upbound Group released a Q3 earnings snapshot on 2026-10-29T11:22:00Z [UPBD-3w-1]\"}, {\"ticker\": \"UPST\", \"field\": \"Digest 2w\", \"digest\": \"Upstart published October 2026 originations and latest UMI, and announced Q3 2026 results on 2026-11-03T12:02:00Z and 2026-11-03T12:00:00Z [UPST-2w-1][UPST-2w-2]\"}, {\"ticker\": \"UPST\", \"field\": \"Digest 3w\", \"digest\": \"On 2026-10-26, Yahoo Finance published interviews from Money 20/20 2026 featuring CEOs of Pipe, Taktile, Charge",
+      "keys": [
+        "UPBD:3W",
+        "UPST:2W",
+        "UPST:3W",
+        "VAC:2W",
+        "VAC:4W",
+        "VCTR:1W",
+        "VCTR:2W",
+        "VEL:2W",
+        "VEL:4W",
+        "VFS:4W",
+        "VIAV:2W",
+        "VICR:4W",
+        "VIR:1W",
+        "VIR:2W",
+        "VIR:4W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 1,
+      "label": "production:64be7642385b33fe6f54b9578c35abb957948d7f1a5f3e12",
+      "status": "OK",
+      "output_tokens": 5376,
+      "attempts": 1,
+      "window_statuses": {
+        "VITL:2W": "OK",
+        "VITL:3W": "OK",
+        "VITL:4W": "OK",
+        "VOYA:2W": "OK",
+        "VPG:2W": "OK",
+        "VSEC:1W": "OK",
+        "VSEC:2W": "OK",
+        "VVX:2W": "OK",
+        "WEN:1W": "OK",
+        "WEN:2W": "OK",
+        "WEN:3W": "OK",
+        "WEN:4W": "OK",
+        "WEX:1W": "OK",
+        "WEX:3W": "OK",
+        "WK:2W": "OK",
+        "WK:3W": "OK",
+        "WLDN:2W": "OK",
+        "WLFC:2W": "OK",
+        "WLK:2W": "OK",
+        "WMK:2W": "OK",
+        "WNC:3W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 5290,
+        "candidatesTokenCount": 1946,
+        "totalTokenCount": 7236
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "VITL:2W",
+        "VITL:3W",
+        "VITL:4W",
+        "VOYA:2W",
+        "VPG:2W",
+        "VSEC:1W",
+        "VSEC:2W",
+        "VVX:2W",
+        "WEN:1W",
+        "WEN:2W",
+        "WEN:3W",
+        "WEN:4W",
+        "WEX:1W",
+        "WEX:3W",
+        "WK:2W",
+        "WK:3W",
+        "WLDN:2W",
+        "WLFC:2W",
+        "WLK:2W",
+        "WMK:2W",
+        "WNC:3W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 2,
+      "label": "production:9ea15e37cc136d3284c55971be9299beea74e2a38f81cb3a",
+      "status": "OK",
+      "output_tokens": 6144,
+      "attempts": 1,
+      "window_statuses": {
+        "WT:1W": "OK",
+        "WT:2W": "OK",
+        "WT:3W": "OK",
+        "WT:4W": "OK",
+        "XHR:2W": "OK",
+        "XP:3W": "OK",
+        "YSS:1W": "OK",
+        "ZYME:3W": "OK",
+        "AHRT:2W": "OK",
+        "AKTS:1W": "OK",
+        "ALM:1W": "OK",
+        "ALNT:2W": "OK",
+        "ALRS:3W": "OK",
+        "ALV:1W": "OK",
+        "ALV:2W": "OK",
+        "ALV:3W": "OK",
+        "ATEX:1W": "OK",
+        "ATRO:1W": "OK",
+        "AUB:4W": "OK",
+        "AUGO:2W": "OK",
+        "AUGO:3W": "OK",
+        "AUNA:4W": "OK",
+        "AVNT:2W": "OK",
+        "BANR:4W": "OK"
+      },
+      "usage": {
+        "promptTokenCount": 4893,
+        "candidatesTokenCount": 2057,
+        "totalTokenCount": 6950
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "STOP",
+      "keys": [
+        "WT:1W",
+        "WT:2W",
+        "WT:3W",
+        "WT:4W",
+        "XHR:2W",
+        "XP:3W",
+        "YSS:1W",
+        "ZYME:3W",
+        "AHRT:2W",
+        "AKTS:1W",
+        "ALM:1W",
+        "ALNT:2W",
+        "ALRS:3W",
+        "ALV:1W",
+        "ALV:2W",
+        "ALV:3W",
+        "ATEX:1W",
+        "ATRO:1W",
+        "AUB:4W",
+        "AUGO:2W",
+        "AUGO:3W",
+        "AUNA:4W",
+        "AVNT:2W",
+        "BANR:4W"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pass": 2,
+      "label": "production:2ebd88259299dc563a0478a4335616e552f9119ed3e73ff8",
+      "status": "REQUEST_BUDGET_EXHAUSTED",
+      "output_tokens": 6144,
+      "attempts": 0,
+      "window_statuses": {
+        "BBCP:2W": "REQUEST_BUDGET_EXHAUSTED",
+        "BBDC:2W": "REQUEST_BUDGET_EXHAUSTED",
+        "CIGI:1W": "REQUEST_BUDGET_EXHAUSTED",
+        "CIGI:2W": "REQUEST_BUDGET_EXHAUSTED",
+        "CIGI:3W": "REQUEST_BUDGET_EXHAUSTED",
+        "CIGI:4W": "REQUEST_BUDGET_EXHAUSTED",
+        "CLMB:3W": "REQUEST_BUDGET_EXHAUSTED",
+        "CLOV:3W": "REQUEST_BUDGET_EXHAUSTED",
+        "CMRC:2W": "REQUEST_BUDGET_EXHAUSTED",
+        "CNMD:2W": "REQUEST_BUDGET_EXHAUSTED",
+        "CNMD:3W": "REQUEST_BUDGET_EXHAUSTED",
+        "CNXN:1W": "REQUEST_BUDGET_EXHAUSTED",
+        "CNXN:2W": "REQUEST_BUDGET_EXHAUSTED",
+        "CNXN:3W": "REQUEST_BUDGET_EXHAUSTED",
+        "CRML:4W": "REQUEST_BUDGET_EXHAUSTED",
+        "CRNT:2W": "REQUEST_BUDGET_EXHAUSTED",
+        "CRNT:3W": "REQUEST_BUDGET_EXHAUSTED",
+        "CRSP:1W": "REQUEST_BUDGET_EXHAUSTED",
+        "DLO:1W": "REQUEST_BUDGET_EXHAUSTED",
+        "DOCS:1W": "REQUEST_BUDGET_EXHAUSTED",
+        "DOCS:2W": "REQUEST_BUDGET_EXHAUSTED",
+        "DOCS:4W": "REQUEST_BUDGET_EXHAUSTED",
+        "DOLE:1W": "REQUEST_BUDGET_EXHAUSTED",
+        "DOLE:2W": "REQUEST_BUDGET_EXHAUSTED"
+      },
+      "usage": {},
+      "parse_status": "NO_MODEL_TEXT",
+      "unmatched": [],
+      "provider_paused": true,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "BBCP:2W",
+        "BBDC:2W",
+        "CIGI:1W",
+        "CIGI:2W",
+        "CIGI:3W",
+        "CIGI:4W",
+        "CLMB:3W",
+        "CLOV:3W",
+        "CMRC:2W",
+        "CNMD:2W",
+        "CNMD:3W",
+        "CNXN:1W",
+        "CNXN:2W",
+        "CNXN:3W",
+        "CRML:4W",
+        "CRNT:2W",
+        "CRNT:3W",
+        "CRSP:1W",
+        "DLO:1W",
+        "DOCS:1W",
+        "DOCS:2W",
+        "DOCS:4W",
+        "DOLE:1W",
+        "DOLE:2W"
+      ]
+    },
+    {
+      "provider": "openrouter",
+      "pass": 2,
+      "label": "production:89b647aea78fab12c31f3bb324f95642f6e1038c62e0d3ce",
+      "status": "EMPTY_RESPONSE",
+      "output_tokens": 512,
+      "attempts": 1,
+      "window_statuses": {
+        "BBCP:2W": "EMPTY_RESPONSE",
+        "BBDC:2W": "EMPTY_RESPONSE"
+      },
+      "usage": {
+        "prompt_tokens": 493,
+        "completion_tokens": 512,
+        "total_tokens": 1005
+      },
+      "parse_status": "NO_MODEL_TEXT",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "length",
+      "keys": [
+        "BBCP:2W",
+        "BBDC:2W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 2,
+      "label": "production:a7ea460e2cc53505859dd0579e3ef2458e73bb570ac427b2",
+      "status": "OK",
+      "output_tokens": 1792,
+      "attempts": 1,
+      "window_statuses": {
+        "CIGI:1W": "INVALID_EVIDENCE_REFERENCE",
+        "CIGI:2W": "INVALID_EVIDENCE_REFERENCE",
+        "CIGI:3W": "INVALID_EVIDENCE_REFERENCE",
+        "CIGI:4W": "INVALID_EVIDENCE_REFERENCE",
+        "CLMB:3W": "INVALID_EVIDENCE_REFERENCE",
+        "CLOV:3W": "INVALID_EVIDENCE_REFERENCE",
+        "CMRC:2W": "INVALID_EVIDENCE_REFERENCE"
+      },
+      "usage": {
+        "prompt_tokens": 1639,
+        "completion_tokens": 606,
+        "total_tokens": 2245
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "CIGI:1W",
+        "CIGI:2W",
+        "CIGI:3W",
+        "CIGI:4W",
+        "CLMB:3W",
+        "CLOV:3W",
+        "CMRC:2W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 2,
+      "label": "production:25da61e039dfec85b647cf2c90e870b0abbed20c6f091c67",
+      "status": "OK",
+      "output_tokens": 2560,
+      "attempts": 1,
+      "window_statuses": {
+        "CNMD:2W": "OK",
+        "CNMD:3W": "OK",
+        "CNXN:1W": "OK",
+        "CNXN:2W": "OK",
+        "CNXN:3W": "OK",
+        "CRML:4W": "OK",
+        "CRNT:2W": "OK",
+        "CRNT:3W": "OK",
+        "CRSP:1W": "OK",
+        "DLO:1W": "OK"
+      },
+      "usage": {
+        "prompt_tokens": 1293,
+        "completion_tokens": 517,
+        "total_tokens": 1810
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "CNMD:2W",
+        "CNMD:3W",
+        "CNXN:1W",
+        "CNXN:2W",
+        "CNXN:3W",
+        "CRML:4W",
+        "CRNT:2W",
+        "CRNT:3W",
+        "CRSP:1W",
+        "DLO:1W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 2,
+      "label": "production:5987c62c633873400ea6c7403801acd2a76a47dfe95add4b",
+      "status": "OK",
+      "output_tokens": 2048,
+      "attempts": 1,
+      "window_statuses": {
+        "DOCS:1W": "DIGEST_NOT_RETURNED",
+        "DOCS:2W": "DIGEST_NOT_RETURNED",
+        "DOCS:4W": "DIGEST_NOT_RETURNED",
+        "DOLE:1W": "DIGEST_NOT_RETURNED",
+        "DOLE:2W": "DIGEST_NOT_RETURNED",
+        "DRUG:1W": "DIGEST_NOT_RETURNED",
+        "DRUG:2W": "DIGEST_NOT_RETURNED",
+        "DTIL:2W": "DIGEST_NOT_RETURNED"
+      },
+      "usage": {
+        "prompt_tokens": 1744,
+        "completion_tokens": 592,
+        "total_tokens": 2336
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "DOCS:1W",
+        "DOCS:2W",
+        "DOCS:4W",
+        "DOLE:1W",
+        "DOLE:2W",
+        "DRUG:1W",
+        "DRUG:2W",
+        "DTIL:2W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 2,
+      "label": "production:590f67f3934f0793f5c6ddd67883cb84487022dd6a805358",
+      "status": "OK",
+      "output_tokens": 2560,
+      "attempts": 1,
+      "window_statuses": {
+        "DXPE:2W": "OK",
+        "EDIT:1W": "OK",
+        "EFC:2W": "OK",
+        "EFOR:3W": "OK",
+        "EIG:3W": "OK",
+        "ELE:1W": "OK",
+        "ELE:3W": "OK",
+        "HE:1W": "OK",
+        "HGTY:1W": "OK",
+        "HLF:1W": "INVALID_EVIDENCE_REFERENCE"
+      },
+      "usage": {
+        "prompt_tokens": 1302,
+        "completion_tokens": 564,
+        "total_tokens": 1866
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "DXPE:2W",
+        "EDIT:1W",
+        "EFC:2W",
+        "EFOR:3W",
+        "EIG:3W",
+        "ELE:1W",
+        "ELE:3W",
+        "HE:1W",
+        "HGTY:1W",
+        "HLF:1W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 2,
+      "label": "production:369a204c384a7bfc0555b336ddd54b10851b07372b4d7f0d",
+      "status": "OK",
+      "output_tokens": 2304,
+      "attempts": 1,
+      "window_statuses": {
+        "HLI:2W": "OK",
+        "HLI:3W": "OK",
+        "HLIO:1W": "OK",
+        "HLIO:2W": "OK",
+        "HLIO:4W": "OK",
+        "HMN:2W": "OK",
+        "HMN:3W": "OK",
+        "HNRG:1W": "OK",
+        "HR:3W": "OK"
+      },
+      "usage": {
+        "prompt_tokens": 1474,
+        "completion_tokens": 750,
+        "total_tokens": 2224
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "HLI:2W",
+        "HLI:3W",
+        "HLIO:1W",
+        "HLIO:2W",
+        "HLIO:4W",
+        "HMN:2W",
+        "HMN:3W",
+        "HNRG:1W",
+        "HR:3W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 2,
+      "label": "production:c87c2a3d37f7b1f8879b5f7808eb5b171277ee631c0d45c5",
+      "status": "OK",
+      "output_tokens": 2816,
+      "attempts": 1,
+      "window_statuses": {
+        "HRB:1W": "OK",
+        "HRB:4W": "OK",
+        "HTB:4W": "OK",
+        "HTFL:1W": "OK",
+        "MEOH:3W": "OK",
+        "MIRM:1W": "OK",
+        "MIRM:3W": "OK",
+        "MKTX:3W": "OK",
+        "MLYS:1W": "OK",
+        "MNRO:1W": "OK",
+        "MNRO:3W": "OK"
+      },
+      "usage": {
+        "prompt_tokens": 1588,
+        "completion_tokens": 943,
+        "total_tokens": 2531
+      },
+      "parse_status": "OK",
+      "unmatched": [
+        {
+          "ticker": "MIRM",
+          "field": "Digest 1w",
+          "digest": "GeneDx and Mirum announced a partnership to provide genetic tests for cholestasis, cataracts, or PBD\u2011ZSD on 2026\u201111\u201106, as reported by Yahoo Finance. The announcement was published on 2026\u201111\u201106\u202f[MIRM-2]."
+        },
+        {
+          "ticker": "MNRO",
+          "field": "Digest 3w",
+          "digest": "Monro, Inc. announced its second quarter fiscal 2027 financial results on 2026\u201110\u201129, via BusinessWire. The announcement was published on 2026\u201110\u201129\u202f[MNRO-3w-2]."
+        }
+      ],
+      "provider_paused": false,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "keys": [
+        "HRB:1W",
+        "HRB:4W",
+        "HTB:4W",
+        "HTFL:1W",
+        "MEOH:3W",
+        "MIRM:1W",
+        "MIRM:3W",
+        "MKTX:3W",
+        "MLYS:1W",
+        "MNRO:1W",
+        "MNRO:3W"
+      ]
+    },
+    {
+      "provider": "groq",
+      "pass": 2,
+      "label": "production:d680d626afe705a7ac2a6d1794ac18514b54bd1f09e1e1b7",
+      "status": "PACING_WAIT_EXCEEDS_BUDGET",
+      "output_tokens": 2048,
+      "attempts": 0,
+      "window_statuses": {
+        "MOS:1W": "PACING_WAIT_EXCEEDS_BUDGET",
+        "MOS:2W": "PACING_WAIT_EXCEEDS_BUDGET",
+        "MOS:3W": "PACING_WAIT_EXCEEDS_BUDGET",
+        "MP:1W": "PACING_WAIT_EXCEEDS_BUDGET",
+        "MP:2W": "PACING_WAIT_EXCEEDS_BUDGET",
+        "MP:3W": "PACING_WAIT_EXCEEDS_BUDGET",
+        "MPB:1W": "PACING_WAIT_EXCEEDS_BUDGET",
+        "MSA:2W": "PACING_WAIT_EXCEEDS_BUDGET"
+      },
+      "usage": {},
+      "parse_status": "NO_MODEL_TEXT",
+      "unmatched": [],
+      "provider_paused": true,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "MOS:1W",
+        "MOS:2W",
+        "MOS:3W",
+        "MP:1W",
+        "MP:2W",
+        "MP:3W",
+        "MPB:1W",
+        "MSA:2W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:f8fece1937a611f7ceccb065f50b8b88b0687e2337c812bf",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "BBCP:2W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "BBCP:2W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:7a6cd41af019adde78dd36e47c8bb325af266261d02f19c6",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "BBDC:2W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "BBDC:2W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:bdccf9321fe7e25ebfe96f4e683356bcb1f4a7072281be7b",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 3,
+      "window_statuses": {
+        "DOCS:1W": "HTTP_422",
+        "DOCS:2W": "FALLBACK_URL_SUMMARY_UNVERIFIED",
+        "DOCS:4W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 3,
+        "url_fetch_attempts": 3,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "DOCS:1W",
+        "DOCS:2W",
+        "DOCS:4W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:1edf7f9cbf36499c9bb3d39055fc7f69d259aa985540521b",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 2,
+      "window_statuses": {
+        "DOLE:1W": "FALLBACK_URL_SUMMARY_UNVERIFIED",
+        "DOLE:2W": "HTTP_422"
+      },
+      "usage": {
+        "requests": 2,
+        "url_fetch_attempts": 2,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "DOLE:1W",
+        "DOLE:2W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:f7dd942d4f3c83770e3ee762f897bdbe7ba32c9ac6b83a9d",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 2,
+      "window_statuses": {
+        "DRUG:1W": "FALLBACK_URL_SUMMARY_UNVERIFIED",
+        "DRUG:2W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 2,
+        "url_fetch_attempts": 2,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "DRUG:1W",
+        "DRUG:2W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:2800311c1692234b831f0dfd65b4abf880f3e6694c1168fb",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "DTIL:2W": "HTTP_422"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "DTIL:2W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:8908fe8d4892025328085cec61fafae77482818a20c4d285",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 3,
+      "window_statuses": {
+        "MOS:1W": "FALLBACK_URL_SUMMARY_UNVERIFIED",
+        "MOS:2W": "FALLBACK_URL_SUMMARY_UNVERIFIED",
+        "MOS:3W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 3,
+        "url_fetch_attempts": 3,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "MOS:1W",
+        "MOS:2W",
+        "MOS:3W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:47b07beb8444815149a423ce7e67676cfcbc26749b208aab",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 3,
+      "window_statuses": {
+        "MP:1W": "FALLBACK_URL_SUMMARY_UNVERIFIED",
+        "MP:2W": "HTTP_422",
+        "MP:3W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 3,
+        "url_fetch_attempts": 3,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "MP:1W",
+        "MP:2W",
+        "MP:3W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:92769121ce4f595bb2140406dae1602ccf064f0c36f4ef58",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "MPB:1W": "HTTP_422"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "MPB:1W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:db3caab7b26f7105775077540ce563b77cf79be6b46b841d",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "MSA:2W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "MSA:2W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:d956048dde76be90e466501a3e8247106c898d854727ec14",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "MSGE:2W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "MSGE:2W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:92e5c395a956d485534b153234073636079d9947747a5a9d",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 2,
+      "window_statuses": {
+        "RMBS:1W": "FALLBACK_URL_SUMMARY_UNVERIFIED",
+        "RMBS:3W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 2,
+        "url_fetch_attempts": 2,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "RMBS:1W",
+        "RMBS:3W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:0f34e76beb910240365bf64a72390e0506963fc3f071c630",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 2,
+      "window_statuses": {
+        "RTSN:1W": "FALLBACK_URL_SUMMARY_UNVERIFIED",
+        "RTSN:2W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 2,
+        "url_fetch_attempts": 2,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "RTSN:1W",
+        "RTSN:2W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:31dfa91789f657b4bd216b0faddaa3d222d5c12bd328e49a",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "RUM:1W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "RUM:1W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:5f84817c7372913052c9bc523a3f1ac09b01f2234faec968",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "RWT:2W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "RWT:2W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:281c7847f2df2c8a0a5d79444dc5563de6d08f8ce3e70a99",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 2,
+      "window_statuses": {
+        "RXO:1W": "HTTP_422",
+        "RXO:3W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 2,
+        "url_fetch_attempts": 2,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "RXO:1W",
+        "RXO:3W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:1bf7982e919b63ffceee8c2dc2368399644984bce819aa37",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "RZLT:1W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "RZLT:1W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:89f308bd6c9b80e8d40c542388d8fae4d020f75335d42382",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "SAFE:2W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "SAFE:2W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:a9db3ba3aa6b0591f7b9874403d6e69eafda7d4671bbd64f",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 2,
+      "window_statuses": {
+        "SAIA:2W": "FALLBACK_URL_SUMMARY_UNVERIFIED",
+        "SAIA:3W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 2,
+        "url_fetch_attempts": 2,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "SAIA:2W",
+        "SAIA:3W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:a306b647b00e78f9bf156535158625432cd25aabaa923195",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "SANA:2W": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "SANA:2W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:2c0c46b13ae45463c0aa13c955a314c33e934e4a54148849",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "SANM:1W": "HTTP_422"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "SANM:1W"
+      ]
+    },
+    {
+      "provider": "summarize",
+      "pass": "fallback",
+      "label": "production:c22e49216d6fad0b0dc7dbc6802cf5e8573b58473afad2fe",
+      "status": "PROVIDER_DEADLINE_EXCEEDED",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "SB:1W": "FALLBACK_URL_SUMMARY_UNVERIFIED",
+        "SB:3W": "PROVIDER_DEADLINE_EXCEEDED"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 0
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": true,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "SB:1W",
+        "SB:3W"
+      ]
+    },
+    {
+      "provider": "github",
+      "pass": "fallback",
+      "label": "production:48d0f5327fa0645a72bf7d9c64ec60a778a015b345d72abd",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "DOCS:1W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "DOCS:1W"
+      ]
+    },
+    {
+      "provider": "github",
+      "pass": "fallback",
+      "label": "production:af78b8e01dccc87f8838dfb89fcf344144f8c91973558291",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "DOLE:2W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "DOLE:2W"
+      ]
+    },
+    {
+      "provider": "github",
+      "pass": "fallback",
+      "label": "production:66f55a4cbd273fe2dccd819624c615ad33065ddb31c14558",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "DTIL:2W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "DTIL:2W"
+      ]
+    },
+    {
+      "provider": "github",
+      "pass": "fallback",
+      "label": "production:11c6e6b952789d2e557663276dd6c33ab33ee487b31ae8e9",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "MP:2W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "MP:2W"
+      ]
+    },
+    {
+      "provider": "github",
+      "pass": "fallback",
+      "label": "production:b5fed0beaf9aa78fdb0c61fefb2b59827d2c567d148dda45",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "MPB:1W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "MPB:1W"
+      ]
+    },
+    {
+      "provider": "github",
+      "pass": "fallback",
+      "label": "production:8f3162d4c6f8ae09f24f6666fcecafe2d476bc699221b579",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "RXO:1W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "RXO:1W"
+      ]
+    },
+    {
+      "provider": "github",
+      "pass": "fallback",
+      "label": "production:25ebb90a1e0861897545eeab5ae836d53086d5f9e5085689",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "SANM:1W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "SANM:1W"
+      ]
+    },
+    {
+      "provider": "github",
+      "pass": "fallback",
+      "label": "production:ae56f6435ab771671a338efcdd2eb8646548174cd4dbc68d",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "SB:3W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "SB:3W"
+      ]
+    },
+    {
+      "provider": "github",
+      "pass": "fallback",
+      "label": "production:83e6a9a76eae88cc408e2752fbbd1ffd9f58699fadce70f8",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "UPST:3W": "FALLBACK_ARTICLE_TEXT"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "UPST:3W"
+      ]
+    },
+    {
+      "provider": "github",
+      "pass": "fallback",
+      "label": "production:2a37df87102f4f18c479eb09cb1e83fd906ced014a17862b",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 2,
+      "window_statuses": {
+        "VAC:2W": "FALLBACK_ARTICLE_TEXT",
+        "VAC:4W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 2,
+        "url_fetch_attempts": 2,
+        "http_hops": 2
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "VAC:2W",
+        "VAC:4W"
+      ]
+    },
+    {
+      "provider": "github",
+      "pass": "fallback",
+      "label": "production:8096b6942a27f93f7a2cf72b9ee9f086053a10add573c49e",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 2,
+      "window_statuses": {
+        "VCTR:1W": "FALLBACK_ARTICLE_TEXT",
+        "VCTR:2W": "FALLBACK_ARTICLE_TEXT"
+      },
+      "usage": {
+        "requests": 2,
+        "url_fetch_attempts": 2,
+        "http_hops": 3
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "VCTR:1W",
+        "VCTR:2W"
+      ]
+    },
+    {
+      "provider": "github",
+      "pass": "fallback",
+      "label": "production:a78d886559d258192d9a92acb6b873199681c7fd78a000dc",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 2,
+      "window_statuses": {
+        "VEL:2W": "FALLBACK_ARTICLE_TEXT",
+        "VEL:4W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 2,
+        "url_fetch_attempts": 2,
+        "http_hops": 2
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "VEL:2W",
+        "VEL:4W"
+      ]
+    },
+    {
+      "provider": "github",
+      "pass": "fallback",
+      "label": "production:15f21eb7110007d5a9784074e6af07e5cd800c0b679b25c3",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "VFS:4W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "VFS:4W"
+      ]
+    },
+    {
+      "provider": "github",
+      "pass": "fallback",
+      "label": "production:a41527e64004d940387f7768455ee41f1e5bdfd9c4932bf5",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "VIAV:2W": "FALLBACK_ARTICLE_TEXT"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "VIAV:2W"
+      ]
+    },
+    {
+      "provider": "github",
+      "pass": "fallback",
+      "label": "production:3085c1ff90be895ee6ebdc0e5b34c138e9e6c06aab2d9d1e",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 1,
+      "window_statuses": {
+        "VICR:4W": "FALLBACK_ARTICLE_TEXT"
+      },
+      "usage": {
+        "requests": 1,
+        "url_fetch_attempts": 1,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "VICR:4W"
+      ]
+    },
+    {
+      "provider": "github",
+      "pass": "fallback",
+      "label": "production:434518c070959e35d208134f7a9739a71eec84e42750f8b9",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 3,
+      "window_statuses": {
+        "VIR:1W": "NO_USABLE_TEXT",
+        "VIR:2W": "NO_USABLE_TEXT",
+        "VIR:4W": "FALLBACK_ARTICLE_TEXT"
+      },
+      "usage": {
+        "requests": 3,
+        "url_fetch_attempts": 3,
+        "http_hops": 3
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "VIR:1W",
+        "VIR:2W",
+        "VIR:4W"
+      ]
+    },
+    {
+      "provider": "sumy",
+      "pass": "fallback",
+      "label": "production:137dc8f5bc85f89689341782e52f11f825c210cbc46534aa",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 0,
+      "window_statuses": {
+        "DOCS:1W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 0,
+        "url_fetch_attempts": 0,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "DOCS:1W"
+      ]
+    },
+    {
+      "provider": "sumy",
+      "pass": "fallback",
+      "label": "production:7a9eda666b3b270bb908b5738e6ff0feb62f8d2a990456fc",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 0,
+      "window_statuses": {
+        "DOLE:2W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 0,
+        "url_fetch_attempts": 0,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "DOLE:2W"
+      ]
+    },
+    {
+      "provider": "sumy",
+      "pass": "fallback",
+      "label": "production:e5043db5cde2514112524e032f8839366369af458564da42",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 0,
+      "window_statuses": {
+        "DTIL:2W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 0,
+        "url_fetch_attempts": 0,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "DTIL:2W"
+      ]
+    },
+    {
+      "provider": "sumy",
+      "pass": "fallback",
+      "label": "production:5944e904df29bb1b24579ed2f8e509aa06452d67e5ea5ea7",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 0,
+      "window_statuses": {
+        "MP:2W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 0,
+        "url_fetch_attempts": 0,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "MP:2W"
+      ]
+    },
+    {
+      "provider": "sumy",
+      "pass": "fallback",
+      "label": "production:a55196cf0997b89c0925a949b548d824533ffbc0e7e83afe",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 0,
+      "window_statuses": {
+        "MPB:1W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 0,
+        "url_fetch_attempts": 0,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "MPB:1W"
+      ]
+    },
+    {
+      "provider": "sumy",
+      "pass": "fallback",
+      "label": "production:12ddc66bad38b28fe5954a4a9ffe70277d6dad44ac0cce4d",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 0,
+      "window_statuses": {
+        "RXO:1W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 0,
+        "url_fetch_attempts": 0,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "RXO:1W"
+      ]
+    },
+    {
+      "provider": "sumy",
+      "pass": "fallback",
+      "label": "production:1e85e0a03f4bb1db4e731bda75411154742b6c778f11da4e",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 0,
+      "window_statuses": {
+        "SANM:1W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 0,
+        "url_fetch_attempts": 0,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "SANM:1W"
+      ]
+    },
+    {
+      "provider": "sumy",
+      "pass": "fallback",
+      "label": "production:402ce4c6b2ef528ef5c2f969904cd7cb70fd3c7f39930866",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 0,
+      "window_statuses": {
+        "SB:3W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 0,
+        "url_fetch_attempts": 0,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "SB:3W"
+      ]
+    },
+    {
+      "provider": "sumy",
+      "pass": "fallback",
+      "label": "production:4b929c73ece9acd1eb343ab971dea24e0fbb3c7508566431",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 0,
+      "window_statuses": {
+        "VAC:4W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 0,
+        "url_fetch_attempts": 0,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "VAC:4W"
+      ]
+    },
+    {
+      "provider": "sumy",
+      "pass": "fallback",
+      "label": "production:e6cb2472c2261a2be3d62f1dc7c3a6973bd7256d08c9094f",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 0,
+      "window_statuses": {
+        "VEL:4W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 0,
+        "url_fetch_attempts": 0,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "VEL:4W"
+      ]
+    },
+    {
+      "provider": "sumy",
+      "pass": "fallback",
+      "label": "production:75d21d0ac27332fee5ef5cd38b88633b336b99966fb67371",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 0,
+      "window_statuses": {
+        "VFS:4W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 0,
+        "url_fetch_attempts": 0,
+        "http_hops": 1
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "VFS:4W"
+      ]
+    },
+    {
+      "provider": "sumy",
+      "pass": "fallback",
+      "label": "production:d4a2a15e5cfc5d9e6038d216b1ef2f3cc5d368621061f513",
+      "status": "OK",
+      "output_tokens": null,
+      "attempts": 0,
+      "window_statuses": {
+        "VIR:1W": "NO_USABLE_TEXT",
+        "VIR:2W": "NO_USABLE_TEXT"
+      },
+      "usage": {
+        "requests": 0,
+        "url_fetch_attempts": 0,
+        "http_hops": 2
+      },
+      "parse_status": "OK",
+      "unmatched": [],
+      "provider_paused": false,
+      "http_status": null,
+      "finish_reason": "",
+      "keys": [
+        "VIR:1W",
+        "VIR:2W"
+      ]
+    }
+  ],
+  "window_outcomes": {
+    "AHRT:2W": {
+      "groq": "DIGEST_NOT_RETURNED",
+      "gemini": "OK"
+    },
+    "AKTS:1W": {
+      "groq": "DIGEST_NOT_RETURNED",
+      "gemini": "OK"
+    },
+    "ALM:1W": {
+      "groq": "DIGEST_NOT_RETURNED",
+      "gemini": "OK"
+    },
+    "ALNT:2W": {
+      "groq": "DIGEST_NOT_RETURNED",
+      "gemini": "OK"
+    },
+    "ALRS:3W": {
+      "groq": "DIGEST_NOT_RETURNED",
+      "gemini": "OK"
+    },
+    "ALV:1W": {
+      "groq": "DIGEST_NOT_RETURNED",
+      "gemini": "OK"
+    },
+    "ALV:2W": {
+      "groq": "DIGEST_NOT_RETURNED",
+      "gemini": "OK"
+    },
+    "ALV:3W": {
+      "groq": "DIGEST_NOT_RETURNED",
+      "gemini": "OK"
+    },
+    "AAL:1W": {
+      "gemini": "OK"
+    },
+    "AAL:2W": {
+      "gemini": "OK"
+    },
+    "AAL:3W": {
+      "gemini": "OK"
+    },
+    "AAL:4W": {
+      "gemini": "OK"
+    },
+    "ABEO:1W": {
+      "gemini": "OK"
+    },
+    "ABG:2W": {
+      "gemini": "OK"
+    },
+    "ABG:3W": {
+      "gemini": "OK"
+    },
+    "ACAD:2W": {
+      "gemini": "OK"
+    },
+    "ACDC:3W": {
+      "gemini": "OK"
+    },
+    "ACI:1W": {
+      "gemini": "OK"
+    },
+    "ACI:2W": {
+      "gemini": "OK"
+    },
+    "ACI:3W": {
+      "gemini": "OK"
+    },
+    "ACI:4W": {
+      "gemini": "OK"
+    },
+    "ACLS:2W": {
+      "gemini": "OK"
+    },
+    "ACRE:1W": {
+      "gemini": "OK"
+    },
+    "ACRS:2W": {
+      "gemini": "OK"
+    },
+    "ACRS:3W": {
+      "gemini": "OK"
+    },
+    "ADT:2W": {
+      "gemini": "OK"
+    },
+    "ADT:3W": {
+      "gemini": "OK"
+    },
+    "AEIS:2W": {
+      "gemini": "OK"
+    },
+    "AERO:3W": {
+      "gemini": "OK"
+    },
+    "AFYA:1W": {
+      "gemini": "OK"
+    },
+    "AGCO:3W": {
+      "gemini": "OK"
+    },
+    "AGO:2W": {
+      "gemini": "OK"
+    },
+    "BDC:3W": {
+      "gemini": "OK"
+    },
+    "BEAM:1W": {
+      "gemini": "OK"
+    },
+    "BEAM:2W": {
+      "gemini": "OK"
+    },
+    "BEAM:3W": {
+      "gemini": "OK"
+    },
+    "BELFB:3W": {
+      "gemini": "OK"
+    },
+    "BGC:2W": {
+      "gemini": "OK"
+    },
+    "BHVN:4W": {
+      "gemini": "OK"
+    },
+    "BILL:2W": {
+      "gemini": "OK"
+    },
+    "BILL:4W": {
+      "gemini": "OK"
+    },
+    "BIO:2W": {
+      "gemini": "OK"
+    },
+    "BIO:3W": {
+      "gemini": "OK"
+    },
+    "BLBD:3W": {
+      "gemini": "OK"
+    },
+    "BLSH:1W": {
+      "gemini": "OK"
+    },
+    "BLSH:2W": {
+      "gemini": "OK"
+    },
+    "BLSH:4W": {
+      "gemini": "OK"
+    },
+    "BOOM:3W": {
+      "gemini": "OK"
+    },
+    "BORR:3W": {
+      "gemini": "OK"
+    },
+    "BOW:2W": {
+      "gemini": "OK"
+    },
+    "BPOP:4W": {
+      "gemini": "OK"
+    },
+    "BRSP:3W": {
+      "gemini": "OK"
+    },
+    "BRVE:2W": {
+      "gemini": "OK"
+    },
+    "BTU:2W": {
+      "gemini": "OK"
+    },
+    "BUSE:3W": {
+      "gemini": "OK"
+    },
+    "AMC:1W": {
+      "openrouter": "OK"
+    },
+    "AMC:2W": {
+      "openrouter": "OK"
+    },
+    "AMC:3W": {
+      "openrouter": "OK"
+    },
+    "AMC:4W": {
+      "openrouter": "OK"
+    },
+    "ANGO:4W": {
+      "openrouter": "OK"
+    },
+    "ANIK:1W": {
+      "openrouter": "OK"
+    },
+    "ANRO:1W": {
+      "openrouter": "OK"
+    },
+    "ANRO:2W": {
+      "openrouter": "OK"
+    },
+    "APPS:1W": {
+      "openrouter": "OK"
+    },
+    "APPS:4W": {
+      "openrouter": "OK"
+    },
+    "ARCB:1W": {
+      "openrouter": "OK"
+    },
+    "ARCB:2W": {
+      "openrouter": "OK"
+    },
+    "ARE:3W": {
+      "openrouter": "OK"
+    },
+    "ARE:4W": {
+      "openrouter": "OK"
+    },
+    "ARRY:2W": {
+      "openrouter": "OK"
+    },
+    "ARTV:3W": {
+      "openrouter": "OK"
+    },
+    "BV:1W": {
+      "gemini": "OK"
+    },
+    "BV:3W": {
+      "gemini": "OK"
+    },
+    "CADL:1W": {
+      "gemini": "OK"
+    },
+    "CALX:1W": {
+      "gemini": "OK"
+    },
+    "CALX:2W": {
+      "gemini": "OK"
+    },
+    "CALX:4W": {
+      "gemini": "OK"
+    },
+    "CAR:2W": {
+      "gemini": "OK"
+    },
+    "CASK:2W": {
+      "gemini": "OK"
+    },
+    "CASK:3W": {
+      "gemini": "OK"
+    },
+    "CBIO:1W": {
+      "gemini": "OK"
+    },
+    "CBNK:3W": {
+      "gemini": "OK"
+    },
+    "CBRL:1W": {
+      "gemini": "OK"
+    },
+    "CBRL:4W": {
+      "gemini": "OK"
+    },
+    "CBSH:2W": {
+      "gemini": "OK"
+    },
+    "CBSH:4W": {
+      "gemini": "OK"
+    },
+    "CDZI:1W": {
+      "gemini": "OK"
+    },
+    "CDZI:4W": {
+      "gemini": "OK"
+    },
+    "CGEM:1W": {
+      "gemini": "OK"
+    },
+    "CGEN:1W": {
+      "gemini": "OK"
+    },
+    "CHDN:3W": {
+      "gemini": "OK"
+    },
+    "CHH:1W": {
+      "gemini": "OK"
+    },
+    "CHH:2W": {
+      "gemini": "OK"
+    },
+    "CIGI:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "INVALID_EVIDENCE_REFERENCE"
+    },
+    "CIGI:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "INVALID_EVIDENCE_REFERENCE"
+    },
+    "CIGI:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "INVALID_EVIDENCE_REFERENCE"
+    },
+    "CIGI:4W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "INVALID_EVIDENCE_REFERENCE"
+    },
+    "CLMB:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "INVALID_EVIDENCE_REFERENCE"
+    },
+    "CLOV:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "INVALID_EVIDENCE_REFERENCE"
+    },
+    "CMRC:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "INVALID_EVIDENCE_REFERENCE"
+    },
+    "CNMD:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "OK"
+    },
+    "CNMD:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "OK"
+    },
+    "CNXN:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "OK"
+    },
+    "CNXN:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "OK"
+    },
+    "CNXN:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "OK"
+    },
+    "CRML:4W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "OK"
+    },
+    "CRNT:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "OK"
+    },
+    "CRNT:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "OK"
+    },
+    "CRSP:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "OK"
+    },
+    "ATEX:1W": {
+      "groq": "HTTP_400",
+      "gemini": "OK"
+    },
+    "ATRO:1W": {
+      "groq": "HTTP_400",
+      "gemini": "OK"
+    },
+    "AUB:4W": {
+      "groq": "HTTP_400",
+      "gemini": "OK"
+    },
+    "AUGO:2W": {
+      "groq": "HTTP_400",
+      "gemini": "OK"
+    },
+    "AUGO:3W": {
+      "groq": "HTTP_400",
+      "gemini": "OK"
+    },
+    "AUNA:4W": {
+      "groq": "HTTP_400",
+      "gemini": "OK"
+    },
+    "AVNT:2W": {
+      "groq": "HTTP_400",
+      "gemini": "OK"
+    },
+    "BANR:4W": {
+      "groq": "HTTP_400",
+      "gemini": "OK"
+    },
+    "BBCP:2W": {
+      "groq": "HTTP_400",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "BBDC:2W": {
+      "groq": "HTTP_400",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "CRTO:1W": {
+      "gemini": "OK"
+    },
+    "CRTO:4W": {
+      "gemini": "OK"
+    },
+    "CRVS:2W": {
+      "gemini": "OK"
+    },
+    "CTVA:1W": {
+      "gemini": "OK"
+    },
+    "CTVA:4W": {
+      "gemini": "OK"
+    },
+    "CTY:3W": {
+      "gemini": "OK"
+    },
+    "CTY:4W": {
+      "gemini": "OK"
+    },
+    "CVBF:4W": {
+      "gemini": "OK"
+    },
+    "CVEO:3W": {
+      "gemini": "OK"
+    },
+    "CVI:2W": {
+      "gemini": "OK"
+    },
+    "CVI:4W": {
+      "gemini": "OK"
+    },
+    "CWBC:4W": {
+      "gemini": "OK"
+    },
+    "DAN:1W": {
+      "gemini": "OK"
+    },
+    "DCOM:4W": {
+      "gemini": "OK"
+    },
+    "DCTH:1W": {
+      "gemini": "OK"
+    },
+    "DFH:2W": {
+      "gemini": "OK"
+    },
+    "DFH:3W": {
+      "gemini": "OK"
+    },
+    "DFH:4W": {
+      "gemini": "OK"
+    },
+    "DGXX:1W": {
+      "gemini": "OK"
+    },
+    "DHF:4W": {
+      "gemini": "OK"
+    },
+    "DIBS:1W": {
+      "gemini": "OK"
+    },
+    "DIBS:2W": {
+      "gemini": "OK"
+    },
+    "DK:1W": {
+      "gemini": "OK"
+    },
+    "DK:4W": {
+      "gemini": "OK"
+    },
+    "EXPO:3W": {
+      "gemini": "OK"
+    },
+    "FBP:2W": {
+      "gemini": "OK"
+    },
+    "FCEL:3W": {
+      "gemini": "OK"
+    },
+    "FCEL:4W": {
+      "gemini": "OK"
+    },
+    "FF:1W": {
+      "gemini": "OK"
+    },
+    "FIBK:4W": {
+      "gemini": "OK"
+    },
+    "FIVN:1W": {
+      "gemini": "OK"
+    },
+    "FIVN:2W": {
+      "gemini": "OK"
+    },
+    "FLO:1W": {
+      "gemini": "OK"
+    },
+    "FLO:3W": {
+      "gemini": "OK"
+    },
+    "FLOC:2W": {
+      "gemini": "OK"
+    },
+    "FLWS:2W": {
+      "gemini": "OK"
+    },
+    "FLWS:4W": {
+      "gemini": "OK"
+    },
+    "FMC:1W": {
+      "gemini": "OK"
+    },
+    "FMC:3W": {
+      "gemini": "OK"
+    },
+    "FMC:4W": {
+      "gemini": "OK"
+    },
+    "FND:1W": {
+      "gemini": "OK"
+    },
+    "FND:2W": {
+      "gemini": "OK"
+    },
+    "FND:3W": {
+      "gemini": "OK"
+    },
+    "FORM:1W": {
+      "gemini": "OK"
+    },
+    "FORM:3W": {
+      "gemini": "OK"
+    },
+    "FORR:3W": {
+      "gemini": "OK"
+    },
+    "FORR:4W": {
+      "gemini": "OK"
+    },
+    "FOSL:1W": {
+      "gemini": "OK"
+    },
+    "DLO:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "OK"
+    },
+    "DOCS:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "DIGEST_NOT_RETURNED",
+      "summarize": "HTTP_422",
+      "github": "NO_USABLE_TEXT",
+      "sumy": "NO_USABLE_TEXT",
+      "source": "FALLBACK_SOURCE_SNIPPET"
+    },
+    "DOCS:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "DIGEST_NOT_RETURNED",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "DOCS:4W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "DIGEST_NOT_RETURNED",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "DOLE:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "DIGEST_NOT_RETURNED",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "DOLE:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "gemini": "REQUEST_BUDGET_EXHAUSTED",
+      "groq": "DIGEST_NOT_RETURNED",
+      "summarize": "HTTP_422",
+      "github": "NO_USABLE_TEXT",
+      "sumy": "NO_USABLE_TEXT",
+      "source": "FALLBACK_SOURCE_SNIPPET"
+    },
+    "DRUG:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "DIGEST_NOT_RETURNED",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "DRUG:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "DIGEST_NOT_RETURNED",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "DTIL:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "DIGEST_NOT_RETURNED",
+      "summarize": "HTTP_422",
+      "github": "NO_USABLE_TEXT",
+      "sumy": "NO_USABLE_TEXT",
+      "source": "FALLBACK_SOURCE_SNIPPET"
+    },
+    "DXPE:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "EDIT:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "EFC:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "EFOR:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "EIG:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "ELE:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "ELE:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "FPH:4W": {
+      "gemini": "OK"
+    },
+    "FRPH:2W": {
+      "gemini": "OK"
+    },
+    "FRT:2W": {
+      "gemini": "OK"
+    },
+    "FSV:4W": {
+      "gemini": "OK"
+    },
+    "FTDR:2W": {
+      "gemini": "OK"
+    },
+    "FTHY:4W": {
+      "gemini": "OK"
+    },
+    "FUL:2W": {
+      "gemini": "OK"
+    },
+    "FUL:4W": {
+      "gemini": "OK"
+    },
+    "FVRR:3W": {
+      "gemini": "OK"
+    },
+    "GDOT:1W": {
+      "gemini": "OK"
+    },
+    "GDYN:3W": {
+      "gemini": "OK"
+    },
+    "GNL:1W": {
+      "gemini": "OK"
+    },
+    "GNL:2W": {
+      "gemini": "OK"
+    },
+    "GNW:2W": {
+      "gemini": "OK"
+    },
+    "GOLF:2W": {
+      "gemini": "OK"
+    },
+    "GOOD:2W": {
+      "gemini": "OK"
+    },
+    "GRBK:3W": {
+      "gemini": "OK"
+    },
+    "GRDN:2W": {
+      "gemini": "OK"
+    },
+    "GTN:1W": {
+      "gemini": "OK"
+    },
+    "GTX:3W": {
+      "gemini": "OK"
+    },
+    "HAPN:1W": {
+      "gemini": "OK"
+    },
+    "HAPN:3W": {
+      "gemini": "OK"
+    },
+    "HCSG:4W": {
+      "gemini": "OK"
+    },
+    "HDSN:3W": {
+      "gemini": "OK"
+    },
+    "HY:2W": {
+      "gemini": "OK"
+    },
+    "IBP:1W": {
+      "gemini": "OK"
+    },
+    "IBP:2W": {
+      "gemini": "OK"
+    },
+    "IBP:3W": {
+      "gemini": "OK"
+    },
+    "IBP:4W": {
+      "gemini": "OK"
+    },
+    "IMVT:1W": {
+      "gemini": "OK"
+    },
+    "INGM:1W": {
+      "gemini": "OK"
+    },
+    "INGM:3W": {
+      "gemini": "OK"
+    },
+    "INMD:1W": {
+      "gemini": "OK"
+    },
+    "INN:2W": {
+      "gemini": "OK"
+    },
+    "IRT:2W": {
+      "gemini": "OK"
+    },
+    "IRWD:2W": {
+      "gemini": "OK"
+    },
+    "IRWD:4W": {
+      "gemini": "OK"
+    },
+    "ITRI:3W": {
+      "gemini": "OK"
+    },
+    "JAKK:4W": {
+      "gemini": "OK"
+    },
+    "KFRC:2W": {
+      "gemini": "OK"
+    },
+    "KFRC:3W": {
+      "gemini": "OK"
+    },
+    "KIDS:3W": {
+      "gemini": "OK"
+    },
+    "KRC:1W": {
+      "gemini": "OK"
+    },
+    "KRC:4W": {
+      "gemini": "OK"
+    },
+    "KREF:3W": {
+      "gemini": "OK"
+    },
+    "KWR:3W": {
+      "gemini": "OK"
+    },
+    "LAND:1W": {
+      "gemini": "OK"
+    },
+    "ELMT:3W": {
+      "groq": "OK"
+    },
+    "ENLT:3W": {
+      "groq": "OK"
+    },
+    "ENS:1W": {
+      "groq": "OK"
+    },
+    "ENS:3W": {
+      "groq": "OK"
+    },
+    "ENVA:3W": {
+      "groq": "OK"
+    },
+    "ENVA:4W": {
+      "groq": "OK"
+    },
+    "EVLV:1W": {
+      "groq": "OK"
+    },
+    "EVTC:2W": {
+      "groq": "OK"
+    },
+    "EVTC:4W": {
+      "groq": "OK"
+    },
+    "EWTX:2W": {
+      "groq": "OK"
+    },
+    "EXP:2W": {
+      "groq": "INVALID_EVIDENCE_REFERENCE"
+    },
+    "HE:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "HGTY:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "HLF:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "INVALID_EVIDENCE_REFERENCE"
+    },
+    "HLI:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "HLI:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "HLIO:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "HLIO:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "HLIO:4W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "HMN:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "HMN:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "HNRG:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "HR:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "HRB:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "HRB:4W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "HTB:4W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "HTFL:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "LCII:1W": {
+      "gemini": "OK"
+    },
+    "LCII:2W": {
+      "gemini": "OK"
+    },
+    "LCII:3W": {
+      "gemini": "OK"
+    },
+    "LCUT:2W": {
+      "gemini": "OK"
+    },
+    "LEA:1W": {
+      "gemini": "OK"
+    },
+    "LEA:2W": {
+      "gemini": "OK"
+    },
+    "LFCR:2W": {
+      "gemini": "OK"
+    },
+    "LGN:1W": {
+      "gemini": "OK"
+    },
+    "LIFE:2W": {
+      "gemini": "OK"
+    },
+    "LOB:4W": {
+      "gemini": "OK"
+    },
+    "LOPE:2W": {
+      "gemini": "OK"
+    },
+    "LPG:2W": {
+      "gemini": "OK"
+    },
+    "LPG:3W": {
+      "gemini": "OK"
+    },
+    "LUNR:1W": {
+      "gemini": "OK"
+    },
+    "LUNR:2W": {
+      "gemini": "OK"
+    },
+    "LUNR:4W": {
+      "gemini": "OK"
+    },
+    "LXU:3W": {
+      "gemini": "OK"
+    },
+    "LYCA:1W": {
+      "gemini": "OK"
+    },
+    "LYCA:3W": {
+      "gemini": "OK"
+    },
+    "LZ:2W": {
+      "gemini": "OK"
+    },
+    "M:1W": {
+      "gemini": "OK"
+    },
+    "M:2W": {
+      "gemini": "OK"
+    },
+    "M:3W": {
+      "gemini": "OK"
+    },
+    "M:4W": {
+      "gemini": "OK"
+    },
+    "MTRX:2W": {
+      "gemini": "OK"
+    },
+    "MTUS:2W": {
+      "gemini": "OK"
+    },
+    "MUX:1W": {
+      "gemini": "OK"
+    },
+    "MWA:2W": {
+      "gemini": "OK"
+    },
+    "NAVI:2W": {
+      "gemini": "OK"
+    },
+    "NAVI:3W": {
+      "gemini": "OK"
+    },
+    "NCNO:3W": {
+      "gemini": "OK"
+    },
+    "NEO:1W": {
+      "gemini": "OK"
+    },
+    "NEO:3W": {
+      "gemini": "OK"
+    },
+    "NEOV:1W": {
+      "gemini": "OK"
+    },
+    "NEXA:3W": {
+      "gemini": "OK"
+    },
+    "NGVT:2W": {
+      "gemini": "OK"
+    },
+    "NGVT:3W": {
+      "gemini": "OK"
+    },
+    "NMIH:2W": {
+      "gemini": "OK"
+    },
+    "NN:1W": {
+      "gemini": "OK"
+    },
+    "NN:3W": {
+      "gemini": "OK"
+    },
+    "NN:4W": {
+      "gemini": "OK"
+    },
+    "NNI:2W": {
+      "gemini": "OK"
+    },
+    "NRIX:2W": {
+      "gemini": "OK"
+    },
+    "NSLR:2W": {
+      "gemini": "OK"
+    },
+    "NVAX:2W": {
+      "gemini": "OK"
+    },
+    "NVAX:4W": {
+      "gemini": "OK"
+    },
+    "NVCR:1W": {
+      "gemini": "OK"
+    },
+    "NVCR:3W": {
+      "gemini": "OK"
+    },
+    "MEOH:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "MIRM:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "MIRM:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "MKTX:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "MLYS:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "MNRO:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "MNRO:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "OK"
+    },
+    "MOS:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "PACING_WAIT_EXCEEDS_BUDGET",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "MOS:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "PACING_WAIT_EXCEEDS_BUDGET",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "MOS:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "PACING_WAIT_EXCEEDS_BUDGET",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "MP:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "PACING_WAIT_EXCEEDS_BUDGET",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "MP:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "PACING_WAIT_EXCEEDS_BUDGET",
+      "summarize": "HTTP_422",
+      "github": "NO_USABLE_TEXT",
+      "sumy": "NO_USABLE_TEXT",
+      "source": "FALLBACK_SOURCE_SNIPPET"
+    },
+    "MP:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "PACING_WAIT_EXCEEDS_BUDGET",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "MPB:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "PACING_WAIT_EXCEEDS_BUDGET",
+      "summarize": "HTTP_422",
+      "github": "NO_USABLE_TEXT",
+      "sumy": "NO_USABLE_TEXT",
+      "source": "FALLBACK_SOURCE_SNIPPET"
+    },
+    "MSA:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "groq": "PACING_WAIT_EXCEEDS_BUDGET",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "MSGE:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "NVEC:2W": {
+      "gemini": "OK"
+    },
+    "NVEC:4W": {
+      "gemini": "OK"
+    },
+    "NXRT:2W": {
+      "gemini": "OK"
+    },
+    "OFG:2W": {
+      "gemini": "OK"
+    },
+    "OFG:4W": {
+      "gemini": "OK"
+    },
+    "OII:4W": {
+      "gemini": "OK"
+    },
+    "ONB:4W": {
+      "gemini": "OK"
+    },
+    "ONDS:1W": {
+      "gemini": "OK"
+    },
+    "ONDS:4W": {
+      "gemini": "OK"
+    },
+    "OPY:1W": {
+      "gemini": "OK"
+    },
+    "OPY:2W": {
+      "gemini": "OK"
+    },
+    "OPY:3W": {
+      "gemini": "OK"
+    },
+    "OPY:4W": {
+      "gemini": "OK"
+    },
+    "ORC:2W": {
+      "gemini": "OK"
+    },
+    "ORC:3W": {
+      "gemini": "OK"
+    },
+    "ORC:4W": {
+      "gemini": "OK"
+    },
+    "ORMP:1W": {
+      "gemini": "OK"
+    },
+    "OSUR:1W": {
+      "gemini": "OK"
+    },
+    "PAGP:1W": {
+      "gemini": "OK"
+    },
+    "PAM:2W": {
+      "gemini": "OK"
+    },
+    "PARR:2W": {
+      "gemini": "OK"
+    },
+    "PAX:2W": {
+      "gemini": "OK"
+    },
+    "PBF:3W": {
+      "gemini": "OK"
+    },
+    "PBH:2W": {
+      "gemini": "OK"
+    },
+    "PD:2W": {
+      "openrouter": "OK"
+    },
+    "PDS:3W": {
+      "openrouter": "OK"
+    },
+    "PEB:2W": {
+      "openrouter": "OK"
+    },
+    "PEB:3W": {
+      "openrouter": "OK"
+    },
+    "PEB:4W": {
+      "openrouter": "OK"
+    },
+    "PEPG:1W": {
+      "openrouter": "OK"
+    },
+    "PFBC:3W": {
+      "openrouter": "OK"
+    },
+    "PHAT:3W": {
+      "openrouter": "OK"
+    },
+    "PL:1W": {
+      "openrouter": "OK"
+    },
+    "PL:2W": {
+      "openrouter": "OK"
+    },
+    "PL:3W": {
+      "openrouter": "OK"
+    },
+    "PL:4W": {
+      "openrouter": "OK"
+    },
+    "PMM:2W": {
+      "openrouter": "OK"
+    },
+    "POR:3W": {
+      "openrouter": "OK"
+    },
+    "PRI:2W": {
+      "openrouter": "OK"
+    },
+    "PRVA:2W": {
+      "openrouter": "OK"
+    },
+    "PSFE:1W": {
+      "gemini": "OK"
+    },
+    "PSFE:2W": {
+      "gemini": "OK"
+    },
+    "PSFE:3W": {
+      "gemini": "OK"
+    },
+    "PSNY:4W": {
+      "gemini": "OK"
+    },
+    "PTON:1W": {
+      "gemini": "OK"
+    },
+    "PTON:2W": {
+      "gemini": "OK"
+    },
+    "PURR:1W": {
+      "gemini": "OK"
+    },
+    "PURR:2W": {
+      "gemini": "OK"
+    },
+    "PURR:3W": {
+      "gemini": "OK"
+    },
+    "PURR:4W": {
+      "gemini": "OK"
+    },
+    "QMCO:1W": {
+      "gemini": "OK"
+    },
+    "QMCO:2W": {
+      "gemini": "OK"
+    },
+    "QMCO:4W": {
+      "gemini": "OK"
+    },
+    "QS:4W": {
+      "gemini": "OK"
+    },
+    "QUBT:1W": {
+      "gemini": "OK"
+    },
+    "RCKT:1W": {
+      "gemini": "OK"
+    },
+    "RDN:2W": {
+      "gemini": "OK"
+    },
+    "RDN:3W": {
+      "gemini": "OK"
+    },
+    "RDW:1W": {
+      "gemini": "OK"
+    },
+    "RDW:2W": {
+      "gemini": "OK"
+    },
+    "RDW:3W": {
+      "gemini": "OK"
+    },
+    "RDW:4W": {
+      "gemini": "OK"
+    },
+    "RES:3W": {
+      "gemini": "OK"
+    },
+    "RLI:4W": {
+      "gemini": "OK"
+    },
+    "MAC:1W": {
+      "groq": "OK"
+    },
+    "MAC:2W": {
+      "groq": "OK"
+    },
+    "MBC:1W": {
+      "groq": "OK"
+    },
+    "MBC:2W": {
+      "groq": "OK"
+    },
+    "MBC:3W": {
+      "groq": "OK"
+    },
+    "MBGL:1W": {
+      "groq": "OK"
+    },
+    "MBIN:3W": {
+      "groq": "OK"
+    },
+    "MCHB:3W": {
+      "groq": "OK"
+    },
+    "MCRI:3W": {
+      "groq": "OK"
+    },
+    "MEC:2W": {
+      "groq": "OK"
+    },
+    "MED:3W": {
+      "groq": "INVALID_EVIDENCE_REFERENCE"
+    },
+    "SCM:1W": {
+      "gemini": "OK"
+    },
+    "SDRL:2W": {
+      "gemini": "OK"
+    },
+    "SDRL:4W": {
+      "gemini": "OK"
+    },
+    "SECZ:1W": {
+      "gemini": "OK"
+    },
+    "SECZ:2W": {
+      "gemini": "OK"
+    },
+    "SECZ:3W": {
+      "gemini": "OK"
+    },
+    "SECZ:4W": {
+      "gemini": "OK"
+    },
+    "SFBS:4W": {
+      "gemini": "OK"
+    },
+    "SHAK:1W": {
+      "gemini": "OK"
+    },
+    "SHAK:2W": {
+      "gemini": "OK"
+    },
+    "SHAK:3W": {
+      "gemini": "OK"
+    },
+    "SHLS:1W": {
+      "gemini": "OK"
+    },
+    "SHLS:2W": {
+      "gemini": "OK"
+    },
+    "SI:3W": {
+      "gemini": "OK"
+    },
+    "SIMO:1W": {
+      "gemini": "OK"
+    },
+    "SIMO:2W": {
+      "gemini": "OK"
+    },
+    "SIMO:3W": {
+      "gemini": "OK"
+    },
+    "SJT:1W": {
+      "gemini": "OK"
+    },
+    "SKT:2W": {
+      "gemini": "OK"
+    },
+    "SKYH:1W": {
+      "gemini": "OK"
+    },
+    "SLS:1W": {
+      "gemini": "OK"
+    },
+    "SLS:2W": {
+      "gemini": "OK"
+    },
+    "SLS:3W": {
+      "gemini": "OK"
+    },
+    "SLS:4W": {
+      "gemini": "OK"
+    },
+    "SND:1W": {
+      "groq": "OK"
+    },
+    "SNDR:2W": {
+      "groq": "OK"
+    },
+    "SNDR:3W": {
+      "groq": "OK"
+    },
+    "SNDR:4W": {
+      "groq": "OK"
+    },
+    "SOUN:1W": {
+      "groq": "OK"
+    },
+    "SPB:1W": {
+      "gemini": "OK"
+    },
+    "SPB:2W": {
+      "gemini": "OK"
+    },
+    "SPB:3W": {
+      "gemini": "OK"
+    },
+    "SPT:2W": {
+      "gemini": "OK"
+    },
+    "SRI:2W": {
+      "gemini": "OK"
+    },
+    "SRI:3W": {
+      "gemini": "OK"
+    },
+    "SRTA:3W": {
+      "gemini": "OK"
+    },
+    "SSL:2W": {
+      "gemini": "OK"
+    },
+    "STDN:1W": {
+      "gemini": "OK"
+    },
+    "STRA:2W": {
+      "gemini": "OK"
+    },
+    "STRL:1W": {
+      "gemini": "OK"
+    },
+    "STRL:3W": {
+      "gemini": "OK"
+    },
+    "SVC:1W": {
+      "gemini": "OK"
+    },
+    "SVC:2W": {
+      "gemini": "OK"
+    },
+    "SWMR:3W": {
+      "gemini": "OK"
+    },
+    "SYBT:3W": {
+      "gemini": "OK"
+    },
+    "TARA:1W": {
+      "gemini": "OK"
+    },
+    "TBBK:1W": {
+      "gemini": "OK"
+    },
+    "TBBK:3W": {
+      "gemini": "OK"
+    },
+    "TDAY:1W": {
+      "gemini": "OK"
+    },
+    "TDAY:3W": {
+      "gemini": "OK"
+    },
+    "TDAY:4W": {
+      "gemini": "OK"
+    },
+    "TG:1W": {
+      "gemini": "OK"
+    },
+    "THG:3W": {
+      "gemini": "OK"
+    },
+    "RMBS:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "RMBS:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "RTSN:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "RTSN:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "RUM:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "RWT:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "RXO:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "HTTP_422",
+      "github": "NO_USABLE_TEXT",
+      "sumy": "NO_USABLE_TEXT",
+      "source": "FALLBACK_SOURCE_SNIPPET"
+    },
+    "RXO:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "RZLT:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "SAFE:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "SAIA:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "SAIA:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "SANA:2W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "SANM:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "HTTP_422",
+      "github": "NO_USABLE_TEXT",
+      "sumy": "NO_USABLE_TEXT",
+      "source": "FALLBACK_SOURCE_SNIPPET"
+    },
+    "SB:1W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "FALLBACK_URL_SUMMARY_UNVERIFIED"
+    },
+    "SB:3W": {
+      "openrouter": "EMPTY_RESPONSE",
+      "summarize": "PROVIDER_DEADLINE_EXCEEDED",
+      "github": "NO_USABLE_TEXT",
+      "sumy": "NO_USABLE_TEXT",
+      "source": "FALLBACK_SOURCE_SNIPPET"
+    },
+    "TRC:1W": {
+      "gemini": "OK"
+    },
+    "TRC:2W": {
+      "gemini": "OK"
+    },
+    "TREX:1W": {
+      "gemini": "OK"
+    },
+    "TREX:2W": {
+      "gemini": "OK"
+    },
+    "TREX:4W": {
+      "gemini": "OK"
+    },
+    "TRTX:3W": {
+      "gemini": "OK"
+    },
+    "TTD:1W": {
+      "gemini": "OK"
+    },
+    "TTD:2W": {
+      "gemini": "OK"
+    },
+    "TTD:3W": {
+      "gemini": "OK"
+    },
+    "TTD:4W": {
+      "gemini": "OK"
+    },
+    "TTI:2W": {
+      "gemini": "OK"
+    },
+    "UA:1W": {
+      "gemini": "OK"
+    },
+    "UA:2W": {
+      "gemini": "OK"
+    },
+    "UA:3W": {
+      "gemini": "OK"
+    },
+    "UA:4W": {
+      "gemini": "OK"
+    },
+    "UCTT:3W": {
+      "gemini": "OK"
+    },
+    "UFPI:3W": {
+      "gemini": "OK"
+    },
+    "UFPT:2W": {
+      "gemini": "OK"
+    },
+    "ULCC:1W": {
+      "gemini": "OK"
+    },
+    "ULCC:2W": {
+      "gemini": "OK"
+    },
+    "ULCC:3W": {
+      "gemini": "OK"
+    },
+    "ULCC:4W": {
+      "gemini": "OK"
+    },
+    "UNF:3W": {
+      "gemini": "OK"
+    },
+    "UNF:4W": {
+      "gemini": "OK"
+    },
+    "VITL:2W": {
+      "gemini": "OK"
+    },
+    "VITL:3W": {
+      "gemini": "OK"
+    },
+    "VITL:4W": {
+      "gemini": "OK"
+    },
+    "VOYA:2W": {
+      "gemini": "OK"
+    },
+    "VPG:2W": {
+      "gemini": "OK"
+    },
+    "VSEC:1W": {
+      "gemini": "OK"
+    },
+    "VSEC:2W": {
+      "gemini": "OK"
+    },
+    "VVX:2W": {
+      "gemini": "OK"
+    },
+    "WEN:1W": {
+      "gemini": "OK"
+    },
+    "WEN:2W": {
+      "gemini": "OK"
+    },
+    "WEN:3W": {
+      "gemini": "OK"
+    },
+    "WEN:4W": {
+      "gemini": "OK"
+    },
+    "WEX:1W": {
+      "gemini": "OK"
+    },
+    "WEX:3W": {
+      "gemini": "OK"
+    },
+    "WK:2W": {
+      "gemini": "OK"
+    },
+    "WK:3W": {
+      "gemini": "OK"
+    },
+    "WLDN:2W": {
+      "gemini": "OK"
+    },
+    "WLFC:2W": {
+      "gemini": "OK"
+    },
+    "WLK:2W": {
+      "gemini": "OK"
+    },
+    "WMK:2W": {
+      "gemini": "OK"
+    },
+    "WNC:3W": {
+      "gemini": "OK"
+    },
+    "WT:1W": {
+      "gemini": "OK"
+    },
+    "WT:2W": {
+      "gemini": "OK"
+    },
+    "WT:3W": {
+      "gemini": "OK"
+    },
+    "WT:4W": {
+      "gemini": "OK"
+    },
+    "XHR:2W": {
+      "gemini": "OK"
+    },
+    "XP:3W": {
+      "gemini": "OK"
+    },
+    "YSS:1W": {
+      "gemini": "OK"
+    },
+    "ZYME:3W": {
+      "gemini": "OK"
+    },
+    "UPBD:3W": {
+      "openrouter": "OK"
+    },
+    "UPST:2W": {
+      "openrouter": "OK"
+    },
+    "UPST:3W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "github": "FALLBACK_ARTICLE_TEXT"
+    },
+    "VAC:2W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "github": "FALLBACK_ARTICLE_TEXT"
+    },
+    "VAC:4W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "github": "NO_USABLE_TEXT",
+      "sumy": "NO_USABLE_TEXT",
+      "source": "FALLBACK_SOURCE_SNIPPET"
+    },
+    "VCTR:1W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "github": "FALLBACK_ARTICLE_TEXT"
+    },
+    "VCTR:2W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "github": "FALLBACK_ARTICLE_TEXT"
+    },
+    "VEL:2W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "github": "FALLBACK_ARTICLE_TEXT"
+    },
+    "VEL:4W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "github": "NO_USABLE_TEXT",
+      "sumy": "NO_USABLE_TEXT",
+      "source": "FALLBACK_SOURCE_SNIPPET"
+    },
+    "VFS:4W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "github": "NO_USABLE_TEXT",
+      "sumy": "NO_USABLE_TEXT",
+      "source": "FALLBACK_SOURCE_SNIPPET"
+    },
+    "VIAV:2W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "github": "FALLBACK_ARTICLE_TEXT"
+    },
+    "VICR:4W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "github": "FALLBACK_ARTICLE_TEXT"
+    },
+    "VIR:1W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "github": "NO_USABLE_TEXT",
+      "sumy": "NO_USABLE_TEXT",
+      "source": "FALLBACK_SOURCE_SNIPPET"
+    },
+    "VIR:2W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "github": "NO_USABLE_TEXT",
+      "sumy": "NO_USABLE_TEXT",
+      "source": "FALLBACK_SOURCE_SNIPPET"
+    },
+    "VIR:4W": {
+      "openrouter": "OUTPUT_TRUNCATED",
+      "github": "FALLBACK_ARTICLE_TEXT"
+    },
+    "THO:4W": {
+      "groq": "OK"
+    },
+    "TIC:2W": {
+      "groq": "OK"
+    },
+    "TKC:1W": {
+      "groq": "OK"
+    },
+    "TLSI:3W": {
+      "groq": "OK"
+    },
+    "TNET:3W": {
+      "groq": "OK"
+    },
+    "TNL:3W": {
+      "groq": "OK"
+    },
+    "TPB:1W": {
+      "groq": "OK"
+    },
+    "TPG:1W": {
+      "groq": "OK"
+    },
+    "TPG:2W": {
+      "groq": "OK"
+    },
+    "TPG:3W": {
+      "groq": "OK"
+    },
+    "TR:1W": {
+      "groq": "INVALID_EVIDENCE_REFERENCE"
+    }
+  },
+  "totals": {
+    "eligible": 544,
+    "retained": 544,
+    "cache_hits": 0,
+    "pending": 0
+  },
+  "source_basis": "Saved headlines and source snippets for models; fallback provenance is per field."
+}
