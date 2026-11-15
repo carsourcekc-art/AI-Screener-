@@ -222,11 +222,18 @@ def rebucket_news_frame(frame, cutoff):
     Dates without source precision stay empty rather than inherit a run clock.
     """
     out = ensure_news_columns(frame)
+    def saved_text(value):
+        # CSV round trips turn empty optional metadata into NaN. Passing NaN
+        # through eligible_stories would export the literal string "nan" and
+        # invalidate a digest bound to otherwise unchanged dated evidence.
+        return value if isinstance(value, str) else ""
+
     slots = [(slot["title"], slot["url"], slot["published"], slot["summary"], slot["source"], slot["provenance"])
              for bucket in NEWS_BUCKETS for number in range(1, 5) for slot in [news_slot(bucket, number)]]
     for index, row in out.iterrows():
         stories = [{"title": row.get(title), "url": row.get(url), "published_at": row.get(stamp),
-                    "summary": row.get(summary), "source": row.get(source), "provenance": row.get(provenance),
+                    "summary": saved_text(row.get(summary)), "source": saved_text(row.get(source)),
+                    "provenance": saved_text(row.get(provenance)),
                     "publication_verified": row.get(next((bucket["status"] for bucket in NEWS_BUCKETS
                          if bucket["title"] == title), "")) == "VERIFIED_OBSERVED_HEADLINE"}
                    for title, url, stamp, summary, source, provenance in slots]
