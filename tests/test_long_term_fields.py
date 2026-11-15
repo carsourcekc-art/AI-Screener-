@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import json
 
 import pandas as pd
@@ -7,7 +7,7 @@ import pytest
 from screener.compact import export_frame
 from screener.finviz_backup import enrich_retained_finviz, map_fundamentals
 from screener.finviz_export import finviz_frame
-from screener.share_supply import enrich_share_supply
+from screener.share_supply import Filing, _financing_events, enrich_share_supply
 
 
 def test_public_quote_fields_keep_periods_and_existing_fallback(tmp_path):
@@ -146,3 +146,28 @@ def test_sec_cutoff_comparable_share_facts_and_dated_financing(tmp_path):
     }
     assert set(events["ticker"]) == {"ABC", "ABC.A"}
     assert report["status"] == "PARTIAL"
+    assert report["rows"][0]["attempted_filings"] == 3
+    assert report["rows"][0]["unvisited_filings"] == 0
+    assert report["rows"][0]["filing_scan_reasons"] == []
+
+
+def test_sec_filing_report_separates_issuer_cap_from_budget():
+    cutoff = datetime(2026, 11, 11, 22, tzinfo=timezone.utc)
+    filings = {str(index): Filing(f"0000000001-26-{index:06}", "S-3", date(2026, 11, 1),
+                                   cutoff, f"filing{index}.htm", "") for index in range(9)}
+
+    def read_success(url, **kwargs):
+        return "<p>Nothing relevant to equity financing.</p>"
+
+    _, capped = _financing_events(1, filings, read_success, cutoff, "ABC Inc.")
+    assert capped == {"status": "PARTIAL", "candidates": 9, "attempted": 8,
+                      "scanned": 8, "unvisited": 1, "reasons": ["PER_ISSUER_FILING_CAP"]}
+
+    def read_budget(url, **kwargs):
+        raise TimeoutError("SEC_BUDGET_EXHAUSTED")
+
+    _, budgeted = _financing_events(1, filings, read_budget, cutoff, "ABC Inc.")
+    assert budgeted["attempted"] == 1
+    assert budgeted["scanned"] == 0
+    assert budgeted["unvisited"] == 8
+    assert budgeted["reasons"] == ["PER_ISSUER_FILING_CAP", "SEC_BUDGET_EXHAUSTED"]
