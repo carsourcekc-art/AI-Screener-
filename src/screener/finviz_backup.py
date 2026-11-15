@@ -232,6 +232,13 @@ def enrich_retained_finviz(frame, session, destination, *, fetcher=None, current
     report["eligible_rows"] = len(eligible)
     def save():
         report["duration_seconds"] = round(clock() - started, 3)
+        report["unvisited_rows"] = max(0, len(eligible) - report["attempted"])
+        report["unavailable_field_pairs"] = len(report["unavailable"])
+        if report["attempted"] == len(eligible):
+            report["coverage_status"] = ("ALL_ROWS_VISITED_WITH_FIELD_GAPS" if report["unavailable"]
+                                         else "ALL_ROWS_VISITED")
+        else:
+            report["coverage_status"] = "ROWS_UNVISITED"
         try:
             atomic_json(output / "finviz_final_report.json", report)
         except OSError:
