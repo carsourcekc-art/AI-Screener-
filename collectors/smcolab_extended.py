@@ -1903,7 +1903,9 @@ if ARCHIVE_CAPTURE:
           f"{_detail_report['research_detail_rows']} research rows; "
           f"{_detail_report['price_only_rows']} retain basic prices only.")
     if globals().get("COMPACT_MODE", False):
-        _compact_mark_stage("fundamentals", 480, CACHE_DIR / "compact_stage.json")
+        from screener.research_runtime import fundamental_stage_limits
+        _fundamental_stage_seconds, _fundamental_gate_seconds = fundamental_stage_limits(len(price_filtered))
+        _compact_mark_stage("fundamentals", _fundamental_stage_seconds, CACHE_DIR / "compact_stage.json")
     # Save immutable cheap inputs before the slower provider stages. Failed
     # attempts still leave a security list and bars in the Actions backup.
     _archive_root = os.environ.get("SCREENER_ARCHIVE_DIR", str(RESULTS_DIR / "archives/evening"))
@@ -2826,7 +2828,7 @@ if fundamental_fetch_symbols:
     if globals().get("COMPACT_MODE", False):
         # Stop admitting HTTP before the hard stage cap; completed rows can
         # proceed and unknown filter inputs remain excluded at publication.
-        COMPACT_FUNDAMENTAL_DEADLINE = time.monotonic() + 420
+        COMPACT_FUNDAMENTAL_DEADLINE = time.monotonic() + _fundamental_gate_seconds
         if _compact_gate is not None:
             _compact_gate.gate.deadline = COMPACT_FUNDAMENTAL_DEADLINE
     try:
