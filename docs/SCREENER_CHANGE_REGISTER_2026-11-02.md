@@ -5,7 +5,7 @@ Working branch: planning/api-improvements-20261029-oul8h6
 
 ## Full 500 ticker run review, November 15, 2026
 
-Run [43716599154](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/43716599154) saved 500 rows for the November 13 cutoff. The Actions job succeeded, but the source receipt says PARTIAL_SOURCE_SAVED and collection_complete=false. The final `finviz.csv` has 171 columns. Repairs below are in progress; a fresh collection has not been authorized by this review.
+Run [43716599154](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/43716599154) saved 500 rows for the November 13 cutoff. The Actions job succeeded, but the source receipt says PARTIAL_SOURCE_SAVED and collection_complete=false. The final `finviz.csv` has 171 columns. The code repairs below have offline checks; a fresh collection has not been authorized by this review.
 
 | Issue | Confirmed cause and scope | Repair and validation |
 | --- | --- | --- |
@@ -16,7 +16,16 @@ Run [43716599154](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/4
 | SEC filing coverage | The SEC pass recorded 1001 JSON and 4009 document attempts in about 500 seconds, with 797 of 5993 candidate filings scanned. Many issuer scans were partial because of the eight filing cap and stage time budget. ATM Program Amount USD remains zero despite 11 ATM dates. | Preserve per issuer partial status and scanned count. Review matched filings for explicit amounts; blank event fields may be legitimate and must not be filled from inferred capacity. |
 | Sparse dividends and news | Dividend Growth one, three and five years has 107, 185 and 169 values. Primary news weeks one through four have 143, 169, 143 and 89. | Separate true nonpayers or no qualifying story from partial source coverage. Keep source dates, matched issuer and evidence URL. |
 
-Reliability order: fix digest evidence normalization and collector stage progression, then make Finviz and SEC coverage reports truthful, then validate these changes in a future authorized run. Keep schedules off and preserve this partial snapshot.
+### Repair status, November 15
+
+The working branch now contains the narrow code fixes and offline checks:
+
+- Digest rebucket normalization and regression: commits d60dec5 and 8f17288. Replay of the saved 500 ticker artifact retains and exports all 544 digests, with four weekly bucket counts 143, 169, 143 and 89. Evidence signatures and statuses match. No new model calls were made.
+- Collector stage budget and regression: commits 53819e3, b905160 and 2b9218d. For 500 detail rows the fundamentals hard watchdog is 900 seconds and the request gate is 720 seconds, leaving 180 seconds for in flight work to finish. Three focused offline tests and compilation passed.
+- Finviz and SEC coverage reports and fixture checks: commits 76952ed, fe29d86, 3be7498 and eb8b97f. Finviz reports visited rows separately from missing fields. SEC reports attempted, scanned and unvisited candidate filings and reasons for partial scans. Five focused offline fixtures passed. This does not increase the SEC per issuer filing cap or prove ATM amounts exist.
+- The downstream zero fields still require a later full collector run to verify coverage. No new collection was started, and schedules remain off.
+
+Next validation: on an explicitly authorized live run, confirm fundamentals reaches later routes, compare field coverage and inspect digest values in the final CSV. Keep the November 13 partial snapshot unchanged.
 
 ## Finviz primary fields and weekly articles, November 12, 2026
 
