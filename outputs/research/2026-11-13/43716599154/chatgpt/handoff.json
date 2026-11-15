@@ -1,0 +1,127 @@
+{
+  "run_id": "43716599154",
+  "code_branch": "planning/api-improvements-20261029-oul8h6",
+  "status": "PARTIAL_SOURCE_SAVED",
+  "source_commit": "ccb10b578801c0455904685163e2b14aaa42f67e",
+  "source_directory": "outputs/research/2026-11-13/43716599154",
+  "csv": "outputs/research/2026-11-13/43716599154/screener.csv",
+  "csv_sha256": "3d4f1de8882b00003982f36da9c9425054e3b1ed9327aafeb8472a347c6df651",
+  "rows": 500,
+  "source_readback_verified": true,
+  "gpt_research_enabled": false,
+  "queue": null,
+  "queued_tickers": 500,
+  "queued_fields": 2495,
+  "cutoff": "2026-11-13T23:59:59-05:00",
+  "complete": false,
+  "next_action": "Deliver the saved CSV and report any partial data or failed stages",
+  "automatic_chatgpt_execution": false,
+  "run_url": "https://github.com/carsourcekc-art/AI-Screener-/actions/runs/43716599154",
+  "csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/ccb10b578801c0455904685163e2b14aaa42f67e/outputs/research/2026-11-13/43716599154/screener.csv",
+  "csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/ccb10b578801c0455904685163e2b14aaa42f67e/outputs/research/2026-11-13/43716599154/screener.csv",
+  "primary_csv": "outputs/research/2026-11-13/43716599154/finviz.csv",
+  "primary_csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/ccb10b578801c0455904685163e2b14aaa42f67e/outputs/research/2026-11-13/43716599154/finviz.csv",
+  "primary_csv_download_url": "https://github.com/carsourcekc-art/AI-Screener-/raw/ccb10b578801c0455904685163e2b14aaa42f67e/outputs/research/2026-11-13/43716599154/finviz.csv",
+  "details_csv_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/ccb10b578801c0455904685163e2b14aaa42f67e/outputs/research/2026-11-13/43716599154/screener_details.csv",
+  "run_summary_path": "outputs/research/2026-11-13/43716599154/run_summary.json",
+  "run_summary_url": "https://github.com/carsourcekc-art/AI-Screener-/blob/ccb10b578801c0455904685163e2b14aaa42f67e/outputs/research/2026-11-13/43716599154/run_summary.json",
+  "run_summary": {
+    "rows_retained": 500,
+    "collection_runtime_seconds": 1832.5,
+    "known_requests_lower_bound": 622,
+    "request_total_status": "PARTIAL_TOTAL",
+    "key_gaps": [
+      {
+        "field": "Daily Digest",
+        "filled": 0,
+        "missing": 500,
+        "rows": 500
+      },
+      {
+        "field": "Shares Float",
+        "filled": 99,
+        "missing": 401,
+        "rows": 500
+      },
+      {
+        "field": "Earnings Date",
+        "filled": 100,
+        "missing": 400,
+        "rows": 500
+      },
+      {
+        "field": "Short Interest",
+        "filled": 104,
+        "missing": 396,
+        "rows": 500
+      },
+      {
+        "field": "News Title",
+        "filled": 143,
+        "missing": 357,
+        "rows": 500
+      },
+      {
+        "field": "EPS Growth This Year",
+        "filled": 427,
+        "missing": 73,
+        "rows": 500
+      },
+      {
+        "field": "Quick Ratio",
+        "filled": 427,
+        "missing": 73,
+        "rows": 500
+      },
+      {
+        "field": "LT Debt/Equity",
+        "filled": 434,
+        "missing": 66,
+        "rows": 500
+      }
+    ],
+    "slowest_stages": [
+      {
+        "stage": "extras",
+        "seconds": 740.019,
+        "status": "COMPLETED"
+      },
+      {
+        "stage": "sec_share_supply",
+        "seconds": 500.648,
+        "status": "PARTIAL"
+      },
+      {
+        "stage": "finviz_final_selected_rows",
+        "seconds": 500.639,
+        "status": "PARTIAL"
+      },
+      {
+        "stage": "fundamentals",
+        "seconds": 480.021,
+        "status": "INTERRUPTED"
+      },
+      {
+        "stage": "prices",
+        "seconds": 76.334,
+        "status": "COMPLETED"
+      }
+    ]
+  },
+  "source_quality": {
+    "run_id": "43716599154",
+    "rows": 500,
+    "selected_rows": 500,
+    "quote_field_counts": {
+      "Price": 500,
+      "Volume": 500,
+      "Open": 500,
+      "High": 500,
+      "Low": 500,
+      "Prev Close": 500,
+      "Change": 500
+    },
+    "status": "COMPLETE_WITH_GAPS",
+    "note": "Optional blanks remain saved; complete quote coverage is checked separately from job success."
+  }
+}
