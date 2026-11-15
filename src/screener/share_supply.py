@@ -292,25 +292,26 @@ def _event_evidence(cik, filing, read, issuer_name):
     parser.feed(read(url, document=True))
     results = {kind: (amount, basis, url) for kind, (amount, basis) in
                _document_events(parser.text, filing.form, issuer_name).items()}
-    incomplete = len(parser.links) > 1
+    reasons = {"MULTIPLE_EXHIBITS"} if len(parser.links) > 1 else set()
     if filing.form in _CURRENT_FORMS and parser.links:
         exhibit = _FilingText()
         exhibit_url = root + quote(next(iter(parser.links)))
         try:
             exhibit.feed(read(exhibit_url, document=True))
-        except (RequestException, TimeoutError, ValueError):
-            return results, True
+        except (RequestException, TimeoutError, ValueError) as exc:
+            reason = str(exc) if str(exc).startswith("SEC_") else type(exc).__name__
+            return results, reasons | {reason}
         for kind, (amount, basis) in _document_events(exhibit.text, filing.form, issuer_name).items():
             old = results.get(kind)
             if old and amount is not None and old[0] is not None and amount != old[0]:
-                incomplete = True
+                reasons.add("CONFLICTING_ISSUANCE_EVIDENCE")
                 if kind == "ACTUAL_ISSUANCE":
                     del results[kind]
                 else:
                     results[kind] = (None, basis, old[2])
             elif old is None or (old[0] is None and amount is not None):
                 results[kind] = (amount, basis, exhibit_url)
-    return results, incomplete
+    return results, reasons
 
 
 def _financing_events(cik, filings, read, cutoff, issuer_name):
@@ -323,16 +324,21 @@ def _financing_events(cik, filings, read, cutoff, issuer_name):
                     reverse=True)
     selected = recent[:8]
     events = []
-    incomplete = len(selected) < len(recent)
+    reasons = {"PER_ISSUER_FILING_CAP"} if len(selected) < len(recent) else set()
     scanned = 0
+    attempted = 0
     for filing in selected:
+        attempted += 1
         try:
-            matches, partial = _event_evidence(cik, filing, read, issuer_name)
-        except (RequestException, TimeoutError, ValueError):
-            incomplete = True
+            matches, filing_reasons = _event_evidence(cik, filing, read, issuer_name)
+        except (RequestException, TimeoutError, ValueError) as exc:
+            reason = str(exc) if str(exc).startswith("SEC_") else type(exc).__name__
+            reasons.add(reason)
+            if reason in {"SEC_BUDGET_EXHAUSTED", "SEC_BLOCKED"}:
+                break
             continue
         scanned += 1
-        incomplete |= partial
+        reasons.update(filing_reasons)
         events.extend({
             "event_type": kind, "filing_date": filing.filed.isoformat(),
             "available_at_utc": filing.accepted.isoformat() if filing.accepted else "",
@@ -340,13 +346,17 @@ def _financing_events(cik, filings, read, cutoff, issuer_name):
             "amount": amount, "unit": "shares" if kind == "ACTUAL_ISSUANCE" else
             "USD" if kind in EVENT_AMOUNT_FIELDS else "", "basis": basis,
         } for kind, (amount, basis, url) in matches.items())
-    if incomplete:
+        if reasons & {"SEC_BUDGET_EXHAUSTED", "SEC_BLOCKED"}:
+            break
+    if reasons:
         status = "PARTIAL"
     elif not recent:
         status = "NO_CANDIDATE_FILINGS"
     else:
         status = "MATCHES_FOUND" if events else "NO_MATCH_IN_SCANNED_FILINGS"
-    return events, {"status": status, "candidates": len(recent), "scanned": scanned}
+    return events, {"status": status, "candidates": len(recent), "attempted": attempted,
+                    "scanned": scanned, "unvisited": len(recent) - attempted,
+                    "reasons": sorted(reasons)}
 
 
 def enrich_share_supply(frame, cutoff, destination, *, sec, contact, seconds=360):
@@ -379,8 +389,10 @@ def enrich_share_supply(frame, cutoff, destination, *, sec, contact, seconds=360
             limit = 4_000_000 if document else 32_000_000
             chunks = bytearray()
             for chunk in reply.iter_content(chunk_size=65536):
-                if len(chunks) + len(chunk) > limit or time.monotonic() >= deadline:
+                if len(chunks) + len(chunk) > limit:
                     raise ValueError("SEC_RESPONSE_LIMIT")
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("SEC_BUDGET_EXHAUSTED")
                 chunks.extend(chunk)
         if document:
             return chunks.decode("utf-8", errors="replace")
@@ -432,9 +444,13 @@ def enrich_share_supply(frame, cutoff, destination, *, sec, contact, seconds=360
         events = []
         if issuer_name is not None:
             events, scan = _financing_events(cik, filings, read, cutoff, issuer_name)
-            report.update(filings=scan["status"], candidate_filings=scan["candidates"], scanned_filings=scan["scanned"])
+            report.update(filings=scan["status"], candidate_filings=scan["candidates"],
+                          attempted_filings=scan["attempted"], scanned_filings=scan["scanned"],
+                          unvisited_filings=scan["unvisited"], filing_scan_reasons=scan["reasons"])
             if report.get("older_filing_index_in_window"):
                 report["filings"] = "PARTIAL"
+                report["filing_scan_reasons"] = sorted(set(report["filing_scan_reasons"]) |
+                                                       {"OLDER_FILING_INDEX_NOT_LOADED"})
             for event in events:
                 kind = event["event_type"]
                 field = EVENT_DATE_FIELDS[kind]
@@ -490,6 +506,9 @@ def enrich_share_supply(frame, cutoff, destination, *, sec, contact, seconds=360
                   or row["filings"] not in {"MATCHES_FOUND", "NO_CANDIDATE_FILINGS", "NO_MATCH_IN_SCANNED_FILINGS"}
                   for row in reports)
     report = {"status": "PARTIAL" if partial else "COMPLETE_SCAN", "cutoff": cutoff.isoformat(),
-              "request_attempts": dict(request_counts), "events": len(event_rows), "rows": reports}
+              "request_attempts": dict(request_counts), "events": len(event_rows),
+              "filing_scan_reason_rows": dict(Counter(reason for row in reports
+                                                      for reason in row.get("filing_scan_reasons", []))),
+              "rows": reports}
     atomic_json(destination / "sec_share_supply_report.json", report)
     return fields, report
