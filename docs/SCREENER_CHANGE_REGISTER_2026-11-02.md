@@ -1,7 +1,23 @@
 # Screener Change Register and Test Policy
-Updated: November 8, 2026
+Updated: November 15, 2026
 Working branch: planning/api-improvements-20261029-oul8h6
 
+
+## Full 500 ticker run review, November 15, 2026
+
+Run [43716599154](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/43716599154) saved 500 rows for the November 13 cutoff. GitHub job conclusion was success, but the source receipt says PARTIAL_SOURCE_SAVED and collection_complete=false. The final `finviz.csv` has 171 columns. Do not treat the job conclusion as complete field coverage.
+
+| Issue | Observed evidence | Potential repair and next check |
+| --- | --- | --- |
+| Collector interruption | Fundamentals began at 13:01:35 UTC and reached its 480 second stage limit at 13:09:35 UTC. The supervisor sent SIGKILL to `collectors/smcolab_extended.py`. The latest checkpoint had 498 saved rows. Yahoo checkpoint recorded 440 requests, all HTTP 200 and zero rate limit responses. | Resume or finish the remaining work from the saved checkpoint without recollecting quotes. Review whether the fixed fundamentals limit should allow all 500 rows or whether the stage should stop cleanly and continue later. Add an explicit timeout outcome in the run summary. |
+| Optional source passes partial | Finviz final selected rows stopped after 500.639 seconds; the SEC share supply scan stopped after 500.648 seconds. Finviz dependent company, float, short and earnings fields clustered around 95 to 104 of 500. SEC filing event scans were partial. | Measure completed issuers and remaining work per pass. Keep cursors and source receipts, then finish only unvisited issuers. Distinguish a verified absence from an unvisited row. |
+| Generated digests absent from output | The production digest receipt reports 544 eligible and 544 retained weekly summaries. Extras recorded OK on 125, 146, 132 and 82 rows for weeks 1 through 4, with additional labeled fallback summaries. Final `finviz.csv` and `screener.csv` have zero digest values. Final status for rows with news is UNREPORTED. | Compare the saved extras checkpoint with the final retained rows. Inspect `merge_useful`, news rebucketing and `overlay_digest_fields` evidence signatures. Recover the saved text, methods, providers and warnings into the same run without new model calls, then confirm nonzero weekly counts in both exports. Exact fault is not yet isolated. |
+| Zero earnings surprise fields | Revenue Surprise and EPS Surprise both have zero values. Previous 100 ticker runs populated them using TradingView, with Alpha Vantage as an EPS fallback. | Check whether the interrupted collector reached these routes and whether accepted values exist in the saved checkpoint. Restore only verified matching period results. |
+| Zero session and range fields | Performance (4 Hours), both five year distances and all after hours fields have zero values. The collector stopped before the full output. | Inspect saved intraday and historical bars before adding requests. Verify four hour observation times, five year calculation and after hours session boundaries against a same session reference. |
+| Low quote and financial coverage | Sector and Industry 104; Sales 95; EPS (ttm) 103; Beta 96; Shares Float and Float % 99; Short Interest 104; Earnings Date 100. | Trace each field to completed issuer receipts and its Finviz or financial fallback. Do not assume every blank is a source absence while the source passes are partial. |
+| Sparse SEC and dividend events | ATM Program Amount USD 0 despite 11 ATM dates. Other filing events range from 1 to 11; Dividend Growth one, three and five years is 107, 185 and 169. | Inspect only matched filings for explicit amounts and comparable periods. Rare events and nonpayers are valid blanks, but incomplete scans must remain marked partial. |
+
+Reliability order: first repair digest transfer from saved outputs, then preserve and finish interrupted stage work, then compare field coverage and definitions. Do not launch another collection from this review. Schedules remain off. Keep this run and its partial status for later validation.
 
 ## Finviz primary fields and weekly articles, November 12, 2026
 
