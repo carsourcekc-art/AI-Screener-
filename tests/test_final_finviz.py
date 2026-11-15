@@ -48,6 +48,8 @@ def test_block_stops_remaining_tickers_and_logs_reason(tmp_path):
         "2026-10-30", tmp_path, current_session="2026-10-30", fetcher=blocked)
     assert calls == ["AAA"]
     assert report["skipped"] == [{"ticker": "BBB", "reason": "SOURCE_BLOCKED_OR_RATE_LIMITED"}]
+    assert report["coverage_status"] == "ROWS_UNVISITED"
+    assert report["unvisited_rows"] == 1
 
 
 def test_wrapper_has_hard_timeout(monkeypatch):
@@ -166,6 +168,9 @@ def test_direct_transactions_record_source_definition_without_invented_period(tm
     assert extras.at[0, 'Insider Form4 Net P/S Activity % Est'] == 9
     assert len(report['filled']) == 2
     assert report['status'] == 'PARTIAL'  # Other optional quote fields absent.
+    assert report['coverage_status'] == 'ALL_ROWS_VISITED_WITH_FIELD_GAPS'
+    assert report['unvisited_rows'] == 0
+    assert report['unavailable_field_pairs'] == len(report['unavailable'])
 
 
 def test_missing_transaction_fallback_visits_previously_complete_ownership_row(tmp_path):
