@@ -61,6 +61,17 @@ class SourceLaunchTests(unittest.TestCase):
                 module.ensure_no_unfinished_run(state)
         module.ensure_no_unfinished_run({"active_run": {"run_id": "12345678", "complete": True}})
 
+    def test_verified_partial_export_without_followup_allows_new_collection(self):
+        active = dict(run_id="43716599154", complete=False, status="PARTIAL_SOURCE_SAVED",
+                      source_readback_verified=True, gpt_research_enabled=False,
+                      source_commit="a" * 40, csv="outputs/research/previous/screener.csv")
+        state = {"active_run": active, "full_run_process": {"active_run": active}}
+        module.ensure_no_unfinished_run(state)
+        for change in ({"source_readback_verified": False}, {"gpt_research_enabled": True},
+                       {"csv": ""}, {"user_hold": True}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                module.ensure_no_unfinished_run({"active_run": dict(active, **change)})
+
     def test_internal_metadata_does_not_change_request_identity(self):
         value = self.request()
         self.assertEqual(module.digest(value), module.digest(dict(value, _new=False)))
