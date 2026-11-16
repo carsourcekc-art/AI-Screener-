@@ -75,7 +75,17 @@ def ensure_no_unfinished_run(state):
             if active.get("user_hold"):
                 raise ValueError("Saved user hold prevents new collection")
             if active.get("run_id") and active.get("complete") is not True:
-                raise ValueError("Resume the saved unfinished run; do not repeat collection")
+                # A verified partial export ends source collection when no GPT
+                # follow-up was requested. Keep its partial status and snapshot.
+                saved_partial = (
+                    active.get("status") == "PARTIAL_SOURCE_SAVED"
+                    and active.get("source_readback_verified") is True
+                    and active.get("gpt_research_enabled") is False
+                    and active.get("source_commit")
+                    and active.get("csv")
+                )
+                if not saved_partial:
+                    raise ValueError("A saved run still has unfinished work")
 
 
 def api(method, endpoint, payload=None):
