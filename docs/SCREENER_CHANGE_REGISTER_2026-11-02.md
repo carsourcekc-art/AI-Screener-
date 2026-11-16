@@ -3,6 +3,12 @@ Updated: November 15, 2026
 Working branch: planning/api-improvements-20261029-oul8h6
 
 
+## Full 500 ticker run review, November 16, 2026
+
+[Run 43827279831](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/43827279831) finished collection and uploaded its [CSV artifact](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/43827279831/artifacts/14215188614). It retained 500 tickers with 170 of 171 primary columns populated at least once, including 1,211 weekly digest cells. ATM Program Amount USD remained empty. Verified news took 3,588 seconds, five year ranges 999 seconds, and fundamentals 771 seconds. The preceding run stopped fundamentals after 480 seconds and skipped later stages.
+
+Publishing failed because the publisher still treated prior verified partial run 43716599154 as an unfinished owner. The launcher guard had been updated, but the publisher guard still disagreed. Pending repair: use consistent ownership rules and recover the saved artifact without repeating collection. Review the news time budget separately. The digest receipt recorded 13 Gemini, 17 Groq and 23 OpenRouter requests. Requests and runner time do not establish actual charges.
+
 ## Full 500 ticker run review, November 15, 2026
 
 Run [43716599154](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/43716599154) saved 500 rows for the November 13 cutoff. The Actions job succeeded, but the source receipt says PARTIAL_SOURCE_SAVED and collection_complete=false. The final `finviz.csv` has 171 columns. The code repairs below have offline checks; a fresh collection has not been authorized by this review.
