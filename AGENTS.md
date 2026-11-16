@@ -1,5 +1,9 @@
 # Current operating instructions
 
+## Start the full screener
+
+When Mike explicitly asks to run the full screener, submit one fresh 500 ticker request through the GitHub connector instructions below. This launch works the same way from any chat model. GitHub checks live jobs and saved holds before dispatch. A verified partial source export with no GPT follow-up does not block a fresh run. Old status notes do not require a separate assistant check or approval. For launch-only requests, use this section directly and stop when the child run URL is confirmed.
+
 Read docs/SCREENER_TEST_PLAN_2026-11-03.md for the current ten ticker digest first source comparison plan. It supersedes the earlier five ticker start, financial first test order and immediate 100 ticker validation proposal. Compare overall source quality and unique gap fills. Build and provider tests need an explicit user start.
 
 Read docs/SCREENER_CHANGE_REGISTER_2026-11-02.md first for field status, isolated test rules, API limits/receipts and batch queue. Completed means added to the real screener branch, never only tested.
@@ -19,7 +23,7 @@ questions do not start runs. No paid API or GPT API. Keep schedules off.
 Never read or print credential values.
 
 For authorized launches use scripts/source_screener_request.py and the existing
-request push launcher. Check current state and active jobs. Create one unique
+request push launcher. GitHub checks current state and active jobs. Create one unique
 request. Confirm and provide the actual child source run URL, then stop polling.
 Check only when Mike asks, reports completion or a bounded active test needs
 diagnosis. Never repeat a potentially delivered request or claim an inactive
@@ -66,8 +70,9 @@ outputs/research/source_requests/REQUEST_ID.json in its own commit.
 The existing .github/workflows/source-screener-request.yml push launcher dispatches
 research-screener.yml. Keep documentation and code edits in separate commits.
 
-Before creating a request, check current state and active workflow runs. Preserve
-the user's existing explicit authorization across turns and compaction.
+Submit the authorized request directly. The GitHub launcher checks current state
+and active workflow runs before dispatch. Preserve the user's existing explicit
+authorization across turns and compaction.
 Request schema: enabled=true, action=collect, authorization=new_collection,
 unique request_id, target in25/50/100/200/500; optional gpt_research=false,
 gemini_digest=true, gemini_request_budget1..32, fresh_sources boolean.
