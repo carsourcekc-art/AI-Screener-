@@ -1,0 +1,3996 @@
+{
+  "started_at": "2026-11-16T09:45:33.325425+00:00",
+  "configured": {
+    "finnhub": true,
+    "fmp": false,
+    "alpha_vantage": true
+  },
+  "requests": [
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "ACRS",
+      "observed_at": "2026-11-16T09:45:34.183558+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "59",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "ACRS",
+      "observed_at": "2026-11-16T09:45:35.433735+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "58",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "ALRS",
+      "observed_at": "2026-11-16T09:45:36.684370+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "57",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "ALRS",
+      "observed_at": "2026-11-16T09:45:37.933582+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "56",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "ANAB",
+      "observed_at": "2026-11-16T09:45:39.183908+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "55",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/calendar/earnings",
+      "ticker": "ANAB",
+      "observed_at": "2026-11-16T09:45:40.433484+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "59",
+        "X-Ratelimit-Reset": "1794822400"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "ARTV",
+      "observed_at": "2026-11-16T09:45:41.349097+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "AUB",
+      "observed_at": "2026-11-16T09:45:42.097131+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "54",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "AUB",
+      "observed_at": "2026-11-16T09:45:43.346568+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "53",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "AWF",
+      "observed_at": "2026-11-16T09:45:44.597080+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "52",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/recommendation",
+      "ticker": "AWF",
+      "observed_at": "2026-11-16T09:45:45.846507+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "58",
+        "X-Ratelimit-Reset": "1794822400"
+      },
+      "status": "OK",
+      "records": 0
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "AWF",
+      "observed_at": "2026-11-16T09:45:54.467737+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "BANR",
+      "observed_at": "2026-11-16T09:45:54.955778+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "51",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "BANR",
+      "observed_at": "2026-11-16T09:45:56.205548+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "50",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "BCAL",
+      "observed_at": "2026-11-16T09:45:57.455910+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "49",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "BCAL",
+      "observed_at": "2026-11-16T09:45:58.705649+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "48",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "BELFB",
+      "observed_at": "2026-11-16T09:45:59.956517+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "47",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "BELFB",
+      "observed_at": "2026-11-16T09:46:07.586716+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "BPOP",
+      "observed_at": "2026-11-16T09:46:08.767863+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "46",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "BPOP",
+      "observed_at": "2026-11-16T09:46:10.017844+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "45",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "BRVE",
+      "observed_at": "2026-11-16T09:46:11.267472+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "44",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "BRVE",
+      "observed_at": "2026-11-16T09:46:12.517569+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "43",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "BUSE",
+      "observed_at": "2026-11-16T09:46:13.768820+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "42",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "BUSE",
+      "observed_at": "2026-11-16T09:46:15.017721+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "41",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "CASK",
+      "observed_at": "2026-11-16T09:46:16.267996+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "40",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "CBIO",
+      "observed_at": "2026-11-16T09:46:17.518056+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "39",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/calendar/earnings",
+      "ticker": "CBIO",
+      "observed_at": "2026-11-16T09:46:18.767725+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "57",
+        "X-Ratelimit-Reset": "1794822400"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "CBNK",
+      "observed_at": "2026-11-16T09:46:20.017831+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "38",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "CBNK",
+      "observed_at": "2026-11-16T09:46:21.267612+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "37",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "CBSH",
+      "observed_at": "2026-11-16T09:46:22.517858+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "36",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "CBSH",
+      "observed_at": "2026-11-16T09:46:23.767829+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "35",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "CHY",
+      "observed_at": "2026-11-16T09:46:25.017805+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "34",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/recommendation",
+      "ticker": "CHY",
+      "observed_at": "2026-11-16T09:46:26.267419+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "56",
+        "X-Ratelimit-Reset": "1794822400"
+      },
+      "status": "OK",
+      "records": 0
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/calendar/earnings",
+      "ticker": "CHY",
+      "observed_at": "2026-11-16T09:46:27.517282+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "55",
+        "X-Ratelimit-Reset": "1794822400"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "CHY",
+      "observed_at": "2026-11-16T09:46:27.738398+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "CVBF",
+      "observed_at": "2026-11-16T09:46:29.191132+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "33",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "CVBF",
+      "observed_at": "2026-11-16T09:46:30.441096+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "32",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "CWBC",
+      "observed_at": "2026-11-16T09:46:31.691178+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "31",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "CWBC",
+      "observed_at": "2026-11-16T09:46:32.941026+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "30",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "DCOM",
+      "observed_at": "2026-11-16T09:46:34.191410+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "29",
+        "X-Ratelimit-Reset": "1794822394"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "DCOM",
+      "observed_at": "2026-11-16T09:46:35.441302+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "59",
+        "X-Ratelimit-Reset": "1794822455"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "DGXX",
+      "observed_at": "2026-11-16T09:46:36.691746+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "58",
+        "X-Ratelimit-Reset": "1794822455"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "DGXX",
+      "observed_at": "2026-11-16T09:46:40.857527+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "DHF",
+      "observed_at": "2026-11-16T09:46:41.175356+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "57",
+        "X-Ratelimit-Reset": "1794822455"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/recommendation",
+      "ticker": "DHF",
+      "observed_at": "2026-11-16T09:46:42.425009+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "59",
+        "X-Ratelimit-Reset": "1794822462"
+      },
+      "status": "OK",
+      "records": 0
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/calendar/earnings",
+      "ticker": "DHF",
+      "observed_at": "2026-11-16T09:46:43.675115+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "58",
+        "X-Ratelimit-Reset": "1794822462"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "DHF",
+      "observed_at": "2026-11-16T09:46:53.976541+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "DMII",
+      "observed_at": "2026-11-16T09:46:54.484434+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "56",
+        "X-Ratelimit-Reset": "1794822455"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "DMII",
+      "observed_at": "2026-11-16T09:46:55.734481+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "55",
+        "X-Ratelimit-Reset": "1794822455"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/recommendation",
+      "ticker": "DMII",
+      "observed_at": "2026-11-16T09:46:56.984353+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "57",
+        "X-Ratelimit-Reset": "1794822462"
+      },
+      "status": "OK",
+      "records": 0
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/calendar/earnings",
+      "ticker": "DMII",
+      "observed_at": "2026-11-16T09:46:58.234665+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "56",
+        "X-Ratelimit-Reset": "1794822462"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "DMII",
+      "observed_at": "2026-11-16T09:47:07.095327+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "DRUG",
+      "observed_at": "2026-11-16T09:47:07.574764+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "54",
+        "X-Ratelimit-Reset": "1794822455"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "DRUG",
+      "observed_at": "2026-11-16T09:47:20.214113+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "EFR",
+      "observed_at": "2026-11-16T09:47:21.202334+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "53",
+        "X-Ratelimit-Reset": "1794822455"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "EFR",
+      "observed_at": "2026-11-16T09:47:22.452380+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "52",
+        "X-Ratelimit-Reset": "1794822455"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/recommendation",
+      "ticker": "EFR",
+      "observed_at": "2026-11-16T09:47:23.702419+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "55",
+        "X-Ratelimit-Reset": "1794822462"
+      },
+      "status": "OK",
+      "records": 0
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/calendar/earnings",
+      "ticker": "EFR",
+      "observed_at": "2026-11-16T09:47:24.952168+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "54",
+        "X-Ratelimit-Reset": "1794822462"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "EFR",
+      "observed_at": "2026-11-16T09:47:33.333629+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "EIC",
+      "observed_at": "2026-11-16T09:47:33.658456+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "51",
+        "X-Ratelimit-Reset": "1794822455"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/calendar/earnings",
+      "ticker": "EIC",
+      "observed_at": "2026-11-16T09:47:34.907699+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "53",
+        "X-Ratelimit-Reset": "1794822462"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "EIC",
+      "observed_at": "2026-11-16T09:47:46.452483+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "EVN",
+      "observed_at": "2026-11-16T09:47:47.520643+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "59",
+        "X-Ratelimit-Reset": "1794822527"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/recommendation",
+      "ticker": "EVN",
+      "observed_at": "2026-11-16T09:47:48.770412+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "59",
+        "X-Ratelimit-Reset": "1794822528"
+      },
+      "status": "OK",
+      "records": 0
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/calendar/earnings",
+      "ticker": "EVN",
+      "observed_at": "2026-11-16T09:47:50.019959+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "58",
+        "X-Ratelimit-Reset": "1794822528"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "EVN",
+      "observed_at": "2026-11-16T09:47:59.571212+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "FBP",
+      "observed_at": "2026-11-16T09:48:00.240377+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "58",
+        "X-Ratelimit-Reset": "1794822527"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "FBP",
+      "observed_at": "2026-11-16T09:48:01.489547+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "57",
+        "X-Ratelimit-Reset": "1794822527"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "FF",
+      "observed_at": "2026-11-16T09:48:02.739769+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "56",
+        "X-Ratelimit-Reset": "1794822527"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/recommendation",
+      "ticker": "FF",
+      "observed_at": "2026-11-16T09:48:03.989853+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "57",
+        "X-Ratelimit-Reset": "1794822528"
+      },
+      "status": "OK",
+      "records": 3
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/calendar/earnings",
+      "ticker": "FF",
+      "observed_at": "2026-11-16T09:48:05.239813+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "56",
+        "X-Ratelimit-Reset": "1794822528"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "FF",
+      "observed_at": "2026-11-16T09:48:12.690226+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "FFIN",
+      "observed_at": "2026-11-16T09:48:13.017555+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "55",
+        "X-Ratelimit-Reset": "1794822527"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "FFIN",
+      "observed_at": "2026-11-16T09:48:14.267131+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "54",
+        "X-Ratelimit-Reset": "1794822527"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "FIBK",
+      "observed_at": "2026-11-16T09:48:15.517612+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "53",
+        "X-Ratelimit-Reset": "1794822527"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "FIBK",
+      "observed_at": "2026-11-16T09:48:16.767380+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "52",
+        "X-Ratelimit-Reset": "1794822527"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "FPH",
+      "observed_at": "2026-11-16T09:48:18.017441+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "51",
+        "X-Ratelimit-Reset": "1794822527"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/recommendation",
+      "ticker": "FPH",
+      "observed_at": "2026-11-16T09:48:19.267294+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "55",
+        "X-Ratelimit-Reset": "1794822528"
+      },
+      "status": "OK",
+      "records": 4
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/calendar/earnings",
+      "ticker": "FPH",
+      "observed_at": "2026-11-16T09:48:20.517331+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "54",
+        "X-Ratelimit-Reset": "1794822528"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "FPH",
+      "observed_at": "2026-11-16T09:48:25.809329+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "FRPH",
+      "observed_at": "2026-11-16T09:48:26.123285+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "50",
+        "X-Ratelimit-Reset": "1794822527"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/recommendation",
+      "ticker": "FRPH",
+      "observed_at": "2026-11-16T09:48:27.372618+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "53",
+        "X-Ratelimit-Reset": "1794822528"
+      },
+      "status": "OK",
+      "records": 4
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/calendar/earnings",
+      "ticker": "FRPH",
+      "observed_at": "2026-11-16T09:48:28.622713+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "52",
+        "X-Ratelimit-Reset": "1794822528"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "FRPH",
+      "observed_at": "2026-11-16T09:48:38.928175+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "FTHY",
+      "observed_at": "2026-11-16T09:48:39.508994+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "49",
+        "X-Ratelimit-Reset": "1794822527"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "FTHY",
+      "observed_at": "2026-11-16T09:48:40.758825+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "48",
+        "X-Ratelimit-Reset": "1794822527"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/recommendation",
+      "ticker": "FTHY",
+      "observed_at": "2026-11-16T09:48:42.008788+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "51",
+        "X-Ratelimit-Reset": "1794822528"
+      },
+      "status": "OK",
+      "records": 0
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/calendar/earnings",
+      "ticker": "FTHY",
+      "observed_at": "2026-11-16T09:48:43.259074+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "50",
+        "X-Ratelimit-Reset": "1794822528"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "FTHY",
+      "observed_at": "2026-11-16T09:48:52.047380+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "ABVX",
+      "observed_at": "2026-11-16T09:48:52.536625+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "59",
+        "X-Ratelimit-Reset": "1794822592"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/recommendation",
+      "ticker": "ABVX",
+      "observed_at": "2026-11-16T09:48:53.786501+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "59",
+        "X-Ratelimit-Reset": "1794822593"
+      },
+      "status": "OK",
+      "records": 4
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "ABVX",
+      "observed_at": "2026-11-16T09:49:05.166509+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "AERO",
+      "observed_at": "2026-11-16T09:49:05.492476+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "58",
+        "X-Ratelimit-Reset": "1794822592"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/calendar/earnings",
+      "ticker": "AERO",
+      "observed_at": "2026-11-16T09:49:06.742094+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "58",
+        "X-Ratelimit-Reset": "1794822593"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "AERO",
+      "observed_at": "2026-11-16T09:49:18.285878+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "AGO",
+      "observed_at": "2026-11-16T09:49:18.683010+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "57",
+        "X-Ratelimit-Reset": "1794822592"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "AGO",
+      "observed_at": "2026-11-16T09:49:19.932808+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "56",
+        "X-Ratelimit-Reset": "1794822592"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "BZUN",
+      "observed_at": "2026-11-16T09:49:21.183501+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "55",
+        "X-Ratelimit-Reset": "1794822592"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "BZUN",
+      "observed_at": "2026-11-16T09:49:31.404770+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "CIGI",
+      "observed_at": "2026-11-16T09:49:31.801560+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "54",
+        "X-Ratelimit-Reset": "1794822592"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "alpha_vantage",
+      "endpoint": "https://www.alphavantage.co/query",
+      "ticker": "CIGI",
+      "observed_at": "2026-11-16T09:49:44.523881+00:00",
+      "http_status": 200,
+      "quota_headers": {},
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "ELE",
+      "observed_at": "2026-11-16T09:49:45.363232+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "53",
+        "X-Ratelimit-Reset": "1794822592"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "ENLT",
+      "observed_at": "2026-11-16T09:49:46.614319+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "52",
+        "X-Ratelimit-Reset": "1794822592"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "FSV",
+      "observed_at": "2026-11-16T09:49:47.863109+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "51",
+        "X-Ratelimit-Reset": "1794822592"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/recommendation",
+      "ticker": "FSV",
+      "observed_at": "2026-11-16T09:49:49.112870+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "57",
+        "X-Ratelimit-Reset": "1794822593"
+      },
+      "status": "OK",
+      "records": 4
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/profile2",
+      "ticker": "FTRE",
+      "observed_at": "2026-11-16T09:49:50.363628+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "50",
+        "X-Ratelimit-Reset": "1794822592"
+      },
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "provider": "finnhub",
+      "endpoint": "https://finnhub.io/api/v1/stock/metric",
+      "ticker": "FTRE",
+      "observed_at": "2026-11-16T09:49:51.613108+00:00",
+      "http_status": 200,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "49",
+        "X-Ratelimit-Reset": "1794822592"
+      },
+      "status": "OK",
+      "records": 1
+    }
+  ],
+  "fills": [
+    {
+      "ticker": "ARTV",
+      "field": "EPS Surprise",
+      "value": -3.703704,
+      "provider": "Alpha Vantage",
+      "source_field": "EARNINGS.surprisePercentage",
+      "period": "2026-09-30",
+      "published_date": "2026-11-09",
+      "definition": "(reported EPS - consensus EPS) / absolute consensus EPS \u00d7 100; matching reported and estimate values",
+      "observed_at": "2026-11-16T09:45:41.567508+00:00"
+    },
+    {
+      "ticker": "BCAL",
+      "field": "Current Ratio",
+      "value": 0.0243,
+      "provider": "Finnhub",
+      "source_field": "currentRatioQuarterly",
+      "period": null,
+      "published_date": null,
+      "definition": "provider latest quarterly ratio",
+      "observed_at": "2026-11-16T09:45:58.905477+00:00"
+    },
+    {
+      "ticker": "BCAL",
+      "field": "Quick Ratio",
+      "value": 0.0243,
+      "provider": "Finnhub",
+      "source_field": "quickRatioQuarterly",
+      "period": null,
+      "published_date": null,
+      "definition": "provider latest quarterly ratio",
+      "observed_at": "2026-11-16T09:45:58.905846+00:00"
+    },
+    {
+      "ticker": "BELFB",
+      "field": "EPS Surprise",
+      "value": -14.883721,
+      "provider": "Alpha Vantage",
+      "source_field": "EARNINGS.surprisePercentage",
+      "period": "2026-09-30",
+      "published_date": "2026-10-28",
+      "definition": "(reported EPS - consensus EPS) / absolute consensus EPS \u00d7 100; matching reported and estimate values",
+      "observed_at": "2026-11-16T09:46:07.811606+00:00"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "value": 107.142857,
+      "provider": "Alpha Vantage",
+      "source_field": "EARNINGS.surprisePercentage",
+      "period": "2026-09-30",
+      "published_date": "2026-11-13",
+      "definition": "(reported EPS - consensus EPS) / absolute consensus EPS \u00d7 100; matching reported and estimate values",
+      "observed_at": "2026-11-16T09:46:41.068712+00:00"
+    },
+    {
+      "ticker": "DHF",
+      "field": "Company Website",
+      "value": "https://www.bny.com/investments/us/en/intermediary/products/closed-end-funds/fund/bny-mellon-high-yield-strategies-fund.html",
+      "provider": "Finnhub",
+      "source_field": "profile2.weburl",
+      "period": null,
+      "published_date": null,
+      "definition": null,
+      "observed_at": "2026-11-16T09:46:41.395428+00:00"
+    },
+    {
+      "ticker": "DMII",
+      "field": "Company Website",
+      "value": "",
+      "provider": "Finnhub",
+      "source_field": "profile2.weburl",
+      "period": null,
+      "published_date": null,
+      "definition": null,
+      "observed_at": "2026-11-16T09:46:54.682757+00:00"
+    },
+    {
+      "ticker": "DRUG",
+      "field": "EPS Surprise",
+      "value": 87.769784,
+      "provider": "Alpha Vantage",
+      "source_field": "EARNINGS.surprisePercentage",
+      "period": "2026-06-30",
+      "published_date": "2026-08-14",
+      "definition": "(reported EPS - consensus EPS) / absolute consensus EPS \u00d7 100; matching reported and estimate values",
+      "observed_at": "2026-11-16T09:47:20.411078+00:00"
+    },
+    {
+      "ticker": "EFR",
+      "field": "Earnings Date",
+      "value": "2026-12-22",
+      "provider": "Finnhub",
+      "source_field": "calendar/earnings.date",
+      "period": "FY2026 Q4",
+      "published_date": null,
+      "definition": "next scheduled report date",
+      "observed_at": "2026-11-16T09:47:25.154168+00:00"
+    },
+    {
+      "ticker": "EIC",
+      "field": "Company Website",
+      "value": "https://www.eaglepointincome.com",
+      "provider": "Finnhub",
+      "source_field": "profile2.weburl",
+      "period": null,
+      "published_date": null,
+      "definition": null,
+      "observed_at": "2026-11-16T09:47:33.855816+00:00"
+    },
+    {
+      "ticker": "EIC",
+      "field": "EPS Surprise",
+      "value": 132.258065,
+      "provider": "Alpha Vantage",
+      "source_field": "EARNINGS.surprisePercentage",
+      "period": "2026-09-30",
+      "published_date": "2026-11-13",
+      "definition": "(reported EPS - consensus EPS) / absolute consensus EPS \u00d7 100; matching reported and estimate values",
+      "observed_at": "2026-11-16T09:47:46.650988+00:00"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "value": 1500.0,
+      "provider": "Alpha Vantage",
+      "source_field": "EARNINGS.surprisePercentage",
+      "period": "2018-06-30",
+      "published_date": "2018-08-09",
+      "definition": "(reported EPS - consensus EPS) / absolute consensus EPS \u00d7 100; matching reported and estimate values",
+      "observed_at": "2026-11-16T09:48:12.907889+00:00"
+    },
+    {
+      "ticker": "FPH",
+      "field": "EPS Surprise",
+      "value": 0.0,
+      "provider": "Alpha Vantage",
+      "source_field": "EARNINGS.surprisePercentage",
+      "period": "2022-12-31",
+      "published_date": "2023-01-19",
+      "definition": "(reported EPS - consensus EPS) / absolute consensus EPS \u00d7 100; matching reported and estimate values",
+      "observed_at": "2026-11-16T09:48:26.014093+00:00"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "value": 20.0,
+      "provider": "Alpha Vantage",
+      "source_field": "EARNINGS.surprisePercentage",
+      "period": "2017-12-31",
+      "published_date": "2018-03-07",
+      "definition": "(reported EPS - consensus EPS) / absolute consensus EPS \u00d7 100; matching reported and estimate values",
+      "observed_at": "2026-11-16T09:48:39.138104+00:00"
+    },
+    {
+      "ticker": "FTHY",
+      "field": "Company Website",
+      "value": "",
+      "provider": "Finnhub",
+      "source_field": "profile2.weburl",
+      "period": null,
+      "published_date": null,
+      "definition": null,
+      "observed_at": "2026-11-16T09:48:39.710273+00:00"
+    },
+    {
+      "ticker": "FTHY",
+      "field": "EV/EBITDA",
+      "value": 19.0971,
+      "provider": "Finnhub",
+      "source_field": "evEbitdaTTM",
+      "period": null,
+      "published_date": null,
+      "definition": "provider TTM metric",
+      "observed_at": "2026-11-16T09:48:40.975741+00:00"
+    },
+    {
+      "ticker": "FTHY",
+      "field": "Current Ratio",
+      "value": 2.9464,
+      "provider": "Finnhub",
+      "source_field": "currentRatioQuarterly",
+      "period": null,
+      "published_date": null,
+      "definition": "provider latest quarterly ratio",
+      "observed_at": "2026-11-16T09:48:40.975907+00:00"
+    },
+    {
+      "ticker": "FTHY",
+      "field": "Quick Ratio",
+      "value": 2.9412,
+      "provider": "Finnhub",
+      "source_field": "quickRatioQuarterly",
+      "period": null,
+      "published_date": null,
+      "definition": "provider latest quarterly ratio",
+      "observed_at": "2026-11-16T09:48:40.976041+00:00"
+    },
+    {
+      "ticker": "FTHY",
+      "field": "Earnings Date",
+      "value": "2027-02-08",
+      "provider": "Finnhub",
+      "source_field": "calendar/earnings.date",
+      "period": "FY2027 Q2",
+      "published_date": null,
+      "definition": "next scheduled report date",
+      "observed_at": "2026-11-16T09:48:43.459474+00:00"
+    },
+    {
+      "ticker": "ABVX",
+      "field": "EPS Surprise",
+      "value": -58.333333,
+      "provider": "Alpha Vantage",
+      "source_field": "EARNINGS.surprisePercentage",
+      "period": "2026-06-30",
+      "published_date": "2026-09-21",
+      "definition": "(reported EPS - consensus EPS) / absolute consensus EPS \u00d7 100; matching reported and estimate values",
+      "observed_at": "2026-11-16T09:49:05.384093+00:00"
+    },
+    {
+      "ticker": "AERO",
+      "field": "EPS Surprise",
+      "value": -3.448276,
+      "provider": "Alpha Vantage",
+      "source_field": "EARNINGS.surprisePercentage",
+      "period": "2026-09-30",
+      "published_date": "2026-10-19",
+      "definition": "(reported EPS - consensus EPS) / absolute consensus EPS \u00d7 100; matching reported and estimate values",
+      "observed_at": "2026-11-16T09:49:18.485781+00:00"
+    },
+    {
+      "ticker": "BZUN",
+      "field": "EPS Surprise",
+      "value": -105.133333,
+      "provider": "Alpha Vantage",
+      "source_field": "EARNINGS.surprisePercentage",
+      "period": "2025-12-31",
+      "published_date": "2026-03-25",
+      "definition": "(reported EPS - consensus EPS) / absolute consensus EPS \u00d7 100; matching reported and estimate values",
+      "observed_at": "2026-11-16T09:49:31.607115+00:00"
+    },
+    {
+      "ticker": "CIGI",
+      "field": "EPS Surprise",
+      "value": 2.247191,
+      "provider": "Alpha Vantage",
+      "source_field": "EARNINGS.surprisePercentage",
+      "period": "2026-09-30",
+      "published_date": "2026-11-04",
+      "definition": "(reported EPS - consensus EPS) / absolute consensus EPS \u00d7 100; matching reported and estimate values",
+      "observed_at": "2026-11-16T09:49:44.736752+00:00"
+    },
+    {
+      "ticker": "FTRE",
+      "field": "Company",
+      "value": "Fortrea Holdings Inc",
+      "provider": "Finnhub",
+      "source_field": "profile2.name",
+      "period": null,
+      "published_date": null,
+      "definition": null,
+      "observed_at": "2026-11-16T09:49:50.560906+00:00"
+    },
+    {
+      "ticker": "FTRE",
+      "field": "Company Website",
+      "value": "https://www.fortrea.com/",
+      "provider": "Finnhub",
+      "source_field": "profile2.weburl",
+      "period": null,
+      "published_date": null,
+      "definition": null,
+      "observed_at": "2026-11-16T09:49:50.561055+00:00"
+    },
+    {
+      "ticker": "FTRE",
+      "field": "Market Cap",
+      "value": 1949299947.6370885,
+      "provider": "Finnhub",
+      "source_field": "profile2.marketCapitalization",
+      "period": null,
+      "published_date": null,
+      "definition": "USD millions converted to USD",
+      "observed_at": "2026-11-16T09:49:50.561657+00:00"
+    },
+    {
+      "ticker": "FTRE",
+      "field": "EPS (ttm)",
+      "value": -0.7344999999999999,
+      "provider": "Finnhub",
+      "source_field": "epsTTM",
+      "period": null,
+      "published_date": null,
+      "definition": "provider TTM metric",
+      "observed_at": "2026-11-16T09:49:51.822486+00:00"
+    },
+    {
+      "ticker": "FTRE",
+      "field": "Current Ratio",
+      "value": 0.9689,
+      "provider": "Finnhub",
+      "source_field": "currentRatioQuarterly",
+      "period": null,
+      "published_date": null,
+      "definition": "provider latest quarterly ratio",
+      "observed_at": "2026-11-16T09:49:51.822676+00:00"
+    },
+    {
+      "ticker": "FTRE",
+      "field": "Profit Margin",
+      "value": -2.58,
+      "provider": "Finnhub",
+      "source_field": "netProfitMarginTTM",
+      "period": null,
+      "published_date": null,
+      "definition": "provider TTM metric",
+      "observed_at": "2026-11-16T09:49:51.823391+00:00"
+    }
+  ],
+  "pending": [
+    "FUL",
+    "FVRR",
+    "GDOT",
+    "GDYN",
+    "GGT",
+    "GHRS",
+    "GHY",
+    "GLOO",
+    "GNL",
+    "GNW",
+    "GOLF",
+    "GOOD",
+    "GPRE",
+    "GRBK",
+    "GRDN",
+    "GTN",
+    "GTX",
+    "HAPN",
+    "HCSG",
+    "HDSN",
+    "HE",
+    "HFRO",
+    "HGTY",
+    "HLF",
+    "HLI",
+    "HLIO",
+    "HLMN",
+    "HMN",
+    "HMY",
+    "HNRG",
+    "HPI",
+    "HQY",
+    "HR",
+    "HRB",
+    "HSHP",
+    "HTB",
+    "HTFL",
+    "HUCK",
+    "HY",
+    "HYT",
+    "IBP",
+    "IMNM",
+    "IMPP",
+    "IMVT",
+    "INBX",
+    "INGM",
+    "INMD",
+    "INN",
+    "IRT",
+    "IRWD",
+    "ISD",
+    "ITG",
+    "ITRI",
+    "JAKK",
+    "KFRC",
+    "KIDS",
+    "KRC",
+    "KREF",
+    "KROS",
+    "KRT",
+    "KTF",
+    "KWR",
+    "KXIN",
+    "LAND",
+    "LCII",
+    "LCLN",
+    "LCUT",
+    "LEA",
+    "LFCR",
+    "LGN",
+    "LIFE",
+    "LILAK",
+    "LLYVK",
+    "LOAR",
+    "LOB",
+    "LOPE",
+    "LPG",
+    "LTGO",
+    "LUNR",
+    "LXU",
+    "LZ",
+    "LZM",
+    "M",
+    "MAC",
+    "MAX",
+    "MBC",
+    "MBGL",
+    "MBIN",
+    "MCHB",
+    "MCRI",
+    "MEC",
+    "MED",
+    "MEOH",
+    "MFP",
+    "MGTX",
+    "MH",
+    "MIRM",
+    "MITK",
+    "MKTX",
+    "MLYS",
+    "MNR",
+    "MNRO",
+    "MNSO",
+    "MOS",
+    "MOV",
+    "MP",
+    "MPB",
+    "MPLT",
+    "MSA",
+    "MSGE",
+    "MTRX",
+    "MTUS",
+    "MUX",
+    "MWA",
+    "NAC",
+    "NAN",
+    "NAVI",
+    "NCNO",
+    "NEO",
+    "NEOV",
+    "NEXA",
+    "NFJ",
+    "NGVC",
+    "NGVT",
+    "NMIH",
+    "NN",
+    "NNI",
+    "NNNN",
+    "NPKI",
+    "NRIX",
+    "NSLR",
+    "NTSK",
+    "NUTX",
+    "NVAX",
+    "NVCR",
+    "NVEC",
+    "NVRI",
+    "NXDR",
+    "NXRT",
+    "NZF",
+    "ODC",
+    "OFG",
+    "OIA",
+    "OII",
+    "ONB",
+    "ONDS",
+    "OPRT",
+    "OPTX",
+    "OPY",
+    "ORC",
+    "ORIC",
+    "ORMP",
+    "OSUR",
+    "PACK",
+    "PAGP",
+    "PAGS",
+    "PAM",
+    "PARR",
+    "PAX",
+    "PBF",
+    "PBH",
+    "PCN",
+    "PD",
+    "PDS",
+    "PEB",
+    "PEPG",
+    "PFBC",
+    "PFN",
+    "PHAT",
+    "PHK",
+    "PHR",
+    "PL",
+    "PLBL",
+    "PMM",
+    "POR",
+    "PRGS",
+    "PRI",
+    "PRVA",
+    "PSBD",
+    "PSFE",
+    "PSNY",
+    "PTON",
+    "PURR",
+    "PWP",
+    "QFIN",
+    "QMCO",
+    "QS",
+    "QUBT",
+    "RCKT",
+    "RDN",
+    "RDW",
+    "RES",
+    "RHLD",
+    "RLI",
+    "RMBS",
+    "RMIX",
+    "RNA",
+    "ROAD",
+    "RTAC",
+    "RTSN",
+    "RUM",
+    "RVII",
+    "RWAY",
+    "RWT",
+    "RXO",
+    "RZAI",
+    "RZLT",
+    "SAFE",
+    "SAIA",
+    "SANA",
+    "SANM",
+    "SATL",
+    "SB",
+    "SCM",
+    "SDRL",
+    "SECZ",
+    "SFBS",
+    "SHAK",
+    "SHLS",
+    "SI",
+    "SIMO",
+    "SKE",
+    "SKT",
+    "SKYH",
+    "SLGN",
+    "SLS",
+    "SND",
+    "SNDR",
+    "SOUN",
+    "SPB",
+    "SPT",
+    "SPTX",
+    "SRI",
+    "SRTA",
+    "SSL",
+    "STDN",
+    "STRA",
+    "STRL",
+    "STRO",
+    "SUPX",
+    "SVC",
+    "SWMR",
+    "SWRD",
+    "SYBT",
+    "TARA",
+    "TATT",
+    "TBBK",
+    "TCGX",
+    "TDAY",
+    "TDOC",
+    "TG",
+    "THG",
+    "THO",
+    "TIC",
+    "TKC",
+    "TLSI",
+    "TNET",
+    "TNL",
+    "TOP",
+    "TPB",
+    "TPG",
+    "TR",
+    "TRC",
+    "TREX",
+    "TRTX",
+    "TTD",
+    "TTI",
+    "TUSK",
+    "TWFG",
+    "TYRA",
+    "UA",
+    "UCTT",
+    "UFCS",
+    "UFI",
+    "UFPI",
+    "UFPT",
+    "UGP",
+    "ULCC",
+    "UNF",
+    "UPBD",
+    "UPST",
+    "URGN",
+    "VAC",
+    "VCTR",
+    "VCV",
+    "VEL",
+    "VFS",
+    "VGM",
+    "VIAV",
+    "VICR",
+    "VIR",
+    "VITL",
+    "VMD",
+    "VOYA",
+    "VPG",
+    "VREX",
+    "VSEC",
+    "VVX",
+    "WABC",
+    "WEN",
+    "WEX",
+    "WHWK",
+    "WK",
+    "WLDN",
+    "WLFC",
+    "WLK",
+    "WLTH",
+    "WNC",
+    "WT",
+    "WW",
+    "WYHG",
+    "XHR",
+    "XP",
+    "YSS",
+    "ZJYL",
+    "ZTR",
+    "ZYME"
+  ],
+  "candidates": [],
+  "rejected_candidates": [
+    {
+      "ticker": "ARTV",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2024-03-31",
+      "reported_date": "2024-06-29",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "BELFB",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2004-12-31",
+      "reported_date": "2005-02-17",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "BELFB",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2002-03-31",
+      "reported_date": "2002-03-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "BELFB",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "1998-09-30",
+      "reported_date": "1998-09-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "BPOP",
+      "field": "EPS (ttm)",
+      "provider": "Finnhub",
+      "endpoint": "stock/metric",
+      "source_field": "epsTTM",
+      "reason": "profile does not prove a US domestic USD financial statement"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-09-30",
+      "reported_date": "2023-11-13",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-06-30",
+      "reported_date": "2023-08-14",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-03-31",
+      "reported_date": "2023-04-03",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2021-06-30",
+      "reported_date": "2021-08-04",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2021-03-31",
+      "reported_date": "2021-05-01",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2020-12-31",
+      "reported_date": "2020-12-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2020-09-30",
+      "reported_date": "2020-09-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2020-06-30",
+      "reported_date": "2020-06-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2020-03-31",
+      "reported_date": "2020-06-29",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2019-06-30",
+      "reported_date": "2019-07-29",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2019-03-31",
+      "reported_date": "2019-04-26",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2018-12-31",
+      "reported_date": "2019-01-28",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2018-09-30",
+      "reported_date": "2018-12-27",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2018-06-30",
+      "reported_date": "2018-07-27",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2018-03-31",
+      "reported_date": "2018-04-25",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DGXX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2017-12-31",
+      "reported_date": "2018-01-26",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DMII",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2026-06-30",
+      "reported_date": "2026-06-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DMII",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2026-03-31",
+      "reported_date": "2026-03-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DMII",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2025-12-31",
+      "reported_date": "2025-12-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DMII",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2025-09-30",
+      "reported_date": "2025-11-18",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DRUG",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2024-06-30",
+      "reported_date": "2024-08-14",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DRUG",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2024-03-31",
+      "reported_date": "2024-05-15",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DRUG",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-12-31",
+      "reported_date": "2024-02-12",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DRUG",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-09-30",
+      "reported_date": "2023-12-29",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DRUG",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-06-30",
+      "reported_date": "2023-08-14",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DRUG",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-03-31",
+      "reported_date": "2023-05-15",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DRUG",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2022-12-31",
+      "reported_date": "2023-02-07",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DRUG",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2022-09-30",
+      "reported_date": "2022-12-28",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DRUG",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2022-06-30",
+      "reported_date": "2022-08-12",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DRUG",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2022-03-31",
+      "reported_date": "2022-05-15",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DRUG",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2021-12-31",
+      "reported_date": "2022-02-14",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DRUG",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2021-09-30",
+      "reported_date": "2021-12-29",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DRUG",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2021-06-30",
+      "reported_date": "2021-07-17",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "DRUG",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2021-03-31",
+      "reported_date": "2021-06-17",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "EIC",
+      "field": "Earnings Date",
+      "provider": "Finnhub",
+      "endpoint": "calendar/earnings",
+      "period": "2026-11-13",
+      "reason": "invalid or non-future scheduled report date"
+    },
+    {
+      "ticker": "EIC",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2021-06-30",
+      "reported_date": "2021-08-17",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "EIC",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2021-03-31",
+      "reported_date": "2021-05-18",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "EIC",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2020-12-31",
+      "reported_date": "2021-02-23",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "EIC",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2020-09-30",
+      "reported_date": "2020-11-17",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "EIC",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2020-06-30",
+      "reported_date": "2020-09-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "EIC",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2020-03-31",
+      "reported_date": "2020-06-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "EIC",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2019-12-31",
+      "reported_date": "2020-03-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "EIC",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2019-09-30",
+      "reported_date": "2019-12-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "EIC",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2019-06-30",
+      "reported_date": "2019-09-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "EIC",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2019-03-31",
+      "reported_date": "2019-06-29",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "EIC",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2018-12-31",
+      "reported_date": "2019-03-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FBP",
+      "field": "EPS (ttm)",
+      "provider": "Finnhub",
+      "endpoint": "stock/metric",
+      "source_field": "epsTTM",
+      "reason": "profile does not prove a US domestic USD financial statement"
+    },
+    {
+      "ticker": "FF",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2021-12-01",
+      "reason": "rating older than 62 days"
+    },
+    {
+      "ticker": "FF",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2021-11-01",
+      "reason": "rating older than 62 days"
+    },
+    {
+      "ticker": "FF",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2021-10-01",
+      "reason": "rating older than 62 days"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2026-09-30",
+      "reported_date": "2026-11-09",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2026-06-30",
+      "reported_date": "2026-08-10",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2026-03-31",
+      "reported_date": "2026-05-11",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2025-12-31",
+      "reported_date": "2026-03-16",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2025-09-30",
+      "reported_date": "2025-11-10",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2025-06-30",
+      "reported_date": "2025-08-11",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2025-03-31",
+      "reported_date": "2025-05-12",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2024-12-31",
+      "reported_date": "2025-03-28",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2024-09-30",
+      "reported_date": "2024-11-08",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2024-06-30",
+      "reported_date": "2024-08-09",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2024-03-31",
+      "reported_date": "2024-05-10",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-12-31",
+      "reported_date": "2024-03-14",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-09-30",
+      "reported_date": "2023-11-09",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-06-30",
+      "reported_date": "2023-08-09",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-03-31",
+      "reported_date": "2023-05-09",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2022-12-31",
+      "reported_date": "2023-03-14",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2022-09-30",
+      "reported_date": "2022-11-09",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2022-06-30",
+      "reported_date": "2022-08-08",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2022-03-31",
+      "reported_date": "2022-05-09",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2021-12-31",
+      "reported_date": "2022-03-15",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2021-09-30",
+      "reported_date": "2021-11-09",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2021-06-30",
+      "reported_date": "2021-08-09",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2021-03-31",
+      "reported_date": "2021-05-07",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2020-12-31",
+      "reported_date": "2021-03-16",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2020-09-30",
+      "reported_date": "2020-11-09",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2020-06-30",
+      "reported_date": "2020-08-07",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2020-03-31",
+      "reported_date": "2020-05-08",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2019-12-31",
+      "reported_date": "2020-03-13",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2019-09-30",
+      "reported_date": "2019-11-08",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2019-06-30",
+      "reported_date": "2019-08-09",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2019-03-31",
+      "reported_date": "2019-05-10",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2018-12-31",
+      "reported_date": "2019-03-15",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2018-09-30",
+      "reported_date": "2018-11-09",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2017-12-31",
+      "reported_date": "2018-03-16",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2017-09-30",
+      "reported_date": "2017-11-09",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2017-06-30",
+      "reported_date": "2017-08-09",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2017-03-31",
+      "reported_date": "2017-05-09",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2016-12-31",
+      "reported_date": "2017-03-16",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2011-06-30",
+      "reported_date": "2011-09-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2011-03-31",
+      "reported_date": "2011-06-01",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2010-12-31",
+      "reported_date": "2010-12-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2010-09-30",
+      "reported_date": "2010-09-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2010-06-30",
+      "reported_date": "2010-06-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2010-03-31",
+      "reported_date": "2010-03-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2009-12-31",
+      "reported_date": "2009-12-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2009-09-30",
+      "reported_date": "2009-09-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2009-06-30",
+      "reported_date": "2009-06-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2009-03-31",
+      "reported_date": "2009-03-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2008-12-31",
+      "reported_date": "2008-12-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FF",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2008-09-30",
+      "reported_date": "2008-09-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FPH",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2022-06-01",
+      "reason": "rating older than 62 days"
+    },
+    {
+      "ticker": "FPH",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2022-05-01",
+      "reason": "rating older than 62 days"
+    },
+    {
+      "ticker": "FPH",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2022-04-01",
+      "reason": "rating older than 62 days"
+    },
+    {
+      "ticker": "FPH",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2022-03-01",
+      "reason": "rating older than 62 days"
+    },
+    {
+      "ticker": "FPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2026-09-30",
+      "reported_date": "2026-10-22",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2026-06-30",
+      "reported_date": "2026-07-23",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2026-03-31",
+      "reported_date": "2026-04-23",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2025-12-31",
+      "reported_date": "2026-01-29",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2025-09-30",
+      "reported_date": "2025-10-29",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2025-06-30",
+      "reported_date": "2025-07-24",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2025-03-31",
+      "reported_date": "2025-04-24",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2024-12-31",
+      "reported_date": "2025-01-23",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2024-09-30",
+      "reported_date": "2024-10-17",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2024-06-30",
+      "reported_date": "2024-07-18",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2024-03-31",
+      "reported_date": "2024-04-18",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-12-31",
+      "reported_date": "2024-01-18",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-09-30",
+      "reported_date": "2023-10-19",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-06-30",
+      "reported_date": "2023-07-20",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-03-31",
+      "reported_date": "2023-04-20",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2021-12-01",
+      "reason": "rating older than 62 days"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2021-11-01",
+      "reason": "rating older than 62 days"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2021-10-01",
+      "reason": "rating older than 62 days"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "Analyst Recom",
+      "provider": "Finnhub",
+      "endpoint": "stock/recommendation",
+      "period": "2021-09-01",
+      "reason": "rating older than 62 days"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2026-09-30",
+      "reported_date": "2026-11-04",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2026-06-30",
+      "reported_date": "2026-08-04",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2026-03-31",
+      "reported_date": "2026-04-10",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2025-12-31",
+      "reported_date": "2025-12-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2025-09-30",
+      "reported_date": "2025-11-05",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2025-06-30",
+      "reported_date": "2025-08-06",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2025-03-31",
+      "reported_date": "2025-05-12",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2024-12-31",
+      "reported_date": "2025-03-05",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2024-09-30",
+      "reported_date": "2024-11-06",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2024-06-30",
+      "reported_date": "2024-08-07",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2024-03-31",
+      "reported_date": "2024-05-08",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-12-31",
+      "reported_date": "2024-03-06",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-09-30",
+      "reported_date": "2023-11-08",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-06-30",
+      "reported_date": "2023-08-09",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-03-31",
+      "reported_date": "2023-05-10",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2022-12-31",
+      "reported_date": "2023-03-07",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2022-09-30",
+      "reported_date": "2022-11-07",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2022-06-30",
+      "reported_date": "2022-08-11",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2022-03-31",
+      "reported_date": "2022-05-11",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2021-12-31",
+      "reported_date": "2022-03-02",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2021-09-30",
+      "reported_date": "2021-11-03",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2021-06-30",
+      "reported_date": "2021-08-02",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2021-03-31",
+      "reported_date": "2021-05-03",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2020-12-31",
+      "reported_date": "2021-03-01",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2020-09-30",
+      "reported_date": "2020-11-04",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2020-06-30",
+      "reported_date": "2020-08-05",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2020-03-31",
+      "reported_date": "2020-05-06",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2019-12-31",
+      "reported_date": "2020-03-04",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2019-09-30",
+      "reported_date": "2019-11-06",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2019-06-30",
+      "reported_date": "2019-08-05",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2019-03-31",
+      "reported_date": "2019-05-06",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2018-12-31",
+      "reported_date": "2019-03-07",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2018-09-30",
+      "reported_date": "2018-11-07",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2018-06-30",
+      "reported_date": "2018-08-02",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2018-03-31",
+      "reported_date": "2018-05-08",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2017-09-30",
+      "reported_date": "2017-11-01",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2017-06-30",
+      "reported_date": "2017-08-03",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2016-06-30",
+      "reported_date": "2016-08-02",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2009-06-30",
+      "reported_date": "2009-08-14",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2009-03-31",
+      "reported_date": "2009-05-06",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2008-12-31",
+      "reported_date": "2009-02-04",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2008-09-30",
+      "reported_date": "2008-12-04",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2008-06-30",
+      "reported_date": "2008-08-07",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2008-03-31",
+      "reported_date": "2008-05-08",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2007-12-31",
+      "reported_date": "2008-02-06",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2007-09-30",
+      "reported_date": "2007-12-05",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2007-06-30",
+      "reported_date": "2007-08-02",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2007-03-31",
+      "reported_date": "2007-05-02",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2006-12-31",
+      "reported_date": "2007-02-02",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2006-09-30",
+      "reported_date": "2006-12-13",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2006-06-30",
+      "reported_date": "2006-08-14",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2006-03-31",
+      "reported_date": "2006-05-04",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2005-12-31",
+      "reported_date": "2006-01-27",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2005-09-30",
+      "reported_date": "2005-11-16",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2005-06-30",
+      "reported_date": "2005-07-26",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2005-03-31",
+      "reported_date": "2005-04-27",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2004-12-31",
+      "reported_date": "2005-01-26",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2004-09-30",
+      "reported_date": "2004-12-01",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2004-06-30",
+      "reported_date": "2004-07-28",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2004-03-31",
+      "reported_date": "2004-04-27",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2003-12-31",
+      "reported_date": "2004-01-26",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2003-09-30",
+      "reported_date": "2003-12-01",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2003-06-30",
+      "reported_date": "2003-08-06",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2003-03-31",
+      "reported_date": "2003-04-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2002-12-31",
+      "reported_date": "2002-12-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2002-09-30",
+      "reported_date": "2002-09-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2002-06-30",
+      "reported_date": "2002-06-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2002-03-31",
+      "reported_date": "2002-03-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2001-12-31",
+      "reported_date": "2001-12-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2001-09-30",
+      "reported_date": "2001-09-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2001-06-30",
+      "reported_date": "2001-06-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2001-03-31",
+      "reported_date": "2001-03-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2000-12-31",
+      "reported_date": "2000-12-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2000-09-30",
+      "reported_date": "2000-09-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2000-06-30",
+      "reported_date": "2000-06-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2000-03-31",
+      "reported_date": "2000-03-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "1999-12-31",
+      "reported_date": "1999-12-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "1999-06-30",
+      "reported_date": "1999-06-30",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "1999-03-31",
+      "reported_date": "1999-03-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "FRPH",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "1998-12-31",
+      "reported_date": "1998-12-31",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "ABVX",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2023-06-30",
+      "reported_date": "2023-09-21",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "AERO",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2025-09-30",
+      "reported_date": "2025-12-03",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "AGO",
+      "field": "EPS (ttm)",
+      "provider": "Finnhub",
+      "endpoint": "stock/metric",
+      "source_field": "epsTTM",
+      "reason": "profile does not prove a US domestic USD financial statement"
+    },
+    {
+      "ticker": "BZUN",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2026-06-30",
+      "reported_date": "2026-08-27",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    },
+    {
+      "ticker": "BZUN",
+      "field": "EPS Surprise",
+      "provider": "Alpha Vantage",
+      "endpoint": "EARNINGS",
+      "period": "2026-03-31",
+      "reported_date": "2026-05-20",
+      "reason": "actual, estimate and reported surprise are missing, zero-denominator, or inconsistent"
+    }
+  ],
+  "disabled_routes": {
+    "Finnhub stock/earnings": "Disabled: saved receipt has 8 HTTP 200 responses and 0 records. It cannot fill EPS Surprise and would waste one request per ticker. Use the saved-success Alpha Vantage EARNINGS route, which has reportedDate and 5 observed fills."
+  },
+  "unsupported": {
+    "Revenue Surprise %": "No saved receipt proves a free endpoint returning actual and consensus revenue for the same fiscal period, currency and units; EPS surprise and revenue growth are not substitutes.",
+    "Insider Transactions": "The preserved successful-route evidence does not establish entitlement and semantics for a transactions endpoint.",
+    "Institutional Transactions": "Holdings/ownership data is not transaction flow; no proven free transaction endpoint/receipt is available."
+  },
+  "finviz": {
+    "attempted": 0,
+    "filled": [],
+    "errors": [],
+    "status": "DEFERRED_TO_FINAL_RETAINED_ROWS"
+  },
+  "unsupported_fields": {
+    "Revenue Surprise %": "No saved receipt proves a free endpoint returning actual and consensus revenue for the same fiscal period, currency and units; EPS surprise and revenue growth are not substitutes."
+  },
+  "ended_at": "2026-11-16T09:49:51.914216+00:00",
+  "filled_fields": 29
+}

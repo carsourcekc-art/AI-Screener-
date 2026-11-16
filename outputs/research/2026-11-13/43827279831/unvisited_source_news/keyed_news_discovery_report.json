@@ -1,0 +1,91 @@
+{
+  "scope": "API supplied; publisher not checked",
+  "providers": {
+    "alpaca": {
+      "status": "observed_pages_only",
+      "requests": 1,
+      "raw_records": 11,
+      "eligible_records": 8,
+      "http_statuses": [
+        200
+      ],
+      "rate_limit_wait_seconds": 0.0,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "200",
+        "X-Ratelimit-Remaining": "199",
+        "X-Ratelimit-Reset": "1794823109"
+      }
+    },
+    "finnhub": {
+      "status": "observed_pages_only",
+      "requests": 1,
+      "raw_records": 18,
+      "eligible_records": 11,
+      "http_statuses": [
+        200
+      ],
+      "rate_limit_wait_seconds": 0.0,
+      "quota_headers": {
+        "X-Ratelimit-Limit": "60",
+        "X-Ratelimit-Remaining": "59",
+        "X-Ratelimit-Reset": "1794823169"
+      }
+    },
+    "marketaux": {
+      "status": "observed_pages_only",
+      "requests": 1,
+      "raw_records": 0,
+      "eligible_records": 0,
+      "http_statuses": [
+        200
+      ],
+      "rate_limit_wait_seconds": 0.0,
+      "quota_headers": {
+        "x-ratelimit-limit": "30",
+        "x-ratelimit-remaining": "29"
+      }
+    },
+    "gnews": {
+      "status": "observed_pages_only",
+      "requests": 1,
+      "raw_records": 0,
+      "eligible_records": 0,
+      "http_statuses": [
+        200
+      ],
+      "rate_limit_wait_seconds": 0.0,
+      "quota_headers": {}
+    },
+    "newsdata": {
+      "status": "no_remaining_news_gaps",
+      "requests": 0,
+      "raw_records": 0,
+      "eligible_records": 0,
+      "http_statuses": [],
+      "rate_limit_wait_seconds": 0.0
+    },
+    "parallel": {
+      "status": "quota_budget",
+      "requests": 0,
+      "raw_records": 0,
+      "eligible_records": 0,
+      "http_statuses": [],
+      "rate_limit_wait_seconds": 0.0
+    },
+    "tavily": {
+      "status": "quota_budget",
+      "requests": 0,
+      "raw_records": 0,
+      "eligible_records": 0,
+      "http_statuses": [],
+      "rate_limit_wait_seconds": 0.0
+    }
+  },
+  "counts": {
+    "raw_records": 29,
+    "unique_articles": 9,
+    "ticker_matches": 9,
+    "eligible_headline_slots": 4,
+    "pending_candidates": 14
+  }
+}
