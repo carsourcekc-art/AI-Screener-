@@ -13,7 +13,7 @@ from lean_screener.fields import (COLUMNS, filter_reasons, group_for, merge_miss
 from lean_screener.finviz import (bucket_news, dilution_page, dilution_values,
                                   quote_page, screen_page)
 from lean_screener.run import ROOT, discover, fresh_dilution, main
-from lean_screener.sources import Client, SourceUnavailable, tradingview, yahoo_quotes
+from lean_screener.sources import Client, SourceUnavailable, TV_FIELDS, tradingview, tradingview_universe, yahoo_quotes
 
 FIX = Path(__file__).parent / 'fixtures'
 NOW = datetime(2026, 11, 19, 15, tzinfo=timezone.utc)
@@ -24,6 +24,22 @@ def config():
 
 
 class Parsers(unittest.TestCase):
+    def test_tradingview_universe_paginates_without_inventing_completion(self):
+        class Fake:
+            def __init__(self): self.calls = 0
+            def remaining(self): return 100
+            def request(self, source, url, payload):
+                self.calls += 1
+                self.assertion = (source, payload['range'])
+                names = ['name', 'exchange', 'country', 'type'] + list(TV_FIELDS)
+                symbol = ('NASDAQ:AAA', 'NYSE:BBB')[self.calls - 1]
+                values = {'name': symbol.split(':')[1], 'exchange': symbol.split(':')[0], 'country': 'US', 'type': 'stock', 'close': 5}
+                return json.dumps({'totalCount': 2, 'data': [{'s': symbol, 'd': [values.get(n) for n in names]}]})
+        client = Fake()
+        rows, count = tradingview_universe(client)
+        self.assertEqual((count, [r['Ticker'] for r in rows]), (2, ['AAA', 'BBB']))
+        self.assertEqual(client.assertion, ('TradingViewUniverse', [1, 200]))
+
     def test_real_screen_units_and_accessible_columns(self):
         rows, total, first, size = screen_page((FIX / 'allcolumns.html').read_text())
         self.assertEqual((total, first, size), (2, 0, 20))

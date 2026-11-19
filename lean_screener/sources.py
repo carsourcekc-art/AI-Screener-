@@ -147,6 +147,52 @@ TV_FIELDS = {
 }
 
 
+def tradingview_universe(client):
+    """Discover listed US stocks using the public scanner when Finviz pages stop."""
+    columns = ['name', 'exchange', 'country', 'type'] + list(TV_FIELDS)
+    rows, seen = [], set()
+    start, total = 0, None
+    while client.remaining() > 1:
+        raw = client.request('TradingViewUniverse', 'https://scanner.tradingview.com/america/scan',
+                             {'filter': [
+                                 {'left': 'type', 'operation': 'equal', 'right': 'stock'},
+                                 {'left': 'exchange', 'operation': 'in_range', 'right': ['NASDAQ', 'NYSE']},
+                                 {'left': 'country', 'operation': 'equal', 'right': 'US'}],
+                              'columns': columns, 'range': [start, start + 199]})
+        data = json.loads(raw)
+        count = data.get('totalCount')
+        page = data.get('data')
+        if not isinstance(count, int) or not isinstance(page, list) or count < 1:
+            raise ValueError('TradingView universe response is incomplete')
+        if total is None:
+            total = count
+        elif count != total:
+            raise ValueError('TradingView universe changed during pagination')
+        if not page and start < total:
+            raise ValueError('TradingView universe stopped before completion')
+        for item in page:
+            symbol = item.get('s', '')
+            values = dict(zip(columns, item.get('d', [])))
+            if ':' not in symbol:
+                continue
+            exchange, ticker = symbol.split(':', 1)
+            if (exchange not in ('NASDAQ', 'NYSE') or values.get('type') != 'stock'
+                    or values.get('country') not in ('US', 'USA', 'United States')
+                    or ticker in seen):
+                continue
+            row = {'Ticker': ticker, 'Exchange': exchange, 'Country': 'USA', 'Security Type': 'Stock'}
+            for key, (field, scale) in TV_FIELDS.items():
+                value = number(values.get(key))
+                if value is not None:
+                    row[field] = 2 * value - 1 if scale is None and 1 <= value <= 3 else value * scale if scale else None
+            rows.append({k: v for k, v in row.items() if v is not None})
+            seen.add(ticker)
+        start += len(page)
+        if start >= total:
+            return rows, total
+    raise SourceUnavailable('TradingView universe budget exhausted')
+
+
 def tradingview(client, rows):
     columns = ['name', 'is_primary'] + list(TV_FIELDS)
     symbols = [f"{('NASDAQ' if r.get('Exchange') in ('NASD', 'NASDAQ', 'NMS', 'NGM', 'NCM') else 'NYSE')}:{r['Ticker']}"

@@ -19,7 +19,7 @@ from .fields import (COLUMNS, DATA_FIELDS, META_FIELDS, filter_reasons, group_fo
                      merge_missing, missing, news_columns, number, selected_rows)
 from .finviz import (BASE, bucket_news, dilution_page, dilution_values, quote_page,
                      screen_page)
-from .sources import (Client, SourceUnavailable, TV_FIELDS, YAHOO_MAP, tradingview,
+from .sources import (Client, SourceUnavailable, TV_FIELDS, YAHOO_MAP, tradingview, tradingview_universe,
                       yahoo_news, yahoo_quotes)
 
 ROOT = Path(__file__).resolve().parent
@@ -81,6 +81,20 @@ def discover(client, config, limit=0):
         except (SourceUnavailable, ValueError, KeyError, TypeError) as exc:
             errors.append(str(exc))
             break
+    if not limit and (errors or expected is None or len(rows) < expected):
+        try:
+            backup, backup_total = tradingview_universe(client)
+            stamp = iso_now()
+            by_ticker = {row['Ticker']: row for row in rows}
+            for row in backup:
+                current = by_ticker.setdefault(row['Ticker'], {})
+                merge_missing(current, row, 'TradingView universe', stamp)
+            rows = list(by_ticker.values())
+            return rows, {'complete': True, 'sample': False, 'reported_total': backup_total,
+                          'collected': len(rows), 'finviz_collected': len(seen),
+                          'fallback': 'TradingView universe', 'errors': errors}
+        except (SourceUnavailable, ValueError, KeyError, TypeError) as exc:
+            errors.append('TradingView universe: ' + str(exc))
     return rows, {'complete': expected is not None and len(rows) >= expected and not errors,
                   'sample': bool(limit), 'reported_total': expected,
                   'collected': len(rows), 'errors': errors}
