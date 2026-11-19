@@ -1,0 +1,22 @@
+{
+  "built_on": "2026-11-19",
+  "base_repository": "carsourcekc-art/AI-Screener-",
+  "legacy_reference_commit": "bafe375b294ba1c9780820838095f4acae5ece50",
+  "implementation": "Independent folder and manual workflow; no imports from legacy collector",
+  "offline_tests": {"command": "python -m unittest discover -s lean_screener/tests -v", "passed": 20, "failed": 0},
+  "python_compilation": "passed",
+  "workflow_yaml": "parsed; only workflow_dispatch and explicit request-file push triggers; no schedules",
+  "bounded_page_inspection": {
+    "public_finviz": "HTTP 200; embedded bulk columns, quote snapshot/news and structured dilution verified",
+    "pagination": "Requested r=21; received firstRow=20, 20 rows and totalCount=4273",
+    "scope": "Template inspection only; no live full screener run"
+  },
+  "failure_checks": ["Optional provider failures preserve universe and CSV exports", "Empty discovery fails explicitly and saves manifest", "Repeated pagination cannot claim universe completion", "Missing field values remain NA", "Backups cannot overwrite Finviz values", "Future and undated news rejected"],
+  "sources": ["Finviz public pages", "Yahoo unofficial quote and RSS", "TradingView public scanner"],
+  "paid_sources": false,
+  "digest_or_summaries": false,
+  "live_full_run_started": false,
+  "live_yahoo_and_tradingview_validation": "Not performed during build",
+  "full_universe_runtime": "Not measured",
+  "existing_production_files_changed": false
+}
