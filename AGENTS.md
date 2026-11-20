@@ -1,3 +1,19 @@
+# Existing screener copy without digest
+
+This branch is Mike's authorized separate copy of the existing API based screener.
+Use only existing-screener-no-digest for edits, launches and saves of this copy.
+Copied from planning/api-improvements-20261029-oul8h6 at commit
+1a8c47e8119407f59e19c6eb581f708427945ce9. Preserve the source branch and main.
+The source branch instructions below are historical for this copy wherever
+branch selection, digest stages or model comparisons conflict with this section.
+
+News processing keeps titles, URLs, publication dates and source provenance.
+Do not fetch publisher articles, generate summaries, run any digest provider,
+or enable research/model calls in this copy. Retain other fields, sources,
+filters, request pacing, quota ledgers and partial saves. Keep schedules off.
+A build does not authorize a live run. Read docs/NO_DIGEST_COPY_STATUS.md for
+continuity and the exact launch choices. Existing historical snapshots stay intact.
+
 # Current operating instructions
 
 ## Start the full screener
@@ -97,3 +113,4 @@ Read docs/FIELD_LAB_README.md and docs/SCREENER_SOURCE_DIRECTORY.md for the impl
 Mike authorized the build and one ten ticker digest comparison on November 3, 2026. Preserve this authorization across handoffs. Check outputs/field_test_requests and matching outputs/field_tests before any launch to avoid duplicates. The new .github/workflows/field-lab.yml accepts one new authorized outputs/field_test_requests/fieldlab_TIMESTAMP.json in its own commit. Build/docs commits must not include a live request. This is distinct from the main source collection launcher above.
 
 Provide the confirmed field lab Actions URL after launch, then stop monitoring. Successful and failed case results, token reservations and actual usage are saved; the workflow appends outcomes to the existing change register. Format valid references do not certify factual quality. No production digest source is changed by a provider comparison.
+

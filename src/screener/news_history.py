@@ -143,7 +143,7 @@ def eligible_stories(stories, cutoff, *, require_verified=True):
         accepted.append({"title": title, "url": url, "published_at": str(raw), "age": age,
                          "date": publication_date(published), "order": order.astimezone(timezone.utc),
                          "publication_verified": item.get("publication_verified") is True,
-                         "summary": str(content.get("summary") or content.get("description") or ""),
+                         "summary": "",
                          "source": item.get("discovery_provider") or item.get("source") or content.get("source") or "",
                          "provenance": item.get("provenance") or ("publisher_verified" if item.get("publication_verified") is True else "source_supplied_not_publisher_checked")})
     distinct, urls, titles = [], set(), set()
@@ -318,3 +318,4 @@ def rebucket_news_frame(frame, cutoff):
                 out[column] = out[column].astype(object)
             out.at[index, column] = value
     return out
+

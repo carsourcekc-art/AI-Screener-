@@ -16,12 +16,9 @@ sys.path.insert(0, str(ROOT / "src"))
 from screener.compact import atomic_json
 from screener.market_report import fetch_benchmarks, add_sector_strength, render_market_report, write_market_reports, field_guide
 from screener.market_news import collect_market_news
-from screener.digest_budget import GeminiRequestBudget
-from screener.digest_runtime import RECEIPT, quota_directory, state_directory
 from screener.news_history import rebucket_news_frame
 from screener.research import atomic_frame, merge_useful
 from screener.research_runtime import runtime_settings
-from screener.web_supplement import supplement
 
 
 def enrich(frame, *, session, cutoff, destination, cache_dir, settings,
@@ -41,8 +38,7 @@ def enrich(frame, *, session, cutoff, destination, cache_dir, settings,
     def env_bool(name, default):
         value = os.getenv(name)
         return default if value is None else value.strip().lower() not in {"0", "false", "no", "off"}
-    gpt_enabled = env_bool("SCREENER_GPT_RESEARCH_ENABLED", settings.get("gpt_research_enabled", True))
-    digests_enabled = env_bool("SCREENER_SKIP_GEMINI", not settings.get("gemini_enabled", True)) is False
+    gpt_enabled = False  # Publisher article research is excluded from this copy.
     report = {"session": session, "cutoff": cutoff.isoformat(), "stages": {}}
     changes, headlines = {}, []
     # Retained discovery-only rows may never enter the price-history collector.
@@ -86,86 +82,11 @@ def enrich(frame, *, session, cutoff, destination, cache_dir, settings,
         atomic_json(destination / "market_data.json", {"session": session,
                     "status": "UNAVAILABLE", "error": type(exc).__name__, "changes": {}})
         log("market data unavailable; keeping screener rows")
-    try:
-        if not gpt_enabled:
-            report["stages"]["web_supplement"] = "SKIPPED_BY_REQUEST"
-            log("web supplement skipped by request; continuing to news digests")
-        else:
-            frame, web = (web_enricher or supplement)(
-                frame, cutoff, destination, cache_dir,
-                max_tickers=settings["web_max_tickers"], model=settings["web_model"],
-                candidates_path=os.getenv("SCREENER_PLUGIN_NEWS_CANDIDATES"),
-                progress=print, on_checkpoint=save,
-            )
-            headlines = web.get("market_headlines", [])
-            report["stages"]["web_supplement"] = web.get("status")
-            save(frame)
-            log("web/plugin source review saved")
-    except Exception as exc:
-        report["stages"]["web_supplement"] = type(exc).__name__
-        log("web supplement skipped or unavailable; continuing to news digests")
-    try:
-        if not digests_enabled:
-            frame["Daily Digest AI Status"] = frame.get("Daily Digest AI Status", "")
-            missing_digest = frame.get("Daily Digest", pd.Series("", index=frame.index)).fillna("").astype(str).str.strip().eq("")
-            frame.loc[missing_digest, "Daily Digest AI Status"] = "SKIPPED_BY_REQUEST"
-            for week in range(1, 5):
-                prefix = f"Digest {week}w"
-                missing = frame.get(prefix, pd.Series("", index=frame.index)).fillna("").astype(str).str.strip().eq("")
-                frame.loc[missing, prefix + " AI Status"] = "SKIPPED_BY_REQUEST"
-        else:
-            limit = int(os.getenv("SCREENER_GEMINI_REQUEST_BUDGET",
-                                  str(settings.get("gemini_request_budget", 16))))
-            if digest_enricher is not None:
-                frame = digest_enricher(frame, now=cutoff, on_checkpoint=save,
-                                        max_requests=limit)
-            else:
-                from screener.digest_dispatch import enrich_production_digests
-
-                # Finish news normalization before binding a digest to its evidence.
-                frame = rebucket_news_frame(frame, cutoff)
-                run_id = os.getenv("SCREENER_GEMINI_RUN_ID") or destination.name
-                budget_path = os.getenv("SCREENER_GEMINI_USAGE_PATH") or destination / "gemini_request_usage.json"
-                budget = GeminiRequestBudget(budget_path, limit, run_id, cutoff.isoformat())
-                remaining = settings.get("extras_seconds", 900) - (time.monotonic() - started)
-
-                def checkpoint(value):
-                    receipt = value.attrs.get("production_digest_receipt")
-                    if isinstance(receipt, dict):
-                        atomic_json(destination / RECEIPT, receipt)
-                    save(value)
-                    log("news digest checkpoint saved")
-
-                frame = enrich_production_digests(
-                    frame, now=cutoff, ledger_root=state_directory(ROOT), run_id=run_id,
-                    quota_root=quota_directory(ROOT),
-                    max_gemini_requests=limit, gemini_budget=budget,
-                    deadline_seconds=max(0, min(780, remaining - 60)),
-                    on_checkpoint=checkpoint,
-                )
-                checkpoint(frame)
-        report["stages"]["gemini"] = frame["Daily Digest AI Status"].value_counts(dropna=False).to_dict()
-        report["stages"]["gemini_by_bucket"] = {
-            f"{week}w": frame.get(f"Digest {week}w AI Status", pd.Series(dtype=object)).value_counts(dropna=False).to_dict()
-            for week in range(1, 5)}
-        report["gemini_accounting"] = {
-            "bucket_outcomes": frame.attrs.get("gemini_bucket_outcomes", {}),
-            "requests": frame.attrs.get("gemini_request_count", 0),
-            "batches": frame.attrs.get("gemini_batch_reports", []),
-            "ticker_outcomes": frame.attrs.get("gemini_ticker_outcomes", {}),
-        }
-        report["stages"]["digests"] = report["stages"]["gemini"]
-        report["stages"]["digests_by_bucket"] = report["stages"]["gemini_by_bucket"]
-        report["production_digest_receipt"] = frame.attrs.get("production_digest_receipt", {})
-        save(frame)
-        log("news digest results and status saved")
-    except Exception as exc:
-        report["stages"]["digests"] = type(exc).__name__
-        report["stages"]["gemini"] = type(exc).__name__
-        log("digest stage stopped; keeping saved rows")
-        # A later extras stage must not overwrite the latest digest checkpoint.
-        if isinstance(saved_frame, pd.DataFrame):
-            frame = saved_frame
+    report["stages"]["web_supplement"] = "SKIPPED_HEADLINES_ONLY"
+    from screener.headlines_only import headlines_frame
+    frame = headlines_frame(frame)
+    report["stages"]["news_processing"] = "HEADLINES_AND_URLS_ONLY"
+    save(frame)
     frame["Populated Field Count"] = frame.drop(columns=["Populated Field Count"], errors="ignore").notna().sum(axis=1)
     try:
         market_headlines, market_news = (market_news_collector or collect_market_news)(
@@ -207,3 +128,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

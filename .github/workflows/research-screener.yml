@@ -1,6 +1,6 @@
-name: New Screener
+name: Existing Screener Without Digest
 run-name: >-
-  ${{ inputs.request_id && format('Screener request {0}', inputs.request_id) || format('New Screener #{0}', github.run_number) }}
+  ${{ inputs.request_id && format('Screener request {0}', inputs.request_id) || format('Existing Screener Without Digest #{0}', github.run_number) }}
 
 on:
   # Automatic triggers paused at Mike's request to conserve Actions minutes.
@@ -17,26 +17,11 @@ on:
         required: true
         default: '25'
         type: string
-      gpt_research:
-        description: Prepare ChatGPT research after delivering the source CSV
-        required: false
-        default: false
-        type: boolean
       fresh_sources:
         description: Test sources using an empty local data cache and news ledger
         required: false
         default: true
         type: boolean
-      gemini_digest:
-        description: Summarize supplied news with free providers independently of ChatGPT research
-        required: false
-        default: true
-        type: boolean
-      gemini_request_budget:
-        description: Maximum Gemini attempts for this entire run, from 1 to 32
-        required: false
-        default: '16'
-        type: string
 
 env:
   SCREENER_BRANCH: ${{ github.ref_name }}
@@ -72,7 +57,7 @@ jobs:
         env:
           SCREENER_TARGET: ${{ inputs.target }}
           SCREENER_REQUEST_ID: ${{ inputs.request_id }}
-          SCREENER_GEMINI_REQUEST_BUDGET: ${{ inputs.gemini_request_budget }}
+          SCREENER_GEMINI_REQUEST_BUDGET: '1'
         run: python scripts/validate_source_inputs.py
       - uses: actions/setup-python@v5
         with:
@@ -101,27 +86,12 @@ jobs:
           path: .cache/smcolab
           key: compact-readonly-seed-${{ github.run_id }}
           restore-keys: screener-data-${{ runner.os }}-
-      - name: Restore digest content cache
-        id: digest-state
-        uses: actions/cache/restore@v4
-        with:
-          path: .cache/production_digest
-          key: production-digest-v2-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: production-digest-v2-${{ runner.os }}-
-      - name: Reserve durable digest quota ownership
-        if: inputs.gemini_digest
-        id: digest-quota
-        run: python scripts/publish_research_outputs.py --run-id "$GITHUB_RUN_ID" --digest-quota begin
       - name: Collect and preserve useful research records
         timeout-minutes: 145
         env:
           SEC_CONTACT_EMAIL: michaelmt8665@gmail.com
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
           ALPHA_VANTAGE: ${{ secrets.ALPHAVANTAGE || secrets.ALPHA_VANTAGE }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.groq_api || secrets.GROQ_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER || secrets.OPENROUTER_API_KEY || secrets.openrouter_api }}
-          SUMMARIZE_API_KEY: ${{ secrets.SUMMARIZE_FREE || secrets.SUMMARIZE_API_KEY || secrets.summarize_api }}
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY || secrets.FINNHUB_API }}
@@ -135,22 +105,13 @@ jobs:
           SCREENER_NEWS_LEDGER_PATH: ${{ github.workspace }}/state/rolling_news_v1.json
           SCREENER_KEYED_NEWS: '1'
           SCREENER_FRESH_SOURCES: ${{ inputs.fresh_sources && '1' || '0' }}
-          SCREENER_GPT_RESEARCH_ENABLED: ${{ inputs.gpt_research && '1' || '0' }}
-          SCREENER_SKIP_GEMINI: ${{ inputs.gemini_digest && '0' || '1' }}
-          SCREENER_GEMINI_REQUEST_BUDGET: ${{ inputs.gemini_request_budget }}
+          SCREENER_GPT_RESEARCH_ENABLED: '0'
+          SCREENER_SKIP_GEMINI: '1'
+          SCREENER_GEMINI_REQUEST_BUDGET: '1'
           PYTHONUNBUFFERED: '1'
           SCREENER_TARGET: ${{ inputs.target }}
           SCREENER_REQUEST_ID: ${{ inputs.request_id }}
         run: python -u scripts/run_research.py --target "$SCREENER_TARGET" --bulk-prices
-      - name: Save durable digest quotas even after failure
-        if: always() && steps.digest-quota.outcome == 'success'
-        run: python scripts/publish_research_outputs.py --run-id "$GITHUB_RUN_ID" --digest-quota save
-      - name: Save digest content cache
-        if: always() && steps.digest-state.outcome == 'success' && hashFiles('.cache/production_digest/**') != ''
-        uses: actions/cache/save@v4
-        with:
-          path: .cache/production_digest
-          key: production-digest-v2-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Preserve partial CSV delivery and API archives
         id: delivery
         if: always() && steps.version.outcome == 'success'
@@ -186,3 +147,4 @@ jobs:
         with:
           path: .cache/compact
           key: compact-data-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+

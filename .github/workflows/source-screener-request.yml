@@ -2,7 +2,7 @@ name: Start Authorized Screener Request
 
 on:
   push:
-    branches: ['planning/api-improvements-20261029-oul8h6']
+    branches: ['existing-screener-no-digest']
     paths:
       - 'outputs/research/source_requests/*.json'
       - '!outputs/research/source_requests/results/**'
@@ -58,3 +58,4 @@ jobs:
       - name: Preserve confirmed run ID or honest delivery status
         if: always() && steps.prepare.outcome == 'success'
         run: python scripts/source_screener_request.py publish
+

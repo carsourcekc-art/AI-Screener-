@@ -63,7 +63,7 @@ def merge_verified_news_fields(existing, observed, cutoff, keyword_groups):
             had_valid_existing |= bool(publication_eligible(stamp, cutoff) and age <= 7
                                        and urlparse(url).scheme in {"https", "http"} and urlparse(url).hostname)
     stories.extend(item for item in observed.items if item.get("publication_verified") is True or
-                   item.get("provenance") == "api_supplied_publisher_not_checked")
+                   item.get("provenance") in {"api_supplied_publisher_not_checked", "source_supplied_not_publisher_checked"})
     from .news_sources import direct_issuer_title
     company = existing.get("Company")
     if isinstance(company, str) and company.strip() and company.lower() != "nan":
@@ -271,3 +271,4 @@ def enrich_keyless_news(frame, *, cache_dir, cutoff, keyword_groups,
                     "http_scope": "shared news APIs, feeds and publisher pages"}
     checkpoint(cache_dir / 'keyless_news_report.json', report)
     return result, report
+

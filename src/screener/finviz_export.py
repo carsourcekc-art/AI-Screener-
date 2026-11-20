@@ -374,8 +374,6 @@ def _atomic_replace_csv(path: Path, frame: pd.DataFrame) -> None:
 
 def finviz_frame(frame: pd.DataFrame, *, input_format: str = "raw") -> pd.DataFrame:
     """Reference display with Mike's five-year range replacement."""
-    from .news_digest import DIGEST_WARNING_LABELS
-    from .digest_runtime import FALLBACK_LABELS, digest_provenance
 
     primary = finviz_compatible_exports(frame, input_format=input_format)[0]
     primary = primary.rename(columns={"All-Time High": "5-Year High",
@@ -409,30 +407,13 @@ def finviz_frame(frame: pd.DataFrame, *, input_format: str = "raw") -> pd.DataFr
                 primary[label + suffix] = ["" if _is_missing(value) else value
                                            for value in _source_values(frame, slot[key])]
     for week, bucket in enumerate(NEWS_BUCKETS, 1):
-        prefix = f"Digest {week}w"
         for target, source in ((f"News {week}w", bucket["title"]),
                                (f"News {week}w Date", bucket["date"]),
-                               (f"News {week}w Days Old", bucket["days"]),
-                               (prefix, prefix)):
-            values = _source_values(frame, source)
-            if target == prefix:
-                # A legacy Daily Digest may have used a different lookback.
-                # Only explicitly bucketed generated/extractive text belongs here.
-                methods = _source_values(frame, prefix + " Method")
-                providers = _source_values(frame, prefix + " Provider")
-                valid = pd.Series([digest_provenance(method, provider)
-                                   for method, provider in zip(methods, providers)],
-                                  index=values.index, dtype=bool)
-                values = values.where(valid, "")
-                statuses = _source_values(frame, prefix + " AI Status")
-                labels = {**DIGEST_WARNING_LABELS, **FALLBACK_LABELS}
-                primary[target] = [
-                    "" if _is_missing(value) else f"[{label}] {value}" if label else value
-                    for value, label in zip(values, statuses.map(labels).fillna(""))
-                ]
-            else:
-                primary[target] = ["" if _is_missing(value) else value for value in values]
-    return pd.concat([primary, long_term_display(frame)], axis=1)
+                               (f"News {week}w Days Old", bucket["days"])):
+            primary[target] = ["" if _is_missing(value) else value
+                               for value in _source_values(frame, source)]
+    from .headlines_only import headlines_frame
+    return headlines_frame(pd.concat([primary, long_term_display(frame)], axis=1))
 
 
 def details_frame(frame: pd.DataFrame) -> pd.DataFrame:
@@ -441,7 +422,8 @@ def details_frame(frame: pd.DataFrame) -> pd.DataFrame:
         raise TypeError("frame must be a pandas DataFrame")
     if frame.columns.duplicated().any():
         raise ValueError("Input columns must be unique")
-    return frame.copy(deep=True).reset_index(drop=True)
+    from .headlines_only import headlines_frame
+    return headlines_frame(frame).reset_index(drop=True)
 
 
 def write_finviz_exports(directory, frame: pd.DataFrame, *, immutable: bool = True,
@@ -488,3 +470,4 @@ __all__ = [
     "FINVIZ_COLUMNS", "PERCENT_COLUMNS", "finviz_compatible_exports",
     "transaction_values_supported", "finviz_frame", "details_frame", "write_finviz_exports",
 ]
+

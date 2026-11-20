@@ -169,7 +169,7 @@ def render_market_report(frame, changes, session, headlines=(), *, period="daily
     stories = window_stories(headlines, period, session, cutoff)
     status = (news_report or {}).get("status", "PARTIAL" if stories else "UNAVAILABLE")
     lines += ["", "## News coverage", "",
-              f"{status}: bounded sampled source headlines and source descriptions, selected deterministically. These are not Gemini digests or independently verified publisher summaries.",
+              f"{status}: bounded sampled source headlines and links, selected deterministically. Publisher pages were not checked.",
               (news_report or {}).get("coverage", "News coverage is partial; no exhaustive scan of market events, sectors, industries or companies was performed."),
               "Publications with date precision retain date precision; no publication time is inferred. Evidence and source receipts: market_news.json."]
     tickers = set(frame.get("Ticker", pd.Series(dtype=str)).dropna().astype(str).str.upper())
@@ -181,8 +181,7 @@ def render_market_report(frame, changes, session, headlines=(), *, period="daily
             scope = ("; screener: " + ", ".join(symbol for symbol in symbols if symbol in tickers)) if tickers.intersection(symbols) else "; broad source item (not restricted to screener)"
             context = "; ".join(value for value in (story.get("sector"), story.get("industry")) if value)
             lines.append(f"- [{_markdown(story['title'])}]({story['url'].replace(' ', '%20').replace(')', '%29')}); {story['published_at']}; {_markdown(story['source'])}; {story['provenance']}{scope}" + (f"; {_markdown(context)}" if context else ""))
-            if story.get("summary"):
-                lines.append(f"  Source description: {_markdown(story['summary'])[:350]}")
+
         if not candidates:
             lines.append("- No qualifying sourced item in the observed coverage; this does not establish that no event occurred.")
         elif len(candidates) > 12:
@@ -213,3 +212,4 @@ def field_guide(frame):
     return pd.DataFrame([{"Exact field title": column, "Field type": kind(column),
                           "Populated rows": int((frame[column].notna() & frame[column].astype(str).str.strip().ne("")).sum()), "Total rows": len(frame)}
                          for column in frame])
+

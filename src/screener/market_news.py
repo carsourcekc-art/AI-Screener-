@@ -69,7 +69,7 @@ def normalize_story(item, cutoff):
         return None
     if urlparse(url).hostname in {"news.google.com", "www.bing.com", "bing.com"} or _is_generic_instrument_page_title(title):
         return None
-    summary = _text(content.get("summary") or content.get("description"))
+    summary = ""
     symbols = item.get("symbols", [])
     if isinstance(symbols, str):
         symbols = re.split(r"[,; ]+", symbols)
@@ -77,7 +77,6 @@ def normalize_story(item, cutoff):
             "publication_precision": "timestamp" if isinstance(published, datetime) else "date",
             "source": _text(item.get("source") or item.get("discovery_provider")) or "saved source",
             "provenance": _text(item.get("provenance")) or "source_supplied_not_publisher_checked",
-            "summary": re.sub(r"<[^>]*>", " ", summary)[:600],
             "symbols": sorted(set(str(value).upper() for value in symbols if _text(value)))[:30],
             "sector": _text(item.get("sector")), "industry": _text(item.get("industry"))}
 
@@ -218,3 +217,4 @@ def collect_market_news(frame, *, session, cutoff, destination, cache_dir, clien
     cache_dir.mkdir(parents=True, exist_ok=True)
     atomic_json(cache_dir / "market_news_cache.json", {"stories": report["stories"], "cutoff": cutoff.isoformat()})
     return report["stories"], report
+

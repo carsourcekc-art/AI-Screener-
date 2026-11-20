@@ -35,7 +35,6 @@ from screener.news_history import rebucket_news_frame, NEWS_BUCKETS
 from screener.run_metrics import save_run_summary
 from screener.finviz_backup import LONG_TERM_FIELDS, PREFERRED_FIELDS, SOURCE, enrich_retained_finviz
 from screener.share_supply import SHARE_SUPPLY_FIELDS, enrich_share_supply
-from screener.digest_runtime import RECEIPT, overlay_digest_fields
 from screener.source_cache import source_cache_paths, fresh_source_option
 from screener.finviz_export import write_finviz_exports
 
@@ -139,6 +138,8 @@ def main():
                               ("gemini_request_budget", args.gemini_request_budget)):
         if argument is not None:
             runtime[setting] = argument
+    runtime["gemini_enabled"] = False
+    runtime["gpt_research_enabled"] = False
     runtime = runtime_settings({"research_runtime": runtime})
     health["local_runtime_budgets"] = runtime
     reference = json.loads((ROOT / "docs/reference/research_export_schema.json").read_text())
@@ -331,8 +332,6 @@ def main():
     # Every stage uses the same saved cutoff. An extras/checkpoint merge must
     # not restore an old headline to the primary recent-news field.
     retained = rebucket_news_frame(retained, cutoff)
-    if enhanced is not None and (output / RECEIPT).is_file():
-        retained = overlay_digest_fields(retained, enhanced, cutoff)
     # Preserve the selected Finviz values through the optional extras merge.
     if finviz_snapshot is not None and "Ticker" in retained and "Ticker" in finviz_snapshot:
         saved = finviz_snapshot.set_index("Ticker")
@@ -361,6 +360,8 @@ def main():
         if old in retained and new not in retained:
             retained[new] = retained[old]
     retained = retained.drop(columns=lifetime_fields, errors="ignore")
+    from screener.headlines_only import headlines_frame
+    retained = headlines_frame(retained)
     field_guide(retained).to_csv(output / "field_guide.csv", index=False)
     if not (output / "market_report.md").exists():
         (output / "market_report.md").write_text(render_market_report(retained, {}, session))
@@ -445,3 +446,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
