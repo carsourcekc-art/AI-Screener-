@@ -146,20 +146,24 @@ class DiscoveryChanged(RuntimeError):
 
 
 def consistent_quotes(screen, query, checkpoint):
-    """Retry material paging changes once; accept and record one-row drift."""
+    """Retry large paging changes once, preserving both attempts."""
     for attempt in range(2):
         try:
             return paged_quotes(screen, query, checkpoint)
         except DiscoveryChanged:
             if attempt:
                 raise
+            path = Path(checkpoint)
+            if path.exists():
+                atomic_json(path.with_suffix(".attempt1.json"), json.loads(path.read_text()))
             print("Compact discovery: provider total changed; discarding pages and restarting once", flush=True)
 
 
 def paged_quotes(screen, query, checkpoint):
-    """Page the filtered result, tolerating one row of live-list churn."""
+    """Traverse live results with bounded churn and unique, checkpointed rows."""
     quotes, total, latest_total, seen = [], None, None, set()
     raw_count = duplicates_skipped = 0
+    drift_seen = False
     while latest_total is None or raw_count < latest_total:
         reply = screen(query, offset=raw_count, size=250, sortField="ticker", sortAsc=True)
         if not isinstance(reply, dict) or not isinstance(reply.get("total"), int):
@@ -167,41 +171,66 @@ def paged_quotes(screen, query, checkpoint):
         if total is None:
             total = reply["total"]
         latest_total = reply["total"]
+        drift_seen = drift_seen or latest_total != total
         if latest_total <= 0:
             raise RuntimeError("Discovery empty")
-        if abs(latest_total - total) > 1:
+        drift_limit = max(10, math.ceil(total * .01))
+        if abs(latest_total - total) > drift_limit:
             raise DiscoveryChanged(f"Discovery total changed from {total} to {latest_total} at offset {raw_count}")
         page = reply.get("quotes") or []
         if not page or len(page) > 250:
             raise RuntimeError("Discovery pagination incomplete/inconsistent")
+        page_symbols = [q.get("symbol") for q in page if isinstance(q, dict)]
+        if len(page_symbols) != len(page) or not all(page_symbols) or len(set(page_symbols)) != len(page_symbols):
+            raise RuntimeError("Discovery page has missing or duplicate symbols")
         for quote in page:
             ticker = quote.get("symbol")
             if not ticker:
                 raise RuntimeError("Discovery missing symbol")
             if ticker in seen:
-                if latest_total == total:
-                    raise RuntimeError("Discovery duplicate symbol without a reported membership change")
                 duplicates_skipped += 1
-                if duplicates_skipped > 1:
-                    raise DiscoveryChanged("Discovery shifted by more than one ticker between pages")
+                if duplicates_skipped > drift_limit:
+                    raise DiscoveryChanged("Discovery overlap exceeded bounded live churn")
                 continue
             seen.add(ticker)
             quotes.append(quote)
         raw_count += len(page)
-        atomic_json(checkpoint, {"status": "IN_PROGRESS", "reported_total": latest_total,
+        atomic_json(checkpoint, {"status": "IN_PROGRESS", "collected_utc": datetime.now(timezone.utc).isoformat(),
+                                "reported_total": latest_total,
                                 "initial_reported_total": total, "completed_quotes": len(quotes),
                                 "raw_quotes_seen": raw_count, "duplicates_skipped": duplicates_skipped,
-                                "one_row_drift": latest_total != total or duplicates_skipped > 0,
+                                "one_row_drift": drift_seen or duplicates_skipped > 0,
                                 "quotes": quotes})
         print(f"Compact discovery: {len(quotes)} unique quotes; provider reports {latest_total}", flush=True)
-    if abs(len(quotes) - latest_total) > 1:
+    if abs(len(quotes) - latest_total) > drift_limit:
         raise DiscoveryChanged(f"Unique quote count {len(quotes)} does not match provider total {latest_total}")
-    atomic_json(checkpoint, {"status": "COMPLETE", "reported_total": latest_total,
+    atomic_json(checkpoint, {"status": "COMPLETE", "collected_utc": datetime.now(timezone.utc).isoformat(),
+                            "reported_total": latest_total,
                             "initial_reported_total": total, "completed_quotes": len(quotes),
                             "raw_quotes_seen": raw_count, "duplicates_skipped": duplicates_skipped,
-                            "one_row_drift": latest_total != total or duplicates_skipped > 0,
+                            "one_row_drift": drift_seen or duplicates_skipped > 0,
                             "quotes": quotes})
     return quotes
+
+
+def recover_discovery(checkpoint, session, error):
+    """Keep returned records after interruption; never certify full coverage."""
+    path = Path(checkpoint)
+    record = json.loads(path.read_text())
+    quotes = record.get("quotes")
+    if (record.get("status") not in {"IN_PROGRESS", "COMPLETE"}
+            or not isinstance(quotes, list) or not quotes
+            or not record.get("collected_utc")):
+        raise ValueError("No usable discovery checkpoint")
+    tickers = [q.get("symbol") for q in quotes if isinstance(q, dict)]
+    if len(tickers) != len(quotes) or not all(tickers) or len(set(tickers)) != len(tickers):
+        raise ValueError("Invalid discovery checkpoint symbols")
+    record.update(status="PARTIAL", session=session,
+        source="Yahoo EquityQuery partial checkpoint",
+        completeness="PARTIAL_DISCOVERY_COVERAGE_UNKNOWN",
+        interruption_type=type(error).__name__)
+    atomic_json(path, record)
+    return record
 
 
 def deterministic_candidate_sample(frame, limit):
@@ -233,10 +262,10 @@ def build_first_pass_query(query_type, profile):
 
 
 def discovery_frame(record, session):
-    if record.get("status") != "COMPLETE" or record.get("session") != session:
+    if record.get("status") not in {"COMPLETE", "PARTIAL"} or record.get("session") != session:
         raise ValueError("Fresh complete discovery for target session required")
     quotes = record["quotes"]
-    if abs(len(quotes) - record["reported_total"]) > 1:
+    if record["status"] == "COMPLETE" and abs(len(quotes) - record["reported_total"]) > max(10, math.ceil(record["reported_total"] * .01)):
         raise ValueError("Incomplete discovery")
     frame = pd.DataFrame(quotes)
     if frame["symbol"].duplicated().any():
