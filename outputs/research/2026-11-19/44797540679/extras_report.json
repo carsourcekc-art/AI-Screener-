@@ -1,0 +1,70 @@
+{
+  "session": "2026-11-19",
+  "cutoff": "2026-11-19T23:59:59-05:00",
+  "stages": {
+    "unvisited_source_news": {
+      "status": "COMPLETE",
+      "visited": 1,
+      "total": 1,
+      "pending": 0,
+      "companies_with_headlines": 1,
+      "limited_or_failed": 1,
+      "http": {
+        "requests": 8,
+        "completed": 8,
+        "http_errors": 1,
+        "timeouts": 0,
+        "worker_errors": 0,
+        "bytes": 99427,
+        "stopped_sources": [],
+        "remaining_requests": 52,
+        "remaining_seconds": 80.6103775749998
+      },
+      "http_scope": "shared news APIs, feeds and publisher pages"
+    },
+    "market": "COMPLETE",
+    "web_supplement": "SKIPPED_BY_REQUEST",
+    "gemini": {
+      "SKIPPED_BY_REQUEST": 500
+    },
+    "gemini_by_bucket": {
+      "1w": {
+        "SKIPPED_BY_REQUEST": 500
+      },
+      "2w": {
+        "SKIPPED_BY_REQUEST": 500
+      },
+      "3w": {
+        "SKIPPED_BY_REQUEST": 500
+      },
+      "4w": {
+        "SKIPPED_BY_REQUEST": 500
+      }
+    },
+    "digests": {
+      "SKIPPED_BY_REQUEST": 500
+    },
+    "digests_by_bucket": {
+      "1w": {
+        "SKIPPED_BY_REQUEST": 500
+      },
+      "2w": {
+        "SKIPPED_BY_REQUEST": 500
+      },
+      "3w": {
+        "SKIPPED_BY_REQUEST": 500
+      },
+      "4w": {
+        "SKIPPED_BY_REQUEST": 500
+      }
+    },
+    "market_news": "PARTIAL"
+  },
+  "gemini_accounting": {
+    "bucket_outcomes": {},
+    "requests": 0,
+    "batches": [],
+    "ticker_outcomes": {}
+  },
+  "production_digest_receipt": {}
+}

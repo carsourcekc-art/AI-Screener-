@@ -1,0 +1,287 @@
+{
+  "providers": {
+    "TradingView scanner": {
+      "requests": 3,
+      "http_statuses": [
+        200,
+        200,
+        200
+      ],
+      "failures": 0,
+      "duration_seconds": 0.20700000000000002
+    },
+    "Alpaca field adapter": {
+      "requests": 30,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "failures": 0,
+      "duration_seconds": 8.889000000000003
+    }
+  },
+  "requests": [
+    {
+      "provider": "TradingView scanner",
+      "source": "tradingview_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.076
+    },
+    {
+      "provider": "TradingView scanner",
+      "source": "tradingview_200",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.052
+    },
+    {
+      "provider": "TradingView scanner",
+      "source": "tradingview_400",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.079
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_0_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.692
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_60_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.368
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_120_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.356
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_180_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.356
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_240_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.362
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_300_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.355
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_360_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.355
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_420_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.35
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_480_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.143
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_0_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.495
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_60_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.386
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_120_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.363
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_180_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.355
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_240_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.355
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_300_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.358
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_360_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.353
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_420_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.352
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_volume_480_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.134
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_0_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.335
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_25_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.151
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_50_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.384
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_75_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.146
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_100_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.132
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_125_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.198
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_150_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.212
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_175_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.21
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_200_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.142
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_225_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.137
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_250_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.159
+    },
+    {
+      "provider": "Alpaca field adapter",
+      "source": "alpaca_after_hours_275_0",
+      "status": "OK",
+      "http_status": 200,
+      "duration_seconds": 0.195
+    }
+  ],
+  "capture_id": "20261120T192751766042Z",
+  "source_date": null,
+  "source_date_note": "Retrieval time is not a historical source date."
+}

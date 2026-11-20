@@ -1,0 +1,34 @@
+{
+  "run_id": "44797540679",
+  "cutoff": "2026-11-19T23:59:59-05:00",
+  "kind": "source",
+  "csv": "screener.csv",
+  "rows": 500,
+  "sha256": "ebe9dfdeee234057535bf344857c002e1f779d7c01f389508d47e5122d580adb",
+  "gpt_research_enabled": false,
+  "deliver_before_gpt_research": true,
+  "publication_status": "AWAITING_GITHUB_SAVE_AND_READBACK",
+  "primary_csv": "finviz.csv",
+  "details_csv": "screener_details.csv",
+  "display_exports": {
+    "finviz.csv": {
+      "sha256": "d47474423bb2686df6baa896b636e95d10c8f081ef48233e37614cd8e63a90dd",
+      "rows": 500
+    },
+    "screener_details.csv": {
+      "sha256": "57414983bd942d7d5e3ffba925208d7750c71fc349a49f856ef44ed8744a5e8b",
+      "rows": 500
+    }
+  },
+  "archived_news_files": [
+    "keyed_news_discovery_partial.json",
+    "keyed_news_discovery_report.json",
+    "keyless_news_report.json",
+    "news_stage_progress.json",
+    "rolling_news_v1.json",
+    "news_api_usage.json"
+  ],
+  "download_csv": "download/screener.csv",
+  "collection_complete": true,
+  "primary_download_csv": "download/finviz.csv"
+}
