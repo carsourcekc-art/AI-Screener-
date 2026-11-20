@@ -26,7 +26,7 @@ from screener_branch import target_branch
 from screener.calendar import latest_completed_session
 from screener.collection_supervisor import run_supervised
 from screener.compact import (atomic_json, coverage, deterministic_candidate_sample,
-    export_frame, finish_stage_report, immutable_csv)
+    export_frame, finish_stage_report, immutable_csv, recover_discovery)
 from screener.research import add_trade_count_fields, add_vwap_fields, atomic_frame, discovery_values, retain_research_rows
 from screener.research_runtime import runtime_settings
 from screener.market_report import field_guide, render_market_report
@@ -186,11 +186,17 @@ def main():
             cwd=work, env=env, deadline_seconds=90, stall_seconds=60, heartbeat_seconds=20,
             progress_prefixes=("Compact discovery:",), checkpoint_file=work / "discovery_supervisor.json")
     except Exception as exc:
-        record_phase("discovery", discovery_started, "FAILED")
-        save("FAILED_DISCOVERY", error_type=type(exc).__name__, detail=str(exc)[:300])
-        raise
-    record_phase("discovery", discovery_started, "COMPLETED")
+        try:
+            recovered = recover_discovery(discovery_path, session, exc)
+        except (OSError, ValueError, KeyError):
+            record_phase("discovery", discovery_started, "FAILED")
+            save("FAILED_DISCOVERY", error_type=type(exc).__name__, detail=str(exc)[:300])
+            raise exc
+        health["discovery_partial"] = True
+        print(f"Saved {len(recovered['quotes'])} discovery rows after interruption; coverage is partial", flush=True)
+    record_phase("discovery", discovery_started, "PARTIAL" if health.get("discovery_partial") else "COMPLETED")
     record = json.loads(discovery_path.read_text())
+    health["discovery_coverage"] = record.get("completeness")
     for sidecar in ("tradingview_snapshot.json.gz", "bulk_discovery_report.json", "shared_data_contract.json"):
         candidate = discovery_path.parent / sidecar
         if candidate.is_file():
@@ -388,7 +394,8 @@ def main():
                     for name in quote_fields}
     quality = {"run_id": run_id, "rows": len(retained), "selected_rows": len(selected),
                "quote_field_counts": price_counts,
-               "status": "COMPLETE_WITH_GAPS" if len(retained) == len(selected) and all(
+               "discovery_coverage": health.get("discovery_coverage"),
+               "status": "COMPLETE_WITH_GAPS" if not health.get("discovery_partial") and len(retained) == len(selected) and all(
                    count == len(selected) for count in price_counts.values()) else "PARTIAL",
                "note": "Optional blanks remain saved; complete quote coverage is checked separately from job success."}
     atomic_json(output / "source_quality.json", quality)
@@ -405,7 +412,7 @@ def main():
         saved_basic_rows=len(basic), coverage=coverage(exported),
         vwap_values=int(retained["VWAP Distance %"].notna().sum()),
         vwap_status_counts=retained["VWAP Status"].value_counts(dropna=False).to_dict(),
-        collector_completed=collector_error is None and extended.exists(),
+        collector_completed=collector_error is None and extended.exists() and not health.get("discovery_partial"),
         collector_error=collector_error, collection=report,
         end_to_end_status=("AWAITING_CHATGPT_RESEARCH" if runtime["gpt_research_enabled"]
                            else "AWAITING_GITHUB_SAVE_AND_DELIVERY"),
