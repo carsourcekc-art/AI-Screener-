@@ -69,7 +69,8 @@ def main():
         "one_row_drift": paging["one_row_drift"], "duplicates_skipped": paging["duplicates_skipped"],
         "quotes": quotes, "request_report": client.gate.report(),
         "optional_bulk_attempt": bulk_attempt,
-        "completeness": "PROVIDER_QUERY_COMPLETE_REFERENCE_RECALL_UNPROVED",
+        "completeness": ("LIVE_PAGING_DRIFT_COVERAGE_UNPROVED" if paging["one_row_drift"]
+                         else "PROVIDER_QUERY_COMPLETE_REFERENCE_RECALL_UNPROVED"),
         "limits": "Yahoo query only supports first-pass filters; float/performance remain later gates. Provider omission cannot be ruled out."})
 
 
