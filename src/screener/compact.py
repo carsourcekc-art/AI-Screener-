@@ -304,15 +304,13 @@ def export_frame(frame, reference):
                 values = numbers.map(lambda x: f"{x:.2f}%" if pd.notna(x) and math.isfinite(x) else "")
             out[field] = values.replace([float("inf"), float("-inf")], float("nan"))
     new_fields = long_term_display(frame).drop(columns=out.columns, errors="ignore")
-    from .headlines_only import headlines_frame
-    return headlines_frame(pd.concat([out, new_fields], axis=1))
+    return pd.concat([out, new_fields], axis=1)
 
 
 def immutable_csv(path, frame):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    from .headlines_only import headlines_frame
-    encoded = headlines_frame(frame).to_csv(index=False, na_rep="").encode()
+    encoded = frame.to_csv(index=False, na_rep="").encode()
     if path.exists():
         if path.read_bytes() != encoded:
             raise ValueError("Refusing to overwrite different immutable daily output")
@@ -385,4 +383,3 @@ def comparison(frame, reference_path, reference):
             "reference_only": sorted(a-b), "output_only": sorted(b-a),
             "numerical_observations": numeric,
             "note": "Schema comparison is valid; unverified reference date prevents ticker/number accuracy acceptance."}
-

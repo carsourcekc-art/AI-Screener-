@@ -213,7 +213,7 @@ def dispatch():
             ensure_no_unfinished_run(read_current_state())
             # One POST only. Ambiguous delivery is never retried blindly.
             inputs = {"target": str(request["target"]), "request_id": request["request_id"]}
-            for name in ("fresh_sources",):
+            for name in ("gpt_research", "gemini_digest", "gemini_request_budget", "fresh_sources"):
                 if name in request:
                     inputs[name] = str(request[name]).lower()
             api("POST", "actions/workflows/" + WORKFLOW + "/dispatches",
@@ -261,4 +261,3 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["prepare", "dispatch", "publish"])
     globals()[parser.parse_args().command]()
-

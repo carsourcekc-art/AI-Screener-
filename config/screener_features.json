@@ -17,11 +17,20 @@
     },
     {
       "id": "weekly_news_digests",
-      "status": "DISABLED_IN_THIS_COPY",
-      "caller": null,
-      "outputs": [],
+      "status": "IMPLEMENTED_OFFLINE_VALIDATED_LIVE_PENDING",
+      "caller": "scripts/enrich_research.py and scripts/finish_full_screener_run.py via screener.digest_dispatch",
+      "outputs": [
+        "News Title",
+        "News 2w",
+        "News 3w",
+        "News 4w",
+        "Digest 1w",
+        "Digest 2w",
+        "Digest 3w",
+        "Digest 4w"
+      ],
       "offline_validation": "Parallel provider, evidence cache, resume, durable quota and 500 ticker simulations passed with mocked providers; no live accuracy validation",
-      "next": "Retained implementation belongs to the original version; do not enable it in this copy"
+      "next": "Validate actual production output and account limits in a bounded live run before marking complete"
     },
     {
       "id": "market_reports",
@@ -78,23 +87,14 @@
       "id": "long_term_quote_fields",
       "status": "IMPLEMENTED_PENDING_LIVE_COVERAGE",
       "caller": "scripts/run_research.py through src/screener/finviz_backup.py",
-      "outputs": [
-        "finviz.csv",
-        "screener_details.csv",
-        "finviz_final_report.json"
-      ],
+      "outputs": ["finviz.csv", "screener_details.csv", "finviz_final_report.json"],
       "next": "Review field coverage on the next authorized full run. Uses the existing public quote request."
     },
     {
       "id": "structured_dilution",
       "status": "IMPLEMENTED_PENDING_LIVE_COVERAGE",
       "caller": "scripts/run_research.py through src/screener/share_supply.py",
-      "outputs": [
-        "finviz.csv",
-        "screener_details.csv",
-        "sec_financing_events.csv",
-        "sec_share_supply_report.json"
-      ],
+      "outputs": ["finviz.csv", "screener_details.csv", "sec_financing_events.csv", "sec_share_supply_report.json"],
       "next": "Review coverage and filing matches on the next authorized full run. Scans are bounded and do not establish total issuance or remaining capacity."
     },
     {
@@ -174,26 +174,6 @@
       "next": "Authorized test fieldlab-20261103T143536Z; results and factual quality review pending. Production digest remains unchanged.",
       "implementation_commit": "9336f3a79e9326ed34e8721e1ed07549842fc665",
       "offline_validation": "36 focused tests; compilation and actual pinned input preflight passed"
-    },
-    {
-      "id": "existing_screener_headlines_only_copy",
-      "status": "IMPLEMENTED_OFFLINE_VALIDATED_LIVE_PENDING",
-      "caller": "research-screener.yml on existing-screener-no-digest; scripts/run_research.py; scripts/enrich_research.py; collectors/news_ledger.py",
-      "outputs": [
-        "finviz.csv",
-        "screener_details.csv",
-        "screener.csv",
-        "extended.csv"
-      ],
-      "source_commit": "1a8c47e8119407f59e19c6eb581f708427945ce9",
-      "news_policy": "Titles, URLs, original dates and provenance; no article retrieval or summaries",
-      "next": "Explicitly authorized live run only",
-      "validation": {
-        "regression_checks_passed": 3,
-        "python_compilation": "PASS",
-        "workflow_policy": "PASS",
-        "live_run": "NOT_STARTED"
-      }
     }
   ]
 }

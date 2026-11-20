@@ -18,8 +18,7 @@ def atomic_frame(path, frame):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
-    from .headlines_only import headlines_frame
-    headlines_frame(ensure_news_columns(frame)).to_csv(temporary, index=False, na_rep="")
+    ensure_news_columns(frame).to_csv(temporary, index=False, na_rep="")
     os.replace(temporary, path)
 
 
@@ -303,4 +302,3 @@ def add_vwap_fields(frame, current_bars_path, accepted_tickers, session):
             columns=["Populated Field Count"]
         ).notna().sum(axis=1)
     return out
-

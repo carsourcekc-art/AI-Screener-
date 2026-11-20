@@ -58,4 +58,3 @@ jobs:
       - name: Preserve confirmed run ID or honest delivery status
         if: always() && steps.prepare.outcome == 'success'
         run: python scripts/source_screener_request.py publish
-

@@ -379,31 +379,69 @@ class RollingNewsSources:
             self._load_shared()
             successes = list(self._shared_successes); failures = list(self._shared_failures)
             pending = self._shared_pending
-            # Metadata only: never request an issuer page or publisher article.
-            from screener.headlines_only import clean_story
+            stage_stopped = self.remaining <= 0 or time.monotonic() >= self.deadline
+            candidates = [(row['content']['canonicalUrl']['url'], None) for row in self._shared
+                if (direct_issuer_title(row['content']['title'], symbol, company_name) or
+                    (row.get('provenance') == 'api_supplied_publisher_not_checked' and
+                     str(symbol) in row.get('symbols', [])))]
+            if _public_url(website_url):
+                rows, ok, bad, missing = self._issuer_candidates(str(website_url), min(4, self.issuer_request_limit))
+                candidates.extend(rows); successes.extend(ok); failures.extend(bad); pending += missing
+            elif website_url: failures.append('Invalid issuer website')
+            candidates = list(dict.fromkeys(candidates))
+            checked = 0
+            for index, (url, issuer_host) in enumerate(candidates):
+                candidate_row = next((row for row in self._shared
+                    if row.get('content', {}).get('canonicalUrl', {}).get('url') == url), None)
+                if candidate_row and candidate_row.get('provenance') == 'api_supplied_publisher_not_checked':
+                    # Provider supplied date/title/source association is accepted as-is.
+                    # Publisher page retrieval would falsely relabel API evidence.
+                    continue
+                if checked >= self.issuer_request_limit:
+                    pending += len(candidates) - index; break
+                doc_key = canonical_url(url)
+                cached = self.state['stories'].get(doc_key)
+                if cached and cached.get('publication_verified'):
+                    # A cached article can be reused, while source discovery still runs.
+                    continue
+                checked += 1
+                try:
+                    verification_key = (doc_key, str(symbol), str(company_name), issuer_host)
+                    if verification_key in self._verified: story, reason = self._verified[verification_key]
+                    else:
+                        payload, actual = self._get(url)
+                        story, reason = verify_article(payload, actual, symbol, company_name, issuer_host=issuer_host)
+                        self._verified[verification_key] = (story, reason)
+                    if story:
+                        age = calendar_age(story['content']['pubDate'], self.cutoff)
+                        if age is None: failures.append('Future article excluded'); continue
+                        if age > 28: continue
+                        story['first_observed'] = datetime.now(timezone.utc).isoformat()
+                        # This is current-run enrichment. A later first_observed cannot
+                        # be silently inserted into an earlier frozen snapshot.
+                        story['symbols'] = [str(symbol)]; story['source_scope'] = 'observed public sources'
+                        self.state['stories'][canonical_url(story['content']['canonicalUrl']['url'])] = story
+                        successes.append('Verified original article'); self._save()
+                    else: failures.append('Article verification: ' + reason)
+                except _Stopped:
+                    pending += len(candidates) - index; break
+                except (requests.RequestException, ValueError): failures.append('Article retrieval')
+            if stage_stopped and pending == 0:
+                pending = 1  # No complete no-news claim for a skipped issuer.
             stories = []
-            seen = set()
-            for original in list(self.state['stories'].values()) + list(self.state['observed'].values()):
-                row = clean_story(original)
-                content = row.get('content', {})
-                url = content.get('canonicalUrl', {}).get('url')
-                age = calendar_age(content.get('pubDate'), self.cutoff)
-                associated = str(symbol) in row.get('symbols', [])
-                title_match = direct_issuer_title(content.get('title'), symbol, company_name)
-                if not _public_url(url) or age is None or age > 28 or not (associated or title_match):
-                    continue
-                # Search snippets are candidates, not confirmed original dates.
-                if row.get('provenance') == 'search_candidate_publisher_required':
-                    pending += 1
-                    continue
-                if canonical_url(url) in seen:
-                    continue
-                seen.add(canonical_url(url))
-                row['publication_verified'] = False
-                row['provenance'] = 'source_supplied_not_publisher_checked'
-                stories.append(row)
-            if successes:
-                successes.append('Dated feed and API metadata only; publisher pages not checked')
+            for row in self.state['stories'].values():
+                age = calendar_age(row.get('content', {}).get('pubDate'), self.cutoff)
+                if age is not None and age <= 28 and row.get('publication_verified') and (
+                    str(symbol) in row.get('symbols', []) or direct_issuer_title(row['content']['title'], symbol, company_name)):
+                    stories.append(row)
+            for row in self.state['observed'].values():
+                if row.get('provenance') == 'api_supplied_publisher_not_checked':
+                    content = row.get('content', {})
+                    age = calendar_age(content.get('pubDate'), self.cutoff)
+                    associated = str(symbol) in row.get('symbols', [])
+                    title_match = direct_issuer_title(content.get('title'), symbol, company_name)
+                    if age is not None and age <= 28 and (associated or title_match):
+                        stories.append(row)
             stories.sort(key=lambda row: (row['content']['pubDate'], row['content']['canonicalUrl']['url']), reverse=True)
             status = 'partial' if pending or (failures and successes) else ('error' if failures else ('checked' if successes else 'not_checked'))
             if status == 'checked' and not stories: status = 'no_match'
@@ -411,6 +449,5 @@ class RollingNewsSources:
                 tuple(dict.fromkeys(failures)), status, pending, datetime.now(timezone.utc).isoformat())
             self._results[key] = result
             return result
-
 
 
