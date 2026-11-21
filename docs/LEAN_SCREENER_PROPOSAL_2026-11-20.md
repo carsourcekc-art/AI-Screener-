@@ -16,3 +16,7 @@ Recorded 2026-11-20. User wants this design saved for review before implementati
 6. Preserve dates, provider attribution, and actual field definitions for historical snapshots. News is titles, URLs and dates; no article summaries to generate.
 7. The user reports multiple past stops at about 1,000 tickers, which suggests a possible limit. One documented run returned 403 at 1,001 and a later run at page one. The actual limit and any reset period remain unverified; record outcomes, test access within the approved scope, and honor blocks.
 8. Treat this as a proposed plan, not built or validated. No new run is authorized by this note.
+
+## Locked output layout
+
+Three separate dated universe CSVs: micro below $300M, small $300M to below $2B, and mid $2B to $10B inclusive. One additional Finviz-style selected CSV contains up to 500 screened tickers, with Finviz enrichment and the other requested fields. No duplicate combined universe CSV. Keep a separate Other CSV only when stocks have unknown market caps or caps outside these ranges, so they are not lost. Preserve TradingView bulk fields and Finviz source values, partial outputs and source timestamps. These are output groups, not separate independent collection runs. Build a separate test screener; keep the existing full screener unchanged and scheduled runs off. Do not start a full production run under this request.
