@@ -1,0 +1,33 @@
+name: Lean Screener Prototype Test
+on:
+  workflow_dispatch:
+    inputs:
+      sample:
+        description: Number of TradingView rows to inspect
+        type: choice
+        options: ['20', '50', '100']
+        default: '100'
+        required: true
+permissions:
+  contents: read
+jobs:
+  prototype:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run small prototype
+        env:
+          SAMPLE: ${{ inputs.sample }}
+        run: python lean_test/run.py --sample "$SAMPLE"
+      - name: Save results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-prototype-${{ github.run_id }}
+          path: lean_test/output/
+          if-no-files-found: warn
+          retention-days: 7
