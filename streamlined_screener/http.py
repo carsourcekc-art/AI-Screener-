@@ -1,0 +1,92 @@
+"""Paced requests, bounded retries, source circuits and a shared deadline."""
+import gzip
+import json
+import threading
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+
+
+def utcnow():
+    return datetime.now(timezone.utc).isoformat()
+
+
+class SourceError(RuntimeError):
+    pass
+
+
+class Client:
+    def __init__(self, out, config):
+        self.out, self.config = out, config
+        self.deadline = time.monotonic() + config['runtime_seconds']
+        self.lock = threading.Lock()
+        self.next_at, self.counts, self.failures, self.disabled = {}, {}, {}, {}
+        self.errors = []
+        self.request_limit = 1500
+        self.budget_exhausted = False
+
+    def fail(self, source, reason, immediate=False):
+        with self.lock:
+            self.failures[source] = self.failures.get(source, 0) + 1
+            self.errors.append({'source': source, 'at': utcnow(), 'reason': reason})
+            if immediate or self.failures[source] >= self.config['source_failure_limit']:
+                self.disabled[source] = reason
+
+    def get(self, source, url, payload=None, headers=None):
+        # Lock covers reservation, not waiting or network I/O.
+        with self.lock:
+            if source in self.disabled:
+                raise SourceError(source + ' stopped: ' + self.disabled[source])
+            now = time.monotonic()
+            start = max(now, self.next_at.get(source, now))
+            if start >= self.deadline or sum(self.counts.values()) >= self.request_limit:
+                self.budget_exhausted = True
+                raise SourceError('Runtime or request budget reached')
+            self.next_at[source] = start + self.config['request_spacing_seconds'][source]
+            self.counts[source] = self.counts.get(source, 0) + 1
+            serial = self.counts[source]
+        if start > now:
+            time.sleep(start - now)
+        with self.lock:
+            if source in self.disabled:
+                raise SourceError(source + ' stopped')
+        remaining = self.deadline - time.monotonic()
+        if remaining <= 0:
+            self.budget_exhausted = True
+            raise SourceError('Runtime budget reached')
+        request_headers = {'User-Agent': 'Mozilla/5.0 (compatible; PersonalStockResearch/2.0)',
+                           'Accept': 'application/json,text/html,application/rss+xml'}
+        request_headers.update(headers or {})
+        data = None
+        if payload is not None:
+            data = json.dumps(payload).encode()
+            request_headers['Content-Type'] = 'application/json'
+        try:
+            req = urllib.request.Request(url, data=data, headers=request_headers)
+            with urllib.request.urlopen(req, timeout=min(remaining, self.config['timeout_seconds'])) as response:
+                body = response.read(12_000_001)
+                if len(body) > 12_000_000:
+                    raise SourceError('Response exceeds size budget')
+            stamp = utcnow()
+            folder = self.out / 'raw'
+            folder.mkdir(parents=True, exist_ok=True)
+            with gzip.open(folder / f'{source.lower()}_{serial:04d}.json.gz', 'wt', encoding='utf-8') as handle:
+                # Credentials are only HTTP headers and are never saved.
+                json.dump({'url': url, 'observed_at': stamp, 'body': body.decode('utf-8')}, handle)
+            return body.decode('utf-8'), stamp
+        except urllib.error.HTTPError as exc:
+            reason = 'HTTP ' + str(exc.code)
+            self.fail(source, reason, immediate=exc.code in (401, 403, 429))
+            # Honor rate limits by stopping this source for the run, never retrying a block.
+            if exc.code in (500, 502, 503, 504) and self.failures.get(source) == 1:
+                return self.get(source, url, payload, headers)
+            raise SourceError(source + ': ' + reason) from None
+        except (urllib.error.URLError, TimeoutError, OSError, UnicodeError) as exc:
+            self.fail(source, type(exc).__name__)
+            raise SourceError(source + ': ' + type(exc).__name__) from None
+
+    def report(self):
+        with self.lock:
+            return {'requests': dict(self.counts), 'source_stops': dict(self.disabled),
+                    'errors': list(self.errors), 'budget_exhausted': self.budget_exhausted}

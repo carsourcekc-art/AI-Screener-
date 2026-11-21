@@ -1,0 +1,688 @@
+[
+  {
+    "name": "Ticker",
+    "field": "name",
+    "operation": "identity",
+    "notes": "TradingView identity from prior 87 ticker test; not in metadata catalog",
+    "extra": false
+  },
+  {
+    "name": "Company",
+    "field": "description",
+    "operation": "identity",
+    "notes": "TradingView description from prior test; not in metadata catalog",
+    "extra": false
+  },
+  {
+    "name": "Sector",
+    "field": "sector",
+    "operation": "identity",
+    "notes": "classification may differ",
+    "extra": false
+  },
+  {
+    "name": "Industry",
+    "field": "industry",
+    "operation": "identity",
+    "notes": "classification may differ",
+    "extra": false
+  },
+  {
+    "name": "Market Cap",
+    "field": "market_cap_basic",
+    "operation": "millions",
+    "notes": "Finviz file units millions",
+    "extra": false
+  },
+  {
+    "name": "EPS (ttm)",
+    "field": "earnings_per_share_diluted_ttm",
+    "operation": "identity",
+    "notes": "EPS definition may differ",
+    "extra": false
+  },
+  {
+    "name": "EPS Next Q",
+    "field": "earnings_per_share_forecast_next_fq",
+    "operation": "identity",
+    "notes": "estimate periods may differ",
+    "extra": false
+  },
+  {
+    "name": "EPS Growth Last Fiscal Year",
+    "field": "earnings_per_share_diluted_yoy_growth_fy",
+    "operation": "identity",
+    "notes": "fiscal period may differ",
+    "extra": true
+  },
+  {
+    "name": "Sales Growth Quarter Over Quarter",
+    "field": "total_revenue_yoy_growth_fq",
+    "operation": "identity",
+    "notes": "verify period basis",
+    "extra": false
+  },
+  {
+    "name": "EPS Growth Quarter Over Quarter",
+    "field": "earnings_per_share_diluted_yoy_growth_fq",
+    "operation": "identity",
+    "notes": "verify period basis",
+    "extra": false
+  },
+  {
+    "name": "Sales",
+    "field": "total_revenue_ttm",
+    "operation": "millions",
+    "notes": "Finviz units millions; period basis may differ",
+    "extra": false
+  },
+  {
+    "name": "EPS Surprise",
+    "field": "eps_surprise_percent_fq",
+    "operation": "identity",
+    "notes": "verify period basis",
+    "extra": false
+  },
+  {
+    "name": "Revenue Surprise",
+    "field": "revenue_surprise_percent_fq",
+    "operation": "identity",
+    "notes": "verify period basis",
+    "extra": false
+  },
+  {
+    "name": "EV/EBITDA",
+    "field": "enterprise_value_ebitda_ttm",
+    "operation": "identity",
+    "notes": "verify calculation basis",
+    "extra": false
+  },
+  {
+    "name": "Shares Float",
+    "field": "float_shares_outstanding_current",
+    "operation": "millions",
+    "notes": "Finviz units millions",
+    "extra": false
+  },
+  {
+    "name": "Float %",
+    "field": "float_shares_percent_current",
+    "operation": "identity",
+    "notes": "verify share class and denominator",
+    "extra": false
+  },
+  {
+    "name": "Current Ratio",
+    "field": "current_ratio",
+    "operation": "identity",
+    "notes": "verify reporting period",
+    "extra": false
+  },
+  {
+    "name": "Quick Ratio",
+    "field": "quick_ratio_fq",
+    "operation": "identity",
+    "notes": "verify reporting period",
+    "extra": false
+  },
+  {
+    "name": "LT Debt/Equity",
+    "field": "long_term_debt_to_equity_fq",
+    "operation": "identity",
+    "notes": "verify percent versus ratio units",
+    "extra": false
+  },
+  {
+    "name": "Total Debt/Equity",
+    "field": "debt_to_equity",
+    "operation": "identity",
+    "notes": "verify percent versus ratio units",
+    "extra": false
+  },
+  {
+    "name": "Gross Margin",
+    "field": "gross_margin",
+    "operation": "identity",
+    "notes": "verify period",
+    "extra": false
+  },
+  {
+    "name": "Operating Margin",
+    "field": "operating_margin",
+    "operation": "identity",
+    "notes": "verify period",
+    "extra": false
+  },
+  {
+    "name": "Profit Margin",
+    "field": "net_margin",
+    "operation": "identity",
+    "notes": "verify period",
+    "extra": false
+  },
+  {
+    "name": "4 Hour Bar Change",
+    "field": "change|240",
+    "operation": "identity",
+    "notes": "four hour bar change; may not equal rolling four hour return",
+    "extra": true
+  },
+  {
+    "name": "Performance (Week)",
+    "field": "Perf.W",
+    "operation": "identity",
+    "notes": "window and cutoff may differ",
+    "extra": false
+  },
+  {
+    "name": "Performance (Month)",
+    "field": "Perf.1M",
+    "operation": "identity",
+    "notes": "window may differ",
+    "extra": false
+  },
+  {
+    "name": "Performance (Quarter)",
+    "field": "Perf.3M",
+    "operation": "identity",
+    "notes": "window may differ",
+    "extra": false
+  },
+  {
+    "name": "Performance (Half Year)",
+    "field": "Perf.6M",
+    "operation": "identity",
+    "notes": "window may differ",
+    "extra": false
+  },
+  {
+    "name": "Performance (YTD)",
+    "field": "Perf.YTD",
+    "operation": "identity",
+    "notes": "window may differ",
+    "extra": false
+  },
+  {
+    "name": "Performance (Year)",
+    "field": "Perf.Y",
+    "operation": "identity",
+    "notes": "window may differ",
+    "extra": false
+  },
+  {
+    "name": "Beta",
+    "field": "beta_5_year",
+    "operation": "identity",
+    "notes": "period may differ",
+    "extra": false
+  },
+  {
+    "name": "Average True Range",
+    "field": "ATR",
+    "operation": "identity",
+    "notes": "ATR definition may differ",
+    "extra": false
+  },
+  {
+    "name": "Volatility (Week)",
+    "field": "Volatility.W",
+    "operation": "identity",
+    "notes": "definition may differ",
+    "extra": false
+  },
+  {
+    "name": "Volatility (Month)",
+    "field": "Volatility.M",
+    "operation": "identity",
+    "notes": "definition may differ",
+    "extra": false
+  },
+  {
+    "name": "20-Day Simple Moving Average",
+    "field": "SMA20",
+    "operation": "distance",
+    "notes": "TradingView SMA price; Finviz percentage distance, calculated from price",
+    "extra": false
+  },
+  {
+    "name": "50-Day Simple Moving Average",
+    "field": "SMA50",
+    "operation": "distance",
+    "notes": "TradingView SMA price; Finviz percentage distance, calculated from price",
+    "extra": false
+  },
+  {
+    "name": "200-Day Simple Moving Average",
+    "field": "SMA200",
+    "operation": "distance",
+    "notes": "TradingView SMA price; Finviz percentage distance, calculated from price",
+    "extra": false
+  },
+  {
+    "name": "52-Week High",
+    "field": "price_52_week_high",
+    "operation": "distance",
+    "notes": "TradingView high price; Finviz percentage distance, calculated from price",
+    "extra": false
+  },
+  {
+    "name": "52-Week Low",
+    "field": "price_52_week_low",
+    "operation": "distance",
+    "notes": "TradingView low price; Finviz percentage distance, calculated from price",
+    "extra": false
+  },
+  {
+    "name": "All-Time High",
+    "field": "all_time_high",
+    "operation": "distance",
+    "notes": "TradingView high price; Finviz percentage distance, calculated from price",
+    "extra": false
+  },
+  {
+    "name": "All-Time Low",
+    "field": "all_time_low",
+    "operation": "distance",
+    "notes": "TradingView low price; Finviz percentage distance, calculated from price",
+    "extra": false
+  },
+  {
+    "name": "Relative Strength Index (14)",
+    "field": "RSI",
+    "operation": "identity",
+    "notes": "verify lookback and cutoff",
+    "extra": false
+  },
+  {
+    "name": "Earnings Date",
+    "field": "earnings_release_next_date",
+    "operation": "identity",
+    "notes": "next vs latest earnings date may differ",
+    "extra": false
+  },
+  {
+    "name": "Change from Open",
+    "field": "change_from_open",
+    "operation": "identity",
+    "notes": "verify session basis",
+    "extra": false
+  },
+  {
+    "name": "Gap",
+    "field": "gap",
+    "operation": "identity",
+    "notes": "verify session basis",
+    "extra": false
+  },
+  {
+    "name": "Analyst Recom",
+    "field": "recommendation_mark",
+    "operation": "analyst_scale",
+    "notes": "TradingView 1 to 3 converted to Finviz 1 to 5; scale basis requires verification",
+    "extra": false
+  },
+  {
+    "name": "Average Volume",
+    "field": "average_volume",
+    "operation": "thousands",
+    "notes": "Finviz units thousands; period definition may differ",
+    "extra": false
+  },
+  {
+    "name": "Relative Volume",
+    "field": "relative_volume_10d_calc",
+    "operation": "identity",
+    "notes": "TradingView ten day basis may differ",
+    "extra": false
+  },
+  {
+    "name": "Volume",
+    "field": "volume",
+    "operation": "identity",
+    "notes": "session cutoff may differ",
+    "extra": false
+  },
+  {
+    "name": "Prev Close",
+    "field": "change_abs",
+    "operation": "previous_close",
+    "notes": "can estimate close minus absolute change; not directly returned as previous close",
+    "extra": false
+  },
+  {
+    "name": "Open",
+    "field": "open",
+    "operation": "identity",
+    "notes": "session cutoff may differ",
+    "extra": false
+  },
+  {
+    "name": "High",
+    "field": "high",
+    "operation": "identity",
+    "notes": "session cutoff may differ",
+    "extra": false
+  },
+  {
+    "name": "Low",
+    "field": "low",
+    "operation": "identity",
+    "notes": "session cutoff may differ",
+    "extra": false
+  },
+  {
+    "name": "Price",
+    "field": "close",
+    "operation": "identity",
+    "notes": "snapshot time and price delay may differ",
+    "extra": false
+  },
+  {
+    "name": "Change",
+    "field": "change",
+    "operation": "identity",
+    "notes": "session cutoff may differ",
+    "extra": false
+  },
+  {
+    "name": "After-Hours Close",
+    "field": "postmarket_close",
+    "operation": "identity",
+    "notes": "session availability, timing, definition require verification",
+    "extra": false
+  },
+  {
+    "name": "After-Hours Change",
+    "field": "postmarket_change",
+    "operation": "identity",
+    "notes": "session availability, timing, definition require verification",
+    "extra": false
+  },
+  {
+    "name": "After-Hours Volume",
+    "field": "postmarket_volume",
+    "operation": "identity",
+    "notes": "session availability, timing, definition require verification",
+    "extra": false
+  },
+  {
+    "name": "Cash and Equivalents",
+    "field": "cash_n_equivalents_fq",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Total Debt",
+    "field": "total_debt_fq",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Net Debt",
+    "field": "net_debt_fq",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Operating Cash Flow TTM",
+    "field": "cash_f_operating_activities_ttm",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Free Cash Flow TTM",
+    "field": "free_cash_flow_ttm",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Free Cash Flow Quarter",
+    "field": "free_cash_flow_fq",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Free Cash Flow Margin",
+    "field": "free_cash_flow_margin_ttm",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Shares Outstanding",
+    "field": "total_shares_outstanding_current",
+    "operation": "millions",
+    "notes": "TradingView current shares or dollar value converted to millions, matching the reference CSV unit; periods may differ.",
+    "extra": false
+  },
+  {
+    "name": "Weighted Diluted Shares Quarter",
+    "field": "diluted_shares_outstanding_fq",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Sales Growth TTM",
+    "field": "total_revenue_yoy_growth_ttm",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": false
+  },
+  {
+    "name": "Sales Growth Fiscal Year",
+    "field": "total_revenue_yoy_growth_fy",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Sales CAGR 5 Years",
+    "field": "total_revenue_cagr_5y",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Free Cash Flow CAGR 5 Years",
+    "field": "free_cash_flow_cagr_5y",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Return on Equity",
+    "field": "return_on_equity",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": false
+  },
+  {
+    "name": "Return on Assets",
+    "field": "return_on_assets",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": false
+  },
+  {
+    "name": "Return on Invested Capital",
+    "field": "return_on_invested_capital",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": false
+  },
+  {
+    "name": "P/E",
+    "field": "price_earnings_ttm",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": false
+  },
+  {
+    "name": "Forward P/E",
+    "field": "price_earnings_fwd",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": false
+  },
+  {
+    "name": "P/S",
+    "field": "price_sales_current",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": false
+  },
+  {
+    "name": "P/B",
+    "field": "price_book_current",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": false
+  },
+  {
+    "name": "Enterprise Value",
+    "field": "enterprise_value_current",
+    "operation": "millions",
+    "notes": "TradingView current shares or dollar value converted to millions, matching the reference CSV unit; periods may differ.",
+    "extra": false
+  },
+  {
+    "name": "Dividend Yield",
+    "field": "dividends_yield_current",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": false
+  },
+  {
+    "name": "Dividend Payout",
+    "field": "dividend_payout_ratio_ttm",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": false
+  },
+  {
+    "name": "Performance (3 Years)",
+    "field": "Perf.3Y",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": false
+  },
+  {
+    "name": "Performance (5 Years)",
+    "field": "Perf.5Y",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": false
+  },
+  {
+    "name": "Average Volume 10 Days",
+    "field": "average_volume_10d_calc",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Average Volume 30 Days",
+    "field": "average_volume_30d_calc",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Average Volume 90 Days",
+    "field": "average_volume_90d_calc",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Premarket Price",
+    "field": "premarket_close",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Premarket Change",
+    "field": "premarket_change",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Premarket Volume",
+    "field": "premarket_volume",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Premarket Timestamp",
+    "field": "premarket_time",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Fiscal Quarter End",
+    "field": "fiscal_period_end_fq",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Fiscal Year End",
+    "field": "fiscal_period_end_fy",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": true
+  },
+  {
+    "name": "Country",
+    "field": "country",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": false
+  },
+  {
+    "name": "Exchange",
+    "field": "exchange",
+    "operation": "identity",
+    "notes": "TradingView native units and reporting period; no cross-provider equivalence asserted.",
+    "extra": false
+  },
+  {
+    "name": "Quote Currency",
+    "field": "currency",
+    "operation": "identity",
+    "notes": "Raw provider metadata, retained to explain timing, currency and feed differences.",
+    "extra": true
+  },
+  {
+    "name": "Reporting Currency",
+    "field": "fundamental_currency_code",
+    "operation": "identity",
+    "notes": "Raw provider metadata, retained to explain timing, currency and feed differences.",
+    "extra": true
+  },
+  {
+    "name": "TradingView Bar Timestamp",
+    "field": "time",
+    "operation": "identity",
+    "notes": "Raw provider metadata, retained to explain timing, currency and feed differences.",
+    "extra": true
+  },
+  {
+    "name": "TradingView Update Mode",
+    "field": "update_mode",
+    "operation": "identity",
+    "notes": "Raw provider metadata, retained to explain timing, currency and feed differences.",
+    "extra": true
+  }
+]
