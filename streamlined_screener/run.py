@@ -1,66 +1,42 @@
-"""Run manually with: python -m streamlined_screener.run --universe-limit 100."""
+"""Manual full collection; smaller sizes require explicit command arguments."""
 import argparse
 import copy
 import json
 import os
-import signal
 import shutil
+import signal
 import sys
 import uuid
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import sources
 from .http import Client, SourceError, utcnow
-from .intraday import calculate
-from .model import CONFIG, ROOT, broad_eligible, finviz_values, select, tv_row
+from .intraday import calculate, calculate_sip, session_context
+from .model import CONFIG, ROOT, attach_tv, broad_eligible, cap_group, selected_row, tv_row
 from .output import save
 
 
 def run(out, config, client=None):
     client = client or Client(out, config)
     cutoff = datetime.now(timezone.utc)
+    data_cutoff = cutoff - timedelta(minutes=16)
     broad, selected, errors = [], [], []
-    status = {'schema_version': 2, 'started_at': cutoff.isoformat(), 'status': 'RUNNING',
-              'phase': 'STARTING', 'settings': config, 'errors': errors,
+    status = {'schema_version': 3, 'started_at': cutoff.isoformat(), 'status': 'RUNNING',
+              'phase': 'STARTING', 'settings': config, 'collection_errors': errors,
               'selection_definition': config['selection_note'],
-              'provider_equivalence': 'Not assumed. See field definitions and comparison notes.'}
+              'validation_warnings': ['SIP trade count and rolling four hour performance are not verified Finviz equivalents.',
+                                      'SIP after hours volume is a window sum; close boundary trade treatment needs live validation.']}
 
     def checkpoint(phase):
         status.update(client.report())
-        status['collection_errors'] = list(errors)
-        status['phase'], status['updated_at'] = phase, utcnow()
+        status.update(phase=phase, updated_at=utcnow(), collection_errors=list(errors))
         save(out, broad, selected, status)
 
     def error(source, exc):
-        # No response bodies, request headers or credentials in error logs.
         errors.append({'source': source, 'reason': type(exc).__name__ + ': ' + str(exc)[:160]})
-
-    def enrich(row):
-        result = {'Ticker': row['Ticker']}
-        try:
-            chart, observed = sources.yahoo_chart(client, row['Ticker'])
-            result.update(calculate(chart, datetime.now(timezone.utc)))
-            result['Yahoo Observed At'] = observed
-        except Exception as exc:
-            if not isinstance(exc, SourceError):
-                client.fail('Yahoo', 'Invalid chart response')
-            result['Yahoo Status'] = 'SOURCE_UNAVAILABLE'
-        if config['news_enabled']:
-            try:
-                stories, observed = sources.yahoo_news(client, row['Ticker'])
-                result.update(sources.news_columns(stories, cutoff))
-                result['News Observed At'] = observed
-                result['News Status'] = 'OK' if any(k.endswith('Title') for k in result) else 'NO_QUALIFYING_RSS_ITEMS'
-            except Exception as exc:
-                if not isinstance(exc, SourceError):
-                    client.fail('Yahoo', 'Invalid RSS response')
-                result['News Status'] = 'SOURCE_UNAVAILABLE'
-        else:
-            result['News Status'] = 'DISABLED'
-        return result
 
     interrupted = False
     try:
@@ -68,123 +44,220 @@ def run(out, config, client=None):
         for name in ('tradingview_fields.json', 'finviz_fields.json', 'FIELD_NOTES.md'):
             if (ROOT / name).exists():
                 shutil.copyfile(ROOT / name, out / name)
-        offset, seen, last_page = 0, set(), None
-        while offset < config['universe_limit']:
-            count = min(config['page_size'], config['universe_limit'] - offset)
-            data, observed = sources.tradingview_page(client, config, offset, count)
-            status['tradingview_provider_total'] = data['totalCount']
-            items = data['data']
-            if not items:
-                if offset < data['totalCount']:
-                    raise SourceError('TradingView pagination ended before reported total')
-                break
-            signature = tuple(item.get('s') for item in items)
-            if signature == last_page:
-                raise SourceError('TradingView repeated a page')
-            last_page = signature
-            for item in items:
-                raw = tv_row(item, observed)
-                symbol = raw['_symbol']
-                if broad_eligible(raw) and symbol and symbol not in seen:
-                    seen.add(symbol)
-                    broad.append(raw)
-            offset += len(items)
-            checkpoint('TRADINGVIEW')
-            if offset >= data['totalCount']:
-                break
+        offset, seen = 0, set()
+        try:
+            while offset < config['universe_limit']:
+                count = min(config['page_size'], config['universe_limit'] - offset)
+                data, observed = sources.tradingview_page(client, config, offset, count)
+                status['tradingview_provider_total'] = data['totalCount']
+                items = data['data']
+                if not items:
+                    if offset < data['totalCount']:
+                        raise SourceError('TradingView pagination ended early')
+                    break
+                new = 0
+                for item in items:
+                    raw = tv_row(item, observed)
+                    if broad_eligible(raw) and raw['_symbol'] not in seen:
+                        seen.add(raw['_symbol']); broad.append(raw); new += 1
+                if new == 0:
+                    raise SourceError('TradingView page added no eligible unique symbols')
+                offset += len(items)
+                checkpoint('TRADINGVIEW')
+                if offset >= data['totalCount']:
+                    break
+        except Exception as exc:
+            error('TradingView', exc)
         status['universe_capped'] = status.get('tradingview_provider_total', 0) > offset
         status['tradingview_rows_scanned'] = offset
-    except (Exception, KeyboardInterrupt) as exc:
-        error('TradingView', exc)
-        interrupted = isinstance(exc, KeyboardInterrupt)
-    try:
-        if not interrupted:
-            selected = select(broad, config)
-            status['selection_shortfall'] = max(0, config['selection_limit'] - len(selected))
-            checkpoint('SELECTED')
-            for start in range(0, len(selected), config['finviz_page_size']):
-                batch = selected[start:start + config['finviz_page_size']]
+
+        # Finviz determines both membership and values. No TV performance/RVOL gate.
+        offset, selected_tickers = 0, set()
+        try:
+            while len(selected) < config['selection_limit']:
+                data, observed = sources.finviz_page(client, config, offset)
+                status['finviz_provider_total'] = data['totalCount']
+                if data.get('firstRow', offset) != offset:
+                    raise SourceError('Finviz returned an unexpected page offset')
+                items = data['rows']
+                if not items:
+                    if offset < data['totalCount']:
+                        raise SourceError('Finviz pagination ended early')
+                    break
+                new = 0
+                for item in items:
+                    row = selected_row(item, observed)
+                    ticker = row.get('Ticker')
+                    if ticker and ticker not in selected_tickers and len(selected) < config['selection_limit']:
+                        selected.append(row); selected_tickers.add(ticker); new += 1
+                if not new:
+                    raise SourceError('Finviz repeated a page or returned no ticker identities')
+                offset += len(items)
+                checkpoint('FINVIZ')
+                if offset >= data['totalCount']:
+                    break
+        except Exception as exc:
+            error('Finviz', exc)
+        status['finviz_rows_scanned'] = offset
+        status['selection_shortfall'] = max(0, config['selection_limit'] - len(selected))
+        status['selection_capped'] = status.get('finviz_provider_total', 0) > len(selected)
+        checkpoint('SELECTED')
+
+        by_ticker = {r['name']: r for r in broad}
+        missing = []
+        exchanges = {'NASD': 'NASDAQ', 'NASDAQ': 'NASDAQ', 'NYSE': 'NYSE', 'NYS': 'NYSE', 'AMEX': 'AMEX'}
+        for row in selected:
+            raw = by_ticker.get(row['Ticker'])
+            if raw:
+                attach_tv(row, raw)
+            else:
+                exchange = exchanges.get(str(row.get('Exchange', '')).upper())
+                if exchange:
+                    missing.append((row, exchange + ':' + row['Ticker']))
+                else:
+                    row['TradingView Coverage'] = 'EXCHANGE_ID_UNAVAILABLE'
+        status['tradingview_selected_missing_initially'] = len(selected) - sum(r.get('TradingView Coverage') == 'RETURNED' for r in selected)
+        supplemented = 0
+        for start in range(0, len(missing), 100):
+            batch = missing[start:start + 100]
+            try:
+                items, observed = sources.tradingview_symbols(client, [symbol for row, symbol in batch])
+                returned = {}
+                for item in items:
+                    raw = tv_row(item, observed)
+                    returned[raw['_symbol']] = raw
+                for row, symbol in batch:
+                    raw = returned.get(symbol)
+                    if raw:
+                        attach_tv(row, raw)
+                        # Provider geography can disagree. Include Finviz-qualified US names,
+                        # retaining TradingView's country rather than inventing agreement.
+                        if raw['_symbol'] not in seen and cap_group(raw.get('market_cap_basic')) is not None:
+                            raw['_inclusion'] = 'Finviz screened supplement'
+                            seen.add(raw['_symbol']); broad.append(raw); supplemented += 1
+                    else:
+                        row['TradingView Coverage'] = 'NOT_RETURNED'
+            except Exception as exc:
+                error('TradingView supplement', exc)
+                for row, symbol in batch:
+                    row['TradingView Coverage'] = 'REQUEST_FAILED'
+            checkpoint('TRADINGVIEW_EXTRAS')
+        status['tradingview_supplemented_rows'] = supplemented
+
+        key, secret = os.getenv('ALPACA_API_KEY'), os.getenv('ALPACA_SECRET_KEY')
+        context = None
+        if selected and key and secret:
+            try:
+                chart, observed = sources.yahoo_chart(client, 'SPY')
+                context = session_context(chart, data_cutoff)
+                status['session_context'] = context
+                status['session_context_observed_at'] = observed
+            except Exception as exc:
+                error('Session context', exc)
+        if context and key and secret:
+            session_start = datetime.fromtimestamp(context['start'], timezone.utc)
+            session_end = datetime.fromisoformat(context['day']).replace(hour=20, tzinfo=ZoneInfo('America/New_York')).astimezone(timezone.utc)
+            end = min(data_cutoff, session_end)
+            for start in range(0, len(selected), 100):
+                batch = selected[start:start + 100]
                 try:
-                    rows, observed = sources.finviz_page(client, [row['Ticker'] for row in batch], config)
-                    by_ticker = {row['Ticker']: row for row in batch}
-                    found = set()
-                    for item in rows:
-                        values = finviz_values(item)
-                        ticker = values.pop('Ticker', None)
-                        if ticker not in by_ticker:
-                            continue
-                        by_ticker[ticker].update(values)
-                        by_ticker[ticker].update({'Finviz Status': 'OK', 'Finviz Observed At': observed})
-                        found.add(ticker)
+                    bars, observed = sources.alpaca_pages(client, [r['Ticker'] for r in batch], key, secret, end,
+                                                         timeframe='5Min', start=session_start)
                     for row in batch:
-                        if row['Ticker'] not in found:
-                            row.update({'Finviz Status': 'NOT_RETURNED', 'Finviz Observed At': observed})
+                        values = bars.get(row['Ticker'])
+                        if values:
+                            row.update(calculate_sip(values, context, end, row.get('Price')))
+                            row.update({'Alpaca Observed At': observed, 'Alpaca Status': 'SIP_INTRADAY_RETURNED',
+                                        'Yahoo Status': 'NOT_NEEDED_SIP_INTRADAY'})
+                        else:
+                            row['Alpaca Status'] = 'NO_INTRADAY_BARS'
                 except Exception as exc:
-                    error('Finviz', exc)
-                    for row in batch:
-                        row['Finviz Status'] = 'REQUEST_FAILED'
-                    for row in selected[start + len(batch):]:
-                        row['Finviz Status'] = 'NOT_ATTEMPTED_SOURCE_STOPPED'
+                    error('Alpaca intraday', exc)
+                    for row in selected[start:]:
+                        row['Alpaca Status'] = 'SOURCE_UNAVAILABLE'
                     break
                 finally:
-                    checkpoint('FINVIZ')
-            # Bounded batches keep at most four requests in flight and checkpoint every 20 stocks.
-            with ThreadPoolExecutor(max_workers=config['workers']) as pool:
-                for start in range(0, len(selected), 20):
-                    batch = selected[start:start + 20]
-                    for row, result in zip(batch, pool.map(enrich, batch)):
-                        row.update(result)
-                    checkpoint('YAHOO')
-            key, secret = os.getenv('ALPACA_API_KEY'), os.getenv('ALPACA_SECRET_KEY')
-            if not key or not secret:
-                for row in selected:
-                    row['Alpaca Status'] = row['Trades Status'] = 'NO_CREDENTIALS'
+                    checkpoint('ALPACA_INTRADAY')
+
+        def enrich(row):
+            result = {'Ticker': row['Ticker']}
+            if row.get('Intraday Source') != 'Alpaca historical SIP five minute bars':
+                try:
+                    chart, observed = sources.yahoo_chart(client, row['Ticker'])
+                    result.update(calculate(chart, cutoff, row.get('Price')))
+                    result['Yahoo Observed At'] = observed
+                except Exception as exc:
+                    if not isinstance(exc, SourceError):
+                        client.fail('Yahoo', 'Invalid chart response')
+                    result['Yahoo Status'] = 'SOURCE_UNAVAILABLE'
+            if config['news_enabled']:
+                try:
+                    stories, observed = sources.yahoo_news(client, row['Ticker'])
+                    news = sources.news_columns(stories, cutoff)
+                    result.update(news)
+                    result.update({'News Observed At': observed, 'News Status': 'OK' if news else 'NO_QUALIFYING_RSS_ITEMS'})
+                except Exception as exc:
+                    if not isinstance(exc, SourceError):
+                        client.fail('Yahoo', 'Invalid RSS response')
+                    result['News Status'] = 'SOURCE_UNAVAILABLE'
             else:
-                for start in range(0, len(selected), 100):
-                    batch = selected[start:start + 100]
-                    try:
-                        bars, observed = sources.alpaca_pages(client, [r['Ticker'] for r in batch], key, secret, datetime.now(timezone.utc))
-                        for row in batch:
-                            day = row.get('Price Session Date')
-                            close_at = row.get('Regular Session Close At')
-                            # Daily bars may include extended sessions. Do not call today's partial count complete.
-                            complete_at = datetime.fromisoformat(day).replace(hour=20, minute=16, tzinfo=ZoneInfo('America/New_York')) if day else None
-                            ready = complete_at and datetime.now(timezone.utc) >= complete_at
-                            count = sources.trade_count(bars.get(row['Ticker'], []), day) if day and ready else None
-                            row.update({'Trades': count, 'Trades Session Date': day if count is not None else None,
-                                'Alpaca Observed At': observed,
-                                'Alpaca Status': 'OK' if count is not None else 'NO_ALIGNED_COMPLETED_SESSION',
-                                'Trades Status': 'OK_SIP_DAILY_COUNT' if count is not None else 'NO_ALIGNED_COMPLETED_SESSION'})
-                    except Exception as exc:
-                        error('Alpaca', exc)
-                        for row in selected[start:]:
-                            row['Alpaca Status'] = row['Trades Status'] = 'SOURCE_UNAVAILABLE'
-                        break
-                    finally:
-                        checkpoint('ALPACA')
-    except (Exception, KeyboardInterrupt) as exc:
+                result['News Status'] = 'DISABLED'
+            return result
+
+        with ThreadPoolExecutor(max_workers=config['workers']) as pool:
+            for start in range(0, len(selected), 20):
+                batch = selected[start:start + 20]
+                for row, result in zip(batch, pool.map(enrich, batch)):
+                    row.update(result)
+                checkpoint('YAHOO_NEWS_AND_FALLBACK')
+
+        if not key or not secret:
+            for row in selected:
+                row['Alpaca Status'] = row['Trades Status'] = 'NO_CREDENTIALS'
+        else:
+            for start in range(0, len(selected), 100):
+                batch = selected[start:start + 100]
+                try:
+                    bars, observed = sources.alpaca_pages(client, [r['Ticker'] for r in batch], key, secret, data_cutoff)
+                    for row in batch:
+                        day = row.get('Price Session Date')
+                        complete_at = datetime.fromisoformat(day).replace(hour=20, minute=16, tzinfo=ZoneInfo('America/New_York')) if day else None
+                        count = sources.trade_count(bars.get(row['Ticker'], []), day) if complete_at and cutoff >= complete_at else None
+                        row.update({'Trades': count, 'Trades Session Date': day if count is not None else None,
+                            'Alpaca Observed At': observed,
+                            'Trades Status': 'SIP_DAILY_COUNT_NOT_FINVIZ_VALIDATED' if count is not None else 'NO_ALIGNED_COMPLETED_SESSION',
+                            'Trades Definition': 'Alpaca SIP daily bar n; provider trade conditions; not a verified Finviz equivalent'})
+                        if row.get('Alpaca Status') == 'PENDING':
+                            row['Alpaca Status'] = 'DAILY_RETURNED' if count is not None else 'NO_ALIGNED_COMPLETED_SESSION'
+                except Exception as exc:
+                    error('Alpaca daily', exc)
+                    for row in selected[start:]:
+                        row['Trades Status'] = 'SOURCE_UNAVAILABLE'
+                    break
+                finally:
+                    checkpoint('ALPACA_TRADES')
+    except KeyboardInterrupt as exc:
+        interrupted = True
         error('Run', exc)
-        interrupted = isinstance(exc, KeyboardInterrupt)
+    except Exception as exc:
+        error('Run', exc)
     finally:
         for row in selected:
-            for name in ('Finviz Status', 'Yahoo Status', 'Alpaca Status', 'News Status'):
+            for name in ('TradingView Coverage', 'Yahoo Status', 'Alpaca Status', 'News Status'):
                 if row.get(name) == 'PENDING':
                     row[name] = 'NOT_ATTEMPTED_RUN_STOPPED'
         status.update(client.report())
         status['collection_errors'] = errors
-        gaps = (bool(errors) or bool(status.get('errors')) or not selected
-                or any(row.get('Finviz Status') != 'OK' for row in selected)
-                or any(row.get(k) is None for row in selected for k in
-                       ('Performance (4 Hours)', 'After-Hours Close', 'After-Hours Change', 'After-Hours Volume', 'Trades')))
-        status['status'] = 'FAILED' if not broad else 'PARTIAL' if interrupted or errors or status.get('budget_exhausted') else 'COMPLETE_WITH_GAPS' if gaps else 'COMPLETE'
-        status['phase'], status['finished_at'] = 'FINISHED', utcnow()
-        # CSV and JSON are saved before attempting the optional Excel export.
+        # Unvalidated provider equivalence stays explicit even if every cell is populated.
+        status['status'] = ('FAILED' if not broad and not selected else 'PARTIAL'
+                            if interrupted or errors or status.get('budget_exhausted') else 'COMPLETE_WITH_GAPS')
+        status.update(phase='FINISHED', finished_at=utcnow())
         save(out, broad, selected, status)
         try:
             save(out, broad, selected, status, final=True)
         except Exception as exc:
             error('Excel export', exc)
-            status['status'] = 'PARTIAL' if broad else 'FAILED'
+            status['status'] = 'PARTIAL' if broad or selected else 'FAILED'
             status['collection_errors'] = errors
             save(out, broad, selected, status)
     return status
@@ -192,14 +265,14 @@ def run(out, config, client=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--universe-limit', type=int, default=100)
-    parser.add_argument('--selection-limit', type=int, default=20)
+    parser.add_argument('--universe-limit', type=int, default=CONFIG['universe_limit'])
+    parser.add_argument('--selection-limit', type=int, default=CONFIG['selection_limit'])
     parser.add_argument('--output', default='streamlined_screener/output')
     args = parser.parse_args()
     if not 1 <= args.universe_limit <= 10000 or not 1 <= args.selection_limit <= 500:
         parser.error('Universe must be 1 to 10000 and selection 1 to 500')
     config = copy.deepcopy(CONFIG)
-    config.update({'universe_limit': args.universe_limit, 'selection_limit': args.selection_limit})
+    config.update(universe_limit=args.universe_limit, selection_limit=args.selection_limit)
     run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '_' + os.getenv('GITHUB_RUN_ID', 'local') + '_' + uuid.uuid4().hex[:8]
     out = Path(args.output) / run_id
     def stop(signum, frame):

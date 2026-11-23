@@ -6,13 +6,13 @@ on:
         description: TradingView universe size limit
         type: choice
         options: ['100', '500', '2000']
-        default: '100'
+        default: '2000'
         required: true
       selection_limit:
         description: Maximum Finviz tickers
         type: choice
         options: ['20', '100', '500']
-        default: '20'
+        default: '500'
         required: true
   push:
     branches: [main]

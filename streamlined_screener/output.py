@@ -11,10 +11,11 @@ META = ['Market Cap Group', 'TradingView Symbol', 'TradingView Observed At', 'Fi
         'Trades Session Date', 'Trades Status', 'Price Session Date', 'Regular Session Close At',
         'Performance (4 Hours) Status', 'Performance (4 Hours) Baseline Timestamp',
         'Performance (4 Hours) Endpoint Timestamp', 'After-Hours Status', 'After-Hours Price At',
-        'News Observed At', 'News Status', 'Yahoo Source']
+        'News Observed At', 'News Status', 'Yahoo Source', 'Selection Source', 'TradingView Coverage',
+        'Intraday Source', 'Intraday Cutoff At', 'After-Hours Volume Status', 'Trades Definition']
 NEWS = ['News Time', 'News Title', 'News URL'] + [f'News Week {week} Item {i} {part}'
         for week in range(1, 5) for i in (1, 2) for part in ('Title', 'URL', 'Date')]
-BROAD_COLUMNS = ['No.'] + [f['name'] for f in FIELDS] + ['TradingView Symbol', 'Market Cap Group', 'TradingView Observed At']
+BROAD_COLUMNS = ['No.'] + [f['name'] for f in FIELDS] + ['TradingView Symbol', 'Market Cap Group', 'TradingView Observed At', 'Universe Inclusion']
 SELECTED_COLUMNS = list(dict.fromkeys(BASE + list(FINVIZ.values()) + ['TV.' + f['name'] for f in EXTRAS] + NEWS + META))
 
 
@@ -34,7 +35,7 @@ def views(broad, selected):
             continue
         groups[name].append({**{f['name']: convert(raw, f) for f in FIELDS},
             'TradingView Symbol': raw['_symbol'], 'Market Cap Group': name,
-            'TradingView Observed At': raw['_observed_at']})
+            'TradingView Observed At': raw['_observed_at'], 'Universe Inclusion': raw.get('_inclusion', 'TradingView discovery')})
     return [(name, BROAD_COLUMNS, groups[name]) for name in groups] + [('finviz', SELECTED_COLUMNS, selected)]
 
 
@@ -78,6 +79,10 @@ def comparison(broad, selected):
 def save(out, broad, selected, status, final=False):
     out.mkdir(parents=True, exist_ok=True)
     tables = views(broad, selected)
+    status['counts'] = {name: len(rows) for name, _, rows in tables}
+    status['columns'] = {'broad': len(BROAD_COLUMNS), 'finviz': len(SELECTED_COLUMNS)}
+    status['finviz_rows_returned'] = sum(row.get('Finviz Status') == 'OK' for row in selected)
+    status['field_coverage'] = {key: sum(row.get(key) is not None for row in selected) for key in SELECTED_COLUMNS}
     # Each file replacement is atomic; state.json.gz is the authoritative whole checkpoint.
     atomic_json(out / 'state.json.gz', {'broad': broad, 'selected': selected, 'status': status}, compressed=True)
     for name, columns, rows in tables:
@@ -89,10 +94,6 @@ def save(out, broad, selected, status, final=False):
             for index, row in enumerate(rows, 1):
                 writer.writerow([index if key == 'No.' else safe_cell(display(row.get(key))) for key in columns])
         temp.replace(path)
-    status['counts'] = {name: len(rows) for name, _, rows in tables}
-    status['columns'] = {'broad': len(BROAD_COLUMNS), 'finviz': len(SELECTED_COLUMNS)}
-    status['finviz_rows_returned'] = sum(row.get('Finviz Status') == 'OK' for row in selected)
-    status['field_coverage'] = {key: sum(row.get(key) is not None for row in selected) for key in SELECTED_COLUMNS}
     atomic_json(out / 'status.json', status)
     if final:
         atomic_json(out / 'comparison.json.gz', comparison(broad, selected), compressed=True)

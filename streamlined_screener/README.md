@@ -1,54 +1,64 @@
 # Streamlined screener
 
-A separate manual screener. The existing full screener and its workflows are unchanged.
+A separate manual screener. Existing production collectors and saved runs remain unchanged.
 
-## Output
+## Four views
 
-One Excel workbook with exactly four tabs and matching CSV files:
+| View | Universe and source |
+| --- | --- |
+| Micro | TradingView stocks below $300 million |
+| Small | TradingView stocks from $300 million to below $2 billion |
+| Mid | TradingView stocks from $2 billion through $10 billion |
+| Finviz | Up to 500 stocks returned by the supplied Finviz screener filters, with direct Finviz values and 26 useful TradingView additions |
 
-| Tab | Stocks | Data |
-| --- | --- | --- |
-| Micro | Below $300 million | TradingView mapped fields and useful additions |
-| Small | $300 million to below $2 billion | Same TradingView fields |
-| Mid | $2 billion through $10 billion | Same TradingView fields |
-| Finviz | Up to 500 selected from those groups | Direct Finviz screener values, 26 unique TradingView additions, Yahoo calculations and Alpaca trade count |
+One workbook has exactly these four sheets. Four matching CSVs are also saved. There is no duplicate combined universe sheet. The broad views retain 98 configured data fields plus source identity, capture time and an inclusion marker. Fields may be missing for individual stocks.
 
-The broad views contain 98 configured data columns and four identification/provenance columns. The Finviz view has 180 columns including all mapped Finviz fields, source statuses, source times and up to eight dated news titles and URLs. A configured field may have no value. No digest or article summary is generated or displayed. Raw source responses may contain provider supplied digest text.
+## Broad discovery
 
-The default full universe is limited to 2,000 US Nasdaq/NYSE stocks with cap at most $10 billion, price above $2, 90 day average volume above 100,000 and positive monthly performance. Collection is paginated and ordered by ticker. If the provider reports more than the requested cap, the manifest says the universe was capped; the alphabetical cut is not a representative market sample. There is no duplicate combined universe sheet. Unknown or out of range caps are excluded by this profile rather than silently put into a fifth sheet.
+TradingView filters only country United States, Nasdaq/NYSE, stock security type and market cap up to $10 billion. No price, volume, relative volume or performance restrictions are applied during broad discovery. The configured discovery limit is 2,000 stocks, ordered by ticker. The manifest reports the provider total and any truncation. This alphabetical limit is not a representative market sample.
 
-## Selection
+Finviz matches absent from this first discovery are requested from TradingView in batches of up to 100 symbols. Returned supplementary stocks with market caps in the three groups are included in those views and marked `Finviz screened supplement`. This can increase the total beyond the discovery limit. TradingView's original country is retained if its classification disagrees with Finviz's US classification. A missing TradingView result never deletes a valid Finviz row; its extras stay NA and its coverage status is explicit.
 
-Uses the supplied stricter profile: cap $100 million to $10 billion, price above $2, average volume above 100,000, float 7.5 million to 140 million, relative volume at least 0.7, weekly performance between minus 5% and minus 1%, positive monthly performance. Sort weekly performance ascending, break ties by symbol, take at most 500. Missing required selection values exclude a candidate. No automatic relaxation or padding. If fewer than 500 qualify, save them and report the shortfall.
+## Finviz selection
 
-These are approximate TradingView filters: its 90 day average volume, 10 day relative volume, and performance windows may differ from Finviz. The Finviz fetch is a ticker list from this selection, not a second independent selection. Finviz differences do not cause silent substitution or reranking.
+The exact supplied filter string is preserved in config.json and sent directly as `f=` to the Finviz screener. Finviz determines ticker membership, order and values. The program does not reinterpret performance units or apply TradingView thresholds. The incorrect local weekly maximum of minus 1 percent has been removed.
 
-Finviz is fetched in batches of 20 tickers, one screener page per batch, at most 25 pages for 500 stocks. No individual Finviz quote, dilution, news or article page is requested. Selected rows never receive TradingView replacements for missing Finviz values. Raw available fields, including ones not mapped to visible columns, remain in compressed response files. Shelf registrations and offerings are not claimed to be available on this bulk screener.
+The request includes `ft=3`, weekly performance ordering and the configured columns, with normal screener pagination starting at `r=1`, then 21, 41 and so on. It stops at the available matches or 500 selected stocks. Matching fields and useful Finviz additions come from the same returned pages. No second per ticker enrichment pass, quote pages or article pages are requested. At 20 rows per page, 270 matches need 14 pages and 500 need 25.
 
-## Manual use
+A screen with fewer than 500 matches saves all available matches and reports the shortfall. It never relaxes filters or pads the list automatically. Direct Finviz data is not replaced by similar TradingView values. Original Finviz fields and raw source responses are preserved.
 
-Install `streamlined_screener/requirements.txt`. Only openpyxl is needed beyond Python 3.12's standard library.
+## Remaining market data
 
-Small live test, only when requested:
+One Yahoo SPY chart supplies actual US session dates and regular session boundaries, including early closes. Existing Alpaca credentials then request historical SIP five minute bars for selected stocks in batches of 100, with full pagination and a cutoff at least 16 minutes old. These bars supply a defined regular session four hour return and extended prices/volume. One bulk collection supports these measures instead of one Yahoo chart call for every selected stock.
+
+After hours change uses the same date's official regular close from the Finviz Price field, not the final 15:55 interval close. Session and quote dates remain visible. SIP volume is identified as a source defined window sum; treatment of trades in the closing boundary bar has not been validated against Finviz. A lone closing boundary bar cannot prove extended trading, so its after hours values remain NA.
+
+Alpaca daily SIP bar `n` remains the provider's daily trade count for an aligned completed date. Its trade counting rules are not verified as identical to Finviz. The rolling four hour calculation is also explicitly identified as not validated against Finviz's intraday measure. Values are never multiplied or relabeled to force agreement.
+
+If SIP bars are unavailable, Yahoo remains a bounded fallback. The fallback now rejects irregular quote update timestamps, ignores zero volume closing quotes as evidence of extended trading, uses an official close when available, and leaves Yahoo after hours volume NA because saved responses proved it unreliable. Missing data never blocks independent sources.
+
+News uses Finviz's headline and one Yahoo RSS query per selected stock, storing up to two dated stories per weekly bucket for four weeks. No articles, AI research or generated summaries are requested. No digest is displayed; raw provider responses may contain provider supplied text.
+
+## Running
+
+Install `streamlined_screener/requirements.txt`. Python 3.12 and openpyxl are sufficient.
+
+Default full run, only when requested:
 
 ```sh
-python -m streamlined_screener.run --universe-limit 100 --selection-limit 20
+python -m streamlined_screener.run
 ```
 
-Full live collection, only when requested:
+The defaults are 2,000 discovery stocks and up to 500 Finviz matches. Smaller samples require explicit sizes, for example `--universe-limit 100 --selection-limit 20`.
 
-```sh
-python -m streamlined_screener.run --universe-limit 2000 --selection-limit 500
-```
+GitHub Actions **Streamlined Screener** also defaults to 2000/500. No schedules are enabled. On an explicit run request, exactly one new JSON file under `streamlined_screener/requests/` can launch the run with `universe_limit` and `selection_limit`. A code update does not launch a collection. Never auto resume an earlier run.
 
-GitHub Actions: select **Streamlined Screener** and choose the sizes. Default is a small 100/20 test. No schedule. For an explicitly requested ChatGPT launch, adding exactly one new JSON file in `streamlined_screener/requests/` with `universe_limit` and `selection_limit` starts one run on main. A build commit does not launch collection. Never create a request file during setup. Results download from that run's artifact, retained for three days. A request never resumes an earlier run automatically.
+The workflow always attempts to upload complete or partial results. Artifacts are retained for three days. Download snapshots that need longer retention. Credentials are the existing `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` secrets, used only as HTTP headers and never written to outputs.
 
-## Safety of results
+## Partial saves and validation
 
-Initial empty files are saved before requests. CSVs and a compressed authoritative state checkpoint are replaced atomically after each TradingView page, each 20 ticker Finviz batch and each 20 ticker Yahoo batch. At most 19 completed stocks between Yahoo checkpoints may be lost on a hard process kill. Normal termination saves the final partial state. The Excel file is built at the end, while CSV checkpoints are available earlier. GitHub always attempts to upload partial files, even when collection fails. Provider failures or zero rows are visible in status.json. Individual missing fields are NA.
+Initial files are saved before network calls. Atomic CSV and state checkpoints are written after discovery and Finviz pages, supplementary symbol batches, SIP batches and each 20 stock news/fallback batch. Raw responses are saved per request. A hard process kill can lose work since the last checkpoint; normal termination saves partial state. Excel is built at the end. CSV and state snapshots survive an Excel export failure.
 
-Source circuits stop on 401, 403 or 429; there is no header rotation or block bypass. A first 5xx may receive one retry. Other failures are bounded. Four workers share pacing, a 1,500 request budget and a 20 minute time budget. No AI calls, GPT monitoring, paid APIs or generated digests. Existing `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` secrets are used only as request headers. Missing credentials leave trade counts unavailable. A 500 stock run can use about 1,035 source requests, primarily one Yahoo chart plus one RSS request per selected ticker; costs depend on actual coverage and delays.
+Source circuits stop on 401, 403 or 429. There is no block bypass. Bounded retries, a shared 1,500 request budget, four workers and a 20 minute runtime budget remain. No ChatGPT monitoring or paid source is used.
 
-## Validation status
-
-Offline fixture tests cover source separation, cap boundaries, filtering, pagination, Finviz batches, four hour calculations, early market closes, partial bars, after hours volume, aligned SIP counts, news buckets, partial recovery and workbook layout. They do not prove current live provider access, complete coverage, data equivalence or GitHub execution. No live request or new workflow run was performed during this build.
+Offline tests and saved public response regressions verify selection separation, paging, missing symbol recovery, official close arithmetic, rejection of misleading Yahoo closing records, bulk SIP plumbing and the four view output. The revised live paths still require a separately requested live run. Nonempty values do not establish Finviz equivalence. COMPLETE_WITH_GAPS remains explicit for unvalidated field definitions.

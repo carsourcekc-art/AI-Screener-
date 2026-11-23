@@ -12,15 +12,12 @@ from .model import TV_COLUMNS, number
 
 
 def tradingview_page(client, config, offset, count):
-    # Broad profile from the user's free Finviz URL, before the stricter selection.
+    # Broad discovery never applies performance or volume filters from another provider.
     payload = {'filter': [
         {'left': 'exchange', 'operation': 'in_range', 'right': ['NASDAQ', 'NYSE']},
         {'left': 'type', 'operation': 'equal', 'right': 'stock'},
         {'left': 'country', 'operation': 'equal', 'right': 'United States'},
-        {'left': 'market_cap_basic', 'operation': 'in_range', 'right': [0, 10_000_000_000]},
-        {'left': 'close', 'operation': 'greater', 'right': 2},
-        {'left': 'average_volume_90d_calc', 'operation': 'greater', 'right': 100000},
-        {'left': 'Perf.1M', 'operation': 'greater', 'right': 0}],
+        {'left': 'market_cap_basic', 'operation': 'in_range', 'right': [0, 10_000_000_000]}],
         'columns': TV_COLUMNS, 'range': [offset, offset + count],
         'sort': {'sortBy': 'name', 'sortOrder': 'asc'}}
     text, observed = client.get('TradingView', 'https://scanner.tradingview.com/america/scan', payload)
@@ -30,8 +27,18 @@ def tradingview_page(client, config, offset, count):
     return data, observed
 
 
-def finviz_page(client, tickers, config):
-    params = {'v': '152', 't': ','.join(tickers), 'c': config['finviz_columns']}
+def tradingview_symbols(client, symbols):
+    text, observed = client.get('TradingView', 'https://scanner.tradingview.com/america/scan',
+        {'symbols': {'tickers': symbols}, 'columns': TV_COLUMNS, 'range': [0, len(symbols)]})
+    data = json.loads(text)
+    if not isinstance(data.get('data'), list):
+        raise SourceError('TradingView symbol response schema changed')
+    return data['data'], observed
+
+
+def finviz_page(client, config, offset=0):
+    params = {'v': '152', 'f': config['finviz_filters'], 'ft': '3',
+              'o': 'perf1w', 'r': str(offset + 1), 'c': config['finviz_columns']}
     text, observed = client.get('Finviz', 'https://finviz.com/screener/stocks?' + urllib.parse.urlencode(params))
     for script in re.findall(r'<script\b[^>]*type=[\"\']application/json[\"\'][^>]*>(.*?)</script>', text, re.S | re.I):
         try:
@@ -39,9 +46,9 @@ def finviz_page(client, tickers, config):
         except ValueError:
             continue
         if isinstance(parsed, dict) and 'screenerType' in parsed:
-            rows = parsed.get('data', {}).get('rows')
-            if isinstance(rows, list):
-                return rows, observed
+            data = parsed.get('data', {})
+            if isinstance(data.get('rows'), list) and isinstance(data.get('totalCount'), int):
+                return data, observed
     client.fail('Finviz', 'Screener JSON missing or challenge returned', immediate=True)
     raise SourceError('Finviz screener JSON missing; raw page saved; stopped')
 
@@ -94,14 +101,15 @@ def news_columns(stories, cutoff):
     return result
 
 
-def alpaca_pages(client, tickers, key, secret, cutoff):
+def alpaca_pages(client, tickers, key, secret, cutoff, timeframe='1Day', start=None):
     end = min(cutoff, datetime.now(timezone.utc) - timedelta(minutes=16))
-    params = {'symbols': ','.join(tickers), 'feed': 'sip', 'timeframe': '1Day',
-              'start': (end - timedelta(days=8)).isoformat(), 'end': end.isoformat(),
+    params = {'symbols': ','.join(tickers), 'feed': 'sip', 'timeframe': timeframe,
+              'start': (start or end - timedelta(days=8)).isoformat(), 'end': end.isoformat(),
               'adjustment': 'raw', 'sort': 'asc', 'limit': 10000}
     headers = {'APCA-API-KEY-ID': key, 'APCA-API-SECRET-KEY': secret}
     rows, observed = {}, None
-    for _ in range(5):
+    tokens = set()
+    for _ in range(10):
         text, observed = client.get('Alpaca', 'https://data.alpaca.markets/v2/stocks/bars?' + urllib.parse.urlencode(params), headers=headers)
         data = json.loads(text)
         if not isinstance(data.get('bars'), dict):
@@ -111,6 +119,9 @@ def alpaca_pages(client, tickers, key, secret, cutoff):
         token = data.get('next_page_token')
         if not token:
             return rows, observed
+        if token in tokens:
+            raise SourceError('Alpaca repeated page token; raw pages retained')
+        tokens.add(token)
         params['page_token'] = token
     raise SourceError('Alpaca pagination incomplete; raw pages retained')
 

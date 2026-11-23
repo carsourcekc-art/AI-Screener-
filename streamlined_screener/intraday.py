@@ -23,7 +23,20 @@ def sessions(meta):
     return sorted(set(result))
 
 
-def calculate(chart, asof):
+def session_context(chart, asof):
+    result = (chart.get('chart', {}).get('result') or [None])[0]
+    if not isinstance(result, dict):
+        return None
+    timestamps = result.get('timestamp') or []
+    candidates = [(start, end) for start, end in sessions(result.get('meta') or {})
+                  if start <= asof.timestamp() and any(start <= t < end and t <= asof.timestamp() for t in timestamps)]
+    if not candidates:
+        return None
+    start, end = candidates[-1]
+    return {'start': start, 'end': end, 'day': datetime.fromtimestamp(start, NY).date().isoformat()}
+
+
+def calculate(chart, asof, official_close=None):
     values = {'Performance (4 Hours)': None, 'After-Hours Close': None,
               'After-Hours Change': None, 'After-Hours Volume': None,
               'Yahoo Status': 'NO_SESSION_BARS', 'Performance (4 Hours) Status': 'NO_SESSION_BARS',
@@ -39,7 +52,8 @@ def calculate(chart, asof):
     for i, timestamp in enumerate(result.get('timestamp') or []):
         close = number(close_values[i]) if i < len(close_values) else None
         volume = number(volumes[i]) if i < len(volumes) else None
-        if number(timestamp) is not None and timestamp + 300 <= cutoff:
+        # Irregular terminal quote updates are not five minute candles.
+        if number(timestamp) is not None and timestamp % 300 == 0 and timestamp + 300 <= cutoff:
             volume_bars.append((int(timestamp), volume))
             if close is not None and close > 0:
                 bars.append((int(timestamp), close, volume))
@@ -55,33 +69,95 @@ def calculate(chart, asof):
     values['Regular Session Close At'] = datetime.fromtimestamp(end, timezone.utc).isoformat()
     regular = [b for b in bars if start <= b[0] < end and b[0] + 300 <= end]
     endpoint = regular[-1]
+    regular_close = number(official_close)
+    if regular_close is not None and regular_close <= 0:
+        regular_close = None
+    if regular_close is None:
+        market_time = number(meta.get('regularMarketTime'))
+        if market_time is not None and datetime.fromtimestamp(market_time, NY).date() == day:
+            regular_close = number(meta.get('regularMarketPrice'))
+    if cutoff < end:
+        regular_close = None
     target = endpoint[0] + 300 - 4 * 3600
     baseline = [b for b in regular if b[0] + 300 <= target]
     values['Performance (4 Hours) Endpoint Timestamp'] = datetime.fromtimestamp(endpoint[0] + 300, timezone.utc).isoformat()
     if baseline and target - (baseline[-1][0] + 300) <= 300:
         base = baseline[-1]
-        values['Performance (4 Hours)'] = (endpoint[1] / base[1] - 1) * 100
+        endpoint_price = regular_close if endpoint[0] + 300 == end and regular_close is not None else endpoint[1]
+        values['Performance (4 Hours)'] = (endpoint_price / base[1] - 1) * 100
         values['Performance (4 Hours) Baseline Timestamp'] = datetime.fromtimestamp(base[0] + 300, timezone.utc).isoformat()
         values['Performance (4 Hours) Status'] = 'OK'
     else:
         values['Performance (4 Hours) Status'] = 'FOUR_HOUR_BASELINE_UNAVAILABLE'
     # No preceding session's after-hours data is mixed with a current session.
     ah_end = datetime.combine(day, datetime.min.time(), NY).replace(hour=20).timestamp()
-    after = [b for b in bars if end <= b[0] < ah_end and b[0] + 300 <= ah_end]
+    # The saved Yahoo 16:00 entries mix closing values and volume. Do not trust them.
+    after = [b for b in bars if end < b[0] < ah_end and b[0] + 300 <= ah_end and b[2] is not None and b[2] > 0]
     values['After-Hours Status'] = 'NO_COMPLETED_AFTER_HOURS_BARS'
     if after:
         values['After-Hours Close'] = after[-1][1]
         values['After-Hours Price At'] = datetime.fromtimestamp(after[-1][0] + 300, timezone.utc).isoformat()
         # Require the actual closing five minute bar, not a stale regular-session quote.
-        if endpoint[0] + 300 == end:
-            values['After-Hours Change'] = (after[-1][1] / endpoint[1] - 1) * 100
-        after_volumes = [v for t, v in volume_bars if end <= t < ah_end and t + 300 <= ah_end]
-        measured = [v for v in after_volumes if v is not None and v >= 0]
-        if len(measured) == len(after_volumes) and sum(measured) > 0:
-            values['After-Hours Volume'] = sum(measured)
-        values['After-Hours Status'] = 'OK' if values['After-Hours Volume'] is not None else 'PRICE_ONLY_VOLUME_UNVERIFIED'
-        if endpoint[0] + 300 != end:
+        if regular_close is not None and regular_close > 0:
+            values['After-Hours Change'] = (after[-1][1] / regular_close - 1) * 100
+        values['After-Hours Status'] = 'YAHOO_PRICE_ONLY_VOLUME_UNVERIFIED'
+        if regular_close is None:
             values['After-Hours Status'] += ';REGULAR_CLOSE_UNAVAILABLE'
     values['Yahoo Status'] = 'OK' if values['Performance (4 Hours)'] is not None else 'WITH_GAPS'
     values['Yahoo Source'] = 'Yahoo completed five minute bars; session bounds from source metadata'
+    values['Intraday Source'] = 'Yahoo fallback; incomplete extended coverage'
+    values['After-Hours Volume Status'] = 'YAHOO_VOLUME_UNVERIFIED'
+    return values
+
+
+def calculate_sip(bars, context, asof, official_close=None):
+    """Provider-defined five minute windows; Finviz equivalence is not assumed."""
+    start, end = context['start'], context['end']
+    day = datetime.fromisoformat(context['day']).date()
+    cutoff = asof.timestamp()
+    clean = {}
+    for bar in bars:
+        try:
+            stamp = int(datetime.fromisoformat(bar['t'].replace('Z', '+00:00')).timestamp())
+        except (KeyError, TypeError, ValueError):
+            continue
+        close, volume = number(bar.get('c')), number(bar.get('v'))
+        if stamp % 300 == 0 and stamp + 300 <= cutoff and close is not None and close > 0:
+            clean[stamp] = (stamp, close, volume)
+    ordered = sorted(clean.values())
+    values = {'Price Session Date': day.isoformat(), 'Regular Session Close At': datetime.fromtimestamp(end, timezone.utc).isoformat(),
+              'Intraday Source': 'Alpaca historical SIP five minute bars', 'Intraday Cutoff At': asof.isoformat(),
+              'Performance (4 Hours)': None, 'After-Hours Close': None, 'After-Hours Change': None, 'After-Hours Volume': None,
+              'Performance (4 Hours) Status': 'FOUR_HOUR_BASELINE_UNAVAILABLE',
+              'After-Hours Status': 'NO_COMPLETED_EXTENDED_BARS',
+              'After-Hours Volume Status': 'NO_COMPLETED_EXTENDED_BARS'}
+    regular = [b for b in ordered if start <= b[0] and b[0] + 300 <= end]
+    official = number(official_close) if cutoff >= end else None
+    if official is not None and official <= 0:
+        official = None
+    if regular:
+        endpoint = regular[-1]
+        target = endpoint[0] + 300 - 4 * 3600
+        baseline = [b for b in regular if b[0] + 300 <= target]
+        values['Performance (4 Hours) Endpoint Timestamp'] = datetime.fromtimestamp(endpoint[0] + 300, timezone.utc).isoformat()
+        if baseline and target - baseline[-1][0] - 300 <= 300:
+            price = official if official is not None and endpoint[0] + 300 == end else endpoint[1]
+            values['Performance (4 Hours)'] = (price / baseline[-1][1] - 1) * 100
+            values['Performance (4 Hours) Status'] = 'ROLLING_SESSION_4H_NOT_FINVIZ_VALIDATED'
+            values['Performance (4 Hours) Baseline Timestamp'] = datetime.fromtimestamp(baseline[-1][0] + 300, timezone.utc).isoformat()
+    ah_end = datetime.combine(day, datetime.min.time(), NY).replace(hour=20).timestamp()
+    after = [b for b in ordered if end <= b[0] < ah_end and b[0] + 300 <= ah_end and b[2] is not None and b[2] > 0]
+    # A lone boundary bar may be a closing auction. It cannot prove extended trading.
+    beyond_boundary = [b for b in after if b[0] > end]
+    if beyond_boundary:
+        last = beyond_boundary[-1]
+        values['After-Hours Close'] = last[1]
+        values['After-Hours Price At'] = datetime.fromtimestamp(last[0] + 300, timezone.utc).isoformat()
+        values['After-Hours Change'] = (last[1] / official - 1) * 100 if official is not None and official > 0 else None
+        values['After-Hours Status'] = 'SIP_EXTENDED_PRICE' if official is not None else 'REGULAR_CLOSE_UNAVAILABLE'
+        # Publish a qualified source value, never an asserted Finviz equivalent.
+        values['After-Hours Volume'] = sum(b[2] for b in after)
+        values['After-Hours Volume Status'] = 'SIP_WINDOW_SUM_CLOSE_BOUNDARY_NOT_FINVIZ_VALIDATED'
+    elif after:
+        values['After-Hours Status'] = values['After-Hours Volume Status'] = 'CLOSE_BOUNDARY_ONLY_UNVERIFIED'
     return values

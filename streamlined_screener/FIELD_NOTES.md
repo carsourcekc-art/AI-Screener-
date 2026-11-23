@@ -1,40 +1,45 @@
-# Source definitions and differences
+# Field definitions and validation
 
-## TradingView and Finviz
+Finviz controls selected membership using the supplied query. TradingView performs broad discovery and provides additional fields. Provider values are kept distinct.
 
-Matching labels do not prove identical calculations or data suppliers. Earlier samples were captured about seven hours apart, so their differences cannot establish the cause. This build retains capture times and raw responses. A compressed comparison file records same run numeric pairs without adding duplicate TradingView columns to the selected tab.
+TradingView's weekly performance uses an opening price a calendar week earlier; Finviz describes five trading days. Their month and relative volume baselines also differ. TradingView thresholds are therefore no longer used to reproduce Finviz membership.
 
-| Group | Treatment |
+Broad views keep the existing 98 configured data fields. Conversions use TradingView values only: cap, sales and share counts to millions where specified; average volume to thousands; SMA and high/low distances as `(TV close / level - 1) * 100`; previous close from close minus absolute change; candidate analyst scale conversion `2*x-1`. Field catalogue notes retain period and methodology cautions. TradingView last fiscal year EPS growth is never labeled Finviz EPS Growth This Year. Four hour bar change is a distinct extra, not a rolling four hour return.
+
+## Date and session
+
+A single Yahoo SPY response supplies real trading session metadata. No ordinary 4 pm close is invented when metadata is unavailable. SIP requests use a cutoff at least 16 minutes old. Calculations discard incomplete candles and retain actual source/cutoff times. A date without a verified session leaves the corresponding calculation unavailable. The session context is saved in status.json.
+
+## Five non-Finviz measures
+
+| Measure | Definition and remaining limitation |
 | --- | --- |
-| SMA and high/low distance | TradingView returns price levels. Broad views calculate `(TradingView close / level - 1) * 100` to express percentage distance. They never use a Finviz price in this calculation. |
-| Market cap, sales, float | Broad mapped columns convert dollars or shares to millions to resemble the reference Finviz CSV units. |
-| Average volume | Broad mapped Average Volume converts shares to thousands. TradingView's native average and explicit 10, 30, 90 day averages are separate measures. Selection uses 90 days. |
-| Analyst recommendation | Candidate scale conversion `2 * TradingView value - 1` from 1 to 3 to 1 to 5, bounded to valid inputs. Provider coverage and methodology may differ. |
-| Previous close | Calculated as TradingView close minus its absolute change. |
-| Performance windows and beta | Stored with provider definitions. TradingView beta is five year. Finviz period, return horizon, adjustment and quote cutoff may differ; no exact equivalence is asserted. |
-| EPS growth this year | Last reported fiscal year growth is not the same as this year analyst forecast growth. The broad field is explicitly named EPS Growth Last Fiscal Year. Only direct Finviz values fill EPS Growth This Year on the selected tab. |
-| Four hour bar | TradingView `change\|240` is a four hour bar change, not a rolling four hour return. It is named 4 Hour Bar Change. The selected rolling measure uses Yahoo below. |
-| Sector and industry | Provider classifications differ; use TradingView classifications in broad tabs and direct Finviz classifications in the selected tab. |
-| Financial ratios, growth and estimates | Reported quarter, fiscal year, TTM, share class and estimate period can differ. Fiscal reporting period fields are retained as useful extras. Weighted diluted shares are not a verified dilution event. |
-| Price, volume and extended sessions | Capture times, exchange feeds, delays and session scope may differ. Available data does not establish a shared underlying supplier. |
-| 50 day highs/lows, ownership, shorts | No validated direct TradingView matches were found in the prior catalogue review. They are not fabricated in broad tabs; mapped Finviz fields remain in the selected tab. |
+| Performance (4 Hours) | Regular session rolling four hours using completed SIP five minute closes. Baseline must be at or before the exact target and no more than five minutes stale. At completed regular close use the same date's Finviz Price endpoint. This does not establish equivalence to Finviz's unresolved four hour formula. |
+| After Hours Close | Last positive volume SIP five minute bar after the closing boundary, through 8 pm New York time and the delayed cutoff. A lone boundary candle is unverified and stays NA. The value is a provider bar close, not a claim of identical eligible trades to Finviz. |
+| After Hours Change | Extended price divided by the same date's official regular close, minus one, times 100. It does not use the final 15:55 interval price. |
+| After Hours Volume | Sum of reported SIP five minute volumes in the extended window when later extended bars exist. Source defined, includes the closing boundary bar, and explicitly marked `SIP_WINDOW_SUM_CLOSE_BOUNDARY_NOT_FINVIZ_VALIDATED`. Closing auction classification and exact Finviz equivalence need a live comparison. Missing data or boundary-only data stays NA. |
+| Trades | Alpaca SIP daily bar `n` on the aligned completed date. Marked `SIP_DAILY_COUNT_NOT_FINVIZ_VALIDATED`; this is not a proven equivalent of Finviz trade count. No scaling factor. The conservative completion cutoff is 8:16 pm New York time. |
 
-The configured TradingView field catalogue includes raw field identifiers, transformations and cautions. Configured fields and populated fields are different counts. Currency amount extras use the provider's native units unless a conversion is specified. Foreign reporting currencies may differ from US quote currency; raw responses remain available for review. No cross currency arithmetic is performed.
+Yahoo fallback rejects non-grid terminal quote updates and zero volume closing quotes as evidence of actual extended trading. It leaves after hours volume NA because saved data concentrated positive volume at the close. Official regular close metadata or the same date's Finviz close is used where available. A fallback price is not used to fabricate missing volume.
 
-## Five selected universe fields
+## Proven evidence
 
-* Performance (4 Hours): Yahoo five minute closes during the latest source identified regular session. A bar closes five minutes after its start timestamp. Endpoint is the last completed close at capture. Baseline is the last positive close at or before endpoint minus four hours, at most five minutes stale. Short sessions and insufficient history return NA. No overnight baseline is substituted.
-* After Hours Close: Last completed Yahoo five minute close from regular session end through 8 pm New York time, for the same session date. Before after hours begins, this remains NA.
-* After Hours Change: That close versus the regular closing bar. A missing regular closing bar returns NA for the change.
-* After Hours Volume: Sum completed extended session volume bars, including the bar starting at regular close. Missing volume or an all zero series remains unverified and returns NA. Values during after hours are session to capture, not a prediction of the final session volume.
-* Trades: Alpaca SIP daily bar field `n`, never volume or IEX. It must match the Yahoo price session date. This build conservatively waits until 8:16 pm New York time for the provider reported daily count, with at least 16 minutes delay. It does not assume a daily bar excludes extended sessions. During the current session or when date alignment/access cannot be verified, it remains NA. No previous day's count is silently substituted.
+The November 21 run returned 649 broad stocks and 155 selected stocks. The attached Finviz export held 270 stocks with 107 overlapping. Copied Finviz numeric values matched at displayed rounding in 6,113 of 6,114 comparable cells. The sole difference was NWN Insider Transactions. Missing numeric values on the shared stocks were blank in both files.
 
-Yahoo regular session boundaries come from returned trading period metadata, including early closes. If absent, calculations are unavailable. Request range is five days, so latest source session may be older on holidays; its actual date remains visible. Yahoo source times and Alpaca session dates accompany the values.
+The prior selected list incorrectly imposed a weekly ceiling of minus 1 percent. Removing it from the saved TradingView selection would give 280, not the 270 Finviz matches, proving that removing this bug alone does not eliminate calculation differences. Current selection instead asks Finviz to apply the original query.
 
-## News
+ALGT official close was 91.21, while Yahoo's final regular interval close was 91.39. For the saved extended price 91.04, the official close yields minus 0.19 percent and matches the CSV. Changing only this denominator improved historical shared-stock matches from 17/107 to 91/107. It does not fix the remaining extended price discrepancies.
 
-Finviz's bulk screener provides its current headline, URL and source time as supplied. One Yahoo RSS request per selected ticker can provide titles, URLs and publication dates for up to two stories in each of four trailing weekly buckets. No article bodies or digests are fetched separately. RSS may not include older stories even if they exist. Empty buckets mean no qualifying dated items were returned by this feed, not that the company had no news. RSS publication timestamps are provider supplied; original publisher timestamps are not independently verified. Undated Finviz headlines are not assigned to a weekly bucket.
+Yahoo returned irregular terminal records such as ACEL 16:01:24 and repeated closing prices with zero volume. In every one of 38 positive Yahoo extended volume cases among shared stocks, all positive volume occurred at 16:00; later volume was zero. These records are no longer treated as verified extended totals.
 
-## Remaining validation
+## Next live verification
 
-Live provider access, GitHub artifact storage availability, free Alpaca SIP entitlement and broad field coverage need a separately requested live test. This build does not establish Finviz's exact 1,000 ticker limit or reset period. At most 500 selected stocks are sent to Finviz; no assumption about avoiding a block is made.
+Verify the original Finviz query returns the expected list at the same capture time. Check 21 previously absent symbols through the new TradingView supplement path. Compare SIP endpoints, extended prices/volume, rolling window and count definitions against a same-time Finviz export. Validate venue/session/condition treatment before claiming exact trade count or closing auction parity. Historical data and offline fixtures do not prove new live field coverage.
+
+Primary documentation consulted:
+
+* https://finviz.com/help/screener
+* https://www.tradingview.com/support/solutions/43000636536-how-is-performance-calculated-in-the-screener/
+* https://www.tradingview.com/support/solutions/43000635874-how-do-we-calculate-relative-volume-and-relative-volume-at-time/
+* https://docs.alpaca.markets/us/reference/stockbars
+* https://docs.alpaca.markets/us/docs/market-data-faq

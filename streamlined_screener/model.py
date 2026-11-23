@@ -66,39 +66,20 @@ def broad_eligible(raw):
             and raw.get('type') == 'stock' and cap_group(raw.get('market_cap_basic')) is not None)
 
 
-def selected_eligible(raw, settings):
-    s = settings['selection']
-    cap, price, avg, fl, rv, week, month = [number(raw.get(k)) for k in
-        ('market_cap_basic', 'close', 'average_volume_90d_calc', 'float_shares_outstanding_current',
-         'relative_volume_10d_calc', 'Perf.W', 'Perf.1M')]
-    if any(x is None for x in (cap, price, avg, fl, rv, week, month)):
-        return False
-    return (broad_eligible(raw) and s['min_market_cap'] <= cap <= s['max_market_cap']
-            and price > s['min_price'] and avg > s['min_average_volume']
-            and s['min_float'] <= fl <= s['max_float'] and rv >= s['min_relative_volume']
-            and s['min_week_performance_pct'] <= week <= s['max_week_performance_pct']
-            and month > s['min_month_performance_pct'])
+def attach_tv(row, raw):
+    """Only additional TV fields go into the Finviz selected view."""
+    row.update({'TradingView Symbol': raw['_symbol'],
+                'TradingView Observed At': raw['_observed_at'], 'TradingView Coverage': 'RETURNED',
+                **{'TV.' + f['name']: convert(raw, f) for f in EXTRAS}})
 
 
-def select(rows, settings):
-    candidates = sorted((r for r in rows if selected_eligible(r, settings)),
-                        key=lambda r: (number(r['Perf.W']), str(r['_symbol'])))
-    # Deduplicate share tickers before the Finviz batch, keeping source identity.
-    seen, result = set(), []
-    for raw in candidates:
-        ticker = raw['name']
-        if ticker in seen:
-            continue
-        seen.add(ticker)
-        result.append({'Ticker': ticker, 'TradingView Symbol': raw['_symbol'],
-                       'Market Cap Group': cap_group(raw['market_cap_basic']),
-                       'TradingView Observed At': raw['_observed_at'],
-                       'Finviz Status': 'PENDING', 'Yahoo Status': 'PENDING',
-                       'Alpaca Status': 'PENDING', 'News Status': 'PENDING',
-                       **{'TV.' + f['name']: convert(raw, f) for f in EXTRAS}})
-        if len(result) >= settings['selection_limit']:
-            break
-    return result
+def selected_row(item, observed_at):
+    values = finviz_values(item)
+    cap = number(values.get('Market Cap'))
+    return {**values, 'Finviz Status': 'OK', 'Finviz Observed At': observed_at,
+            'Market Cap Group': cap_group(cap * 1e6 if cap is not None else None),
+            'Selection Source': 'Finviz server filters', 'TradingView Coverage': 'PENDING',
+            'Yahoo Status': 'PENDING', 'Alpaca Status': 'PENDING', 'News Status': 'PENDING'}
 
 
 def finviz_values(item):
