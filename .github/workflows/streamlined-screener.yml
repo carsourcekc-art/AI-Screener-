@@ -14,11 +14,15 @@ on:
         options: ['all', '20', '100', '500', '1000']
         default: 'all'
         required: true
+      finviz_filters:
+        description: Finviz filters (leave blank to use saved settings)
+        type: string
+        required: false
   push:
     branches: [main]
     paths: ['streamlined_screener/requests/*.json']
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: streamlined-screener
   cancel-in-progress: false
@@ -44,6 +48,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           UNIVERSE: ${{ inputs.universe_limit }}
           SELECTED: ${{ inputs.selection_limit }}
+          FINVIZ_FILTERS: ${{ inputs.finviz_filters }}
         run: |
           python - <<'PY'
           import json, os, pathlib, subprocess
@@ -51,6 +56,7 @@ jobs:
           if os.environ['EVENT'] == 'workflow_dispatch':
               universe = int(os.environ['UNIVERSE'])
               selected = parse_selection_limit(os.environ['SELECTED'])
+              filters = os.environ['FINVIZ_FILTERS'].strip()
           else:
               changed = subprocess.check_output(['git','diff','--name-only','--diff-filter=A','HEAD^','HEAD'], text=True).splitlines()
               requests = [p for p in changed if p.startswith('streamlined_screener/requests/') and p.endswith('.json')]
@@ -59,16 +65,46 @@ jobs:
               data = json.loads(pathlib.Path(requests[0]).read_text())
               universe = int(data['universe_limit'])
               selected = parse_selection_limit(data.get('selection_limit', 'all'))
+              filters = str(data.get('finviz_filters', '')).strip()
           if universe not in (100, 500, 2000, 2500, 3000):
               raise SystemExit('Unsupported run size')
+          if filters and (len(filters) > 1500 or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.,|-%' for c in filters)):
+              raise SystemExit('Invalid Finviz filter string')
+          pathlib.Path('streamlined_screener/run_filters.txt').write_text(filters)
           with open(os.environ['GITHUB_ENV'], 'a') as f:
               f.write(f'UNIVERSE_LIMIT={universe}\nSELECTION_LIMIT={selected}\n')
           PY
       - name: Collect screener
+        id: collect_outcome
         env:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
-        run: python -m streamlined_screener.run --universe-limit "$UNIVERSE_LIMIT" --selection-limit "$SELECTION_LIMIT"
+        run: |
+          if [ -s streamlined_screener/run_filters.txt ]; then
+            python -m streamlined_screener.run --universe-limit "$UNIVERSE_LIMIT" --selection-limit "$SELECTION_LIMIT" --finviz-filters "$(cat streamlined_screener/run_filters.txt)"
+          else
+            python -m streamlined_screener.run --universe-limit "$UNIVERSE_LIMIT" --selection-limit "$SELECTION_LIMIT"
+          fi
+      - name: Save dated results in repository
+        if: always() && (steps.collect_outcome.outcome == 'success' || steps.collect_outcome.outcome == 'failure')
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -eu
+          if ! find streamlined_screener/output -name status.json -print -quit 2>/dev/null | grep -q .; then
+            echo 'No results to save.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          git worktree add /tmp/streamlined-archive origin/main
+          python -m streamlined_screener.archive streamlined_screener/output /tmp/streamlined-archive "$RUN_ID"
+          cd /tmp/streamlined-archive
+          git add screener_results
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Save screener results for run $RUN_ID"
+          git push origin HEAD:main
       - name: Save complete or partial files
         if: always()
         uses: actions/upload-artifact@v4

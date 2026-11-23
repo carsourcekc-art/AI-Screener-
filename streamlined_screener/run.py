@@ -280,12 +280,19 @@ def main():
     parser.add_argument('--universe-limit', type=int, default=CONFIG['universe_limit'])
     parser.add_argument('--selection-limit', type=parse_selection_limit, default=CONFIG['selection_limit'], help='all or 0 collects every Finviz match; positive sizes only when explicitly requested')
     parser.add_argument('--output', default='streamlined_screener/output')
+    parser.add_argument('--finviz-filters', default=None, help='Finviz filter string; omit to use saved settings')
     args = parser.parse_args()
     if not 1 <= args.universe_limit <= 10000:
         parser.error('TradingView universe size must be 1 to 10000')
     args.selection_limit = parse_selection_limit(args.selection_limit)
     config = copy.deepcopy(CONFIG)
     config.update(universe_limit=args.universe_limit, selection_limit=args.selection_limit)
+    if args.finviz_filters is not None:
+        value = args.finviz_filters.strip()
+        if not value or len(value) > 1500 or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.,|-%' for c in value):
+            parser.error('Finviz filters must be a valid comma separated filter string')
+        config['finviz_filters'] = value
+        config['selection_note'] = 'Finviz filters supplied for this run; provider enforcement is not independently verified.'
     run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '_' + os.getenv('GITHUB_RUN_ID', 'local') + '_' + uuid.uuid4().hex[:8]
     out = Path(args.output) / run_id
     def stop(signum, frame):
