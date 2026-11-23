@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 from . import sources
 from .http import Client, SourceError, utcnow
 from .intraday import calculate, calculate_sip, session_context
-from .model import CONFIG, ROOT, attach_tv, broad_eligible, cap_group, selected_row, tv_row
+from .model import CONFIG, ROOT, attach_tv, broad_eligible, cap_group, parse_selection_limit, selected_row, tv_row
 from .output import save
 
 
@@ -29,6 +29,8 @@ def run(out, config, client=None):
               'selection_definition': config['selection_note'],
               'validation_warnings': ['SIP trade count and rolling four hour performance are not verified Finviz equivalents.',
                                       'SIP after hours volume is a window sum; close boundary trade treatment needs live validation.']}
+    selection_limit = parse_selection_limit(config.get('selection_limit'))
+    status['selection_mode'] = 'ALL_FINVIZ_MATCHES' if selection_limit == 0 else 'EXPLICIT_LIMIT'
 
     def checkpoint(phase):
         status.update(client.report())
@@ -74,7 +76,7 @@ def run(out, config, client=None):
         # Finviz determines both membership and values. No TV performance/RVOL gate.
         offset, selected_tickers = 0, set()
         try:
-            while len(selected) < config['selection_limit']:
+            while not selection_limit or len(selected) < selection_limit:
                 data, observed = sources.finviz_page(client, config, offset)
                 status['finviz_provider_total'] = data['totalCount']
                 if data.get('firstRow', offset) != offset:
@@ -88,7 +90,7 @@ def run(out, config, client=None):
                 for item in items:
                     row = selected_row(item, observed)
                     ticker = row.get('Ticker')
-                    if ticker and ticker not in selected_tickers and len(selected) < config['selection_limit']:
+                    if ticker and ticker not in selected_tickers and (not selection_limit or len(selected) < selection_limit):
                         selected.append(row); selected_tickers.add(ticker); new += 1
                 if not new:
                     raise SourceError('Finviz repeated a page or returned no ticker identities')
@@ -99,8 +101,10 @@ def run(out, config, client=None):
         except Exception as exc:
             error('Finviz', exc)
         status['finviz_rows_scanned'] = offset
-        status['selection_shortfall'] = max(0, config['selection_limit'] - len(selected))
-        status['selection_capped'] = status.get('finviz_provider_total', 0) > len(selected)
+        status['selection_shortfall'] = max(0, selection_limit - len(selected)) if selection_limit else 0
+        status['selection_capped'] = bool(selection_limit and status.get('finviz_provider_total', 0) > len(selected))
+        status['finviz_collection_incomplete'] = status.get('finviz_provider_total', 0) > len(selected) and not status['selection_capped']
+        status['preferred_finviz_count'] = config.get('preferred_finviz_count', [500, 1000])
         checkpoint('SELECTED')
 
         by_ticker = {r['name']: r for r in broad}
@@ -170,12 +174,16 @@ def run(out, config, client=None):
                             row.update({'Alpaca Observed At': observed, 'Alpaca Status': 'SIP_INTRADAY_RETURNED',
                                         'Yahoo Status': 'NOT_NEEDED_SIP_INTRADAY'})
                         else:
-                            row['Alpaca Status'] = 'NO_INTRADAY_BARS'
+                            rejected = {item['ticker'] for item in client.report().get('rejected_symbols', [])}
+                            row['Alpaca Status'] = 'REJECTED_SYMBOL' if row['Ticker'] in rejected else 'NO_INTRADAY_BARS'
                 except Exception as exc:
                     error('Alpaca intraday', exc)
-                    for row in selected[start:]:
+                    for row in batch:
                         row['Alpaca Status'] = 'SOURCE_UNAVAILABLE'
-                    break
+                    if client.report().get('source_stops', {}).get('Alpaca') or client.report().get('budget_exhausted'):
+                        for row in selected[start + len(batch):]:
+                            row['Alpaca Status'] = 'NOT_ATTEMPTED_SOURCE_STOPPED'
+                        break
                 finally:
                     checkpoint('ALPACA_INTRADAY')
 
@@ -223,17 +231,21 @@ def run(out, config, client=None):
                         day = row.get('Price Session Date')
                         complete_at = datetime.fromisoformat(day).replace(hour=20, minute=16, tzinfo=ZoneInfo('America/New_York')) if day else None
                         count = sources.trade_count(bars.get(row['Ticker'], []), day) if complete_at and cutoff >= complete_at else None
+                        rejected = {item['ticker'] for item in client.report().get('rejected_symbols', [])}
                         row.update({'Trades': count, 'Trades Session Date': day if count is not None else None,
                             'Alpaca Observed At': observed,
-                            'Trades Status': 'SIP_DAILY_COUNT_NOT_FINVIZ_VALIDATED' if count is not None else 'NO_ALIGNED_COMPLETED_SESSION',
+                            'Trades Status': 'SIP_DAILY_COUNT_NOT_FINVIZ_VALIDATED' if count is not None else 'REJECTED_SYMBOL' if row['Ticker'] in rejected else 'NO_ALIGNED_COMPLETED_SESSION',
                             'Trades Definition': 'Alpaca SIP daily bar n; provider trade conditions; not a verified Finviz equivalent'})
                         if row.get('Alpaca Status') == 'PENDING':
                             row['Alpaca Status'] = 'DAILY_RETURNED' if count is not None else 'NO_ALIGNED_COMPLETED_SESSION'
                 except Exception as exc:
                     error('Alpaca daily', exc)
-                    for row in selected[start:]:
+                    for row in batch:
                         row['Trades Status'] = 'SOURCE_UNAVAILABLE'
-                    break
+                    if client.report().get('source_stops', {}).get('Alpaca') or client.report().get('budget_exhausted'):
+                        for row in selected[start + len(batch):]:
+                            row['Trades Status'] = 'NOT_ATTEMPTED_SOURCE_STOPPED'
+                        break
                 finally:
                     checkpoint('ALPACA_TRADES')
     except KeyboardInterrupt as exc:
@@ -266,11 +278,12 @@ def run(out, config, client=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--universe-limit', type=int, default=CONFIG['universe_limit'])
-    parser.add_argument('--selection-limit', type=int, default=CONFIG['selection_limit'])
+    parser.add_argument('--selection-limit', type=parse_selection_limit, default=CONFIG['selection_limit'], help='all or 0 collects every Finviz match; positive sizes only when explicitly requested')
     parser.add_argument('--output', default='streamlined_screener/output')
     args = parser.parse_args()
-    if not 1 <= args.universe_limit <= 10000 or not 1 <= args.selection_limit <= 500:
-        parser.error('Universe must be 1 to 10000 and selection 1 to 500')
+    if not 1 <= args.universe_limit <= 10000:
+        parser.error('TradingView universe size must be 1 to 10000')
+    args.selection_limit = parse_selection_limit(args.selection_limit)
     config = copy.deepcopy(CONFIG)
     config.update(universe_limit=args.universe_limit, selection_limit=args.selection_limit)
     run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '_' + os.getenv('GITHUB_RUN_ID', 'local') + '_' + uuid.uuid4().hex[:8]

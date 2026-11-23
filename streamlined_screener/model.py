@@ -12,6 +12,18 @@ TV_COLUMNS = list(dict.fromkeys(['name', 'description', 'exchange', 'type', 'cou
 EXTRAS = [f for f in FIELDS if f['extra']]
 
 
+def parse_selection_limit(value):
+    """Zero, None and 'all' mean no ticker limit; positive sizes are explicit samples."""
+    if value is None or str(value).strip().lower() == 'all':
+        return 0
+    if isinstance(value, bool):
+        raise ValueError('Finviz size must be all or a nonnegative integer')
+    result = int(value)
+    if result < 0:
+        raise ValueError('Finviz size must be all or a nonnegative integer')
+    return result
+
+
 def number(value):
     if isinstance(value, bool):
         return None

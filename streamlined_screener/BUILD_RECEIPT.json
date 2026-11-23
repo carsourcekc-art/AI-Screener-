@@ -1,11 +1,11 @@
 {
-  "build_date": "2026-11-21",
-  "version": 3,
+  "build_date": "2026-11-23",
+  "version": 4,
   "validation": "OFFLINE_ONLY",
-  "tests_passed": 32,
+  "tests_passed": 39,
   "live_requests_made": 0,
   "collection_workflows_started": 0,
-  "previous_live_run": 44910197401,
+  "previous_live_run": 45173558966,
   "new_live_validation": "PENDING",
   "tv_data_fields": 98,
   "tv_raw_fields_requested": 99,
@@ -13,24 +13,31 @@
   "broad_columns": 103,
   "selected_columns": 186,
   "sha256": {
-    "streamlined_screener/http.py": "a48bd0ebf983c328153d575d3696499ebeb26649eb1b66a0afe05bf6600bf73b",
-    "streamlined_screener/AGENTS.md": "fe3ce3a199b03bf980e1c9257aa5851b51dcc979e05a526b9705dadac3efde46",
+    "streamlined_screener/http.py": "96afdadb4269379286a846a8bd602eb6ad5dd23200a9fccd8c2afd85f05b0bb1",
+    "streamlined_screener/AGENTS.md": "f13c7ae1bd80f83878c6e8f0c28e0ca15f5012481ecb873e2ad4a2e5faeb31f9",
     "streamlined_screener/base_columns.json": "0072ff3cf1e15044f6c4a481659514ebec45e21abc89709e837af5cf3b874537",
-    "streamlined_screener/run.py": "79c10eef7621982c6873b393d94a692136549312a76eff49a01180a274943da2",
+    "streamlined_screener/run.py": "9b82ace8eb4a794e38d43364bb4cf06da73d4bb2635114094aed80edbd08fa7e",
     "streamlined_screener/FIELD_NOTES.md": "97c44040a06906d065f5a7634b16274efbb5df1c07babed96c674b03d89cdaa6",
-    "streamlined_screener/model.py": "bfa42ffac9e9afafa93d09149fc3636d78c37750df2feb4da3af947e21da2251",
+    "streamlined_screener/model.py": "e3c970a7ab1d6e073ba2c6e87979c07f9888b486fdfa7d7d15b7217e36b71267",
     "streamlined_screener/output.py": "450a41f19ef1c223b73d40ae12d963a09c57851f30c27645b13530dcbe72aa5f",
     "streamlined_screener/finviz_fields.json": "9ae3b8c4372e374e0e4e714b850be0507c487a52c6c788569a02dd75d7774f67",
     "streamlined_screener/intraday.py": "d8ba3b45dd052b8d09d76386e9aa41261db2e5650510e672080edfb66d7eedd3",
-    "streamlined_screener/sources.py": "35a42a4274fac20111b9f2284b87b1bd17935ce4f3873cc346eede60e364a996",
+    "streamlined_screener/sources.py": "3f8f6a4ed1e77358392f9468c04f234e5b06d58ef50938534b39bbcee19926df",
     "streamlined_screener/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "streamlined_screener/tradingview_fields.json": "f2bf739e3c35e96f49b179954cd730294a4e40139120d27499d9ab8deca68680",
-    "streamlined_screener/README.md": "346a8d9c5c3f6a053b7b7d2eb287f439bfb4a417168c70b10b2bd714b092ac8c",
-    "streamlined_screener/config.json": "13ed2760f09bb2b1c080aa301e42ec71b9453c950a6e22f616f62ed0e55b391d",
+    "streamlined_screener/README.md": "a7f58bd0f0e6d2156ec404f8a4a9dd393198152b5d703fd2f46cc0727f3dc306",
+    "streamlined_screener/config.json": "daa230b92e5378882f788806e2d017ba5b0dd09404d0f2da31f0f3e2bb8e28f1",
     "streamlined_screener/requirements.txt": "06d28d69e958deafb09f0a44fcae9b548f15e4debc14ebc39aad5f0934856fbf",
-    "streamlined_screener/tests/test_screener.py": "f81770f6d7afa05e620fae6dc5720214f32a3ee17a21fa63306070f09750fe0f",
+    "streamlined_screener/tests/test_screener.py": "d31a9d26485874bed71b79b85c4cf87586ffad8a8eeac43171dcd1ae17106e20",
     "streamlined_screener/tests/fixtures/yahoo_saved_20261120.json": "0c38cd380efe1b010bc325fdc933e6b56fa7ae2fb5d0fa4de0e558cf7c0b3463",
-    ".github/workflows/streamlined-screener.yml": "16618560e9bed2354bd2549b438da95eab4a2c52007944b80060c51a39379519",
-    "docs/STREAMLINED_SCREENER_REPAIR_2026-11-21.md": "998bfc131984ab4b4c4611ba58171a8717ea9e596c1620efae22bb9bf44af525"
-  }
+    ".github/workflows/streamlined-screener.yml": "dac702ca29ea5edc34be8cc6a68d5eda50bce1480c915f55ae967a716edb3d90",
+    "docs/STREAMLINED_SCREENER_REPAIR_2026-11-21.md": "998bfc131984ab4b4c4611ba58171a8717ea9e596c1620efae22bb9bf44af525",
+    "docs/STREAMLINED_ALPACA_AND_UNIVERSE_FIX_2026-11-23.md": "cdd5f3b0ccea8e370eefe4d1cf39b9297ca4ef93a41d7fbbebfb6e8edea3c951"
+  },
+  "default_broad_limit": 3000,
+  "default_finviz_limit": null,
+  "preferred_finviz_count": [
+    500,
+    1000
+  ]
 }

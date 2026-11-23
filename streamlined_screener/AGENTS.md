@@ -16,8 +16,16 @@ provider availability. A build authorizes offline validation only. Starting
 a live test or full run requires an explicit run request. Do not monitor
 GitHub repeatedly after launching; deliver the run link.
 
-Default launches are full 2000/500 collections. Smaller samples need an explicit
-request. A 500 maximum does not authorize filter relaxation when fewer qualify.
+Default launches discover 3000 TradingView stocks and collect ALL Finviz matches.
+There is no default Finviz ticker cap. A null/zero selection_limit or "all"
+means uncapped. Positive limits are only for explicitly requested samples.
+The preferred Finviz count is 500 to 1000, not a hard ceiling or permission to
+relax filters. The desired broad count is roughly 2500 to 3000; supplemental
+Finviz qualified TradingView rows can raise the total beyond the discovery target.
+Normalize Alpaca share class symbols (HEI-A to HEI.A), map response keys back,
+and isolate named rejected symbols without ending other batches. Save provider
+error messages with credentials redacted; authentication/rate limits still stop
+the affected provider. Do not silently change the supplied screening filters.
 Keep unresolved equivalence visible for SIP trade counts, rolling four hour
 performance and closing-boundary treatment in extended volume. Never label
 these as exact Finviz matches merely because values are populated. Preserve

@@ -1,7 +1,7 @@
 {
-  "version": 3,
-  "universe_limit": 2000,
-  "selection_limit": 500,
+  "version": 4,
+  "universe_limit": 3000,
+  "selection_limit": null,
   "page_size": 500,
   "finviz_page_size": 20,
   "selection_note": "Original supplied Finviz filter query applied by Finviz itself. Its returned ticker order and values determine membership. No TradingView threshold substitution, automatic relaxation, or padding.",
@@ -17,5 +17,9 @@
   "workers": 4,
   "news_enabled": true,
   "source_failure_limit": 3,
-  "finviz_filters": "cap_0.1to10,exch_nasd|nyse,geo_usa,sh_avgvol_o100,sh_float_7.5to140x,sh_price_o2,sh_relvol_0.7to,ta_perf_4wup,ta_perf2_-5to-1w"
+  "finviz_filters": "cap_0.1to10,exch_nasd|nyse,geo_usa,sh_avgvol_o100,sh_float_7.5to140x,sh_price_o2,sh_relvol_0.7to,ta_perf_4wup,ta_perf2_-5to-1w",
+  "preferred_finviz_count": [
+    500,
+    1000
+  ]
 }

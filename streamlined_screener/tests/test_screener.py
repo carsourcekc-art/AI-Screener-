@@ -7,12 +7,14 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 import urllib.error
+import io
+import gzip
 from zoneinfo import ZoneInfo
 
 from streamlined_screener import sources
 from streamlined_screener.http import Client, SourceError
 from streamlined_screener.intraday import calculate, calculate_sip, session_context
-from streamlined_screener.model import CONFIG, FIELDS, TV_COLUMNS, attach_tv, cap_group, convert, finviz_values, selected_row
+from streamlined_screener.model import CONFIG, FIELDS, TV_COLUMNS, attach_tv, cap_group, convert, finviz_values, parse_selection_limit, selected_row
 from streamlined_screener.output import save
 from streamlined_screener.run import run
 
@@ -45,6 +47,15 @@ def chart(close_hour=16, after=True, zero_volume=False):
 
 
 class ModelTests(unittest.TestCase):
+    def test_uncapped_finviz_default_and_larger_discovery(self):
+        self.assertIsNone(CONFIG['selection_limit'])
+        self.assertEqual(CONFIG['universe_limit'], 3000)
+        for value in (None, 'all', 'ALL', 0, '0'):
+            self.assertEqual(parse_selection_limit(value), 0)
+        self.assertEqual(parse_selection_limit('1500'), 1500)
+        with self.assertRaises(ValueError):
+            parse_selection_limit(-1)
+
     def test_cap_boundaries(self):
         self.assertEqual([cap_group(n) for n in (0, 299999999, 300e6, 1999999999, 2e9, 10e9, 10e9 + 1, None)],
                          ['micro', 'micro', 'small', 'small', 'mid', 'mid', None, None])
@@ -177,6 +188,80 @@ class IntradayTests(unittest.TestCase):
 
 
 class SourceTests(unittest.TestCase):
+    def test_alpaca_symbol_conversion_preserves_original_output_key(self):
+        class C:
+            def get(self, source, url, headers):
+                from urllib.parse import urlparse, parse_qs
+                params = parse_qs(urlparse(url).query)
+                assert params['symbols'] == ['HEI.A,AAPL']
+                return json.dumps({'bars': {'HEI.A': [{'c': 239.62}], 'AAPL': [{'c': 250}]}}), 'now'
+        rows, _ = sources.alpaca_pages(C(), ['HEI-A', 'AAPL'], 'key', 'secret', datetime(2026, 11, 21, tzinfo=timezone.utc))
+        self.assertEqual(rows['HEI-A'][0]['c'], 239.62)
+        self.assertNotIn('HEI.A', rows)
+
+    def test_alpaca_rejects_one_symbol_and_collects_remaining(self):
+        with tempfile.TemporaryDirectory() as path:
+            config = copy.deepcopy(CONFIG); config['request_spacing_seconds']['Alpaca'] = 0
+            client = Client(Path(path), config)
+            response = unittest.mock.MagicMock()
+            response.__enter__.return_value.read.return_value = b'{"bars":{"AAPL":[{"c":250}]}}'
+            bad = urllib.error.HTTPError('https://data.alpaca.markets/v2/stocks/bars', 400, 'bad request', {},
+                                         io.BytesIO(b'{"message":"invalid symbol: BAD-XX"}'))
+            with patch('urllib.request.urlopen', side_effect=[bad, response]) as call:
+                rows, _ = sources.alpaca_pages(client, ['AAPL', 'BAD-XX'], 'key', 'secret', datetime(2026, 11, 21, tzinfo=timezone.utc))
+            self.assertEqual(list(rows), ['AAPL'])
+            self.assertEqual(call.call_count, 2)
+            self.assertEqual(client.report()['rejected_symbols'][0]['ticker'], 'BAD-XX')
+            self.assertEqual(client.report()['source_stops'], {})
+            self.assertTrue(list((Path(path) / 'raw').glob('alpaca_error_*.json.gz')))
+
+    def test_repeated_symbol_rejections_do_not_disable_provider(self):
+        with tempfile.TemporaryDirectory() as path:
+            config = copy.deepcopy(CONFIG); config['request_spacing_seconds']['Alpaca'] = 0
+            client = Client(Path(path), config)
+            bad = [urllib.error.HTTPError('https://example.com', 400, 'bad request', {},
+                   io.BytesIO(json.dumps({'message': 'invalid symbol: ' + s}).encode())) for s in ['BAD-AA', 'BAD-BB', 'BAD-CC']]
+            response = unittest.mock.MagicMock()
+            response.__enter__.return_value.read.return_value = b'{"bars":{"GOOD":[{"c":5}]}}'
+            with patch('urllib.request.urlopen', side_effect=bad + [response]):
+                rows, _ = sources.alpaca_pages(client, ['BAD-AA', 'BAD-BB', 'BAD-CC', 'GOOD'], 'key', 'secret', datetime(2026, 11, 21, tzinfo=timezone.utc))
+            self.assertEqual(list(rows), ['GOOD'])
+            self.assertEqual(len(client.report()['rejected_symbols']), 3)
+            self.assertNotIn('Alpaca', client.report()['source_stops'])
+
+    def test_http_error_message_saved_without_credentials(self):
+        with tempfile.TemporaryDirectory() as path:
+            client = Client(Path(path), copy.deepcopy(CONFIG))
+            bad = urllib.error.HTTPError('https://example.com', 400, 'bad request', {},
+                 io.BytesIO(b'{"message":"bad start example-key example-secret"}'))
+            with patch('urllib.request.urlopen', side_effect=bad):
+                with self.assertRaises(SourceError) as caught:
+                    client.get('Alpaca', 'https://example.com', headers={'APCA-API-KEY-ID': 'example-key', 'APCA-API-SECRET-KEY': 'example-secret'})
+            self.assertEqual(caught.exception.status_code, 400)
+            saved = list((Path(path) / 'raw').glob('alpaca_error_*.json.gz'))[0]
+            content = gzip.decompress(saved.read_bytes()).decode()
+            self.assertIn('bad start', content)
+            self.assertNotIn('example-key', content)
+            self.assertNotIn('example-secret', content)
+
+    def test_invalid_symbol_retry_restarts_pagination_without_duplicate_bars(self):
+        class C:
+            def __init__(self): self.calls = 0; self.rejected = []
+            def record_rejected(self, *args): self.rejected.append(args)
+            def get(self, source, url, headers):
+                self.calls += 1
+                if self.calls == 1:
+                    return '{"bars":{"GOOD":[{"c":5}]},"next_page_token":"page2"}', 'now'
+                if self.calls == 2:
+                    raise SourceError('bad symbol', status_code=400, provider_message='invalid symbol: BAD-XX')
+                self.assert_restart(url)
+                return '{"bars":{"GOOD":[{"c":5}]}}', 'now'
+            def assert_restart(self, url):
+                assert 'page_token' not in url and 'BAD-XX' not in url
+        client = C()
+        rows, _ = sources.alpaca_pages(client, ['GOOD', 'BAD-XX'], 'key', 'secret', datetime(2026, 11, 21, tzinfo=timezone.utc))
+        self.assertEqual(len(rows['GOOD']), 1)
+        self.assertEqual(len(client.rejected), 1)
     def test_broad_query_has_no_price_volume_performance_gate(self):
         class C:
             def get(self, source, url, payload):
@@ -306,7 +391,7 @@ class IntegrationTests(unittest.TestCase):
 
     def execute(self, directory, fail=False, count=1, page_size=500, tv_fail=False):
         config = copy.deepcopy(CONFIG)
-        config.update(universe_limit=count, selection_limit=min(count, 500), page_size=page_size)
+        config.update(universe_limit=count, selection_limit=0, page_size=page_size)
         def tv(client, config, offset, size):
             if tv_fail:
                 raise SourceError('TradingView blocked')
@@ -363,6 +448,15 @@ class IntegrationTests(unittest.TestCase):
             s, batches = self.execute(path, count=41, page_size=17)
             self.assertEqual(s['tradingview_rows_scanned'], 41)
             self.assertEqual(list(map(len, batches)), [20, 20, 1])
+
+    def test_uncapped_finviz_pagination_passes_500(self):
+        with tempfile.TemporaryDirectory() as path:
+            status, batches = self.execute(path, count=505)
+            self.assertEqual(status['counts']['finviz'], 505)
+            self.assertEqual(len(batches), 26)
+            self.assertEqual(status['selection_mode'], 'ALL_FINVIZ_MATCHES')
+            self.assertFalse(status['selection_capped'])
+            self.assertFalse(status['finviz_collection_incomplete'])
 
     def test_finviz_second_page_failure_preserves_first_page(self):
         with tempfile.TemporaryDirectory() as path:

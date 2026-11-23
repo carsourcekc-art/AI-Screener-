@@ -1,6 +1,7 @@
 """Paced requests, bounded retries, source circuits and a shared deadline."""
 import gzip
 import json
+import re
 import threading
 import time
 import urllib.error
@@ -13,7 +14,10 @@ def utcnow():
 
 
 class SourceError(RuntimeError):
-    pass
+    def __init__(self, message, *, status_code=None, provider_message=None):
+        super().__init__(message)
+        self.status_code = status_code
+        self.provider_message = provider_message
 
 
 class Client:
@@ -23,6 +27,7 @@ class Client:
         self.lock = threading.Lock()
         self.next_at, self.counts, self.failures, self.disabled = {}, {}, {}, {}
         self.errors = []
+        self.rejected_symbols = []
         self.request_limit = 1500
         self.budget_exhausted = False
 
@@ -32,6 +37,11 @@ class Client:
             self.errors.append({'source': source, 'at': utcnow(), 'reason': reason})
             if immediate or self.failures[source] >= self.config['source_failure_limit']:
                 self.disabled[source] = reason
+
+    def record_rejected(self, ticker, provider_symbol, reason):
+        with self.lock:
+            self.rejected_symbols.append({'ticker': ticker, 'provider_symbol': provider_symbol,
+                                          'reason': reason, 'at': utcnow()})
 
     def get(self, source, url, payload=None, headers=None):
         # Lock covers reservation, not waiting or network I/O.
@@ -76,12 +86,35 @@ class Client:
                 json.dump({'url': url, 'observed_at': stamp, 'body': body.decode('utf-8')}, handle)
             return body.decode('utf-8'), stamp
         except urllib.error.HTTPError as exc:
-            reason = 'HTTP ' + str(exc.code)
-            self.fail(source, reason, immediate=exc.code in (401, 403, 429))
+            try:
+                body = exc.read(4096).decode('utf-8', errors='replace')
+            except (AttributeError, OSError):
+                body = ''
+            for value in (headers or {}).values():
+                if value:
+                    body = body.replace(str(value), '[REDACTED]')
+            try:
+                parsed = json.loads(body)
+                detail = str(parsed.get('message') or parsed.get('error') or body) if isinstance(parsed, dict) else body
+            except ValueError:
+                detail = body
+            detail = detail[:500]
+            reason = 'HTTP ' + str(exc.code) + (': ' + detail if detail else '')
+            folder = self.out / 'raw'
+            folder.mkdir(parents=True, exist_ok=True)
+            with gzip.open(folder / f'{source.lower()}_error_{serial:04d}.json.gz', 'wt', encoding='utf-8') as handle:
+                json.dump({'url': url, 'observed_at': utcnow(), 'status_code': exc.code, 'provider_message': detail}, handle)
+            symbol_error = source == 'Alpaca' and exc.code == 400 and re.search(r'invalid\s+symbol\s*:', detail, re.I)
+            if symbol_error:
+                # A single rejected symbol is not a provider-wide failure.
+                with self.lock:
+                    self.errors.append({'source': source, 'at': utcnow(), 'reason': reason, 'kind': 'SYMBOL_REJECTION'})
+            else:
+                self.fail(source, reason, immediate=exc.code in (401, 403, 429))
             # Honor rate limits by stopping this source for the run, never retrying a block.
             if exc.code in (500, 502, 503, 504) and self.failures.get(source) == 1:
                 return self.get(source, url, payload, headers)
-            raise SourceError(source + ': ' + reason) from None
+            raise SourceError(source + ': ' + reason, status_code=exc.code, provider_message=detail) from None
         except (urllib.error.URLError, TimeoutError, OSError, UnicodeError) as exc:
             self.fail(source, type(exc).__name__)
             raise SourceError(source + ': ' + type(exc).__name__) from None
@@ -89,4 +122,5 @@ class Client:
     def report(self):
         with self.lock:
             return {'requests': dict(self.counts), 'source_stops': dict(self.disabled),
-                    'errors': list(self.errors), 'budget_exhausted': self.budget_exhausted}
+                    'errors': list(self.errors), 'rejected_symbols': list(self.rejected_symbols),
+                    'budget_exhausted': self.budget_exhausted}

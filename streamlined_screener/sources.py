@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
-from .http import SourceError
+from .http import SourceError, utcnow
 from .model import TV_COLUMNS, number
 
 
@@ -101,21 +101,46 @@ def news_columns(stories, cutoff):
     return result
 
 
+def alpaca_symbol(ticker):
+    # Finviz uses HEI-A; Alpaca requires HEI.A. Do not guess other suffix types.
+    return re.sub(r'^([A-Z0-9]+)-([A-Z])$', r'\1.\2', ticker.strip().upper())
+
+
 def alpaca_pages(client, tickers, key, secret, cutoff, timeframe='1Day', start=None):
     end = min(cutoff, datetime.now(timezone.utc) - timedelta(minutes=16))
-    params = {'symbols': ','.join(tickers), 'feed': 'sip', 'timeframe': timeframe,
+    aliases = {}
+    for ticker in tickers:
+        aliases.setdefault(alpaca_symbol(ticker), []).append(ticker)
+    pending = list(aliases)
+    params = {'feed': 'sip', 'timeframe': timeframe,
               'start': (start or end - timedelta(days=8)).isoformat(), 'end': end.isoformat(),
               'adjustment': 'raw', 'sort': 'asc', 'limit': 10000}
     headers = {'APCA-API-KEY-ID': key, 'APCA-API-SECRET-KEY': secret}
     rows, observed = {}, None
-    tokens = set()
-    for _ in range(10):
-        text, observed = client.get('Alpaca', 'https://data.alpaca.markets/v2/stocks/bars?' + urllib.parse.urlencode(params), headers=headers)
+    tokens, pages = set(), 0
+    while pending:
+        params['symbols'] = ','.join(pending)
+        try:
+            text, observed = client.get('Alpaca', 'https://data.alpaca.markets/v2/stocks/bars?' + urllib.parse.urlencode(params), headers=headers)
+        except SourceError as exc:
+            match = re.search(r'invalid\s+symbol\s*:\s*[\"\']?([A-Z0-9./_-]+)', exc.provider_message or '', re.I)
+            bad = match.group(1).upper() if match and exc.status_code == 400 else None
+            if bad not in pending:
+                raise
+            for ticker in aliases[bad]:
+                client.record_rejected(ticker, bad, exc.provider_message)
+            pending.remove(bad)
+            # Restart pagination on the reduced batch, without double counting any saved rows.
+            rows, tokens, pages = {}, set(), 0
+            params.pop('page_token', None)
+            continue
+        pages += 1
         data = json.loads(text)
         if not isinstance(data.get('bars'), dict):
             raise SourceError('Alpaca bars schema unavailable')
-        for ticker, bars in data['bars'].items():
-            rows.setdefault(ticker, []).extend(bars)
+        for symbol, bars in data['bars'].items():
+            for ticker in aliases.get(symbol, []):
+                rows.setdefault(ticker, []).extend(bars)
         token = data.get('next_page_token')
         if not token:
             return rows, observed
@@ -123,7 +148,9 @@ def alpaca_pages(client, tickers, key, secret, cutoff, timeframe='1Day', start=N
             raise SourceError('Alpaca repeated page token; raw pages retained')
         tokens.add(token)
         params['page_token'] = token
-    raise SourceError('Alpaca pagination incomplete; raw pages retained')
+        if pages >= 10:
+            raise SourceError('Alpaca pagination incomplete; raw pages retained')
+    return {}, observed or utcnow()
 
 
 def trade_count(bars, target_day):

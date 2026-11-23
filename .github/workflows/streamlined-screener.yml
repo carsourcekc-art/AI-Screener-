@@ -5,14 +5,14 @@ on:
       universe_limit:
         description: TradingView universe size limit
         type: choice
-        options: ['100', '500', '2000']
-        default: '2000'
+        options: ['100', '500', '2000', '2500', '3000']
+        default: '3000'
         required: true
       selection_limit:
-        description: Maximum Finviz tickers
+        description: Finviz stocks, all matching stocks by default
         type: choice
-        options: ['20', '100', '500']
-        default: '500'
+        options: ['all', '20', '100', '500', '1000']
+        default: 'all'
         required: true
   push:
     branches: [main]
@@ -47,9 +47,10 @@ jobs:
         run: |
           python - <<'PY'
           import json, os, pathlib, subprocess
+          from streamlined_screener.model import parse_selection_limit
           if os.environ['EVENT'] == 'workflow_dispatch':
               universe = int(os.environ['UNIVERSE'])
-              selected = int(os.environ['SELECTED'])
+              selected = parse_selection_limit(os.environ['SELECTED'])
           else:
               changed = subprocess.check_output(['git','diff','--name-only','--diff-filter=A','HEAD^','HEAD'], text=True).splitlines()
               requests = [p for p in changed if p.startswith('streamlined_screener/requests/') and p.endswith('.json')]
@@ -57,8 +58,8 @@ jobs:
                   raise SystemExit('Exactly one new request file is required; ended runs never auto resume')
               data = json.loads(pathlib.Path(requests[0]).read_text())
               universe = int(data['universe_limit'])
-              selected = int(data['selection_limit'])
-          if universe not in (100, 500, 2000) or selected not in (20, 100, 500):
+              selected = parse_selection_limit(data.get('selection_limit', 'all'))
+          if universe not in (100, 500, 2000, 2500, 3000):
               raise SystemExit('Unsupported run size')
           with open(os.environ['GITHUB_ENV'], 'a') as f:
               f.write(f'UNIVERSE_LIMIT={universe}\nSELECTION_LIMIT={selected}\n')
