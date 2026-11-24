@@ -107,9 +107,14 @@ def run(out, config, client=None):
         status['finviz_collection_incomplete'] = status.get('finviz_provider_total', 0) > len(selected) and not status['selection_capped']
         status['preferred_finviz_count'] = config.get('preferred_finviz_count', [500, 1000])
         checkpoint('SELECTED')
-        report_rows, report_errors = market_report.collect(client)
+        try:
+            report_rows, report_errors = market_report.collect(client)
+        except Exception as exc:
+            report_rows = []
+            report_errors = [{'source': 'Market Report', 'error': str(exc)[:180]}]
         status['market_report_rows'] = report_rows
         status['market_report_errors'] = report_errors
+        status['market_report_status'] = 'WITH_GAPS' if report_errors else 'OK'
         checkpoint('MARKET_REPORT')
 
         by_ticker = {r['name']: r for r in broad}
@@ -310,3 +315,4 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+
