@@ -122,5 +122,5 @@ jobs:
               for path in pathlib.Path('streamlined_screener/output').glob('*/status.json'):
                   s = json.loads(path.read_text())
                   f.write(f"Status: {s['status']}\n\nCounts: {s['counts']}\n\nRequests: {s.get('requests', {})}\n\n")
-                  f.write('Download the results artifact for the four tab workbook, four CSVs, partial checkpoint and source notes. Missing values are NA.\n')
+                  f.write('Download the results artifact for the five tab workbook, five CSVs, partial checkpoint and source notes. Missing values are NA.\n')
           PY
