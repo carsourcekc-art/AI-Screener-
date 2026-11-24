@@ -35,9 +35,11 @@ def collect(client):
         parser = _Tables(); parser.feed(body)
         headers = None
         for row in parser.rows:
-            labels = [v.lower() for _, v in row]
-            if "name" in labels and ("perf week" in labels or "performance (week)" in labels):
-                headers = {v.lower(): i for i, (_, v) in enumerate(row)}
+            aliases = {"performance (week)": "perf week", "performance (month)": "perf month",
+                       "change": "change %"}
+            labels = [aliases.get(v.lower(), v.lower()) for _, v in row]
+            if all(key in labels for key in ("name", "perf week", "perf month", "change %")):
+                headers = {v: i for i, v in enumerate(labels)}
                 continue
             if not headers: continue
             values = [v for _, v in row]
@@ -65,6 +67,8 @@ def collect(client):
         try:
             body, observed = client.get(category, url)
             root = ET.fromstring(body)
+            if root.tag != "rss" or root.find("channel") is None:
+                raise ValueError("RSS feed format not recognized")
             items = root.findall("./channel/item")
             count = 0
             for item in items[:10]:
@@ -86,3 +90,4 @@ def collect(client):
                 "Value":None,"Source":"BBC News RSS","URL":url,
                 "Observed At":now,"Status":"SOURCE_UNAVAILABLE"})
     return rows, errors
+
