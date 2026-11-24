@@ -2,7 +2,11 @@
 
 A separate manual screener. Existing production collectors and saved runs remain unchanged.
 
-## Four views
+## Workbook tabs
+
+The workbook has five sheets: Micro, Small, Mid, Finviz and Market Report. Matching CSV files are saved for each data sheet. The Market Report records Finviz sector performance for daily, weekly and monthly periods, plus up to ten current US and global headlines from BBC RSS feeds. Each row includes its source, link, observation time and collection status. Failed feeds are shown as unavailable and do not stop stock collection. These sources are fetched once early in the run to protect them from the stock news request budget. A live run is still required to confirm current provider access.
+
+## Four stock views
 
 | View | Universe and source |
 | --- | --- |
@@ -11,7 +15,7 @@ A separate manual screener. Existing production collectors and saved runs remain
 | Mid | TradingView stocks from $2 billion through $10 billion |
 | Finviz | All stocks returned by the supplied Finviz screener filters, with direct Finviz values and 26 useful TradingView additions |
 
-One workbook has exactly these four sheets. Four matching CSVs are also saved. There is no duplicate combined universe sheet. The broad views retain 98 configured data fields plus source identity, capture time and an inclusion marker. Fields may be missing for individual stocks.
+The four stock tabs have matching CSVs. There is no duplicate combined universe sheet. The broad views retain 98 configured data fields plus source identity, capture time and an inclusion marker. Fields may be missing for individual stocks.
 
 ## Broad discovery
 
