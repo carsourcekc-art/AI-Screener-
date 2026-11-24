@@ -107,6 +107,10 @@ def run(out, config, client=None):
         status['finviz_collection_incomplete'] = status.get('finviz_provider_total', 0) > len(selected) and not status['selection_capped']
         status['preferred_finviz_count'] = config.get('preferred_finviz_count', [500, 1000])
         checkpoint('SELECTED')
+        report_rows, report_errors = market_report.collect(client)
+        status['market_report_rows'] = report_rows
+        status['market_report_errors'] = report_errors
+        checkpoint('MARKET_REPORT')
 
         by_ticker = {r['name']: r for r in broad}
         missing = []
@@ -255,13 +259,6 @@ def run(out, config, client=None):
     except Exception as exc:
         error('Run', exc)
     finally:
-        try:
-            report_rows, report_errors = market_report.collect(client)
-            status['market_report_rows'] = report_rows
-            status['market_report_errors'] = report_errors
-        except Exception as exc:
-            status['market_report_rows'] = []
-            status['market_report_errors'] = [{'source': 'Market Report', 'error': str(exc)[:180]}]
         for row in selected:
             for name in ('TradingView Coverage', 'Yahoo Status', 'Alpaca Status', 'News Status'):
                 if row.get(name) == 'PENDING':
