@@ -424,11 +424,11 @@ class IntegrationTests(unittest.TestCase):
             self.assertEqual(s['finviz_rows_returned'], 1)
             from openpyxl import load_workbook
             book = load_workbook(Path(path) / 'screener.xlsx', read_only=True)
-            self.assertEqual(book.sheetnames, ['Micro', 'Small', 'Mid', 'Finviz'])
+            self.assertEqual(book.sheetnames, ['Micro', 'Small', 'Mid', 'Finviz', 'Market Report'])
             rows = list(book['Finviz'].values)
             self.assertEqual(rows[1][rows[0].index('Price')], 11)
             book.close()
-            self.assertEqual(len(list(Path(path).glob('*.csv'))), 4)
+            self.assertEqual(len(list(Path(path).glob('*.csv'))), 5)
             self.assertTrue((Path(path) / 'state.json.gz').exists())
 
     def test_finviz_block_preserves_tv_and_yahoo(self):
@@ -484,3 +484,4 @@ class IntegrationTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
