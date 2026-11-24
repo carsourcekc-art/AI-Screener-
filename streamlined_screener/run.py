@@ -17,6 +17,7 @@ from .http import Client, SourceError, utcnow
 from .intraday import calculate, calculate_sip, session_context
 from .model import CONFIG, ROOT, attach_tv, broad_eligible, cap_group, parse_selection_limit, selected_row, tv_row
 from .output import save
+from . import market_report
 
 
 def run(out, config, client=None):
@@ -254,6 +255,13 @@ def run(out, config, client=None):
     except Exception as exc:
         error('Run', exc)
     finally:
+        try:
+            report_rows, report_errors = market_report.collect(client)
+            status['market_report_rows'] = report_rows
+            status['market_report_errors'] = report_errors
+        except Exception as exc:
+            status['market_report_rows'] = []
+            status['market_report_errors'] = [{'source': 'Market Report', 'error': str(exc)[:180]}]
         for row in selected:
             for name in ('TradingView Coverage', 'Yahoo Status', 'Alpaca Status', 'News Status'):
                 if row.get(name) == 'PENDING':
