@@ -13,6 +13,7 @@ META = ['Market Cap Group', 'TradingView Symbol', 'TradingView Observed At', 'Fi
         'Performance (4 Hours) Endpoint Timestamp', 'After-Hours Status', 'After-Hours Price At',
         'News Observed At', 'News Status', 'Yahoo Source', 'Selection Source', 'TradingView Coverage',
         'Intraday Source', 'Intraday Cutoff At', 'After-Hours Volume Status', 'Trades Definition']
+MARKET_REPORT_COLUMNS = ['Category', 'Period', 'Item', 'Value', 'Source', 'URL', 'Observed At', 'Status']
 NEWS = ['News Time', 'News Title', 'News URL'] + [f'News Week {week} Item {i} {part}'
         for week in range(1, 5) for i in (1, 2) for part in ('Title', 'URL', 'Date')]
 BROAD_COLUMNS = ['No.'] + [f['name'] for f in FIELDS] + ['TradingView Symbol', 'Market Cap Group', 'TradingView Observed At', 'Universe Inclusion']
@@ -79,6 +80,9 @@ def comparison(broad, selected):
 def save(out, broad, selected, status, final=False):
     out.mkdir(parents=True, exist_ok=True)
     tables = views(broad, selected)
+    report_rows = status.get('market_report_rows', [])
+    if report_rows:
+        tables.append(('market_report', MARKET_REPORT_COLUMNS, report_rows))
     status['counts'] = {name: len(rows) for name, _, rows in tables}
     status['columns'] = {'broad': len(BROAD_COLUMNS), 'finviz': len(SELECTED_COLUMNS)}
     status['finviz_rows_returned'] = sum(row.get('Finviz Status') == 'OK' for row in selected)
