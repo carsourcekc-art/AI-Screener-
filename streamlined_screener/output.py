@@ -1,4 +1,4 @@
-"""Four data views, atomic CSV checkpoints and a four sheet Excel workbook."""
+"""Four data views, atomic CSV checkpoints and a five sheet Excel workbook."""
 import csv
 import gzip
 import json
@@ -81,8 +81,7 @@ def save(out, broad, selected, status, final=False):
     out.mkdir(parents=True, exist_ok=True)
     tables = views(broad, selected)
     report_rows = status.get('market_report_rows', [])
-    if report_rows:
-        tables.append(('market_report', MARKET_REPORT_COLUMNS, report_rows))
+    tables.append(('market_report', MARKET_REPORT_COLUMNS, report_rows))
     status['counts'] = {name: len(rows) for name, _, rows in tables}
     status['columns'] = {'broad': len(BROAD_COLUMNS), 'finviz': len(SELECTED_COLUMNS)}
     status['finviz_rows_returned'] = sum(row.get('Finviz Status') == 'OK' for row in selected)
@@ -105,7 +104,7 @@ def save(out, broad, selected, status, final=False):
         from openpyxl.cell import WriteOnlyCell
         book = Workbook(write_only=True)
         for name, columns, rows in tables:
-            sheet = book.create_sheet(name.title())
+            sheet = book.create_sheet(name.replace('_', ' ').title())
             sheet.freeze_panes = 'C2'
             sheet.append(columns)
             for index, row in enumerate(rows, 1):
@@ -121,3 +120,4 @@ def save(out, broad, selected, status, final=False):
         temp = out / 'screener.tmp.xlsx'
         book.save(temp)
         temp.replace(out / 'screener.xlsx')
+
