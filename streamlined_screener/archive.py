@@ -20,7 +20,7 @@ def archive_run(output, checkout, run_id):
     root = checkout / 'screener_results'
     root.mkdir(parents=True, exist_ok=True)
     names = {'finviz.csv': 'gitwiz.csv', 'micro.csv': 'micro.csv', 'small.csv': 'small.csv',
-             'mid.csv': 'mid.csv', 'screener.xlsx': 'screener.xlsx', 'status.json': 'settings.json'}
+             'mid.csv': 'mid.csv', 'market_report.csv': 'market_report.csv', 'screener.xlsx': 'screener.xlsx', 'status.json': 'settings.json'}
     for entry in root.glob('*settings.json'):
         try:
             previous = json.loads(entry.read_text(encoding='utf-8'))
