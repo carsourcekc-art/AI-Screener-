@@ -63,7 +63,7 @@ def collect(client):
                 "Value":None,"Source":"Finviz Groups","URL":SECTOR_URL,"Observed At":now,"Status":"SOURCE_UNAVAILABLE"})
     for category, url in FEEDS:
         try:
-            body, observed = client.get("Yahoo", url)
+            body, observed = client.get(category, url)
             root = ET.fromstring(body)
             items = root.findall("./channel/item")
             count = 0
