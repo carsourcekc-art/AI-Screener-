@@ -77,6 +77,33 @@ def comparison(broad, selected):
     return {'causality': 'Not established. Check periods, methodology, units, source timestamps and provider definitions. Different values do not prove a different data supplier.', 'fields': result}
 
 
+def readable_settings(status):
+    config = status.get('settings', {})
+    labels = {
+        'cap_0.1to10': ('Market cap', '$100 million to $10 billion'),
+        'exch_nasd|nyse': ('Exchanges', 'Nasdaq and NYSE'),
+        'geo_usa': ('Country', 'United States'),
+        'sh_avgvol_o100': ('Average daily volume', 'Over 100,000 shares'),
+        'sh_float_7.5to140x': ('Float', '7.5 million to 140 million shares'),
+        'sh_price_o2': ('Share price', 'Over $2'),
+        'sh_relvol_0.7to': ('Relative volume', 'At least 0.7'),
+        'ta_perf_4wup': ('Monthly performance', 'Positive'),
+        'ta_perf2_-5to-1w': ('Weekly performance', 'Minus 5% to minus 1% (requested custom range)'),
+    }
+    rows = [('Run started', status.get('started_at', 'Unknown')),
+            ('Run status', status.get('status', 'Unknown')),
+            ('TradingView discovery limit', config.get('universe_limit', 'Unknown')),
+            ('Finviz result limit', config.get('selection_limit') or 'All matching stocks'),
+            ('Filter verification', 'Requested filters below; Finviz enforcement is not independently verified')]
+    for token in config.get('finviz_filters', '').split(','):
+        if token:
+            rows.append(labels.get(token, ('Additional Finviz filter', 'Saved provider setting')))
+    rows.append(('News headlines', 'Enabled' if config.get('news_enabled') else 'Disabled'))
+    for error in status.get('collection_errors', []):
+        rows.append(('Source issue', error.get('source', 'Unknown') + ': ' + error.get('reason', 'Unavailable')))
+    return rows
+
+
 def save(out, broad, selected, status, final=False):
     out.mkdir(parents=True, exist_ok=True)
     tables = views(broad, selected)
@@ -117,6 +144,14 @@ def save(out, broad, selected, status, final=False):
                     cells.append(cell)
                 sheet.append(cells)
             sheet.auto_filter.ref = f'A1:{__import__("openpyxl").utils.get_column_letter(len(columns))}{len(rows) + 1}'
+            if name == 'finviz':
+                sheet.append([])
+                sheet.append(['Run settings'])
+                for label, value in readable_settings(status):
+                    cells = [WriteOnlyCell(sheet, value=str(v)) for v in (label, value)]
+                    for cell in cells:
+                        cell.data_type = 's'
+                    sheet.append(cells)
         temp = out / 'screener.tmp.xlsx'
         book.save(temp)
         temp.replace(out / 'screener.xlsx')

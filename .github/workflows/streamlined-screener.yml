@@ -1,23 +1,7 @@
-name: Streamlined Screener
+run-name: Screener run ${{ github.run_number }}
+name: Run Screener
 on:
   workflow_dispatch:
-    inputs:
-      universe_limit:
-        description: TradingView universe size limit
-        type: choice
-        options: ['100', '500', '2000', '2500', '3000']
-        default: '3000'
-        required: true
-      selection_limit:
-        description: Finviz stocks, all matching stocks by default
-        type: choice
-        options: ['all', '20', '100', '500', '1000']
-        default: 'all'
-        required: true
-      finviz_filters:
-        description: Finviz filters (leave blank to use saved settings)
-        type: string
-        required: false
   push:
     branches: [main]
     paths: ['streamlined_screener/requests/*.json']
@@ -43,49 +27,15 @@ jobs:
         run: pip install -r streamlined_screener/requirements.txt
       - name: Check collection rules offline
         run: python -m unittest discover -s streamlined_screener/tests -v
-      - name: Read requested size
-        env:
-          EVENT: ${{ github.event_name }}
-          UNIVERSE: ${{ inputs.universe_limit }}
-          SELECTED: ${{ inputs.selection_limit }}
-          FINVIZ_FILTERS: ${{ inputs.finviz_filters }}
-        run: |
-          python - <<'PY'
-          import json, os, pathlib, subprocess
-          from streamlined_screener.model import parse_selection_limit
-          if os.environ['EVENT'] == 'workflow_dispatch':
-              universe = int(os.environ['UNIVERSE'])
-              selected = parse_selection_limit(os.environ['SELECTED'])
-              filters = os.environ['FINVIZ_FILTERS'].strip()
-          else:
-              changed = subprocess.check_output(['git','diff','--name-only','--diff-filter=A','HEAD^','HEAD'], text=True).splitlines()
-              requests = [p for p in changed if p.startswith('streamlined_screener/requests/') and p.endswith('.json')]
-              if len(requests) != 1:
-                  raise SystemExit('Exactly one new request file is required; ended runs never auto resume')
-              data = json.loads(pathlib.Path(requests[0]).read_text())
-              universe = int(data['universe_limit'])
-              selected = parse_selection_limit(data.get('selection_limit', 'all'))
-              filters = str(data.get('finviz_filters', '')).strip()
-          if universe not in (100, 500, 2000, 2500, 3000):
-              raise SystemExit('Unsupported run size')
-          if filters and (len(filters) > 1500 or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.,|-%' for c in filters)):
-              raise SystemExit('Invalid Finviz filter string')
-          pathlib.Path('streamlined_screener/run_filters.txt').write_text(filters)
-          with open(os.environ['GITHUB_ENV'], 'a') as f:
-              f.write(f'UNIVERSE_LIMIT={universe}\nSELECTION_LIMIT={selected}\n')
-          PY
       - name: Collect screener
         id: collect_outcome
         env:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: |
-          if [ -s streamlined_screener/run_filters.txt ]; then
-            python -m streamlined_screener.run --universe-limit "$UNIVERSE_LIMIT" --selection-limit "$SELECTION_LIMIT" --finviz-filters "$(cat streamlined_screener/run_filters.txt)"
-          else
-            python -m streamlined_screener.run --universe-limit "$UNIVERSE_LIMIT" --selection-limit "$SELECTION_LIMIT"
-          fi
+          python -m streamlined_screener.run
       - name: Save dated results in repository
+        id: archive_outcome
         if: always() && (steps.collect_outcome.outcome == 'success' || steps.collect_outcome.outcome == 'failure')
         env:
           RUN_ID: ${{ github.run_id }}
@@ -101,16 +51,27 @@ jobs:
           git worktree add /tmp/streamlined-archive origin/main
           python -m streamlined_screener.archive streamlined_screener/output /tmp/streamlined-archive "$RUN_ID"
           cd /tmp/streamlined-archive
-          git add screener_results
+          git add screener_results docs/internal/screener_results_index.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Save screener results for run $RUN_ID"
           git push origin HEAD:main
-      - name: Save complete or partial files
+      - name: Recover Excel if repository save fails
+        if: always() && steps.archive_outcome.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Excel-recovery-${{ github.run_id }}
+          path: streamlined_screener/output/**/screener.xlsx
+          if-no-files-found: warn
+          retention-days: 3
+      - name: Save recovery diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: streamlined-screener-${{ github.run_id }}
-          path: streamlined_screener/output/
+          path: |
+            streamlined_screener/output/**/state.json.gz
+            streamlined_screener/output/**/status.json
+            streamlined_screener/output/**/raw/
           if-no-files-found: warn
           retention-days: 3
       - name: Show results summary
@@ -122,5 +83,5 @@ jobs:
               for path in pathlib.Path('streamlined_screener/output').glob('*/status.json'):
                   s = json.loads(path.read_text())
                   f.write(f"Status: {s['status']}\n\nCounts: {s['counts']}\n\nRequests: {s.get('requests', {})}\n\n")
-                  f.write('Download the results artifact for the five tab workbook, five CSVs, partial checkpoint and source notes. Missing values are NA.\n')
+                  f.write('[Download Excel from saved results](https://github.com/carsourcekc-art/AI-Screener-/blob/main/screener_results/README.md)\n')
           PY

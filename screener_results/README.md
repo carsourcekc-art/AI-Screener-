@@ -1,5 +1,10 @@
-# Saved screener results
+# Past screener results
 
-Results appear here after the first run using dated saving. Open [the screener page](../SCREENER_START_HERE.md) for the Run button and settings.
+[Start a new run](../SCREENER_START_HERE.md)
 
-The first November 2, 2026 Finviz CSV is `110226gitwiz.csv`; the second is `1102262gitwiz.csv`. The corresponding `settings.json` file contains the actual settings, source statuses and completion status for that run. All four CSVs and the workbook are retained where generated. No automatic deletion is enabled.
+One Excel download per run. Tabs: Micro, Small, Mid, Finviz and Market Report.
+New workbooks include run settings below the Finviz data. Times are Central.
+
+| Run time | Results | Status |
+| :--- | :--- | :--- |
+| Nov 24, 2026 04:39 AM | [Download Excel](112426gitwiz.xlsx?raw=true) | Complete With Gaps |

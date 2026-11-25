@@ -1,9 +1,24 @@
-"""Prepare immutable dated run exports inside an existing repository checkout."""
+"""Publish one Excel workbook per run and a simple results page."""
 import json
 import shutil
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+
+def write_results_page(checkout, records):
+    root = Path(checkout) / 'screener_results'
+    root.mkdir(parents=True, exist_ok=True)
+    lines = ['# Past screener results', '', '[Start a new run](../SCREENER_START_HERE.md)', '',
+             'One Excel download per run. Tabs: Micro, Small, Mid, Finviz and Market Report.',
+             'New workbooks include run settings below the Finviz data. Times are Central.', '',
+             '| Run time | Results | Status |', '| :--- | :--- | :--- |']
+    for item in sorted(records, key=lambda x: x['started_at'], reverse=True):
+        when = datetime.fromisoformat(item['started_at']).astimezone(ZoneInfo('America/Chicago')).strftime('%b %d, %Y %I:%M %p')
+        lines.append(f"| {when} | [Download Excel]({item['filename']}?raw=true) | {item['status'].replace('_', ' ').title()} |")
+    if not records:
+        lines += ['', 'No saved runs yet.']
+    (root / 'README.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
 def archive_run(output, checkout, run_id):
@@ -19,34 +34,43 @@ def archive_run(output, checkout, run_id):
     day = started.astimezone(ZoneInfo('America/Chicago')).strftime('%m%d%y')
     root = checkout / 'screener_results'
     root.mkdir(parents=True, exist_ok=True)
-    names = {'finviz.csv': 'gitwiz.csv', 'micro.csv': 'micro.csv', 'small.csv': 'small.csv',
-             'mid.csv': 'mid.csv', 'market_report.csv': 'market_report.csv', 'screener.xlsx': 'screener.xlsx', 'status.json': 'settings.json'}
-    for entry in root.glob('*settings.json'):
-        try:
-            previous = json.loads(entry.read_text(encoding='utf-8'))
-        except (OSError, ValueError):
-            continue
-        if str(previous.get('archive_run_id')) == str(run_id):
-            return entry.name.removesuffix('settings.json')
+    index = checkout / 'docs' / 'internal' / 'screener_results_index.json'
+    records = json.loads(index.read_text()) if index.exists() else []
+    for item in records:
+        if str(item['run_id']) == str(run_id):
+            if not (root / item['filename']).is_file():
+                raise ValueError('Archived workbook is missing')
+            write_results_page(checkout, records)
+            return item['prefix']
+    workbook = source / 'screener.xlsx'
+    if not workbook.is_file():
+        # Recover a stopped run from its last atomic checkpoint without recollection.
+        import gzip
+        from .output import save
+        checkpoint = source / 'state.json.gz'
+        if not checkpoint.is_file():
+            raise ValueError('No workbook or recoverable checkpoint to archive')
+        with gzip.open(checkpoint, 'rt', encoding='utf-8') as handle:
+            state = json.load(handle)
+        status = dict(state['status'])
+        if status.get('status') == 'RUNNING':
+            status['status'] = 'PARTIAL'
+        save(source, state['broad'], state['selected'], status, final=True)
     for i in range(1, 10000):
         prefix = day + (str(i) if i > 1 else '')
-        if not any((root / (prefix + suffix)).exists() for suffix in names.values()):
+        if not list(root.glob(prefix + 'gitwiz.*')) and not (root / (prefix + 'screener.xlsx')).exists():
             break
     else:
         raise ValueError('Too many same day archives')
-    if not (source / 'finviz.csv').exists():
-        raise ValueError('No screener CSV to archive')
-    for filename, suffix in names.items():
-        path = source / filename
-        if not path.is_file():
-            continue
-        dest = root / (prefix + suffix)
-        if filename == 'status.json':
-            metadata = dict(status, archive_run_id=str(run_id), archive_prefix=prefix,
-                            archive_date_central=day, archive_files={k: prefix + v for k, v in names.items() if (source / k).is_file()})
-            dest.write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
-        else:
-            shutil.copyfile(path, dest)
+    filename = prefix + 'gitwiz.xlsx'
+    temporary = root / (filename + '.tmp')
+    shutil.copyfile(workbook, temporary)
+    temporary.replace(root / filename)
+    records.append({'run_id': str(run_id), 'prefix': prefix, 'filename': filename,
+                    'started_at': status['started_at'], 'status': status.get('status', 'PARTIAL')})
+    index.parent.mkdir(parents=True, exist_ok=True)
+    index.write_text(json.dumps(records, indent=2) + '\n', encoding='utf-8')
+    write_results_page(checkout, records)
     return prefix
 
 
