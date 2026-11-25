@@ -37,6 +37,9 @@ def run(out, config, client=None):
         status.update(client.report())
         status.update(phase=phase, updated_at=utcnow(), collection_errors=list(errors))
         save(out, broad, selected, status)
+        print(f"{status['updated_at']} | {phase.replace('_', ' ').title()} | "
+              f"TradingView stocks: {len(broad)} | Finviz stocks: {len(selected)} | "
+              f"Source issues: {len(errors)}", flush=True)
 
     def error(source, exc):
         errors.append({'source': source, 'reason': type(exc).__name__ + ': ' + str(exc)[:160]})

@@ -1,12 +1,19 @@
 # Run Screener
 
-## [START SCREENER](https://github.com/carsourcekc-art/AI-Screener-/actions/workflows/streamlined-screener.yml)
+## Current run and progress
+
+| Run | Status | Started (Central) |
+| :--- | :--- | :--- |
+| [Run 6: view progress](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/45592289770) | Finished | Nov 25, 4:09 AM |
+
+Tap a run above, then **collect** to see its current step, elapsed time and any errors.
+Refresh this page after starting a run. It updates when the runner starts and when it finishes.
+
+## [START SCREENER](https://github.com/owner/repo/actions/workflows/streamlined-screener.yml)
 
 Tap **Run workflow**, then the green **Run workflow** button. Use branch **main**.
-
-This starts the full streamlined screener with the saved filters. No settings to type or decode.
+Tap once. An additional tap starts another run which waits its turn.
 
 ## [PAST RESULTS](screener_results/README.md)
 
-Download one Excel file per run, with tabs for Micro, Small, Mid, Finviz and Market Report.
-Run settings appear below the Finviz data in new workbooks.
+One Excel workbook per run: Micro, Small, Mid, Finviz and Market Report.
