@@ -4,7 +4,7 @@
 
 | Run | Status | Started (Central) |
 | :--- | :--- | :--- |
-| [Run 7: view progress](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/45596109503) | Running | Nov 25, 4:33 AM |
+| [Run 7: view progress](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/45596109503) | Finished | Nov 25, 4:33 AM |
 | [Run 6: view progress](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/45592289770) | Finished | Nov 25, 4:09 AM |
 
 Tap a run above, then **collect** to see its current step, elapsed time and any errors.
