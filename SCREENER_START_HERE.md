@@ -9,7 +9,7 @@
 Tap a run above, then **collect** to see its current step, elapsed time and any errors.
 Refresh this page after starting a run. It updates when the runner starts and when it finishes.
 
-## [START SCREENER](https://github.com/owner/repo/actions/workflows/streamlined-screener.yml)
+## [START SCREENER](https://github.com/carsourcekc-art/AI-Screener-/actions/workflows/streamlined-screener.yml)
 
 Tap **Run workflow**, then the green **Run workflow** button. Use branch **main**.
 Tap once. An additional tap starts another run which waits its turn.
