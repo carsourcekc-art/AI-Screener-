@@ -424,7 +424,7 @@ class IntegrationTests(unittest.TestCase):
             self.assertEqual(s['finviz_rows_returned'], 1)
             from openpyxl import load_workbook
             book = load_workbook(Path(path) / 'screener.xlsx', read_only=True)
-            self.assertEqual(book.sheetnames, ['Micro', 'Small', 'Mid', 'Finviz', 'Market Report'])
+            self.assertEqual(book.sheetnames, ['Micro', 'Small', 'Mid', 'Finviz', 'Market Report', 'Coverage and Errors'])
             rows = list(book['Finviz'].values)
             self.assertEqual(rows[1][rows[0].index('Price')], 11)
             book.close()

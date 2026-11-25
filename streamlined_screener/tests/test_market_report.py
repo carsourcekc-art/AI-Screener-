@@ -63,7 +63,7 @@ class MarketReportTests(unittest.TestCase):
                 with (out / 'market_report.csv').open(encoding='utf-8-sig') as handle:
                     self.assertEqual(len(list(csv.DictReader(handle))), len(rows))
                 book = load_workbook(out / 'screener.xlsx', read_only=True)
-                self.assertEqual(book.sheetnames, ['Micro', 'Small', 'Mid', 'Finviz', 'Market Report'])
+                self.assertEqual(book.sheetnames, ['Micro', 'Small', 'Mid', 'Finviz', 'Market Report', 'Coverage and Errors'])
                 if rows:
                     self.assertEqual(book['Market Report']['C2'].data_type, 's')
                 book.close()

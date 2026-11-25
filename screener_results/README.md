@@ -2,12 +2,11 @@
 
 [Start a new run](../SCREENER_START_HERE.md)
 
-One Excel download per run. Tabs: Micro, Small, Mid, Finviz and Market Report.
-New workbooks include run settings below the Finviz data. Times are Central.
+Times are Central. Each download contains the screener workbook.
 
-| Run time | Results | Status |
-| :--- | :--- | :--- |
-| Nov 25, 2026 04:33 AM | [Download Excel](1125263gitwiz.xlsx?raw=true) | Complete With Gaps |
-| Nov 25, 2026 04:18 AM | [Download Excel](1125262gitwiz.xlsx?raw=true) | Complete With Gaps |
-| Nov 25, 2026 04:09 AM | [Download Excel](112526gitwiz.xlsx?raw=true) | Complete With Gaps |
-| Nov 24, 2026 04:39 AM | [Download Excel](112426gitwiz.xlsx?raw=true) | Complete With Gaps |
+| Run time | Finviz tickers | Results | Issues |
+| :--- | :--- | :--- | :--- |
+| Nov 25, 2026 04:33 AM | Not recorded | [Download Excel](1125263gitwiz.xlsx?raw=true) | Issue details were not saved for this run. |
+| Nov 25, 2026 04:18 AM | Not recorded | [Download Excel](1125262gitwiz.xlsx?raw=true) | Issue details were not saved for this run. |
+| Nov 25, 2026 04:09 AM | Not recorded | [Download Excel](112526gitwiz.xlsx?raw=true) | Issue details were not saved for this run. |
+| Nov 24, 2026 04:39 AM | 669 | [Download Excel](112426gitwiz.xlsx?raw=true) | Complete with gaps. Finviz sector table could not be read for the market report. |

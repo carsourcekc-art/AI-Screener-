@@ -24,14 +24,17 @@ class ArchiveTests(unittest.TestCase):
             self.assertEqual(len(list(saved.glob('*.csv'))), 0)
             self.assertEqual(len(list(saved.glob('*.json'))), 0)
             book = load_workbook(saved / '110226gitwiz.xlsx', read_only=False)
-            self.assertEqual(book.sheetnames, ['Micro', 'Small', 'Mid', 'Finviz', 'Market Report'])
+            self.assertEqual(book.sheetnames, ['Micro', 'Small', 'Mid', 'Finviz', 'Market Report', 'Coverage and Errors'])
             sheet = book['Finviz']
             values = list(sheet.values)
             self.assertIn(('Share price', 'Over $2'), [tuple(r[:2]) for r in values])
             self.assertEqual(sheet.auto_filter.ref, f'A1:{__import__("openpyxl").utils.get_column_letter(len(SELECTED_COLUMNS))}2')
-            book.close()
             self.assertIn('Download Excel', (saved / 'README.md').read_text())
+            coverage = list(book['Coverage and Errors'].values)
+            self.assertIn(('Finviz', 'Price', 1, 1, 0), coverage)
+            self.assertIn('Finviz tickers', (saved / 'README.md').read_text())
             self.assertIn('Partial', (saved / 'README.md').read_text())
+            book.close()
 
     def test_stopped_run_recovers_excel_from_checkpoint(self):
         with tempfile.TemporaryDirectory() as temp:

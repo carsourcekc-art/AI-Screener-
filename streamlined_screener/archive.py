@@ -10,15 +10,30 @@ def write_results_page(checkout, records):
     root = Path(checkout) / 'screener_results'
     root.mkdir(parents=True, exist_ok=True)
     lines = ['# Past screener results', '', '[Start a new run](../SCREENER_START_HERE.md)', '',
-             'One Excel download per run. Tabs: Micro, Small, Mid, Finviz and Market Report.',
-             'New workbooks include run settings below the Finviz data. Times are Central.', '',
-             '| Run time | Results | Status |', '| :--- | :--- | :--- |']
+             'Times are Central. Each download contains the screener workbook.', '',
+             '| Run time | Finviz tickers | Results | Issues |', '| :--- | :--- | :--- | :--- |']
     for item in sorted(records, key=lambda x: x['started_at'], reverse=True):
         when = datetime.fromisoformat(item['started_at']).astimezone(ZoneInfo('America/Chicago')).strftime('%b %d, %Y %I:%M %p')
-        lines.append(f"| {when} | [Download Excel]({item['filename']}?raw=true) | {item['status'].replace('_', ' ').title()} |")
+        count = item.get('finviz_count', 'Not recorded')
+        summary = item.get('issue_summary', 'Issue details were not saved for this run.')
+        summary = str(summary).replace('|', '/').replace('\n', ' ')
+        lines.append(f"| {when} | {count} | [Download Excel]({item['filename']}?raw=true) | {summary} |")
     if not records:
         lines += ['', 'No saved runs yet.']
     (root / 'README.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+def issue_summary(status):
+    state = str(status.get('status', 'UNKNOWN')).replace('_', ' ').title()
+    issues = status.get('collection_errors', []) + status.get('market_report_errors', [])
+    sources = list(dict.fromkeys(str(i.get('source', 'Unknown')) for i in issues))
+    if sources:
+        details = 'Issues reported by ' + ', '.join(sources[:4]) + (f' and {len(sources)-4} other sources' if len(sources) > 4 else '') + '.'
+    else:
+        details = 'No source errors recorded; some fields may be missing.'
+    if status.get('budget_exhausted'):
+        details += ' The run reached its time limit.'
+    return state + '. ' + details
 
 
 def archive_run(output, checkout, run_id):
@@ -67,7 +82,9 @@ def archive_run(output, checkout, run_id):
     shutil.copyfile(workbook, temporary)
     temporary.replace(root / filename)
     records.append({'run_id': str(run_id), 'prefix': prefix, 'filename': filename,
-                    'started_at': status['started_at'], 'status': status.get('status', 'PARTIAL')})
+                    'started_at': status['started_at'], 'status': status.get('status', 'PARTIAL'),
+                    'finviz_count': status.get('counts', {}).get('finviz', 'Not recorded'),
+                    'issue_summary': issue_summary(status)})
     index.parent.mkdir(parents=True, exist_ok=True)
     index.write_text(json.dumps(records, indent=2) + '\n', encoding='utf-8')
     write_results_page(checkout, records)

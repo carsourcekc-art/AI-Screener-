@@ -104,6 +104,10 @@ def readable_settings(status):
     return rows
 
 
+def value_present(value):
+    return value is not None and not (isinstance(value, str) and value.strip().upper() in ('', 'NA', 'N/A', 'NULL', 'NONE', '-'))
+
+
 def save(out, broad, selected, status, final=False):
     out.mkdir(parents=True, exist_ok=True)
     tables = views(broad, selected)
@@ -152,6 +156,27 @@ def save(out, broad, selected, status, final=False):
                     for cell in cells:
                         cell.data_type = 's'
                     sheet.append(cells)
+        sheet = book.create_sheet('Coverage and Errors')
+        sheet.append(['Field coverage: populated values out of stocks in each tab'])
+        sheet.append(['Screener', 'Field', 'Populated', 'Total', 'Missing'])
+        for name, columns, rows in tables:
+            if name == 'market_report':
+                continue
+            for key in columns:
+                if key == 'No.':
+                    count = len(rows)
+                else:
+                    count = sum(value_present(row.get(key)) for row in rows)
+                sheet.append([name.title(), key, count, len(rows), len(rows) - count])
+        sheet.append([])
+        sheet.append(['Source errors and other issues'])
+        issues = status.get('collection_errors', []) + status.get('market_report_errors', [])
+        if not issues:
+            sheet.append(['No source errors recorded. Missing values may still be present.'])
+        for issue in issues:
+            sheet.append([safe_cell(str(issue.get('source', 'Unknown'))), safe_cell(str(issue.get('reason', issue.get('error', 'Unavailable'))))])
+        if status.get('budget_exhausted'):
+            sheet.append(['Run limit', 'The collection time budget was exhausted.'])
         temp = out / 'screener.tmp.xlsx'
         book.save(temp)
         temp.replace(out / 'screener.xlsx')
