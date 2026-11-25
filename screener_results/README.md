@@ -6,6 +6,7 @@ Times are Central. Each download contains the screener workbook.
 
 | Run time | Finviz tickers | Results | Issues |
 | :--- | :--- | :--- | :--- |
+| Nov 25, 2026 05:51 AM | 722 | [Download Excel](1125264gitwiz.xlsx?raw=true) | Complete With Gaps. Issues reported by Finviz Groups. |
 | Nov 25, 2026 04:33 AM | Not recorded | [Download Excel](1125263gitwiz.xlsx?raw=true) | Issue details were not saved for this run. |
 | Nov 25, 2026 04:18 AM | Not recorded | [Download Excel](1125262gitwiz.xlsx?raw=true) | Issue details were not saved for this run. |
 | Nov 25, 2026 04:09 AM | Not recorded | [Download Excel](112526gitwiz.xlsx?raw=true) | Issue details were not saved for this run. |
