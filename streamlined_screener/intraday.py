@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 from .model import number
 
 NY = ZoneInfo('America/New_York')
+_UNSPECIFIED_CLOSE_DATE = object()
 
 
 def sessions(meta):
@@ -36,7 +37,24 @@ def session_context(chart, asof):
     return {'start': start, 'end': end, 'day': datetime.fromtimestamp(start, NY).date().isoformat()}
 
 
-def calculate(chart, asof, official_close=None):
+def close_reference(official_close, supplied_day, session_day, regular, end, cutoff):
+    """Only a verified session reference or exact final bar can anchor a percent.
+
+    Legacy callers omitting the new date argument continue to assert their own
+    reference. Collection explicitly passes a verified date or None.
+    """
+    price = number(official_close)
+    if cutoff >= end and price is not None and price > 0:
+        if supplied_day == session_day:
+            return price, 'FINVIZ_SAME_SESSION_QUOTE_AFTER_CLOSE'
+        if supplied_day is _UNSPECIFIED_CLOSE_DATE:
+            return price, 'CALLER_SUPPLIED_CLOSE_SESSION_UNVERIFIED'
+    if cutoff >= end and regular and regular[-1][0] + 300 == end:
+        return regular[-1][1], 'LAST_COMPLETED_REGULAR_FIVE_MINUTE_BAR'
+    return None, 'REGULAR_CLOSE_UNAVAILABLE'
+
+
+def calculate(chart, asof, official_close=None, *, official_close_session_date=_UNSPECIFIED_CLOSE_DATE):
     values = {'Performance (4 Hours)': None, 'After-Hours Close': None,
               'After-Hours Change': None, 'After-Hours Volume': None,
               'Yahoo Status': 'NO_SESSION_BARS', 'Performance (4 Hours) Status': 'NO_SESSION_BARS',
@@ -68,16 +86,21 @@ def calculate(chart, asof, official_close=None):
     values['Price Session Date'] = day.isoformat()
     values['Regular Session Close At'] = datetime.fromtimestamp(end, timezone.utc).isoformat()
     regular = [b for b in bars if start <= b[0] < end and b[0] + 300 <= end]
+    if not regular:
+        values['Yahoo Status'] = values['Performance (4 Hours) Status'] = 'NO_COMPLETED_REGULAR_BARS'
+        values['After-Hours Status'] = 'REGULAR_SESSION_BARS_UNAVAILABLE'
+        return values
     endpoint = regular[-1]
-    regular_close = number(official_close)
-    if regular_close is not None and regular_close <= 0:
-        regular_close = None
-    if regular_close is None:
+    regular_close, reference_source = close_reference(official_close, official_close_session_date,
+                                                     day.isoformat(), regular, end, cutoff)
+    # Yahoo's regular quote is used only when its own timestamp names this session.
+    if reference_source in ('LAST_COMPLETED_REGULAR_FIVE_MINUTE_BAR', 'REGULAR_CLOSE_UNAVAILABLE'):
         market_time = number(meta.get('regularMarketTime'))
-        if market_time is not None and datetime.fromtimestamp(market_time, NY).date() == day:
-            regular_close = number(meta.get('regularMarketPrice'))
-    if cutoff < end:
-        regular_close = None
+        market_price = number(meta.get('regularMarketPrice'))
+        if cutoff >= end and market_time is not None and datetime.fromtimestamp(market_time, NY).date() == day and market_price is not None and market_price > 0:
+            regular_close, reference_source = market_price, 'YAHOO_REGULAR_QUOTE_SAME_SESSION'
+    values['Regular Session Close Source'] = reference_source
+    values['Regular Session Close Reference'] = regular_close
     target = endpoint[0] + 300 - 4 * 3600
     baseline = [b for b in regular if b[0] + 300 <= target]
     values['Performance (4 Hours) Endpoint Timestamp'] = datetime.fromtimestamp(endpoint[0] + 300, timezone.utc).isoformat()
@@ -86,7 +109,7 @@ def calculate(chart, asof, official_close=None):
         endpoint_price = regular_close if endpoint[0] + 300 == end and regular_close is not None else endpoint[1]
         values['Performance (4 Hours)'] = (endpoint_price / base[1] - 1) * 100
         values['Performance (4 Hours) Baseline Timestamp'] = datetime.fromtimestamp(base[0] + 300, timezone.utc).isoformat()
-        values['Performance (4 Hours) Status'] = 'OK'
+        values['Performance (4 Hours) Status'] = 'ROLLING_SESSION_4H_NOT_FINVIZ_VALIDATED'
     else:
         values['Performance (4 Hours) Status'] = 'FOUR_HOUR_BASELINE_UNAVAILABLE'
     # No preceding session's after-hours data is mixed with a current session.
@@ -110,7 +133,7 @@ def calculate(chart, asof, official_close=None):
     return values
 
 
-def calculate_sip(bars, context, asof, official_close=None):
+def calculate_sip(bars, context, asof, official_close=None, *, official_close_session_date=_UNSPECIFIED_CLOSE_DATE):
     """Provider-defined five minute windows; Finviz equivalence is not assumed."""
     start, end = context['start'], context['end']
     day = datetime.fromisoformat(context['day']).date()
@@ -132,9 +155,10 @@ def calculate_sip(bars, context, asof, official_close=None):
               'After-Hours Status': 'NO_COMPLETED_EXTENDED_BARS',
               'After-Hours Volume Status': 'NO_COMPLETED_EXTENDED_BARS'}
     regular = [b for b in ordered if start <= b[0] and b[0] + 300 <= end]
-    official = number(official_close) if cutoff >= end else None
-    if official is not None and official <= 0:
-        official = None
+    official, reference_source = close_reference(official_close, official_close_session_date,
+                                                day.isoformat(), regular, end, cutoff)
+    values['Regular Session Close Source'] = reference_source
+    values['Regular Session Close Reference'] = official
     if regular:
         endpoint = regular[-1]
         target = endpoint[0] + 300 - 4 * 3600

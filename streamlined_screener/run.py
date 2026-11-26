@@ -17,7 +17,23 @@ from .http import Client, SourceError, utcnow
 from .intraday import calculate, calculate_sip, session_context
 from .model import CONFIG, ROOT, attach_tv, broad_eligible, cap_group, parse_selection_limit, selected_row, tv_row
 from .output import save
+from .diagnostics import completion_status, source_issues
 from . import market_report
+
+
+def finviz_close_session_date(row, context):
+    """A quote is a close reference only when observed after that same session."""
+    if not context:
+        return None
+    try:
+        observed = datetime.fromisoformat(row['Finviz Observed At'].replace('Z', '+00:00'))
+        if observed.tzinfo is None:
+            return None
+        if observed.astimezone(ZoneInfo('America/New_York')).date().isoformat() == context['day'] and observed.timestamp() >= context['end']:
+            return context['day']
+    except (KeyError, TypeError, ValueError, AttributeError):
+        pass
+    return None
 
 
 def run(out, config, client=None):
@@ -26,6 +42,7 @@ def run(out, config, client=None):
     data_cutoff = cutoff - timedelta(minutes=16)
     broad, selected, errors = [], [], []
     status = {'schema_version': 3, 'started_at': cutoff.isoformat(), 'status': 'RUNNING',
+              'data_cutoff_at': data_cutoff.isoformat(),
               'phase': 'STARTING', 'settings': config, 'collection_errors': errors,
               'selection_definition': config['selection_note'],
               'validation_warnings': ['SIP trade count and rolling four hour performance are not verified Finviz equivalents.',
@@ -39,7 +56,7 @@ def run(out, config, client=None):
         save(out, broad, selected, status)
         print(f"{status['updated_at']} | {phase.replace('_', ' ').title()} | "
               f"TradingView stocks: {len(broad)} | Finviz stocks: {len(selected)} | "
-              f"Source issues: {len(errors)}", flush=True)
+              f"Source issues: {len(source_issues(status))}", flush=True)
 
     def error(source, exc):
         errors.append({'source': source, 'reason': type(exc).__name__ + ': ' + str(exc)[:160]})
@@ -183,7 +200,8 @@ def run(out, config, client=None):
                     for row in batch:
                         values = bars.get(row['Ticker'])
                         if values:
-                            row.update(calculate_sip(values, context, end, row.get('Price')))
+                            row.update(calculate_sip(values, context, end, row.get('Price'),
+                                official_close_session_date=finviz_close_session_date(row, context)))
                             row.update({'Alpaca Observed At': observed, 'Alpaca Status': 'SIP_INTRADAY_RETURNED',
                                         'Yahoo Status': 'NOT_NEEDED_SIP_INTRADAY'})
                         else:
@@ -205,7 +223,9 @@ def run(out, config, client=None):
             if row.get('Intraday Source') != 'Alpaca historical SIP five minute bars':
                 try:
                     chart, observed = sources.yahoo_chart(client, row['Ticker'])
-                    result.update(calculate(chart, cutoff, row.get('Price')))
+                    row_context = session_context(chart, cutoff)
+                    result.update(calculate(chart, cutoff, row.get('Price'),
+                        official_close_session_date=finviz_close_session_date(row, row_context)))
                     result['Yahoo Observed At'] = observed
                 except Exception as exc:
                     if not isinstance(exc, SourceError):
@@ -274,8 +294,7 @@ def run(out, config, client=None):
         status.update(client.report())
         status['collection_errors'] = errors
         # Unvalidated provider equivalence stays explicit even if every cell is populated.
-        status['status'] = ('FAILED' if not broad and not selected else 'PARTIAL'
-                            if interrupted or errors or status.get('budget_exhausted') else 'COMPLETE_WITH_GAPS')
+        status['status'] = completion_status(bool(broad or selected), status, interrupted)
         status.update(phase='FINISHED', finished_at=utcnow())
         save(out, broad, selected, status)
         try:

@@ -15,7 +15,8 @@ class _Tables(HTMLParser):
         super().__init__()
         self.rows, self.row, self.cell = [], None, None
     def handle_starttag(self, tag, attrs):
-        if tag == "tr": self.row = []
+        if tag == "thead" and self.row is None: self.row = []
+        elif tag == "tr": self.row = []
         elif tag in ("td", "th") and self.row is not None: self.cell = [tag, ""]
     def handle_data(self, data):
         if self.cell is not None: self.cell[1] += data
@@ -23,7 +24,7 @@ class _Tables(HTMLParser):
         if tag in ("td", "th") and self.cell is not None:
             self.row.append((self.cell[0], " ".join(unescape(self.cell[1]).split())))
             self.cell = None
-        elif tag == "tr" and self.row is not None:
+        elif tag in ("tr", "thead") and self.row is not None:
             if self.row: self.rows.append(self.row)
             self.row = None
 

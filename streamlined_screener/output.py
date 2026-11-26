@@ -3,12 +3,14 @@ import csv
 import gzip
 import json
 from .model import number
+from .diagnostics import FIELD_DEFINITIONS, present, source_issues
 
 from .model import BASE, EXTRAS, FIELDS, FINVIZ, cap_group, convert
 
 META = ['Market Cap Group', 'TradingView Symbol', 'TradingView Observed At', 'Finviz Observed At',
         'Finviz Status', 'Yahoo Observed At', 'Yahoo Status', 'Alpaca Observed At', 'Alpaca Status',
         'Trades Session Date', 'Trades Status', 'Price Session Date', 'Regular Session Close At',
+        'Regular Session Close Source', 'Regular Session Close Reference',
         'Performance (4 Hours) Status', 'Performance (4 Hours) Baseline Timestamp',
         'Performance (4 Hours) Endpoint Timestamp', 'After-Hours Status', 'After-Hours Price At',
         'News Observed At', 'News Status', 'Yahoo Source', 'Selection Source', 'TradingView Coverage',
@@ -92,6 +94,9 @@ def readable_settings(status):
     }
     rows = [('Run started', status.get('started_at', 'Unknown')),
             ('Run status', status.get('status', 'Unknown')),
+            ('Collection cutoff', status.get('data_cutoff_at', 'Not recorded')),
+            ('Target trading session', (status.get('session_context') or {}).get('day', 'Unavailable')),
+            ('Session selection', 'Latest observed regular session at or before the delayed data cutoff'),
             ('TradingView discovery limit', config.get('universe_limit', 'Unknown')),
             ('Finviz result limit', config.get('selection_limit') or 'All matching stocks'),
             ('Filter verification', 'Requested filters below; Finviz enforcement is not independently verified')]
@@ -99,13 +104,15 @@ def readable_settings(status):
         if token:
             rows.append(labels.get(token, ('Additional Finviz filter', 'Saved provider setting')))
     rows.append(('News headlines', 'Enabled' if config.get('news_enabled') else 'Disabled'))
-    for error in status.get('collection_errors', []):
+    for field, definition in {**FIELD_DEFINITIONS, **status.get('field_definitions', {})}.items():
+        rows.append((field + ' definition', definition))
+    for error in source_issues(status):
         rows.append(('Source issue', error.get('source', 'Unknown') + ': ' + error.get('reason', 'Unavailable')))
     return rows
 
 
 def value_present(value):
-    return value is not None and not (isinstance(value, str) and value.strip().upper() in ('', 'NA', 'N/A', 'NULL', 'NONE', '-'))
+    return present(value)
 
 
 def save(out, broad, selected, status, final=False):
@@ -116,7 +123,7 @@ def save(out, broad, selected, status, final=False):
     status['counts'] = {name: len(rows) for name, _, rows in tables}
     status['columns'] = {'broad': len(BROAD_COLUMNS), 'finviz': len(SELECTED_COLUMNS)}
     status['finviz_rows_returned'] = sum(row.get('Finviz Status') == 'OK' for row in selected)
-    status['field_coverage'] = {key: sum(row.get(key) is not None for row in selected) for key in SELECTED_COLUMNS}
+    status['field_coverage'] = {key: sum(value_present(row.get(key)) for row in selected) for key in SELECTED_COLUMNS}
     # Each file replacement is atomic; state.json.gz is the authoritative whole checkpoint.
     atomic_json(out / 'state.json.gz', {'broad': broad, 'selected': selected, 'status': status}, compressed=True)
     for name, columns, rows in tables:
@@ -170,13 +177,11 @@ def save(out, broad, selected, status, final=False):
                 sheet.append([name.title(), key, count, len(rows), len(rows) - count])
         sheet.append([])
         sheet.append(['Source errors and other issues'])
-        issues = status.get('collection_errors', []) + status.get('market_report_errors', [])
+        issues = source_issues(status)
         if not issues:
             sheet.append(['No source errors recorded. Missing values may still be present.'])
         for issue in issues:
             sheet.append([safe_cell(str(issue.get('source', 'Unknown'))), safe_cell(str(issue.get('reason', issue.get('error', 'Unavailable'))))])
-        if status.get('budget_exhausted'):
-            sheet.append(['Run limit', 'The collection time budget was exhausted.'])
         temp = out / 'screener.tmp.xlsx'
         book.save(temp)
         temp.replace(out / 'screener.xlsx')

@@ -4,6 +4,7 @@ import shutil
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from .diagnostics import issue_summary
 
 
 def write_results_page(checkout, records):
@@ -21,19 +22,6 @@ def write_results_page(checkout, records):
     if not records:
         lines += ['', 'No saved runs yet.']
     (root / 'README.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
-
-
-def issue_summary(status):
-    state = str(status.get('status', 'UNKNOWN')).replace('_', ' ').title()
-    issues = status.get('collection_errors', []) + status.get('market_report_errors', [])
-    sources = list(dict.fromkeys(str(i.get('source', 'Unknown')) for i in issues))
-    if sources:
-        details = 'Issues reported by ' + ', '.join(sources[:4]) + (f' and {len(sources)-4} other sources' if len(sources) > 4 else '') + '.'
-    else:
-        details = 'No source errors recorded; some fields may be missing.'
-    if status.get('budget_exhausted'):
-        details += ' The run reached its time limit.'
-    return state + '. ' + details
 
 
 def archive_run(output, checkout, run_id):
