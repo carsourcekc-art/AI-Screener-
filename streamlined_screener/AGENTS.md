@@ -9,7 +9,7 @@ price fallback. Do not apply TradingView performance/volume filters to reproduce
 Finviz membership. Keep the broad TV universe limited only by country, exchanges,
 stock type and market cap. Recover TV extras for missing Finviz selected symbols.
 Do not replace Finviz values with TradingView equivalents in the selected tab.
-No digest, generated summaries, article bodies, paid services or schedules.
+No digest, generated summaries, paid services or schedules. The market report may extract paragraphs from the approved market briefing pages. Do not crawl unrelated news articles.
 Missing data must not block independent sources. Save partial outputs and raw
 provider responses without credentials. Never claim offline tests prove live
 provider availability. A build authorizes offline validation only. Starting

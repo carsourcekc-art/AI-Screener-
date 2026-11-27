@@ -4,7 +4,15 @@ A separate manual screener. Existing production collectors and saved runs remain
 
 ## Workbook tabs
 
-The workbook has five sheets: Micro, Small, Mid, Finviz and Market Report. Matching CSV files are saved for each data sheet. The Market Report records Finviz sector performance for daily, weekly and monthly periods, plus up to ten current US and global headlines from BBC RSS feeds. Each row includes its source, link, observation time and collection status. Failed feeds are shown as unavailable and do not stop stock collection. These sources are fetched once early in the run to protect them from the stock news request budget. A live run is still required to confirm current provider access.
+The workbook includes Micro, Small, Mid, Finviz, Market Report and Coverage and Errors sheets. The Market Report combines published daily, weekly and monthly briefings with numerical market context. BBC general news feeds are removed.
+
+The report collects Finviz sector and industry performance, activity and rankings, plus homepage participation and moving average breadth. Colored performance cells form a saved heat map. Yahoo completed daily history supplies QQQ, SPY and IWM market proxies, eight major technology companies, volatility, the 10 year Treasury yield, the dollar, oil and gold. Each asset includes its latest completed level and changes over 1, 5 and 21 trading sessions. Treasury yield changes use basis points. Volume comparisons use the preceding 20 completed sessions. Futures contract rolls may affect returns.
+
+Written briefings come from Schwab daily, T. Rowe Price weekly and J.P. Morgan monthly, with Briefing.com as a daily fallback. Selected paragraphs retain the publisher, publication date, source link and reporting period. These are publisher periods, not a claim to cover the latest rolling 24 hours, 7 days or 30 days. Dates that cannot be confirmed are explicitly marked; reports older than the configured daily, weekly and monthly age checks remain visibly stale. No AI or generated explanations are used. Major company developments appear when covered by these briefings; this is not exhaustive company news or a claim that a particular small stock must follow a large stock.
+
+Microcap, small cap and midcap sample statistics reuse the collected TradingView rows: median return, percentage rising and counts gaining or losing more than 5 percent. They describe the collected sample, not the whole market. Discovery limits and changing membership can affect comparisons. Historical weekly and monthly market breadth is not invented from a current homepage snapshot.
+
+The report has a 150 second admission budget, at most four concurrent history requests and the existing shared provider rate limits and request budget. Source failures remain visible and do not cancel independent stock collection. Source pages and responses are saved by the existing raw request logger. Live access from GitHub still needs a separately requested run.
 
 ## Four stock views
 

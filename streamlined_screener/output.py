@@ -3,6 +3,7 @@ import csv
 import gzip
 import json
 from .model import number
+from .market_report import COLUMNS as MARKET_COLUMNS, small_stock_rows
 from .diagnostics import FIELD_DEFINITIONS, present, source_issues
 
 from .model import BASE, EXTRAS, FIELDS, FINVIZ, cap_group, convert
@@ -15,7 +16,7 @@ META = ['Market Cap Group', 'TradingView Symbol', 'TradingView Observed At', 'Fi
         'Performance (4 Hours) Endpoint Timestamp', 'After-Hours Status', 'After-Hours Price At',
         'News Observed At', 'News Status', 'Yahoo Source', 'Selection Source', 'TradingView Coverage',
         'Intraday Source', 'Intraday Cutoff At', 'After-Hours Volume Status', 'Trades Definition']
-MARKET_REPORT_COLUMNS = ['Category', 'Period', 'Item', 'Value', 'Source', 'URL', 'Observed At', 'Status']
+MARKET_REPORT_COLUMNS = MARKET_COLUMNS
 NEWS = ['News Time', 'News Title', 'News URL'] + [f'News Week {week} Item {i} {part}'
         for week in range(1, 5) for i in (1, 2) for part in ('Title', 'URL', 'Date')]
 BROAD_COLUMNS = ['No.'] + [f['name'] for f in FIELDS] + ['TradingView Symbol', 'Market Cap Group', 'TradingView Observed At', 'Universe Inclusion']
@@ -118,7 +119,7 @@ def value_present(value):
 def save(out, broad, selected, status, final=False):
     out.mkdir(parents=True, exist_ok=True)
     tables = views(broad, selected)
-    report_rows = status.get('market_report_rows', [])
+    report_rows = status.get('market_report_rows', []) + small_stock_rows(broad)
     tables.append(('market_report', MARKET_REPORT_COLUMNS, report_rows))
     status['counts'] = {name: len(rows) for name, _, rows in tables}
     status['columns'] = {'broad': len(BROAD_COLUMNS), 'finviz': len(SELECTED_COLUMNS)}
@@ -140,18 +141,29 @@ def save(out, broad, selected, status, final=False):
         atomic_json(out / 'comparison.json.gz', comparison(broad, selected), compressed=True)
         from openpyxl import Workbook
         from openpyxl.cell import WriteOnlyCell
+        from openpyxl.styles import PatternFill, Alignment
         book = Workbook(write_only=True)
         for name, columns, rows in tables:
             sheet = book.create_sheet(name.replace('_', ' ').title())
             sheet.freeze_panes = 'C2'
+            if name == 'market_report':
+                for column, width in {'A':29,'B':12,'C':42,'D':95,'E':25,'F':35,'G':25,'H':24,'I':18,'J':18,'K':18,'L':16,'O':65}.items():
+                    sheet.column_dimensions[column].width = width
             sheet.append(columns)
             for index, row in enumerate(rows, 1):
+                if name == 'market_report':
+                    sheet.row_dimensions[index + 1].height = 120 if len(str(row.get('Value', ''))) > 180 else 32
                 cells = []
                 for key in columns:
                     value = index if key == 'No.' else display(row.get(key))
                     cell = WriteOnlyCell(sheet, value=value)
                     if isinstance(value, str):
                         cell.data_type = 's'
+                    if name == 'market_report':
+                        cell.alignment = Alignment(vertical='top', wrap_text=True)
+                        if key == 'Value' and row.get('Category') in ('Sector Performance', 'Industry Performance') and isinstance(value, (int, float)):
+                            cell.fill = PatternFill('solid', fgColor='C6EFCE' if value > 0 else 'FFC7CE' if value < 0 else 'EEEEEE')
+                            cell.number_format = '0.00'
                     cells.append(cell)
                 sheet.append(cells)
             sheet.auto_filter.ref = f'A1:{__import__("openpyxl").utils.get_column_letter(len(columns))}{len(rows) + 1}'

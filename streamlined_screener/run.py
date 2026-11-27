@@ -128,7 +128,7 @@ def run(out, config, client=None):
         status['preferred_finviz_count'] = config.get('preferred_finviz_count', [500, 1000])
         checkpoint('SELECTED')
         try:
-            report_rows, report_errors = market_report.collect(client)
+            report_rows, report_errors = market_report.collect(client, cutoff=cutoff)
         except Exception as exc:
             report_rows = []
             report_errors = [{'source': 'Market Report', 'error': str(exc)[:180]}]
