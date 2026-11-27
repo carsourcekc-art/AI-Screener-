@@ -6,6 +6,7 @@ Times are Central. Each download contains the screener workbook.
 
 | Run time | Finviz tickers | Results | Issues |
 | :--- | :--- | :--- | :--- |
+| Nov 26, 2026 07:50 PM | 0 | [Download Excel](1126263gitwiz.xlsx?raw=true) | Partial. Stopped sources: Finviz; other reported issues: Finviz Groups, Finviz Homepage. Missing values, if any, are shown in the workbook coverage tab. |
 | Nov 26, 2026 03:23 PM | 736 | [Download Excel](1126262gitwiz.xlsx?raw=true) | Complete With Gaps. Issues reported by Finviz Groups. |
 | Nov 26, 2026 02:42 AM | 736 | [Download Excel](112626gitwiz.xlsx?raw=true) | Complete With Gaps. Issues reported by Finviz Groups. |
 | Nov 25, 2026 05:51 AM | 722 | [Download Excel](1125264gitwiz.xlsx?raw=true) | Complete With Gaps. Issues reported by Finviz Groups. |
