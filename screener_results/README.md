@@ -6,6 +6,7 @@ Times are Central. Each download contains the screener workbook.
 
 | Run time | Finviz tickers | Results | Issues |
 | :--- | :--- | :--- | :--- |
+| Nov 28, 2026 01:33 AM | 846 | [Download Excel](112826gitwiz.xlsx?raw=true) | Complete With Gaps. No source errors recorded. Incomplete fields: Performance (4 Hours): 1 of 846; Trades: 844 of 846; After-Hours Close: 333 of 846; After-Hours Change: 332 of 846; After-Hours Volume: 333 of 846; News Title: 826 of 846. |
 | Nov 26, 2026 07:50 PM | 0 | [Download Excel](1126263gitwiz.xlsx?raw=true) | Partial. Stopped sources: Finviz; other reported issues: Finviz Groups, Finviz Homepage. Missing values, if any, are shown in the workbook coverage tab. |
 | Nov 26, 2026 03:23 PM | 736 | [Download Excel](1126262gitwiz.xlsx?raw=true) | Complete With Gaps. Issues reported by Finviz Groups. |
 | Nov 26, 2026 02:42 AM | 736 | [Download Excel](112626gitwiz.xlsx?raw=true) | Complete With Gaps. Issues reported by Finviz Groups. |
