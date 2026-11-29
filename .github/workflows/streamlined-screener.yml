@@ -41,6 +41,7 @@ jobs:
         if: always() && (steps.collect_outcome.outcome == 'success' || steps.collect_outcome.outcome == 'failure')
         env:
           RUN_ID: ${{ github.run_id }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           if ! find streamlined_screener/output -name status.json -print -quit 2>/dev/null | grep -q .; then
@@ -51,7 +52,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git fetch origin main
           git worktree add /tmp/streamlined-archive origin/main
-          python -m streamlined_screener.archive streamlined_screener/output /tmp/streamlined-archive "$RUN_ID"
+          python -m streamlined_screener.archive streamlined_screener/output /tmp/streamlined-archive "$RUN_ID" --publish-download
           cd /tmp/streamlined-archive
           git add screener_results docs/internal/screener_results_index.json
           if git diff --cached --quiet; then exit 0; fi
