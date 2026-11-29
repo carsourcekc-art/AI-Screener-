@@ -239,7 +239,7 @@ def run(out, config, client=None):
                     result.update({'News Observed At': observed, 'News Status': 'OK' if news else 'NO_QUALIFYING_RSS_ITEMS'})
                 except Exception as exc:
                     if not isinstance(exc, SourceError):
-                        client.fail('Yahoo', 'Invalid RSS response')
+                        client.fail('Yahoo News', 'Invalid RSS response for ' + row['Ticker'])
                     result['News Status'] = 'SOURCE_UNAVAILABLE'
             else:
                 result['News Status'] = 'DISABLED'

@@ -53,6 +53,12 @@ If SIP bars are unavailable, Yahoo remains a bounded fallback. The fallback now 
 
 News uses Finviz's headline and one Yahoo RSS query per selected stock, storing up to two dated stories per weekly bucket for four weeks. No articles, AI research or generated summaries are requested. No digest is displayed; raw provider responses may contain provider supplied text.
 
+RSS and Yahoo prices now have separate failure circuits and share Yahoo request pacing. A transient HTTP 500, 502, 503 or 504 gets at most one retry per request. Only exhausted consecutive failures count toward a source stop; successful requests reset that counter. Missing RSS feeds affect only their symbol. Authentication failures and rate limits still stop the affected source immediately. An RSS outage remains visible as a source stop and per stock news status, but completed stock collection finishes with gaps and the later Alpaca trade phase continues. Core collection failures and runtime limits still produce partial or failed runs.
+
+For a completed regular session shorter than four hours, the four hour return stays NA with status `SESSION_SHORTER_THAN_FOUR_HOURS`. It is not replaced with a shorter return or extended session data.
+
+Saved results use real `.xlsx` workbooks. New runs publish a GitHub release attachment with a direct Excel download link. The separate Publish Excel Downloads workflow publishes existing saved workbooks without collecting stock data. GitHub file pages remain a fallback if attachment publishing fails. Browser and phone settings control the destination folder and the Open or Share app chooser.
+
 ## Running
 
 Install `streamlined_screener/requirements.txt`. Python 3.12 and openpyxl are sufficient.

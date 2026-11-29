@@ -62,7 +62,7 @@ def yahoo_chart(client, ticker):
 
 def yahoo_news(client, ticker):
     url = 'https://feeds.finance.yahoo.com/rss/2.0/headline?' + urllib.parse.urlencode({'s': ticker, 'region': 'US', 'lang': 'en-US'})
-    text, observed = client.get('Yahoo', url)
+    text, observed = client.get('Yahoo News', url)
     root = ET.fromstring(text)
     if root.tag != 'rss' or root.find('channel') is None:
         raise SourceError('Yahoo RSS schema unavailable')

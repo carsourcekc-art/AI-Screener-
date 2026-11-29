@@ -73,6 +73,9 @@ def issue_summary(status):
 def completion_status(has_rows, status, interrupted=False):
     if not has_rows:
         return 'FAILED'
-    if interrupted or status.get('collection_errors') or status.get('budget_exhausted') or status.get('source_stops'):
+    # RSS is optional enrichment. Its outage stays in the workbook and summary,
+    # while completed stock collection still succeeds with explicitly reported gaps.
+    required_stops = set(status.get('source_stops') or {}) - {'Yahoo News'}
+    if interrupted or status.get('collection_errors') or status.get('budget_exhausted') or required_stops:
         return 'PARTIAL'
     return 'COMPLETE_WITH_GAPS'

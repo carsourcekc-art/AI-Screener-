@@ -119,6 +119,7 @@ class IntradayTests(unittest.TestCase):
     def test_early_close_uses_metadata(self):
         r = calculate(chart(close_hour=13), self.cutoff)
         self.assertIsNone(r['Performance (4 Hours)'])
+        self.assertEqual(r['Performance (4 Hours) Status'], 'SESSION_SHORTER_THAN_FOUR_HOURS')
         self.assertEqual(r['After-Hours Close'], 202)
         self.assertIsNone(r['After-Hours Volume'])
 

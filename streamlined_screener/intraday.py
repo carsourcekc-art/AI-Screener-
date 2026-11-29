@@ -111,7 +111,8 @@ def calculate(chart, asof, official_close=None, *, official_close_session_date=_
         values['Performance (4 Hours) Baseline Timestamp'] = datetime.fromtimestamp(base[0] + 300, timezone.utc).isoformat()
         values['Performance (4 Hours) Status'] = 'ROLLING_SESSION_4H_NOT_FINVIZ_VALIDATED'
     else:
-        values['Performance (4 Hours) Status'] = 'FOUR_HOUR_BASELINE_UNAVAILABLE'
+        values['Performance (4 Hours) Status'] = ('SESSION_SHORTER_THAN_FOUR_HOURS'
+            if end - start < 4 * 3600 and cutoff >= end else 'FOUR_HOUR_BASELINE_UNAVAILABLE')
     # No preceding session's after-hours data is mixed with a current session.
     ah_end = datetime.combine(day, datetime.min.time(), NY).replace(hour=20).timestamp()
     # The saved Yahoo 16:00 entries mix closing values and volume. Do not trust them.
@@ -159,6 +160,8 @@ def calculate_sip(bars, context, asof, official_close=None, *, official_close_se
                                                 day.isoformat(), regular, end, cutoff)
     values['Regular Session Close Source'] = reference_source
     values['Regular Session Close Reference'] = official
+    if end - start < 4 * 3600 and cutoff >= end:
+        values['Performance (4 Hours) Status'] = 'SESSION_SHORTER_THAN_FOUR_HOURS'
     if regular:
         endpoint = regular[-1]
         target = endpoint[0] + 300 - 4 * 3600

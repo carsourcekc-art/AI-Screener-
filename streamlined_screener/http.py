@@ -43,17 +43,19 @@ class Client:
             self.rejected_symbols.append({'ticker': ticker, 'provider_symbol': provider_symbol,
                                           'reason': reason, 'at': utcnow()})
 
-    def get(self, source, url, payload=None, headers=None):
+    def get(self, source, url, payload=None, headers=None, *, _attempt=0):
         # Lock covers reservation, not waiting or network I/O.
         with self.lock:
             if source in self.disabled:
                 raise SourceError(source + ' stopped: ' + self.disabled[source])
             now = time.monotonic()
-            start = max(now, self.next_at.get(source, now))
+            # RSS has its own failure circuit but shares Yahoo's request pacing.
+            rate_source = 'Yahoo' if source == 'Yahoo News' else source
+            start = max(now, self.next_at.get(rate_source, now))
             if start >= self.deadline or sum(self.counts.values()) >= self.request_limit:
                 self.budget_exhausted = True
                 raise SourceError('Runtime or request budget reached')
-            self.next_at[source] = start + self.config['request_spacing_seconds'][source]
+            self.next_at[rate_source] = start + self.config['request_spacing_seconds'][rate_source]
             self.counts[source] = self.counts.get(source, 0) + 1
             serial = self.counts[source]
         if start > now:
@@ -84,7 +86,11 @@ class Client:
             with gzip.open(folder / f'{source.lower()}_{serial:04d}.json.gz', 'wt', encoding='utf-8') as handle:
                 # Credentials are only HTTP headers and are never saved.
                 json.dump({'url': url, 'observed_at': stamp, 'body': body.decode('utf-8')}, handle)
-            return body.decode('utf-8'), stamp
+            decoded = body.decode('utf-8')
+            with self.lock:
+                # Count consecutive failed requests, not unrelated errors over a run.
+                self.failures[source] = 0
+            return decoded, stamp
         except urllib.error.HTTPError as exc:
             try:
                 body = exc.read(4096).decode('utf-8', errors='replace')
@@ -105,15 +111,18 @@ class Client:
             with gzip.open(folder / f'{source.lower()}_error_{serial:04d}.json.gz', 'wt', encoding='utf-8') as handle:
                 json.dump({'url': url, 'observed_at': utcnow(), 'status_code': exc.code, 'provider_message': detail}, handle)
             symbol_error = source == 'Alpaca' and exc.code == 400 and re.search(r'invalid\s+symbol\s*:', detail, re.I)
-            if symbol_error:
+            retry = exc.code in (500, 502, 503, 504) and _attempt == 0
+            symbol_unavailable = source == 'Yahoo News' and exc.code in (400, 404, 410)
+            if symbol_error or symbol_unavailable or retry:
                 # A single rejected symbol is not a provider-wide failure.
                 with self.lock:
-                    self.errors.append({'source': source, 'at': utcnow(), 'reason': reason, 'kind': 'SYMBOL_REJECTION'})
+                    kind = 'TRANSIENT_RETRY' if retry else 'SYMBOL_REJECTION' if symbol_error else 'SYMBOL_UNAVAILABLE'
+                    self.errors.append({'source': source, 'at': utcnow(), 'reason': reason, 'kind': kind})
             else:
                 self.fail(source, reason, immediate=exc.code in (401, 403, 429))
             # Honor rate limits by stopping this source for the run, never retrying a block.
-            if exc.code in (500, 502, 503, 504) and self.failures.get(source) == 1:
-                return self.get(source, url, payload, headers)
+            if retry:
+                return self.get(source, url, payload, headers, _attempt=1)
             raise SourceError(source + ': ' + reason, status_code=exc.code, provider_message=detail) from None
         except (urllib.error.URLError, TimeoutError, OSError, UnicodeError) as exc:
             self.fail(source, type(exc).__name__)
