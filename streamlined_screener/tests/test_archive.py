@@ -2,8 +2,10 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+from subprocess import CompletedProcess, CalledProcessError
 from openpyxl import load_workbook
-from streamlined_screener.archive import archive_run
+from streamlined_screener.archive import archive_run, publish_download, write_results_page
 from streamlined_screener.output import save, SELECTED_COLUMNS
 
 
@@ -52,6 +54,35 @@ class ArchiveTests(unittest.TestCase):
             (source / 'status.json').write_text(json.dumps({'started_at': '2026-11-02T12:00:00+00:00'}))
             with self.assertRaises(ValueError):
                 archive_run(root / 'output', root / 'repo', '1')
+
+
+    def test_attachment_links_and_fallback(self):
+        with tempfile.TemporaryDirectory() as temp:
+            repo = Path(temp)
+            folder = repo / 'screener_results'
+            folder.mkdir()
+            filename = '110226gitwiz.xlsx'
+            (folder / filename).write_bytes(b'unchanged workbook')
+            index = repo / 'docs/internal/screener_results_index.json'
+            index.parent.mkdir(parents=True)
+            records = [{'run_id': '101', 'started_at': '2026-11-03T04:00:00+00:00',
+                        'filename': filename}]
+            index.write_text(json.dumps(records))
+            write_results_page(repo, records)
+            page = folder / 'README.md'
+            self.assertIn(f'[Download Excel (file page)]({filename})', page.read_text())
+            self.assertNotIn('?raw=true', page.read_text())
+            env = {'GITHUB_REPOSITORY': 'owner/repo', 'GITHUB_SHA': 'abc'}
+            with patch.dict('os.environ', env), patch('streamlined_screener.archive.subprocess.run',
+                    side_effect=[CompletedProcess([], 1), CalledProcessError(1, 'gh')]):
+                self.assertFalse(publish_download(repo, '101'))
+            self.assertNotIn('download_url', json.loads(index.read_text())[0])
+            with patch.dict('os.environ', env), patch('streamlined_screener.archive.subprocess.run',
+                    side_effect=[CompletedProcess([], 1), CompletedProcess([], 0)]):
+                self.assertTrue(publish_download(repo, '101'))
+            url = f'https://github.com/owner/repo/releases/download/screener-download-101/{filename}'
+            self.assertIn(f'[Download Excel]({url})', page.read_text())
+            self.assertEqual((folder / filename).read_bytes(), b'unchanged workbook')
 
 
 if __name__ == '__main__':
