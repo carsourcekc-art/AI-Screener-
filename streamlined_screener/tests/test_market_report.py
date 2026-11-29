@@ -51,7 +51,8 @@ class MarketReportTests(unittest.TestCase):
             self.assertEqual({r['Period'] for r in rows if r['Category'] == 'Market Briefing'}, {'Daily','Weekly','Monthly'})
             self.assertEqual({r['Period'] for r in rows if r['Category'] == 'Sector Performance'}, {'Daily','Weekly','Monthly'})
             self.assertFalse(any('bbc' in r['URL'] for r in rows))
-            self.assertTrue(any(r['Category'] == 'Major Companies' for r in rows))
+            self.assertTrue(any(r['Category'] == 'Market Performance' for r in rows))
+            self.assertFalse(any(r['Category'] == 'Major Companies' for r in rows))
 
     def test_source_failure_keeps_independent_sources(self):
         with tempfile.TemporaryDirectory() as path:
@@ -119,20 +120,25 @@ class MarketReportTests(unittest.TestCase):
         self.assertEqual(daily['Sample Size'],1)
         self.assertTrue(any(r['Status']=='NO_DATA' for r in rows))
 
-    def test_workbook_exports_heatmap_and_safe_text(self):
+    def test_workbook_exports_compact_report_and_safe_source(self):
+        from streamlined_screener.market_overview import COLUMNS
         with tempfile.TemporaryDirectory() as path:
             out=Path(path)
-            rows=m.group_rows(SECTORS,'Sector Performance','url','now')
-            rows.append(m.row('Market Briefing','Daily','=unsafe()','=unsafe()', 'Source','url','now'))
+            rows=[m.row('Market Briefing','Daily','Overview','Stocks rose as investors assessed the latest inflation data and Federal Reserve policy.', '=unsafe()', 'https://example.org/brief', 'now', **{'Data Date':'2026-11-25'})]
             save(out,[],[],{'market_report_rows':rows},final=True)
             book=load_workbook(out/'screener.xlsx',read_only=False)
+            sheet=book['Market Report']
             self.assertIn('Coverage and Errors',book.sheetnames)
-            self.assertEqual(book['Market Report']['D2'].value,-1)
-            self.assertEqual(book['Market Report']['D2'].fill.fgColor.rgb,'00FFC7CE')
-            self.assertEqual(book['Market Report'].cell(len(rows)+1,4).data_type,'s')
+            self.assertEqual([c.value for c in sheet[1]],COLUMNS)
+            self.assertEqual(sheet.max_row,15)
+            self.assertEqual(sheet.max_column,4)
+            self.assertEqual(sheet['D2'].data_type,'s')
+            self.assertEqual(sheet['D2'].hyperlink.target,'https://example.org/brief')
+            self.assertEqual(sheet.page_setup.fitToWidth,1)
+            self.assertEqual(sheet.page_setup.fitToHeight,1)
             book.close()
             with (out/'market_report.csv').open(encoding='utf-8-sig') as f:
-                values=list(csv.DictReader(f));self.assertTrue(values[len(rows)-1]['Value'].startswith("'="))
+                values=list(csv.DictReader(f));self.assertTrue(values[0]['Source'].startswith("'="))
 
     def test_futures_cutoff_date_bar_is_excluded(self):
         data=json.loads(chart()); r=data['chart']['result'][0]

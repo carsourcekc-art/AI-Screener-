@@ -3,7 +3,7 @@ import csv
 import gzip
 import json
 from .model import number
-from .market_report import COLUMNS as MARKET_COLUMNS, small_stock_rows
+from .market_overview import COLUMNS as MARKET_COLUMNS, compact_report
 from .diagnostics import FIELD_DEFINITIONS, present, source_issues
 
 from .model import BASE, EXTRAS, FIELDS, FINVIZ, cap_group, convert
@@ -119,7 +119,7 @@ def value_present(value):
 def save(out, broad, selected, status, final=False):
     out.mkdir(parents=True, exist_ok=True)
     tables = views(broad, selected)
-    report_rows = status.get('market_report_rows', []) + small_stock_rows(broad)
+    report_rows = compact_report(status.get('market_report_rows', []), broad)
     tables.append(('market_report', MARKET_REPORT_COLUMNS, report_rows))
     status['counts'] = {name: len(rows) for name, _, rows in tables}
     status['columns'] = {'broad': len(BROAD_COLUMNS), 'finviz': len(SELECTED_COLUMNS)}
@@ -147,12 +147,21 @@ def save(out, broad, selected, status, final=False):
             sheet = book.create_sheet(name.replace('_', ' ').title())
             sheet.freeze_panes = 'C2'
             if name == 'market_report':
-                for column, width in {'A':29,'B':12,'C':42,'D':95,'E':25,'F':35,'G':25,'H':24,'I':18,'J':18,'K':18,'L':16,'O':65}.items():
+                sheet.freeze_panes = 'B2'
+                sheet.sheet_view.showGridLines = False
+                for column, width in {'A':28,'B':112,'C':19,'D':25}.items():
                     sheet.column_dimensions[column].width = width
+                sheet.sheet_properties.pageSetUpPr.fitToPage = True
+                sheet.page_setup.orientation = 'landscape'
+                sheet.page_setup.paperSize = '9'  # A4 paper code; supported in write only mode
+                sheet.page_setup.fitToWidth = 1
+                sheet.page_setup.fitToHeight = 1
+                sheet.print_title_rows = '1:1'
+                sheet.print_area = f'A1:D{len(rows) + 1}'
             sheet.append(columns)
             for index, row in enumerate(rows, 1):
                 if name == 'market_report':
-                    sheet.row_dimensions[index + 1].height = 120 if len(str(row.get('Value', ''))) > 180 else 32
+                    sheet.row_dimensions[index + 1].height = 42 if len(str(row.get('Overview', ''))) > 160 else 30
                 cells = []
                 for key in columns:
                     value = index if key == 'No.' else display(row.get(key))
@@ -161,9 +170,11 @@ def save(out, broad, selected, status, final=False):
                         cell.data_type = 's'
                     if name == 'market_report':
                         cell.alignment = Alignment(vertical='top', wrap_text=True)
-                        if key == 'Value' and row.get('Category') in ('Sector Performance', 'Industry Performance') and isinstance(value, (int, float)):
-                            cell.fill = PatternFill('solid', fgColor='C6EFCE' if value > 0 else 'FFC7CE' if value < 0 else 'EEEEEE')
-                            cell.number_format = '0.00'
+                        if key == 'Section':
+                            cell.fill = PatternFill('solid', fgColor='E8EEF5')
+                        if key == 'Source' and str(row.get('URL', '')).startswith(('https://','http://')):
+                            cell.hyperlink = row['URL']
+                            cell.style = 'Hyperlink'
                     cells.append(cell)
                 sheet.append(cells)
             sheet.auto_filter.ref = f'A1:{__import__("openpyxl").utils.get_column_letter(len(columns))}{len(rows) + 1}'

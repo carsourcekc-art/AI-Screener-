@@ -24,12 +24,9 @@ ASSETS = [
     ('Market Performance', 'QQQ', 'Nasdaq 100 proxy'),
     ('Market Performance', 'SPY', 'S&P 500 proxy'),
     ('Market Performance', 'IWM', 'Russell 2000 proxy'),
-    *[('Major Companies', t, t) for t in ('NVDA', 'MSFT', 'AAPL', 'AMZN', 'GOOGL', 'META', 'TSLA', 'AVGO')],
     ('Risk Conditions', '^VIX', 'Volatility index'),
     ('Risk Conditions', '^TNX', '10 year Treasury yield'),
-    ('Risk Conditions', 'DX-Y.NYB', 'US dollar index'),
     ('Risk Conditions', 'CL=F', 'WTI oil futures'),
-    ('Risk Conditions', 'GC=F', 'Gold futures'),
 ]
 COLUMNS = ['Category', 'Period', 'Item', 'Value', 'Source', 'URL', 'Observed At', 'Status',
            'Data Date', 'Period Start', 'Period End', 'Unit', 'Rank', 'Sample Size', 'Notes']
@@ -184,7 +181,7 @@ def briefing_rows(body, period, publisher, url, observed, now):
         if tag in ('h2', 'h3'): heading = text; continue
         if len(text) < 90 or re.search(r'^(Past performance|Source of data|The Market Insights programme|This (?:material|document) is)', text, re.I): continue
         if text not in [t for _, t in content]: content.append((heading, text))
-        if sum(len(t) for _, t in content) >= 6000: break
+        if len(content) >= 40: break
     if not content: raise ValueError('Written market briefing not recognized')
     status = 'DATE_UNKNOWN' if not date else 'DATE_PARTIAL' if precision == 'MONTH' else 'OK'
     if precision == 'DAY':
@@ -195,7 +192,7 @@ def briefing_rows(body, period, publisher, url, observed, now):
         if age > (2 if period == 'Monthly' else 0): status = 'STALE'
     return [row('Market Briefing', period, heading, text[:1800], publisher, url, observed, status,
         **{'Data Date': date, 'Notes': "Publisher's reporting period, not a rolling news window. Selected source paragraphs; no AI or inferred sympathy stock picks."})
-        for heading, text in content[:8]]
+        for heading, text in content[:40]]
 
 
 def asset_rows(body, category, symbol, label, url, observed, cutoff):
