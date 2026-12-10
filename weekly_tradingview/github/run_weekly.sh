@@ -29,7 +29,7 @@ PY
         gh release download "$tag" --pattern "$previous" --output "$workspace/results/$file"
     fi
     release_exists=1
-elif rg -qi 'not found|404' "$workspace/release_error"; then
+elif grep -Eqi 'not found|404' "$workspace/release_error"; then
     release_exists=0
 else
     cat "$workspace/release_error" >&2
