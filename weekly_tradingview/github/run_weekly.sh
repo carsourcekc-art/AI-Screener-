@@ -75,3 +75,26 @@ else
     gh release edit "$tag" --notes-file "$workspace/notes.md"
 fi
 cat "$workspace/notes.md" >> "$GITHUB_STEP_SUMMARY"
+
+# Publish the dated index only after GitHub has accepted the workbook download.
+index_path=weekly_tradingview/past_runs/README.md
+index_worktree="$workspace/index"
+git config user.name 'github-actions[bot]'
+git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+git fetch --no-tags origin main
+git worktree add --detach "$index_worktree" FETCH_HEAD
+for attempt in 1 2 3; do
+    git -C "$index_worktree" fetch --no-tags origin main
+    git -C "$index_worktree" reset --hard FETCH_HEAD
+    python weekly_tradingview/github/publish_results.py "$index_worktree/$index_path" \
+        "$workspace/results/latest.json" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+        "$tag" "$asset" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+    git -C "$index_worktree" add "$index_path"
+    if git -C "$index_worktree" diff --cached --quiet; then break; fi
+    git -C "$index_worktree" commit -m "Index TradingView results for run $GITHUB_RUN_ID"
+    if git -C "$index_worktree" push origin HEAD:main; then break; fi
+    if [[ "$attempt" == 3 ]]; then
+        printf '%s\n' 'The workbook is available in Releases. Updating the dated downloads page failed.' >&2
+        exit 1
+    fi
+done

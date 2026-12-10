@@ -11,7 +11,7 @@ Open http://127.0.0.1:8765 on the same computer. The main page links to Screener
 
 ## GitHub
 
-In the screener repository the workflow lives at .github/workflows/tradingview_weekly.yml. GitHub requires the workflow on its default branch before the Run workflow button becomes available. The run history is on the workflow page. Weekly files and a summary are in Releases. The workflow restores the most recent workbook for the week before collecting and uploads a new downloadable revision after the file finishes. The latest revision contains prior snapshots from that week. The default branch workflow is manual.
+In the screener repository the workflow lives at .github/workflows/tradingview_weekly.yml. GitHub requires the workflow on its default branch before the Run workflow button becomes available. The run history is on the workflow page. The Past Run Downloads page lists runs by date and links to their Excel downloads and brief summaries. The workflow restores the most recent workbook for the week before collecting and uploads a new downloadable revision after the file finishes. The latest revision contains prior snapshots from that week. The default branch workflow is manual.
 
 ## Workbook and dates
 
