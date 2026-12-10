@@ -4,26 +4,40 @@ import os
 import subprocess
 import sys
 import shutil
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from .diagnostics import issue_summary
+
+
+CENTRAL = ZoneInfo('America/Chicago')
+
+
+def results_date(central_start):
+    """Return the calendar date assigned to a run started in Central time."""
+    day = central_start.date()
+    if central_start.hour < 6:
+        return day - timedelta(days=1)
+    return day
 
 
 def write_results_page(checkout, records):
     root = Path(checkout) / 'screener_results'
     root.mkdir(parents=True, exist_ok=True)
     lines = ['# Past screener results', '', '[Start a new run](../SCREENER_START_HERE.md)', '',
-             'Times are Central. Download Excel saves the workbook directly when available. For older results, open the Excel file page and press its download icon. Your browser controls Open/Share options.', '',
-             '| Run time | Finviz tickers | Results | Issues |', '| :--- | :--- | :--- | :--- |']
+             'Runs started before 6 a.m. Central use the previous calendar date. Run time shows the actual start in Central. Older downloads may still have the original date in the filename.', '',
+             'Download Excel saves the workbook directly when available. For older results, open the Excel file page and press its download icon. Your browser controls Open/Share options.', '',
+             '| Results date | Run time | Finviz tickers | Results | Issues |', '| :--- | :--- | :--- | :--- | :--- |']
     for item in sorted(records, key=lambda x: x['started_at'], reverse=True):
-        when = datetime.fromisoformat(item['started_at']).astimezone(ZoneInfo('America/Chicago')).strftime('%b %d, %Y %I:%M %p')
+        started = datetime.fromisoformat(item['started_at']).astimezone(CENTRAL)
+        day = results_date(started).strftime('%b %d, %Y')
+        when = started.strftime('%b %d, %Y %I:%M %p')
         count = item.get('finviz_count', 'Not recorded')
         summary = item.get('issue_summary', 'Issue details were not saved for this run.')
         summary = str(summary).replace('|', '/').replace('\n', ' ')
         download = item.get('download_url')
         link = f"[Download Excel]({download})" if download else f"[Download Excel (file page)]({item['filename']})"
-        lines.append(f"| {when} | {count} | {link} | {summary} |")
+        lines.append(f"| {day} | {when} | {count} | {link} | {summary} |")
     if not records:
         lines += ['', 'No saved runs yet.']
     (root / 'README.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
@@ -39,7 +53,7 @@ def archive_run(output, checkout, run_id):
     started = datetime.fromisoformat(status['started_at'])
     if started.tzinfo is None:
         raise ValueError('Run start must have a timezone')
-    day = started.astimezone(ZoneInfo('America/Chicago')).strftime('%m%d%y')
+    day = results_date(started.astimezone(CENTRAL)).strftime('%m%d%y')
     root = checkout / 'screener_results'
     root.mkdir(parents=True, exist_ok=True)
     index = checkout / 'docs' / 'internal' / 'screener_results_index.json'

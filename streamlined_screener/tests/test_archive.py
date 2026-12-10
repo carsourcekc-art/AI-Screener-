@@ -38,6 +38,25 @@ class ArchiveTests(unittest.TestCase):
             self.assertIn('Partial', (saved / 'README.md').read_text())
             book.close()
 
+    def test_results_date_uses_six_am_central_cutoff(self):
+        cases = [
+            ('2026-12-09T11:59:59+00:00', '120826', 'Dec 08, 2026', 'Dec 09, 2026 05:59 AM'),
+            ('2026-12-09T12:00:00+00:00', '120926', 'Dec 09, 2026', 'Dec 09, 2026 06:00 AM'),
+            ('2026-07-01T10:59:59+00:00', '063026', 'Jun 30, 2026', 'Jul 01, 2026 05:59 AM'),
+            ('2026-07-01T11:00:00+00:00', '070126', 'Jul 01, 2026', 'Jul 01, 2026 06:00 AM'),
+        ]
+        for timestamp, prefix, day, run_time in cases:
+            with self.subTest(timestamp=timestamp), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                source = root / 'output' / 'run'
+                save(source, [], [{'Ticker': 'TEST'}], {'started_at': timestamp,
+                     'status': 'COMPLETE', 'settings': {}}, final=True)
+                repo = root / 'repo'
+                self.assertEqual(archive_run(root / 'output', repo, '1'), prefix)
+                page = (repo / 'screener_results' / 'README.md').read_text()
+                self.assertIn(f'| {day} | {run_time} |', page)
+                self.assertIn(f'({prefix}gitwiz.xlsx)', page)
+
     def test_stopped_run_recovers_excel_from_checkpoint(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
