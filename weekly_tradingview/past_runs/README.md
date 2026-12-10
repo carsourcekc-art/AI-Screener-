@@ -6,5 +6,6 @@ Each download contains the weekly workbook as it appeared after that run. Result
 
 | Results date | Run time | Stocks | Results | Run summary |
 | --- | --- | ---: | --- | --- |
+| Dec 09, 2026 | Dec 10, 2026 03:14 AM | 4,644 | [Download Excel](https://github.com/carsourcekc-art/AI-Screener-/releases/download/tradingview_week_2026_12_07/TradingView_Week_2026_12_07_20261210_091447_48512505916_1.xlsx) | Complete with gaps. 419 headlines retained across the week. News attempted for 408 of 4,644 tickers. 74 news checks failed. TradingView stopped news collection (HTTP 403). [Run details](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/48512505916/attempts/1) <!-- run 48512505916.1 --> |
 | Dec 09, 2026 | Dec 10, 2026 02:17 AM | 4,646 | [Download Excel](https://github.com/carsourcekc-art/AI-Screener-/releases/download/tradingview_week_2026_12_07/TradingView_Week_2026_12_07_20261210_081716_48503150060_1.xlsx) | Complete with gaps. 308 headlines retained across the week. News checked for 312 tickers. 61 news checks failed. [Run details](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/48503150060/attempts/1) <!-- run 48503150060.1 --> |
 <!-- tradingview results -->
