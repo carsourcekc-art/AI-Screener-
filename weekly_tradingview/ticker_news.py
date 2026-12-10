@@ -1,55 +1,50 @@
-"""Read complete headlines from public TradingView ticker pages."""
-from email.utils import parsedate_to_datetime
-from html.parser import HTMLParser
-from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urljoin
-from urllib.request import urlopen
+"""Read structured headline metadata from TradingView's news feed."""
+
+from datetime import datetime, timezone
+from functools import lru_cache
+from urllib.parse import urljoin
+
+from requests.exceptions import HTTPError, RequestException
+from tradingview_scraper.symbols.news import NewsScraper
+
 
 BASE = "https://www.tradingview.com/"
 
 
-class NewsCards(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.card = None
-        self.cards = {}
-
-    def handle_starttag(self, tag, attributes):
-        attrs = dict(attributes)
-        if tag == "a":
-            href = attrs.get("href", "") or ""
-            self.card = {"url": urljoin(BASE, href)} if href.startswith("/news/") else None
-        elif self.card is not None:
-            if tag == "time" and attrs.get("datetime"):
-                try:
-                    self.card["published_at"] = parsedate_to_datetime(attrs["datetime"]).isoformat()
-                except (TypeError, ValueError, OverflowError):
-                    pass
-            if attrs.get("data-qa-id") == "news-headline-title":
-                self.card["title"] = (attrs.get("data-overflow-tooltip-text") or "").strip()
-
-    def handle_endtag(self, tag):
-        if tag == "a" and self.card is not None:
-            if self.card.get("title") and self.card.get("published_at"):
-                self.cards.setdefault(self.card["url"], self.card)
-            self.card = None
+@lru_cache(maxsize=1)
+def news_client():
+    client = NewsScraper(export_result=False)
+    client.headers = {"User-Agent": "WeeklyTradingViewScreener/1.0"}
+    return client
 
 
 def read_ticker(symbol):
-    exchange, ticker = symbol.split(":")
-    url = urljoin(BASE, f"symbols/{quote(exchange + '-' + ticker, safe='/')}/news/")
+    exchange, ticker = symbol.split(":", 1)
     try:
-        with urlopen(url, timeout=15) as response:
-            page = response.read().decode("utf-8", errors="replace")
-    except HTTPError as exc:
-        return [{"symbol": symbol, "status": "http_error", "detail": str(exc.code)}]
-    except (OSError, URLError) as exc:
+        items = news_client().scrape_headlines(symbol=ticker, exchange=exchange)
+    except (HTTPError, ValueError) as exc:
+        error = exc if isinstance(exc, HTTPError) else exc.__cause__
+        if isinstance(error, HTTPError) and error.response is not None:
+            return [{"symbol": symbol, "status": "http_error", "detail": str(error.response.status_code)}]
         return [{"symbol": symbol, "status": "request_error", "detail": str(exc)}]
+    except (RequestException, RuntimeError) as exc:
+        return [{"symbol": symbol, "status": "request_error", "detail": str(exc.__cause__ or exc)}]
 
-    parser = NewsCards()
-    parser.feed(page)
-    cards = sorted(parser.cards.values(), key=lambda card: card["published_at"], reverse=True)
-    if not cards:
-        return [{"symbol": symbol, "status": "no_complete_cards"}]
-    return [dict(card, symbol=symbol, status="ok") for card in cards]
-
+    cards = {}
+    for item in items:
+        title = (item.get("title") or "").strip()
+        path = item.get("storyPath") or ""
+        if not title or not path.startswith("/news/"):
+            continue
+        try:
+            published = datetime.fromtimestamp(item.get("published"), timezone.utc)
+        except (TypeError, ValueError, OverflowError, OSError):
+            continue
+        url = urljoin(BASE, path)
+        cards.setdefault(url, {"symbol": symbol, "status": "ok", "title": title, "url": url,
+                               "published_at": published.isoformat(), "publisher": item.get("source")})
+    if cards:
+        return list(cards.values())
+    if items:
+        return [{"symbol": symbol, "status": "request_error", "detail": "No usable headline metadata"}]
+    return [{"symbol": symbol, "status": "no_complete_cards"}]

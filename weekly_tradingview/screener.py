@@ -138,10 +138,10 @@ def save_week(output, day, started, stocks, articles, checked, errors, reviewed,
         book.close()
         return prior_run[3], prior_run[-1]
     by_symbol = {}
-    for symbol, title, published, url, _, first, story_day, _ in news_sheet.iter_rows(
+    for symbol, title, published, url, source, first, story_day, _ in news_sheet.iter_rows(
             min_row=2, values_only=True):
         by_symbol.setdefault(symbol, []).append(dict(title=title, published=published, url=url,
-                                                     first_seen=first, day=story_day))
+                                                     first_seen=first, day=story_day, publisher=source))
     for symbol, stories in articles.items():
         by_symbol.setdefault(symbol, []).extend(stories)
     selected = {symbol: weekly_selection(stories) for symbol, stories in by_symbol.items()}
@@ -151,7 +151,8 @@ def save_week(output, day, started, stocks, articles, checked, errors, reviewed,
     for symbol, stories in sorted(selected.items()):
         for story in stories:
             append(news_sheet, [symbol, story["title"], story["published"], story["url"],
-                                publisher(story["url"]), story["first_seen"], story["day"],
+                                story.get("publisher") or publisher(story["url"]),
+                                story["first_seen"], story["day"],
                                 ("General", "Company news", "Catalyst")[priority(story["title"])]])
             link(news_sheet.cell(news_sheet.max_row, 4), story["url"])
 
@@ -197,7 +198,8 @@ def article_rows(items, as_of, monday, day, limit=None):
         if published <= as_of and monday <= story_day <= day:
             collected.append(dict(title=item["title"], url=item["url"].rstrip("/") + "/",
                                   published=published.astimezone(timezone.utc).isoformat(),
-                                  first_seen=as_of.isoformat(), day=story_day.isoformat()))
+                                  first_seen=as_of.isoformat(), day=story_day.isoformat(),
+                                  publisher=item.get("publisher")))
     collected.sort(key=lambda article: article["published"], reverse=True)
     return collected[:limit]
 
