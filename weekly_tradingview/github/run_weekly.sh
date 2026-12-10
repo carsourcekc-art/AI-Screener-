@@ -54,7 +54,10 @@ receipt = json.loads(Path(sys.argv[1]).read_text())
 asset = sys.argv[2]
 print(f'**{receipt["trading_date"]}** · {receipt["status"]}')
 print(f'\n{receipt["stocks"]:,} stocks · {receipt["news"]:,} headlines retained · '
-      f'{receipt["news_checked"]:,} tickers checked for news')
+      f'news attempted for {receipt["news_checked"]:,} of {receipt["news_target"]:,} tickers')
+if receipt["news_stop_codes"]:
+    codes = ', '.join(f'HTTP {code}' for code in receipt['news_stop_codes'])
+    print(f'\nTradingView stopped news collection ({codes}). The download is partial.')
 run = f'{os.environ["GITHUB_SERVER_URL"]}/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{os.environ["GITHUB_RUN_ID"]}'
 print(f'\n[Run details]({run})')
 download = f'{os.environ["GITHUB_SERVER_URL"]}/{os.environ["GITHUB_REPOSITORY"]}/releases/download'
@@ -98,3 +101,15 @@ for attempt in 1 2 3; do
         exit 1
     fi
 done
+
+python - "$workspace/results/latest.json" <<'PY'
+from pathlib import Path
+import json
+import sys
+receipt = json.loads(Path(sys.argv[1]).read_text())
+if receipt["news_stop_codes"]:
+    codes = ', '.join(f'HTTP {code}' for code in receipt['news_stop_codes'])
+    sys.exit(f'TradingView stopped news collection ({codes}) after '
+             f'{receipt["news_checked"]:,} of {receipt["news_target"]:,} tickers. '
+             'Partial results were published.')
+PY

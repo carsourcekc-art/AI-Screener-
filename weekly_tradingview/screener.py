@@ -238,13 +238,9 @@ def news_failed(items):
     return items[0]["status"] in {"http_error", "request_error"}
 
 
-def source_stopped(items):
-    return items[0]["status"] == "http_error" and items[0].get("detail") in {"401", "403", "429"}
-
-
 def collect_news(symbols, report):
     results = {}
-    stopped = False
+    stopped = []
     for stage, pending, workers in (("Collecting news", symbols, 12),
                                    ("Retrying news errors", None, 6)):
         if stopped:
@@ -256,9 +252,13 @@ def collect_news(symbols, report):
                 batch = pending[offset:offset + workers]
                 for symbol, items in zip(batch, pool.map(read_ticker, batch), strict=True):
                     results[symbol] = (items, datetime.now(timezone.utc))
-                    stopped |= source_stopped(items)
+                    code = items[0].get("detail")
+                    if items[0]["status"] == "http_error" and code in {"401", "403", "429"}:
+                        stopped.append((symbol, code))
                 report(stage, offset + len(batch), len(pending))
                 if stopped:
+                    codes = ", ".join(f"{symbol} HTTP {code}" for symbol, code in stopped)
+                    report(f"TradingView news stopped ({codes})", len(results), len(symbols))
                     break
     return results, stopped
 
@@ -302,7 +302,8 @@ def run(folder, report, *, limit=None, news_tickers=None, news_per_ticker=None, 
     retained, status = save_week(output, day, started, stocks, articles, checked, errors,
                                  reviewed, excluded, market, len(symbols) - len(stocks) + market_gap)
     return {"trading_date": day.isoformat(), "started": started.isoformat(), "stocks": len(stocks),
-            "news": retained, "news_checked": checked, "news_errors": errors, "status": status,
+            "news": retained, "news_checked": checked, "news_target": len(selection),
+            "news_errors": errors, "news_stop_codes": sorted({code for _, code in stopped}), "status": status,
             "file": output.name, "market": market}
 
 

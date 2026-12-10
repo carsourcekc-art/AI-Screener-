@@ -26,9 +26,12 @@ def add_result(page, receipt, repository_url, tag, asset, run_id, attempt):
     details = f"{repository_url}/actions/runs/{run_id}/attempts/{attempt}"
     status = {"Complete": "Complete", "Complete with gaps": "Complete with gaps"}[receipt["status"]]
     brief = (f"{status}. {receipt['news']:,} headlines retained across the week. "
-             f"News checked for {receipt['news_checked']:,} tickers.")
+             f"News attempted for {receipt['news_checked']:,} of {receipt['news_target']:,} tickers.")
     if receipt["news_errors"]:
         brief += f" {receipt['news_errors']:,} news checks failed."
+    if receipt["news_stop_codes"]:
+        codes = ", ".join(f"HTTP {code}" for code in receipt["news_stop_codes"])
+        brief += f" TradingView stopped news collection ({codes})."
     row = (f"| {trading_date} | {when:%b %d, %Y %I:%M %p} | {receipt['stocks']:,} | "
            f"[Download Excel]({download}) | {brief} [Run details]({details}) {marker} |")
     table_end = lines.index(MARKER)
