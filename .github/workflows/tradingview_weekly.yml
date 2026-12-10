@@ -1,0 +1,39 @@
+name: TradingView Weekly Screener
+
+on:
+  workflow_dispatch:
+    inputs:
+      ticker_limit:
+        description: Optional ticker limit for a small test
+        type: string
+      news_tickers:
+        description: Optional number of tickers to check for news
+        type: string
+      news_per_ticker:
+        description: Optional incoming headline limit per ticker
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tradingview-weekly-workbook
+  cancel-in-progress: false
+
+jobs:
+  weekly_screener:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r weekly_tradingview/requirements.txt
+      - name: Run the screener and update the weekly download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TICKER_LIMIT: ${{ inputs.ticker_limit }}
+          NEWS_TICKERS: ${{ inputs.news_tickers }}
+          NEWS_PER_TICKER: ${{ inputs.news_per_ticker }}
+        run: bash weekly_tradingview/github/run_weekly.sh
