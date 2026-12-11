@@ -1,6 +1,9 @@
 name: TradingView Weekly Screener
 
 on:
+  schedule:
+    - cron: '0 21 * * 1-5'
+      timezone: America/Chicago
   workflow_dispatch:
     inputs:
       ticker_limit:
