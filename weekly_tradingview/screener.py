@@ -11,6 +11,7 @@ from urllib.parse import unquote, urlsplit
 from zoneinfo import ZoneInfo
 
 from openpyxl import Workbook, load_workbook
+from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 
@@ -83,6 +84,8 @@ def link(cell, url):
 
 
 def append(sheet, row):
+    # Strip invalid control characters before openpyxl creates cells.
+    row = [ILLEGAL_CHARACTERS_RE.sub("", value) if isinstance(value, str) else value for value in row]
     sheet.append(row)
     for cell in sheet[sheet.max_row]:
         if isinstance(cell.value, str):
