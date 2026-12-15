@@ -113,3 +113,11 @@ if receipt["news_stop_codes"]:
              f'{receipt["news_checked"]:,} of {receipt["news_target"]:,} tickers. '
              'Partial results were published.')
 PY
+
+# Archive full runs only. The dated copy survives until the upload step finishes.
+if [[ -z "${TICKER_LIMIT:-}${NEWS_TICKERS:-}${NEWS_PER_TICKER:-}" ]]; then
+    run_date=$(TZ=America/Chicago date -d "$started" +%F)
+    archive="$RUNNER_TEMP/TradingView_Screener_$run_date.xlsx"
+    mv "$workspace/$asset" "$archive"
+    printf 'archive=%s\nmonth=%s\n' "$archive" "${run_date:0:7}" >> "$GITHUB_OUTPUT"
+fi

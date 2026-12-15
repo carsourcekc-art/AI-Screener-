@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlsplit
 from zoneinfo import ZoneInfo
 
 from openpyxl import Workbook, load_workbook
-from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
+from openpyxl.cell.cell import Cell, ILLEGAL_CHARACTERS_RE
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 
@@ -84,15 +84,21 @@ def link(cell, url):
 
 
 def append(sheet, row):
-    # Strip invalid control characters before openpyxl creates cells.
-    row = [ILLEGAL_CHARACTERS_RE.sub("", value) if isinstance(value, str) else value for value in row]
-    sheet.append(row)
-    for cell in sheet[sheet.max_row]:
-        if isinstance(cell.value, str):
+    # Create cells once so adding a row does not rescan the whole sheet.
+    cells = []
+    for value in row:
+        if isinstance(value, str):
+            cell = Cell(sheet, value=ILLEGAL_CHARACTERS_RE.sub("", value))
             cell.data_type = "s"
-    if sheet.max_row % 2 == 0:
-        for cell in sheet[sheet.max_row]:
-            cell.fill = PatternFill("solid", fgColor="BEE3F2")
+        else:
+            cell = Cell(sheet, value=value)
+        cells.append(cell)
+    sheet.append(cells)
+    if cells[0].row % 2 == 0:
+        fill = PatternFill("solid", fgColor="BEE3F2")
+        for cell in cells:
+            cell.fill = fill
+    return cells
 
 
 def create_sheet(book, name, headers):
@@ -153,11 +159,11 @@ def save_week(output, day, started, stocks, articles, checked, errors, reviewed,
         news_sheet.delete_rows(2, news_sheet.max_row - 1)
     for symbol, stories in sorted(selected.items()):
         for story in stories:
-            append(news_sheet, [symbol, story["title"], story["published"], story["url"],
+            cells = append(news_sheet, [symbol, story["title"], story["published"], story["url"],
                                 story.get("publisher") or publisher(story["url"]),
                                 story["first_seen"], story["day"],
                                 ("General", "Company news", "Catalyst")[priority(story["title"])]])
-            link(news_sheet.cell(news_sheet.max_row, 4), story["url"])
+            link(cells[3], story["url"])
 
     first_stock_row = stock_sheet.max_row + 1
     for symbol, values in stocks.items():
@@ -173,18 +179,18 @@ def save_week(output, day, started, stocks, articles, checked, errors, reviewed,
             if code in {"earnings_release_date", "earnings_release_next_date"} and isinstance(value, (int, float)):
                 value = datetime.fromtimestamp(value, timezone.utc).isoformat()
             native.append(value)
-        append(stock_sheet, row + native)
-        link(stock_sheet.cell(stock_sheet.max_row, 8), featured.get("url"))
+        cells = append(stock_sheet, row + native)
+        link(cells[7], featured.get("url"))
     status = "Complete with gaps" if errors or missing or checked < len(stocks) or not market else "Complete"
     daily = book["Trading Days"]
-    append(daily, [day.isoformat(), snapshot, len(stocks), total_news, status, "Open stock rows"])
-    daily.cell(daily.max_row, 6).hyperlink = f"#'All Stocks'!A{first_stock_row}"
+    cells = append(daily, [day.isoformat(), snapshot, len(stocks), total_news, status, "Open stock rows"])
+    cells[5].hyperlink = f"#'All Stocks'!A{first_stock_row}"
     append(runs, [snapshot, day.isoformat(), len(stocks), total_news, checked, errors, reviewed,
                   ", ".join(f"{reason} ({count})" for reason, count in sorted(excluded.items())), status])
     summary = book["Market Summary"]
     for section, item, change, details, url in market:
-        append(summary, [day.isoformat(), snapshot, section, item, change, details, url])
-        link(summary.cell(summary.max_row, 7), url)
+        cells = append(summary, [day.isoformat(), snapshot, section, item, change, details, url])
+        link(cells[6], url)
     for sheet in book:
         sheet.auto_filter.ref = f"A1:{get_column_letter(sheet.max_column)}{sheet.max_row}"
     atomic_save(book, output)

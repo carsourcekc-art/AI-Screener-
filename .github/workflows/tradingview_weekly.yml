@@ -2,8 +2,8 @@ name: TradingView Weekly Screener
 
 on:
   schedule:
-    - cron: '0 21 * * 1-5'
-      timezone: America/Chicago
+    - cron: '0 2 * * 2-6'
+    - cron: '0 3 * * 2-6'
   workflow_dispatch:
     inputs:
       ticker_limit:
@@ -26,17 +26,56 @@ concurrency:
 jobs:
   weekly_screener:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
+      - name: Select 9 p.m. Central
+        id: schedule
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          offset=$(TZ=America/Chicago date +%z)
+          if [[ "$EVENT" != schedule || "$offset:$CRON" == '-0500:0 2 * * 2-6' || "$offset:$CRON" == '-0600:0 3 * * 2-6' ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.schedule.outputs.run == 'true'
       - uses: actions/setup-python@v5
+        if: steps.schedule.outputs.run == 'true'
         with:
           python-version: '3.12'
       - run: python -m pip install -r weekly_tradingview/requirements.txt
+        if: steps.schedule.outputs.run == 'true'
       - name: Run the screener and update the weekly download
+        id: workbook
+        if: steps.schedule.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TICKER_LIMIT: ${{ inputs.ticker_limit }}
           NEWS_TICKERS: ${{ inputs.news_tickers }}
           NEWS_PER_TICKER: ${{ inputs.news_per_ticker }}
         run: bash weekly_tradingview/github/run_weekly.sh
+      - name: Save the dated workbook to Google Drive
+        if: steps.workbook.outputs.archive != ''
+        env:
+          DRIVE_CONFIG: ${{ secrets.SCREENER_DRIVE_RCLONE_CONFIG }}
+          WORKBOOK: ${{ steps.workbook.outputs.archive }}
+          MONTH: ${{ steps.workbook.outputs.month }}
+        run: |
+          if [[ -z "$DRIVE_CONFIG" ]]; then
+            echo "::warning::Google Drive upload needs the SCREENER_DRIVE_RCLONE_CONFIG repository secret."
+            echo "Google Drive upload pending authorization. The workbook is available on GitHub." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          umask 077
+          config=$(mktemp)
+          trap 'rm -f "$config"' EXIT
+          printf '%s\n' "$DRIVE_CONFIG" > "$config"
+          unset DRIVE_CONFIG
+          if ! command -v rclone >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq rclone
+          fi
+          target="screener:$MONTH/$(basename "$WORKBOOK")"
+          rclone --config "$config" --drive-root-folder-id 1VsDXF1VV_sr4HFj3yC_LoXaCQU1oX2bk copyto "$WORKBOOK" "$target" --checksum
+          echo "Google Drive saved $MONTH/$(basename "$WORKBOOK")." >> "$GITHUB_STEP_SUMMARY"
