@@ -36,6 +36,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: main
+          fetch-depth: 2
       - name: Check Central time and skip a completed evening run
         id: schedule
         env:
@@ -44,7 +45,7 @@ jobs:
           python3 - <<'PY'
           from datetime import datetime, timedelta
           from pathlib import Path
-          import json, os, re
+          import json, os, re, subprocess
           from zoneinfo import ZoneInfo
           now = datetime.now(ZoneInfo('America/Chicago'))
           event = os.environ['EVENT']
@@ -57,8 +58,8 @@ jobs:
                   print('A complete evening workbook is already published for this date.')
                   raise SystemExit(0)
           if event == 'push':
-              payload = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
-              files = [f for f in (payload.get('head_commit') or {}).get('added', []) if re.fullmatch(r'weekly_tradingview/requests/\d{4}-\d{2}-\d{2}\.json',f)]
+              changed = subprocess.check_output(['git','diff-tree','--root','--no-commit-id','--diff-filter=AM','--name-only','-r',os.environ['GITHUB_SHA']],text=True).splitlines()
+              files = [f for f in changed if re.fullmatch(r'weekly_tradingview/requests/\d{4}-\d{2}-\d{2}\.json',f)]
               if len(files) != 1:
                   raise SystemExit('Expected a single newly added date request.')
               req = json.loads(Path(files[0]).read_text())
