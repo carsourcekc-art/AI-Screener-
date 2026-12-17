@@ -116,8 +116,10 @@ PY
 
 # Archive full runs only. The dated copy survives until the upload step finishes.
 if [[ -z "${TICKER_LIMIT:-}${NEWS_TICKERS:-}${NEWS_PER_TICKER:-}" ]]; then
-    run_date=$(TZ=America/Chicago date -d "$started" +%F)
+    run_date=$(python -c 'import json,sys; from datetime import date; print(date.fromisoformat(json.load(open(sys.argv[1]))["trading_date"]))' "$workspace/results/latest.json")
     archive="$RUNNER_TEMP/TradingView_Screener_$run_date.xlsx"
     mv "$workspace/$asset" "$archive"
-    printf 'archive=%s\nmonth=%s\n' "$archive" "${run_date:0:7}" >> "$GITHUB_OUTPUT"
+    archive_receipt="$RUNNER_TEMP/TradingView_Screener_${run_date}_receipt.json"
+    cp "$workspace/results/latest.json" "$archive_receipt"
+    printf 'archive=%s\nreceipt=%s\nmonth=%s\ntrading_date=%s\n' "$archive" "$archive_receipt" "${run_date:0:7}" "$run_date" >> "$GITHUB_OUTPUT"
 fi
