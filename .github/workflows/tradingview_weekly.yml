@@ -93,7 +93,7 @@ jobs:
             ${{ steps.workbook.outputs.archive }}
             ${{ steps.workbook.outputs.receipt }}
           if-no-files-found: error
-          retention-days: 2
+          retention-days: 4
       - name: Save workbook directly to Google Drive when configured
         if: steps.workbook.outputs.archive != ''
         env:
