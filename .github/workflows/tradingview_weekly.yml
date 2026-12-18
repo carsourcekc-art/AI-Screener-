@@ -2,8 +2,6 @@ name: TradingView Weekly Screener
 
 on:
   schedule:
-    - cron: '0 21 * * 1-5'
-      timezone: America/Chicago
     - cron: '20 21 * * 1-5'
       timezone: America/Chicago
   push:
@@ -52,11 +50,6 @@ jobs:
           if event == 'schedule':
               if now.weekday() >= 5 or now.hour < 21:
                   raise SystemExit('The scheduled event arrived outside its Central evening window. No mislabeled workbook was written.')
-              label = now.strftime('%b %d, %Y')
-              rows = Path('weekly_tradingview/past_runs/README.md').read_text().splitlines()
-              if any(row.startswith(f'| {label} | {label} ') and re.search(r' \| (?:Complete\.) ',row) and re.search(r' (?:09|10|11):\d\d PM \|',row) for row in rows):
-                  print('A complete evening workbook is already published for this date.')
-                  raise SystemExit(0)
           if event == 'push':
               changed = subprocess.check_output(['git','diff-tree','--root','--no-commit-id','--diff-filter=AM','--name-only','-r',os.environ['GITHUB_SHA']],text=True).splitlines()
               files = [f for f in changed if re.fullmatch(r'weekly_tradingview/requests/\d{4}-\d{2}-\d{2}\.json',f)]
@@ -67,6 +60,12 @@ jobs:
               if req.get('date') != actual or Path(files[0]).stem != actual:
                   raise SystemExit(f'The live source is labeled {actual}, not the requested date. No replacement produced.')
               print(f'Running a recovery snapshot labeled {actual}; start time is recorded as observed.')
+          if event in {'schedule', 'push'} and now.weekday() < 5 and now.hour >= 21:
+              label = now.strftime('%b %d, %Y')
+              rows = Path('weekly_tradingview/past_runs/README.md').read_text().splitlines()
+              if any(row.startswith(f'| {label} | {label} ') and re.search(r' \| (?:Complete\.) ',row) and re.search(r' (?:09|10|11):\d\d PM \|',row) for row in rows):
+                  print('A complete evening workbook is already published for this date.')
+                  raise SystemExit(0)
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
               out.write('run=true\n')
           PY
