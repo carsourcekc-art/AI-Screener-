@@ -22,6 +22,7 @@ on:
 permissions:
   contents: write
   actions: read
+  id-token: write
 
 concurrency:
   group: tradingview-weekly-workbook
@@ -89,6 +90,20 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
+          if [[ -s weekly_tradingview/github/drive_oidc_endpoint.txt ]]; then
+            unset DRIVE_CONFIG
+            python - <<'PY'
+          from pathlib import Path
+          from drive_oidc import Gateway
+          endpoint = Path("weekly_tradingview/github/drive_oidc_endpoint.txt").read_text().strip()
+          result = Gateway(endpoint).control("probe")
+          if result.get("verified") is not True:
+              raise SystemExit("Private Drive OIDC root read probe failed.")
+          print("GitHub OIDC and private Drive root read verified; file upload has not been tested.")
+          PY
+            echo "GitHub OIDC and private Drive root read verified; file upload has not been tested." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if [[ -z "$DRIVE_CONFIG" ]]; then
             echo "Required SCREENER_DRIVE_RCLONE_CONFIG is absent."
             exit 1
@@ -121,7 +136,10 @@ jobs:
           if [[ "$MODE" == bootstrap ]]; then
             args+=(--request weekly_tradingview/github/monthly_recovery.json)
           fi
-          if [[ -n "$DRIVE_CONFIG" ]]; then
+          if [[ -s weekly_tradingview/github/drive_oidc_endpoint.txt ]]; then
+            endpoint=$(cat weekly_tradingview/github/drive_oidc_endpoint.txt)
+            args+=(--drive "$endpoint")
+          elif [[ -n "$DRIVE_CONFIG" ]]; then
             config=$(mktemp)
             trap 'rm -f "$config"' EXIT
             printf '%s\n' "$DRIVE_CONFIG" > "$config"

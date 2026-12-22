@@ -82,15 +82,20 @@ def deliver(repo, month, bundle, remote, summary):
     if marker in release["body"].splitlines():
         print("GitHub and Drive already verified.")
         return
-    publish(bundle, remote)
-    # Publish exact named files in the monthly folder as well as the transactional generation.
-    directory = remote.rstrip("/") + "/" + month.strftime("%Y-%m")
-    for group in CAP_GROUPS:
-        for ext in ("csv", "parquet"):
-            name = f"{month:%Y_%m}_{group}.{ext}"
-            rclone("copyto", bundle/name, f"{directory}/{name}", "--checksum")
-            if rclone("cat", f"{directory}/{name}").stdout != (bundle/name).read_bytes():
-                raise RuntimeError(f"Drive visible file verification failed: {name}")
+    if remote.startswith("https://script.google.com/"):
+        from drive_oidc import publish as publish_oidc
+        if publish_oidc(bundle, remote) != generation:
+            raise RuntimeError("Drive OIDC publication revision did not verify.")
+    else:
+        publish(bundle, remote)
+        # Publish exact named files in the monthly folder as well as the transactional generation.
+        directory = remote.rstrip("/") + "/" + month.strftime("%Y-%m")
+        for group in CAP_GROUPS:
+            for ext in ("csv", "parquet"):
+                name = f"{month:%Y_%m}_{group}.{ext}"
+                rclone("copyto", bundle/name, f"{directory}/{name}", "--checksum")
+                if rclone("cat", f"{directory}/{name}").stdout != (bundle/name).read_bytes():
+                    raise RuntimeError(f"Drive visible file verification failed: {name}")
     gh("release", "edit", tag(month), "--repo", repo, "--notes", release["body"].replace("Google Drive publication not yet verified", "Google Drive CSV and Parquet validated") + "\n\n" + marker)
     print("Private Google Drive CSV and Parquet verified.")
     if summary:
