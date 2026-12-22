@@ -121,5 +121,8 @@ if [[ -z "${TICKER_LIMIT:-}${NEWS_TICKERS:-}${NEWS_PER_TICKER:-}" ]]; then
     mv "$workspace/$asset" "$archive"
     archive_receipt="$RUNNER_TEMP/TradingView_Screener_${run_date}_receipt.json"
     cp "$workspace/results/latest.json" "$archive_receipt"
+    PYTHONPATH=weekly_tradingview python weekly_tradingview/github/export_month.py "$run_date" \
+        --workbook "$archive" --started "$started" --run-id "$GITHUB_RUN_ID" \
+        --news "$workspace/results/latest_news.json" >> "$GITHUB_STEP_SUMMARY"
     printf 'archive=%s\nreceipt=%s\nmonth=%s\ntrading_date=%s\n' "$archive" "$archive_receipt" "${run_date:0:7}" "$run_date" >> "$GITHUB_OUTPUT"
 fi

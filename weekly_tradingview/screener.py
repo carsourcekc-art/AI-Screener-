@@ -15,6 +15,7 @@ from openpyxl.cell.cell import Cell, ILLEGAL_CHARACTERS_RE
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 
+from catalysts import classify
 from headlines import priority, rank, weekly_selection
 from ticker_news import read_ticker
 from universe import DISCOVERY_COLUMNS, discover, exclusion, request_scan
@@ -47,7 +48,7 @@ SECTORS = {
 
 def session_date(instant):
     local = instant.astimezone(CENTRAL)
-    return local.date() - timedelta(days=int(local.hour < 5))
+    return local.date() - timedelta(days=int(local.hour < 6))
 
 
 def workbook_path(folder, day):
@@ -290,10 +291,10 @@ def run(folder, report, *, limit=None, news_tickers=None, news_per_ticker=None, 
             reason = exclusion(symbol, row)
             if reason:
                 excluded[reason] = excluded.get(reason, 0) + 1
-            elif row["close"] is not None:
+            else:
                 stocks[symbol] = row
         report("Collecting stock fields", min(start + 100, len(symbols)), len(symbols))
-    if not stocks:
+    if not any(isinstance(row.get('close'), (float, int)) and row['close'] > 0 for row in stocks.values()):
         raise RuntimeError("TradingView returned no usable stock prices.")
 
     selection = list(stocks)[:news_tickers]
@@ -302,6 +303,20 @@ def run(folder, report, *, limit=None, news_tickers=None, news_per_ticker=None, 
     errors = sum(news_failed(items) for items, _ in news_results.values())
     articles = {symbol: article_rows(items, cutoff, monday, day, news_per_ticker)
                 for symbol, (items, cutoff) in news_results.items()}
+    monthly_news = []
+    for symbol, (items, observed) in news_results.items():
+        exchange, ticker = symbol.split(":", 1)
+        for item in items:
+            if item["status"] != "ok" or datetime.fromisoformat(item["published_at"]) > observed:
+                continue
+            category, significance, direction = classify(item["title"])
+            monthly_news.append({"symbol":symbol, "exchange":exchange, "ticker":ticker,
+                "title":item["title"], "url":item["url"], "source_id":item["url"].rstrip("/"),
+                "publisher":item.get("publisher") or publisher(item["url"]), "published":item["published_at"],
+                "first_seen":observed.isoformat(), "day":item["published_at"][:10],
+                "category":category, "significance":significance, "direction":direction})
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "latest_news.json").write_text(json.dumps(monthly_news, ensure_ascii=False), encoding="utf-8")
     feed = []
     if not stopped:
         with ThreadPoolExecutor(max_workers=2) as pool:

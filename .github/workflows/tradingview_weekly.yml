@@ -1,16 +1,20 @@
-name: TradingView Weekly Screener
+name: TradingView Screener
 
 on:
   schedule:
-    - cron: '20 21 * * 1-5'
+    - cron: '30 20 * * 1-5'
+      timezone: America/Chicago
+    - cron: '45 21 * * 1-5'
       timezone: America/Chicago
   push:
     branches: [main]
-    paths: ['weekly_tradingview/requests/*.json']
+    paths:
+      - 'weekly_tradingview/requests/*.json'
+      - 'weekly_tradingview/github/monthly_recovery.json'
   workflow_dispatch:
     inputs:
       ticker_limit:
-        description: Optional ticker limit for a small test
+        description: Optional ticker cap for a test
         type: string
       news_tickers:
         description: Optional number of tickers to check for news
@@ -27,74 +31,72 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  weekly_screener:
+  screener:
+    if: github.event.repository.private == true
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: weekly_tradingview
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: main
           fetch-depth: 2
-      - name: Check Central time and skip a completed evening run
-        id: schedule
-        env:
-          EVENT: ${{ github.event_name }}
-        run: |
-          python3 - <<'PY'
-          from datetime import datetime, timedelta
-          from pathlib import Path
-          import json, os, re, subprocess
-          from zoneinfo import ZoneInfo
-          now = datetime.now(ZoneInfo('America/Chicago'))
-          event = os.environ['EVENT']
-          if event == 'schedule':
-              if now.weekday() >= 5 or now.hour < 21:
-                  raise SystemExit('The scheduled event arrived outside its Central evening window. No mislabeled workbook was written.')
-          if event == 'push':
-              changed = subprocess.check_output(['git','diff-tree','--root','--no-commit-id','--diff-filter=AM','--name-only','-r',os.environ['GITHUB_SHA']],text=True).splitlines()
-              files = [f for f in changed if re.fullmatch(r'weekly_tradingview/requests/\d{4}-\d{2}-\d{2}\.json',f)]
-              if len(files) != 1:
-                  raise SystemExit('Expected a single newly added date request.')
-              req = json.loads(Path(files[0]).read_text())
-              actual = (now.date()-timedelta(days=int(now.hour<5))).isoformat()
-              if req.get('date') != actual or Path(files[0]).stem != actual:
-                  raise SystemExit(f'The live source is labeled {actual}, not the requested date. No replacement produced.')
-              print(f'Running a recovery snapshot labeled {actual}; start time is recorded as observed.')
-          if event in {'schedule', 'push'} and now.weekday() < 5 and now.hour >= 21:
-              label = now.strftime('%b %d, %Y')
-              rows = Path('weekly_tradingview/past_runs/README.md').read_text().splitlines()
-              if any(row.startswith(f'| {label} | {label} ') and re.search(r' \| (?:Complete\.) ',row) and re.search(r' (?:09|10|11):\d\d PM \|',row) for row in rows):
-                  print('A complete evening workbook is already published for this date.')
-                  raise SystemExit(0)
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-              out.write('run=true\n')
-          PY
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        if: steps.schedule.outputs.run == 'true'
         with:
           python-version: '3.12'
       - run: python -m pip install -r weekly_tradingview/requirements.txt
-        if: steps.schedule.outputs.run == 'true'
-      - name: Run full screener and publish results
-        id: workbook
-        if: steps.schedule.outputs.run == 'true'
+      - name: Determine collection or recovery
+        id: action
         env:
-          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          from datetime import datetime
+          import json, os, re, subprocess
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          import pandas_market_calendars as calendars
+          from monthly import trading_date
+          event = os.environ["EVENT"]
+          changed = []
+          if event == "push":
+              changed = subprocess.check_output(["git", "diff-tree", "--root", "--no-commit-id",
+                  "--diff-filter=AM", "--name-only", "-r", os.environ["GITHUB_SHA"]], text=True).splitlines()
+          now = datetime.now(ZoneInfo("America/Chicago"))
+          day = trading_date(now).isoformat()
+          recovery_path = "weekly_tradingview/github/monthly_recovery.json"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              if recovery_path in changed:
+                  print("mode=recover", file=out)
+              elif event == "workflow_dispatch":
+                  print("mode=collect", file=out)
+              else:
+                  if event == "push":
+                      requests = [path for path in changed if re.fullmatch(r"weekly_tradingview/requests/\d{4}-\d{2}-\d{2}\.json", path)]
+                      if len(requests) != 1 or json.loads(Path(requests[0]).read_text()) != {"date":day} or Path(requests[0]).stem != day:
+                          raise SystemExit("The live snapshot date is different from the requested date.")
+                  if calendars.get_calendar("NYSE").schedule(start_date=day, end_date=day).empty:
+                      print(f"NYSE was closed on {day}.")
+                  else:
+                      saved = subprocess.check_output(["python", "weekly_tradingview/github/export_month.py", day, "--check"], text=True).strip()
+                      if saved == "yes":
+                          print(f"Verified GitHub monthly files already contain {day}.")
+                      else:
+                          print("mode=collect", file=out)
+          PY
+      - name: Recover monthly files from a completed GitHub workbook
+        if: steps.action.outputs.mode == 'recover'
+        run: python weekly_tradingview/github/recover_month.py weekly_tradingview/github/monthly_recovery.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Run TradingView and verify GitHub downloads
+        id: workbook
+        if: steps.action.outputs.mode == 'collect'
+        env:
           TICKER_LIMIT: ${{ inputs.ticker_limit }}
           NEWS_TICKERS: ${{ inputs.news_tickers }}
           NEWS_PER_TICKER: ${{ inputs.news_per_ticker }}
         run: bash weekly_tradingview/github/run_weekly.sh
-      - name: Retain a private verified-workbook handoff
-        if: steps.workbook.outputs.archive != ''
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: tradingview-daily-${{ steps.workbook.outputs.trading_date }}
-          path: |
-            ${{ steps.workbook.outputs.archive }}
-            ${{ steps.workbook.outputs.receipt }}
-          if-no-files-found: error
-          retention-days: 4
-      - name: Save workbook directly to Google Drive when configured
+      - name: Optional direct Google Drive workbook copy
         if: steps.workbook.outputs.archive != ''
         env:
           DRIVE_CONFIG: ${{ secrets.SCREENER_DRIVE_RCLONE_CONFIG }}
@@ -103,8 +105,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -z "$DRIVE_CONFIG" ]]; then
-            echo '::notice::The private handoff artifact is ready. The connected Drive transfer verifies the separate destination.'
-            echo 'Private workbook artifact available. Drive transfer handled separately.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Private GitHub downloads verified. Direct Drive upload is unavailable.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           umask 077
