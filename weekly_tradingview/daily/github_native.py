@@ -77,7 +77,7 @@ def deliver(repo, month, bundle, remote, summary):
         if summary:
             with summary.open("a") as out:
                 out.write("\nPrivate GitHub CSV verified. Direct Google Drive credentials unavailable to this runner.\n")
-        return
+        raise RuntimeError("Private GitHub CSV is saved and verified, but required Google Drive delivery is not configured. Recovery can retry delivery without collecting again.")
     marker = f"Drive verified revision {generation}"
     if marker in release["body"].splitlines():
         print("GitHub and Drive already verified.")
