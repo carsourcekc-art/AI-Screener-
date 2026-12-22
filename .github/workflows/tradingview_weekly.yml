@@ -17,7 +17,7 @@ on:
         description: Run type
         type: choice
         default: recovery
-        options: [recovery, manual_snapshot, smoke]
+        options: [recovery, manual_snapshot, smoke, drive_probe]
 
 permissions:
   contents: write
@@ -82,8 +82,35 @@ jobs:
       - name: Verify TradingView access
         if: steps.action.outputs.mode == 'smoke'
         run: python weekly_tradingview/daily/run_daily.py --smoke
+      - name: Verify private Google Drive connection
+        if: steps.action.outputs.mode == 'drive_probe'
+        env:
+          DRIVE_CONFIG: ${{ secrets.SCREENER_DRIVE_RCLONE_CONFIG }}
+        run: |
+          set -euo pipefail
+          umask 077
+          if [[ -z "$DRIVE_CONFIG" ]]; then
+            echo "Required SCREENER_DRIVE_RCLONE_CONFIG is absent."
+            exit 1
+          fi
+          temp=$(mktemp -d)
+          trap 'rm -rf "$temp"' EXIT
+          printf '%s\n' "$DRIVE_CONFIG" > "$temp/rclone.conf"
+          unset DRIVE_CONFIG
+          export RCLONE_CONFIG="$temp/rclone.conf"
+          export RCLONE_DRIVE_ROOT_FOLDER_ID=1VsDXF1VV_sr4HFj3yC_LoXaCQU1oX2bk
+          printf 'TradingView private Drive write and readback probe: %s/%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$temp/receipt.txt"
+          target="screener:daily/.connection-test/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
+          if ! rclone copyto --immutable "$temp/receipt.txt" "$target" >/dev/null 2>&1 ||
+             ! rclone cat "$target" > "$temp/readback.txt" 2>/dev/null ||
+             ! cmp -s "$temp/receipt.txt" "$temp/readback.txt"; then
+            echo "Google Drive write/readback verification failed."
+            exit 1
+          fi
+          echo "Private Google Drive write/readback verified. No screener collection ran."
+          echo "Private Google Drive write/readback verified. No screener collection ran." >> "$GITHUB_STEP_SUMMARY"
       - name: Run and validate private monthly CSV and Drive files
-        if: steps.action.outputs.mode != 'smoke'
+        if: steps.action.outputs.mode != 'smoke' && steps.action.outputs.mode != 'drive_probe'
         env:
           MODE: ${{ steps.action.outputs.mode }}
           DRIVE_CONFIG: ${{ secrets.SCREENER_DRIVE_RCLONE_CONFIG }}
@@ -105,7 +132,7 @@ jobs:
           unset DRIVE_CONFIG
           python weekly_tradingview/daily/github_native.py --root "$RUNNER_TEMP/daily" --mode "$MODE" "${args[@]}"
       - name: Retain incomplete collection checkpoint
-        if: failure() && steps.action.outputs.mode != 'bootstrap'
+        if: failure() && steps.action.outputs.mode != 'bootstrap' && steps.action.outputs.mode != 'drive_probe'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: tradingview-recovery-${{ steps.action.outputs.date }}-${{ github.run_id }}-${{ github.run_attempt }}
