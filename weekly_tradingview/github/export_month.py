@@ -20,7 +20,7 @@ LABELS = Path(__file__).resolve().parents[1] / "fields.txt"
 ALIASES = {"Ticker": "ticker", "Company name": "company_name", "Regular session price": "close",
            "Previous regular session close": "previous_close", "Market capitalization": "market_cap",
            "4 hour bar change percent": "performance_4_hours"}
-NUMERIC = pa.decimal128(34, 10)
+NUMERIC = pa.decimal128(38, 10)
 TEXT = {"Ticker", "Company name", "Exchange", "Sector", "Industry", "Most recent earnings date",
         "Upcoming earnings date", "Analyst consensus rating"}
 KEYS = {"trading_date", "snapshot_id", "security_id", "collected_at", "market_cap_category", "market_cap_quality"}
