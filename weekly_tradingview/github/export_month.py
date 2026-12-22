@@ -47,9 +47,13 @@ def transform(value, kind):
         return ""
     if kind == pa.int32():
         return int(x)
+    max_places = kind.precision - kind.scale
+    if x and x.adjusted() >= max_places:
+        return ""
     with localcontext() as context:
-        context.prec = 40
-        return format(x.quantize(Decimal("0.0000000001")), "f")
+        context.prec = kind.precision + 2
+        rounded = x.quantize(Decimal("0.0000000001"))
+    return "" if rounded and rounded.adjusted() >= max_places else format(rounded, "f")
 
 
 def capitalization(stock):

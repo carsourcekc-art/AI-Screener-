@@ -55,6 +55,8 @@ asset = sys.argv[2]
 print(f'**{receipt["trading_date"]}** · {receipt["status"]}')
 print(f'\n{receipt["stocks"]:,} stocks · {receipt["news"]:,} headlines retained · '
       f'news attempted for {receipt["news_checked"]:,} of {receipt["news_target"]:,} tickers')
+if receipt.get("field_fallback"):
+    print('\nTradingView rejected optional columns. Available core data was preserved.')
 if receipt["news_stop_codes"]:
     codes = ', '.join(f'HTTP {code}' for code in receipt['news_stop_codes'])
     print(f'\nTradingView stopped news collection ({codes}). The download is partial.')
@@ -75,32 +77,50 @@ if [[ "$release_exists" == 0 ]]; then
     gh release create "$tag" "$workspace/$asset" --title "${file%.xlsx}" --notes-file "$workspace/notes.md" --latest=false
 else
     gh release upload "$tag" "$workspace/$asset"
-    gh release edit "$tag" --notes-file "$workspace/notes.md"
+    if ! gh release edit "$tag" --notes-file "$workspace/notes.md"; then
+        echo "::warning::The workbook was uploaded, but the release summary could not be refreshed."
+    fi
 fi
 cat "$workspace/notes.md" >> "$GITHUB_STEP_SUMMARY"
 
-# Publish the dated index only after GitHub has accepted the workbook download.
-index_path=weekly_tradingview/past_runs/README.md
-index_worktree="$workspace/index"
-git config user.name 'github-actions[bot]'
-git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-git fetch --no-tags origin main
-git worktree add --detach "$index_worktree" FETCH_HEAD
-for attempt in 1 2 3; do
-    git -C "$index_worktree" fetch --no-tags origin main
-    git -C "$index_worktree" reset --hard FETCH_HEAD
-    python weekly_tradingview/github/publish_results.py "$index_worktree/$index_path" \
-        "$workspace/results/latest.json" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
-        "$tag" "$asset" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
-    git -C "$index_worktree" add "$index_path"
-    if git -C "$index_worktree" diff --cached --quiet; then break; fi
-    git -C "$index_worktree" commit -m "Index TradingView results for run $GITHUB_RUN_ID"
-    if git -C "$index_worktree" push origin HEAD:main; then break; fi
-    if [[ "$attempt" == 3 ]]; then
-        printf '%s\n' 'The workbook is available in Releases. Updating the dated downloads page failed.' >&2
-        exit 1
-    fi
-done
+# Archive full runs only. The dated copy survives until the upload step finishes.
+if [[ -z "${TICKER_LIMIT:-}${NEWS_TICKERS:-}${NEWS_PER_TICKER:-}" ]] &&
+    python -c 'import json,sys; sys.exit(bool(json.load(open(sys.argv[1]))["news_stop_codes"]))' "$workspace/results/latest.json"; then
+    run_date=$(python -c 'import json,sys; from datetime import date; print(date.fromisoformat(json.load(open(sys.argv[1]))["trading_date"]))' "$workspace/results/latest.json")
+    archive="$RUNNER_TEMP/TradingView_Screener_$run_date.xlsx"
+    mv "$workspace/$asset" "$archive"
+    archive_receipt="$RUNNER_TEMP/TradingView_Screener_${run_date}_receipt.json"
+    cp "$workspace/results/latest.json" "$archive_receipt"
+    PYTHONPATH=weekly_tradingview python weekly_tradingview/github/export_month.py "$run_date" \
+        --workbook "$archive" --started "$started" --run-id "$GITHUB_RUN_ID" \
+        --news "$workspace/results/latest_news.json" >> "$GITHUB_STEP_SUMMARY"
+    printf 'archive=%s\nreceipt=%s\nmonth=%s\ntrading_date=%s\n' "$archive" "$archive_receipt" "${run_date:0:7}" "$run_date" >> "$GITHUB_OUTPUT"
+fi
+
+update_results_index() {
+    # Publish the dated index only after GitHub has accepted the workbook download.
+    index_path=weekly_tradingview/past_runs/README.md
+    index_worktree="$workspace/index"
+    git config user.name 'github-actions[bot]' || return 1
+    git config user.email '41898282+github-actions[bot]@users.noreply.github.com' || return 1
+    git fetch --no-tags origin main || return 1
+    git worktree add --detach "$index_worktree" FETCH_HEAD || return 1
+    for attempt in 1 2 3; do
+        git -C "$index_worktree" fetch --no-tags origin main || continue
+        git -C "$index_worktree" reset --hard FETCH_HEAD || continue
+        python weekly_tradingview/github/publish_results.py "$index_worktree/$index_path" \
+            "$workspace/results/latest.json" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            "$tag" "$asset" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" || continue
+        git -C "$index_worktree" add "$index_path" || continue
+        if git -C "$index_worktree" diff --cached --quiet; then return 0; fi
+        git -C "$index_worktree" commit -m "Index TradingView results for run $GITHUB_RUN_ID" || continue
+        if git -C "$index_worktree" push origin HEAD:main; then return 0; fi
+    done
+    return 1
+}
+if ! update_results_index; then
+    echo "::warning::Files were saved in Releases, but the run history page could not be updated."
+fi
 
 python - "$workspace/results/latest.json" <<'PY'
 from pathlib import Path
@@ -114,15 +134,3 @@ if receipt["news_stop_codes"]:
              'Partial results were published.')
 PY
 
-# Archive full runs only. The dated copy survives until the upload step finishes.
-if [[ -z "${TICKER_LIMIT:-}${NEWS_TICKERS:-}${NEWS_PER_TICKER:-}" ]]; then
-    run_date=$(python -c 'import json,sys; from datetime import date; print(date.fromisoformat(json.load(open(sys.argv[1]))["trading_date"]))' "$workspace/results/latest.json")
-    archive="$RUNNER_TEMP/TradingView_Screener_$run_date.xlsx"
-    mv "$workspace/$asset" "$archive"
-    archive_receipt="$RUNNER_TEMP/TradingView_Screener_${run_date}_receipt.json"
-    cp "$workspace/results/latest.json" "$archive_receipt"
-    PYTHONPATH=weekly_tradingview python weekly_tradingview/github/export_month.py "$run_date" \
-        --workbook "$archive" --started "$started" --run-id "$GITHUB_RUN_ID" \
-        --news "$workspace/results/latest_news.json" >> "$GITHUB_STEP_SUMMARY"
-    printf 'archive=%s\nreceipt=%s\nmonth=%s\ntrading_date=%s\n' "$archive" "$archive_receipt" "${run_date:0:7}" "$run_date" >> "$GITHUB_OUTPUT"
-fi

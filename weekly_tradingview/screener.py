@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
+from urllib.error import HTTPError
 from urllib.parse import unquote, urlsplit
 from zoneinfo import ZoneInfo
 
@@ -18,7 +19,7 @@ from openpyxl.utils import get_column_letter
 from catalysts import classify
 from headlines import priority, rank, weekly_selection
 from ticker_news import read_ticker
-from universe import DISCOVERY_COLUMNS, discover, exclusion, request_scan
+from universe import DISCOVERY_COLUMNS, ScanColumnMismatch, discover, exclusion, request_scan
 
 ROOT = Path(__file__).resolve().parent
 CENTRAL = ZoneInfo("America/Chicago")
@@ -178,7 +179,10 @@ def save_week(output, day, started, stocks, articles, checked, errors, reviewed,
         for code in FIELDS:
             value = values.get(code)
             if code in {"earnings_release_date", "earnings_release_next_date"} and isinstance(value, (int, float)):
-                value = datetime.fromtimestamp(value, timezone.utc).isoformat()
+                try:
+                    value = datetime.fromtimestamp(value, timezone.utc).isoformat()
+                except (OverflowError, OSError, ValueError):
+                    value = None
             native.append(value)
         cells = append(stock_sheet, row + native)
         link(cells[7], featured.get("url"))
@@ -275,6 +279,37 @@ def collect_news(symbols, report):
     return results, stopped
 
 
+def stock_details(symbols, report):
+    core = list(dict.fromkeys([*DISCOVERY_COLUMNS, "name", "exchange", "close", "market_cap_basic"]))
+    columns = list(dict.fromkeys([*FIELDS, *core]))
+    fallback = False
+    output, excluded = {}, {}
+    for start in range(0, len(symbols), 100):
+        batch = symbols[start:start + 100]
+        try:
+            _, rows = request_scan(columns, symbols=batch, count=len(batch))
+        except (HTTPError, ScanColumnMismatch) as exc:
+            if fallback or isinstance(exc, HTTPError) and exc.code not in {400, 422}:
+                raise
+            report("Some optional TradingView columns were rejected. Continuing with core fields", start, len(symbols))
+            fallback = True
+            columns = core
+            _, rows = request_scan(columns, symbols=batch, count=len(batch))
+        missing = [symbol for symbol in batch if symbol not in rows]
+        if missing:
+            _, recovered = request_scan(columns, symbols=missing, count=len(missing))
+            rows.update(recovered)
+        for symbol, row in rows.items():
+            has_identity = all(row.get(field) is not None for field in ("country", "type", "is_primary", "typespecs"))
+            reason = exclusion(symbol, row) if has_identity else None
+            if reason:
+                excluded[reason] = excluded.get(reason, 0) + 1
+            else:
+                output[symbol] = row
+        report("Collecting stock fields", min(start + 100, len(symbols)), len(symbols))
+    return output, excluded, fallback
+
+
 def run(folder, report, *, limit=None, news_tickers=None, news_per_ticker=None, started=None):
     started = started or datetime.now(timezone.utc)
     day = session_date(started)
@@ -282,18 +317,9 @@ def run(folder, report, *, limit=None, news_tickers=None, news_per_ticker=None, 
     symbols, reviewed, excluded = discover(report, limit)
     if not symbols:
         raise RuntimeError("No eligible stocks were returned.")
-    stocks = {}
-    metadata = list(dict.fromkeys([*FIELDS, *DISCOVERY_COLUMNS]))
-    for start in range(0, len(symbols), 100):
-        batch = symbols[start:start + 100]
-        _, rows = request_scan(metadata, symbols=batch, count=len(batch))
-        for symbol, row in rows.items():
-            reason = exclusion(symbol, row)
-            if reason:
-                excluded[reason] = excluded.get(reason, 0) + 1
-            else:
-                stocks[symbol] = row
-        report("Collecting stock fields", min(start + 100, len(symbols)), len(symbols))
+    stocks, changed, field_fallback = stock_details(symbols, report)
+    for reason, count in changed.items():
+        excluded[reason] = excluded.get(reason, 0) + count
     if not any(isinstance(row.get('close'), (float, int)) and row['close'] > 0 for row in stocks.values()):
         raise RuntimeError("TradingView returned no usable stock prices.")
 
@@ -326,10 +352,10 @@ def run(folder, report, *, limit=None, news_tickers=None, news_per_ticker=None, 
     output = workbook_path(folder, day)
     report("Writing workbook", 0, 1)
     retained, status = save_week(output, day, started, stocks, articles, checked, errors,
-                                 reviewed, excluded, market, len(symbols) - len(stocks) + market_gap)
+                                 reviewed, excluded, market, len(symbols) - len(stocks) + market_gap + field_fallback)
     return {"trading_date": day.isoformat(), "started": started.isoformat(), "stocks": len(stocks),
             "news": retained, "news_checked": checked, "news_target": len(selection),
-            "news_errors": errors, "news_stop_codes": sorted({code for _, code in stopped}), "status": status,
+            "news_errors": errors, "field_fallback": field_fallback, "news_stop_codes": sorted({code for _, code in stopped}), "status": status,
             "file": output.name, "market": market}
 
 

@@ -97,6 +97,7 @@ jobs:
           NEWS_PER_TICKER: ${{ inputs.news_per_ticker }}
         run: bash weekly_tradingview/github/run_weekly.sh
       - name: Optional direct Google Drive workbook copy
+        continue-on-error: true
         if: steps.workbook.outputs.archive != ''
         env:
           DRIVE_CONFIG: ${{ secrets.SCREENER_DRIVE_RCLONE_CONFIG }}
