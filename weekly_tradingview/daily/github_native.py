@@ -183,12 +183,16 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--request", type=Path)
     parser.add_argument("--drive")
+    parser.add_argument("--expected-date", type=date.fromisoformat)
     args = parser.parse_args()
     repo = os.environ["GITHUB_REPOSITORY"]
     check_archive(repo)
     now = datetime.now(timezone.utc)
     request = read_json(args.request) if args.request else None
     day = date.fromisoformat(request["date"]) if args.mode=="bootstrap" else trading_date(now)
+    if args.expected_date is not None and day != args.expected_date:
+        print(f"Scheduled collection window for {args.expected_date} closed before the collector started.")
+        return
     if calendars.get_calendar("NYSE").schedule(start_date=day,end_date=day).empty:
         print(f"Market closed for {day}.")
         return

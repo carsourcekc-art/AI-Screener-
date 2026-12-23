@@ -2,12 +2,11 @@ name: TradingView Screener
 
 on:
   schedule:
-    - cron: '30 20 * * 1,2,3,4,5'
-      timezone: America/Chicago
-    - cron: '45 21 * * 1,2,3,4,5'
-      timezone: America/Chicago
-    # Temporary automated end-to-end test: Dec 23, 2026 at 03:15 Central.
-    - cron: '15 9 23 12 *'
+    # Central weekday evenings fall on the next UTC day. The run selects the current offset.
+    - cron: '30 1 * * 2-6'
+    - cron: '30 2 * * 2-6'
+    - cron: '45 2 * * 2-6'
+    - cron: '45 3 * * 2-6'
   push:
     branches: [main]
     paths:
@@ -60,33 +59,53 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           CRON: ${{ github.event.schedule }}
-          MODE: ${{ inputs.mode || (github.event.schedule == '45 21 * * 1,2,3,4,5' && 'backup' || 'primary') }}
+          MODE: ${{ inputs.mode || 'primary' }}
         run: |
           python - <<'PY'
-          from datetime import datetime, timezone
+          from datetime import datetime, time, timezone
           import json, os, re, subprocess
           from pathlib import Path
-          from monthly import trading_date
+          from monthly import CENTRAL, trading_date
+
           event = os.environ["EVENT"]
           mode = os.environ["MODE"]
-          if event == "schedule" and os.environ.get("CRON") == "15 9 23 12 *":
-              from zoneinfo import ZoneInfo
-              central = datetime.now(ZoneInfo("America/Chicago"))
-              # Run a separately labeled test snapshot, even if Dec 22 was already saved.
-              mode = "manual_snapshot" if central.date().isoformat() == "2026-12-23" and 3 <= central.hour < 6 else "skip"
+          now = datetime.now(timezone.utc)
+          day = trading_date(now)
+          if event == "schedule":
+              mode = "skip"
+              cron = os.environ["CRON"]
+              slots = {
+                  "30 1 * * 2-6": ("primary", time(20, 30)),
+                  "30 2 * * 2-6": ("primary", time(20, 30)),
+                  "45 2 * * 2-6": ("backup", time(21, 45)),
+                  "45 3 * * 2-6": ("backup", time(21, 45)),
+              }
+              if day.weekday() < 5 and cron in slots:
+                  scheduled_mode, local_time = slots[cron]
+                  due = datetime.combine(day, local_time, CENTRAL).astimezone(timezone.utc)
+                  if cron == f"{due.minute} {due.hour} * * 2-6" and now >= due:
+                      # Reject runs created for a prior window that queued into this one.
+                      endpoint = f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+                      created_at = datetime.fromisoformat(
+                          subprocess.check_output(["gh", "api", endpoint, "--jq", ".created_at"], text=True).strip()
+                      )
+                      if due <= created_at <= now:
+                          mode = scheduled_mode
+              if mode == "skip":
+                  print(f"Skipping schedule {cron!r} outside its collection window.")
           if event == "push":
               changed = subprocess.check_output(["git", "diff-tree", "--root", "--no-commit-id", "--diff-filter=AM", "--name-only", "-r", os.environ["GITHUB_SHA"]], text=True).splitlines()
               if "weekly_tradingview/github/monthly_recovery.json" in changed:
                   mode = "bootstrap"
               else:
-                  day = trading_date(datetime.now(timezone.utc)).isoformat()
+                  requested_day = day.isoformat()
                   requests = [path for path in changed if re.fullmatch(r"weekly_tradingview/requests/\d{4}-\d{2}-\d{2}\.json", path)]
-                  if len(requests) != 1 or json.loads(Path(requests[0]).read_text()) != {"date": day} or Path(requests[0]).stem != day:
+                  if len(requests) != 1 or json.loads(Path(requests[0]).read_text()) != {"date": requested_day} or Path(requests[0]).stem != requested_day:
                       raise SystemExit("Requested trading date does not match the actual capture date.")
                   mode = "recovery"
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               print("mode="+mode,file=out)
-              print("date="+trading_date(datetime.now(timezone.utc)).isoformat(),file=out)
+              print("date="+day.isoformat(),file=out)
           PY
       - name: Verify TradingView access
         if: steps.action.outputs.mode == 'smoke'
@@ -136,6 +155,7 @@ jobs:
         if: steps.action.outputs.mode != 'smoke' && steps.action.outputs.mode != 'drive_probe' && steps.action.outputs.mode != 'skip'
         env:
           MODE: ${{ steps.action.outputs.mode }}
+          COLLECTION_DATE: ${{ steps.action.outputs.date }}
           DRIVE_CONFIG: ${{ secrets.SCREENER_DRIVE_RCLONE_CONFIG }}
         run: |
           set -euo pipefail
@@ -156,6 +176,9 @@ jobs:
             args+=(--drive screener:daily)
           fi
           unset DRIVE_CONFIG
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            args+=(--expected-date "$COLLECTION_DATE")
+          fi
           python weekly_tradingview/daily/github_native.py --root "$RUNNER_TEMP/daily" --mode "$MODE" "${args[@]}"
       - name: Retain incomplete collection checkpoint
         if: failure() && steps.action.outputs.mode != 'bootstrap' && steps.action.outputs.mode != 'drive_probe'
