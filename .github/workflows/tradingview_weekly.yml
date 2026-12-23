@@ -2,9 +2,9 @@ name: TradingView Screener
 
 on:
   schedule:
-    - cron: '30 20 * * 1-5'
+    - cron: '30 20 * * 1,2,3,4,5'
       timezone: America/Chicago
-    - cron: '45 21 * * 1-5'
+    - cron: '45 21 * * 1,2,3,4,5'
       timezone: America/Chicago
   push:
     branches: [main]
@@ -57,7 +57,7 @@ jobs:
         id: action
         env:
           EVENT: ${{ github.event_name }}
-          MODE: ${{ inputs.mode || (github.event.schedule == '45 21 * * 1-5' && 'backup' || 'primary') }}
+          MODE: ${{ inputs.mode || (github.event.schedule == '45 21 * * 1,2,3,4,5' && 'backup' || 'primary') }}
         run: |
           python - <<'PY'
           from datetime import datetime, timezone
