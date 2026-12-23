@@ -10,10 +10,6 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-import pyarrow as pa
-from pyarrow import csv as arrow_csv, parquet
-
-
 CAP_GROUPS = {
     "Nano_Mid": {"nano", "micro", "small", "mid"},
     "Large_Mega": {"large", "mega"},
@@ -32,6 +28,8 @@ def trading_date(started_at):
 
 
 def load_schema(path):
+    import pyarrow as pa
+
     column_types = json.loads(Path(path).read_text(encoding="utf-8"))
     types = {}
     for name, kind in column_types.items():
@@ -104,6 +102,8 @@ def schema_signature(types):
 
 
 def write_group(path, rows, types):
+    from pyarrow import csv as arrow_csv, parquet
+
     with path.open("w", encoding="utf-8", newline="") as target:
         writer = csv.DictWriter(target, fieldnames=list(types), lineterminator="\r\n")
         writer.writeheader()
