@@ -19,6 +19,10 @@ on:
         type: choice
         default: recovery
         options: [recovery, manual_snapshot, smoke, drive_probe]
+      expected_date:
+        description: Optional Central trading date guard for the independent clock
+        type: string
+        required: false
 
 permissions:
   contents: write
@@ -101,9 +105,10 @@ jobs:
           SCHEDULE_MODE: ${{ steps.schedule.outputs.mode }}
           SCHEDULE_DATE: ${{ steps.schedule.outputs.date }}
           MODE: ${{ inputs.mode || 'primary' }}
+          REQUESTED_DATE: ${{ inputs.expected_date || '' }}
         run: |
           python - <<'PY'
-          from datetime import datetime, timezone
+          from datetime import date, datetime, timezone
           import json, os, re, subprocess
           from pathlib import Path
           from monthly import trading_date
@@ -115,6 +120,11 @@ jobs:
               day = os.environ["SCHEDULE_DATE"]
           else:
               day = trading_date(datetime.now(timezone.utc)).isoformat()
+          if event == "workflow_dispatch" and os.environ['REQUESTED_DATE']:
+              requested = os.environ['REQUESTED_DATE']
+              if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', requested):
+                  raise SystemExit('Invalid expected_date.')
+              day = date.fromisoformat(requested).isoformat()
           if event == "push":
               changed = subprocess.check_output(["git", "diff-tree", "--root", "--no-commit-id", "--diff-filter=AM", "--name-only", "-r", os.environ["GITHUB_SHA"]], text=True).splitlines()
               if "weekly_tradingview/github/monthly_recovery.json" in changed:
@@ -177,6 +187,7 @@ jobs:
         env:
           MODE: ${{ steps.action.outputs.mode }}
           COLLECTION_DATE: ${{ steps.action.outputs.date }}
+          EXPECTED_DATE: ${{ inputs.expected_date || '' }}
           DRIVE_CONFIG: ${{ secrets.SCREENER_DRIVE_RCLONE_CONFIG }}
         run: |
           set -euo pipefail
@@ -197,7 +208,7 @@ jobs:
             args+=(--drive screener:daily)
           fi
           unset DRIVE_CONFIG
-          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == schedule || -n "$EXPECTED_DATE" ]]; then
             args+=(--expected-date "$COLLECTION_DATE")
           fi
           python weekly_tradingview/daily/github_native.py --root "$RUNNER_TEMP/daily" --mode "$MODE" "${args[@]}"
