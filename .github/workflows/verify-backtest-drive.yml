@@ -7,75 +7,34 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  id-token: write
 jobs:
   verify:
     if: github.event.repository.private == true
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
-      - name: Write and read back a small test file
+      - uses: actions/checkout@v4
+      - name: Upload and verify private Drive test
         env:
-          API_CREDENTIALS: ${{ secrets.BACKTEST_DRIVE_CREDENTIALS }}
-          API_CONFIG: ${{ secrets.BACKTEST_PARITY_CONFIG }}
-          BACKTEST_CONFIG: ${{ secrets.BACKTEST_DRIVE_CONFIG }}
-          SCREENER_CONFIG: ${{ secrets.SCREENER_DRIVE_RCLONE_CONFIG }}
-        shell: bash
+          BACKTEST_GATEWAY_URL: https://script.google.com/macros/s/AKfycbyvkt_wufjTrNE_tE8y532T9u9CjsPELWaeGuIP26RX-X4ml-QBKcpncosFxMakZjDeOQ/exec
         run: |
-          set -euo pipefail
-          umask 077
-          if [[ -z "$BACKTEST_CONFIG" && -z "$SCREENER_CONFIG" && -n "$API_CREDENTIALS" && -n "$API_CONFIG" ]]; then
-            python3 -m pip install --quiet --break-system-packages google-api-python-client google-auth
-            python3 - <<'PY'
-          import os, json, io, hashlib
-          from google.oauth2.credentials import Credentials
-          from google.oauth2.service_account import Credentials as ServiceCredentials
-          from googleapiclient.discovery import build
-          from googleapiclient.http import MediaIoBaseUpload, MediaIoBaseDownload
-          info=json.loads(os.environ["API_CREDENTIALS"])
-          config=json.loads(os.environ["API_CONFIG"])
-          scopes=["https://www.googleapis.com/auth/drive"]
-          cred=ServiceCredentials.from_service_account_info(info,scopes=scopes) if info.get("type")=="service_account" else Credentials.from_authorized_user_info(info,scopes)
-          d=build("drive","v3",credentials=cred,cache_discovery=False)
-          body=("GitHub Drive write verification run "+os.environ["GITHUB_RUN_ID"]+"\n").encode()
-          name="Drive_Write_Verification_"+os.environ["GITHUB_RUN_ID"]+".txt"
-          f=d.files().create(body={"name":name,"parents":[config["output_parent"]]},media_body=MediaIoBaseUpload(io.BytesIO(body),mimetype="text/plain"),fields="id,md5Checksum",supportsAllDrives=True).execute()
-          if f.get("md5Checksum")!=hashlib.md5(body).hexdigest(): raise RuntimeError("Checksum mismatch")
-          result=d.files().get_media(fileId=f["id"],supportsAllDrives=True).execute()
-          if result!=body: raise RuntimeError("Readback mismatch")
-          print("PASS: Drive write and readback verified. File ID:",f["id"])
+          python3 - <<'PY'
+          import os,sys,tempfile
+          from pathlib import Path
+          sys.path.insert(0,'weekly_tradingview/daily')
+          import drive_oidc
+          drive_oidc.AUD='backtest-drive:1388342834'
+          g=drive_oidc.Gateway(os.environ['BACKTEST_GATEWAY_URL'])
+          assert g.control('probe')['verified']
+          with tempfile.TemporaryDirectory() as d:
+              run=os.environ['GITHUB_RUN_ID']
+              p=Path(d)/('Drive_Write_Verification_'+run+'.txt')
+              p.write_text('GitHub Drive write verification run '+run+'\n')
+              spec=dict(name=p.name,sha=drive_oidc.sha(p),size=p.stat().st_size)
+              r=g.control('begin',**spec)
+              if not r.get('verified'): g.upload(r['session'],p)
+              receipt=g.control('verify',**spec)
+              assert receipt['verified'] and receipt['sha']==spec['sha'] and receipt['size']==spec['size']
+              print('PASS: Private Google Drive file verified by SHA256 and size. File ID:',receipt['id'])
           PY
-            exit 0
-          fi
-          cfg=$(mktemp)
-          work=$(mktemp -d)
-          trap 'rm -f "$cfg"; rm -rf "$work"' EXIT
-          if [[ -n "$BACKTEST_CONFIG" ]]; then
-            printf '%s\n' "$BACKTEST_CONFIG" > "$cfg"
-            remote=backtest:
-          elif [[ -n "$SCREENER_CONFIG" ]]; then
-            printf '%s\n' "$SCREENER_CONFIG" > "$cfg"
-            remote=screener:
-          else
-            echo "No configured Drive credential"; exit 1
-          fi
-          unset BACKTEST_CONFIG SCREENER_CONFIG
-          if ! command -v rclone >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq rclone; fi
-          rc() { rclone --config "$cfg" --log-level ERROR --retries 2 "$@"; }
-          if rc lsf "${remote}" --dirs-only | grep -Fxq '03 Complete Monthly Lite Parquet/'; then
-            dest="${remote}"
-          else
-            rc lsf "${remote}" --dirs-only --recursive --max-depth 6 > "$work/dirs"
-            python3 - "$work/dirs" "$work/root" <<'PY'
-          import sys
-          paths=[x.strip() for x in open(sys.argv[1]) if x.strip().rstrip('/').split('/')[-1]=='00 CURRENT V33 Validated Ticker Cleaned Backtest']
-          if len(paths)!=1: raise SystemExit("Expected exactly one backtest release")
-          open(sys.argv[2],'w').write(paths[0].rstrip('/')+'/')
-          PY
-            dest="${remote}$(cat "$work/root")"
-          fi
-          name="Drive_Write_Verification_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.txt"
-          printf 'GitHub Drive write verification run %s\n' "$GITHUB_RUN_ID" > "$work/test"
-          rc copyto "$work/test" "${dest}${name}" --immutable
-          rc copyto "${dest}${name}" "$work/readback"
-          cmp "$work/test" "$work/readback"
-          echo "PASS: Drive write and readback verified. File: $name"
