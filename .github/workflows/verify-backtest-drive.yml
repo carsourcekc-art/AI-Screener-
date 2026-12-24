@@ -1,0 +1,56 @@
+name: Verify backtest Drive write
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-backtest-drive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Write and read back a small test file
+        env:
+          BACKTEST_CONFIG: ${{ secrets.BACKTEST_DRIVE_CONFIG }}
+          SCREENER_CONFIG: ${{ secrets.SCREENER_DRIVE_RCLONE_CONFIG }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cfg=$(mktemp)
+          work=$(mktemp -d)
+          trap 'rm -f "$cfg"; rm -rf "$work"' EXIT
+          if [[ -n "$BACKTEST_CONFIG" ]]; then
+            printf '%s\n' "$BACKTEST_CONFIG" > "$cfg"
+            remote=backtest:
+          elif [[ -n "$SCREENER_CONFIG" ]]; then
+            printf '%s\n' "$SCREENER_CONFIG" > "$cfg"
+            remote=screener:
+          else
+            echo "No configured Drive credential"; exit 1
+          fi
+          unset BACKTEST_CONFIG SCREENER_CONFIG
+          if ! command -v rclone >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq rclone; fi
+          rc() { rclone --config "$cfg" --log-level ERROR --retries 2 "$@"; }
+          if rc lsf "${remote}" --dirs-only | grep -Fxq '03 Complete Monthly Lite Parquet/'; then
+            dest="${remote}"
+          else
+            rc lsf "${remote}" --dirs-only --recursive --max-depth 6 > "$work/dirs"
+            python3 - "$work/dirs" "$work/root" <<'PY'
+          import sys
+          paths=[x.strip() for x in open(sys.argv[1]) if x.strip().rstrip('/').split('/')[-1]=='00 CURRENT V33 Validated Ticker Cleaned Backtest']
+          if len(paths)!=1: raise SystemExit("Expected exactly one backtest release")
+          open(sys.argv[2],'w').write(paths[0].rstrip('/')+'/')
+          PY
+            dest="${remote}$(cat "$work/root")"
+          fi
+          name="Drive_Write_Verification_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.txt"
+          printf 'GitHub Drive write verification run %s\n' "$GITHUB_RUN_ID" > "$work/test"
+          rc copyto "$work/test" "${dest}${name}" --immutable
+          rc copyto "${dest}${name}" "$work/readback"
+          cmp "$work/test" "$work/readback"
+          echo "PASS: Drive write and readback verified. File: $name"
