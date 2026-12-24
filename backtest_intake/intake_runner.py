@@ -126,7 +126,20 @@ def inventory(s,revision=None):
         info=api.dataset_info(s["repo"],revision="refs/convert/parquet",files_metadata=True)
         files=[(f.rfilename,f.size or 0) for f in info.siblings if eligible_file(s,f.rfilename)]
     return info.sha,sorted(files)
+def diagnose():
+    from drive_access import BacktestDrive
+    d=BacktestDrive()
+    for m in d.list("1yQLhpwpIN8YlldkorHHcBbbb3aVlHDCX"):
+        if m["name"].startswith("multisource_") and m["name"].endswith(".json"):
+            b=d.read(m,0,int(m["size"]))
+            r=json.loads(b)
+            print(json.dumps({"file":r.get("original_file"),"status":r.get("status"),"error":r.get("error"),"counts":r.get("counts")}),flush=True)
 def plan():
+    marker=ROOT/"START.json"
+    if marker.exists() and json.loads(marker.read_text()).get("mode")=="diagnose":
+        diagnose()
+        with open(os.environ["GITHUB_OUTPUT"],"a") as f: f.write('diagnose=true\nmatrix={"include":[]}\n')
+        return
     g=gate(); assert g.control("probe")["verified"]
     tasks=[]; report={"baseline":"NOT_CONNECTED: staged candidates only","sources":[],"deferred":CFG["deferred"]}
     for s in CFG["sources"]:
@@ -214,7 +227,7 @@ def process(task):
             report["counts"]=dict(counters)
             write_json(receipt,report)
             send(g,receipt)
-            print(label,report["status"],counters["scanned"],counters["candidate_events"],flush=True)
+            print(label,report["status"],counters["scanned"],counters["candidate_events"],report.get("error",""),flush=True)
     if errors: raise SystemExit(2)
 def finish():
     # Only status and identifiers; no tokens, no data or credentials in logs.

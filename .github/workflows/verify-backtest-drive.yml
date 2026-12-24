@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 15
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      diagnose: ${{ steps.plan.outputs.diagnose }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -35,6 +36,7 @@ jobs:
         id: plan
         run: python backtest_intake/intake_runner.py plan
   batch:
+    if: needs.plan.outputs.diagnose != 'true'
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 120
