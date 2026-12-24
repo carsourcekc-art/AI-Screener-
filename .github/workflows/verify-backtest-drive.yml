@@ -33,7 +33,7 @@ jobs:
         run: python backtest_intake/drive_access.py
       - name: Discover and pin source shards
         id: plan
-        run: python backtest_intake/queue.py plan
+        run: python backtest_intake/intake_runner.py plan
   batch:
     needs: plan
     runs-on: ubuntu-latest
@@ -61,7 +61,7 @@ jobs:
       - name: Process source and save each verified shard
         env:
           INTAKE_TASK: ${{ toJSON(matrix) }}
-        run: python backtest_intake/queue.py worker --task "$INTAKE_TASK"
+        run: python backtest_intake/intake_runner.py worker --task "$INTAKE_TASK"
   completion:
     needs: [plan, batch]
     if: always() && github.event.repository.private == true
@@ -78,4 +78,4 @@ jobs:
       - name: Save summary even on partial failures
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python backtest_intake/queue.py finish
+        run: python backtest_intake/intake_runner.py finish
