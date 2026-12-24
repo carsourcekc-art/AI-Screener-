@@ -136,6 +136,11 @@ def diagnose():
             print(json.dumps({"file":r.get("original_file"),"status":r.get("status"),"error":r.get("error"),"counts":r.get("counts")}),flush=True)
 def plan():
     marker=ROOT/"START.json"
+    if marker.exists() and json.loads(marker.read_text()).get("mode")=="audit3":
+        import subprocess
+        subprocess.run([sys.executable,str(ROOT/"audit_three_months.py")],check=True)
+        with open(os.environ["GITHUB_OUTPUT"],"a") as f: f.write('diagnose=true\nmatrix={"include":[]}\n')
+        return
     if marker.exists() and json.loads(marker.read_text()).get("mode")=="diagnose":
         diagnose()
         with open(os.environ["GITHUB_OUTPUT"],"a") as f: f.write('diagnose=true\nmatrix={"include":[]}\n')
