@@ -29,6 +29,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install --disable-pip-version-check pyarrow==23.0.1 huggingface_hub==0.36.0 requests python-dateutil
+      - name: Verify private historical Drive read access
+        run: python backtest_intake/drive_access.py
       - name: Discover and pin source shards
         id: plan
         run: python backtest_intake/queue.py plan
