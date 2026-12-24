@@ -15,12 +15,37 @@ jobs:
     steps:
       - name: Write and read back a small test file
         env:
+          API_CREDENTIALS: ${{ secrets.BACKTEST_DRIVE_CREDENTIALS }}
+          API_CONFIG: ${{ secrets.BACKTEST_PARITY_CONFIG }}
           BACKTEST_CONFIG: ${{ secrets.BACKTEST_DRIVE_CONFIG }}
           SCREENER_CONFIG: ${{ secrets.SCREENER_DRIVE_RCLONE_CONFIG }}
         shell: bash
         run: |
           set -euo pipefail
           umask 077
+          if [[ -z "$BACKTEST_CONFIG" && -z "$SCREENER_CONFIG" && -n "$API_CREDENTIALS" && -n "$API_CONFIG" ]]; then
+            python3 -m pip install --quiet --break-system-packages google-api-python-client google-auth
+            python3 - <<'PY'
+          import os, json, io, hashlib
+          from google.oauth2.credentials import Credentials
+          from google.oauth2.service_account import Credentials as ServiceCredentials
+          from googleapiclient.discovery import build
+          from googleapiclient.http import MediaIoBaseUpload, MediaIoBaseDownload
+          info=json.loads(os.environ["API_CREDENTIALS"])
+          config=json.loads(os.environ["API_CONFIG"])
+          scopes=["https://www.googleapis.com/auth/drive"]
+          cred=ServiceCredentials.from_service_account_info(info,scopes=scopes) if info.get("type")=="service_account" else Credentials.from_authorized_user_info(info,scopes)
+          d=build("drive","v3",credentials=cred,cache_discovery=False)
+          body=("GitHub Drive write verification run "+os.environ["GITHUB_RUN_ID"]+"\n").encode()
+          name="Drive_Write_Verification_"+os.environ["GITHUB_RUN_ID"]+".txt"
+          f=d.files().create(body={"name":name,"parents":[config["output_parent"]]},media_body=MediaIoBaseUpload(io.BytesIO(body),mimetype="text/plain"),fields="id,md5Checksum",supportsAllDrives=True).execute()
+          if f.get("md5Checksum")!=hashlib.md5(body).hexdigest(): raise RuntimeError("Checksum mismatch")
+          result=d.files().get_media(fileId=f["id"],supportsAllDrives=True).execute()
+          if result!=body: raise RuntimeError("Readback mismatch")
+          print("PASS: Drive write and readback verified. File ID:",f["id"])
+          PY
+            exit 0
+          fi
           cfg=$(mktemp)
           work=$(mktemp -d)
           trap 'rm -f "$cfg"; rm -rf "$work"' EXIT
