@@ -1,0 +1,91 @@
+{
+  "window": [
+    "2020-05-20",
+    "2026-05-19"
+  ],
+  "priority": "Nano through Mid, weak 2020–2021 and 2024–2026; matching historical cap and master reconciliation pending",
+  "sources": [
+    {
+      "id": "sc454k",
+      "repo": "nbettencourt/SC454k",
+      "batches": 4,
+      "kind": "parquet",
+      "note": "Small-cap news and press releases; exclude all price targets."
+    },
+    {
+      "id": "updated_dojo",
+      "repo": "AlphaDojo/dojo_stock_news",
+      "batches": 4,
+      "kind": "parquet",
+      "note": "Prior integration existed; test incremental release, not assumed novel."
+    },
+    {
+      "id": "wang",
+      "repo": "oliverwang15/us_stock_news_with_price",
+      "batches": 2,
+      "kind": "parquet",
+      "note": "105,540; academic research use only; exclude all forward price columns."
+    },
+    {
+      "id": "luckycat",
+      "repo": "luckycat37/financial-news-dataset",
+      "batches": 4,
+      "kind": "luckycat",
+      "note": "Reuse existing bulk.news_rows; previously sourced; exact incremental comparison pending."
+    },
+    {
+      "id": "multisource",
+      "repo": "Brianferrell787/financial-news-multisource",
+      "batches": 12,
+      "kind": "parquet",
+      "include": "^data/(benzinga_6000stocks|fnspid_news|sp500_daily_headlines|finsen_us_2007_2023|yahoo_finance_felixdrinkall|yahoo_finance_articles|sentarl_combined|us_financial_news_2018_jeet)/",
+      "note": "57.1M across all subsets; stock-linked financial subset only. Other subsets not represented as scanned."
+    },
+    {
+      "id": "fenrix",
+      "repo": "Scottswi/fenrix-financial-news-lake",
+      "batches": 16,
+      "kind": "parquet",
+      "include": "^normalized_shards/",
+      "note": "37.57M backing lake; scan normalized shards, only explicit stock-linked headlines."
+    },
+    {
+      "id": "fnspid",
+      "repo": "beachside1234/FNSPID",
+      "batches": 8,
+      "kind": "parquet",
+      "include": "^Stock_news/",
+      "note": "Parquet derivative of FNSPID, overlapping multi-source and Fenrix. Non-commercial research only."
+    },
+    {
+      "id": "ashraq",
+      "repo": "ashraq/financial-news",
+      "batches": 2,
+      "kind": "parquet",
+      "note": "Older archive may overlap prior work."
+    },
+    {
+      "id": "fenrix_product",
+      "repo": "Scottswi/fenrix-pm-decision-news",
+      "batches": 4,
+      "kind": "parquet",
+      "include": "^Data/News/Single_Stock/",
+      "note": "Targeted stock news and official catalysts; overlap lake possible."
+    }
+  ],
+  "deferred": [
+    {
+      "id": "ccfinance",
+      "repo": "marcusinthesky/CCFinance",
+      "reason": "Release has issuer and URL capture metadata, no verified headline field; previously added links, not titles. Do not redownload 31GB merely for links."
+    },
+    {
+      "id": "unidentified_8_2m",
+      "reason": "Exact dataset name was not recoverable; do not guess a source."
+    },
+    {
+      "id": "fundamentals_fda_sec_clinical",
+      "reason": "Existing public backtest-bulk adapters and tracker are retained. Reconcile against master before rerunning completed integrations; no direct existing Drive input read yet."
+    }
+  ]
+}

@@ -1,40 +1,79 @@
-name: Verify backtest Drive write
+name: Backtest bulk source intake (private)
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - '.github/workflows/verify-backtest-drive.yml'
-  workflow_dispatch:
+    paths: ['backtest_intake/START.json']
 permissions:
   contents: read
   id-token: write
+  actions: read
+concurrency:
+  group: backtest-intake
+  cancel-in-progress: false
+env:
+  BACKTEST_GATEWAY_URL: https://script.google.com/macros/s/AKfycbyvkt_wufjTrNE_tE8y532T9u9CjsPELWaeGuIP26RX-X4ml-QBKcpncosFxMakZjDeOQ/exec
+  HF_HUB_DISABLE_TELEMETRY: '1'
 jobs:
-  verify:
+  plan:
     if: github.event.repository.private == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check pyarrow==23.0.1 huggingface_hub==0.36.0 requests python-dateutil
+      - name: Discover and pin source shards
+        id: plan
+        run: python backtest_intake/queue.py plan
+  batch:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.source }} group ${{ matrix.index }} part ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: matrix.source == 'luckycat'
+        with:
+          repository: carsourcekc-art/backtest-bulk
+          ref: 0f74f7cb3a9a3a4bc327e0b1037c7eb4ed4c4b0c
+          path: _existing_backtest_bulk
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check pyarrow==23.0.1 huggingface_hub==0.36.0 requests python-dateutil
+      - name: Process source and save each verified shard
+        env:
+          INTAKE_TASK: ${{ toJSON(matrix) }}
+        run: python backtest_intake/queue.py worker --task "$INTAKE_TASK"
+  completion:
+    needs: [plan, batch]
+    if: always() && github.event.repository.private == true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - name: Upload and verify private Drive test
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check pyarrow==23.0.1 huggingface_hub==0.36.0 requests python-dateutil
+      - name: Save summary even on partial failures
         env:
-          BACKTEST_GATEWAY_URL: https://script.google.com/macros/s/AKfycbyvkt_wufjTrNE_tE8y532T9u9CjsPELWaeGuIP26RX-X4ml-QBKcpncosFxMakZjDeOQ/exec
-        run: |
-          python3 - <<'PY'
-          import os,sys,tempfile
-          from pathlib import Path
-          sys.path.insert(0,'weekly_tradingview/daily')
-          import drive_oidc
-          drive_oidc.AUD='backtest-drive:1388342834'
-          g=drive_oidc.Gateway(os.environ['BACKTEST_GATEWAY_URL'])
-          assert g.control('probe')['verified']
-          with tempfile.TemporaryDirectory() as d:
-              run=os.environ['GITHUB_RUN_ID']
-              p=Path(d)/('Drive_Write_Verification_'+run+'.txt')
-              p.write_text('GitHub Drive write verification run '+run+'\n')
-              spec=dict(name=p.name,sha=drive_oidc.sha(p),size=p.stat().st_size)
-              r=g.control('begin',**spec)
-              if not r.get('verified'): g.upload(r['session'],p)
-              receipt=g.control('verify',**spec)
-              assert receipt['verified'] and receipt['sha']==spec['sha'] and receipt['size']==spec['size']
-              print('PASS: Private Google Drive file verified by SHA256 and size. File ID:',receipt['id'])
-          PY
+          GH_TOKEN: ${{ github.token }}
+        run: python backtest_intake/queue.py finish
