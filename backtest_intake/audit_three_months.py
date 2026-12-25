@@ -24,7 +24,7 @@ def load(d,id):
         p=pq.ParquetFile(f); cols=p.schema_arrow.names
         tick=next((x for x in cols if x.lower() in ("ticker","symbol","stock_symbol")),None)
         date=next((x for x in cols if x.lower() in ("date","trading_date","trade_date","snapshot_date","as_of_date")),None)
-        tc=[x for x in cols if re.search(r"(news.*(title|headline)|(title|headline).*news|^latest_title|^latest_headline|^news_events$|^news$)",x,re.I) and not re.search(r"count|url|source|publisher|days|score",x,re.I)]
+        tc=[x for x in cols if re.search(r"(news.*(title|headline)|(title|headline).*news|^latest_title|^latest_headline|^news_events$|^news$|^events$)",x,re.I) and not re.search(r"count|url|source|publisher|days|score",x,re.I)]
         if not tick or not date or not tc:raise ValueError(json.dumps({"ticker":tick,"date":date,"title_columns":tc,"schema":cols[:120]}))
         rows=collections.defaultdict(set); snaps=0
         for batch in p.iter_batches(columns=[tick,date]+tc,batch_size=4096):
@@ -53,4 +53,5 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         p=Path(tmp)/("same_ticker_audit_"+sys.argv[1]+".json");p.write_text(json.dumps(out,indent=2));send(gate(),p)
     print(json.dumps(out))
+    if any("error" in m for m in out["months"]): raise SystemExit(2)
 if __name__=="__main__":main()
