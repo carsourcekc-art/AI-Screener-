@@ -1,4 +1,4 @@
-import json,re,collections
+import json,re,collections,sys
 import pyarrow.parquet as pq
 from drive_access import BacktestDrive
 from intake_runner import gate,send
@@ -35,7 +35,9 @@ def load(d,id):
         return rows,{"ticker_field":tick,"date_field":date,"title_fields":tc,"rows":snaps}
 def main():
     d=BacktestDrive();out={"scope":"Nano through Mid complete monthly lite, identical ticker and date; title snapshots only, no article archive or inferred publication dates","months":[]}
-    for month,full,trim in PAIRS:
+    selected=[p for p in PAIRS if p[0]==sys.argv[1]]
+    if len(selected)!=1:raise ValueError('Unknown month')
+    for month,full,trim in selected:
         try:
             a,am=load(d,full);b,bm=load(d,trim); keys=a.keys()&b.keys()
             c=collections.Counter()
@@ -49,6 +51,6 @@ def main():
             out["months"].append({"month":month,"full_schema":am,"trim_schema":bm,"counts":dict(c)})
         except Exception as e:out["months"].append({"month":month,"error":type(e).__name__+": "+str(e)[:3000]})
     with tempfile.TemporaryDirectory() as tmp:
-        p=Path(tmp)/"three_month_same_ticker_audit.json";p.write_text(json.dumps(out,indent=2));send(gate(),p)
+        p=Path(tmp)/("same_ticker_audit_"+sys.argv[1]+".json");p.write_text(json.dumps(out,indent=2));send(gate(),p)
     print(json.dumps(out))
 if __name__=="__main__":main()
