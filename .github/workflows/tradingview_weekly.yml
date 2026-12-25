@@ -69,20 +69,28 @@ jobs:
           if day.weekday() < 5 and cron in slots:
               scheduled_mode, local_time = slots[cron]
               due = datetime.combine(day, local_time, CENTRAL).astimezone(timezone.utc)
-              if cron == f"{due.minute} {due.hour} * * 2-6" and now >= due:
-                  # Reject runs created for a prior window that queued into this one.
+              minute, hour = map(int, cron.split()[:2])
+              # Both UTC offsets remain registered. A wrong-season arrival may
+              # serve as a recovery only after the real backup time has passed.
+              actual_slot = due.replace(hour=hour, minute=minute)
+              backup_due = datetime.combine(day, time(21, 47), CENTRAL).astimezone(timezone.utc)
+              correct_offset = cron == f"{due.minute} {due.hour} * * 2-6"
+              earliest = due if correct_offset else max(actual_slot, backup_due)
+              if now >= earliest:
                   endpoint = f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
                   run = json.loads(subprocess.check_output(
                       ["gh", "api", endpoint, "--jq", "{created_at, run_started_at}"], text=True
                   ))
                   created_at = datetime.fromisoformat(run["created_at"])
                   started_at = datetime.fromisoformat(run["run_started_at"]) if run.get("run_started_at") else None
-                  print(f"Scheduled UTC: {due.isoformat()} | Created UTC: {created_at.isoformat()} | Started UTC: {started_at.isoformat() if started_at else 'unavailable'}")
-                  print(f"Scheduler delay seconds: {(created_at - due).total_seconds():.0f}")
+                  print(f"Scheduled UTC: {actual_slot.isoformat()} | Created UTC: {created_at.isoformat()} | Started UTC: {started_at.isoformat() if started_at else 'unavailable'}")
+                  print(f"Scheduler delay seconds: {(created_at - actual_slot).total_seconds():.0f}")
                   if started_at:
                       print(f"Runner delay seconds: {(started_at - created_at).total_seconds():.0f}")
-                  if due <= created_at <= now:
-                      mode = scheduled_mode
+                  if earliest <= created_at <= now and trading_date(created_at) == day:
+                      mode = scheduled_mode if correct_offset else "backup"
+                      if not correct_offset:
+                          print("Late alternate UTC event accepted as conditional recovery after the backup time.")
           if mode in ("primary", "backup"):
               # Concurrency waits for any active primary run. Check its published Drive
               # receipt before installing dependencies or restoring a monthly archive.
@@ -139,7 +147,13 @@ jobs:
               mode = os.environ["SCHEDULE_MODE"]
               day = os.environ["SCHEDULE_DATE"]
           else:
-              day = trading_date(datetime.now(timezone.utc)).isoformat()
+              # Anchor every ordinary trigger to its creation date, not a later runner start.
+              endpoint = f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+              created_at = datetime.fromisoformat(subprocess.check_output(
+                  ["gh", "api", endpoint, "--jq", ".created_at"], text=True).strip())
+              day = trading_date(created_at).isoformat()
+              if mode in ("primary", "manual_snapshot"):
+                  mode = "recovery"
           if event == "push":
               changed = subprocess.check_output(["git", "diff-tree", "--root", "--no-commit-id", "--diff-filter=AM", "--name-only", "-r", os.environ["GITHUB_SHA"]], text=True).splitlines()
               if "weekly_tradingview/github/monthly_recovery.json" in changed:
@@ -222,7 +236,7 @@ jobs:
             args+=(--drive screener:daily)
           fi
           unset DRIVE_CONFIG
-          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+          if [[ "$MODE" != bootstrap ]]; then
             args+=(--expected-date "$COLLECTION_DATE")
           fi
           python weekly_tradingview/daily/github_native.py --root "$RUNNER_TEMP/daily" --mode "$MODE" "${args[@]}"

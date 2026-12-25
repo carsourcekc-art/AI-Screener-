@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import time
 import zipfile
 
 import pandas_market_calendars as calendars
@@ -82,20 +83,29 @@ def deliver(repo, month, bundle, remote, summary):
     if marker in release["body"].splitlines():
         print("GitHub and Drive already verified.")
         return
-    if remote.startswith("https://script.google.com/"):
-        from drive_oidc import publish as publish_oidc
-        if publish_oidc(bundle, remote) != generation:
-            raise RuntimeError("Drive OIDC publication revision did not verify.")
-    else:
-        publish(bundle, remote)
-        # Publish exact named files in the monthly folder as well as the transactional generation.
-        directory = remote.rstrip("/") + "/" + month.strftime("%Y-%m")
-        for group in CAP_GROUPS:
-            for ext in ("csv", "parquet"):
-                name = f"{month:%Y_%m}_{group}.{ext}"
-                rclone("copyto", bundle/name, f"{directory}/{name}", "--checksum")
-                if rclone("cat", f"{directory}/{name}").stdout != (bundle/name).read_bytes():
-                    raise RuntimeError(f"Drive visible file verification failed: {name}")
+    # Retry the same verified GitHub bundle; never invoke collection again.
+    for attempt in range(3):
+        try:
+            if remote.startswith("https://script.google.com/"):
+                from drive_oidc import publish as publish_oidc
+                if publish_oidc(bundle, remote) != generation:
+                    raise RuntimeError("Drive OIDC publication revision did not verify.")
+            else:
+                publish(bundle, remote)
+                # Publish exact named files in the monthly folder as well as the transactional generation.
+                directory = remote.rstrip("/") + "/" + month.strftime("%Y-%m")
+                for group in CAP_GROUPS:
+                    for ext in ("csv", "parquet"):
+                        name = f"{month:%Y_%m}_{group}.{ext}"
+                        rclone("copyto", bundle/name, f"{directory}/{name}", "--checksum")
+                        if rclone("cat", f"{directory}/{name}").stdout != (bundle/name).read_bytes():
+                            raise RuntimeError(f"Drive visible file verification failed: {name}")
+            break
+        except (RuntimeError, OSError, subprocess.SubprocessError):
+            if attempt == 2:
+                raise
+            print(f"Drive delivery attempt {attempt + 1} failed; retrying the same archived revision.")
+            time.sleep(5 * (attempt + 1))
     gh("release", "edit", tag(month), "--repo", repo, "--notes", release["body"].replace("Google Drive publication not yet verified", "Google Drive CSV and Parquet validated") + "\n\n" + marker)
     print("Private Google Drive CSV and Parquet verified.")
     if summary:
@@ -185,6 +195,10 @@ def main():
     parser.add_argument("--drive")
     parser.add_argument("--expected-date", type=date.fromisoformat)
     args = parser.parse_args()
+    if args.mode == "manual_snapshot":
+        # Treat all normal collection triggers as one snapshot per session.
+        # Keep legacy historical records untouched.
+        args.mode = "recovery"
     repo = os.environ["GITHUB_REPOSITORY"]
     check_archive(repo)
     now = datetime.now(timezone.utc)
@@ -202,8 +216,6 @@ def main():
     summary = Path(os.environ["GITHUB_STEP_SUMMARY"]) if os.environ.get("GITHUB_STEP_SUMMARY") else None
     previous = restore(repo, month, root)
     snapshot = day.isoformat()
-    if args.mode=="manual_snapshot":
-        snapshot += "-manual-" + os.environ["GITHUB_RUN_ID"]
     history = read_json(previous/"run_history.json") if previous else {}
     if snapshot in history:
         print(f"Already saved {snapshot}; skipping collection.")
