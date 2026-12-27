@@ -33,6 +33,8 @@ jobs:
         run: python backtest_intake/drive_access.py
       - name: Discover and pin source shards
         id: plan
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python backtest_intake/intake_runner.py plan
   batch:
     if: needs.plan.outputs.diagnose != 'true'
@@ -61,6 +63,7 @@ jobs:
       - name: Process source and save each verified shard
         env:
           INTAKE_TASK: ${{ toJSON(matrix) }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python backtest_intake/intake_runner.py worker --task "$INTAKE_TASK"
   audit_month:
     needs: plan
