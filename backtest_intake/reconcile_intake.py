@@ -26,6 +26,12 @@ def file_by_name(d,folder,name):
     if len(rows)!=1:raise RuntimeError("Expected exactly one staged file "+name)
     return rows[0]
 def prepare():
+    if CFG.get('prepared_inputs'):
+        months=sorted(CFG['prepared_inputs'])
+        groups=[[m for m in months[i::8] if m not in CFG['pilot']] for i in range(8)]
+        with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('matrix='+json.dumps({'include':[{'group':i,'months':g} for i,g in enumerate(groups) if g]},separators=(',',':'))+'\n')
+        print(json.dumps({'resumed_preparation':CFG['prepared_run'],'candidate_rows':sum(x['rows'] for x in CFG['prepared_inputs'].values()),'months':len(months)}),flush=True)
+        return
     d=BacktestDrive()
     with tempfile.TemporaryDirectory() as tmp:
         p=Path(tmp);db=sqlite3.connect(p/"candidate.sqlite")
@@ -110,17 +116,26 @@ def keys_and_titles(d,listed,tickers,target_titles,collect_days):
 def audit_one(d,folder,m):
     with tempfile.TemporaryDirectory() as td:
         p=Path(td)
-        source=file_by_name(d,folder,"candidate_"+m+".parquet")
-        d.download(source["id"],p/"c.parquet")
+        source=CFG.get("prepared_inputs",{}).get(m) or file_by_name(d,folder,"candidate_"+m+".parquet")
+        try:
+            meta=d.download(source["id"],p/"c.parquet")
+        except Exception as e:
+            raise RuntimeError("Candidate read: "+type(e).__name__+": "+str(e)) from e
+        if "sha" in source and (meta["sha256Checksum"]!=source["sha"] or int(meta["size"])!=source["size"]):raise RuntimeError("Pinned stage checksum/size mismatch")
         pf=pq.ParquetFile(p/"c.parquet")
         rows=pq.read_table(p/"c.parquet").to_pylist()
+        if "rows" in source and len(rows)!=source["rows"]:raise RuntimeError("Pinned stage row count mismatch")
         tickers=set();wanted=collections.defaultdict(set)
         for r in rows:tickers.add(r["ticker"]);wanted[r["ticker"]].add(norm(r["title"]))
         check=[previous_month(m),m,next_month(m)]
         # Adjacent months capture carried headlines and next sessions at month end; original partitions stay unchanged.
         def listed(k):return [x for mo in check for x in CFG[k].get(mo,[])]
-        old,od,old_schema,on=keys_and_titles(d,listed("v32"),tickers,wanted,False)
-        cur,days,cur_schema,cn=keys_and_titles(d,listed("v33"),tickers,wanted,True)
+        try:
+            old,od,old_schema,on=keys_and_titles(d,listed("v32"),tickers,wanted,False)
+        except Exception as e:raise RuntimeError("V32 master read: "+type(e).__name__+": "+str(e)) from e
+        try:
+            cur,days,cur_schema,cn=keys_and_titles(d,listed("v33"),tickers,wanted,True)
+        except Exception as e:raise RuntimeError("V33 master read: "+type(e).__name__+": "+str(e)) from e
         sorted_days={t:sorted(v) for t,v in days.items()}
         counts=collections.Counter();by_source=collections.Counter();out=[]
         for r in rows:
@@ -135,12 +150,13 @@ def audit_one(d,folder,m):
             counts[status]+=1;by_source[(r["source"],status)]+=1;out.append(r)
         if len(out)!=pf.metadata.num_rows or len(set(x["event_key"] for x in out))!=len(out):raise RuntimeError("Disposition lost rows or duplicates")
         ap=p/("reconcile_"+m+".parquet");pq.write_table(pa.Table.from_pylist(out),ap,compression="zstd")
-        upload=verified_send(ap)
+        try:upload=verified_send(ap)
+        except Exception as e:raise RuntimeError("Output upload: "+type(e).__name__+": "+str(e)) from e
         report={"month":m,"kind":"staged_candidate_disposition_not_master_changes","counts":dict(counts),"candidate_rows":len(out),"source_attribution_primary_only":[{"source":x,"status":s,"rows":n} for (x,s),n in sorted(by_source.items())],"v32_schema":old_schema,"v33_schema":cur_schema,"v32_candidate_ticker_rows":on,"v33_candidate_ticker_rows":cn,"coverage_scope":"same normalized ticker and exact normalized title across preceding/current/following month snapshot fields, not absolute novelty proof; first strictly later eligible V33 session within seven days; no forward returns; identity and source licensing still must be validated before promotion","output":upload}
         rp=p/("reconcile_"+m+"_receipt.json");dump(rp,report);verified_send(rp)
         print(json.dumps({"month":m,"counts":dict(counts)}),flush=True)
 def audit():
-    d=BacktestDrive();folder=current_folder(d)
+    d=BacktestDrive();folder=None if CFG.get("prepared_inputs") else current_folder(d)
     months=json.loads(os.environ["RECONCILE_MONTHS"])
     failures=[]
     for m in months:
