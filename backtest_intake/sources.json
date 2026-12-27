@@ -6,13 +6,6 @@
   "priority": "Nano through Mid, weak 2020–2021 and 2024–2026; matching historical cap and master reconciliation pending",
   "sources": [
     {
-      "id": "sc454k",
-      "repo": "nbettencourt/SC454k",
-      "batches": 4,
-      "kind": "parquet",
-      "note": "Small-cap news and press releases; exclude all price targets."
-    },
-    {
       "id": "updated_dojo",
       "repo": "AlphaDojo/dojo_stock_news",
       "batches": 4,
@@ -86,6 +79,11 @@
     {
       "id": "fundamentals_fda_sec_clinical",
       "reason": "Existing public backtest-bulk adapters and tracker are retained. Reconcile against master before rerunning completed integrations; no direct existing Drive input read yet."
+    },
+    {
+      "id": "sc454k",
+      "repo": "nbettencourt/SC454k",
+      "reason": "Deferred because prior download was blocked; do not retry through another route without approval."
     }
   ]
 }
