@@ -118,12 +118,38 @@ def eligible_file(s,name):
     match=re.search(r"(?:published_year|year)=(\d{4})(?:/|$)",name)
     if match and not 2020<=int(match.group(1))<=2026: return False
     return True
+def hub_info(api, repo, revision):
+    # Hugging Face enforces fixed rate-limit windows. Respect the server's
+    # reset time; do not switch IPs, accounts, or bypass its limits.
+    from email.utils import parsedate_to_datetime
+    for attempt in range(2):
+        try:
+            return api.dataset_info(repo, revision=revision, files_metadata=True)
+        except Exception as e:
+            response=getattr(e,"response",None)
+            if response is None or response.status_code!=429:
+                raise
+            if attempt:
+                raise
+            headers=response.headers
+            delay=300
+            reset=re.search(r"(?:^|;)\s*t=(\d+)",headers.get("RateLimit",""))
+            if reset: delay=int(reset.group(1))
+            retry=headers.get("Retry-After","")
+            if retry:
+                try: delay=max(delay,int(retry))
+                except ValueError:
+                    try: delay=max(delay,(parsedate_to_datetime(retry)-dt.datetime.now(dt.timezone.utc)).total_seconds())
+                    except (TypeError,ValueError,OverflowError): pass
+            if delay>600: raise
+            print(f"Hub rate limit for {repo}; waiting {max(1,delay)+2:.0f}s before one retry",flush=True)
+            time.sleep(max(1,delay)+2)
 def inventory(s,revision=None):
-    api=HfApi()
-    info=api.dataset_info(s["repo"],revision=revision,files_metadata=True)
+    api=HfApi(token=os.environ.get("HF_TOKEN") or None)
+    info=hub_info(api,s["repo"],revision)
     files=[(f.rfilename,f.size or 0) for f in info.siblings if eligible_file(s,f.rfilename)]
     if not files and revision is None and s["kind"]=="parquet" and not s.get("include"):
-        info=api.dataset_info(s["repo"],revision="refs/convert/parquet",files_metadata=True)
+        info=hub_info(api,s["repo"],"refs/convert/parquet")
         files=[(f.rfilename,f.size or 0) for f in info.siblings if eligible_file(s,f.rfilename)]
     return info.sha,sorted(files)
 def diagnose():
@@ -150,7 +176,12 @@ def plan():
         return
     g=gate(); assert g.control("probe")["verified"]
     tasks=[]; report={"baseline":"NOT_CONNECTED: staged candidates only","sources":[],"deferred":CFG["deferred"]}
+    print("Hub authentication:", "configured" if os.environ.get("HF_TOKEN") else "anonymous", flush=True)
+    rate_limited=False
     for s in CFG["sources"]:
+        if rate_limited:
+            report["sources"].append(dict(id=s["id"],error="Deferred: Hub rate limit remained exhausted after retry"))
+            continue
         try:
             rev,files=inventory(s)
             if not files: raise ValueError("No supported files in selected scope")
@@ -163,9 +194,15 @@ def plan():
                     tasks.append(dict(source=s["id"],rev=rev,index=i,groups=n,part=part,parts=parts))
         except Exception as e:
             report["sources"].append(dict(id=s["id"],error=type(e).__name__+": "+str(e)[:400]))
+            response=getattr(e,"response",None)
+            if response is not None and response.status_code==429:
+                rate_limited=True
     with tempfile.TemporaryDirectory() as tmp:
         p=Path(tmp)/("source_inventory_attempt_"+os.environ.get("GITHUB_RUN_ATTEMPT","1")+".json"); write_json(p,report); send(g,p)
-    if not tasks: raise RuntimeError("No accessible sources")
+    if not tasks:
+        if rate_limited:
+            raise RuntimeError("Hugging Face HTTP 429: source quota exhausted after waiting; configure free HF_TOKEN secret or retry after quota resets")
+        raise RuntimeError("No accessible sources; see per-source errors in private Drive receipt")
     # Matrix is deliberately bounded; all independent jobs continue even when a source fails.
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:
         f.write("matrix="+json.dumps({"include":tasks},separators=(",",":"))+"\n")
