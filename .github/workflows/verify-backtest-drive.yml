@@ -21,6 +21,7 @@ jobs:
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       diagnose: ${{ steps.plan.outputs.diagnose }}
+      reconcile: ${{ steps.plan.outputs.reconcile }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -35,9 +36,17 @@ jobs:
         id: plan
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python backtest_intake/intake_runner.py plan
+        run: |
+          if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="reconcile" else 1)'; then
+            echo 'reconcile=true' >> "$GITHUB_OUTPUT"
+            echo 'diagnose=false' >> "$GITHUB_OUTPUT"
+            echo 'matrix={"include":[]}' >> "$GITHUB_OUTPUT"
+          else
+            echo 'reconcile=false' >> "$GITHUB_OUTPUT"
+            python backtest_intake/intake_runner.py plan
+          fi
   batch:
-    if: needs.plan.outputs.diagnose != 'true'
+    if: needs.plan.outputs.diagnose != 'true' && needs.plan.outputs.reconcile != 'true'
     needs: plan
     runs-on: ubuntu-latest
     strategy:
@@ -85,8 +94,66 @@ jobs:
       - run: pip install --disable-pip-version-check pyarrow==23.0.1 huggingface_hub==0.36.0 requests python-dateutil
       - name: Compare matching ticker dates and save monthly report
         run: python backtest_intake/audit_three_months.py "${{ matrix.month }}"
+  reconcile_prepare:
+    needs: plan
+    if: needs.plan.outputs.reconcile == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.partition.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check pyarrow==23.0.1 huggingface_hub==0.36.0 requests python-dateutil
+      - name: Verify intake checksums and partition exact candidate keys
+        id: partition
+        run: python backtest_intake/reconcile_intake.py prepare
+  reconcile_pilot:
+    needs: reconcile_prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        month: ['2021-06','2023-05','2026-04']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check pyarrow==23.0.1 huggingface_hub==0.36.0 requests python-dateutil
+      - name: Reconcile representative month against V32 and V33
+        env:
+          RECONCILE_GROUP: pilot-${{ matrix.month }}
+          RECONCILE_MONTHS: '["${{ matrix.month }}"]'
+        run: python backtest_intake/reconcile_intake.py audit
+  reconcile_bulk:
+    needs: [reconcile_prepare, reconcile_pilot]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.reconcile_prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check pyarrow==23.0.1 huggingface_hub==0.36.0 requests python-dateutil
+      - name: Reconcile all remaining candidate months, preserving originals
+        env:
+          RECONCILE_GROUP: ${{ matrix.group }}
+          RECONCILE_MONTHS: ${{ toJSON(matrix.months) }}
+        run: python backtest_intake/reconcile_intake.py audit
   completion:
-    needs: [plan, batch, audit_month]
+    needs: [plan, batch, audit_month, reconcile_prepare, reconcile_pilot, reconcile_bulk]
     if: always() && github.event.repository.private == true
     runs-on: ubuntu-latest
     steps:
