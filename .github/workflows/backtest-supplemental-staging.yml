@@ -1,0 +1,61 @@
+name: Backtest supplemental public-source staging (private)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['backtest_bulk_queue/SUPPLEMENTAL_START.json']
+permissions:
+  contents: read
+concurrency:
+  group: backtest-supplemental-staging
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check requests==2.32.5 openpyxl==3.1.5
+      - id: plan
+        run: python backtest_bulk_queue/supplemental.py plan
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bulk-plan
+          path: bulk_delivery/
+          retention-days: 7
+  worker:
+    needs: plan
+    if: needs.plan.outputs.matrix != '' && needs.plan.outputs.matrix != '{"include":[]}' && github.event.repository.private == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: Supplemental shard ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check requests==2.32.5 openpyxl==3.1.5
+      - env:
+          TASKS: ${{ toJSON(matrix.tasks) }}
+        run: python backtest_bulk_queue/supplemental.py worker --tasks "$TASKS"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bulk-shard-${{ matrix.id }}-attempt-${{ github.run_attempt }}
+          path: bulk_delivery/
+          retention-days: 7
