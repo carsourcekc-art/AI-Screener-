@@ -1,8 +1,8 @@
 {
-  "mode": "artifact_transfer",
-  "artifact_source_run": 52303189500,
-  "expected_artifacts": 161,
-  "expected_bytes": 3862024036,
-  "artifacts_per_worker": 8,
-  "reason": "Transfer only recovered artifacts in successful run; original 201 already verified. Preserve all source archives and receipts; no master write."
+  "mode": "supplemental_direct",
+  "sources": [
+    "fda_purple_book",
+    "dolthub_earnings"
+  ],
+  "reason": "GitHub artifact storage quota hit; direct existing verified Drive connection, original recovery transfer must finish first. Retain all raw fields and receipts. No paid services."
 }
