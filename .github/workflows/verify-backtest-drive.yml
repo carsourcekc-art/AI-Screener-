@@ -48,6 +48,10 @@ jobs:
             echo 'reconcile=false' >> "$GITHUB_OUTPUT"
             echo 'diagnose=false' >> "$GITHUB_OUTPUT"
             python backtest_intake/bulk_manifest.py plan
+          elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="dolthub_clone" else 1)'; then
+            echo 'reconcile=false' >> "$GITHUB_OUTPUT"
+            echo 'diagnose=false' >> "$GITHUB_OUTPUT"
+            python backtest_bulk_queue/dolthub_clone_stage.py plan
           elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="supplemental_direct" else 1)'; then
             echo 'reconcile=false' >> "$GITHUB_OUTPUT"
             echo 'diagnose=false' >> "$GITHUB_OUTPUT"
@@ -109,6 +113,8 @@ jobs:
             python backtest_intake/transfer_artifacts.py worker --task "$INTAKE_TASK"
           elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="bulk_manifest" else 1)'; then
             python backtest_intake/bulk_manifest.py worker --task "$INTAKE_TASK"
+          elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="dolthub_clone" else 1)'; then
+            python backtest_bulk_queue/dolthub_clone_stage.py worker
           elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="supplemental_direct" else 1)'; then
             python backtest_bulk_queue/supplemental.py worker --tasks "$INTAKE_TASK"
           elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="audit_existing" else 1)'; then
@@ -218,6 +224,8 @@ jobs:
             python backtest_intake/transfer_artifacts.py finish
           elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="bulk_manifest" else 1)'; then
             python backtest_intake/bulk_manifest.py finish
+          elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="dolthub_clone" else 1)'; then
+            python backtest_bulk_queue/dolthub_clone_stage.py finish
           elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="supplemental_direct" else 1)'; then
             python backtest_bulk_queue/supplemental.py finish
           elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="audit_existing" else 1)'; then
