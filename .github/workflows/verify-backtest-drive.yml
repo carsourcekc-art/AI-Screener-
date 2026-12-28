@@ -38,8 +38,13 @@ jobs:
         id: plan
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="reconcile" else 1)'; then
+          if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="artifact_transfer" else 1)'; then
+            echo 'reconcile=false' >> "$GITHUB_OUTPUT"
+            echo 'diagnose=false' >> "$GITHUB_OUTPUT"
+            python backtest_intake/transfer_artifacts.py plan
+          elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="reconcile" else 1)'; then
             echo 'reconcile=true' >> "$GITHUB_OUTPUT"
             echo 'diagnose=false' >> "$GITHUB_OUTPUT"
             echo 'matrix={"include":[]}' >> "$GITHUB_OUTPUT"
@@ -90,8 +95,11 @@ jobs:
         env:
           INTAKE_TASK: ${{ toJSON(matrix) }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="audit_existing" else 1)'; then
+          if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="artifact_transfer" else 1)'; then
+            python backtest_intake/transfer_artifacts.py worker --task "$INTAKE_TASK"
+          elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="audit_existing" else 1)'; then
             python backtest_intake/audit_existing_sources.py worker --task "$INTAKE_TASK"
           elif [ "${{ needs.plan.outputs.merge }}" = "true" ]; then
             python backtest_intake/merge_verified_issuer.py worker --task "$INTAKE_TASK"
@@ -194,7 +202,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="audit_existing" else 1)'; then
+          if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="artifact_transfer" else 1)'; then
+            python backtest_intake/transfer_artifacts.py finish
+          elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="audit_existing" else 1)'; then
             python backtest_intake/audit_existing_sources.py finish
           elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="merge_verified" else 1)'; then
             python backtest_intake/merge_verified_issuer.py finish

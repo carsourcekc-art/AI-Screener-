@@ -1,17 +1,5 @@
 {
-  "mode": "audit_existing",
-  "reason": "Check existing V34 receipts for the 11 source groups already reported as contributing. Use existing records and logs; mark missing evidence for targeted follow up; do not download or merge sources.",
-  "source_ids": [
-    "tickertick",
-    "defeatbeta_financial",
-    "syncster_financial",
-    "fda_approvals",
-    "fnspid",
-    "fenrix_targeted",
-    "zalize_financial",
-    "sec_insider",
-    "sec_bdc",
-    "sec_direct",
-    "other_news"
-  ]
+  "mode": "artifact_transfer",
+  "artifact_source_run": 52298988090,
+  "reason": "Reuse existing authorized Drive workflow to transfer retained private source artifacts, no rerun or master change."
 }
