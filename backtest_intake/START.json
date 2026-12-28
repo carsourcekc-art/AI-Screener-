@@ -1,8 +1,8 @@
 {
-  "mode": "supplemental_direct",
-  "sources": [
-    "fda_purple_book",
-    "dolthub_earnings"
+  "mode": "bulk_manifest",
+  "transfer_summary_ids": [
+    "1ayWrSnuZkIKgG8YMBloD8x3GrJ_D_nMc",
+    "1RYr8dxItP_UusNWlvGUGZeJV77a8EA5R"
   ],
-  "reason": "GitHub artifact storage quota hit; direct existing verified Drive connection, original recovery transfer must finish first. Retain all raw fields and receipts. No paid services."
+  "reason": "Build validated source file and row-group index across 362 verified archives without redownloading source data. Staging only."
 }
