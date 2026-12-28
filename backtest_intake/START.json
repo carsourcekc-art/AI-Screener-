@@ -1,8 +1,5 @@
 {
-  "mode": "bulk_manifest",
-  "transfer_summary_ids": [
-    "1ayWrSnuZkIKgG8YMBloD8x3GrJ_D_nMc",
-    "1RYr8dxItP_UusNWlvGUGZeJV77a8EA5R"
-  ],
-  "reason": "Build validated source file and row-group index across 362 verified archives without redownloading source data. Staging only."
+  "mode": "dolthub_clone",
+  "fda_xlsx_pilot": true,
+  "reason": "Preserve public Dolt branch history via official pinned CLI; test three FDA workbook alternatives before bulk retry; approved private Drive preflight."
 }
