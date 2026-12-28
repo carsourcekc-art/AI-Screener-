@@ -41,10 +41,30 @@ def plan():
     g=getdrive();s=api();r=s.get(f"{API}/actions/runs/{RUN}",timeout=60);r.raise_for_status();run=r.json()
     if run["status"]!="completed":raise RuntimeError("Source run still changing; wait until complete")
     artifacts=list_artifacts()
-    tasks=[{"source":"artifact_transfer","index":i,"part":0,"artifact":a} for i,a in enumerate(artifacts)]
+    # Reuse already verified receipts from the previous attempt. The existing
+    # workflow concurrency group ensures the prior run has finished first.
+    previous={}; prev_id=CONFIG.get("previous_transfer_run")
+    if prev_id:
+        d=BacktestDrive();folders=[m for m in d.list(STAGING) if m["name"]=="run_"+str(prev_id)]
+        if len(folders)!=1:raise RuntimeError("Previous transfer folder missing")
+        prior={m["name"]:m for m in d.list(folders[0]["id"])}
+        with tempfile.TemporaryDirectory() as tmp:
+            for a in artifacts:
+                name=f"artifact_transfer_receipt_{a['id']}.json"
+                if name not in prior:continue
+                try:
+                    p=Path(tmp)/name;d.download(prior[name]["id"],p);rec=json.loads(p.read_text())
+                    if rec["artifact"]!=a or rec["size"]!=a["size_in_bytes"]:raise RuntimeError("Prior receipt mismatch")
+                    for part in rec["output"]["parts"]:
+                        m=d.stat(part["id"])
+                        if int(m["size"])!=part["size"] or m["sha256Checksum"]!=part["sha"]:raise RuntimeError("Prior part mismatch")
+                    previous[str(a["id"])]=prior[name]["id"]
+                except Exception:pass
+    tasks=[{"source":"artifact_transfer","index":i,"part":0,"artifact":a} for i,a in enumerate(artifacts) if str(a["id"]) not in previous]
+    print("Already verified",len(previous),"remaining",len(tasks),flush=True)
     if len(tasks)>256:raise RuntimeError("Too many matrix tasks; partition explicitly")
     with tempfile.TemporaryDirectory() as t:
-        p=Path(t)/f"artifact_transfer_plan_{RUN}.json";write_json(p,{"source_run":RUN,"source_conclusion":run["conclusion"],"artifacts":artifacts,"total_bytes":sum(a["size_in_bytes"] for a in artifacts)});receipt=send(g,p)
+        p=Path(t)/f"artifact_transfer_plan_{RUN}.json";write_json(p,{"source_run":RUN,"source_conclusion":run["conclusion"],"artifacts":artifacts,"previous_verified":previous,"total_bytes":sum(a["size_in_bytes"] for a in artifacts)});receipt=send(g,p)
         print("Verified Drive plan",receipt["id"],"artifacts",len(tasks),flush=True)
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("matrix="+json.dumps({"include":tasks},separators=(",",":"))+"\n")
 def worker(task):
@@ -62,7 +82,8 @@ def worker(task):
         with zipfile.ZipFile(p) as z:
             members=len(z.infolist())
             if z.testzip() is not None:raise RuntimeError("Artifact ZIP CRC mismatch")
-        result=save_file(g,p)
+        if n>5368709120:raise RuntimeError("Artifact exceeds approved gateway file limit")
+        result={"sha":digest,"size":n,"parts":[send(g,p)]}
         if result["sha"]!=digest or result["size"]!=n:raise RuntimeError("Drive delivery mismatch")
         q=Path(t)/f"artifact_transfer_receipt_{a['id']}.json"
         write_json(q,{"status":"DRIVE_VERIFIED_ARTIFACT_NOT_MASTER","source_run":RUN,"artifact":a,"members":members,"output":result,"sha":digest,"size":n})
@@ -79,14 +100,17 @@ def finish():
         plan=read(f"artifact_transfer_plan_{RUN}.json");ok=[];missing=[];total=0
         for a in plan["artifacts"]:
             name=f"artifact_transfer_receipt_{a['id']}.json"
-            if name not in files:missing.append(a["id"]);continue
+            receipt_id=files[name]["id"] if name in files else plan.get("previous_verified",{}).get(str(a["id"]))
+            if not receipt_id:missing.append(a["id"]);continue
             try:
-                r=read(name)
+                if name in files:r=read(name)
+                else:
+                    p=root/name;d.download(receipt_id,p);r=json.loads(p.read_text())
                 if r["artifact"]!=a or r["size"]!=a["size_in_bytes"]:raise RuntimeError("Receipt mismatch")
                 for part in r["output"]["parts"]:
                     m=d.stat(part["id"])
                     if int(m["size"])!=part["size"] or m["sha256Checksum"]!=part["sha"]:raise RuntimeError("Drive part mismatch")
-                ok.append({"artifact_id":a["id"],"receipt_id":files[name]["id"],"bytes":r["size"]});total+=r["size"]
+                ok.append({"artifact_id":a["id"],"receipt_id":receipt_id,"bytes":r["size"]});total+=r["size"]
             except Exception:missing.append(a["id"])
         q=root/f"artifact_transfer_summary_{RUN}.json";write_json(q,{"status":"ALL_ARTIFACTS_DRIVE_VERIFIED" if not missing else "PARTIAL","source_run":RUN,"source_conclusion":plan["source_conclusion"],"verified":ok,"missing":missing,"verified_bytes":total,"note":"Preserved source archives only; master unchanged."});send(g,q)
         print("Drive verified artifacts",len(ok),"missing",len(missing),"bytes",total,flush=True)

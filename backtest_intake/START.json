@@ -1,5 +1,6 @@
 {
   "mode": "artifact_transfer",
   "artifact_source_run": 52298988090,
-  "reason": "Reuse existing authorized Drive workflow to transfer retained private source artifacts, no rerun or master change."
+  "previous_transfer_run": 52300913045,
+  "reason": "Retry only missing artifacts using approved whole ZIP upload; reuse verified receipts; never cancel first transfer."
 }
