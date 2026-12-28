@@ -22,6 +22,7 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       diagnose: ${{ steps.plan.outputs.diagnose }}
       reconcile: ${{ steps.plan.outputs.reconcile }}
+      preserve: ${{ steps.plan.outputs.preserve }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -41,8 +42,13 @@ jobs:
             echo 'reconcile=true' >> "$GITHUB_OUTPUT"
             echo 'diagnose=false' >> "$GITHUB_OUTPUT"
             echo 'matrix={"include":[]}' >> "$GITHUB_OUTPUT"
+          elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode") in ("preserve","stage") else 1)'; then
+            echo 'reconcile=false' >> "$GITHUB_OUTPUT"
+            echo 'preserve=true' >> "$GITHUB_OUTPUT"
+            python backtest_intake/preserve_intake.py plan
           else
             echo 'reconcile=false' >> "$GITHUB_OUTPUT"
+            echo 'preserve=false' >> "$GITHUB_OUTPUT"
             python backtest_intake/intake_runner.py plan
           fi
   batch:
@@ -73,7 +79,12 @@ jobs:
         env:
           INTAKE_TASK: ${{ toJSON(matrix) }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python backtest_intake/intake_runner.py worker --task "$INTAKE_TASK"
+        run: |
+          if [ "${{ needs.plan.outputs.preserve }}" = "true" ]; then
+            python backtest_intake/preserve_intake.py worker --task "$INTAKE_TASK"
+          else
+            python backtest_intake/intake_runner.py worker --task "$INTAKE_TASK"
+          fi
   audit_month:
     needs: plan
     if: needs.plan.outputs.diagnose == 'true' && github.event.repository.private == true
@@ -167,4 +178,9 @@ jobs:
       - name: Save summary even on partial failures
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python backtest_intake/intake_runner.py finish
+        run: |
+          if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode") in ("preserve","stage") else 1)'; then
+            python backtest_intake/preserve_intake.py finish
+          else
+            python backtest_intake/intake_runner.py finish
+          fi

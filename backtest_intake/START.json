@@ -1,9 +1,9 @@
 {
-  "mode": "stage",
+  "mode": "preserve",
   "source_ids": [
+    "multisource",
     "sc454k"
   ],
-  "started": "2026-12-28T00:10:57Z",
-  "authorized_by": "Mike",
-  "reason": "SC454k authorized raw metadata projection only; deduplicate against V34; do not repeat any other source"
+  "reason": "Recover omitted original metadata across exact pinned scopes and retain all uncertain records. Do not modify validated V36 or active AACT/V37 recovery.",
+  "requested_by": "Mike"
 }

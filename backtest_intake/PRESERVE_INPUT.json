@@ -1,0 +1,299 @@
+{
+  "scope": "Exact prior 69 MultiSource shards plus SC454k; seven-day or high-fanout exclusions are not applied to evidence; 90-day prewindow retained for context",
+  "sources": [
+    {
+      "id": "multisource",
+      "repo": "Brianferrell787/financial-news-multisource",
+      "revision": "ae8c763e47f23e21df1799e224bfed7b4056239d",
+      "files": [
+        {
+          "file": "data/benzinga_6000stocks/benzinga_6000stocks.000.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/benzinga_6000stocks/benzinga_6000stocks.001.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/benzinga_6000stocks/benzinga_6000stocks.002.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/benzinga_6000stocks/benzinga_6000stocks.003.parquet",
+          "expected_rows": 68363
+        },
+        {
+          "file": "data/finsen_us_2007_2023/finsen_us_2007_2023.000.parquet",
+          "expected_rows": 15523
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.000.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.001.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.002.parquet",
+          "expected_rows": 499995
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.003.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.004.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.005.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.006.parquet",
+          "expected_rows": 499999
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.007.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.008.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.009.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.010.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.011.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.012.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.013.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.014.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.015.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.016.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.017.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.018.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.019.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.020.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.021.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.022.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.023.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.024.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.025.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.026.parquet",
+          "expected_rows": 57514
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.027.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.028.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.029.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.030.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.031.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.032.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.033.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.034.parquet",
+          "expected_rows": 499995
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.035.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.036.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.037.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.038.parquet",
+          "expected_rows": 499999
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.039.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.040.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.041.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.042.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.043.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.044.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.045.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.046.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.047.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.048.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.049.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.050.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.051.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.052.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.053.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.054.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.055.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.056.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.057.parquet",
+          "expected_rows": 500000
+        },
+        {
+          "file": "data/fnspid_news/fnspid_news.058.parquet",
+          "expected_rows": 49299
+        },
+        {
+          "file": "data/sentarl_combined/sentarl_combined.000.parquet",
+          "expected_rows": 318307
+        },
+        {
+          "file": "data/sp500_daily_headlines/sp500_daily_headlines.000.parquet",
+          "expected_rows": 18153
+        },
+        {
+          "file": "data/us_financial_news_2018_jeet/us_financial_news_2018_jeet.000.parquet",
+          "expected_rows": 305947
+        },
+        {
+          "file": "data/yahoo_finance_articles/yahoo_finance_articles.000.parquet",
+          "expected_rows": 198926
+        },
+        {
+          "file": "data/yahoo_finance_felixdrinkall/yahoo_finance_felixdrinkall.000.parquet",
+          "expected_rows": 70286
+        }
+      ]
+    },
+    {
+      "id": "sc454k",
+      "repo": "nbettencourt/SC454k",
+      "revision": "5417df1ef65751d99a26c0319c6f340d9dc1b512",
+      "files": [
+        {
+          "file": "SC454k_cleaned.parquet",
+          "expected_rows": 453932
+        }
+      ]
+    }
+  ]
+}
