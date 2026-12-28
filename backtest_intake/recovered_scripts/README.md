@@ -1,0 +1,5 @@
+# Recovered scripts from V35 and V36 Drive receipts
+
+These are the actual scripts recovered from the user's private Drive, not newly imagined replacements. Historical scripts are kept verbatim, including the former Dot local paths. They are snapshots for reuse and repair, not all standalone runnable. The GitHub merge wrapper uses the recovered explicit-issuer append program with verified local inputs. Clinical study revision and schema audit scripts still need their original snapshot extraction modules and a portable archive manifest before GitHub can execute them. Do not launch those legacy scripts blindly or interrupt the ongoing verified AACT archive transfer. Archive original code even if a source remains incomplete. No data or credentials are committed.
+
+The older news scripts are retained for provenance only; use the new preservative intake for future source jobs. Never perform lossy projections as the only saved copy. Source evidence is kept separate from screening output. All dates and historical ticker associations must be independently accounted for and unverified data must remain accessible for later recovery.

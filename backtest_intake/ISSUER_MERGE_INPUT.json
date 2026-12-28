@@ -1,0 +1,639 @@
+{
+  "base_release": "V36",
+  "index_id": "15J4GJ2_6xQS3Jdo4DqrbRWX6F9cwMzIn",
+  "candidate_id": "15Zr-q_IZSYgEDoCdWTj_QHy2QkdhQn76",
+  "expected_partitions": 78,
+  "expected_rows": 8962397,
+  "pilot": {
+    "partition": "Year3_2023_12",
+    "file_id": "1PGzIULsk80oDaWL1deSb-42rPjgFpRdX",
+    "receipt_id": "1lFryilajuzcEZbmby6KjnbBx2X9vvfvs",
+    "sha": "85ea42a6b666c0f0c2bb192d54aaebc165123a23b68bd3a24286ca0a7c70d6dd"
+  },
+  "baseline": [
+    {
+      "partition": "Year1_2024_05",
+      "name": "Year1_2024_05_V36_RECOVERY.parquet",
+      "id": "1RmmjswImmSaMSSEvbiN3BJuFTPdIIuNL",
+      "rows": 57546,
+      "size": 40304645,
+      "sha": "a7f57aadcee875b16a9046ae1cc3aa206a137ea443509b06e60588baca10645a"
+    },
+    {
+      "partition": "Year1_2024_06",
+      "name": "Year1_2024_06_V36_RECOVERY.parquet",
+      "id": "1-2Xt68oJUQ6csI7kwMsIlcNiHmk5_9UA",
+      "rows": 121423,
+      "size": 79192791,
+      "sha": "126f2bcc85ee36f42f99edfd0fa655ff08aa656ac2e4151f3be4d1cbef79a5d1"
+    },
+    {
+      "partition": "Year1_2024_07",
+      "name": "Year1_2024_07_V36_RECOVERY.parquet",
+      "id": "1EGsY1224ufHnGc36UyyBPTcTIXSiKiut",
+      "rows": 141193,
+      "size": 90686095,
+      "sha": "5d39278af8c12884edbf1da68abe69cf850203043162e9058d6ebd64bcbe774d"
+    },
+    {
+      "partition": "Year1_2024_08",
+      "name": "Year1_2024_08_V36_RECOVERY.parquet",
+      "id": "1LiFYm0SEGHM2siQbeWF3j1T81Kn7j8zM",
+      "rows": 141742,
+      "size": 96779932,
+      "sha": "738a223c7f5b159e12e18eb2db0987eb9bb153c720f27e0e55d4001fcd54d4a1"
+    },
+    {
+      "partition": "Year1_2024_09",
+      "name": "Year1_2024_09_V36_RECOVERY.parquet",
+      "id": "1foVTEgMoTbndBivzYieat82iz3Qgy6RL",
+      "rows": 129095,
+      "size": 73763316,
+      "sha": "69a3fe0503801afdbee9adfd7852f03f12078773790e829aee15769ec8e33b13"
+    },
+    {
+      "partition": "Year1_2024_10",
+      "name": "Year1_2024_10_V36_RECOVERY.parquet",
+      "id": "1zT8bBZYfogfJgYItCNzNOZD9Dz2BfHYH",
+      "rows": 148905,
+      "size": 85249416,
+      "sha": "ce2761dd6c753c57ffdfcb0b8c2bb8ab1643df9b64361b695f7f74a50074ef40"
+    },
+    {
+      "partition": "Year1_2024_11",
+      "name": "Year1_2024_11_V36_RECOVERY.parquet",
+      "id": "1JRU6kS-lxUfoIp9d7aUo57eqt__A5_ga",
+      "rows": 128598,
+      "size": 80296023,
+      "sha": "53132b29b965e079cc3316fe6a4b71c319859790a312f4d1cbdb70c997c89926"
+    },
+    {
+      "partition": "Year1_2024_12",
+      "name": "Year1_2024_12_V36_RECOVERY.parquet",
+      "id": "1RJmP8jEMdj5NB3ZJJ4e789IHo6eTcvvY",
+      "rows": 135021,
+      "size": 76565868,
+      "sha": "20697fbd59e4fdc4c01e8524f218fe57a96eec5e51387446ff5b76dc16af9dc8"
+    },
+    {
+      "partition": "Year1_2025_01",
+      "name": "Year1_2025_01_V36_RECOVERY.parquet",
+      "id": "1VOSTRN7ofZG7VYZik5y2mKsf-fGeushU",
+      "rows": 127795,
+      "size": 73907308,
+      "sha": "27ab853d05a8671e1f9d0ba97b2f49cf99e04a2051a5ac21db4d72876373f9e5"
+    },
+    {
+      "partition": "Year1_2025_02",
+      "name": "Year1_2025_02_V36_RECOVERY.parquet",
+      "id": "1pSFWhCiGSBUToI3NvZ5Y7CWMgbMfvG_Y",
+      "rows": 121138,
+      "size": 74961042,
+      "sha": "a0c7fc2c29c65b9ce5e0547e888023191bf8767d961860015f1177c931d4720d"
+    },
+    {
+      "partition": "Year1_2025_03",
+      "name": "Year1_2025_03_V36_RECOVERY.parquet",
+      "id": "1CduTk_CM2uAM6oSnViQJt6cyfXPxIVrQ",
+      "rows": 133663,
+      "size": 89134875,
+      "sha": "1bf4c4dec806c24c1dacbfcbf7d3e48bb4023575535410328b243a53f4537de8"
+    },
+    {
+      "partition": "Year1_2025_04",
+      "name": "Year1_2025_04_V36_RECOVERY.parquet",
+      "id": "1zfw4qjFmJOZdkivy7P7_UXHdiETBcubS",
+      "rows": 132983,
+      "size": 88205912,
+      "sha": "2b1135981c4f426d0b86f8549ba7acb1be9d6a4a420874d92b4a6fe9794b101f"
+    },
+    {
+      "partition": "Year1_2025_05",
+      "name": "Year1_2025_05_V36_RECOVERY.parquet",
+      "id": "1IBRaGOk7BD3uMujRxyvlRSuy0efqOZCK",
+      "rows": 82225,
+      "size": 61834399,
+      "sha": "f0663c95ff19abdc89fa9653b4e2af3a19d43093c7d80dd43000e3cd1ebbf688"
+    },
+    {
+      "partition": "Year2_2025_05",
+      "name": "Year2_2025_05_V36_RECOVERY.parquet",
+      "id": "17iZnYtiVqQDChK9gJF3Dv3LmOMxpx5U5",
+      "rows": 50654,
+      "size": 37982590,
+      "sha": "2e4c76f1aa7540489bbf4e2182672115f4d77d9c59958718e15911341e0a2227"
+    },
+    {
+      "partition": "Year2_2025_06",
+      "name": "Year2_2025_06_V36_RECOVERY.parquet",
+      "id": "1DIHcpTltUSiuQyhzjmc7NpJmLRS-f5k6",
+      "rows": 126560,
+      "size": 71893196,
+      "sha": "e98180b409c95f658729cbb446d54b890ccf4a10b36a4d37c1a88acb52420dc2"
+    },
+    {
+      "partition": "Year2_2025_07",
+      "name": "Year2_2025_07_V36_RECOVERY.parquet",
+      "id": "1gbdMRYQOy3Bd-2mqP8E6McEtL9HMhvfI",
+      "rows": 139727,
+      "size": 88969499,
+      "sha": "f95307ee830f20a154bb2ec0ab344b9f1abd5f4560116c4f2f8ab86469523bce"
+    },
+    {
+      "partition": "Year2_2025_08",
+      "name": "Year2_2025_08_V36_RECOVERY.parquet",
+      "id": "1a1vrJ1xnWvBzopQTCw6lgTMDUmeS3xKA",
+      "rows": 133688,
+      "size": 93576727,
+      "sha": "c1aafb6ffde821a693b92519d2797584e03a67a596ec368311559a9a69a9f4c1"
+    },
+    {
+      "partition": "Year2_2025_09",
+      "name": "Year2_2025_09_V36_RECOVERY.parquet",
+      "id": "1es0rV2Y9lIorqDOBUxkVSvO_iRx4BzAX",
+      "rows": 133194,
+      "size": 69841766,
+      "sha": "ded380cbe9a8e1b480eea8ddfca5a6cbe660de117ebf47ecda6fe5a2c6905120"
+    },
+    {
+      "partition": "Year2_2025_10",
+      "name": "Year2_2025_10_V36_RECOVERY.parquet",
+      "id": "1JPrScZ31iDpj4xxY6HQlhLIQCbleuJun",
+      "rows": 145899,
+      "size": 75647683,
+      "sha": "452350ceac447fe2d8ddb10e9dd9608fef070316b954990f7048760e9e094748"
+    },
+    {
+      "partition": "Year2_2025_11",
+      "name": "Year2_2025_11_V36_RECOVERY.parquet",
+      "id": "1rFejeAqcXM2K7IeUDCrnjntBW3Y-p3S-",
+      "rows": 120888,
+      "size": 69660197,
+      "sha": "96693a7e450306cf4557a285c09bf4b221ae1bee9db926fdce70253de5db011b"
+    },
+    {
+      "partition": "Year2_2025_12",
+      "name": "Year2_2025_12_V36_RECOVERY.parquet",
+      "id": "1a1PH27Kqq9kUJi2DSxNTTe9MC6gvln2b",
+      "rows": 139720,
+      "size": 71126784,
+      "sha": "118aec04565ba82e07fabbbddfb0f71db89a61e0d6b0e017064da079a0307d89"
+    },
+    {
+      "partition": "Year2_2026_01",
+      "name": "Year2_2026_01_V36_RECOVERY.parquet",
+      "id": "1PMJi_qzX9Xl6oNzRFRvkZaQsebP1FYqV",
+      "rows": 126245,
+      "size": 65673681,
+      "sha": "f6bf436a12ebb84366fc3f8d307ace4ac2613c20fbcddbaf4fd8d2c0d2206469"
+    },
+    {
+      "partition": "Year2_2026_02",
+      "name": "Year2_2026_02_V36_RECOVERY.parquet",
+      "id": "1xDXAwdW1XIhDYCiegeiklTosi2TQHTg9",
+      "rows": 120396,
+      "size": 67817438,
+      "sha": "5fbd10b59fb7fe8890b44bbe52987f9eb22a8b2fd9360ed213216103a9f1d008"
+    },
+    {
+      "partition": "Year2_2026_03",
+      "name": "Year2_2026_03_V36_RECOVERY.parquet",
+      "id": "1MGnLOoo0N-Kb-te0HoetTiujlBNDxpIs",
+      "rows": 139184,
+      "size": 74055819,
+      "sha": "75d99c1ea57aecc703d8c9bb450ea91093d793e75b895e1b0dad10c54121e678"
+    },
+    {
+      "partition": "Year2_2026_04",
+      "name": "Year2_2026_04_V36_RECOVERY.parquet",
+      "id": "169jKgn5GelDUEZUmUVtx1-h0fv5OZ67m",
+      "rows": 136808,
+      "size": 71681336,
+      "sha": "4ebd86163bae84191e3ea65c8b535db5e83e677a5b56b6ed3da9ed9de207f655"
+    },
+    {
+      "partition": "Year2_2026_05",
+      "name": "Year2_2026_05_V36_RECOVERY.parquet",
+      "id": "1IigFNMUzCuJ7zZ0OeuotbzlMtr4lQEZ-",
+      "rows": 84899,
+      "size": 55932001,
+      "sha": "e3dc26280f282bc3d4225714f7a281ac847e941f8315f79c7a461058320b2614"
+    },
+    {
+      "partition": "Year3_2023_05",
+      "name": "Year3_2023_05_V36_RECOVERY.parquet",
+      "id": "1PK3kYq6ZROf25eI7wcaksgvKGn0ZRdoy",
+      "rows": 42487,
+      "size": 34004219,
+      "sha": "7c1ef3ca94e95be8fc8d07dfaa915e0953983ed5a1e027ffadc94a5209ac7b1b"
+    },
+    {
+      "partition": "Year3_2023_06",
+      "name": "Year3_2023_06_V36_RECOVERY.parquet",
+      "id": "1_Gv208RNP4yxyvs_UGZjFjI33dZQc0R-",
+      "rows": 128084,
+      "size": 80559638,
+      "sha": "76e013342d4e8fc79117e8b0ea19c9318a8fcb967e4109231fcef55d0c77048e"
+    },
+    {
+      "partition": "Year3_2023_07",
+      "name": "Year3_2023_07_V36_RECOVERY.parquet",
+      "id": "1rw2le7lYiMSMHDbbpw0zoS_KX2EpkPkk",
+      "rows": 122406,
+      "size": 78532525,
+      "sha": "9bff78ed221fe575bb54939210e9d64ebb0d53ce321d3d0031a61b1ba131818d"
+    },
+    {
+      "partition": "Year3_2023_08",
+      "name": "Year3_2023_08_V36_RECOVERY.parquet",
+      "id": "1S8HzPUvzLXO8DjQjy4xpi1OGycnAVTbS",
+      "rows": 141574,
+      "size": 94620311,
+      "sha": "0f97530a04b5fedac4e0398c799be71534d8b6c14133f289e71af6ca1b4abf7d"
+    },
+    {
+      "partition": "Year3_2023_09",
+      "name": "Year3_2023_09_V36_RECOVERY.parquet",
+      "id": "1bc9ihc5jz4TWEeeMOfaradb0KYMC2ii5",
+      "rows": 123596,
+      "size": 76889908,
+      "sha": "e204048f1381b911ed62cf11a08645b85e6a5f5743b7cd67bfe9f905a238be68"
+    },
+    {
+      "partition": "Year3_2023_10",
+      "name": "Year3_2023_10_V36_RECOVERY.parquet",
+      "id": "1o3IC7Df8UB3xrZkj2v4Eg2lqMP16i1L2",
+      "rows": 136975,
+      "size": 84434719,
+      "sha": "8bc86318d21d2a7423cbc905c7d9ecf26cdfe63c1a5135d271a732fd9db286f3"
+    },
+    {
+      "partition": "Year3_2023_11",
+      "name": "Year3_2023_11_V36_RECOVERY.parquet",
+      "id": "1_e7_mDy31DDSO4Sh57m_iAJRGFxrt1Fb",
+      "rows": 131286,
+      "size": 87968375,
+      "sha": "52292a6a1d3e02b66c46e934989aba0c19a4b46fbab333ce1afd4d5f861be9df"
+    },
+    {
+      "partition": "Year3_2023_12",
+      "name": "Year3_2023_12_V36_RECOVERY.parquet",
+      "id": "1pj_HYtFFw7KMDoOMEncTBbfnAglHJKfo",
+      "rows": 129441,
+      "size": 79186358,
+      "sha": "9202e723951ac1c6b3ff659712d83a48a1e0a8037f02e037d1a74506e05795e3"
+    },
+    {
+      "partition": "Year3_2024_01",
+      "name": "Year3_2024_01_V36_RECOVERY.parquet",
+      "id": "1Rhv-8YAEj6EAUJXFq5dO2A5fPMFwIiC-",
+      "rows": 136262,
+      "size": 79516709,
+      "sha": "fff3ae30505ade3d8be519ce1ca585d6b21f2c7427d8212bb9a485992769e066"
+    },
+    {
+      "partition": "Year3_2024_02",
+      "name": "Year3_2024_02_V36_RECOVERY.parquet",
+      "id": "1ZE-0yc-2rMTtiX3jQnWIAjMyYHYMYoAK",
+      "rows": 130343,
+      "size": 88693470,
+      "sha": "037a2d849793137606986cf69a1a47e9a1fb601debed9b4b7c4c84c800bdddb7"
+    },
+    {
+      "partition": "Year3_2024_03",
+      "name": "Year3_2024_03_V36_RECOVERY.parquet",
+      "id": "1rfy2Atyj6P8YG313bHzeOm-YHJsTl3te",
+      "rows": 126646,
+      "size": 84764726,
+      "sha": "8c613983b4344188809a64f3c75ebc056586c645090ca00fdd72cc395029b612"
+    },
+    {
+      "partition": "Year3_2024_04",
+      "name": "Year3_2024_04_V36_RECOVERY.parquet",
+      "id": "11ffLVqJUKHX1LkPGAoW-vpZ7oF-aDRxF",
+      "rows": 140145,
+      "size": 90987766,
+      "sha": "1dfe3c2d5127aea6524d7770a533f78b37aa92e2844654b18989899258eba07a"
+    },
+    {
+      "partition": "Year3_2024_05",
+      "name": "Year3_2024_05_V36_RECOVERY.parquet",
+      "id": "1uMaX9ajM-Hie8H7qGglgqZrW0AVI4u6o",
+      "rows": 83213,
+      "size": 59412689,
+      "sha": "a44e84c6eefcb410e2e6069562276f2675fbe2db1758f3646d026ea68dec1410"
+    },
+    {
+      "partition": "Year4_2022_05",
+      "name": "Year4_2022_05_V36_RECOVERY.parquet",
+      "id": "1PR2Av4S4IUqpLThmWVipYNbFqmTn0efY",
+      "rows": 42461,
+      "size": 30104928,
+      "sha": "f54018e9ae9ca0826c072e07298deedd6753aba421c5536c48765573a6b6dd6e"
+    },
+    {
+      "partition": "Year4_2022_06",
+      "name": "Year4_2022_06_V36_RECOVERY.parquet",
+      "id": "11XD0TFjsymRz2LRXmhxfJddFYu0OGIy2",
+      "rows": 128081,
+      "size": 75448049,
+      "sha": "6ee997aa6218ed33ec8d5ecd4d69c982409a516d27cfa73b3d636ef1e5c1e6bb"
+    },
+    {
+      "partition": "Year4_2022_07",
+      "name": "Year4_2022_07_V36_RECOVERY.parquet",
+      "id": "1Zug3jEjL-YG9K3L6kY9EVwr2O2Yc1PGB",
+      "rows": 122269,
+      "size": 72532791,
+      "sha": "5ab135ca81a4828ab9945c8954a24b8b731b0ac256efb3ff122e608c0647d65a"
+    },
+    {
+      "partition": "Year4_2022_08",
+      "name": "Year4_2022_08_V36_RECOVERY.parquet",
+      "id": "18NPSId9gauh9XS_J-AXmeq4JAr4Cmed5",
+      "rows": 141400,
+      "size": 86010732,
+      "sha": "24bba30f65e199ee87a89ed9fec99b3d9d1f838b9d7d25a8c824029ceabc3344"
+    },
+    {
+      "partition": "Year4_2022_09",
+      "name": "Year4_2022_09_V36_RECOVERY.parquet",
+      "id": "1K1WFd-u-AW6S7HpFZSUjpsBISDVTdu3b",
+      "rows": 129589,
+      "size": 75797475,
+      "sha": "a64ca47d858f4dd330314f09c1118537fde5a0245399e9bec1d3caf9778ecaec"
+    },
+    {
+      "partition": "Year4_2022_10",
+      "name": "Year4_2022_10_V36_RECOVERY.parquet",
+      "id": "10PeoZYkLUaHPXXextApBZqr_OO3tI2ux",
+      "rows": 129963,
+      "size": 75698660,
+      "sha": "c1dbb21517534c76132f34711eae977cce1d149d1c655eae33501ef0f177287f"
+    },
+    {
+      "partition": "Year4_2022_11",
+      "name": "Year4_2022_11_V36_RECOVERY.parquet",
+      "id": "1isBvZvl-NYbkQZEGgL1trGaJZwGhKeQS",
+      "rows": 130903,
+      "size": 79958050,
+      "sha": "a8fd042a549eef67645b2839fddf9d1cb0a083efff33e10e0c23af8a58765e7f"
+    },
+    {
+      "partition": "Year4_2022_12",
+      "name": "Year4_2022_12_V36_RECOVERY.parquet",
+      "id": "1I8BXlHm36-xIlLU6U8SXNIfgX0_5AP-4",
+      "rows": 127357,
+      "size": 69551824,
+      "sha": "6e1e95f8ab6aa0c0c0f1a011a73dbd4aae2cfc66359236fd8c451fa381bd8a24"
+    },
+    {
+      "partition": "Year4_2023_01",
+      "name": "Year4_2023_01_V36_RECOVERY.parquet",
+      "id": "1fOISTaLrqQPAMNBQ5PE4dDY5Gdo67lSs",
+      "rows": 121621,
+      "size": 67343490,
+      "sha": "00439f1ca3a0fd13df65fd2ed845a462e8efb09621e66e81d1a2fae698473676"
+    },
+    {
+      "partition": "Year4_2023_02",
+      "name": "Year4_2023_02_V36_RECOVERY.parquet",
+      "id": "1wBZXOHOYpaBid_DAL175-uZWJ_gCCK8o",
+      "rows": 115719,
+      "size": 68212281,
+      "sha": "e76b2be1044ce59a3838a86716395dcc11b98408ab03b8347af69657c9c9f84b"
+    },
+    {
+      "partition": "Year4_2023_03",
+      "name": "Year4_2023_03_V36_RECOVERY.parquet",
+      "id": "1Ri0uM7BWpQQQQYOvgPtg2Io8LId6c3sO",
+      "rows": 140677,
+      "size": 80028305,
+      "sha": "e9d3ee529d16ce6e1a88472e2449ba14bd4d9300f938be288f76a35b157739a1"
+    },
+    {
+      "partition": "Year4_2023_04",
+      "name": "Year4_2023_04_V36_RECOVERY.parquet",
+      "id": "15ojb5zgWQhjQIN8mHR4PUSXuk5nd-4f2",
+      "rows": 116348,
+      "size": 71860693,
+      "sha": "ca74adc9b2debc41f269aaa2060a60ab39b1445b1f7b3de3cf519eb1cf1bd504"
+    },
+    {
+      "partition": "Year4_2023_05",
+      "name": "Year4_2023_05_V36_RECOVERY.parquet",
+      "id": "16KHCtWh07L8ez4H2TqQeqIst-dmFCArk",
+      "rows": 92421,
+      "size": 65570640,
+      "sha": "7f07d2a83ce7e395075655457b2f291bd05e7e4bcc0adcaad193675724500e70"
+    },
+    {
+      "partition": "Year5_2021_05",
+      "name": "Year5_2021_05_V36_RECOVERY.parquet",
+      "id": "1G9Bt3Yfk_CZBNBfm93A5CK4ayQA1MoQf",
+      "rows": 35845,
+      "size": 24099752,
+      "sha": "fc64db97ed4c1f6a9b6f1c60e90e84b0578a7b67f836a2682a14da6b0967c8b3"
+    },
+    {
+      "partition": "Year5_2021_06",
+      "name": "Year5_2021_06_V36_RECOVERY.parquet",
+      "id": "19ZKN50dcKy0SGJz4e50axjmqyGrywbo9",
+      "rows": 113851,
+      "size": 62449962,
+      "sha": "d0267ae11fe4c3e828f2167e6af9862271af8f3d8d5a7d477cec60f2928b6d7d"
+    },
+    {
+      "partition": "Year5_2021_07",
+      "name": "Year5_2021_07_V36_RECOVERY.parquet",
+      "id": "1x-FbMtbBPVW3oYKnoK7mB5blrJKt4SXQ",
+      "rows": 110676,
+      "size": 55100706,
+      "sha": "61de15eac0c3a62ad5562972b68a5c099e64dea791c70f9dfc3bcfb4768e788f"
+    },
+    {
+      "partition": "Year5_2021_08",
+      "name": "Year5_2021_08_V36_RECOVERY.parquet",
+      "id": "1fXPkNz-klSA8dIeg6OJrPhdxJ_LlkWSH",
+      "rows": 117795,
+      "size": 67581027,
+      "sha": "d76693d42b9671dd4f2ed2db09e0c5dcfd2bf6f0cb7a992e92b59c4745ab3da6"
+    },
+    {
+      "partition": "Year5_2021_09",
+      "name": "Year5_2021_09_V36_RECOVERY.parquet",
+      "id": "1lDKaTiLhrqm190YjAqkPxsnSgPSPGk_K",
+      "rows": 117429,
+      "size": 64476272,
+      "sha": "86ba74f4719c4869547e085437fc24639a86b791d4aaacb471523250b86b3c3f"
+    },
+    {
+      "partition": "Year5_2021_10",
+      "name": "Year5_2021_10_V36_RECOVERY.parquet",
+      "id": "1s3iI_cxo-X9KHqEwmcyj7G0bs--Y12mk",
+      "rows": 119277,
+      "size": 65600709,
+      "sha": "08562eb1337316087b06637ed6b7d281e60102b090f51acdc52213bde49ce3a6"
+    },
+    {
+      "partition": "Year5_2021_11",
+      "name": "Year5_2021_11_V36_RECOVERY.parquet",
+      "id": "12hQZzyPwywyL7WU41NAIkVrsejNBQ033",
+      "rows": 121944,
+      "size": 70198697,
+      "sha": "176fcc73c3db905fd94e4c3d403f2ce2e6e6371b306e1d9e9814a19b5e4504f7"
+    },
+    {
+      "partition": "Year5_2021_12",
+      "name": "Year5_2021_12_V36_RECOVERY.parquet",
+      "id": "15gI91_EYh1NoiJu8h5mph-7I-jXq67uu",
+      "rows": 129173,
+      "size": 69527725,
+      "sha": "8347574349c8b832a458168ec338d505e944f9fc5b8f8a8ba452e2fb1bfff33f"
+    },
+    {
+      "partition": "Year5_2022_01",
+      "name": "Year5_2022_01_V36_RECOVERY.parquet",
+      "id": "1Qb8Y3ARdfEXUVcw3hxTIzjjm-1rpwy5J",
+      "rows": 118383,
+      "size": 65645820,
+      "sha": "761ecab0a5c9c9efe99bd13bc4d19872cddea1af476b2f088a7ee9ba301f82b1"
+    },
+    {
+      "partition": "Year5_2022_02",
+      "name": "Year5_2022_02_V36_RECOVERY.parquet",
+      "id": "12bL6IDtWxTepoSrLgNKsDTsmDVtsgQ5K",
+      "rows": 113471,
+      "size": 66197150,
+      "sha": "ea7a95b23d1237f99ea98004080e3fc5747cc6105580ef011b7126cd3e649757"
+    },
+    {
+      "partition": "Year5_2022_03",
+      "name": "Year5_2022_03_V36_RECOVERY.parquet",
+      "id": "1-S5wq0SSjvV6hC_gP7AD6baSkFj3rKG3",
+      "rows": 138325,
+      "size": 77007550,
+      "sha": "4d183b52d80ed33b3c49ca96d4c39740d76f8a859915bca6cf25dd8a888126fc"
+    },
+    {
+      "partition": "Year5_2022_04",
+      "name": "Year5_2022_04_V36_RECOVERY.parquet",
+      "id": "1YtzfQojbdPDqcFtGICxmOzHQcrpBLntk",
+      "rows": 120333,
+      "size": 71632960,
+      "sha": "df5eaac86dba04c1ff8bc47d0a7a067e11d99c5e9c703844ae4766357e3441af"
+    },
+    {
+      "partition": "Year5_2022_05",
+      "name": "Year5_2022_05_V36_RECOVERY.parquet",
+      "id": "1BCuEpexZ4jE_YGC3tlPdEmXiixFuax4q",
+      "rows": 85139,
+      "size": 55861408,
+      "sha": "cca55da8646de51952291f4115b9d6cc1eeba88299c7079acb07128a8a33be51"
+    },
+    {
+      "partition": "Year6_2020_05",
+      "name": "Year6_2020_05_V36_RECOVERY.parquet",
+      "id": "10V3MLiN7bj2XtLpxF2bs0NUkU4XPAq25",
+      "rows": 31715,
+      "size": 14948042,
+      "sha": "75dc0a35b28f2d30d87ce2f642de65a7b73c894d7444e326974424c65e2df5e3"
+    },
+    {
+      "partition": "Year6_2020_06",
+      "name": "Year6_2020_06_V36_RECOVERY.parquet",
+      "id": "1e8fVr9R8sTFSJiYvKqTceUGBxZ_HQn1j",
+      "rows": 100257,
+      "size": 37545660,
+      "sha": "7731ed9894f1c0e8d5294c36d12db0a86dadc20d7f46cae5b2fa815bff48b652"
+    },
+    {
+      "partition": "Year6_2020_07",
+      "name": "Year6_2020_07_V36_RECOVERY.parquet",
+      "id": "16gL1zOnwhr2UmFfbZ3-JP5KEvIAeczYw",
+      "rows": 101010,
+      "size": 37773112,
+      "sha": "de317c1de83806260fc4fcb728ebc8fb2f34e46c682047d3ff574fb38233eca1"
+    },
+    {
+      "partition": "Year6_2020_08",
+      "name": "Year6_2020_08_V36_RECOVERY.parquet",
+      "id": "14dqvyeHjIy_dCma_L0209vK9YcR5F_ur",
+      "rows": 97427,
+      "size": 37881194,
+      "sha": "dec6c6830248fbf69b3a21ad4362f68481b11c3ad651ab5abad59cee55ac82d3"
+    },
+    {
+      "partition": "Year6_2020_09",
+      "name": "Year6_2020_09_V36_RECOVERY.parquet",
+      "id": "1X4FKEiXFv8h54aI_yF32ZvRhQF2IROre",
+      "rows": 98290,
+      "size": 35479670,
+      "sha": "6fd09948e698c072175af285cd21efa002f272eac991268d49dc7d32090653a8"
+    },
+    {
+      "partition": "Year6_2020_10",
+      "name": "Year6_2020_10_V36_RECOVERY.parquet",
+      "id": "1XO4V4tA5byjs5h71QPtn8QTQHqE6-L8O",
+      "rows": 104305,
+      "size": 37961123,
+      "sha": "0d945f2d20d510aa85f48377105042ec1dc52cf66683955019b221d0ab7f6e59"
+    },
+    {
+      "partition": "Year6_2020_11",
+      "name": "Year6_2020_11_V36_RECOVERY.parquet",
+      "id": "1z4Zm-6yDipmcmxA4kxzJg6NGuwsr3oA4",
+      "rows": 95822,
+      "size": 37661034,
+      "sha": "723d756a3ac0da60d8b0ab7ac737bf86d16e0a5df63767087b91ebc9e58b9add"
+    },
+    {
+      "partition": "Year6_2020_12",
+      "name": "Year6_2020_12_V36_RECOVERY.parquet",
+      "id": "1DGnXxmtkBjsYQUrRTfTpbhSxMscvd0Gn",
+      "rows": 106745,
+      "size": 39622157,
+      "sha": "cf648ce81e65872327f3a36b0acca0c836709b1dffc68725c2b347596c3b1a33"
+    },
+    {
+      "partition": "Year6_2021_01",
+      "name": "Year6_2021_01_V36_RECOVERY.parquet",
+      "id": "1y_1-EW4nIs2MgYD0EVMAufi4aUeXV5pa",
+      "rows": 93522,
+      "size": 35613110,
+      "sha": "d9fd8bccbf55e6c121b7d9c6fd07acde468ea3f14a5461d6fb8d198c9c8ce5d3"
+    },
+    {
+      "partition": "Year6_2021_02",
+      "name": "Year6_2021_02_V36_RECOVERY.parquet",
+      "id": "1xYJNLJVPtWBcE5ZP28kvkJKGyforvIm1",
+      "rows": 96141,
+      "size": 39028708,
+      "sha": "e2b935032c4c0bd9ff1baf0e75b54cb24b066693e110b63d733a0542ba3efae7"
+    },
+    {
+      "partition": "Year6_2021_03",
+      "name": "Year6_2021_03_V36_RECOVERY.parquet",
+      "id": "1csnUIWjEX5d0Xje_OHeOVUdWHhD1gFjg",
+      "rows": 114195,
+      "size": 39194549,
+      "sha": "4ca80fdcc75dae1e8b5e7ac3bc2b1305d080f8c678ab104bd35eacdd904a1588"
+    },
+    {
+      "partition": "Year6_2021_04",
+      "name": "Year6_2021_04_V36_RECOVERY.parquet",
+      "id": "1n-aU3NCF5R3OoGI12ZGnE9LedFs_SQst",
+      "rows": 105242,
+      "size": 35511515,
+      "sha": "8f9f7f2a909c5eacffd8e14eeda17242c1aa10f580f17a17bc25aab0004cbf25"
+    },
+    {
+      "partition": "Year6_2021_05",
+      "name": "Year6_2021_05_V36_RECOVERY.parquet",
+      "id": "1FwLSI2M6JTWQupP3WSwZe_Qcos3btNmK",
+      "rows": 65629,
+      "size": 25768093,
+      "sha": "beb965b8e7ab825ffda5b5eb80dbb911f9a9f2cfd0d103d4e48bf498c365787d"
+    }
+  ]
+}

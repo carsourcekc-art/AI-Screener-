@@ -1,9 +1,8 @@
 {
-  "mode": "preserve",
+  "mode": "merge_verified",
+  "reason": "Queue validated explicit issuer correction after evidence recovery. Reuse existing validated pilot; skip if Dot has published newer validated release. No master pointer changes.",
   "source_ids": [
     "multisource",
     "sc454k"
-  ],
-  "reason": "Recover omitted original metadata across exact pinned scopes and retain all uncertain records. Do not modify validated V36 or active AACT/V37 recovery.",
-  "requested_by": "Mike"
+  ]
 }

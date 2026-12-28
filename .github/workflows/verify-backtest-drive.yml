@@ -23,6 +23,7 @@ jobs:
       diagnose: ${{ steps.plan.outputs.diagnose }}
       reconcile: ${{ steps.plan.outputs.reconcile }}
       preserve: ${{ steps.plan.outputs.preserve }}
+      merge: ${{ steps.plan.outputs.merge }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -42,6 +43,10 @@ jobs:
             echo 'reconcile=true' >> "$GITHUB_OUTPUT"
             echo 'diagnose=false' >> "$GITHUB_OUTPUT"
             echo 'matrix={"include":[]}' >> "$GITHUB_OUTPUT"
+          elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="merge_verified" else 1)'; then
+            echo 'reconcile=false' >> "$GITHUB_OUTPUT"
+            echo 'merge=true' >> "$GITHUB_OUTPUT"
+            python backtest_intake/merge_verified_issuer.py plan
           elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode") in ("preserve","stage") else 1)'; then
             echo 'reconcile=false' >> "$GITHUB_OUTPUT"
             echo 'preserve=true' >> "$GITHUB_OUTPUT"
@@ -80,7 +85,9 @@ jobs:
           INTAKE_TASK: ${{ toJSON(matrix) }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          if [ "${{ needs.plan.outputs.preserve }}" = "true" ]; then
+          if [ "${{ needs.plan.outputs.merge }}" = "true" ]; then
+            python backtest_intake/merge_verified_issuer.py worker --task "$INTAKE_TASK"
+          elif [ "${{ needs.plan.outputs.preserve }}" = "true" ]; then
             python backtest_intake/preserve_intake.py worker --task "$INTAKE_TASK"
           else
             python backtest_intake/intake_runner.py worker --task "$INTAKE_TASK"
@@ -179,7 +186,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode") in ("preserve","stage") else 1)'; then
+          if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="merge_verified" else 1)'; then
+            python backtest_intake/merge_verified_issuer.py finish
+          elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode") in ("preserve","stage") else 1)'; then
             python backtest_intake/preserve_intake.py finish
           else
             python backtest_intake/intake_runner.py finish
