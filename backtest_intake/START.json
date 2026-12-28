@@ -1,6 +1,8 @@
 {
   "mode": "artifact_transfer",
-  "artifact_source_run": 52298988090,
-  "previous_transfer_run": 52300913045,
-  "reason": "Retry only missing artifacts using approved whole ZIP upload; reuse verified receipts; never cancel first transfer."
+  "artifact_source_run": 52303189500,
+  "expected_artifacts": 161,
+  "expected_bytes": 3862024036,
+  "artifacts_per_worker": 8,
+  "reason": "Transfer only recovered artifacts in successful run; original 201 already verified. Preserve all source archives and receipts; no master write."
 }
