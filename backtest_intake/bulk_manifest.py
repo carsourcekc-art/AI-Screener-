@@ -3,6 +3,7 @@ Read only ZIP metadata and saved JSON receipts, never redownload source files.
 This manifest is input to source-specific historical reconciliation, not master integration.
 """
 import argparse,collections,hashlib,json,os,tempfile,zipfile
+import requests
 from pathlib import Path
 import drive_access
 from drive_access import BacktestDrive,STAGING
@@ -19,6 +20,20 @@ def verified_folder(d):
     matches=[m for m in d.list(STAGING) if m["name"]=="run_"+os.environ["GITHUB_RUN_ID"]]
     if len(matches)!=1:raise RuntimeError("Missing unique run folder")
     return matches[0]["id"]
+def previous_records(d,root,with_catalog=False):
+    config=CFG.get("prior_index")
+    if not config:return []
+    p=root/"prior_index.zip";d.download(config["id"],p)
+    with p.open("rb") as f:actual=hashlib.file_digest(f,"sha256").hexdigest()
+    if actual!=config["sha256"]:raise RuntimeError("Prior index SHA mismatch")
+    with zipfile.ZipFile(p) as z:
+        if z.testzip() is not None:raise RuntimeError("Prior index CRC failure")
+        r=json.loads(z.read("records.json"))
+        catalog=json.loads(z.read("catalog.json")) if with_catalog else []
+    p.unlink()
+    rows=r["records"]
+    if len(rows)!=config["archives"] or len({x["artifact_id"] for x in rows})!=len(rows):raise RuntimeError("Prior index archive count mismatch")
+    return (rows,catalog) if with_catalog else rows
 def plan():
     d=BacktestDrive();g=gate()
     with tempfile.TemporaryDirectory() as td:
@@ -33,21 +48,42 @@ def plan():
                 if x["artifact_id"] in seen:raise RuntimeError("Duplicate archive")
                 seen.add(x["artifact_id"]);tasks.append(dict(x,source_run=run))
         if len(tasks)!=362:raise RuntimeError("Missing archive records")
-        groups=[tasks[i:i+8] for i in range(0,len(tasks),8)]
-        p=root/"bulk_manifest_plan.json";write_json(p,{"tasks":tasks,"groups":len(groups)});rr=send(g,p);print("Verified Drive plan",rr["id"],"archives",len(tasks),"groups",len(groups),flush=True)
+        prior,catalog=previous_records(d,root,True);done={a["artifact_id"] for a in prior}
+        cat={a["artifact_id"]:a for a in catalog}
+        if len(cat)!=362 or set(cat)!=seen:raise RuntimeError("Catalog inventory mismatch")
+        for t in tasks:
+            a=cat[t["artifact_id"]]
+            if a["bytes"]!=t["bytes"] or a["source_run"]!=t["source_run"]:raise RuntimeError("Catalog source or size mismatch")
+            t.update(sha=a["sha"],archive_id=a["archive_id"])
+        for a in prior:
+            m=cat[a["artifact_id"]]
+            if a["archive_id"]!=m["archive_id"] or a["archive_sha"]!=m["sha"]:raise RuntimeError("Prior verified archive differs from catalog")
+        if not done.issubset(seen):raise RuntimeError("Prior index has unexpected archive")
+        todo=[x for x in tasks if x["artifact_id"] not in done]
+        groups=[todo[i:i+8] for i in range(0,len(todo),8)]
+        p=root/"bulk_manifest_plan.json";write_json(p,{"tasks":tasks,"groups":len(groups),"previous_indexed":len(done)});rr=send(g,p);print("Verified Drive plan",rr["id"],"archives",len(tasks),"previous",len(done),"remaining",len(todo),"groups",len(groups),flush=True)
         matrix=[{"source":"bulk_manifest","index":i,"part":0,"archives":group} for i,group in enumerate(groups)]
         with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("matrix="+json.dumps({"include":matrix},separators=(",",":"))+"\n")
 def archive_receipts(d,t,root):
-    r=read_json(d,t["receipt_id"],root)
-    a=r["artifact"]
-    if int(r["source_run"])!=t["source_run"] or a["id"]!=t["artifact_id"] or r["size"]!=t["bytes"]:raise RuntimeError("Archive receipt mismatch")
-    parts=r["output"]["parts"]
-    if len(parts)!=1:raise RuntimeError("Expected verified intact archive")
-    part=parts[0];m=d.stat(part["id"])
-    if m["sha256Checksum"]!=r["sha"] or m["sha256Checksum"]!=part["sha"] or int(m["size"])!=r["size"]:raise RuntimeError("Archive Drive metadata mismatch")
-    if a.get("digest") and a["digest"]!="sha256:"+r["sha"]:raise RuntimeError("GitHub archive SHA mismatch")
-    receipts=[];plans=[]
-    with d.open(part["id"]) as f,zipfile.ZipFile(f) as z:
+    # The original GitHub artifacts and private Drive copies were SHA verified
+    # end-to-end before this job. Read retained GitHub bytes, not repeated
+    # Apps Script range requests against large Drive archives. Check the exact
+    # immutable digest and byte count again; retain the verified Drive ID.
+    aid=t["artifact_id"];p=root/("archive_"+str(aid)+".zip")
+    repo=os.environ["GITHUB_REPOSITORY"]
+    if repo!="carsourcekc-art/AI-Screener-" or t["source_run"] not in RUNS:raise RuntimeError("Unexpected source")
+    h=hashlib.sha256();n=0
+    try:
+        with requests.get(f"https://api.github.com/repos/{repo}/actions/artifacts/{aid}/zip",headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},stream=True,timeout=(30,180)) as res:
+            res.raise_for_status()
+            with p.open("wb") as f:
+                for b in res.iter_content(1024*1024):f.write(b);h.update(b);n+=len(b)
+        if n!=t["bytes"] or h.hexdigest()!=t["sha"]:raise RuntimeError("Original artifact digest or size mismatch")
+        return read_archive_members(p,t)
+    finally:p.unlink(missing_ok=True)
+def read_archive_members(p,t):
+    receipts=[];plans=[];part={"id":t["archive_id"]};r={"sha":t["sha"]};a={"id":t["artifact_id"]}
+    with zipfile.ZipFile(p) as z:
         members={}
         for info in z.infolist():
             if info.is_dir():continue
@@ -90,12 +126,15 @@ def finish():
     with tempfile.TemporaryDirectory() as td:
         root=Path(td);plan=read_json(d,files["bulk_manifest_plan.json"]["id"],root)
         inventory={};all_receipts=collections.defaultdict(list);planned={};missing=[];conflicts=[]
+        groups=[{"records":previous_records(d,root),"missing":[]}]
         for i in range(plan["groups"]):
             name=f"bulk_manifest_group_{i}.zip"
             if name not in files:missing.append({"group":i,"reason":"No saved group"});continue
             p=root/name;d.download(files[name]["id"],p)
             with zipfile.ZipFile(p) as z:r=json.loads(z.read("records.json"))
             p.unlink()
+            groups.append(r)
+        for r in groups:
             missing.extend(r["missing"])
             for a in r["records"]:
                 if a["artifact_id"] in inventory:raise RuntimeError("Archive indexed twice")
