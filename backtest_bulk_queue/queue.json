@@ -1,0 +1,74 @@
+{
+  "window": [
+    "2020-05-20",
+    "2026-05-19"
+  ],
+  "sources": [
+    {
+      "id": "ziplime_security_master",
+      "repo": "ZipLime/security-master",
+      "kind": "hf",
+      "license": [
+        "apache-2.0",
+        "cc-by-4.0",
+        "cc0-1.0",
+        "mit"
+      ]
+    },
+    {
+      "id": "ziplime_earnings_calendar",
+      "repo": "ZipLime/earnings-calendar",
+      "kind": "hf",
+      "license": [
+        "apache-2.0",
+        "cc-by-4.0",
+        "cc0-1.0",
+        "mit"
+      ]
+    },
+    {
+      "id": "ziplime_fundamentals",
+      "repo": "ZipLime/company-fundamentals",
+      "kind": "hf",
+      "license": [
+        "apache-2.0",
+        "cc-by-4.0",
+        "cc0-1.0",
+        "mit"
+      ]
+    },
+    {
+      "id": "alea_8k_6k",
+      "repo": "alea-institute/kl3m-data-edgar-8-k",
+      "kind": "hf",
+      "license": [
+        "apache-2.0",
+        "cc-by-4.0",
+        "cc0-1.0",
+        "mit"
+      ]
+    },
+    {
+      "id": "ziplime_contracts",
+      "repo": "ZipLime/us-government-contracts",
+      "kind": "hf",
+      "license": [
+        "apache-2.0",
+        "cc-by-4.0",
+        "cc0-1.0",
+        "mit"
+      ]
+    },
+    {
+      "id": "fda_510k",
+      "kind": "fda",
+      "endpoint": "510k"
+    },
+    {
+      "id": "fda_pma",
+      "kind": "fda",
+      "endpoint": "pma"
+    }
+  ],
+  "note": "All native fields preserved; master integration is separate and requires verified public dates, identity, and source-specific mapping."
+}

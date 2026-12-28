@@ -1,0 +1,295 @@
+FREE BULK SOURCE HUNTER | COMBINED RESEARCH HANDOFF
+December 28, 2026 | V34 baseline
+
+PURPOSE
+Use the combined results of ChatGPT, DeepSeek, Gemini, Meta AI, Freebuff, Kimi, Claude, Grok and Perplexity to improve the existing six year US stock screener database, May 20, 2020 through May 19, 2026. Prioritize nano, micro, small and mid cap coverage, while retaining useful all cap data. This is a database improvement task, not strategy testing or a new database build.
+
+Priority gaps: stock specific news and material catalysts in 2020 and 2021, and 2024 through May 2026; dated fundamentals especially 2020 through 2022; earnings estimates and actual surprises; analyst actions; clinical results and historical sponsor identity; float, shares, short interest and historical security identity. Price and volume are already covered. Do not spend time on price only archives.
+
+Use only genuinely free bulk access, including permitted free registration. No purchases, paid trials or ordinary per ticker API harvesting. Report any required free account or restrictive license separately. All source counts and access claims below are reported by the research models; none represent confirmed incremental records in the master. Some models inspected sample files and schemas, but no complete archive was validated or integrated during this review.
+
+TIER 1 | HIGHEST OVERALL VALUE
+
+1. DoltHub Earnings
+https://www.dolthub.com/repositories/post-no-preference/earnings
+Value: very high. Ease: easy.
+Free public SQL, CSV or database clone, approximately 2 GB. EPS history (172,786 rows, 7,150 symbols), weekly EPS and sales estimates, quarterly and annual financial statements, earnings calendar (123,398 rows), historical analyst rank scores (1.82M records). Earnings calendar starts January 2020; EPS periods begin 2016; estimate history reportedly starts 2018. Check whether early snapshots were backfilled, match actual release timing, verify preferred non-GAAP EPS definitions and underlying provenance. No broker level ratings.
+
+2. Quant-Lodge Ticker Reference Data
+https://github.com/Quant-Lodge/ticker-reference-data
+Value: very high. Ease: easy.
+Public compressed CSV files and releases. Nearly 4.98M float related rows across 1,833 tickers, including 273,626 dated float points for 1,825 tickers from 2015 through 2026. Also 69,256 halts since 2019, dilution, shares, cash runway, institutional/insider data, reverse splits, shelf registrations, compliance and ticker renames. Small cap relevance is particularly strong. S082 was reference only; these actual tables are new leads. Verify historical methodology, source dates, overlap and permission, as no explicit license was found.
+
+3. ALEA KL3M EDGAR 8-K/6-K Full Archive
+https://huggingface.co/datasets/alea-institute/kl3m-data-edgar-8-k
+Value: very high. Ease: moderate (37.4 GB).
+Reported 5.51M document rows covering 2.63M filings from 1998 through September 2026. Main filings and exhibits including EX-99.1 press releases. Reported annual document counts: 2020 201,847; 2021 221,841; 2024 197,343; 2025 206,427. Free HF, reported CC BY 4.0. Major catalysts include contracts, acquisitions, financing, clinical results, earnings and corporate disclosures. S013 processed only a saved 45,515 record supplement, not the full corpus; S025 contains structured events, not necessarily the full exhibits. Select target years and relevant exhibits, detokenize, join historical CIK, avoid duplicate filings and identify original public disclosure time. Some missing/incomplete daily archives.
+
+4. dAgentBase | Eight potentially free bulk downloads
+https://dagentbase.com/topics/company-fundamentals
+Value: very high if accessible. Ease: unconfirmed.
+Reported free registration and claim process; confirm full download, not merely a sample, and permitted retention/reuse before entry into the pipeline. Advertised datasets:
+  a. Quarterly financials: 1,196,539 rows, 2016 to 2025; reportedly 17,000 issuers and filing dates.
+     https://dagentbase.com/listing/761afe44-e47f-44f9-9021-023629da1321
+  b. Stock news: 1,453,949 rows, 2021 to 2026.
+     https://dagentbase.com/listing/93934884-0dc9-40a5-aa6f-390bff63a3db
+  c. Earnings surprises: 313,626 rows, 2016 to 2026; EPS and revenue estimates versus actual.
+     https://dagentbase.com/listing/cf5c1a5b-2dfb-436a-9768-ee8c54a2a6d6
+  d. Analyst activity: 303,334 rows, May 2021 to September 2026; approximately 3,000 stocks; reported 8.3 MB, three CSV.GZ files.
+     https://dagentbase.com/listing/ecd4f698-4376-4e45-8ec6-93af09de2ec0
+  e. Financial ratios and metrics: 205,996 rows, 2016 to 2026.
+     https://dagentbase.com/topics/company-fundamentals
+  f. Earnings call transcripts: 19,677 rows, mainly 2021 to 2025.
+     https://dagentbase.com/listing/06bbeb22-b1d3-4148-8128-f3325f589141
+  g. Dividends and splits: 428,281 rows through 2026.
+     https://dagentbase.com/listing/911ad42e-dd7b-499e-86da-bedcadc17946
+  h. SEC annual fundamentals: 1,152,906 rows, 2009 to 2025.
+     https://dagentbase.com/listing/2c2664b4-ed79-475e-81bc-b6c8a3dc0e22
+Combined advertised total 5,074,308 records, NOT unique or usable added records. Prioritize news, surprises and analyst actions. If access is not genuinely free, defer without wasting work.
+
+5. ZipLime Company Fundamentals
+https://huggingface.co/datasets/ZipLime/company-fundamentals
+Value: very high. Ease: moderate.
+99.5M reported long format SEC fact rows with filing dates and acceptance timestamps, roughly 2009 through 2026. Free Parquet, reported Apache 2.0. Select needed concepts for 2020 through 2022 first; then remaining gaps. Overlaps SEC sources S023/S029/S030 but new structured access may recover missing values. Maintain original publication/acceptance timing and restatement versions.
+
+6. ZipLime Earnings Calendar
+https://huggingface.co/datasets/ZipLime/earnings-calendar
+Value: high. Ease: easy.
+5.48M rows, 124 MB, 2003 through 2026; 258,482 earnings releases, 454,611 announcements and 4.38M events (reported totals include other configurations). Acceptance time, ET session, first tradable session, CIK/ticker, accession, revenue, EPS and net income where available. Reported Apache 2.0. Standardized unexpected earnings is not analyst consensus actual versus estimate. Overlaps S025/N023; extract incremental timing and financial values only.
+
+7. Sharadar Free Tickers
+https://sharadar.com/blog/posts/free-tickers-table
+https://api.sharadar.com/v1.0/data/tickers?api_key=test-api-key&format=csv&limit=100000
+Value: high. Ease: very easy.
+Reported 75,000 identity rows across instrument types, 21,107 stocks including 14,840 delisted. Static table, CIK, CUSIP, FIGI, permanent ID, sector, industry, price and quarter date ranges. Small download; no account reportedly required. Personal use terms; no commercial redistribution. Historical ticker change windows not established; use in conjunction with ZipLime and official filings, not as a point in time snapshot.
+
+8. ZipLime Security Master
+https://huggingface.co/datasets/ZipLime/security-master
+Value: high. Ease: easy.
+Reported 23,553 filers, 144,054 identifier spans, 10.06M dated observations and 74,814 CUSIP/ticker pairs; 1960 through 2026. Core historical ticker/issuer join for other datasets. Verify validity intervals, acquisitions, renamed/reused tickers, and delisted stocks before use.
+
+9. FDA Orphan Drug Designations and Approvals
+https://www.accessdata.fda.gov/scripts/opdlisting/oopd/
+Value: high. Ease: very easy.
+Blank search then Excel export. Estimated 8,300 rows since 1983. Sponsor, designation dates, withdrawals, approval/exclusivity and indication. Primary official source. Distinct from existing Drugs@FDA approvals; no stable archived versions or ticker IDs. Validate historical public availability.
+
+10. FDA Purple Book
+https://purplebooksearch.fda.gov/downloads
+Value: high. Ease: easy.
+Monthly CSV/XLSX archives from February 2020 onward. Biologics, biosimilars, interchangeability, applicants, approval dates and exclusivity. CBER added August 2020. Use monthly snapshots and incremental events; overlaps N014 only in prior scope.
+
+11. FDA 510(k) Clearances
+https://open.fda.gov/apis/device/510k/download/
+Value: high. Ease: easy.
+Reported 176,830 records, 238 MB ZIP/JSON; 1976 onward. Applicant, device, clearance decision date/code and product class. Useful medtech catalysts. Verify applicant to issuer mapping and public date.
+
+12. FDA Premarket Approvals (PMA)
+https://open.fda.gov/apis/device/pma/download/
+Value: high. Ease: easy.
+Reported 57,592 records, 21 MB ZIP/JSON; original approvals and supplements. Far broader than the single existing N020 notice. Distinguish material decisions from administrative supplements.
+
+13. ZipLime US Government Contracts
+https://huggingface.co/datasets/ZipLime/us-government-contracts
+Value: high. Ease: moderate.
+49.5M advertised rows. Government award catalysts. Confirm release date and parent recipient identity. Cross check USAspending, do not count both as independent events.
+
+14. FINRA Equity Short Interest
+https://www.finra.org/finra-data/browse-catalog/equity-short-interest/files
+https://cdn.finra.org/equity/otcmarket/biweekly/shrtYYYYMMDD.csv
+Value: high. Ease: easy.
+Biweekly pipe delimited files, approximately 3 MB each; older archives reportedly OTC only, though one reported 2020 sample contained some listed markets. Interactive/API reportedly five rolling years. Validate actual listed coverage particularly May 2020 through mid 2021. Shares short, volume, days to cover. Use publication date, not settlement date. Overlaps S021/S043; no share float. Check terms.
+
+15. SimFin
+https://simfin.com/data/bulk
+https://www.simfin.com/en/fundamental-data-download/
+Value: high. Ease: easy if free account works.
+Approximately 5,000 US stocks, standardized quarterly and annual financial statements with report/publish/restatement date fields. Models disagree about free depth: five years of bulk history versus seven years of free access/API. Confirm actual earliest free date, original reported values versus restated values, retention terms and redistribution limits before use. Do not assume it covers all 2020 through 2022. S038 was never attempted.
+
+TIER 2 | WORTH PURSUING
+
+16. Teoset US Earnings Reactions
+https://teoset.com/
+Reported 105,916 quarterly reports, 3,508 US companies, October 2009 through October 2026; free direct CSV ZIP reportedly on source site. Earnings release time, EPS, ratios and other fields. Verify exact link, true consensus surprise, dates and delisted firms. Smaller Kaggle mirror is stale.
+
+17. SequelSEC
+https://zenodo.org/records/22832210
+https://sequelsec.com/datasets/us-public-company-fundamentals
+https://sequelsec.com/datasets/filing-timeliness
+3.35M normalized financial values, roughly 5,000 companies, 35.5 MB CSV.GZ; fiscal years 2013 onward. Separate 184,550 filing timing rows. Free CC BY 4.0. Value table reportedly retains most recent filing only and has no accession/filing date; do not use restatements as original historical knowledge. Live CSV link reportedly returned 502; Zenodo snapshot alternative.
+
+18. USAspending
+https://www.usaspending.gov/download_center/award_data_archive/
+Free official ZIP CSV by agency/fiscal year; contract and assistance transactions, recipient, parent identifiers, award amounts and dates. Major contract/grant catalysts. Match parent issuers and verify when awards became publicly available (defense data may be delayed 90 days).
+
+19. FINRA Daily Short Sale Volume
+https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data/daily-short-sale-volume-files
+https://cdn.finra.org/equity/regsho/daily/CNMSshvolYYYYMMDD.txt
+Daily files from August 2018 onward; approximately 0.5 MB per day. Official off exchange activity, not market wide exchange volume and not short interest. Compare existing S022; add only gaps.
+
+20. NaturalInc Open Financial Data
+https://huggingface.co/datasets/naturalinc/open-financial-data
+Large Parquet mirror of official SEC statements, notes, filings, holdings and other public records. Advertised billions of rows across configurations, some samples. Broad CIK coverage; use selected unprocessed fields/months only.
+
+21. SEC EDGAR DuckDB
+https://huggingface.co/datasets/erlenbusch/sec-edgar
+Reported 231M rows, approximately 5 GB, 2009 onward. Structured SEC statement tables. Free HF; substantial upstream overlap with S023/S029/S030. Alternative efficient query route.
+
+22. DataForge Global Clinical Trials + Drug Approvals
+https://zenodo.org/records/21812647
+https://huggingface.co/datasets/zalizedata/clinical-trials-drug-approvals-dataset
+635,666 trials, 1.06M package rows, 821 MB. Sponsors, phases, interventions, drug approvals and patents. Reported CC BY NC 4.0; check historical sponsor dates and clinical results posting dates. Use only incremental enrichment to S076/AACT.
+
+23. AACT September 2024 Zenodo snapshot
+https://zenodo.org/records/13984069
+1.5 GB, reported CC BY 4.0. Alternative free clinical database route, ends September 2024. File list may omit main study table. Verify completeness and only pursue if ongoing AACT work has not resolved it.
+
+24. Clinical Trials Knowledge Graph
+https://huggingface.co/datasets/VaidhyaMegha/clinicaltrials-kg
+Reported 7.6M nodes, 15M edges, 623 MB published subset. Study/sponsor/outcome relationships. Historical sponsor mapping and public results dates remain to be validated.
+
+25. TickerTick Updated Release
+https://github.com/hczhu/TickerTick-API/releases
+May 2025 release reportedly almost 16M ticker tagged stories. Compare release/version with the existing S002 scope before downloading.
+
+26. FelixDrinkall Financial News
+https://github.com/FelixDrinkall/financial-news-dataset/
+51,272 Yahoo Finance articles, 2017 to 2023, compressed JSON. Dates, summaries and URLs. High possible overlap with already processed Yahoo archives. Easy sample.
+
+27. FINSABER V2
+https://huggingface.co/datasets/finsaber-team/FINSABER-V2-Data
+2.9M news rows, 839 S&P 500 symbols, 2009 to 2025; plus full filing text and prices, approximately 7.5 to 8.1 GB. Large cap bias and unclear license/provenance. Useful only for novel news.
+
+28. PR Newswire research corpus
+https://github.com/Weixin-Liang/LLM-widespread-adoption-impact/tree/main/data/test_data/prnewswire
+Reported 175,712 releases across 33 monthly Parquet files, January 2022 through September 2024. Verify issuer, date, fields and rights; tokenized text may require extraction.
+
+29. Pangram Press Releases
+https://github.com/keysmashbandit/ai-press-releases
+178,672 PR Newswire metadata rows, August 2025 through July 2026. Headlines, timestamps, keywords and company slugs. Reported CC BY 4.0; no ticker/body/URL. Match company names and filter research dates.
+
+30. Earnings Call Promises and Transcripts
+https://huggingface.co/datasets/zcyeee/sp500-earnings-call-promises
+https://huggingface.co/datasets/zcyeee/sp500-earnings-call-turns
+667,630 extracted guidance/milestone statements, approximately 20 MB; 33,362 calls, 1.2 GB. Calls from 2005 to May 2025, promises from 2011. Large cap bias, model extracted annotations and unclear transcript rights. Do not use later outcome fields.
+
+31. Alpha Vantage Historical Listing Status
+https://www.alphavantage.co/documentation/#listing-status
+Free key; bulk CSV universe snapshots reportedly since 2010. IPO/delisting dates and status. Verify several dates and historical universe versus filtered current list. Resolve S052 rather than duplicate.
+
+32. NIH ExPORTER
+https://reporter.nih.gov/exporter/linktables
+https://exporter.nih.gov/
+Free annual research grant, project, clinical, publication and patent archives. Sponsor identity and grant disclosure timing required. Use for biotech funding and major developments.
+
+33. Free Global Stock Ticker Database
+https://huggingface.co/datasets/adanosorg/free-global-stock-ticker-database
+Listings, aliases, listing events and symbol changes. Historical depth and delisted coverage unknown; supplementary identity mapping.
+
+34. Delisted Equity Data
+https://github.com/YLiu95/delisted-equity-data
+Multi market delisting history; reported US subset about 461 tickers, 2008 through 2026. Delisting reason and payout may supplement Sharadar. Verify official filings and avoid using outcome details in blind screens.
+
+TIER 3 | SAMPLE OR VERIFY BEFORE COMMITTING
+
+35. Fliar Corporate Events
+https://huggingface.co/datasets/fliarbi/corporate-events-2019-2026
+2019 to June 2026; 1.34M advertised events, but only approximately 100,002 open sample rows. M&A, contracts, layoffs, litigation and IPOs. Free sample only established; full API not confirmed free. Reported noncommercial license. Test sample issuer/year distribution.
+
+36. Fine-News and Common Crawl
+https://huggingface.co/datasets/ksolovev/fine-news
+https://data.commoncrawl.org/crawl-data/CC-NEWS/index.html
+https://huggingface.co/datasets/marcusinthesky/CCFinance
+Fine-News reported 1.03 TB across languages/years, 2016 through April 2026. No tickers; academic use restriction reported. Common Crawl WARC raw route is a major engineering task. CCFinance already partially processed (S048), so first identify its unused slices and compatible index. Weak small issuer density. Do not download entire archive.
+
+37. GDELT
+https://www.gdeltproject.org/data.html
+https://data.gdeltproject.org/gkg/index.html
+Raw Events/Mentions/Global Knowledge Graph since 2015. Free but heavy processing, no ticker IDs, general news. Use targeted organizations, dates and media only if simpler archives fail.
+
+38. Fliar US Quarterly Results
+https://github.com/Busineessfree/us-quarterly-results
+https://huggingface.co/datasets/HarshitKZ/us-quarterly-earnings-2019-2026
+2019 to June 2026; 136,343 quarters/7,615 companies advertised, but only 34,093 rows free sample confirmed in reports. Revenue/income/growth; check publication dates. Full access unconfirmed.
+
+39. Sov.ai Earnings Surprises and Pharma Trials
+https://huggingface.co/datasets/sovai/earnings_surprise
+https://docs.sov.ai/data-catalog/dataset-catalog/clinical-trials
+1.66M advertised earnings rows, since 2016; possible academic gate and six month delay. EPS actual/consensus, clinical ticker mapping. Unknown provenance, outliers and license. Verify free eligibility, not trial access.
+
+40. Earnings Stocks
+https://huggingface.co/datasets/chuyin0321/earnings-stocks
+93,309 rows, 2000 to August 2024; actual/estimated EPS and surprise. No clear provenance or license; many 2024 nulls.
+
+41. Equity Research Dataset
+https://huggingface.co/datasets/Uris001/equity-research-dataset
+13,311 event rows; sample 2023 to 2025. Analyst activity, earnings surprise, short interest, ownership and fundamentals. Contains forward return fields; isolate/remove future data. Full historical depth and source unknown.
+
+42. Financial News Sentiment
+https://huggingface.co/datasets/karthikkolli17/financial-news-sentiment
+Reported 366 MB merged news/prices CSV 2019 to 2024. Confirm tickers, publication date, archive origin, overlap and license.
+
+43. NewsMood
+https://huggingface.co/datasets/thorwhalen/newsmood-data
+Approximately 359,948 news records, January 2025 to May 2026; 213 MB Parquet. Limited stock universe.
+
+44. Wayback Finviz
+https://web.archive.org/
+Archived Finviz pages may provide historic float, ownership, short float and recommendation values. Not a ready bulk dataset; coverage heavily uneven, especially small/delisted tickers. Use only permitted targeted retrieval if bulk routes fail.
+
+45. Stock Rating Analyzer
+https://github.com/ArnoldF/StockRatingAnalyzer
+Reported 42,134 dated Yahoo analyst ratings across 219 S&P 500 names. Confirm raw CSV availability, rights and originality. Large cap bias.
+
+46. Additional narrow leads (lower priority):
+- https://huggingface.co/datasets/siddharthmb/stocks-earnings-earnings_calendar : 108K earnings calendar dates, 2020 to 2026, before open/after close; likely overlaps DoltHub.
+- https://huggingface.co/datasets/ic-fspml/stock_news_sentiment : approximately 251K headlines mainly 2010 to mid 2020; parse genuine ratings if incremental.
+- https://huggingface.co/datasets/jwigginton/earnings-sp500 : S&P 500 estimate/actual claims, reported 3.3M rows; validate rows, date range, duplicates and provenance.
+- https://huggingface.co/datasets/AlfonsoLozana/news : approximately 304K records, 2020 to 2025, only 17 stocks.
+- https://huggingface.co/datasets/roymgabriel/BioPharma and https://huggingface.co/datasets/quant-chef/BioPharmaCatalysts : small FDA announcement datasets, historical timing/rights unverified.
+- https://github.com/dheera/fin-data : press releases, approximately 73 tickers; verify actual files.
+- https://github.com/Tizzzzyy/FinCall-Surprise : 2,688 calls, 2019 to 2021; no structured consensus.
+- https://www.kaggle.com/datasets/tsaustin/us-historical-stock-prices-with-earnings-data : earnings timing supplement; free account may be required.
+- https://www.cboe.com/us/equities/market_statistics/short_interest : BZX listed short interest only; ETF bias, useful as reconciliation.
+- https://huggingface.co/datasets/DenyTranDFW/edgar_xbrl_companyfacts/blob/main/EntityPublicFloat.parquet : 65 MB SEC dollar public float, not share float; overlap with CompanyFacts.
+- https://huggingface.co/datasets/chufangao/CTO : trial outcome labels; future information risk.
+- https://open.fda.gov/apis/drug/orangebook/ : current snapshot, no historical monthly archive established.
+- https://github.com/BlackFalconData-org/delisted-stocks-list : reported 36K securities, full pull may require paid Apify actor; use only verified free committed files.
+- indexkit historical index constituents; exact free file link and small cap depth unverified.
+- value.today delisted CSV and Quotelinks delisted/reverse split studies; secondary and scope disputed.
+- Antikythera Reddit ticker panel, reportedly 11.2M rows 2019 to 2024; exact Zenodo record unknown, not verified news.
+- SNES 1.0 Kaggle catalyst category counts, October 2020 to July 2022, S&P 500 only; exact dataset link unknown.
+- https://huggingface.co/datasets/eddmpython/dartlab-data : US RSS/GDELT news, historical depth unknown.
+- https://www.quantisnow.com/data : stock level free bulk not verified; monthly aggregate files only observed.
+- Kaggle analyst ratings/price target accuracy anonymous upload: purported 164K records on current S&P 500, 2011 to 2026. Link reported by one model: https://www.kaggle.com/datasets/del=46a2189cba2f6d40/s-and-p-500-analyst-rating-and-price-target-accuracy ; validate existence, free access and provenance before any use.
+- ZipLime congress trading/insider sale notices: https://huggingface.co/ZipLime ; investigate only gaps beyond existing holdings and Form 144 scopes.
+- Historical EDGAR-CORPUS annual report text, eloukas/edgar-corpus on Hugging Face, reportedly ends in 2020; low priority.
+
+EXCLUDE OR DEFER
+- Papers With Backtest family: multiple reports confirm paid gating for All-Daily-News and earnings. Do not assume its weekly pharma trials or 8-K text are free without separate proof.
+- Paid bulk AnaChart, pdufa.bio, ROIC, MarketParquet, Nasdaq Daily List, Apify full export, CRSP, Databento, ordinary FMP/EODHD APIs. No purchasing.
+- SEC Fails-to-Deliver N006 already downloaded, not added. Resolve existing blocker rather than redownload; this is settlement pressure, not short interest.
+- FDIC N025 already downloaded, not added. Resolve existing bank mapping problem rather than redownload.
+- MultiSource S050, SC454k S035 and AACT S042/S076 are reportedly separate in-flight work. Check status and existing checkpoint, do not repeat completed tasks or circumvent access restrictions.
+- Synthetic catalyst datasets, price only datasets, restricted or unlicensed sources, per ticker harvesting, and duplicate archives without demonstrated new value.
+
+EXECUTION ORDER
+
+A. First confirm current production version and source receipts. V34 source tracker is the December 27 baseline; later integrations may have changed the coverage. Reuse the existing GitHub/Python/DuckDB pipeline and current private Google Drive files. Use connected apps directly. Do not request new OAuth credentials if existing authorized connections work.
+B. Build and validate historical issuer identity using Sharadar and ZipLime Security Master; compare against the existing master. Quick tests for ticker changes, CIK, delistings and acquisitions. Preserve existing identity and market cap estimates unless verified improvement.
+C. Run a small automated accessibility/schema sample on DoltHub, Quant-Lodge, dAgentBase, ZipLime financials/earnings and KL3M. Sample early, middle and recent years and all relevant caps. Check free bulk access and permission, exact field definitions, real dates and incremental coverage. Prioritize KL3M exhibits for original corporate news, and dAgentBase news/analyst/surprises if truly free.
+D. Integrate only verified new records from the highest value sources. Parallelize independent free bulk tasks where existing infrastructure supports it. Prioritize FDA archives and contracts next; then FINRA, other clinical sources and targeted supplementary datasets based on observed gaps.
+E. Reassess after each batch; avoid enormous raw news crawls unless simpler datasets fail and observed missing coverage justifies the effort.
+
+VALIDATION / PROJECT REQUIREMENTS
+- Verify exact existing files, versions, paths and schemas. Preserve originals; never silently overwrite or remove previous data. No invented data. Missing remains blank.
+- Historical bounds May 20, 2020 through May 19, 2026 inclusive. Use actual public disclosure date/time, not quarter end, settlement date, later revision, trial completion or contract action date alone. Preserve original versions and availability. Historical ticker mapping must be valid on event date.
+- No future price/return/labels in blind buy/sell inputs. Separate grading data. Research and strategy rules 7 to 9 apply when outputs are used in backtests.
+- Match the existing 179 field screener standard where applicable; retain valuable new nonduplicate fields with documented definitions and units. Never confuse short volume, short interest, float in shares and SEC float in dollars.
+- News: actual published day with title, date, publisher and URL where available; deduplicate within ticker/day, preserve repeated headlines genuinely published on different days. Up to 20 unique ordinary headlines per ticker/day and all major catalysts. No subjective investment value filtering during database collection.
+- Use existing approved reusable Python library, GitHub and Drive workflow; no rebuild or needless GPT monitoring. Keep deterministic jobs automated, verify startup and completion, preserve checkpoints and exact errors. Use only supported notifications/checks. Do not automatically switch models.
+- Produce consistent Parquet first and identical CSV where needed; maintain established Nano to Mid / Large to Mega categories and matching ABCD assignments. Verify universe filters and price master compatibility.
+- Measure unique added records, tickers, ticker dates, coverage by year/month/cap and field, combined news/fundamental coverage, duplicate counts, unmatched issuers, excluded/revised/blank data and original publication dates. No claim of coverage improvement until actually measured.
+- Record each candidate, exact file/version, license/access, download/sample status, overlap, new usable rows, outcome, and incremental scope in the source tracker. Report blocked sources with actual errors and preserve working files. Update the database project hub and reuse verified scripts.
+
+EXPECTED RESULT
+A ranked, practical source queue and verified incremental improvement to the existing master, not a new database. Return brief results by source and gap, actual coverage changes, newly saved files, unresolved blockers and the next checkpoint. No purchase or paid API. The rankings above are qualitative assessments of the nine research responses, not measured coverage; candidate counts are advertised raw records and cannot be summed as unique usable records.

@@ -1,0 +1,66 @@
+name: Backtest bulk evidence queue
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['backtest_bulk_queue/queue.json']
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: backtest-bulk-evidence-queue
+  cancel-in-progress: false
+env:
+  BACKTEST_GATEWAY_URL: https://script.google.com/macros/s/AKfycbyvkt_wufjTrNE_tE8y532T9u9CjsPELWaeGuIP26RX-X4ml-QBKcpncosFxMakZjDeOQ/exec
+  HF_HUB_DISABLE_TELEMETRY: '1'
+jobs:
+  plan:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install pyarrow==23.0.1 huggingface_hub==0.36.0 requests python-dateutil ijson
+      - id: plan
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python backtest_bulk_queue/runner.py plan
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bulk-plan
+          path: bulk_delivery/
+          retention-days: 7
+  worker:
+    needs: plan
+    if: needs.plan.outputs.matrix != '' && needs.plan.outputs.matrix != '{"include":[]}' && github.event.repository.private == true
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: Bulk shard ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install pyarrow==23.0.1 huggingface_hub==0.36.0 requests python-dateutil ijson
+      - env:
+          TASKS: ${{ toJSON(matrix.tasks) }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python backtest_bulk_queue/runner.py worker --tasks "$TASKS"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bulk-shard-${{ matrix.id }}-attempt-${{ github.run_attempt }}
+          path: bulk_delivery/
+          retention-days: 7
