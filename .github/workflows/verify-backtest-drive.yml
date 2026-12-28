@@ -86,7 +86,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: ${{ contains(needs.plan.outputs.matrix, 'bulk_manifest') && 4 || 10 }}
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     name: ${{ matrix.source }} group ${{ matrix.index }} part ${{ matrix.part }}
     steps:
