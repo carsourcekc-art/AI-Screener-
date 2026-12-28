@@ -32,9 +32,44 @@ def stage(g,archive):
     return v
 def dump(root,name,value,g):
     p=root/name;write_json(p,value);return send(g,p)
+def fda_xlsx_pilot(root,g):
+    # CSV links all returned HTTP 404 in run 52377173180. Test only these
+    # three distinct published workbook links, not all 73 again.
+    links={
+        "2020-05":"https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/2020/purplebook-search-may-data-download.xlsx",
+        "2023-01":"https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/2023/purplebook-search-january-data-download.xlsx",
+        "2026-05":"https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/2026/purplebook-search-May-data-download.xlsx"
+    }
+    result=[]
+    for month,url in links.items():
+        rec={"month":month,"url":url,"status":"FAILED"}
+        p=root/("purple_book_"+month+".xlsx");a=root/("purple_book_"+month+".zip")
+        try:
+            with requests.get(url,stream=True,timeout=(15,60)) as response:
+                rec["http_status"]=response.status_code;response.raise_for_status()
+                with p.open("wb") as f:
+                    for b in response.iter_content(1024*1024):f.write(b)
+            with zipfile.ZipFile(p) as z:
+                if z.testzip() is not None or "xl/workbook.xml" not in z.namelist():raise RuntimeError("Not a valid XLSX")
+                import xml.etree.ElementTree as ET
+                stats={}
+                for name in z.namelist():
+                    if name.startswith("xl/worksheets/sheet") and name.endswith(".xml"):
+                        with z.open(name) as ws:
+                            stats[name]=sum(1 for _,e in ET.iterparse(ws,events=("end",)) if e.tag.endswith("}row"))
+            rec.update(raw_sha=digest(p),raw_bytes=p.stat().st_size,sheet_rows=stats)
+            with zipfile.ZipFile(a,"w",zipfile.ZIP_STORED) as z:z.write(p,p.name)
+            rec["output"]=stage(g,a);rec["status"]="STAGED_VERIFIED"
+        except Exception as e:rec["error"]=type(e).__name__;rec["detail"]=str(e)[:200]
+        finally:p.unlink(missing_ok=True);a.unlink(missing_ok=True)
+        result.append(rec);print("FDA XLSX pilot",month,rec["status"],rec.get("http_status"),flush=True)
+    dump(root,"purple_book_xlsx_pilot_receipt.json",{"source":"FDA Purple Book","results":result,"scope":"Three independent published workbook links, not full archive coverage"},g)
 def plan():
     g=gate()
     with tempfile.TemporaryDirectory() as td:
+        if json.loads((ROOT.parent/"backtest_intake/START.json").read_text()).get("fda_xlsx_pilot"):
+            try:fda_xlsx_pilot(pathlib.Path(td),g)
+            except Exception as e:print("FDA pilot report failure",type(e).__name__,flush=True)
         receipt=dump(pathlib.Path(td),"dolt_clone_plan.json",{"source":SOURCE,"branch":"master","expected_documented_tables":sorted(EXPECTED),"scope":"Full branch history, all database tables; raw staging only","cli_sha256":CLI_SHA},g)
     print("Verified clone plan",receipt["id"],flush=True)
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write('matrix={"include":[{"source":"dolthub_clone","index":0,"part":0}]}\n')
