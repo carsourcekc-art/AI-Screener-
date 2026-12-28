@@ -2,7 +2,7 @@
 Use the existing private Drive gateway if authorized; otherwise private Actions artifacts.
 Never assume a download is integrated. A verified source-specific point-in-time merge follows.
 """
-import argparse, collections, hashlib, json, os, pathlib, re, shutil, sys, tempfile, zipfile
+import argparse, collections, hashlib, json, os, pathlib, re, shutil, sys, tempfile, zipfile, time
 import requests
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -79,7 +79,11 @@ def parquet_stream(t,g,report,tag):
         pf=pq.ParquetFile(f);report["fields"]=[{"name":x.name,"type":str(x.type)} for x in pf.schema_arrow]
         report["expected_rows"]=pf.metadata.num_rows
         # Use native typed records. No date guesses, issuer guesses or field trimming.
+        prior={int(x["row_group"]):x for x in t.get("resume_outputs",[])}
+        report["prior_outputs"]=[]
         for rg in range(pf.num_row_groups):
+            if rg in prior and prior[rg]["rows"]==pf.metadata.row_group(rg).num_rows:
+                report["rows"]+=prior[rg]["rows"];report["prior_outputs"].append(prior[rg]);continue
             p=OUT/(tag+"_"+str(rg).zfill(5)+".parquet")
             counts=collections.Counter();rows=0
             with pq.ParquetWriter(p,pf.schema_arrow,compression="zstd") as w:
@@ -116,11 +120,23 @@ def worker(tasks):
         tag="bulk_"+t["id"]+"_"+hashlib.sha256((t["revision"]+"|"+t["file"]).encode()).hexdigest()[:20]
         r={"source":t,"run_id":os.environ.get("GITHUB_RUN_ID"),"attempt":os.environ.get("GITHUB_RUN_ATTEMPT"),"commit":os.environ.get("GITHUB_SHA"),"rows":0,"nonnull":collections.Counter(),"outputs":[],"status":"FAILED"}
         try:
-            if t["kind"]=="hf":parquet_stream(t,g,r,tag)
-            else:fda(t,g,r,tag)
-            r["status"]="STAGED_DRIVE" if all(x["status"]=="DRIVE_VERIFIED" for x in r["outputs"]) else "STAGED_ARTIFACT"
+            for attempt in range(3):
+                try:
+                    if t["kind"]=="hf":parquet_stream(t,g,r,tag)
+                    else:fda(t,g,r,tag)
+                    break
+                except Exception as e:
+                    status=getattr(getattr(e,"response",None),"status_code",None)
+                    if status not in (429,502,503,504) or attempt==2 or r["outputs"]:raise
+                    after=getattr(e.response,"headers",{}).get("Retry-After","")
+                    try:delay=max(60,int(after))
+                    except (ValueError,TypeError):delay=60*(attempt+1)
+                    if delay>600:raise
+                    print("Transient source limit; retry after",delay,"seconds",flush=True);time.sleep(delay)
+                    r["rows"]=0;r["nonnull"]=collections.Counter()
+            r["status"]="STAGED_DRIVE" if r["outputs"] and not r.get("prior_outputs") and all(x["status"]=="DRIVE_VERIFIED" for x in r["outputs"]) else "STAGED_ARTIFACT"
         except Exception as e:
-            r["error"]=error(e);fail+=1
+            r["error"]=error(e);print("Failure details",t["id"],t["file"],r["error"],flush=True);fail+=1
         p=OUT/(tag+"_receipt.json");write(p,r)
         # Receipt stays locally for artifact even if uploaded successfully.
         if g:

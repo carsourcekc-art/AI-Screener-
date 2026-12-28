@@ -3,15 +3,16 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['backtest_bulk_queue/queue.json']
+    paths: ['backtest_bulk_queue/queue.json', 'backtest_bulk_queue/recovery.json']
 permissions:
   contents: read
+  actions: read
   id-token: write
 concurrency:
   group: backtest-bulk-evidence-queue
   cancel-in-progress: false
 env:
-  BACKTEST_GATEWAY_URL: https://script.google.com/macros/s/AKfycbyvkt_wufjTrNE_tE8y532T9u9CjsPELWaeGuIP26RX-X4ml-QBKcpncosFxMakZjDeOQ/exec
+  # This workflow is not authorized for the private Drive gateway. Stage in private artifacts; transfer through the existing approved workflow.
   HF_HUB_DISABLE_TELEMETRY: '1'
 jobs:
   plan:
@@ -30,7 +31,13 @@ jobs:
       - id: plan
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python backtest_bulk_queue/runner.py plan
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f backtest_bulk_queue/recovery.json ]; then
+            python backtest_bulk_queue/recovery.py
+          else
+            python backtest_bulk_queue/runner.py plan
+          fi
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -43,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 5
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     name: Bulk shard ${{ matrix.id }}
     steps:
