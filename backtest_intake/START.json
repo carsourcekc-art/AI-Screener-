@@ -1,8 +1,17 @@
 {
-  "mode": "merge_verified",
-  "reason": "Queue validated explicit issuer correction after evidence recovery. Reuse existing validated pilot; skip if Dot has published newer validated release. No master pointer changes.",
+  "mode": "audit_existing",
+  "reason": "Check existing V34 receipts for the 11 source groups already reported as contributing. Use existing records and logs; mark missing evidence for targeted follow up; do not download or merge sources.",
   "source_ids": [
-    "multisource",
-    "sc454k"
+    "tickertick",
+    "defeatbeta_financial",
+    "syncster_financial",
+    "fda_approvals",
+    "fnspid",
+    "fenrix_targeted",
+    "zalize_financial",
+    "sec_insider",
+    "sec_bdc",
+    "sec_direct",
+    "other_news"
   ]
 }

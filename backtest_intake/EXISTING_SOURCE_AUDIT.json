@@ -1,0 +1,85 @@
+{
+  "report": "V34_Source_Audit_Summary_v1",
+  "release": "V34",
+  "master_id": "1-XAmWq5gpwvAIqa49uOfceVwwiOmOR-B",
+  "base_index_id": "15J4GJ2_6xQS3Jdo4DqrbRWX6F9cwMzIn",
+  "tasks": [
+    {
+      "id": "tickertick",
+      "name": "TickerTick",
+      "evidence": "1wYKrrbPWP-YpD2L2pIJWedJHX7EDs7vl",
+      "folder": false,
+      "recorded": "31,463 qualified associations added; remaining historical unmatched rows are not all eligible"
+    },
+    {
+      "id": "defeatbeta_financial",
+      "name": "DefeatBeta financials",
+      "evidence": "1it-HCo8NshJ2P5XVmPz7Zr1TR9Jc1z6X",
+      "folder": false,
+      "recorded": "exact dated facts and daily values added; no rerun of 31M rows"
+    },
+    {
+      "id": "syncster_financial",
+      "name": "Syncster financials",
+      "evidence": "1LAxkqi0Ifks0aFDo2fBt1pyM5Et_lnep",
+      "folder": false,
+      "recorded": "dated facts and additional numeric values added"
+    },
+    {
+      "id": "fda_approvals",
+      "name": "FDA approvals",
+      "evidence": "1WzDKTwaovdX0Vb__VWo77it23Xe0aX4o",
+      "folder": false,
+      "recorded": "105 exact historical approvals added"
+    },
+    {
+      "id": "fnspid",
+      "name": "FNSPID",
+      "evidence": "1wYKrrbPWP-YpD2L2pIJWedJHX7EDs7vl",
+      "folder": false,
+      "recorded": "eligible source associations added; overlap with other news sources requires dedupe"
+    },
+    {
+      "id": "fenrix_targeted",
+      "name": "Fenrix targeted filings",
+      "evidence": "1RkBN-BHVsf7t4E1leIX42QkGUhD_FDLk",
+      "folder": true,
+      "recorded": "13 verified distinct events added after exact filing review"
+    },
+    {
+      "id": "zalize_financial",
+      "name": "Zalize financials",
+      "evidence": "1f6SSrYIjqhxfdVHM9gbNWinAw-JQy-cY",
+      "folder": false,
+      "recorded": "dated financial facts and original blank values filled"
+    },
+    {
+      "id": "sec_insider",
+      "name": "SEC insider filings",
+      "evidence": "1OROSbb9V7YYlBP35ygghgwbkSfgFQkMB",
+      "folder": true,
+      "recorded": "11,106 exact additional accessions added; other unmatched filings remain unresolved"
+    },
+    {
+      "id": "sec_bdc",
+      "name": "SEC BDC",
+      "evidence": "1aGfWACSeUuEHUENRLTldCeUQ3U4nGi9r",
+      "folder": false,
+      "recorded": "185,780 exact facts and 261,095 daily values added"
+    },
+    {
+      "id": "sec_direct",
+      "name": "SEC direct financial statements",
+      "evidence": "1r2b6M7E24Xbgz3JwR_XivTDEN9wlf7yt",
+      "folder": false,
+      "recorded": "dated facts and daily values added"
+    },
+    {
+      "id": "other_news",
+      "name": "Luckycat, Wang, AlphaDojo and Ashraq",
+      "evidence": "1wYKrrbPWP-YpD2L2pIJWedJHX7EDs7vl",
+      "folder": false,
+      "recorded": "contributed to combined news overlay; source associations overlap"
+    }
+  ]
+}
