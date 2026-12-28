@@ -178,7 +178,15 @@ def plan():
     tasks=[]; report={"baseline":"NOT_CONNECTED: staged candidates only","sources":[],"deferred":CFG["deferred"]}
     print("Hub authentication:", "configured" if os.environ.get("HF_TOKEN") else "anonymous", flush=True)
     rate_limited=False
-    for s in CFG["sources"]:
+    requested=(json.loads(marker.read_text()).get("source_ids") if marker.exists() else None)
+    if requested is not None:
+        if not isinstance(requested,list) or not requested or any(not isinstance(x,str) for x in requested):
+            raise ValueError("source_ids must be a nonempty list of configured source identifiers")
+        if len(set(requested))!=len(requested) or set(requested)-{s["id"] for s in CFG["sources"]}:
+            raise ValueError("Unknown or duplicate requested source identifiers")
+    selected=[s for s in CFG["sources"] if requested is None or s["id"] in requested]
+    report["requested_source_ids"]=[s["id"] for s in selected]
+    for s in selected:
         if rate_limited:
             report["sources"].append(dict(id=s["id"],error="Deferred: Hub rate limit remained exhausted after retry"))
             continue
