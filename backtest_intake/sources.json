@@ -64,6 +64,13 @@
       "kind": "parquet",
       "include": "^Data/News/Single_Stock/",
       "note": "Targeted stock news and official catalysts; overlap lake possible."
+    },
+    {
+      "id": "sc454k",
+      "repo": "nbettencourt/SC454k",
+      "batches": 4,
+      "kind": "parquet",
+      "note": "Authorized Dec 27 by Mike; project primary Symbol, Date, Title, URL, Publication only, exclude Article and all forward price fields. Previously retained sample and January 2024 overlap; all new candidates require V34 reconciliation."
     }
   ],
   "deferred": [
@@ -79,11 +86,6 @@
     {
       "id": "fundamentals_fda_sec_clinical",
       "reason": "Existing public backtest-bulk adapters and tracker are retained. Reconcile against master before rerunning completed integrations; no direct existing Drive input read yet."
-    },
-    {
-      "id": "sc454k",
-      "repo": "nbettencourt/SC454k",
-      "reason": "Deferred because prior download was blocked; do not retry through another route without approval."
     }
   ]
 }
