@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parent
 CONFIG=json.loads((ROOT/"START.json").read_text())
 REPO=os.environ["GITHUB_REPOSITORY"]
 RUN=int(CONFIG["artifact_source_run"])
-if REPO!="carsourcekc-art/AI-Screener-" or RUN!=52298988090:
+if REPO!="carsourcekc-art/AI-Screener-" or RUN not in (52298988090,52303189500):
     raise RuntimeError("Unexpected source repository or run")
 API=f"https://api.github.com/repos/{REPO}"
 def api():
@@ -60,15 +60,20 @@ def plan():
                         if int(m["size"])!=part["size"] or m["sha256Checksum"]!=part["sha"]:raise RuntimeError("Prior part mismatch")
                     previous[str(a["id"])]=prior[name]["id"]
                 except Exception:pass
-    tasks=[{"source":"artifact_transfer","index":i,"part":0,"artifact":a} for i,a in enumerate(artifacts) if str(a["id"]) not in previous]
+    pending=[a for a in artifacts if str(a["id"]) not in previous]
+    if CONFIG.get("expected_artifacts") is not None and len(artifacts)!=int(CONFIG["expected_artifacts"]):raise RuntimeError("Unexpected artifact count")
+    if CONFIG.get("expected_bytes") is not None and sum(a["size_in_bytes"] for a in artifacts)!=int(CONFIG["expected_bytes"]):raise RuntimeError("Unexpected total bytes")
+    size=int(CONFIG.get("artifacts_per_worker",1))
+    if not 1<=size<=10:raise RuntimeError("Invalid transfer group size")
+    tasks=[{"source":"artifact_transfer","index":i//size,"part":0,"artifacts":pending[i:i+size]} for i in range(0,len(pending),size)]
     print("Already verified",len(previous),"remaining",len(tasks),flush=True)
     if len(tasks)>256:raise RuntimeError("Too many matrix tasks; partition explicitly")
     with tempfile.TemporaryDirectory() as t:
         p=Path(t)/f"artifact_transfer_plan_{RUN}.json";write_json(p,{"source_run":RUN,"source_conclusion":run["conclusion"],"artifacts":artifacts,"previous_verified":previous,"total_bytes":sum(a["size_in_bytes"] for a in artifacts)});receipt=send(g,p)
         print("Verified Drive plan",receipt["id"],"artifacts",len(tasks),flush=True)
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("matrix="+json.dumps({"include":tasks},separators=(",",":"))+"\n")
-def worker(task):
-    a=task["artifact"];g=getdrive()
+def worker_one(a):
+    g=getdrive()
     with tempfile.TemporaryDirectory() as t:
         p=Path(t)/artifact_name(a);h=hashlib.sha256();n=0
         # Requests removes Authorization on cross-origin redirects. Never log signed storage URLs.
@@ -88,6 +93,13 @@ def worker(task):
         q=Path(t)/f"artifact_transfer_receipt_{a['id']}.json"
         write_json(q,{"status":"DRIVE_VERIFIED_ARTIFACT_NOT_MASTER","source_run":RUN,"artifact":a,"members":members,"output":result,"sha":digest,"size":n})
         receipt=send(g,q);print("Drive verified",a["name"],n,"bytes",members,"members",receipt["id"],flush=True)
+def worker(task):
+    failed=[]
+    for a in task.get("artifacts",[task.get("artifact")]):
+        try:worker_one(a)
+        except Exception as e:
+            print("Artifact transfer failed",a["id"],type(e).__name__,flush=True);failed.append(a["id"])
+    if failed:raise RuntimeError("Failed artifact IDs: "+str(failed))
 def finish():
     d=BacktestDrive();g=getdrive()
     folders=[m for m in d.list(STAGING) if m["name"]=="run_"+os.environ["GITHUB_RUN_ID"]]
@@ -112,7 +124,7 @@ def finish():
                     if int(m["size"])!=part["size"] or m["sha256Checksum"]!=part["sha"]:raise RuntimeError("Drive part mismatch")
                 ok.append({"artifact_id":a["id"],"receipt_id":receipt_id,"bytes":r["size"]});total+=r["size"]
             except Exception:missing.append(a["id"])
-        q=root/f"artifact_transfer_summary_{RUN}.json";write_json(q,{"status":"ALL_ARTIFACTS_DRIVE_VERIFIED" if not missing else "PARTIAL","source_run":RUN,"source_conclusion":plan["source_conclusion"],"verified":ok,"missing":missing,"verified_bytes":total,"note":"Preserved source archives only; master unchanged."});send(g,q)
+        q=root/f"artifact_transfer_summary_{RUN}_attempt_{os.environ.get('GITHUB_RUN_ATTEMPT','1')}.json";write_json(q,{"status":"ALL_ARTIFACTS_DRIVE_VERIFIED" if not missing else "PARTIAL","source_run":RUN,"source_conclusion":plan["source_conclusion"],"verified":ok,"missing":missing,"verified_bytes":total,"note":"Preserved source archives only; master unchanged."});send(g,q)
         print("Drive verified artifacts",len(ok),"missing",len(missing),"bytes",total,flush=True)
         if missing:raise SystemExit(2)
 if __name__=="__main__":
