@@ -15,6 +15,11 @@ class ArchiveTest(unittest.TestCase):
                 check_archive("example/archive")
             self.assertEqual(client.call_count, 1)
 
+    def test_authorized_public_repo_allowed(self):
+        with patch("archive_github.gh", return_value='{"isPrivate":false}') as client:
+            check_archive("carsourcekc-art/AI-Screener-")
+            self.assertEqual(client.call_count, 1)
+
     def test_upload_matches_and_idempotently_reuses_release(self):
         with TemporaryDirectory() as temporary:
             bundle = Path(temporary)
