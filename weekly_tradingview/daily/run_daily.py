@@ -329,7 +329,9 @@ def begin(args, started, trading_day, month, snapshot, done_path):
         eligible_news = set(tickers) | set(benchmark_symbols)
         news = {symbol: value for symbol, value in state.read("news", {}).items()
                 if symbol in eligible_news}
-        blocked = collect_news([*tickers, *benchmark_symbols], news, state.write)
+        # Freeze the publication date to the captured trading session, including
+        # after-midnight recovery. Retain the existing archive for catalysts.
+        blocked = collect_news([*tickers, *benchmark_symbols], news, state.write, trading_day=trading_day)
         stats = Counter(news.get(symbol, {}).get("status", "incomplete_collection") for symbol in tickers)
         if stats["incomplete_collection"] or blocked:
             print(f"Incomplete news {dict(stats)}; provider status {blocked or 'incomplete'}. Private checkpoints saved.")
@@ -356,6 +358,11 @@ def begin(args, started, trading_day, month, snapshot, done_path):
             earlier_month = earlier_month.replace(day=1) - timedelta(days=1)
         all_news = archive_news([*rolling, *previous_news], incoming)
         current = all_news[len(rolling):]
+        added = all_news[len(rolling) + len(previous_news):]
+        # These are new stored stock/headline records, including the two market
+        # benchmarks. Existing archive records are deliberately left untouched.
+        daily_fields = {field: sum(bool(str(story.get(field) or "").strip()) for story in added)
+                        for field in ("title", "url", "publisher", "published")}
         end = datetime.now(timezone.utc)
         totals = counts(all_news, end)
         local = started.astimezone(CENTRAL)
@@ -392,6 +399,7 @@ def begin(args, started, trading_day, month, snapshot, done_path):
         receipt = dict(snapshot_id=snapshot, trading_date=trading_day.isoformat(), started_at=started.isoformat(),
             finished_at=end.isoformat(), runtime_seconds=round((end-started).total_seconds()),
             ticker_count=len(tickers), cap_counts=dict(caps), news_coverage=dict(stats), news_articles=len(current),
+            news_publication_date=trading_day.isoformat(), daily_news_added={"records":len(added), "filled":daily_fields},
             major_articles=sum(story["significance"] == "major" for story in current),
             news_history_earliest=min((story["published"] for story in [*rolling, *current]), default=None),
             news_history_complete=False, news_history_sessions=history_sessions, news_http_stop=blocked, field_coverage=coverage, market=market,
