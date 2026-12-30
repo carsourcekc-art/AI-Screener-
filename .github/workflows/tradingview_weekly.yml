@@ -7,8 +7,6 @@ on:
     - cron: '23 2 * * 2-6'
     - cron: '47 2 * * 2-6'
     - cron: '47 3 * * 2-6'
-    # Temporary one-time automatic recovery test. Remove after December 30.
-    - cron: '56 7 30 12 *'
   push:
     branches: [main]
     paths:
@@ -93,9 +91,6 @@ jobs:
                       mode = scheduled_mode if correct_offset else "backup"
                       if not correct_offset:
                           print("Late alternate UTC event accepted as conditional recovery after the backup time.")
-          if cron == "56 7 30 12 *" and now.astimezone(CENTRAL).date().isoformat() == "2026-12-30" and day.isoformat() == "2026-12-29":
-              mode = "backup"
-              print("One-time scheduled recovery test for December 29.")
           if mode in ("primary", "backup"):
               # Concurrency waits for any active primary run. Check its published Drive
               # receipt before installing dependencies or restoring a monthly archive.
