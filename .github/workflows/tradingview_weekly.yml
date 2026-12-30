@@ -12,7 +12,6 @@ on:
     paths:
       - 'weekly_tradingview/requests/*.json'
       - 'weekly_tradingview/github/monthly_recovery.json'
-      - '.github/workflows/tradingview_weekly.yml'
   workflow_dispatch:
     inputs:
       mode:
@@ -157,9 +156,7 @@ jobs:
                   mode = "recovery"
           if event == "push":
               changed = subprocess.check_output(["git", "diff-tree", "--root", "--no-commit-id", "--diff-filter=AM", "--name-only", "-r", os.environ["GITHUB_SHA"]], text=True).splitlines()
-              if changed == [".github/workflows/tradingview_weekly.yml"]:
-                  mode = "drive_probe"
-              elif "weekly_tradingview/github/monthly_recovery.json" in changed:
+              if "weekly_tradingview/github/monthly_recovery.json" in changed:
                   mode = "bootstrap"
               else:
                   requests = [path for path in changed if re.fullmatch(r"weekly_tradingview/requests/\d{4}-\d{2}-\d{2}\.json", path)]
@@ -186,10 +183,10 @@ jobs:
           from pathlib import Path
           from drive_oidc import Gateway
           endpoint = Path("weekly_tradingview/github/drive_oidc_endpoint.txt").read_text().strip()
-          result = Gateway(endpoint).control("probe_write")
+          result = Gateway(endpoint).control("probe")
           if result.get("verified") is not True:
               raise SystemExit("Private Drive OIDC root read probe failed.")
-          print("GitHub OIDC and private Drive write/checksum verified.")
+          print("GitHub OIDC and private Drive root read verified; file upload has not been tested.")
           PY
             echo "GitHub OIDC and private Drive root read verified; file upload has not been tested." >> "$GITHUB_STEP_SUMMARY"
             exit 0
