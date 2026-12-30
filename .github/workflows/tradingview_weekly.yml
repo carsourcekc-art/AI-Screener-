@@ -7,6 +7,8 @@ on:
     - cron: '23 2 * * 2-6'
     - cron: '47 2 * * 2-6'
     - cron: '47 3 * * 2-6'
+    # One-time automatic validation only; year and session guarded below.
+    - cron: '40 10 30 12 *'
   push:
     branches: [main]
     paths:
@@ -91,7 +93,10 @@ jobs:
                       mode = scheduled_mode if correct_offset else "backup"
                       if not correct_offset:
                           print("Late alternate UTC event accepted as conditional recovery after the backup time.")
-          if mode in ("primary", "backup"):
+          if cron == "40 10 30 12 *" and datetime(2026, 12, 30, 10, 40, tzinfo=timezone.utc) <= now < datetime(2026, 12, 30, 12, 0, tzinfo=timezone.utc) and day.isoformat() == "2026-12-29":
+              print("One-time scheduled validation; preserve the already-saved session.")
+              mode = "backup"
+          if mode in ("primary", "backup") and cron != "40 10 30 12 *":
               # Concurrency waits for any active primary run. Check its published Drive
               # receipt before installing dependencies or restoring a monthly archive.
               release = f"repos/{os.environ['GITHUB_REPOSITORY']}/releases/tags/daily-csv-{day:%Y-%m}"
@@ -168,10 +173,10 @@ jobs:
               print("date="+day,file=out)
           PY
       - name: Verify TradingView access
-        if: steps.action.outputs.mode == 'smoke'
+        if: steps.action.outputs.mode == 'smoke' || (github.event_name == 'schedule' && github.event.schedule == '40 10 30 12 *' && steps.action.outputs.mode == 'backup')
         run: python weekly_tradingview/daily/run_daily.py --smoke
       - name: Verify private Google Drive connection
-        if: steps.action.outputs.mode == 'drive_probe'
+        if: steps.action.outputs.mode == 'drive_probe' || (github.event_name == 'schedule' && github.event.schedule == '40 10 30 12 *' && steps.action.outputs.mode == 'backup')
         env:
           DRIVE_CONFIG: ${{ secrets.SCREENER_DRIVE_RCLONE_CONFIG }}
         run: |
