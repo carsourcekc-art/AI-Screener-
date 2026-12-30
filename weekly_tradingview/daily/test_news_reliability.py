@@ -1,6 +1,6 @@
 """Rate limiting and recovery tests using the pinned real adapter, mocked HTTP and clock."""
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from email.utils import format_datetime
 import io
 import json
@@ -56,7 +56,7 @@ class NewsReliabilityTest(unittest.TestCase):
         self.assertEqual(name, "news")
         self.saved.append(deepcopy(data))
 
-    def run_collection(self, symbols, responses):
+    def run_collection(self, symbols, responses, **options):
         responses = iter(responses)
         def get(url, **kwargs):
             self.calls.append((self.clock.elapsed, url.split("symbol=")[-1]))
@@ -65,7 +65,7 @@ class NewsReliabilityTest(unittest.TestCase):
                 raise result
             return result
         with patch("tradingview_scraper.symbols.news.requests.get", side_effect=get), patch("builtins.print"):
-            return source.collect_news(symbols, self.results, self.checkpoint)
+            return source.collect_news(symbols, self.results, self.checkpoint, **options)
 
     def test_http_retry_after_both_formats_and_invalid(self):
         now = datetime(2026, 12, 29, tzinfo=timezone.utc)
@@ -148,6 +148,38 @@ class NewsReliabilityTest(unittest.TestCase):
         article = self.results["NASDAQ:AAPL"]["articles"][0]
         self.assertEqual((article["title"],article["publisher"],article["url"],article["day"]),
                          ("Test headline","Test provider","https://example.com/story","2023-11-14"))
+
+    def test_daily_news_uses_central_publication_date_and_preserves_fields(self):
+        day = date(2026, 12, 28)
+        def card(label, when):
+            return {"title":label, "storyPath":f"/news/{label}/",
+                    "published":datetime.fromisoformat(when).timestamp(),
+                    "source":"Provider", "publisherUrl":f"https://example.com/{label}"}
+        items = [card("old", "2026-12-28T05:59:59+00:00"),
+                 card("start", "2026-12-28T06:00:00+00:00"),
+                 card("evening", "2026-12-29T05:59:59+00:00"),
+                 card("next", "2026-12-29T06:00:00+00:00")]
+        self.assertIsNone(self.run_collection(["NASDAQ:AAPL", "NYSE:B"],
+            [response(items=items), response(items=items[:1])], trading_day=day))
+        articles = self.results["NASDAQ:AAPL"]["articles"]
+        self.assertEqual([x["title"] for x in articles], ["evening", "start"])
+        self.assertEqual([x["day"] for x in articles], [str(day)]*2)
+        self.assertEqual(articles[1]["publisher"], "Provider")
+        self.assertEqual(articles[0]["url"], "https://example.com/evening")
+        self.assertEqual(self.results["NYSE:B"], {"status":"confirmed_no_news", "articles":[]})
+        self.assertEqual(self.saved[-1], self.results)
+
+    def test_legacy_checkpoint_date_filter_does_not_requery_or_mask_failure(self):
+        self.results = {"NASDAQ:AAPL":{"status":"headlines","articles":[
+            {"published":"2026-07-10T04:59:59+00:00","day":"2026-07-10","title":"Old"},
+            {"published":"2026-07-10T05:00:00+00:00","day":"2026-07-10","title":"Today"},
+            {"published":"2026-07-11T05:00:00+00:00","day":"2026-07-11","title":"Next day"}]},
+            "NYSE:B":{"status":"failed_request","articles":[]}}
+        self.assertEqual(self.run_collection(["NASDAQ:AAPL", "NYSE:B"], [response(403)],
+                                             trading_day=date(2026,7,10)), "403")
+        self.assertEqual([x["title"] for x in self.results["NASDAQ:AAPL"]["articles"]], ["Today"])
+        self.assertEqual([s for _,s in self.calls], ["NYSE:B"])
+        self.assertEqual(self.saved[-1]["NYSE:B"]["status"], "failed_request")
 
     def test_artifact_restore_reuses_successes(self):
         snapshot = "2026-12-29"
