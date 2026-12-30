@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 
 from catalysts import classify
+from monthly import CENTRAL
 from ticker_news import read_ticker
 from universe import DISCOVERY_COLUMNS, ScanColumnMismatch, discover, exclusion, request_scan
 
@@ -135,8 +136,23 @@ NEWS_RETRYABLE = {"408", "429", "500", "502", "503", "504"}
 NEWS_COMPLETE = {"headlines", "confirmed_no_news"}
 
 
-def collect_news(symbols, results, checkpoint):
+def restrict_news_date(results, trading_day):
+    """Migrate unfinished checkpoints without modifying any published history."""
+    if trading_day is None:
+        return
+    for result in results.values():
+        articles = []
+        for story in result.get("articles", []):
+            if datetime.fromisoformat(story["published"]).astimezone(CENTRAL).date() == trading_day:
+                articles.append({**story, "day": trading_day.isoformat()})
+        result["articles"] = articles
+        if result["status"] == "headlines" and not articles:
+            result["status"] = "confirmed_no_news"
+
+
+def collect_news(symbols, results, checkpoint, *, trading_day=None):
     """Pace requests globally; preserve successful same-session results on recovery."""
+    restrict_news_date(results, trading_day)
     deadline = time.monotonic() + NEWS_BUDGET
     interval = NEWS_INTERVAL
     next_request = time.monotonic()
@@ -176,11 +192,16 @@ def collect_news(symbols, results, checkpoint):
             status = items[0]["status"]
             detail = items[0].get("detail", "") if status == "http_error" else status
             articles = []
+            usable_cards = False
             for item in items:
                 if item["status"] != "ok":
                     continue
                 published = datetime.fromisoformat(item["published_at"])
                 if published > seen:
+                    continue
+                usable_cards = True
+                local_day = published.astimezone(CENTRAL).date()
+                if trading_day is not None and local_day != trading_day:
                     continue
                 category, significance, direction = classify(item["title"])
                 exchange, ticker = symbol.split(":", 1)
@@ -188,11 +209,11 @@ def collect_news(symbols, results, checkpoint):
                     title=item["title"], publisher=item.get("publisher") or "",
                     url=item.get("publisher_url") or item["url"], source_url=item["url"],
                     source_id=item.get("source_id") or item["url"].rstrip("/"), published=published.isoformat(),
-                    first_seen=seen.isoformat(), day=published.date().isoformat(),
+                    first_seen=seen.isoformat(), day=(local_day if trading_day is not None else published.date()).isoformat(),
                     category=category, significance=significance, direction=direction))
             result = results[symbol] = {
                 "status": ("headlines" if articles else "confirmed_no_news" if
-                           status == "no_complete_cards" else "failed_request"),
+                           status == "no_complete_cards" or (trading_day is not None and usable_cards) else "failed_request"),
                 "articles": articles,
             }
             if result["status"] in NEWS_COMPLETE:
