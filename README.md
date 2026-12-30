@@ -1,9 +1,11 @@
 # Screener
 
-## [RUN SCREENER](SCREENER_START_HERE.md)
+## [TRADINGVIEW A — MAIN PAGE](TRADINGVIEW_START_HERE.md)
 
-## [PAST RESULTS](screener_results/README.md)
+[Run TradingView A](https://github.com/carsourcekc-art/AI-Screener-/actions/workflows/tradingview_weekly.yml) · [Saved TradingView results](TRADINGVIEW_RESULTS.md)
 
-One streamlined screener. One Excel file per run.
+### Separate legacy Finviz screener
 
-[TradingView Screener](TRADINGVIEW_START_HERE.md)
+[Run Finviz screener](SCREENER_START_HERE.md) · [Past Finviz results](screener_results/README.md)
+
+[Operating lock and recovery instructions](TRADINGVIEW_OPERATING_LOCK.md)
