@@ -293,7 +293,7 @@ def begin(args, started, trading_day, month, snapshot, done_path):
         benchmark_symbols = ["AMEX:SPY", "NASDAQ:QQQ"]
         blocked = collect_news([*tickers, *benchmark_symbols], news, state.write)
         stats = Counter(news.get(symbol, {}).get("status", "incomplete_collection") for symbol in tickers)
-        if stats["incomplete_collection"] or (blocked and stats["failed_request"]):
+        if stats["incomplete_collection"] or blocked:
             print(f"Incomplete news {dict(stats)}; provider status {blocked or 'incomplete'}. Private checkpoints saved.")
             raise RuntimeError("Broad news interruption requires recovery before publication")
         if stats["failed_request"]:
