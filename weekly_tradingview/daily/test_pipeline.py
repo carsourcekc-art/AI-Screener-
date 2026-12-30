@@ -35,7 +35,7 @@ class PipelineTest(unittest.TestCase):
                 rows["NYSE:A"] = {"name":"A","close":20,"market_cap_basic":16_000_000,"observed_at":started.isoformat()}
                 checkpoint("stocks", rows)
 
-            def news(symbols, results, checkpoint):
+            def news(symbols, results, checkpoint, *, trading_day=None):
                 results.update({symbol:{"status":"failed_request" if symbol=="NYSE:A" else "confirmed_no_news",
                                         "articles":[]} for symbol in symbols})
                 checkpoint("news", results)
@@ -99,7 +99,7 @@ class PipelineTest(unittest.TestCase):
                                    "observed_at":Clock.instant.isoformat()}
                 checkpoint("stocks", records)
 
-            def news(symbols, records, checkpoint):
+            def news(symbols, records, checkpoint, *, trading_day=None):
                 records.update({s:{"status":"confirmed_no_news","articles":[]} for s in symbols})
                 if Clock.instant == old:
                     records[ticker] = {"status":"headlines","articles":[story]}
@@ -151,7 +151,7 @@ class PipelineTest(unittest.TestCase):
                                          "observed_at":started.isoformat()}
                     checkpoint("stocks", records)
 
-            def recoverable_news(symbols, records, checkpoint):
+            def recoverable_news(symbols, records, checkpoint, *, trading_day=None):
                 if not records:
                     records["NYSE:A"] = {"status":"failed_request", "articles":[]}
                     checkpoint("news", records)
@@ -191,7 +191,7 @@ class PipelineTest(unittest.TestCase):
                                      "observed_at":started.isoformat()}
                 checkpoint("stocks", records)
 
-            def news(symbols, records, checkpoint):
+            def news(symbols, records, checkpoint, *, trading_day=None):
                 records.update({symbol:{"status":"confirmed_no_news", "articles":[]} for symbol in symbols})
                 checkpoint("news", records)
                 return None
