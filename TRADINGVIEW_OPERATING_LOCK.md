@@ -1,0 +1,53 @@
+# TradingView A operating lock
+
+**Read this file and AGENTS.md before changing or running TradingView.** Mike explicitly requires narrowly scoped, reversible work. No agent should replace these instructions with a generic screener setup. Do not start a manual run, retry, test run, or change a schedule unless Mike explicitly requests it in the current conversation. The normal automatic A schedule remains enabled.
+
+## Identity and navigation
+
+- Primary: TradingView A, `carsourcekc-art/AI-Screener-`, repository ID 1388342834, main branch, GitHub account carsourcekc@gmail.com, public repository.
+- Main page: [TRADINGVIEW_START_HERE.md](TRADINGVIEW_START_HERE.md). Run history: [TradingView Screener](https://github.com/carsourcekc-art/AI-Screener-/actions/workflows/tradingview_weekly.yml). Saved results: [TRADINGVIEW_RESULTS.md](TRADINGVIEW_RESULTS.md). The old `SCREENER_START_HERE.md`, `screener_results/` and `.github/workflows/streamlined-screener.yml` are Finviz/legacy, not TradingView A. Never modify them for A.
+- B: `carsourcekc-art/Screener-`, repository ID 1429288559, main, workflow `.github/workflows/daily.yml`. B is on user-approved hold; its manual access and original 8:30 PM / 10:07 PM Central times remain. Restore only the scheduled-only guard when authorized. Do not merge, rename, delete, copy filters to, or use B instead of A.
+
+## Protected settings — A
+
+| Setting | Approved value |
+| --- | --- |
+| Workflow | .github/workflows/tradingview_weekly.yml |
+| Regular schedule | Weekdays 8:23 PM Central, backup 9:47 PM Central; the existing pairs of UTC crons handle seasonal offsets. Preserve exactly: 23 1 * * 2-6; 23 2 * * 2-6; 47 2 * * 2-6; 47 3 * * 2-6. |
+| Date rule | Before 6 AM Central, use the prior calendar date; NYSE trading sessions only. Preserve actual timestamps. |
+| Source | TradingView existing stock and news endpoints |
+| Stock universe | NASDAQ, NYSE, AMEX; price at least $0.50; average daily dollar volume at least $250,000; market cap at least $10 million. Preserve all other existing rules. |
+| Stock schema | 179 columns; [field definitions](weekly_tradingview/daily/FIELDS.md). No additions or removals unless explicitly requested. |
+| Market cap outputs | Nano_Mid, Large_Mega, existing Unresolved category retained. Do not duplicate the screener. |
+| News | New articles only from assigned trading date in America/Chicago; preserve historical baseline and prior saved archives; title, URL, publisher, published date. Preserve bounded retries, adaptive pacing, Retry-After, jitter, checkpoint recovery and daily field-count receipt. |
+| GitHub | Monthly CSV stock datasets, essential ZIP recovery state and verified release receipt. No Parquet stock datasets in GitHub. |
+| Drive | midwestarmory@gmail.com; existing [daily folder](https://drive.google.com/drive/folders/1geeFXxAnvA36ewQ82MapqWifddTmDeK0); CSV plus Parquet for market cap groups, existing JSON archive and receipts. |
+| Authorization | Existing Apps Script gateway TradingView Screener Private Drive Delivery, deployment v2, GitHub OIDC; runner id-token: write, exact repository ID/workflow/main validation, existing endpoint file. Never replace Drive OAuth/gateway, folder mapping, endpoint, or GitHub visibility/billing. |
+| Costs | No paid Actions, APIs, new services, access keys or models. |
+
+## Verified evidence, December 30 2026
+
+- [A run 52707600700](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/52707600700): GitHub event `schedule`, cron `23 1 * * 2-6`, due Dec 29 at 7:23 PM CST (wrong-season UTC slot), created Dec 30 at 1:59:29 AM CST; delay 6h 36m 29s. This was a late alternate-slot recovery, NOT proof the separately requested 1:56 AM test fired. Job log printed verified Google Drive CSV and Parquet at 2:58 AM CST. Actual [Drive revision](https://drive.google.com/drive/folders/1GaLu7ErcNcdAELdjuz9WYhpDnRCaUz4-) contains saved CSV, Parquet, news and receipts. [Recorded receipt](https://drive.google.com/file/d/1um7SD0wUYUmV2jDI3TsdVAodKwBY9NRu/view) shows Dec 29, 2,451 stocks, 179 fields, 2,449 with headline coverage and 2 confirmed no news, 475,679 retained historical news records (NOT daily additions or a count of unique articles). Nano 92, Micro 474, Small 784, Mid 631, Large 427, Mega 43.
+- Dec 30 at 4:40 AM one-time test: no scheduled run returned for either test commit by 4:51 AM. No new run was launched manually. Expired test removed; exact pre-test workflow restored. Do not retry this test without permission. Regular schedule remains unchanged.
+- B [recovery 52692408446](https://github.com/carsourcekc-art/Screener-/actions/runs/52692408446) completed and saved Drive at 12:56 AM CST. GitHub event was `push`, not `schedule`; earlier 52691972587 was also `push` and stopped at 429. This does not establish automatic startup.
+- A same-day news change: 49/49 offline tests passed. No fresh full same-day production run has been demonstrated after that change.
+
+## Required repair procedure
+
+1. Read this file, AGENTS.md and actual current workflow first. Confirm repository ID, account, main branch, run status and exact protected file hashes; never assume similar filenames refer to A.
+2. If diagnosis only, perform read-only research. Never dispatch or change code, schedules, repository variables, source, filters, schema, Drive authorization, paths, output formats, recovery or another workflow without explicit scoped approval.
+3. Before approved edits, create a named backup branch at the actual main commit; keep original code/data and settings. Test in an isolated copy, review the diff and check that unrelated files/configuration remain unchanged. Use an atomic fast-forward or scoped commits; never force-push, wipe history, delete another screener, or rebuild the connection just because a test fails.
+4. Report real GitHub trigger event and cron, actual start and completion time, saved trading date, rows, field counts, news fields and fill rates (not a generic success), and verified Drive file/checksum receipt. A push, workflow_dispatch, smoke test, or skipped duplicate is not automatic full collection. A late scheduled event is not evidence a separate test started.
+5. One-time tests never replace regular scheduling. Remove only the temporary test after trigger or expiry/cancellation; verify original workflow hash and all original crons. Never wait indefinitely or start a replacement run without permission.
+6. Update this record and AGENTS.md after approved changes with the exact diff, evidence, and rollback. Keep the existing documentation and user navigation intact. A future conversation must not treat older contradictory notes as current instructions.
+
+## Rollback and checksums
+
+- A backup: [before daily news](https://github.com/carsourcekc-art/AI-Screener-/tree/backup/before-daily-news-2026-12-30). B backup: [before pause](https://github.com/carsourcekc-art/Screener-/tree/backup/before-pause-2026-12-30).
+- A exact restored workflow blob: `97de5b39cfb3e71d5fe5b2d457006f3434d4a2c5`.
+- `weekly_tradingview/daily/fields.txt`: `7f1056a38e76fda80ff065f03faf39933792568e`.
+- `weekly_tradingview/daily/source.py`: `16141691c1d8338471af7bd88557152ca67dcc97`.
+- `weekly_tradingview/daily/run_daily.py`: `230432dfb3f75f8ff19de2687bb282fa9191764e`.
+- `weekly_tradingview/daily/github_native.py`: `97f31d0c4c38f3ce174574fdea0457e23ac770c2`.
+- `weekly_tradingview/github/drive_oidc_endpoint.txt`: `de226841e5a4546970b2d59bb74b044fc3bac475`. Do not expose or rewrite endpoint contents.
+- If a hash differs, investigate and identify the approved change rather than blindly restoring or editing. Record new approved hash and retain rollback.
