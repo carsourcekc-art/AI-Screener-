@@ -2,6 +2,7 @@
 import json
 import re
 import time
+from decimal import Decimal, InvalidOperation
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -40,14 +41,19 @@ EXCLUDED_INDUSTRIES = {industry.casefold(): reason for reason, aliases in INDUST
 NON_COMMON = {"preferred", "preference", "warrant", "right", "rights", "unit",
               "fund", "etf", "etn", "cef", "closedend", "adr", "dr", "spac", "shell"}
 DISCOVERY_COLUMNS = ["description", "industry", "type", "typespecs", "country", "is_primary"]
-EXCHANGES = {"NASDAQ", "NYSE", "AMEX", "NYSEARCA", "CBOE", "BATS", "OTC"}
+EXCHANGES = {"NASDAQ", "NYSE", "AMEX"}
+FILTER_VERSION = "us-major-050-250k-10m-v1"
+SCREEN_COLUMNS = [*DISCOVERY_COLUMNS, "close", "average_volume_30d_calc",
+                  "market_cap_basic", "total_shares_outstanding_fundamental"]
 SHELL_NAME = re.compile(r"\b(?:blank check|special purpose acquisition|"
                         r"acquisition (?:corp(?:oration)?|co(?:mpany)?|ltd|limited|plc)|spac)\b", re.I)
 
 
 def exclusion(symbol, row):
-    if symbol.split(":", 1)[0] not in EXCHANGES or row["country"] not in {"United States", "US"}:
+    if row["country"] not in {"United States", "US"}:
         return "Outside U.S. universe"
+    if symbol.split(":", 1)[0] not in EXCHANGES:
+        return "Excluded exchange"
     if row["is_primary"] is not True:
         return "Secondary listing"
     specs = {str(value).casefold() for value in (row["typespecs"] or ())}
@@ -56,6 +62,33 @@ def exclusion(symbol, row):
     if SHELL_NAME.search(row["description"] or ""):
         return "Shell companies and SPACs"
     return EXCLUDED_INDUSTRIES.get((row["industry"] or "").casefold())
+
+
+def positive_decimal(value):
+    try:
+        parsed = Decimal(str(value))
+        return parsed if parsed.is_finite() and parsed > 0 else None
+    except InvalidOperation:
+        return None
+
+
+def screen_exclusion(symbol, row):
+    """Use the same 30-day volume and regular price as the saved dollar volume."""
+    if symbol.split(":", 1)[0] not in EXCHANGES:
+        return "Excluded exchange"
+    price = positive_decimal(row.get("close"))
+    if price is None or price < Decimal("0.50"):
+        return "Price below $0.50 or unavailable"
+    volume = positive_decimal(row.get("average_volume_30d_calc"))
+    if volume is None or price * volume < 250_000:
+        return "Average daily dollar volume below $250000 or unavailable"
+    cap = positive_decimal(row.get("market_cap_basic"))
+    if cap is None:
+        shares = positive_decimal(row.get("total_shares_outstanding_fundamental"))
+        cap = price * shares if shares is not None else None
+    if cap is None or cap < 10_000_000:
+        return "Market cap below $10000000 or unavailable"
+    return None
 
 
 class ScanColumnMismatch(ValueError):
@@ -103,7 +136,7 @@ def discover(report, limit=None):
     ]
     symbols, seen, excluded = [], set(), {}
     while True:
-        total, rows = request_scan(DISCOVERY_COLUMNS, filters=filters, offset=len(seen), count=100)
+        total, rows = request_scan(SCREEN_COLUMNS, filters=filters, offset=len(seen), count=100)
         if not rows:
             if len(seen) < total:
                 raise RuntimeError(f"TradingView discovery stopped at {len(seen)} of {total} listings.")
@@ -111,7 +144,7 @@ def discover(report, limit=None):
         if seen.intersection(rows):
             raise RuntimeError("TradingView repeated a discovery page. Weekly output was left intact.")
         for symbol, row in rows.items():
-            reason = exclusion(symbol, row)
+            reason = exclusion(symbol, row) or screen_exclusion(symbol, row)
             if reason:
                 excluded[reason] = excluded.get(reason, 0) + 1
             else:

@@ -20,6 +20,7 @@ from monthly import CENTRAL, file_hash, prepare_month, trading_date
 from publish import publish, rclone
 from source import (ADVANCED, FIELDS, capitalization, checked_scan, collect_news, collect_stocks,
                     discover, market_summary, number, positive, probe_fields, report)
+from universe import FILTER_VERSION, screen_exclusion
 
 TEXT = {"name", "description", "exchange", "sector", "industry", "type", "typespecs", "country"}
 LITE_ALIASES = {
@@ -252,6 +253,50 @@ def live_run(args):
     begin(args, started, trading_day, month, snapshot, done_path)
 
 
+def select_universe(state, old_run):
+    """Migrate unfinished older captures without repeating retained stock/news requests."""
+    universe = state.read("universe", None)
+    stocks = state.read("stocks", {})
+    if universe is not None and universe.get("filter_version") == FILTER_VERSION:
+        return universe, stocks
+
+    if universe is not None and set(universe["tickers"]) == set(stocks):
+        # A full same-session stock capture is already available. Apply the new
+        # filters to those frozen values rather than collecting prices again.
+        reviewed = universe["reviewed"]
+        excluded = dict(universe["excluded"])
+        tickers = []
+        for symbol in universe["tickers"]:
+            reason = screen_exclusion(symbol, stocks[symbol])
+            if reason:
+                excluded[reason] = excluded.get(reason, 0) + 1
+            else:
+                tickers.append(symbol)
+        print(f"Applied new filters to checkpoint: {len(tickers)}/{len(stocks)} stocks", flush=True)
+    else:
+        tickers, reviewed, excluded = discover(report)
+
+    if not tickers:
+        raise RuntimeError("TradingView returned an empty eligible stock universe")
+    if old_run:
+        if old_run.get("filter_version") == FILTER_VERSION:
+            if len(tickers) < old_run["ticker_count"] * .75:
+                raise RuntimeError("Eligible universe fell more than 25 percent versus the previous saved run")
+        elif old_run.get("discovery") and reviewed < old_run["discovery"] * .75:
+            # The first intended filter reduction must not trip the old count
+            # comparison; the reviewed listing count still detects source loss.
+            raise RuntimeError("Reviewed universe fell more than 25 percent versus the previous saved run")
+
+    universe = {"tickers": tickers, "reviewed": reviewed, "excluded": excluded,
+                "filter_version": FILTER_VERSION}
+    eligible = set(tickers)
+    stocks = {symbol: row for symbol, row in stocks.items()
+              if symbol in eligible and screen_exclusion(symbol, row) is None}
+    state.write("stocks", stocks)
+    state.write("universe", universe)
+    return universe, stocks
+
+
 def begin(args, started, trading_day, month, snapshot, done_path):
     from tempfile import TemporaryDirectory
     with TemporaryDirectory() as temporary:
@@ -268,17 +313,8 @@ def begin(args, started, trading_day, month, snapshot, done_path):
             save_summary(args, verified)
             state.cleanup()
             return
-        universe = state.read("universe", None)
-        if universe is None:
-            tickers, reviewed, excluded = discover(report)
-            if not tickers:
-                raise RuntimeError("TradingView returned an empty eligible stock universe")
-            if old_run and len(tickers) < old_run["ticker_count"] * .75:
-                raise RuntimeError("Eligible universe fell more than 25 percent versus the previous saved run")
-            universe = {"tickers": tickers, "reviewed": reviewed, "excluded": excluded}
-            state.write("universe", universe)
+        universe, stocks = select_universe(state, old_run)
         tickers = universe["tickers"]
-        stocks = state.read("stocks", {})
         advanced = state.read("validated_fields", None)
         if advanced is None:
             advanced = probe_fields()
@@ -289,8 +325,10 @@ def begin(args, started, trading_day, month, snapshot, done_path):
             if "Universe changed" in str(exc):
                 state.cleanup()
             raise
-        news = state.read("news", {})
         benchmark_symbols = ["AMEX:SPY", "NASDAQ:QQQ"]
+        eligible_news = set(tickers) | set(benchmark_symbols)
+        news = {symbol: value for symbol, value in state.read("news", {}).items()
+                if symbol in eligible_news}
         blocked = collect_news([*tickers, *benchmark_symbols], news, state.write)
         stats = Counter(news.get(symbol, {}).get("status", "incomplete_collection") for symbol in tickers)
         if stats["incomplete_collection"] or blocked:
@@ -358,7 +396,7 @@ def begin(args, started, trading_day, month, snapshot, done_path):
             news_history_earliest=min((story["published"] for story in [*rolling, *current]), default=None),
             news_history_complete=False, news_history_sessions=history_sessions, news_http_stop=blocked, field_coverage=coverage, market=market,
             unsupported_field_candidates=sorted(set(ADVANCED) - set(advanced)), discovery=universe["reviewed"],
-            excluded=universe["excluded"], status="complete_with_gaps" if stats["failed_request"] else "complete")
+            excluded=universe["excluded"], filter_version=FILTER_VERSION, status="complete_with_gaps" if stats["failed_request"] else "complete")
         bundle = path / "bundle"
         manifest = prepare_month(path/"snapshot.csv", tickers, TYPES, bundle, previous)
         previous_cover[snapshot] = {symbol: news.get(symbol, {}).get("status", "incomplete_collection") for symbol in tickers}
