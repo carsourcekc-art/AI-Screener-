@@ -14,6 +14,7 @@ from difflib import SequenceMatcher
 
 from bs4 import BeautifulSoup
 from monthly import CENTRAL
+from sec_access import SecBudget
 
 CLINICAL = ("clinical_trial_updates", "trial_phase_changes", "trial_status_changes",
             "results_posted", "upcoming_trial_milestones", "active_clinical_trial_catalyst_count")
@@ -499,7 +500,7 @@ def collect_sec(client, day, cutoff, tickers, output):
                 root = ET.fromstring(client.get(SEC + "/cgi-bin/browse-edgar?" + urlencode(params)))
             except Exception as exc:
                 failed_forms[form] = type(exc).__name__
-                stop = isinstance(exc, TimeoutError) or isinstance(exc, HTTPError) and exc.code in {401,403,429}
+                stop = getattr(client, "stopped", False) or isinstance(exc, TimeoutError) or isinstance(exc, HTTPError) and exc.code in {401,403,429}
                 break
             entries = [n for n in root if n.tag.rsplit("}",1)[-1]=="entry"]
             if not entries:
@@ -576,9 +577,9 @@ def collect_sec(client, day, cutoff, tickers, output):
                             identifier=link,form=actual,filing_summary=summary[:600],detail=detail))
             except Exception as exc:
                 failures += 1
-                if isinstance(exc,TimeoutError) or isinstance(exc,HTTPError) and exc.code in {401,403,429}:
+                if getattr(client, "stopped", False) or isinstance(exc,TimeoutError) or isinstance(exc,HTTPError) and exc.code in {401,403,429}:
                     break
-    return {"status":"partial" if capped or failures or checked<len(documents) else "sampled",
+    return {"status":"partial" if capped or failed_forms or failures or checked<len(documents) else "sampled",
             "matched_filings":processed,"unreadable_documents":failures,"documents_read":checked,
             "documents_queued":len(documents),"capped_forms":capped,"failed_forms":failed_forms}
 
@@ -595,10 +596,13 @@ def collect_daily(stocks, news, day, cutoff, *, client=None, prior_state=None):
         report["ClinicalTrials.gov"], clinical_complete, uncertain, next_state = collect_clinical(client or Budget(70), day, names, output, prior_state)
     except Exception as exc:
         report["ClinicalTrials.gov"] = {"status":"unavailable_or_partial", "error":type(exc).__name__, **({"http_status":exc.code} if isinstance(exc,HTTPError) else {})}
+    sec_client = client or SecBudget(180)
     try:
-        report["SEC EDGAR"] = collect_sec(client or Budget(100), day, cutoff, tickers, output)
+        report["SEC EDGAR"] = collect_sec(sec_client, day, cutoff, tickers, output)
     except Exception as exc:
         report["SEC EDGAR"] = {"status":"unavailable_or_partial", "error":type(exc).__name__, **({"http_status":exc.code} if isinstance(exc,HTTPError) else {})}
+    if isinstance(sec_client, SecBudget):
+        report["SEC EDGAR"]["request_stats"] = sec_client.stats()
     for provider, urls in FEEDS.items():
         results = []
         feed_client = client or Budget(25)

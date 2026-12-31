@@ -59,3 +59,7 @@ Only TradingView A. The user approved six clinical fields and eight corporate fi
 See [catalyst definitions and source limitations](weekly_tradingview/daily/FIELDS.md#same-session-catalyst-extension) for actual source checks and limitations. No live workflow was launched; first scheduled execution remains unverified. Do not discard the clinical comparison state or modify the original news archive.
 
 New collector blob: `2c76d857d4b8ed4b4b668ac0a2db849156370d1b`. Monthly migration blob: `437c27168331f3a6107dfa30f49ac58772ea8e74`.
+
+## Approved SEC access hardening, December 31 2026
+
+TradingView A only. User approved five requests per second with occasional pauses and slower retries. Added a dedicated single sequential SEC client, two-second pause every 25 calls, Retry-After and bounded transient retries, one request per second after 429, stop on 401/403 or exhausted retry, no unpaced redirects, and explicit partial-coverage reporting. SEC-only budget changed from 100 to 180 seconds; the other sources are unchanged. Public repository identification is retained; an optional SEC_USER_AGENT may provide a designated contact, with no credential/config added. No IP rotation. Six isolated offline access tests passed; both changed production modules compile. Full dependency-based suite and live SEC/GitHub workflow were not run. No changes to the 193 fields, workflow, schedules, source.py, run_daily.py, original archives, or Drive routing. Rollback: backup/before-sec-pacing-2026-12-31 at 7b16732a80f26fc1070f196b191a1fcfde489985.
