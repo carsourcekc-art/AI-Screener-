@@ -7,10 +7,6 @@ on:
         type: string
         required: true
         default: '2026-12-30'
-  # One-time initial probe. Removed after the authorized first run starts.
-  push:
-    branches: [main]
-    paths: ['.github/workflows/tradingview_wire_comparison.yml']
 permissions:
   contents: read
 jobs:
