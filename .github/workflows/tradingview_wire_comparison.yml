@@ -1,0 +1,61 @@
+name: TradingView A Wire Comparison (isolated)
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: Completed Central trading date (YYYY-MM-DD)
+        type: string
+        required: true
+        default: '2026-12-30'
+  # One-time initial probe. Removed after the authorized first run starts.
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tradingview_wire_comparison.yml']
+permissions:
+  contents: read
+jobs:
+  comparison:
+    if: github.repository == 'carsourcekc-art/AI-Screener-'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PROBE_DATE: ${{ inputs.date || '2026-12-30' }}
+      PYTHONPATH: weekly_tradingview/daily
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Offline collector checks
+        run: python -m unittest discover -s weekly_tradingview/daily -p test_wire_probe.py -v
+      - name: Optionally read saved Nano Mid universe
+        run: |
+          python - <<'PY'
+          import json, os, re, subprocess
+          from datetime import date
+          from pathlib import Path
+          day=date.fromisoformat(os.environ["PROBE_DATE"])
+          tag="daily-csv-"+day.strftime("%Y-%m")
+          target=Path(os.environ["RUNNER_TEMP"])/"nano_mid.csv"
+          try:
+              result=json.loads(subprocess.check_output(["gh","release","view",tag,"--json","body"],text=True,timeout=20))
+              revision=re.search(r"^Current revision ([0-9a-f]{24})$",result["body"],re.M)
+              if not revision:
+                  raise ValueError("no verified revision")
+              name=f"{day:%Y_%m}_Nano_Mid_{revision.group(1)}.csv"
+              subprocess.run(["gh","release","download",tag,"--pattern",name,"--output",str(target)],check=True,timeout=60)
+          except Exception as exc:
+              target.unlink(missing_ok=True)
+              print("Nano Mid universe unavailable:",type(exc).__name__)
+          PY
+      - name: Compare feeds without touching production data
+        run: |
+          python weekly_tradingview/daily/wire_probe.py --date "$PROBE_DATE" --universe "$RUNNER_TEMP/nano_mid.csv" --output "$RUNNER_TEMP/wire-comparison/report.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: wire-comparison
+          path: ${{ runner.temp }}/wire-comparison/report.json
+          retention-days: 3
+          if-no-files-found: warn
