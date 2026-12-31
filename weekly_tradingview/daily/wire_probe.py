@@ -10,6 +10,7 @@ import re
 import time
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
@@ -30,7 +31,19 @@ def norm(value):
 
 
 def provider(value):
-    return PROVIDERS.get(norm(value).replace(" ", ""))
+    name = norm(value)
+    exact = PROVIDERS.get(name.replace(" ", ""))
+    if exact:
+        return exact
+    # Catalog may distinguish regional editions by suffix. Only accept the
+    # four explicit brands, not arbitrary "newswire" names.
+    for label, canonical in (("pr newswire","PR Newswire"),("prnewswire","PR Newswire"),
+                             ("globe newswire","GlobeNewswire"),("globenewswire","GlobeNewswire"),
+                             ("access newswire","ACCESS Newswire"),("accesswire","ACCESS Newswire"),
+                             ("business wire","Business Wire"),("businesswire","Business Wire")):
+        if name.startswith(label + " "):
+            return canonical
+    return None
 
 
 def stamp(value):
@@ -72,8 +85,9 @@ class Client:
         self.deadline = time.monotonic() + seconds
         self.next_request = 0
         self.requests = 0
+        self.retries = 0
 
-    def get(self, url):
+    def _get_once(self, url):
         wait = max(0, self.next_request - time.monotonic())
         if time.monotonic() + wait >= self.deadline:
             raise TimeoutError("wire probe time budget exhausted")
@@ -89,6 +103,35 @@ class Client:
             raise ValueError("response too large")
         return data
 
+    def get(self, url):
+        # At most one retry per request. Never rotate IPs or retry access denial.
+        for attempt in range(2):
+            try:
+                return self._get_once(url)
+            except HTTPError as exc:
+                if attempt or exc.code not in {429, 500, 502, 503, 504}:
+                    raise
+                delay = 15 if exc.code == 429 else 5
+                retry = exc.headers.get("Retry-After") if exc.headers else None
+                if retry:
+                    try:
+                        delay = max(delay, int(retry))
+                    except ValueError:
+                        try:
+                            dt = parsedate_to_datetime(retry)
+                            delay = max(delay, (dt-datetime.now(timezone.utc)).total_seconds())
+                        except (ValueError, TypeError, OverflowError):
+                            pass
+                exc.close()
+                if time.monotonic() + delay >= self.deadline:
+                    raise
+            except (URLError, TimeoutError):
+                delay = 5
+                if attempt or time.monotonic() + delay >= self.deadline:
+                    raise
+            self.retries += 1
+            time.sleep(delay)
+
     def json(self, url):
         return json.loads(self.get(url))
 
@@ -102,7 +145,11 @@ def collect_bulk(client, day, cutoff):
     seen = set()
     try:
         publishers = client.json(BASE + "/publishers")["data"]
-        slugs = {x["slug"]: provider(x["name"]) for x in publishers if provider(x["name"])}
+        slugs = {}
+        for x in publishers:
+            source = provider(x.get("name")) or provider(x.get("slug"))
+            if source and x.get("slug"):
+                slugs[x["slug"]] = source
         report["publishers"] = slugs
         report["missing_publishers"] = sorted(set(PROVIDERS.values()) - set(slugs.values()))
         if not slugs:
@@ -146,6 +193,8 @@ def collect_bulk(client, day, cutoff):
         report["retrieved_ids"] = len(seen)
     except Exception as exc:
         report.update(error(exc))
+    report["requests"] = getattr(client, "requests", None)
+    report["retries"] = getattr(client, "retries", None)
     report["counts"] = {p:sum(x["source"]==p for x in rows) for p in sorted(set(PROVIDERS.values()))}
     return rows, report
 
@@ -252,8 +301,9 @@ def compare(bulk, direct, companies):
 
 
 def apply_bulk_events(rows, day, cutoff, names, tickers, output):
-    """Future opt-in adapter, using existing catalyst rules. Not wired to production."""
+    """Apply verified same-day rows using the existing catalyst fields."""
     from daily_events import add, categories, company_match, event, headline_matches
+    matched = set()
     for row in rows:
         if not inside(stamp(row["posted"]),day,cutoff):
             continue
@@ -264,7 +314,9 @@ def apply_bulk_events(rows, day, cutoff, names, tickers, output):
         for symbol in symbols:
             for field in categories(row["title"]):
                 add(output,symbol,field,event(row["posted"],row["title"],row["url"],row["source"],
-                                              identifier=row["id"]))
+                                              identifier=row["id"],via="PressReleaseFeed"))
+                matched.add(symbol)
+    return len(matched)
 
 
 def main():

@@ -90,7 +90,8 @@ class EventTests(unittest.TestCase):
         rows, report, _ = collect_daily(STOCK,{},DAY,CUTOFF,client=Client())
         self.assertNotIn(COUNT, rows.get(SYMBOL,{}))
         self.assertEqual(report["ClinicalTrials.gov"]["status"],"unavailable_or_partial")
-        self.assertEqual(report["ACCESS Newswire"]["status"],"not_configured")
+        self.assertEqual(report["ACCESS Newswire"]["direct_status"],"not_configured")
+        self.assertEqual(report["ACCESS Newswire"]["status"],"unavailable_or_partial")
 
     def test_saved_prior_comparison_without_history_endpoint(self):
         from daily_events import compact_trial

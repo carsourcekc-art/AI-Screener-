@@ -15,6 +15,7 @@ from difflib import SequenceMatcher
 from bs4 import BeautifulSoup
 from monthly import CENTRAL
 from sec_access import SecBudget
+from wire_probe import Client as WireClient, collect_bulk, apply_bulk_events, url_key
 
 CLINICAL = ("clinical_trial_updates", "trial_phase_changes", "trial_status_changes",
             "results_posted", "upcoming_trial_milestones", "active_clinical_trial_catalyst_count")
@@ -191,10 +192,15 @@ def add(output, symbol, field, item):
             evidence_words = specific_words(filing.get("detail"))
             if len(headline_words)>=5 and len(headline_words & evidence_words)/len(headline_words)>=.85:
                 corroborated = True
-        if same_id or item["url"] == old["url"] or same_title or corroborated:
-            if item["url"] != old["url"]:
+        # Same Business Wire release ID survives title/slug and tracking changes.
+        wire_id = url_key(item["url"]) if item["source"] == old["source"] == "Business Wire" else ""
+        same_wire = wire_id.startswith("businesswire:") and wire_id == url_key(old["url"])
+        if same_id or item["url"] == old["url"] or same_title or corroborated or same_wire:
+            if item["url"] != old["url"] or item.get("via") and item.get("via") != old.get("via"):
                 sources = old.setdefault("also_reported_by", [])
                 evidence = {"source": item["source"], "url": item["url"], "posted": item["posted"], "title":item["title"]}
+                if item.get("via"):
+                    evidence["via"] = item["via"]
                 if evidence not in sources:
                     sources.append(evidence)
             return
@@ -615,7 +621,20 @@ def collect_daily(stocks, news, day, cutoff, *, client=None, prior_state=None):
                 if isinstance(exc, TimeoutError) or isinstance(exc,HTTPError) and exc.code in {401,403,429}:
                     break
         report[provider] = {"feeds":results, "status":"sampled" if any(x["status"]=="sampled" for x in results) else "unavailable"}
-    report["ACCESS Newswire"] = {"status":"not_configured", "reason":"No verified public wire-wide RSS endpoint; access denial not bypassed"}
+    # Keep all direct feeds. Bulk supplements them; it never controls whether
+    # core output is published and never asserts zero events on partial coverage.
+    try:
+        bulk_rows, bulk_report = collect_bulk(client or WireClient(180), day, cutoff)
+        report["PressReleaseFeed"] = bulk_report
+        bulk_report["matched_tickers"] = apply_bulk_events(bulk_rows, day, cutoff, names, tickers, output)
+    except Exception as exc:
+        report["PressReleaseFeed"] = {"status":"unavailable_or_partial", "error":type(exc).__name__,
+                                      **({"http_status":exc.code} if isinstance(exc,HTTPError) else {})}
+    bulk_report = report["PressReleaseFeed"]
+    access_count = bulk_report.get("counts",{}).get("ACCESS Newswire",0)
+    report["ACCESS Newswire"] = {"status":"sampled_via_bulk" if access_count else "unavailable_or_partial",
+                                 "direct_status":"not_configured", "bulk_count":access_count,
+                                 "bulk_status":bulk_report["status"]}
     # Reuse already collected headlines without another network request or altering old counts.
     for symbol, data in news.items():
         if symbol not in stocks:
