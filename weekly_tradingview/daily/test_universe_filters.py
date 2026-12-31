@@ -87,7 +87,7 @@ class FilterTest(unittest.TestCase):
                     select_universe(State(),old)
 
     def test_schema_preserved(self):
-        self.assertEqual(len(TYPES),179)
+        self.assertEqual(len(TYPES),193)
 
 
 if __name__=="__main__":

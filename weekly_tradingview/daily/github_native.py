@@ -17,9 +17,9 @@ from pyarrow import csv as arrow_csv, parquet
 
 from archive_github import archive_bundle, check_archive, gh, read_release, verify_state
 from catalysts import archive_news, counts
-from monthly import CAP_GROUPS, file_hash, prepare_month, trading_date
+from monthly import CAP_GROUPS, file_hash, prepare_month, trading_date, schema_signature
 from publish import publish, rclone
-from run_daily import TYPES, begin, create_stock_csv, read_json, write_json, summaries, save_summary
+from run_daily import TYPES, LEGACY_TYPES, begin, create_stock_csv, read_json, write_json, summaries, save_summary
 
 
 def tag(month):
@@ -48,13 +48,21 @@ def restore(repo, month, root, supplemental_only=False):
         if manifest["month"] != prefix:
             raise RuntimeError("Monthly state belongs to the wrong month")
         if not supplemental_only:
+            # Reconstruct old archives using their original column types and
+            # validate their original checksums before any schema migration.
+            if manifest.get("schema") == schema_signature(TYPES):
+                restore_types = TYPES
+            elif manifest.get("schema") == schema_signature(LEGACY_TYPES):
+                restore_types = LEGACY_TYPES
+            else:
+                raise RuntimeError("Unknown archived stock schema")
             for group in CAP_GROUPS:
                 csv = bundle / f"{prefix}_{group}.csv"
                 gh("release", "download", tag(month), "--repo", repo, "--pattern", f"{prefix}_{group}_{revision}.csv", "--output", csv)
                 expected = manifest["files"][group]
                 if file_hash(csv) != expected["csv_sha256"]:
                     raise RuntimeError(f"Restored CSV checksum mismatch: {group}")
-                table = arrow_csv.read_csv(csv, convert_options=arrow_csv.ConvertOptions(column_types=TYPES, strings_can_be_null=False, null_values=[""]))
+                table = arrow_csv.read_csv(csv, convert_options=arrow_csv.ConvertOptions(column_types=restore_types, strings_can_be_null=False, null_values=[""]))
                 target = csv.with_suffix(".parquet")
                 parquet.write_table(table, target, compression="zstd")
                 if file_hash(target) != expected["parquet_sha256"] or table.num_rows != expected["rows"] or not parquet.read_table(target).equals(table, check_metadata=True):
@@ -151,7 +159,7 @@ def bootstrap(repo, request, root, previous, summary):
                    runtime_seconds=None, news_history_sessions={}, news_history_complete=False, field_coverage=coverage,
                    market={}, status="recovered_legacy", legacy_run_id=request["run_id"])
         bundle = path/"bundle"
-        manifest = prepare_month(daily, records, TYPES, bundle, previous)
+        manifest = prepare_month(daily, records, TYPES, bundle, previous, legacy_types=LEGACY_TYPES)
         history = read_json(previous/"run_history.json") if previous else {}
         history[snapshot] = run
         for filename,data in {"news.json":news,"news_coverage.json":{},"regular_closes.json":{},"run.json":run,"run_history.json":history}.items():
@@ -179,7 +187,7 @@ def resume_checkpoint(repo, snapshot, root):
         with file.open("wb") as output:
             subprocess.run(["gh","api",f"repos/{repo}/actions/artifacts/{artifact['id']}/zip"],stdout=output,check=True,timeout=120)
         with zipfile.ZipFile(file) as source:
-            for field in ("universe","stocks","validated_fields","news"):
+            for field in ("universe","stocks","validated_fields","news","daily_events"):
                 name = f"{snapshot}/{field}.json"
                 if name in source.namelist():
                     destination = root/"pending"/snapshot

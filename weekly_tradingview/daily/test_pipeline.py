@@ -12,6 +12,13 @@ from run_daily import begin, remote_json, saved_snapshot
 
 
 class PipelineTest(unittest.TestCase):
+    def setUp(self):
+        # Existing pipeline tests are offline. Supplemental collection has its
+        # own fixture tests.
+        mock = patch("run_daily.collect_daily", return_value=({}, {}, {}))
+        mock.start()
+        self.addCleanup(mock.stop)
+
     def test_backup_requires_both_verified_destinations(self):
         snapshot = "2026-12-18"
         self.assertFalse(saved_snapshot({"snapshot_id":snapshot, "drive_verified":True}, snapshot))

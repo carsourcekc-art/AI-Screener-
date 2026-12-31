@@ -53,24 +53,28 @@ def read_rows(path, fields):
             yield row
 
 
-def read_month(path, month, types):
+def read_month(path, month, types, legacy_types=None):
     manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("month") != month or manifest.get("files", {}).keys() != CAP_GROUPS.keys():
         raise ValueError("Previous monthly manifest does not match the requested month and file groups")
+    prior_types = types
     if manifest.get("schema") != schema_signature(types):
-        raise ValueError("Previous monthly bundle uses a different schema")
+        if (legacy_types is None or manifest.get("schema") != schema_signature(legacy_types)
+                or list(types.items())[:len(legacy_types)] != list(legacy_types.items())):
+            raise ValueError("Previous monthly bundle uses a different schema")
+        prior_types = legacy_types
     previous = {}
     for group, entry in manifest["files"].items():
         csv_path = path / f"{month}_{group}.csv"
         parquet_path = csv_path.with_suffix(".parquet")
         if file_hash(csv_path) != entry["csv_sha256"] or file_hash(parquet_path) != entry["parquet_sha256"]:
             raise ValueError(f"Previous monthly files failed checksum verification for {group}")
-        rows = read_rows(csv_path, list(types))
+        rows = read_rows(csv_path, list(prior_types))
         count = 0
         for row in rows:
             if row["market_cap_category"].strip().casefold() not in CAP_GROUPS[group]:
                 raise ValueError(f"Previous monthly CSV contains a stock in the wrong cap group: {group}")
-            add_row(previous, row, month, allow_replay=False)
+            add_row(previous, {name: row.get(name, "") for name in types}, month, allow_replay=False)
             count += 1
         if count != entry["rows"]:
             raise ValueError(f"Previous monthly row count failed verification for {group}")
@@ -122,7 +126,7 @@ def write_group(path, rows, types):
     return {"rows": table.num_rows, "csv_sha256": file_hash(path), "parquet_sha256": file_hash(parquet_path)}
 
 
-def prepare_month(snapshot, expected_ids, types, output, previous=None):
+def prepare_month(snapshot, expected_ids, types, output, previous=None, *, legacy_types=None):
     """Stage all matching files and return the manifest for the publisher."""
     output = Path(output)
     if output.exists():
@@ -144,7 +148,7 @@ def prepare_month(snapshot, expected_ids, types, output, previous=None):
         raise ValueError(f"Incomplete or invalid snapshot: {missing} missing, {extra} unexpected, "
                          f"{len(incoming) - len(received_ids)} duplicate securities")
     month = date.fromisoformat(session).strftime("%Y_%m")
-    records = read_month(Path(previous), month, types) if previous else {}
+    records = read_month(Path(previous), month, types, legacy_types) if previous else {}
     if previous and snapshot_id in {key[1] for key in records if key[0] != session}:
         raise ValueError("Snapshot ID was already used for a different trading date")
     earlier_ids = {key[2] for key in records if key[:2] == (session, snapshot_id)}

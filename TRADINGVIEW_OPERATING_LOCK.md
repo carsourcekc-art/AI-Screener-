@@ -15,15 +15,15 @@
 | Workflow | .github/workflows/tradingview_weekly.yml |
 | Regular schedule | Weekdays 8:23 PM Central, backup 9:47 PM Central; the existing pairs of UTC crons handle seasonal offsets. Preserve exactly: 23 1 * * 2-6; 23 2 * * 2-6; 47 2 * * 2-6; 47 3 * * 2-6. |
 | Date rule | Before 6 AM Central, use the prior calendar date; NYSE trading sessions only. Preserve actual timestamps. |
-| Source | TradingView existing stock and news endpoints |
+| Source | TradingView existing stock and news endpoints, plus isolated supplemental public catalyst collectors |
 | Stock universe | NASDAQ, NYSE, AMEX; price at least $0.50; average daily dollar volume at least $250,000; market cap at least $10 million. Preserve all other existing rules. |
-| Stock schema | 179 columns; [field definitions](weekly_tradingview/daily/FIELDS.md). No additions or removals unless explicitly requested. |
+| Stock schema | 193 columns (179 original plus 14 approved catalysts); [field definitions](weekly_tradingview/daily/FIELDS.md). No additions or removals unless explicitly requested. |
 | Market cap outputs | Nano_Mid, Large_Mega, existing Unresolved category retained. Do not duplicate the screener. |
 | News | New articles only from assigned trading date in America/Chicago; preserve historical baseline and prior saved archives; title, URL, publisher, published date. Preserve bounded retries, adaptive pacing, Retry-After, jitter, checkpoint recovery and daily field-count receipt. |
 | GitHub | Monthly CSV stock datasets, essential ZIP recovery state and verified release receipt. No Parquet stock datasets in GitHub. |
 | Drive | midwestarmory@gmail.com; existing [daily folder](https://drive.google.com/drive/folders/1geeFXxAnvA36ewQ82MapqWifddTmDeK0); CSV plus Parquet for market cap groups, existing JSON archive and receipts. |
 | Authorization | Existing Apps Script gateway TradingView Screener Private Drive Delivery, deployment v2, GitHub OIDC; runner id-token: write, exact repository ID/workflow/main validation, existing endpoint file. Never replace Drive OAuth/gateway, folder mapping, endpoint, or GitHub visibility/billing. |
-| Costs | No paid Actions, APIs, new services, access keys or models. |
+| Costs | No paid Actions, APIs, access keys or models. Approved public supplemental sources only. |
 
 ## Verified evidence, December 30 2026
 
@@ -47,7 +47,15 @@
 - A exact restored workflow blob: `97de5b39cfb3e71d5fe5b2d457006f3434d4a2c5`.
 - `weekly_tradingview/daily/fields.txt`: `7f1056a38e76fda80ff065f03faf39933792568e`.
 - `weekly_tradingview/daily/source.py`: `16141691c1d8338471af7bd88557152ca67dcc97`.
-- `weekly_tradingview/daily/run_daily.py`: `230432dfb3f75f8ff19de2687bb282fa9191764e`.
-- `weekly_tradingview/daily/github_native.py`: `97f31d0c4c38f3ce174574fdea0457e23ac770c2`.
+- `weekly_tradingview/daily/run_daily.py`: `12198bf2002452b05cc2ddc72f796d84943e31d8`.
+- `weekly_tradingview/daily/github_native.py`: `d474678648ad7392e8cfcf715ee252dc60fb9793`.
 - `weekly_tradingview/github/drive_oidc_endpoint.txt`: `de226841e5a4546970b2d59bb74b044fc3bac475`. Do not expose or rewrite endpoint contents.
 - If a hash differs, investigate and identify the approved change rather than blindly restoring or editing. Record new approved hash and retain rollback.
+
+## Approved clinical and corporate catalyst extension, December 31 2026
+
+Only TradingView A. The user approved six clinical fields and eight corporate fields, adding 14 to the original 179. Product Launches and Corporate Catalyst Count are excluded. The existing TradingView headline classification, historical counts, stock fields, date rule, schedules, workflow, credentials, cap groups and Drive routing are unchanged. Backup: `backup/before-14-catalysts-2026-12-31`. Current schema is append-only; the original 179-column manifest must verify before blank padding older rows in the next monthly revision. Prior months and old releases are not rewritten by this change.
+
+See [catalyst definitions and source limitations](weekly_tradingview/daily/FIELDS.md#same-session-catalyst-extension) for actual source checks and limitations. No live workflow was launched; first scheduled execution remains unverified. Do not discard the clinical comparison state or modify the original news archive.
+
+New collector blob: `2c76d857d4b8ed4b4b668ac0a2db849156370d1b`. Monthly migration blob: `437c27168331f3a6107dfa30f49ac58772ea8e74`.

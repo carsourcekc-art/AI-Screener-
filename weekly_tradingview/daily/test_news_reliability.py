@@ -139,7 +139,7 @@ class NewsReliabilityTest(unittest.TestCase):
         self.assertEqual(len(self.calls), 4903)
         self.assertEqual(len(self.results), 4903)
         self.assertAlmostEqual(self.clock.elapsed, 3676.5)
-        self.assertEqual(len(TYPES), 179)
+        self.assertEqual(len(TYPES), 193)
 
     def test_real_headline_fields_unchanged(self):
         item = {"title":"Test headline", "storyPath":"/news/test/", "published":1700000000,

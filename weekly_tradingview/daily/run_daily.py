@@ -16,6 +16,7 @@ import pyarrow as pa
 
 from archive_github import archive_bundle, check_archive
 from catalysts import archive_news, counts, event_returns
+from daily_events import NEW_FIELDS, COUNT, collect_daily
 from monthly import CENTRAL, file_hash, prepare_month, trading_date
 from publish import publish, rclone
 from source import (ADVANCED, FIELDS, capitalization, checked_scan, collect_news, collect_stocks,
@@ -46,6 +47,8 @@ TYPES.update({LITE_ALIASES.get(field, field): pa.string() if field in TEXT else 
 TYPES.update({field: pa.string() if field in {"isin", "share_class", "financial_currency"} else pa.decimal128(38, 10)
               for field in [*ADVANCED.values(), *EXTRA]})
 TYPES.update({field: pa.int32() for field in COUNT_FIELDS})
+LEGACY_TYPES = dict(TYPES)
+TYPES.update({field: pa.int32() if field == COUNT else pa.string() for field in NEW_FIELDS})
 
 
 def key(month):
@@ -90,7 +93,7 @@ def restore(remote, month, destination, supplemental_only=False):
             raise RuntimeError("Previous Drive news manifest did not match its pointer")
         supplemental = json.loads(raw_manifest)["supplemental"]
         records = {}
-        for name in ("news", "regular_closes", "news_coverage"):
+        for name in ("news", "regular_closes", "news_coverage", "run"):
             filename = f"{name}.json"
             if filename in supplemental:
                 data = rclone("cat", f"{origin}/{filename}").stdout
@@ -185,9 +188,10 @@ def metrics(row):
     }
 
 
-def create_stock_csv(path, trading_day, snapshot, timing, stocks, news, totals, market=None, returns=None):
+def create_stock_csv(path, trading_day, snapshot, timing, stocks, news, totals, market=None, returns=None, daily_events=None):
     market = market or {}
     returns = returns or {}
+    daily_events = daily_events or {}
     qqq = number(market.get("indexes", {}).get("QQQ", {}).get("change"))
     sector_changes = dict(market.get("sector_changes", {}))
     caps = Counter()
@@ -218,6 +222,7 @@ def create_stock_csv(path, trading_day, snapshot, timing, stocks, news, totals, 
             values.update(trade_date=trading_day.isoformat(), snapshot_id=snapshot, security_id=symbol,
                           collected_at=raw["observed_at"], market_cap_category=category, market_cap_quality=quality,
                           market_cap=amount, capture_timing=timing, news_status=news_status)
+            values.update({field: daily_events.get(symbol, {}).get(field) for field in NEW_FIELDS})
             prepared = {field: value_for_csv(values.get(field), kind) for field, kind in TYPES.items()}
             coverage.update(field for field, value in prepared.items() if value != "")
             writer.writerow(prepared)
@@ -307,7 +312,7 @@ def begin(args, started, trading_day, month, snapshot, done_path):
         history_path = previous / "run_history.json" if previous else None
         history = read_json(history_path) if history_path and history_path.is_file() else {}
         if old_run:
-            history.setdefault(old_run["snapshot_id"], old_run)
+            history.setdefault(old_run["snapshot_id"], {k:v for k,v in old_run.items() if k != "clinical_state"})
         if snapshot in history:
             verified = publish_receipt(args, previous, history[snapshot], done_path)
             save_summary(args, verified)
@@ -342,6 +347,7 @@ def begin(args, started, trading_day, month, snapshot, done_path):
             raise RuntimeError("TradingView returned no usable regular session prices")
         incoming = [story for value in news.values() for story in value["articles"]]
         previous_news = read_json(previous / "news.json") if previous else []
+        prior_clinical = (old_run or {}).get("clinical_state")
         previous_cover = read_json(previous / "news_coverage.json") if previous else {}
         rolling = []
         old_closes = {}
@@ -355,6 +361,8 @@ def begin(args, started, trading_day, month, snapshot, done_path):
                 rolling[:0] = earlier["news"] or []
                 old_closes.update(earlier["regular_closes"] or {})
                 archive_coverage.update(earlier["news_coverage"] or {})
+                if prior_clinical is None:
+                    prior_clinical = (earlier.get("run") or {}).get("clinical_state")
             earlier_month = earlier_month.replace(day=1) - timedelta(days=1)
         all_news = archive_news([*rolling, *previous_news], incoming)
         current = all_news[len(rolling):]
@@ -384,7 +392,25 @@ def begin(args, started, trading_day, month, snapshot, done_path):
             }
         returns = event_returns(all_news, end, old_closes | month_closes, session_closes)
         market = market_summary(stocks)
-        caps, coverage = create_stock_csv(path / "snapshot.csv", trading_day, snapshot, timing, stocks, news, totals, market, returns)
+        # Optional sources never stop collection/publication. Keep a same-session
+        # checkpoint so a delivery retry cannot recollect different events.
+        try:
+            supplemental = state.read("daily_events", None)
+            if supplemental is None:
+                events, event_report, clinical_state = collect_daily(stocks, news, trading_day, end, prior_state=prior_clinical)
+                supplemental = {"events": events, "report": event_report, "clinical_state":clinical_state, "cutoff":end.isoformat()}
+                try:
+                    state.write("daily_events", supplemental)
+                except Exception as exc:
+                    print(f"Optional catalyst checkpoint unavailable: {type(exc).__name__}", flush=True)
+            events, event_report = supplemental["events"], supplemental["report"]
+            clinical_state = supplemental.get("clinical_state", prior_clinical or {})
+            event_cutoff = supplemental.get("cutoff", end.isoformat())
+        except Exception as exc:
+            events, event_report = {}, {"status": "unavailable", "error": type(exc).__name__}
+            clinical_state, event_cutoff = prior_clinical or {}, end.isoformat()
+        print("Supplemental catalyst source status: " + json.dumps(event_report), flush=True)
+        caps, coverage = create_stock_csv(path / "snapshot.csv", trading_day, snapshot, timing, stocks, news, totals, market, returns, events)
         market["headlines"] = sorted([story for story in incoming if story["symbol"] in benchmark_symbols],
                                      key=lambda story: story["published"], reverse=True)[:3]
         verified_days = {trading_day} | {
@@ -396,8 +422,10 @@ def begin(args, started, trading_day, month, snapshot, done_path):
             str(window): sum(trading_day - timedelta(days=window) < checked <= trading_day for checked in verified_days)
             for window in (7, 30, 60, 90)
         }
+        finished = datetime.now(timezone.utc)
         receipt = dict(snapshot_id=snapshot, trading_date=trading_day.isoformat(), started_at=started.isoformat(),
-            finished_at=end.isoformat(), runtime_seconds=round((end-started).total_seconds()),
+            finished_at=finished.isoformat(), runtime_seconds=round((finished-started).total_seconds()),
+            supplemental_catalyst_sources=event_report, supplemental_catalyst_cutoff=event_cutoff,
             ticker_count=len(tickers), cap_counts=dict(caps), news_coverage=dict(stats), news_articles=len(current),
             news_publication_date=trading_day.isoformat(), daily_news_added={"records":len(added), "filled":daily_fields},
             major_articles=sum(story["significance"] == "major" for story in current),
@@ -406,11 +434,11 @@ def begin(args, started, trading_day, month, snapshot, done_path):
             unsupported_field_candidates=sorted(set(ADVANCED) - set(advanced)), discovery=universe["reviewed"],
             excluded=universe["excluded"], filter_version=FILTER_VERSION, status="complete_with_gaps" if stats["failed_request"] else "complete")
         bundle = path / "bundle"
-        manifest = prepare_month(path/"snapshot.csv", tickers, TYPES, bundle, previous)
+        manifest = prepare_month(path/"snapshot.csv", tickers, TYPES, bundle, previous, legacy_types=LEGACY_TYPES)
         previous_cover[snapshot] = {symbol: news.get(symbol, {}).get("status", "incomplete_collection") for symbol in tickers}
         history[snapshot] = receipt
         supplement = {"news.json":current, "news_coverage.json":previous_cover,
-                      "regular_closes.json":month_closes, "run.json":receipt, "run_history.json":history}
+                      "regular_closes.json":month_closes, "run.json":{**receipt, "clinical_state":clinical_state}, "run_history.json":history}
         for name, value in supplement.items():
             write_json(bundle / name, value)
         manifest["supplemental"] = {name: file_hash(bundle/name) for name in supplement}
@@ -426,7 +454,7 @@ def begin(args, started, trading_day, month, snapshot, done_path):
 
 def publish_receipt(args, bundle, receipt, remote_path):
     """Record success after both required destinations have verified."""
-    receipt = {**receipt, "drive_verified": not getattr(args, "github_native", False)}
+    receipt = {**{k:v for k,v in receipt.items() if k != "clinical_state"}, "drive_verified": not getattr(args, "github_native", False)}
     if repo := getattr(args, "archive_repo", None):
         history_file = bundle / "run_history.json"
         history = read_json(history_file) if history_file.exists() else {receipt["snapshot_id"]: receipt}
