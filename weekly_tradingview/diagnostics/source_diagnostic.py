@@ -12,7 +12,6 @@ from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 from wire_probe import Client, collect_bulk
-from ticker_news import read_ticker
 
 CT = ZoneInfo("America/Chicago")
 NY = ZoneInfo("America/New_York")
@@ -208,6 +207,7 @@ def company_tickers(text):
     return found
 
 def tv_news():
+    from ticker_news import read_ticker
     calls=0; cards=0; errors={}; outside=0
     symbols=list(TICKERS)[:6]
     for symbol in symbols:

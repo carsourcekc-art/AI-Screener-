@@ -1,5 +1,8 @@
 name: TradingView A Source Diagnostic (isolated)
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tradingview_source_diagnostic.yml']
   workflow_dispatch:
     inputs:
       date:
@@ -28,7 +31,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install pinned diagnostic dependencies
-        run: python -m pip install tradingview-scraper==0.4.21 beautifulsoup4==4.14.3
+        run: python -m pip install setuptools==80.10.2 tradingview-scraper==0.4.21 beautifulsoup4==4.14.3
       - name: Collect read-only diagnostics
         run: python weekly_tradingview/diagnostics/source_diagnostic.py --date "$PROBE_DATE" --out "$RUNNER_TEMP/source-diagnostic"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
