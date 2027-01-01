@@ -1,0 +1,44 @@
+name: TradingView A Source Diagnostic (isolated)
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: Completed Central trading date (blank = latest saved)
+        type: string
+        required: false
+        default: ''
+  # One-time initial approved diagnostic; remove after dispatch.
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tradingview_source_diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: tradingview-a-source-diagnostic
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    if: github.repository == 'carsourcekc-art/AI-Screener-'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      PROBE_DATE: ${{ inputs.date || '' }}
+      PYTHONPATH: weekly_tradingview/daily
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install pinned diagnostic dependencies
+        run: python -m pip install tradingview-scraper==0.4.21 beautifulsoup4==4.14.3
+      - name: Collect read-only diagnostics
+        run: python weekly_tradingview/diagnostics/source_diagnostic.py --date "$PROBE_DATE" --out "$RUNNER_TEMP/source-diagnostic"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: tradingview-source-diagnostic
+          path: ${{ runner.temp }}/source-diagnostic
+          retention-days: 3
+          if-no-files-found: warn
