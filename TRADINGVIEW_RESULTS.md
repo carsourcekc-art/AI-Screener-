@@ -1,29 +1,31 @@
 # TradingView A saved results
 
-[Main screener page](TRADINGVIEW_START_HERE.md) · [Run history](https://github.com/carsourcekc-art/AI-Screener-/actions/workflows/tradingview_weekly.yml)
+[Main page](TRADINGVIEW_START_HERE.md) · [Run or view progress](https://github.com/carsourcekc-art/AI-Screener-/actions/workflows/tradingview_weekly.yml) · [All monthly GitHub CSV releases](https://github.com/carsourcekc-art/AI-Screener-/releases?q=daily-csv)
 
-## [All monthly GitHub CSV results and run summaries](https://github.com/carsourcekc-art/AI-Screener-/releases?q=daily-csv)
+## Latest verified capture
 
-## [All Google Drive CSV and Parquet results](https://drive.google.com/drive/folders/1geeFXxAnvA36ewQ82MapqWifddTmDeK0)
+**Trading date:** Dec 30, 2026  
+**Run:** Dec 31, 2026 at 3:35 AM Central, completed at 3:50 AM Central  
+**Tickers:** 2,446  
+**Fields in saved receipt:** 179  
+**Drive:** CSV and Parquet publication verified
 
-Open the appropriate month's verified revision. GitHub releases are updated by the existing screener. The table below is a verified historical reference, not an automatic live counter.
+[Current monthly GitHub CSV files](https://github.com/carsourcekc-art/AI-Screener-/releases/tag/daily-csv-2026-12) · [December Drive CSV and Parquet files](https://drive.google.com/drive/folders/1VwuNsTCFNCtbnGUXKKuH2CmZip_SEL18) · [Run history](https://github.com/carsourcekc-art/AI-Screener-/actions/workflows/tradingview_weekly.yml)
 
-## December 2026
+**News:** 340 of 2,446 tickers had headlines (13.9%); 2,106 had confirmed no news. The run added 765 news records. Title, URL, publisher and publication date were filled on all 765 records. No TradingView news stop was recorded.
 
-| Results date | Actual run start (Central) | Trigger | Stocks | Stock fields | Drive saved |
-| --- | --- | --- | ---: | ---: | --- |
-| Dec 29, 2026 | Dec 30, 1:59 AM | Scheduled, late | 2,451 | 179 | Dec 30, 2:58 AM |
+<details>
+<summary>What the Drive files contain</summary>
 
-[Run details](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/52707600700) · [GitHub December CSV release](https://github.com/carsourcekc-art/AI-Screener-/releases/tag/daily-csv-2026-12) · [Verified Drive revision](https://drive.google.com/drive/folders/1GaLu7ErcNcdAELdjuz9WYhpDnRCaUz4-) · [Saved run receipt](https://drive.google.com/file/d/1um7SD0wUYUmV2jDI3TsdVAodKwBY9NRu/view)
+The monthly CSV and Parquet files combine the saved snapshots for December. Use the `trade_date` column to isolate one day. Nano, Micro, Small and Mid are in `2026_12_Nano_Mid`; Large and Mega are in `2026_12_Large_Mega`. The Unresolved group is separate. GitHub stores CSV only. Drive stores CSV and Parquet.
 
-| Market cap group | Dec 29 stocks | Drive CSV | Drive Parquet |
-| --- | ---: | --- | --- |
-| Nano, Micro, Small, Mid | 1,981 | [CSV](https://drive.google.com/file/d/1QtLnFc9db2IDTp8eFMzUC4uRHG-TecoV/view) | [Parquet](https://drive.google.com/file/d/1NPJoORrXvWUl91BdYLbr1kCuDLZGLR/view) |
-| Large, Mega | 470 | [CSV](https://drive.google.com/file/d/14VI4mClYHTSzysVZE8ArmzMYnpUkGP33/view) | [Parquet](https://drive.google.com/file/d/19BE2yUzyAQf11IT5lrWXr7rKgbrAERzp/view) |
-| Unresolved | 0 | [CSV](https://drive.google.com/file/d/1mZy6QFjYgN-k5VG4kXdLfqeIKz0o-T1z/view) | [Parquet](https://drive.google.com/file/d/1K5BNZR3pMNG5g2RDiW1JmLgvYcSVxUyR/view) |
+The latest receipt reports 179 fields. The field guide documents 14 additional clinical and corporate catalyst fields, but they are not present in this latest receipt. Treat the total of 193 as unconfirmed until a saved production file contains those fields.
 
-Files contain monthly history, not just the single listed day's rows. Historical news coverage: 2,449 of 2,451 tickers with headlines (99.92%); 2 confirmed no news. 475,679 retained archive records are not daily or unique article counts. [News archive](https://drive.google.com/file/d/16S0fzf-vTh5NLZRRuJxhJNJus8OHmoib/view) includes title, URL, publisher and publication date. New collection is restricted to its trading date, with actual daily field counts in new receipts; no post-change full production run has been verified yet.
+</details>
 
-[179 stock field definitions](weekly_tradingview/daily/FIELDS.md) · [Historical weekly workbooks](weekly_tradingview/past_runs/README.md) · [Older monthly releases](https://github.com/carsourcekc-art/AI-Screener-/releases?q=tradingview-month)
+<details>
+<summary>Older results</summary>
 
-Runs before 6 AM Central use the previous calendar date. The original regular 8:23 PM and 9:47 PM Central weekday schedule is unchanged.
+The monthly GitHub release link above keeps the current December CSV files. The December Drive folder keeps the monthly CSV and Parquet files. Earlier weekly Excel workbooks are a separate historical format: [older weekly workbook archive](weekly_tradingview/past_runs/README.md).
+
+</details>
