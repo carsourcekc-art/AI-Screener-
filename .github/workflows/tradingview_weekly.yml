@@ -1,12 +1,14 @@
 name: TradingView Screener
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('TradingView Screener ({0})', inputs.mode) || 'TradingView Screener' }}
 
 on:
-  schedule:
-    # Central weekday evenings fall on the next UTC day. The run selects the current offset.
-    - cron: '23 1 * * 2-6'
-    - cron: '23 2 * * 2-6'
-    - cron: '47 2 * * 2-6'
-    - cron: '47 3 * * 2-6'
+  # GitHub native cron on hold during Cloudflare operation. Restore by uncommenting:
+  # schedule:
+  #   # Central weekday evenings fall on the next UTC day. The run selects the current offset.
+  #   - cron: '23 1 * * 2-6'
+  #   - cron: '23 2 * * 2-6'
+  #   - cron: '47 2 * * 2-6'
+  #   - cron: '47 3 * * 2-6'
   push:
     branches: [main]
     paths:
@@ -32,9 +34,9 @@ concurrency:
 
 jobs:
   screener:
-    if: github.repository == 'carsourcekc-art/AI-Screener-'
+    if: github.repository == 'carsourcekc-art/AI-Screener-' && github.event_name != 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 95
+    timeout-minutes: 180
     env:
       GH_TOKEN: ${{ github.token }}
       PYTHONPATH: weekly_tradingview/daily:weekly_tradingview/github
