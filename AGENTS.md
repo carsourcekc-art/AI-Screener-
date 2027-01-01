@@ -28,6 +28,9 @@ Verification on 2026-12-30: AI Drive write/checksum test run 52691818189 passed 
 Any repair must be narrow, based on current failure evidence, and reversible. Avoid interrupting active runs. Keep user updates concise, distinguish tested facts from assumptions, and report exact run links and results. If a new change is requested, update these instructions only after verifying the new state.
 
 
+
+December 31 news reliability and compact receipt repair: see the latest operating lock section. A only; preserve current Cloudflare dispatch and held native cron, all 193 fields, filters, Drive and archived news. Daily news coverage is not comparable to December 29 historical coverage. Bulk query uses documented UTC seconds and isolated publisher fallback on first HTTP400. No extra TradingView requests; feed diagnostics distinguish out-of-date cards from no-result and failed requests. Compact display only, no raw JSON; no live run authorized. Rollback backup/before-news-summary-repair-2026-12-31.
+
 ## Approved compact daily results page, December 31 2026
 
 TradingView A only. Home contains exactly the run and saved results links. TRADINGVIEW_RESULTS.md shows one row per trading date, separate direct GitHub daily CSV downloads for Nano Mid and Large Mega (Unresolved when present), ticker count, news ticker fill and expandable receipt, issues and Drive links. Historical rows use the six actual verified December receipts; daily downloads are explicitly pending until the next normal collection completes the export. No screener is launched by this change.

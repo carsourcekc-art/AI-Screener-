@@ -193,15 +193,19 @@ def collect_news(symbols, results, checkpoint, *, trading_day=None):
             detail = items[0].get("detail", "") if status == "http_error" else status
             articles = []
             usable_cards = False
+            returned_cards = outside_day_cards = future_cards = 0
             for item in items:
                 if item["status"] != "ok":
                     continue
                 published = datetime.fromisoformat(item["published_at"])
+                returned_cards += 1
                 if published > seen:
+                    future_cards += 1
                     continue
                 usable_cards = True
                 local_day = published.astimezone(CENTRAL).date()
                 if trading_day is not None and local_day != trading_day:
+                    outside_day_cards += 1
                     continue
                 category, significance, direction = classify(item["title"])
                 exchange, ticker = symbol.split(":", 1)
@@ -216,6 +220,9 @@ def collect_news(symbols, results, checkpoint, *, trading_day=None):
                            status == "no_complete_cards" or (trading_day is not None and usable_cards) else "failed_request"),
                 "articles": articles,
             }
+            if result["status"] in NEWS_COMPLETE:
+                result["feed_sample"] = {"returned_cards": returned_cards,
+                    "outside_day_cards": outside_day_cards, "future_cards": future_cards}
             if result["status"] in NEWS_COMPLETE:
                 consecutive_failures = 0
                 successful += 1

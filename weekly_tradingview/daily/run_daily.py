@@ -338,6 +338,10 @@ def begin(args, started, trading_day, month, snapshot, done_path):
         # after-midnight recovery. Retain the existing archive for catalysts.
         blocked = collect_news([*tickers, *benchmark_symbols], news, state.write, trading_day=trading_day)
         stats = Counter(news.get(symbol, {}).get("status", "incomplete_collection") for symbol in tickers)
+        samples = [news[symbol]["feed_sample"] for symbol in tickers if "feed_sample" in news.get(symbol, {})]
+        feed_sample = {"measured_symbols": len(samples), "total_symbols": len(tickers)}
+        for key in ("returned_cards", "outside_day_cards", "future_cards"):
+            feed_sample[key] = sum(sample[key] for sample in samples)
         if stats["incomplete_collection"] or blocked:
             print(f"Incomplete news {dict(stats)}; provider status {blocked or 'incomplete'}. Private checkpoints saved.")
             raise RuntimeError("Broad news interruption requires recovery before publication")
@@ -427,7 +431,7 @@ def begin(args, started, trading_day, month, snapshot, done_path):
             finished_at=finished.isoformat(), runtime_seconds=round((finished-started).total_seconds()),
             supplemental_catalyst_sources=event_report, supplemental_catalyst_cutoff=event_cutoff,
             ticker_count=len(tickers), cap_counts=dict(caps), news_coverage=dict(stats), news_articles=len(current),
-            news_publication_date=trading_day.isoformat(), daily_news_added={"records":len(added), "filled":daily_fields},
+            news_publication_date=trading_day.isoformat(), news_feed_sample=feed_sample, daily_news_added={"records":len(added), "filled":daily_fields},
             major_articles=sum(story["significance"] == "major" for story in current),
             news_history_earliest=min((story["published"] for story in [*rolling, *current]), default=None),
             news_history_complete=False, news_history_sessions=history_sessions, news_http_stop=blocked, field_coverage=coverage, market=market,

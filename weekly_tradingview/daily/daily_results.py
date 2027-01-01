@@ -30,50 +30,88 @@ def digest(path):
         return sha256(src.read()).hexdigest()
 
 
+def source_lines(sources):
+    """Human-readable source status; full structured diagnostics stay in the receipt."""
+    issues, samples = [], []
+    for name, report in sources.items():
+        status = report.get("status", "unknown")
+        feeds = report.get("feeds", [])
+        subreports = list((report.get("publisher_results") or {}).values())
+        codes = sorted({str(f["http_status"]) for f in [report, *feeds, *subreports] if f.get("http_status")})
+        if codes:
+            issues.append(f"{name}: HTTP {', '.join(codes)}")
+        elif name == "ClinicalTrials.gov" and status == "stale_or_unverified_refresh":
+            issues.append(f"{name}: refresh {str(report.get('refresh') or 'unverified')[:10]}, not current")
+        elif status in {"unavailable_or_partial", "unavailable", "partial", "unknown"}:
+            issues.append(f"{name}: incomplete")
+        if feeds and any("same_day" in f for f in feeds):
+            samples.append(f"{name}: {sum(f.get('same_day', 0) for f in feeds)} feed records (sample)")
+        if name == "PressReleaseFeed" and report.get("pages"):
+            samples.append(f"{name}: {sum(report.get('counts', {}).values())} records; {report.get('matched_tickers', 'unknown')} matched tickers")
+    return issues, samples
+
+
 def receipt_row(run, links, drive, attempts=()):
     day = run["trading_date"]
     n = run.get("ticker_count")
     counts = run.get("news_coverage", {})
     headlines = counts.get("headlines")
-    pct = f"{100*headlines/n:.1f}%" if n and headlines is not None else "—"
+    daily = run.get("news_publication_date") == day
+    pct = f"{100*headlines/n:.1f}%" if daily and n and headlines is not None else "—"
     started = datetime.fromisoformat(run["started_at"]).astimezone(CENTRAL)
     timing = started.strftime("%b %d, %I:%M %p CT")
     fields = run.get("field_coverage", {})
     empty = [key for key, value in fields.items() if value == 0]
     news = run.get("daily_news_added", {})
     articles = news.get("records")
-    status = "🟡" if (run.get("status") != "complete" or empty or not drive) else "🟢"
+    issues, samples = source_lines(run.get("supplemental_catalyst_sources") or {})
+    status = "🟡" if (run.get("status") != "complete" or empty or issues or not drive) else "🟢"
     if n is None:
         status = "🔴"
     downloads = "<br>".join(f'<a href="{escape(url, quote=True)}">{label}</a>' for label,url in links.items()) or "Pending"
-    lines = [f"Started: {timing}."]
+    timing_line = f"Started: {timing}"
     if run.get("runtime_seconds") is not None:
         seconds = run["runtime_seconds"]
-        lines.append(f"Runtime: {seconds//60}m {seconds%60}s.")
+        timing_line += f" · {seconds//60}m {seconds%60}s"
+    lines = [timing_line]
     if n is not None:
-        lines.append(f"Stock fields: {len(fields)}; completely empty: {len(empty)}.")
-    if headlines is not None:
-        lines.append(f"News tickers: {headlines:,}/{n:,}; confirmed no news: {counts.get('confirmed_no_news', 'unknown')}; failed requests: {counts.get('failed_request', 'not recorded')}.")
+        lines.append(f"Fields: {len(fields)} · {len(empty)} empty columns")
+    if headlines is not None and n:
+        if daily:
+            absent = counts.get("confirmed_no_news")
+            failed = counts.get("failed_request")
+            if failed is None and absent is not None and headlines + absent == n:
+                failed = 0
+            lines.append(f"Daily news: {headlines:,}/{n:,} tickers ({pct}); no same-day result returned: {absent if absent is not None else 'unknown'}; failed: {failed if failed is not None else 'not recorded'}.")
+        else:
+            lines.append(f"Historical news coverage: {headlines:,}/{n:,} ({100*headlines/n:.1f}%); not comparable to daily coverage.")
     if articles is not None:
         fills = news.get("filled", {})
-        lines.append(f"New news records: {articles:,}. " + "; ".join(
-            f"{label}: {fills[key]}/{articles} ({100*fills[key]/articles:.1f}%)" if articles else f"{label}: 0 records"
-            for key,label in (("title","Title"),("url","URL"),("publisher","Publisher"),("published","Date")) if key in fills))
+        keys = ("title", "url", "publisher", "published")
+        if articles and all(fills.get(key) == articles for key in keys):
+            lines.append(f"New records: {articles:,} (includes benchmarks); title, URL, publisher, date all 100%.")
+        else:
+            lines.append(f"New records: {articles:,}; " + "; ".join(
+                f"{label}: {fills.get(key, 'unknown')}/{articles}"
+                for key,label in zip(keys, ("Title","URL","Publisher","Date"))))
+    sample = run.get("news_feed_sample") or {}
+    if sample.get("measured_symbols"):
+        lines.append(f"Feed sample: {sample['returned_cards']:,} usable cards from {sample['measured_symbols']:,}/{sample['total_symbols']:,} tickers; {sample['outside_day_cards']:,} outside date; {sample['future_cards']:,} future. Not a market-wide census.")
     if run.get("news_http_stop"):
-        lines.append(f"News stopped with HTTP {run['news_http_stop']}.")
-    sources = run.get("supplemental_catalyst_sources")
-    if sources:
-        lines.append("Catalyst source report: " + json.dumps(sources, ensure_ascii=False, sort_keys=True))
-    if empty:
-        lines.append("Empty fields: " + ", ".join(empty) + ".")
+        issues.append(f"TradingView news stopped with HTTP {run['news_http_stop']}")
+    if issues:
+        lines.append("Source issues: " + "; ".join(issues) + ".")
+    if samples:
+        lines.append("Wire coverage: " + "; ".join(samples) + ".")
     if run.get("status") == "recovered_legacy":
         lines.append("Recovered legacy archive; same-day news fill not recorded.")
     if run.get("status") == "failed":
         lines.append("Collection did not complete; no verified daily download.")
     lines.append("Drive: " + ("Verified monthly publication." if drive else "Not verified for this revision."))
-    month = day[:7]
     details = "".join(f"<p>{escape(line)}</p>" for line in lines)
-    details += f'<p><a href="{DRIVE}">Drive files</a> · <a href="{BASE}/releases/tag/daily-csv-{month}">Monthly CSV</a></p>'
+    if empty:
+        details += f"<details><summary>Empty columns ({len(empty)})</summary><p>{escape(', '.join(empty))}</p></details>"
+    details += f'<p><a href="{DRIVE}">Drive files</a></p>'
     details += "".join(attempts)
     label = date.fromisoformat(day).strftime("%m/%d/%y")
     total = f"{n:,}" if n is not None else "—"
@@ -209,7 +247,7 @@ def update_page(root, day, outcome):
         run_id, attempt = os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"]
         note = attempt_note(run_id, attempt, outcome)
         if f"<!-- attempt:{run_id}.{attempt} -->" not in rows[day]:
-            rows[day] = rows[day].replace("</details>", note+"</details>", 1)
+            rows[day] = rows[day].replace("</details></td></tr>", note+"</details></td></tr>", 1)
     output = page.split("<!-- daily rows -->")[0] + "<!-- daily rows -->\n" + "\n".join(
         f"<!-- day:{d} -->\n{rows[d]}\n<!-- /day -->" for d in sorted(rows, reverse=True)) + "\n</table>\n"
     if output == page:

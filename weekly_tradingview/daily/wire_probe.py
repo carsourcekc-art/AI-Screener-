@@ -140,23 +140,33 @@ def error(exc):
     return {"error":type(exc).__name__, "http_status":getattr(exc,"code",None)}
 
 
-def collect_bulk(client, day, cutoff):
+def collect_bulk(client, day, cutoff, *, selected=None):
     rows, report = [], {"status":"partial","pages":0,"reported_total":None,"invalid":0}
     seen = set()
     try:
-        publishers = client.json(BASE + "/publishers")["data"]
-        slugs = {}
-        for x in publishers:
-            source = provider(x.get("name")) or provider(x.get("slug"))
-            if source and x.get("slug"):
-                slugs[x["slug"]] = source
+        if selected is None:
+            publishers = client.json(BASE + "/publishers")["data"]
+            slugs = {}
+            for x in publishers:
+                source = provider(x.get("name")) or provider(x.get("slug"))
+                if source and x.get("slug"):
+                    slugs[x["slug"]] = source
+        else:
+            slugs = selected
         report["publishers"] = slugs
-        report["missing_publishers"] = sorted(set(PROVIDERS.values()) - set(slugs.values()))
+        report["missing_publishers"] = sorted(set(PROVIDERS.values()) - set(slugs.values())) if selected is None else []
         if not slugs:
             raise ValueError("no target publishers found")
         start, end = day_window(day)
-        params = {"publisher":",".join(sorted(slugs)), "since":start.isoformat(),
-                  "until":min(end,cutoff).isoformat(), "per_page":100}
+        # Use the API's documented UTC whole-second timestamps. Round the upper
+        # bound up so subsecond releases are never lost; inside() enforces the
+        # actual cutoff and excludes the next Central day.
+        upper = min(end, cutoff).astimezone(timezone.utc)
+        if upper.microsecond:
+            upper = upper.replace(microsecond=0) + timedelta(seconds=1)
+        utc = lambda dt: dt.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+        params = {"publisher":",".join(sorted(slugs)), "since":utc(start),
+                  "until":utc(upper), "per_page":100}
         for page in range(1,501):
             result = client.json(BASE+"/releases?"+urlencode(dict(params,page=page)))
             entries, meta = result["data"], result["meta"]
@@ -193,6 +203,32 @@ def collect_bulk(client, day, cutoff):
         report["retrieved_ids"] = len(seen)
     except Exception as exc:
         report.update(error(exc))
+        # A rejected combined filter must not lose all four publishers. Try
+        # each known slug once using the same client and existing time budget.
+        if (selected is None and getattr(exc, "code", None) == 400
+                and report.get("pages") == 0 and len(report.get("publishers", {})) > 1):
+            report["combined_http_status"] = 400
+            report["publisher_results"] = {}
+            report["reported_total"] = 0
+            for slug, source in sorted(report["publishers"].items()):
+                batch, sub = collect_bulk(client, day, cutoff, selected={slug:source})
+                report["publisher_results"][slug] = {k:sub.get(k) for k in
+                    ("status", "http_status", "pages", "reported_total")}
+                rows.extend(batch)
+                report["pages"] += sub["pages"]
+                report["invalid"] += sub["invalid"]
+                if isinstance(sub["reported_total"], int) and report["reported_total"] is not None:
+                    report["reported_total"] += sub["reported_total"]
+                else:
+                    report["reported_total"] = None
+                if sub.get("http_status") in {401,403,429} or sub.get("error") == "TimeoutError":
+                    break
+            if (len(report["publisher_results"]) == len(report["publishers"])
+                    and not report["missing_publishers"]
+                    and all(sub["status"] == "complete_query" for sub in report["publisher_results"].values())):
+                report["status"] = "complete_query"
+                report.pop("http_status", None)
+                report.pop("error", None)
     report["requests"] = getattr(client, "requests", None)
     report["retries"] = getattr(client, "retries", None)
     report["counts"] = {p:sum(x["source"]==p for x in rows) for p in sorted(set(PROVIDERS.values()))}
