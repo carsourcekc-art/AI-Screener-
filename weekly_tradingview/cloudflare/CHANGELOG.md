@@ -32,3 +32,9 @@ Disable new Worker by setting ENABLED=false first; set its cron list to empty if
 
 ## Verification so far
 Worker uploaded with no schedules and ENABLED=false; 15 offline assertions passed (DST, weekday boundaries, receipt match, primary/backup deduplication, active protection and disabled behavior), no production runs triggered. Actual GitHub credential and automatic dispatch/Drive upload are not yet verified. Next tasks (GitHub results layout and Drive organization) deliberately not started.
+
+## Pages and Drive cleanup (December 31, 2026)
+
+Updated `TRADINGVIEW_START_HERE.md` with the manual mode meanings and a direct link to the active December folder. Updated `TRADINGVIEW_RESULTS.md` to show the latest verified capture in a compact, phone friendly layout, with current GitHub and Drive links. The latest receipt was read from Drive before writing: trading date 2026-12-30, 2,446 tickers, 179 field entries, 765 new news records with title, URL, publisher and publication date filled for all 765, and Drive CSV and Parquet verified. The field guide documents 14 additional catalyst fields; this receipt does not contain them, so the page marks 193 as unconfirmed for this saved run.
+
+Drive path is unchanged: the workflow's configured root contains the `daily` folder, then a month folder such as `2026-12`; each monthly dataset is cumulative. No production files were moved or renamed. The single `probe-52691818189.json` connection test was moved to Drive Trash (recoverable), and its now empty folder was renamed `Old connection test (empty)`. To reverse that cleanup, restore the JSON file from Drive Trash and rename the folder back to `connection-test`. No workflow, schedule, collection logic, schema, filters, CSV or Parquet files were changed.
