@@ -1,8 +1,5 @@
 name: TradingView A Source Diagnostic (isolated)
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/tradingview_source_diagnostic.yml']
   workflow_dispatch:
     inputs:
       date:
