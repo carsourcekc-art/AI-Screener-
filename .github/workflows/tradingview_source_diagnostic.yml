@@ -7,10 +7,6 @@ on:
         type: string
         required: false
         default: ''
-  # One-time initial approved diagnostic; remove after dispatch.
-  push:
-    branches: [main]
-    paths: ['.github/workflows/tradingview_source_diagnostic.yml']
 permissions:
   contents: read
 concurrency:
