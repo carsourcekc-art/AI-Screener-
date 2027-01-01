@@ -27,6 +27,15 @@ Verification on 2026-12-30: AI Drive write/checksum test run 52691818189 passed 
 
 Any repair must be narrow, based on current failure evidence, and reversible. Avoid interrupting active runs. Keep user updates concise, distinguish tested facts from assumptions, and report exact run links and results. If a new change is requested, update these instructions only after verifying the new state.
 
+
+## Approved compact daily results page, December 31 2026
+
+TradingView A only. Home contains exactly the run and saved results links. TRADINGVIEW_RESULTS.md shows one row per trading date, separate direct GitHub daily CSV downloads for Nano Mid and Large Mega (Unresolved when present), ticker count, news ticker fill and expandable receipt, issues and Drive links. Historical rows use the six actual verified December receipts; daily downloads are explicitly pending until the next normal collection completes the export. No screener is launched by this change.
+
+The optional post-collection step `daily_results.py` uses already saved, checksum-verified monthly CSVs and run history; validates the trading date, snapshot ID, receipt column order, row totals and downloaded file checksum. Daily filenames are stable and kept alongside monthly release assets; existing monthly recovery, release markers, Drive authentication and paths remain intact. Prior month backfill is attempted from the existing verified state on the next normal run, without recollection. The step has a 12-minute limit and continue-on-error so a display problem cannot change the collection result. Failed collection attempts are shown in the date details without replacing an existing saved row. No new scheduled trigger or paid service. No other repository or workflow is changed.
+
+Rollback: backup/before-compact-daily-results-2026-12-31 at 7398360d80d208c957f17b35d5afb7ab1dad8cbd. Restore only the two pages, remove the optional post-collection step and its collect ID, and remove the new display script if desired. Preserve all newer collection code and saved assets. Do not restore old data or schedules. Offline Python compilation and a simulated two-group export passed, including historical header preservation, counts, download checksum and generated links. Direct daily exports and automatic refresh have not been exercised by a new live run.
+
 ---
 
 # Historical legacy and research workflow instructions

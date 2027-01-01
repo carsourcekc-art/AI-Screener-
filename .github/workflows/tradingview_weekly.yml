@@ -214,6 +214,7 @@ jobs:
           echo "Private Google Drive write/readback verified. No screener collection ran."
           echo "Private Google Drive write/readback verified. No screener collection ran." >> "$GITHUB_STEP_SUMMARY"
       - name: Run and validate private monthly CSV and Drive files
+        id: collect
         if: steps.action.outputs.mode != 'smoke' && steps.action.outputs.mode != 'drive_probe' && steps.action.outputs.mode != 'skip'
         env:
           MODE: ${{ steps.action.outputs.mode }}
@@ -250,3 +251,11 @@ jobs:
           path: ${{ runner.temp }}/daily/pending/
           retention-days: 1
           if-no-files-found: ignore
+      - name: Update daily CSV downloads and saved results
+        if: ${{ always() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure') }}
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          COLLECTION_DATE: ${{ steps.action.outputs.date }}
+          COLLECTION_OUTCOME: ${{ steps.collect.outcome }}
+        run: python weekly_tradingview/daily/daily_results.py --root "$RUNNER_TEMP/daily" --day "$COLLECTION_DATE" --outcome "$COLLECTION_OUTCOME"

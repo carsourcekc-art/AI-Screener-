@@ -1,31 +1,26 @@
-# TradingView A saved results
+# Past Screener Results
 
-[Main page](TRADINGVIEW_START_HERE.md) · [Run or view progress](https://github.com/carsourcekc-art/AI-Screener-/actions/workflows/tradingview_weekly.yml) · [All monthly GitHub CSV releases](https://github.com/carsourcekc-art/AI-Screener-/releases?q=daily-csv)
+[Home](TRADINGVIEW_START_HERE.md)
 
-## Latest verified capture
-
-**Trading date:** Dec 30, 2026  
-**Run:** Dec 31, 2026 at 3:35 AM Central, completed at 3:50 AM Central  
-**Tickers:** 2,446  
-**Fields in saved receipt:** 179  
-**Drive:** CSV and Parquet publication verified
-
-[Current monthly GitHub CSV files](https://github.com/carsourcekc-art/AI-Screener-/releases/tag/daily-csv-2026-12) · [December Drive CSV and Parquet files](https://drive.google.com/drive/folders/1VwuNsTCFNCtbnGUXKKuH2CmZip_SEL18) · [Run history](https://github.com/carsourcekc-art/AI-Screener-/actions/workflows/tradingview_weekly.yml)
-
-**News:** 340 of 2,446 tickers had headlines (13.9%); 2,106 had confirmed no news. The run added 765 news records. Title, URL, publisher and publication date were filled on all 765 records. No TradingView news stop was recorded.
-
-<details>
-<summary>What the Drive files contain</summary>
-
-The monthly CSV and Parquet files combine the saved snapshots for December. Use the `trade_date` column to isolate one day. Nano, Micro, Small and Mid are in `2026_12_Nano_Mid`; Large and Mega are in `2026_12_Large_Mega`. The Unresolved group is separate. GitHub stores CSV only. Drive stores CSV and Parquet.
-
-The latest receipt reports 179 fields. The field guide documents 14 additional clinical and corporate catalyst fields, but they are not present in this latest receipt. Treat the total of 193 as unconfirmed until a saved production file contains those fields.
-
-</details>
-
-<details>
-<summary>Older results</summary>
-
-The monthly GitHub release link above keeps the current December CSV files. The December Drive folder keeps the monthly CSV and Parquet files. Earlier weekly Excel workbooks are a separate historical format: [older weekly workbook archive](weekly_tradingview/past_runs/README.md).
-
-</details>
+<table>
+<tr><th>Date</th><th>CSV</th><th>Tickers</th><th>News %</th><th>Status</th></tr>
+<!-- daily rows -->
+<!-- day:2026-12-30 -->
+<tr><td>12/30/26</td><td>Pending</td><td>2,446</td><td>13.9%</td><td><details><summary>🟡 Details</summary><p>Started: Dec 31, 3:35 AM CT.</p><p>Runtime: 14m 51s.</p><p>Stock fields: 179; completely empty: 20.</p><p>News tickers: 340/2,446; confirmed no news: 2106; failed requests: not recorded.</p><p>New news records: 765. title: 765/765 (100.0%); url: 765/765 (100.0%); publisher: 765/765 (100.0%); published: 765/765 (100.0%)</p><p>Empty fields: AnalystRating, short_interest_shares, short_interest_percent_float, days_to_cover, institutional_ownership, insider_ownership, share_class, financial_currency, short_interest_change, short_interest_report_date, short_volume_ratio, insider_purchase_value, insider_sale_value, insider_net_buying_value, institutional_ownership_change, shares_change_30d, shares_change_90d, shares_change_365d, estimate_revision, price_performance_since_catalyst.</p><p>Drive: Verified monthly publication. Daily CSV downloads pending export from the existing verified monthly archive.</p><p><a href="https://drive.google.com/drive/folders/1geeFXxAnvA36ewQ82MapqWifddTmDeK0">Drive files</a> · <a href="https://github.com/carsourcekc-art/AI-Screener-/releases/tag/daily-csv-2026-12">Monthly CSV</a></p></details></td></tr>
+<!-- /day -->
+<!-- day:2026-12-29 -->
+<tr><td>12/29/26</td><td>Pending</td><td>2,451</td><td>99.9%</td><td><details><summary>🟡 Details</summary><p>Started: Dec 30, 2:00 AM CT.</p><p>Runtime: 54m 49s.</p><p>Stock fields: 179; completely empty: 20.</p><p>News tickers: 2,449/2,451; confirmed no news: 2; failed requests: not recorded.</p><p>Empty fields: AnalystRating, short_interest_shares, short_interest_percent_float, days_to_cover, institutional_ownership, insider_ownership, share_class, financial_currency, short_interest_change, short_interest_report_date, short_volume_ratio, insider_purchase_value, insider_sale_value, insider_net_buying_value, institutional_ownership_change, shares_change_30d, shares_change_90d, shares_change_365d, estimate_revision, price_performance_since_catalyst.</p><p>Drive: Verified monthly publication. Daily CSV downloads pending export from the existing verified monthly archive.</p><p><a href="https://drive.google.com/drive/folders/1geeFXxAnvA36ewQ82MapqWifddTmDeK0">Drive files</a> · <a href="https://github.com/carsourcekc-art/AI-Screener-/releases/tag/daily-csv-2026-12">Monthly CSV</a></p></details></td></tr>
+<!-- /day -->
+<!-- day:2026-12-24 -->
+<tr><td>12/24/26</td><td>Pending</td><td>4,848</td><td>80.5%</td><td><details><summary>🟡 Details</summary><p>Started: Dec 25, 3:11 AM CT.</p><p>Runtime: 1m 30s.</p><p>Stock fields: 179; completely empty: 20.</p><p>News tickers: 3,902/4,848; confirmed no news: 946; failed requests: not recorded.</p><p>Empty fields: AnalystRating, short_interest_shares, short_interest_percent_float, days_to_cover, institutional_ownership, insider_ownership, share_class, financial_currency, short_interest_change, short_interest_report_date, short_volume_ratio, insider_purchase_value, insider_sale_value, insider_net_buying_value, institutional_ownership_change, shares_change_30d, shares_change_90d, shares_change_365d, estimate_revision, price_performance_since_catalyst.</p><p>Drive: Verified monthly publication. Daily CSV downloads pending export from the existing verified monthly archive.</p><p><a href="https://drive.google.com/drive/folders/1geeFXxAnvA36ewQ82MapqWifddTmDeK0">Drive files</a> · <a href="https://github.com/carsourcekc-art/AI-Screener-/releases/tag/daily-csv-2026-12">Monthly CSV</a></p></details></td></tr>
+<!-- /day -->
+<!-- day:2026-12-23 -->
+<tr><td>12/23/26</td><td>Pending</td><td>4,842</td><td>80.5%</td><td><details><summary>🟡 Details</summary><p>Started: Dec 23, 10:26 PM CT.</p><p>Runtime: 4m 48s.</p><p>Stock fields: 179; completely empty: 20.</p><p>News tickers: 3,900/4,842; confirmed no news: 942; failed requests: not recorded.</p><p>Empty fields: AnalystRating, short_interest_shares, short_interest_percent_float, days_to_cover, institutional_ownership, insider_ownership, share_class, financial_currency, short_interest_change, short_interest_report_date, short_volume_ratio, insider_purchase_value, insider_sale_value, insider_net_buying_value, institutional_ownership_change, shares_change_30d, shares_change_90d, shares_change_365d, estimate_revision, price_performance_since_catalyst.</p><p>Drive: Verified monthly publication. Daily CSV downloads pending export from the existing verified monthly archive.</p><p><a href="https://drive.google.com/drive/folders/1geeFXxAnvA36ewQ82MapqWifddTmDeK0">Drive files</a> · <a href="https://github.com/carsourcekc-art/AI-Screener-/releases/tag/daily-csv-2026-12">Monthly CSV</a></p></details></td></tr>
+<!-- /day -->
+<!-- day:2026-12-22 -->
+<tr><td>12/22/26</td><td>Pending</td><td>4,834</td><td>80.6%</td><td><details><summary>🟡 Details</summary><p>Started: Dec 22, 9:54 PM CT.</p><p>Runtime: 4m 38s.</p><p>Stock fields: 179; completely empty: 20.</p><p>News tickers: 3,898/4,834; confirmed no news: 936; failed requests: not recorded.</p><p>Empty fields: AnalystRating, short_interest_shares, short_interest_percent_float, days_to_cover, institutional_ownership, insider_ownership, share_class, financial_currency, short_interest_change, short_interest_report_date, short_volume_ratio, insider_purchase_value, insider_sale_value, insider_net_buying_value, institutional_ownership_change, shares_change_30d, shares_change_90d, shares_change_365d, estimate_revision, price_performance_since_catalyst.</p><p>Drive: Verified monthly publication. Daily CSV downloads pending export from the existing verified monthly archive.</p><p><a href="https://drive.google.com/drive/folders/1geeFXxAnvA36ewQ82MapqWifddTmDeK0">Drive files</a> · <a href="https://github.com/carsourcekc-art/AI-Screener-/releases/tag/daily-csv-2026-12">Monthly CSV</a></p></details></td></tr>
+<!-- /day -->
+<!-- day:2026-12-21 -->
+<tr><td>12/21/26</td><td>Pending</td><td>4,824</td><td>—</td><td><details><summary>🟡 Details</summary><p>Started: Dec 21, 8:56 PM CT.</p><p>Stock fields: 179; completely empty: 48.</p><p>Empty fields: type, typespecs, country, is_primary, earnings_release_date, earnings_release_next_date, AnalystRating, quarter_operating_cash_flow, quarter_free_cash_flow, quarter_capex, short_interest_shares, short_interest_percent_float, days_to_cover, institutional_ownership, insider_ownership, quarter_assets, quarter_liabilities, quarter_equity, quarter_current_assets, quarter_current_liabilities, quarter_operating_income, quarter_net_income, quarter_eps_diluted, quarter_eps_basic, quarter_investing_cash_flow, quarter_financing_cash_flow, annual_revenue, annual_operating_cash_flow, annual_net_income, isin, share_class, financial_currency, cash_runway_months, relative_strength_qqq, relative_strength_sector, short_interest_change, short_interest_report_date, short_volume_ratio, insider_purchase_value, insider_sale_value, insider_net_buying_value, institutional_ownership_change, shares_change_30d, shares_change_90d, shares_change_365d, estimate_revision, free_cash_flow_margin_quarterly, price_performance_since_catalyst.</p><p>Recovered legacy archive; same-day news fill not recorded.</p><p>Drive: Verified monthly publication. Daily CSV downloads pending export from the existing verified monthly archive.</p><p><a href="https://drive.google.com/drive/folders/1geeFXxAnvA36ewQ82MapqWifddTmDeK0">Drive files</a> · <a href="https://github.com/carsourcekc-art/AI-Screener-/releases/tag/daily-csv-2026-12">Monthly CSV</a></p></details></td></tr>
+<!-- /day -->
+</table>
