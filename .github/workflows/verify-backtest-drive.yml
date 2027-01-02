@@ -80,7 +80,11 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="artifact_transfer" else 1)'; then
+          if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="rolling" else 1)'; then
+            echo 'reconcile=false' >> "$GITHUB_OUTPUT"
+            echo 'diagnose=false' >> "$GITHUB_OUTPUT"
+            python backtest_intake/rolling_queue.py plan
+          elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="artifact_transfer" else 1)'; then
             echo 'reconcile=false' >> "$GITHUB_OUTPUT"
             echo 'diagnose=false' >> "$GITHUB_OUTPUT"
             python backtest_intake/transfer_artifacts.py plan
@@ -125,6 +129,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      max-parallel: 20
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     name: ${{ matrix.source }} group ${{ matrix.index }} part ${{ matrix.part }}
     steps:
@@ -150,7 +155,9 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="artifact_transfer" else 1)'; then
+          if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="rolling" else 1)'; then
+            python backtest_intake/rolling_queue.py worker --source "${{ matrix.source }}"
+          elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="artifact_transfer" else 1)'; then
             python backtest_intake/transfer_artifacts.py worker --task "$INTAKE_TASK"
           elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="bulk_manifest" else 1)'; then
             python backtest_intake/bulk_manifest.py worker --task "$INTAKE_TASK"
@@ -263,7 +270,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="artifact_transfer" else 1)'; then
+          if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="rolling" else 1)'; then
+            python backtest_intake/rolling_queue.py finish
+          elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="artifact_transfer" else 1)'; then
             python backtest_intake/transfer_artifacts.py finish
           elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="bulk_manifest" else 1)'; then
             python backtest_intake/bulk_manifest.py finish
