@@ -426,7 +426,7 @@ def worker(source,phase=1):
             files,issues=discover(task); result["issues"]=issues
             result["planned_files"]=len(files)
             if not files:
-                result["status"]="BLOCKED_OR_NO_ELIGIBLE_DATA"
+                result["status"]="FAILED" if any(i.get("error",{}).get("type")!="Blocked" for i in issues) else "BLOCKED_OR_NO_ELIGIBLE_DATA"
             else:
                 prior=previous_receipts(d,source,root)
                 processed=set()
