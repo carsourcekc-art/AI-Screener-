@@ -55,7 +55,7 @@ class SecBudget:
             raise TimeoutError("SEC collection stopped after access failure")
         # Preserve the existing public repository identity. A designated SEC
         # contact can be supplied without embedding an email address in code.
-        agent = os.environ.get("SEC_USER_AGENT") or "Daily Screener research (https://github.com/carsourcekc-art/AI-Screener-)"
+        agent = os.environ.get("SEC_USER_AGENT") or "TradingView A screener carsourcekc@gmail.com"
         for attempt in range(3):
             pause = 2 if self.requests and self.requests % 25 == 0 else 0
             self._wait(max(pause, self.next_request - time.monotonic()))
@@ -108,3 +108,4 @@ class SecBudget:
         return {"requests": self.requests, "retries": self.retries,
                 "batch_pauses": self.pauses, "last_http_status": self.last_http_status,
                 "final_requests_per_second": 1 / self.interval, "stopped": self.stopped}
+

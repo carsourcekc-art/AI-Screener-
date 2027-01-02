@@ -1,0 +1,44 @@
+name: TradingView A candidate enrichment trial
+on:
+  push:
+    branches: ['test/tradingview-enrichment-2027-01-01']
+    paths: ['.github/workflows/tradingview_enrichment_trial.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: isolated-tradingview-enrichment-trial
+  cancel-in-progress: false
+jobs:
+  sources:
+    if: github.repository == 'carsourcekc-art/AI-Screener-' && github.ref == 'refs/heads/test/tradingview-enrichment-2027-01-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        mode: [shard0, shard1, supplemental]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'TradingView A screener carsourcekc@gmail.com' }}
+      PYTHONPATH: weekly_tradingview/daily:weekly_tradingview/github
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install existing dependencies
+        run: python -m pip install -r weekly_tradingview/daily/requirements.txt beautifulsoup4==4.14.3
+      - name: Run focused candidate tests
+        if: matrix.mode == 'supplemental'
+        run: python -m unittest discover -s weekly_tradingview/daily -p 'test_enrichment.py' -q
+      - name: Evaluate candidate sources (no production write)
+        run: python weekly_tradingview/diagnostics/enrichment_trial.py --mode "${{ matrix.mode }}" --out "$RUNNER_TEMP/enrichment"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: enrichment-${{ matrix.mode }}
+          path: ${{ runner.temp }}/enrichment
+          retention-days: 3
+          if-no-files-found: warn

@@ -17,6 +17,7 @@ import pyarrow as pa
 from archive_github import archive_bundle, check_archive
 from catalysts import archive_news, counts, event_returns
 from daily_events import NEW_FIELDS, COUNT, collect_daily
+from enrichment import enabled, VERIFIED_FIELDS, run_isolated, merge_fundamentals
 from monthly import CENTRAL, file_hash, prepare_month, trading_date
 from publish import publish, rclone
 from source import (ADVANCED, FIELDS, capitalization, checked_scan, collect_news, collect_stocks,
@@ -206,6 +207,8 @@ def create_stock_csv(path, trading_day, snapshot, timing, stocks, news, totals, 
             values.update({key: raw.get(key) for key in ("type", "typespecs", "country", "is_primary")})
             values.update({output: raw.get(field) for field, output in ADVANCED.items()})
             values.update(metrics(raw))
+            # FINRA extras retain existing decimal schema; settlement is YYYYMMDD.
+            values.update({f: raw.get(f) for f in ("short_interest_change", "short_interest_report_date", "short_volume_ratio")})
             values["price_performance_since_catalyst"] = returns.get(symbol)
             change = number(raw.get("change"))
             for field, reference in (
@@ -330,6 +333,29 @@ def begin(args, started, trading_day, month, snapshot, done_path):
             if "Universe changed" in str(exc):
                 state.cleanup()
             raise
+        # Independently switchable supplements; no changes to discovery or publication.
+        enrichment_report = {}
+        cutoff = datetime.now(timezone.utc)
+        if enabled("TV_RECOVERY"):
+            try:
+                # Only request after-hours prices while the intended session is
+                # still the latest available: never populate a historical replay.
+                local = cutoff.astimezone(CENTRAL)
+                same_session = (local.date() == trading_day and local.hour >= 19 or
+                                local.date() == trading_day + timedelta(days=1) and local.hour < 6)
+                values, info = run_isolated("tv_recovery", stocks, trading_day, cutoff, 150, afterhours=same_session)
+                for symbol, patch in values.items():
+                    for field, value in patch.items():
+                        if field in VERIFIED_FIELDS and symbol in stocks and stocks[symbol].get(field) in (None,""):
+                            stocks[symbol][field] = value
+                enrichment_report["TradingView field recovery"] = info
+            except Exception as exc:
+                enrichment_report["TradingView field recovery"] = {"status":"failed","error":type(exc).__name__}
+        for source, limit in (("finra_interest",150), ("finra_volume",60)):
+            if enabled(source):
+                data, info = run_isolated(source, stocks, trading_day, cutoff, limit)
+                merge_fundamentals(stocks, data)
+                enrichment_report[source] = info
         benchmark_symbols = ["AMEX:SPY", "NASDAQ:QQQ"]
         eligible_news = set(tickers) | set(benchmark_symbols)
         news = {symbol: value for symbol, value in state.read("news", {}).items()
@@ -349,6 +375,22 @@ def begin(args, started, trading_day, month, snapshot, done_path):
             print(f"Retaining stock records with {stats['failed_request']} isolated news failures after retry.", flush=True)
         if not any(positive(number(row.get("close"))) for row in stocks.values()):
             raise RuntimeError("TradingView returned no usable regular session prices")
+        # Supplemental news uses the same Central-day cutoff and classifier.
+        # Preserve original TradingView completion status on failed requests.
+        if enabled("TICKERTICK"):
+            extra, info = run_isolated("tickertick", stocks, trading_day, datetime.now(timezone.utc), 550)
+            before = [story for data in news.values() for story in data["articles"]]
+            combined = archive_news(before, extra)
+            additions = combined[len(before):]
+            info["retained_records"] = len(additions)
+            enrichment_report["TickerTick"] = info
+            for story in additions:
+                row = news.get(story["symbol"])
+                if row is not None:
+                    row["articles"].append(story)
+                    if row["status"] == "confirmed_no_news":
+                        row["status"] = "headlines"
+            stats = Counter(news.get(symbol, {}).get("status", "incomplete_collection") for symbol in tickers)
         incoming = [story for value in news.values() for story in value["articles"]]
         previous_news = read_json(previous / "news.json") if previous else []
         prior_clinical = (old_run or {}).get("clinical_state")
@@ -430,6 +472,7 @@ def begin(args, started, trading_day, month, snapshot, done_path):
         receipt = dict(snapshot_id=snapshot, trading_date=trading_day.isoformat(), started_at=started.isoformat(),
             finished_at=finished.isoformat(), runtime_seconds=round((finished-started).total_seconds()),
             supplemental_catalyst_sources=event_report, supplemental_catalyst_cutoff=event_cutoff,
+            optional_enrichment_sources=enrichment_report,
             ticker_count=len(tickers), cap_counts=dict(caps), news_coverage=dict(stats), news_articles=len(current),
             news_publication_date=trading_day.isoformat(), news_feed_sample=feed_sample, daily_news_added={"records":len(added), "filled":daily_fields},
             major_articles=sum(story["significance"] == "major" for story in current),
@@ -544,4 +587,5 @@ if __name__ == "__main__":
         main()
     except (URLError, subprocess.CalledProcessError) as exc:
         raise SystemExit(f"Source or private storage request failed ({type(exc).__name__}): {getattr(exc, 'code', '') or getattr(exc, 'returncode', '') or getattr(exc, 'reason', '')}")
+
 
