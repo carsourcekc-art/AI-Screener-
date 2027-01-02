@@ -71,6 +71,20 @@
       "batches": 4,
       "kind": "parquet",
       "note": "Authorized Dec 27 by Mike; project primary Symbol, Date, Title, URL, Publication only, exclude Article and all forward price fields. Previously retained sample and January 2024 overlap; all new candidates require V34 reconciliation."
+    },
+    {
+      "id": "h046_04_alfonso_news",
+      "repo": "AlfonsoLozana/news",
+      "kind": "parquet",
+      "batches": 4,
+      "note": "H046-04: MIT dataset, 2020–2025; preserve source metadata; 17 tickers only; pub_date is raw availability evidence; generated labels not screening facts."
+    },
+    {
+      "id": "h046_05_biopharma",
+      "repo": "roymgabriel/BioPharma",
+      "kind": "parquet",
+      "batches": 4,
+      "note": "H046-05: MIT dataset; preserve original catalyst evidence and provenance; deduplicate overlapping train/test rows and require historical availability before integration."
     }
   ],
   "deferred": [
