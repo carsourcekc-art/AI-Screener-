@@ -14,13 +14,13 @@ on:
         default: ''
   push:
     branches: [main]
-    paths: ['backtest_intake/START.json', 'backtest_intake/DRIVE_SAVE_TEST.txt']
+    paths: ['backtest_intake/START.json', 'backtest_intake/DRIVE_SAVE_TEST.txt', 'backtest_intake/MASTER_MERGE.json']
 permissions:
   contents: read
   id-token: write
   actions: read
 concurrency:
-  group: ${{ (inputs.resume_run_id != '' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[rolling-recovery-now]'))) && 'backtest-intake-recovery' || 'backtest-intake' }}
+  group: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[master-source-integration]')) && 'backtest-master-integration' || (inputs.resume_run_id != '' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[rolling-recovery-now]'))) && 'backtest-intake-recovery' || 'backtest-intake' }}
   cancel-in-progress: false
 env:
   BACKTEST_GATEWAY_URL: https://script.google.com/macros/s/AKfycbyvkt_wufjTrNE_tE8y532T9u9CjsPELWaeGuIP26RX-X4ml-QBKcpncosFxMakZjDeOQ/exec
@@ -69,7 +69,7 @@ jobs:
           print('DIRECT_DRIVE_SAVE_VERIFIED id=' + result['id'] + ' sha256=' + result['sha'] + ' size=' + str(result['size']))
           PY
   plan:
-    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[drive-save-test]')
+    if: github.event_name != 'push' || (!contains(github.event.head_commit.message, '[drive-save-test]') && !contains(github.event.head_commit.message, '[master-source-integration]'))
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -312,7 +312,7 @@ jobs:
         run: python backtest_intake/rolling_queue.py worker --source "${{ matrix.source }}" --phase 2
   completion:
     needs: [plan, batch, audit_month, reconcile_prepare, reconcile_pilot, reconcile_bulk, recovery_plan, recovery_batch]
-    if: always() && (github.event_name != 'push' || !contains(github.event.head_commit.message, '[drive-save-test]'))
+    if: always() && (github.event_name != 'push' || (!contains(github.event.head_commit.message, '[drive-save-test]') && !contains(github.event.head_commit.message, '[master-source-integration]')))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -346,3 +346,47 @@ jobs:
           else
             python backtest_intake/intake_runner.py finish
           fi
+  master_plan:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[master-source-integration]')
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check pyarrow==23.0.1 huggingface_hub==0.36.0 requests python-dateutil
+      - id: plan
+        run: python backtest_intake/alfonso_master_stage.py plan
+  master_batch:
+    needs: master_plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.master_plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check pyarrow==23.0.1 huggingface_hub==0.36.0 requests python-dateutil
+      - run: python backtest_intake/alfonso_master_stage.py worker --group "${{ matrix.group }}"
+  master_finish:
+    if: always() && needs.master_plan.result == 'success'
+    needs: [master_plan, master_batch]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check pyarrow==23.0.1 huggingface_hub==0.36.0 requests python-dateutil
+      - run: python backtest_intake/alfonso_master_stage.py finish
