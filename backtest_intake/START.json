@@ -1,7 +1,7 @@
 {
   "mode": "rolling",
   "queue_id": "rolling_20270102_v1",
-  "reason": "Resume only failed original source scopes after receipt-aware inline retry repair; verified and permanent blocked scopes excluded before processing.",
+  "reason": "Resume production after restoring verified Drive gateway v3; skip prior verified receipts; no duplicate of active original scopes.",
   "recovery_sources": [
     "H022",
     "H046-03",
