@@ -2,7 +2,7 @@
 Each job owns one distinct source scope. No master writes or public artifacts.
 The matrix schedules the next source automatically as a slot frees.
 """
-import argparse, contextlib, hashlib, json, os, re, tempfile, time, zipfile
+import argparse, contextlib, hashlib, json, os, random, re, tempfile, time, zipfile
 from pathlib import Path
 from urllib.parse import urlparse, quote
 ROOT = Path(__file__).resolve().parent
@@ -219,8 +219,8 @@ def verify_part(d,p):
     m=d.stat(p["id"])
     return m.get("sha256Checksum")==p["sha"] and int(m["size"])==p["size"]
 
-def own_folder(d):
-    name="run_"+os.environ["GITHUB_RUN_ID"]
+def own_folder(d,run_id=None):
+    name="run_"+str(run_id or os.environ["GITHUB_RUN_ID"])
     matches=[x for x in d.list(STAGING) if x["name"]==name]
     if len(matches)!=1: return None
     return matches[0]["id"]
@@ -231,11 +231,18 @@ def read_json(d,m,root):
     try: return json.loads(p.read_text())
     finally: p.unlink(missing_ok=True)
 
+def run_folders(d):
+    ids=[os.environ["GITHUB_RUN_ID"]]
+    prior=os.environ.get("ROLLING_RESUME_RUN_ID","").strip()
+    if prior:
+        if not prior.isdigit(): raise RuntimeError("Invalid prior run ID")
+        ids.append(prior)
+    expected={"run_"+x for x in ids}
+    return [m["id"] for m in d.list(STAGING) if m["name"] in expected]
+
 def previous_receipts(d,source,root):
-    folder=own_folder(d)
-    if not folder: return {}
     prior={}
-    for m in d.list(folder):
+    for m in (m for folder in run_folders(d) for m in d.list(folder)):
         if m["name"].startswith("rq_"+source+"_") and m["name"].endswith("_file_receipt.json"):
             try:
                 r=read_json(d,m,root)
@@ -282,10 +289,95 @@ def stash(g,root,source,f):
     receipt=save_json(g,root,tag+"_file_receipt.json",result)
     return result,receipt
 
+def retry_control(g):
+    original=g.control
+    def control(op,**fields):
+        # Apps Script control traffic shares a bounded service across both public accounts.
+        # Backpressure and jitter are applied only to Drive control calls, not source scheduling.
+        for attempt in range(5):
+            try: return original(op,**fields)
+            except (RuntimeError,KeyError):
+                if attempt==4: raise
+                delay=min(60,5*(2**attempt))+random.uniform(1,12)
+                print("Drive control retry",op,"attempt",attempt+1,flush=True)
+                time.sleep(delay)
+    g.control=control
+    return g
+
 def runtime():
     global gate,send,write_json,BacktestDrive,STAGING
-    from intake_runner import gate,send,write_json
-    from drive_access import BacktestDrive,STAGING
+    from intake_runner import gate as existing_gate,send as existing_send,write_json
+    from drive_access import BacktestDrive as ExistingDrive,STAGING
+    def gate(): return retry_control(existing_gate())
+    def BacktestDrive():
+        d=ExistingDrive()
+        d.gateway=retry_control(d.gateway)
+        return d
+    def send(g,p):
+        # Same verified begin/upload/verify contract as intake_runner.send, with
+        # jittered gateway control and a bounded whole-transfer retry.
+        with p.open("rb") as handle: digest=hashlib.file_digest(handle,"sha256").hexdigest()
+        spec={"name":p.name,"sha":digest,"size":p.stat().st_size}
+        for attempt in range(2):
+            try:
+                r=g.control("begin",**spec)
+                if not r.get("verified"): g.upload(r["session"],p)
+                r=g.control("verify",**spec)
+                if not r.get("verified") or r.get("sha")!=spec["sha"] or r.get("size")!=spec["size"]:
+                    raise RuntimeError("Drive receipt not verified")
+                return dict(id=r["id"],**spec)
+            except (RuntimeError,KeyError):
+                if attempt==1: raise
+                time.sleep(15+random.uniform(3,20))
+
+def attempts_key(name):
+    m=re.search(r"_attempt_(\d+)(?:_phase_(\d+))?\.json$",name)
+    return (int(m.group(1)),int(m.group(2) or 1)) if m else (0,0)
+
+def source_receipt(d,files,source,root):
+    prefix="rolling_"+source+"_attempt_"
+    matches=[m for m in files if m["name"].startswith(prefix) and m["name"].endswith(".json")]
+    if not matches: return None,None
+    # CarSource/Duke scopes never collide; prioritize current run by folder list insertion.
+    for m in sorted(matches,key=lambda m:attempts_key(m["name"]),reverse=True):
+        try:
+            r=read_json(d,m,root)
+            if r.get("source_id")==source and r.get("account")==os.environ["GITHUB_REPOSITORY"] and r.get("queue_id")==QUEUE["queue_id"]:
+                return r,m
+        except Exception: continue
+    return None,None
+
+def needs_retry(d,r):
+    if not r: return True
+    if r["status"]=="BLOCKED_OR_NO_ELIGIBLE_DATA": return False
+    if r["status"]!="RAW_STAGED_VERIFIED": return True
+    try:
+        return not all(verify_part(d,p) for f in r["files"] for p in f.get("parts",[]))
+    except Exception:
+        return True
+
+def matrix_for(entries):
+    return {"include":[{"source":t["id"],"index":i,"part":0} for i,t in enumerate(entries)]}
+
+def retry_plan():
+    read_start(); runtime(); d=BacktestDrive(); g=gate()
+    folder=own_folder(d)
+    if not folder: raise RuntimeError("No current run folder for recovery")
+    files=list(d.list(folder))
+    with tempfile.TemporaryDirectory() as tmp:
+        root=Path(tmp)
+        todo=[]
+        for t in assigned():
+            r,_=source_receipt(d,files,t["id"],root)
+            if r is None and os.environ.get("ROLLING_RESUME_RUN_ID"):
+                prior=own_folder(d,os.environ["ROLLING_RESUME_RUN_ID"])
+                if prior: r,_=source_receipt(d,list(d.list(prior)),t["id"],root)
+            if needs_retry(d,r): todo.append(t)
+        save_json(g,root,"rolling_retry_plan.json",{"queue_id":QUEUE["queue_id"],"assigned":[t["id"] for t in todo],"reason":"One automatic recovery pass for incomplete or missing results; blocked sources do not repeat."})
+    with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+        f.write("matrix="+json.dumps(matrix_for(todo),separators=(",",":"))+"\n")
+        f.write("has_tasks="+str(bool(todo)).lower()+"\n")
+    print("Automatic recovery pass:",len(todo),"incomplete scopes",flush=True)
 
 def plan():
     read_start(); entries=assigned(); runtime()
@@ -294,12 +386,20 @@ def plan():
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
         save_json(g,root,"rolling_plan.json",{"queue_id":QUEUE["queue_id"],"account":os.environ["GITHUB_REPOSITORY"],"assigned":entries,"scope":"raw intake; not master integration","catalog_count":QUEUE["catalog_count"],"excluded":QUEUE["excluded"]})
-    matrix={"include":[{"source":t["id"],"index":i,"part":0} for i,t in enumerate(entries)]}
+    if os.environ.get("ROLLING_RESUME_RUN_ID"):
+        previous=own_folder(d,os.environ["ROLLING_RESUME_RUN_ID"])
+        if not previous: raise RuntimeError("Prior run checkpoint folder missing")
+        files=list(d.list(previous))
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            entries=[t for t in entries if needs_retry(d,source_receipt(d,files,t["id"],root)[0])]
+    matrix=matrix_for(entries)
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:
         f.write("matrix="+json.dumps(matrix,separators=(",",":"))+"\n")
+        f.write("has_tasks="+str(bool(entries)).lower()+"\n")
     print("Queued",len(entries),"unique source scopes; GitHub schedules up to 20 independent jobs.",flush=True)
 
-def worker(source):
+def worker(source,phase=1):
     read_start(); runtime(); jobs={t["id"]:t for t in assigned()}
     if source not in jobs: raise RuntimeError("Source not assigned to this account")
     task=jobs[source]; g=gate(); d=BacktestDrive()
@@ -336,7 +436,7 @@ def worker(source):
         except Exception as e:
             result["issues"].append(err(e))
         attempt=os.environ.get("GITHUB_RUN_ATTEMPT","1")
-        r=save_json(g,root,"rolling_"+source+"_attempt_"+attempt+".json",result)
+        r=save_json(g,root,"rolling_"+source+"_attempt_"+attempt+"_phase_"+str(phase)+".json",result)
         print(source,result["status"],"files",len(result["files"]),"receipt",r["id"],flush=True)
         if result["status"] in ("FAILED","PARTIAL_OR_FAILED"): raise SystemExit(2)
 
@@ -344,17 +444,19 @@ def finish():
     read_start(); runtime(); d=BacktestDrive(); g=gate()
     folder=own_folder(d)
     if not folder: raise RuntimeError("No durable run staging folder")
-    expected=assigned(); files=list(d.list(folder)); results=[]
+    expected=assigned(); files=list(d.list(folder)); previous=[]; results=[]
+    if os.environ.get("ROLLING_RESUME_RUN_ID"):
+        prior_folder=own_folder(d,os.environ["ROLLING_RESUME_RUN_ID"])
+        if prior_folder: previous=list(d.list(prior_folder))
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
         for t in expected:
             prefix="rolling_"+t["id"]+"_attempt_"
-            candidates=[m for m in files if m["name"].startswith(prefix) and m["name"].endswith(".json")]
-            if not candidates:
+            r,m=source_receipt(d,files,t["id"],root)
+            if r is None and previous: r,m=source_receipt(d,previous,t["id"],root)
+            if r is None:
                 results.append({"source_id":t["id"],"status":"MISSING_WORKER_RECEIPT","master_integration":"NOT_RUN"}); continue
-            m=max(candidates,key=lambda m:int(m["name"].removeprefix(prefix).split(".")[0]))
             try:
-                r=read_json(d,m,root)
                 if r.get("source_id")!=t["id"] or r.get("account")!=t["account"] or r.get("queue_id")!=QUEUE["queue_id"]:
                     raise RuntimeError("Source receipt identity mismatch")
                 valid=0; total=0; size=0
@@ -373,9 +475,10 @@ def finish():
         if any(r["status"] in ("MISSING_WORKER_RECEIPT","RECEIPT_VALIDATION_FAILED","OUTPUT_VERIFICATION_FAILED","FAILED","PARTIAL_OR_FAILED") for r in results): raise SystemExit(2)
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser(); p.add_argument("command",choices=("plan","worker","finish","validate")); p.add_argument("--source")
+    p=argparse.ArgumentParser(); p.add_argument("command",choices=("plan","worker","finish","validate","retry-plan")); p.add_argument("--source"); p.add_argument("--phase",type=int,default=1)
     a=p.parse_args()
     if a.command=="validate": print("VALIDATED",len(validate_queue()),"unique assignments,",len(QUEUE["excluded"]),"other register entries accounted")
     elif a.command=="plan": plan()
-    elif a.command=="worker": worker(a.source)
+    elif a.command=="worker": worker(a.source,a.phase)
+    elif a.command=="retry-plan": retry_plan()
     else: finish()
