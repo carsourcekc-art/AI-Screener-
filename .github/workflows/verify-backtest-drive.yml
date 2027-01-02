@@ -7,6 +7,11 @@ on:
         required: false
         type: string
         default: ''
+      extra_run_id:
+        description: 'Additional targeted recovery checkpoint'
+        required: false
+        type: string
+        default: ''
   push:
     branches: [main]
     paths: ['backtest_intake/START.json', 'backtest_intake/DRIVE_SAVE_TEST.txt']
@@ -15,12 +20,14 @@ permissions:
   id-token: write
   actions: read
 concurrency:
-  group: backtest-intake
+  group: ${{ (inputs.resume_run_id != '' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[rolling-recovery-now]'))) && 'backtest-intake-recovery' || 'backtest-intake' }}
   cancel-in-progress: false
 env:
   BACKTEST_GATEWAY_URL: https://script.google.com/macros/s/AKfycbyvkt_wufjTrNE_tE8y532T9u9CjsPELWaeGuIP26RX-X4ml-QBKcpncosFxMakZjDeOQ/exec
   HF_HUB_DISABLE_TELEMETRY: '1'
   ROLLING_RESUME_RUN_ID: ${{ inputs.resume_run_id }}
+  ROLLING_EXTRA_RUN_ID: ${{ inputs.extra_run_id }}
+  ROLLING_TARGETED_RECOVERY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[rolling-recovery-now]') }}
 jobs:
   direct_drive_save_test:
     if: github.event_name == 'push' && contains(github.event.head_commit.message, '[drive-save-test]')
