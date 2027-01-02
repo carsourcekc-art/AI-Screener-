@@ -35,7 +35,10 @@ jobs:
           from intake_runner import gate, send
           p = Path('backtest_direct_drive_test_' + os.environ['GITHUB_RUN_ID'] + '.txt')
           p.write_text('Synthetic backtest Drive connection test.\\n', encoding='utf-8')
-          result = send(gate(), p)
+          g = gate()
+          print('Checking existing gateway authorization', flush=True)
+          print('GATEWAY_PROBE_VERIFIED=' + str(g.control('probe').get('verified')), flush=True)
+          result = send(g, p)
           print('DIRECT_DRIVE_SAVE_VERIFIED id=' + result['id'] + ' sha256=' + result['sha'] + ' size=' + str(result['size']))
           PY
   plan:
