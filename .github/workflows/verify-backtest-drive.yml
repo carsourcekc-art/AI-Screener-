@@ -1,4 +1,4 @@
-name: Backtest bulk source intake (private)
+name: Backtest bulk source intake
 on:
   workflow_dispatch:
   push:
@@ -16,7 +16,6 @@ env:
   HF_HUB_DISABLE_TELEMETRY: '1'
 jobs:
   plan:
-    if: github.event.repository.private == true
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -86,7 +85,6 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: ${{ contains(needs.plan.outputs.matrix, 'bulk_manifest') && 4 || 10 }}
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     name: ${{ matrix.source }} group ${{ matrix.index }} part ${{ matrix.part }}
     steps:
@@ -131,11 +129,10 @@ jobs:
           fi
   audit_month:
     needs: plan
-    if: needs.plan.outputs.diagnose == 'true' && github.event.repository.private == true
+    if: needs.plan.outputs.diagnose == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: 3
       matrix:
         month: ['2021-06', '2023-05', '2026-04']
     name: Matched news comparison ${{ matrix.month }}
@@ -173,7 +170,6 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: 3
       matrix:
         month: ['2021-06','2023-05','2026-04']
     steps:
@@ -195,7 +191,6 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: 8
       matrix: ${{ fromJSON(needs.reconcile_prepare.outputs.matrix) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -213,7 +208,7 @@ jobs:
         run: python backtest_intake/reconcile_intake.py audit
   completion:
     needs: [plan, batch, audit_month, reconcile_prepare, reconcile_pilot, reconcile_bulk]
-    if: always() && github.event.repository.private == true
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
