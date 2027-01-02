@@ -178,7 +178,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="rolling" else 1)'; then
-            python backtest_intake/rolling_queue.py worker --source "${{ matrix.source }}"
+            python backtest_intake/rolling_queue.py worker --source "${{ matrix.source }}" || python backtest_intake/rolling_queue.py worker --source "${{ matrix.source }}" --phase 2
           elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="artifact_transfer" else 1)'; then
             python backtest_intake/transfer_artifacts.py worker --task "$INTAKE_TASK"
           elif python -c 'import json,sys;sys.exit(0 if json.load(open("backtest_intake/START.json")).get("mode")=="bulk_manifest" else 1)'; then
@@ -277,7 +277,7 @@ jobs:
         run: python backtest_intake/reconcile_intake.py audit
   recovery_plan:
     needs: [plan, batch]
-    if: always() && needs.plan.result == 'success' && needs.plan.outputs.rolling == 'true'
+    if: ${{ false }}
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.recovery.outputs.matrix }}
