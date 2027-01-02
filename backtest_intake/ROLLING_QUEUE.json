@@ -1,0 +1,736 @@
+{
+  "queue_id": "rolling_20270102_v1",
+  "window": [
+    "2020-05-20",
+    "2026-05-19"
+  ],
+  "scope": "New source acquisition only; never reprocess completed archives, locked sources, or overlap without verified incremental scope. Raw source staging not master integration.",
+  "catalog_count": 238,
+  "excluded": {
+    "S001": "existing_evidence_reconcile_first",
+    "S002": "existing_evidence_reconcile_first",
+    "S003": "existing_evidence_reconcile_first",
+    "S004": "existing_evidence_reconcile_first",
+    "S005": "existing_evidence_reconcile_first",
+    "S006": "existing_evidence_reconcile_first",
+    "S007": "existing_evidence_reconcile_first",
+    "S008": "existing_evidence_reconcile_first",
+    "S009": "existing_evidence_reconcile_first",
+    "S010": "existing_evidence_reconcile_first",
+    "S011": "existing_evidence_reconcile_first",
+    "S012": "existing_evidence_reconcile_first",
+    "S013": "existing_evidence_reconcile_first",
+    "S014": "existing_evidence_reconcile_first",
+    "S015": "existing_evidence_reconcile_first",
+    "S016": "existing_evidence_reconcile_first",
+    "S017": "reference_or_deferred",
+    "S018": "reference_or_deferred",
+    "S019": "existing_evidence_reconcile_first",
+    "S020": "existing_evidence_reconcile_first",
+    "S021": "existing_evidence_reconcile_first",
+    "S022": "existing_evidence_reconcile_first",
+    "S023": "existing_evidence_reconcile_first",
+    "S024": "existing_evidence_reconcile_first",
+    "S025": "existing_evidence_reconcile_first",
+    "S026": "existing_evidence_reconcile_first",
+    "S027": "existing_evidence_reconcile_first",
+    "S028": "existing_evidence_reconcile_first",
+    "S029": "existing_evidence_reconcile_first",
+    "S030": "existing_evidence_reconcile_first",
+    "S031": "existing_evidence_reconcile_first",
+    "S032": "existing_evidence_reconcile_first",
+    "S033": "existing_evidence_reconcile_first",
+    "S034": "existing_evidence_reconcile_first",
+    "S035": "existing_evidence_reconcile_first",
+    "S036": "existing_evidence_reconcile_first",
+    "S037": "existing_evidence_reconcile_first",
+    "S038": "alias_H015",
+    "S041": "existing_evidence_reconcile_first",
+    "S042": "locked",
+    "S043": "reference_or_deferred",
+    "S046": "existing_evidence_reconcile_first",
+    "S047": "reference_or_deferred",
+    "S048": "existing_evidence_reconcile_first",
+    "S049": "existing_evidence_reconcile_first",
+    "S050": "locked",
+    "S051": "locked",
+    "S052": "existing_evidence_reconcile_first",
+    "S053": "existing_evidence_reconcile_first",
+    "S054": "locked",
+    "S055": "reference_or_deferred",
+    "S056": "existing_evidence_reconcile_first",
+    "S057": "existing_evidence_reconcile_first",
+    "S058": "reference_or_deferred",
+    "S059": "reference_or_deferred",
+    "S060": "reference_or_deferred",
+    "S061": "reference_or_deferred",
+    "S062": "reference_or_deferred",
+    "S063": "reference_or_deferred",
+    "S064": "reference_or_deferred",
+    "S065": "reference_or_deferred",
+    "S066": "reference_or_deferred",
+    "S067": "reference_or_deferred",
+    "S068": "reference_or_deferred",
+    "S069": "reference_or_deferred",
+    "S070": "reference_or_deferred",
+    "S071": "reference_or_deferred",
+    "S072": "reference_or_deferred",
+    "S073": "existing_evidence_reconcile_first",
+    "S074": "reference_or_deferred",
+    "S075": "reference_or_deferred",
+    "S076": "existing_evidence_reconcile_first",
+    "S077": "reference_or_deferred",
+    "S078": "reference_or_deferred",
+    "S079": "reference_or_deferred",
+    "S080": "reference_or_deferred",
+    "S081": "reference_or_deferred",
+    "S082": "reference_or_deferred",
+    "S083": "reference_or_deferred",
+    "S084": "reference_or_deferred",
+    "S085": "reference_or_deferred",
+    "S086": "reference_or_deferred",
+    "S087": "reference_or_deferred",
+    "S088": "reference_or_deferred",
+    "S089": "reference_or_deferred",
+    "S090": "reference_or_deferred",
+    "S091": "reference_or_deferred",
+    "S092": "reference_or_deferred",
+    "S093": "reference_or_deferred",
+    "S094": "reference_or_deferred",
+    "S095": "reference_or_deferred",
+    "S096": "reference_or_deferred",
+    "S097": "reference_or_deferred",
+    "S098": "reference_or_deferred",
+    "S099": "reference_or_deferred",
+    "S100": "reference_or_deferred",
+    "N001": "existing_evidence_reconcile_first",
+    "N002": "existing_evidence_reconcile_first",
+    "N003": "existing_evidence_reconcile_first",
+    "N004": "existing_evidence_reconcile_first",
+    "N005": "existing_evidence_reconcile_first",
+    "N006": "existing_evidence_reconcile_first",
+    "N007": "existing_evidence_reconcile_first",
+    "N008": "existing_evidence_reconcile_first",
+    "N009": "existing_evidence_reconcile_first",
+    "N010": "existing_evidence_reconcile_first",
+    "N011": "existing_evidence_reconcile_first",
+    "N012": "existing_evidence_reconcile_first",
+    "N013": "existing_evidence_reconcile_first",
+    "N014": "existing_evidence_reconcile_first",
+    "N015": "existing_evidence_reconcile_first",
+    "N016": "locked",
+    "N017": "existing_evidence_reconcile_first",
+    "N018": "existing_evidence_reconcile_first",
+    "N019": "existing_evidence_reconcile_first",
+    "N020": "existing_evidence_reconcile_first",
+    "N021": "existing_evidence_reconcile_first",
+    "N022": "existing_evidence_reconcile_first",
+    "N023": "existing_evidence_reconcile_first",
+    "N024": "reference_or_deferred",
+    "N025": "existing_evidence_reconcile_first",
+    "N026": "existing_evidence_reconcile_first",
+    "NEW_STAGE_01": "processed_or_receipt_pending",
+    "NEW_STAGE_02": "processed_or_receipt_pending",
+    "NEW_STAGE_03": "existing_evidence_reconcile_first",
+    "NEW_STAGE_04": "existing_evidence_reconcile_first",
+    "NEW_STAGE_05": "existing_evidence_reconcile_first",
+    "NEW_STAGE_06": "existing_evidence_reconcile_first",
+    "NEW_STAGE_07": "existing_evidence_reconcile_first",
+    "H001": "processed_or_receipt_pending",
+    "H003": "existing_evidence_reconcile_first",
+    "H005": "existing_evidence_reconcile_first",
+    "H006": "processed_or_receipt_pending",
+    "H008": "processed_or_receipt_pending",
+    "H010": "locked",
+    "H011": "existing_evidence_reconcile_first",
+    "H012": "existing_evidence_reconcile_first",
+    "H013": "existing_evidence_reconcile_first",
+    "H014": "overlap_requires_verified_delta",
+    "H018": "overlap_requires_verified_delta",
+    "H019": "overlap_requires_verified_delta",
+    "H020": "overlap_requires_verified_delta",
+    "H021": "overlap_requires_verified_delta",
+    "H023": "locked",
+    "H025": "overlap_requires_verified_delta",
+    "H026": "overlap_requires_verified_delta",
+    "H031": "existing_evidence_reconcile_first",
+    "H046-04": "processed_or_receipt_pending",
+    "H046-05": "processed_or_receipt_pending",
+    "H030B": "reference_or_deferred",
+    "H036B": "reference_or_deferred",
+    "H036C": "reference_or_deferred",
+    "H039B": "reference_or_deferred",
+    "H046-15B": "reference_or_deferred",
+    "H017B": "reference_or_deferred",
+    "H022B": "reference_or_deferred",
+    "DEFER01": "reference_or_deferred",
+    "DEFER02": "reference_or_deferred",
+    "DEFER03": "reference_or_deferred",
+    "DEFER04": "reference_or_deferred",
+    "DEFER05": "reference_or_deferred",
+    "DEFER06": "reference_or_deferred",
+    "DEFER07": "reference_or_deferred",
+    "DEFER08": "reference_or_deferred",
+    "DEFER09": "reference_or_deferred",
+    "DEFER10": "reference_or_deferred",
+    "DEFER11": "reference_or_deferred",
+    "DEFER12": "reference_or_deferred",
+    "DEFER13": "reference_or_deferred",
+    "MS-01": "locked",
+    "MS-02": "locked",
+    "MS-03": "locked",
+    "MS-04": "locked",
+    "MS-05": "locked",
+    "MS-06": "locked",
+    "MS-07": "locked",
+    "MS-08": "locked",
+    "MS-09": "locked",
+    "UNIDENTIFIED-8M": "existing_evidence_reconcile_first"
+  },
+  "tasks": [
+    {
+      "id": "H002",
+      "name": "Quant-Lodge Ticker Reference Data",
+      "urls": [
+        "https://github.com/Quant-Lodge/ticker-reference-data"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H017",
+      "name": "SequelSEC",
+      "urls": [
+        "https://zenodo.org/records/22832210",
+        "https://sequelsec.com/datasets/us-public-company-fundamentals",
+        "https://sequelsec.com/datasets/filing-timeliness"
+      ],
+      "kind": "auto",
+      "prefer": "zenodo",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H022",
+      "name": "DataForge Global Clinical Trials + Drug Approvals",
+      "urls": [
+        "https://zenodo.org/records/21812647",
+        "https://huggingface.co/datasets/zalizedata/clinical-trials-drug-approvals-dataset"
+      ],
+      "kind": "auto",
+      "file_filter": "drug|approval|fda",
+      "prefer": "hf",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H024",
+      "name": "Clinical Trials Knowledge Graph",
+      "urls": [
+        "https://huggingface.co/datasets/VaidhyaMegha/clinicaltrials-kg"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H027",
+      "name": "FINSABER V2",
+      "urls": [
+        "https://huggingface.co/datasets/finsaber-team/FINSABER-V2-Data"
+      ],
+      "kind": "auto",
+      "file_filter": "^news_items/year=202[0-5]/",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H028",
+      "name": "PR Newswire research corpus",
+      "urls": [
+        "https://github.com/Weixin-Liang/LLM-widespread-adoption-impact/tree/main/data/test_data/prnewswire"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H029",
+      "name": "Pangram Press Releases",
+      "urls": [
+        "https://github.com/keysmashbandit/ai-press-releases"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H030",
+      "name": "Earnings Call Promises and Transcripts",
+      "urls": [
+        "https://huggingface.co/datasets/zcyeee/sp500-earnings-call-promises",
+        "https://huggingface.co/datasets/zcyeee/sp500-earnings-call-turns"
+      ],
+      "kind": "auto",
+      "multi_hf": true,
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H033",
+      "name": "Free Global Stock Ticker Database",
+      "urls": [
+        "https://huggingface.co/datasets/adanosorg/free-global-stock-ticker-database"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H034",
+      "name": "Delisted Equity Data",
+      "urls": [
+        "https://github.com/YLiu95/delisted-equity-data"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H035",
+      "name": "Fliar Corporate Events",
+      "urls": [
+        "https://huggingface.co/datasets/fliarbi/corporate-events-2019-2026"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H038",
+      "name": "Fliar US Quarterly Results",
+      "urls": [
+        "https://github.com/Busineessfree/us-quarterly-results",
+        "https://huggingface.co/datasets/HarshitKZ/us-quarterly-earnings-2019-2026"
+      ],
+      "kind": "auto",
+      "prefer": "hf",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H039",
+      "name": "Sov.ai Earnings Surprises and Pharma Trials",
+      "urls": [
+        "https://huggingface.co/datasets/sovai/earnings_surprise",
+        "https://docs.sov.ai/data-catalog/dataset-catalog/clinical-trials"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H040",
+      "name": "Earnings Stocks",
+      "urls": [
+        "https://huggingface.co/datasets/chuyin0321/earnings-stocks"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H041",
+      "name": "Equity Research Dataset",
+      "urls": [
+        "https://huggingface.co/datasets/Uris001/equity-research-dataset"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H042",
+      "name": "Financial News Sentiment",
+      "urls": [
+        "https://huggingface.co/datasets/karthikkolli17/financial-news-sentiment"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H043",
+      "name": "NewsMood",
+      "urls": [
+        "https://huggingface.co/datasets/thorwhalen/newsmood-data"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H045",
+      "name": "Stock Rating Analyzer",
+      "urls": [
+        "https://github.com/ArnoldF/StockRatingAnalyzer"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H046-01",
+      "name": "H046-01",
+      "urls": [
+        "https://huggingface.co/datasets/siddharthmb/stocks-earnings-earnings_calendar"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H046-02",
+      "name": "H046-02",
+      "urls": [
+        "https://huggingface.co/datasets/ic-fspml/stock_news_sentiment"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H046-03",
+      "name": "H046-03",
+      "urls": [
+        "https://huggingface.co/datasets/jwigginton/earnings-sp500"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H046-05B",
+      "name": "BioPharmaCatalysts",
+      "urls": [
+        "https://huggingface.co/datasets/quant-chef/BioPharmaCatalysts"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H046-06",
+      "name": "H046-06",
+      "urls": [
+        "https://github.com/dheera/fin-data"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H046-07",
+      "name": "H046-07",
+      "urls": [
+        "https://github.com/Tizzzzyy/FinCall-Surprise"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H046-10",
+      "name": "H046-10",
+      "urls": [
+        "https://huggingface.co/datasets/DenyTranDFW/edgar_xbrl_companyfacts/blob/main/EntityPublicFloat.parquet"
+      ],
+      "kind": "auto",
+      "file_filter": "(?:^|/)EntityPublicFloat\\.parquet$",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H046-11",
+      "name": "H046-11",
+      "urls": [
+        "https://huggingface.co/datasets/chufangao/CTO"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H046-13",
+      "name": "H046-13",
+      "urls": [
+        "https://github.com/BlackFalconData-org/delisted-stocks-list"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H046-18",
+      "name": "H046-18",
+      "urls": [
+        "https://huggingface.co/datasets/eddmpython/dartlab-data"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H046-21",
+      "name": "ZipLime congress trading/insider sale notices: https://huggingface.co/ZipLime ; investigate only gaps beyond existing holdings and",
+      "urls": [],
+      "kind": "hf_org",
+      "owner": "ZipLime",
+      "match": "congress|insider",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H046-22",
+      "name": "Historical EDGAR-CORPUS annual report text, eloukas/edgar-corpus on Hugging Face, reportedly ends in 2020; low priority.",
+      "urls": [
+        "https://huggingface.co/datasets/eloukas/edgar-corpus"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H004A",
+      "name": "dAgentBase: Quarterly financials",
+      "urls": [
+        "https://dagentbase.com/listing/761afe44-e47f-44f9-9021-023629da1321"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H004B",
+      "name": "dAgentBase: Stock news",
+      "urls": [
+        "https://dagentbase.com/listing/93934884-0dc9-40a5-aa6f-390bff63a3db"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H004C",
+      "name": "dAgentBase: Earnings surprises",
+      "urls": [
+        "https://dagentbase.com/listing/cf5c1a5b-2dfb-436a-9768-ee8c54a2a6d6"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H004D",
+      "name": "dAgentBase: Analyst activity",
+      "urls": [
+        "https://dagentbase.com/listing/ecd4f698-4376-4e45-8ec6-93af09de2ec0"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H004E",
+      "name": "dAgentBase: Financial ratios and metrics",
+      "urls": [
+        "https://dagentbase.com/topics/company-fundamentals"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H004F",
+      "name": "dAgentBase: Earnings call transcripts",
+      "urls": [
+        "https://dagentbase.com/listing/06bbeb22-b1d3-4148-8128-f3325f589141"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H004G",
+      "name": "dAgentBase: Dividends and splits",
+      "urls": [
+        "https://dagentbase.com/listing/911ad42e-dd7b-499e-86da-bedcadc17946"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H004H",
+      "name": "dAgentBase: SEC annual fundamentals",
+      "urls": [
+        "https://dagentbase.com/listing/2c2664b4-ed79-475e-81bc-b6c8a3dc0e22"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H007",
+      "name": "Sharadar Free Tickers",
+      "urls": [
+        "https://sharadar.com/blog/posts/free-tickers-table"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H009",
+      "name": "FDA Orphan Drug Designations and Approvals",
+      "urls": [
+        "https://www.accessdata.fda.gov/scripts/opdlisting/oopd/"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H015",
+      "name": "SimFin",
+      "urls": [
+        "https://simfin.com/data/bulk",
+        "https://www.simfin.com/en/fundamental-data-download/"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H016",
+      "name": "Teoset US Earnings Reactions",
+      "urls": [
+        "https://teoset.com/"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H032",
+      "name": "NIH ExPORTER",
+      "urls": [
+        "https://reporter.nih.gov/exporter/linktables",
+        "https://exporter.nih.gov/"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H046-08",
+      "name": "H046-08",
+      "urls": [
+        "https://www.kaggle.com/datasets/tsaustin/us-historical-stock-prices-with-earnings-data"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H046-09",
+      "name": "H046-09",
+      "urls": [
+        "https://www.cboe.com/us/equities/market_statistics/short_interest"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H046-12",
+      "name": "H046-12",
+      "urls": [
+        "https://open.fda.gov/apis/drug/orangebook/"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H046-19",
+      "name": "H046-19",
+      "urls": [
+        "https://www.quantisnow.com/data"
+      ],
+      "kind": "auto",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H046-20",
+      "name": "Kaggle analyst ratings/price target accuracy anonymous upload: purported 164K records on current S&P 500, 2011 to 2026. Link repor",
+      "urls": [
+        "https://www.kaggle.com/datasets/del=46a2189cba2f6d40/s-and-p-500-analyst-rating-and-price-target-accuracy"
+      ],
+      "kind": "auto",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H036",
+      "name": "Fine-News and Common Crawl",
+      "urls": [
+        "https://huggingface.co/datasets/ksolovev/fine-news",
+        "https://data.commoncrawl.org/crawl-data/CC-NEWS/index.html",
+        "https://huggingface.co/datasets/marcusinthesky/CCFinance"
+      ],
+      "kind": "targeted_adapter",
+      "reason": "Broad web archive or index requires a stock-linked historical extraction adapter; no indiscriminate entire-archive download.",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H037",
+      "name": "GDELT",
+      "urls": [
+        "https://www.gdeltproject.org/data.html",
+        "https://data.gdeltproject.org/gkg/index.html"
+      ],
+      "kind": "targeted_adapter",
+      "reason": "Broad web archive or index requires a stock-linked historical extraction adapter; no indiscriminate entire-archive download.",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H044",
+      "name": "Wayback Finviz",
+      "urls": [
+        "https://web.archive.org/"
+      ],
+      "kind": "targeted_adapter",
+      "reason": "Broad web archive or index requires a stock-linked historical extraction adapter; no indiscriminate entire-archive download.",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H046-14",
+      "name": "indexkit historical index constituents; exact free file link and small cap depth unverified.",
+      "urls": [],
+      "kind": "no_locator",
+      "reason": "Exact public bulk data locator not established in the existing register.",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H046-15",
+      "name": "value.today delisted CSV and Quotelinks delisted/reverse split studies; secondary and scope disputed.",
+      "urls": [],
+      "kind": "no_locator",
+      "reason": "Exact public bulk data locator not established in the existing register.",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "H046-16",
+      "name": "Antikythera Reddit ticker panel, reportedly 11.2M rows 2019 to 2024; exact Zenodo record unknown, not verified news.",
+      "urls": [],
+      "kind": "no_locator",
+      "reason": "Exact public bulk data locator not established in the existing register.",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "H046-17",
+      "name": "SNES 1.0 Kaggle catalyst category counts, October 2020 to July 2022, S&P 500 only; exact dataset link unknown.",
+      "urls": [],
+      "kind": "no_locator",
+      "reason": "Exact public bulk data locator not established in the existing register.",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "S039",
+      "name": "EZMarketCap",
+      "urls": [],
+      "kind": "no_locator",
+      "reason": "Exact public bulk data locator not established in the existing register.",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "S040",
+      "name": "MarketParquet",
+      "urls": [],
+      "kind": "no_locator",
+      "reason": "Exact public bulk data locator not established in the existing register.",
+      "account": "carsourcekc-art/AI-Screener-"
+    },
+    {
+      "id": "S044",
+      "name": "AlphaDojo stock kline",
+      "urls": [],
+      "kind": "no_locator",
+      "reason": "Exact public bulk data locator not established in the existing register.",
+      "account": "thedukeryan/-backtest-bulk"
+    },
+    {
+      "id": "S045",
+      "name": "AlphaDojo quote",
+      "urls": [],
+      "kind": "no_locator",
+      "reason": "Exact public bulk data locator not established in the existing register.",
+      "account": "carsourcekc-art/AI-Screener-"
+    }
+  ]
+}
