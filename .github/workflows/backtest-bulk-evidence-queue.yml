@@ -7,16 +7,14 @@ on:
 permissions:
   contents: read
   actions: read
-  id-token: write
 concurrency:
   group: backtest-bulk-evidence-queue
   cancel-in-progress: false
 env:
-  # This workflow is not authorized for the private Drive gateway. Stage in private artifacts; transfer through the existing approved workflow.
+  # This workflow is not authorized for the private Drive gateway. Publicly redistributable source data only; transfer artifacts using the existing app connection.
   HF_HUB_DISABLE_TELEMETRY: '1'
 jobs:
   plan:
-    if: github.event.repository.private == true
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -46,11 +44,10 @@ jobs:
           retention-days: 7
   worker:
     needs: plan
-    if: needs.plan.outputs.matrix != '' && needs.plan.outputs.matrix != '{"include":[]}' && github.event.repository.private == true
+    if: needs.plan.outputs.matrix != '' && needs.plan.outputs.matrix != '{"include":[]}'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: 5
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     name: Bulk shard ${{ matrix.id }}
     steps:
