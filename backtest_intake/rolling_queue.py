@@ -28,7 +28,14 @@ def assigned():
     a = os.environ["GITHUB_REPOSITORY"]
     if a not in ACCOUNTS:
         raise RuntimeError("Unapproved repository")
-    return [t for t in validate_queue() if t["account"] == a]
+    entries=[t for t in validate_queue() if t["account"] == a]
+    if os.environ.get("ROLLING_TARGETED_RECOVERY")=="true":
+        marker=json.loads((ROOT/"START.json").read_text())
+        selected=marker.get("recovery_sources",[])
+        if not selected or len(selected)!=len(set(selected)) or not set(selected)<= {t["id"] for t in entries}:
+            raise RuntimeError("Invalid targeted recovery scopes")
+        entries=[t for t in entries if t["id"] in selected]
+    return entries
 
 def read_start():
     marker = json.loads((ROOT / "START.json").read_text())
@@ -231,12 +238,24 @@ def read_json(d,m,root):
     try: return json.loads(p.read_text())
     finally: p.unlink(missing_ok=True)
 
+def resume_id():
+    if os.environ.get("ROLLING_TARGETED_RECOVERY")=="true":
+        return str(read_start()["recovery_run_id"])
+    return os.environ.get("ROLLING_RESUME_RUN_ID","").strip()
+def prior_folders(d):
+    ids=[s for s in [resume_id(),os.environ.get("ROLLING_EXTRA_RUN_ID","").strip()] if s]
+    if any(not s.isdigit() for s in ids): raise RuntimeError("Invalid prior run ID")
+    return [m["id"] for m in d.list(STAGING) if m["name"] in {"run_"+s for s in ids}]
+def prior_source_receipt(d,source,root):
+    # Prefer verified success or final blocked disposition from either checkpoint.
+    rs=[source_receipt(d,list(d.list(folder)),source,root) for folder in prior_folders(d)]
+    for r,m in rs:
+        if r is not None and not needs_retry(d,r): return r,m
+    return next(((r,m) for r,m in rs if r is not None),(None,None))
 def run_folders(d):
-    ids=[os.environ["GITHUB_RUN_ID"]]
-    prior=os.environ.get("ROLLING_RESUME_RUN_ID","").strip()
-    if prior:
-        if not prior.isdigit(): raise RuntimeError("Invalid prior run ID")
-        ids.append(prior)
+    ids=[os.environ["GITHUB_RUN_ID"],resume_id(),os.environ.get("ROLLING_EXTRA_RUN_ID","").strip()]
+    if any(not s.isdigit() for s in ids if s): raise RuntimeError("Invalid prior run ID")
+    ids=[s for s in ids if s]
     expected={"run_"+x for x in ids}
     return [m["id"] for m in d.list(STAGING) if m["name"] in expected]
 
@@ -369,9 +388,8 @@ def retry_plan():
         todo=[]
         for t in assigned():
             r,_=source_receipt(d,files,t["id"],root)
-            if r is None and os.environ.get("ROLLING_RESUME_RUN_ID"):
-                prior=own_folder(d,os.environ["ROLLING_RESUME_RUN_ID"])
-                if prior: r,_=source_receipt(d,list(d.list(prior)),t["id"],root)
+            if r is None and resume_id():
+                r,_=prior_source_receipt(d,t["id"],root)
             if needs_retry(d,r): todo.append(t)
         save_json(g,root,"rolling_retry_plan.json",{"queue_id":QUEUE["queue_id"],"assigned":[t["id"] for t in todo],"reason":"One automatic recovery pass for incomplete or missing results; blocked sources do not repeat."})
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:
@@ -386,13 +404,11 @@ def plan():
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
         save_json(g,root,"rolling_plan.json",{"queue_id":QUEUE["queue_id"],"account":os.environ["GITHUB_REPOSITORY"],"assigned":entries,"scope":"raw intake; not master integration","catalog_count":QUEUE["catalog_count"],"excluded":QUEUE["excluded"]})
-    if os.environ.get("ROLLING_RESUME_RUN_ID"):
-        previous=own_folder(d,os.environ["ROLLING_RESUME_RUN_ID"])
-        if not previous: raise RuntimeError("Prior run checkpoint folder missing")
-        files=list(d.list(previous))
+    if resume_id():
+        if not prior_folders(d): raise RuntimeError("Prior run checkpoint folder missing")
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)
-            entries=[t for t in entries if needs_retry(d,source_receipt(d,files,t["id"],root)[0])]
+            entries=[t for t in entries if needs_retry(d,prior_source_receipt(d,t["id"],root)[0])]
     matrix=matrix_for(entries)
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:
         f.write("matrix="+json.dumps(matrix,separators=(",",":"))+"\n")
@@ -445,15 +461,13 @@ def finish():
     folder=own_folder(d)
     if not folder: raise RuntimeError("No durable run staging folder")
     expected=assigned(); files=list(d.list(folder)); previous=[]; results=[]
-    if os.environ.get("ROLLING_RESUME_RUN_ID"):
-        prior_folder=own_folder(d,os.environ["ROLLING_RESUME_RUN_ID"])
-        if prior_folder: previous=list(d.list(prior_folder))
+    if resume_id(): previous=prior_folders(d)
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
         for t in expected:
             prefix="rolling_"+t["id"]+"_attempt_"
             r,m=source_receipt(d,files,t["id"],root)
-            if r is None and previous: r,m=source_receipt(d,previous,t["id"],root)
+            if r is None and previous: r,m=prior_source_receipt(d,t["id"],root)
             if r is None:
                 results.append({"source_id":t["id"],"status":"MISSING_WORKER_RECEIPT","master_integration":"NOT_RUN"}); continue
             try:
