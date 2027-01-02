@@ -243,7 +243,7 @@ def resume_id():
         return str(read_start()["recovery_run_id"])
     return os.environ.get("ROLLING_RESUME_RUN_ID","").strip()
 def prior_folders(d):
-    ids=[s for s in [resume_id(),os.environ.get("ROLLING_EXTRA_RUN_ID","").strip()] if s]
+    ids=[s for s in [resume_id(),os.environ.get("ROLLING_EXTRA_RUN_ID","").strip(),*map(str,read_start().get("checkpoint_run_ids",[]))] if s]
     if any(not s.isdigit() for s in ids): raise RuntimeError("Invalid prior run ID")
     return [m["id"] for m in d.list(STAGING) if m["name"] in {"run_"+s for s in ids}]
 def prior_source_receipt(d,source,root):
@@ -253,7 +253,7 @@ def prior_source_receipt(d,source,root):
         if r is not None and not needs_retry(d,r): return r,m
     return next(((r,m) for r,m in rs if r is not None),(None,None))
 def run_folders(d):
-    ids=[os.environ["GITHUB_RUN_ID"],resume_id(),os.environ.get("ROLLING_EXTRA_RUN_ID","").strip()]
+    ids=[os.environ["GITHUB_RUN_ID"],resume_id(),os.environ.get("ROLLING_EXTRA_RUN_ID","").strip(),*map(str,read_start().get("checkpoint_run_ids",[]))]
     if any(not s.isdigit() for s in ids if s): raise RuntimeError("Invalid prior run ID")
     ids=[s for s in ids if s]
     expected={"run_"+x for x in ids}
@@ -368,7 +368,9 @@ def source_receipt(d,files,source,root):
 
 def needs_retry(d,r):
     if not r: return True
-    if r["status"]=="BLOCKED_OR_NO_ELIGIBLE_DATA": return False
+    if r["status"]=="BLOCKED_OR_NO_ELIGIBLE_DATA":
+        # Older receipts incorrectly classified discovery exceptions as permanent blocks.
+        return any(i.get("error",i).get("type") not in (None,"Blocked") for i in r.get("issues",[]))
     if r["status"]!="RAW_STAGED_VERIFIED": return True
     try:
         return not all(verify_part(d,p) for f in r["files"] for p in f.get("parts",[]))
@@ -446,7 +448,7 @@ def worker(source,phase=1):
                         result["files"].append({"file":f,"status":"FAILED","error":err(e)})
                         print(source,tag,"FAILED",err(e),flush=True)
                 ok=sum(f["status"] in ("RAW_STAGED_VERIFIED","ALREADY_VERIFIED_IN_RUN") for f in result["files"])
-                result["status"]="RAW_STAGED_VERIFIED" if ok==len(result["files"]) and (not issues or not (task.get("multi_hf") or task["kind"]=="hf_org")) else "PARTIAL_OR_FAILED" if ok else "FAILED"
+                result["status"]="RAW_STAGED_VERIFIED" if ok==len(result["files"]) and (not any(i.get("error",{}).get("type")!="Blocked" for i in issues) or not (task.get("multi_hf") or task["kind"]=="hf_org")) else "PARTIAL_OR_FAILED" if ok else "FAILED"
         except Blocked as e:
             result["status"]="BLOCKED_OR_NO_ELIGIBLE_DATA"; result["issues"].append(err(e))
         except Exception as e:
