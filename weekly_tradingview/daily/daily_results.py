@@ -36,13 +36,13 @@ def source_lines(sources):
     for name, report in sources.items():
         status = report.get("status", "unknown")
         feeds = report.get("feeds", [])
-        subreports = list((report.get("publisher_results") or {}).values())
+        subreports = list((report.get("publisher_results") or {}).values()) + [x for x in (report.get("errors") or []) if isinstance(x, dict)]
         codes = sorted({str(f["http_status"]) for f in [report, *feeds, *subreports] if f.get("http_status")})
         if codes:
             issues.append(f"{name}: HTTP {', '.join(codes)}")
         elif name == "ClinicalTrials.gov" and status == "stale_or_unverified_refresh":
             issues.append(f"{name}: refresh {str(report.get('refresh') or 'unverified')[:10]}, not current")
-        elif status in {"unavailable_or_partial", "unavailable", "partial", "unknown"}:
+        elif status in {"unavailable_or_partial", "unavailable", "partial", "unknown", "failed", "timeout"}:
             issues.append(f"{name}: incomplete")
         if feeds and any("same_day" in f for f in feeds):
             samples.append(f"{name}: {sum(f.get('same_day', 0) for f in feeds)} feed records (sample)")
@@ -65,6 +65,9 @@ def receipt_row(run, links, drive, attempts=()):
     news = run.get("daily_news_added", {})
     articles = news.get("records")
     issues, samples = source_lines(run.get("supplemental_catalyst_sources") or {})
+    optional = run.get("optional_enrichment_sources") or {}
+    optional_issues, _ = source_lines(optional)
+    issues.extend(optional_issues)
     status = "🟡" if (run.get("status") != "complete" or empty or issues or not drive) else "🟢"
     if n is None:
         status = "🔴"
@@ -103,6 +106,14 @@ def receipt_row(run, links, drive, attempts=()):
         lines.append("Source issues: " + "; ".join(issues) + ".")
     if samples:
         lines.append("Wire coverage: " + "; ".join(samples) + ".")
+    if report := optional.get("TickerTick"):
+        lines.append(f"TickerTick: {report.get('retained_records', 0):,} retained additional records; {report.get('retained_tickers', 0):,} matched tickers; {report.get('complete_chunks', 0)}/{report.get('chunks', 0)} batches complete.")
+    if report := optional.get("finra_interest"):
+        if report.get("settlement_date"):
+            lines.append(f"FINRA short interest: {report.get('matched', 0):,} matched tickers; settlement {report['settlement_date']}.")
+    if report := optional.get("finra_volume"):
+        if report.get("trade_date"):
+            lines.append(f"FINRA short volume: {report.get('matched', 0):,} matched tickers; off-exchange reported volume only.")
     if run.get("status") == "recovered_legacy":
         lines.append("Recovered legacy archive; same-day news fill not recorded.")
     if run.get("status") == "failed":

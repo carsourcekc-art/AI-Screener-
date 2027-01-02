@@ -198,3 +198,7 @@ unattended operation is ready.
 
 
 
+
+## Current production enrichment (January 1 2027)
+
+Read the January 1 approved activation section in TRADINGVIEW_OPERATING_LOCK.md. A only; six after-hours recovery fields, FINRA interest and volume, existing SEC contact fix and additive same-day TickerTick enabled. Keep 193 columns, production workflow, schedule, Drive, and B unchanged. Rollback branch backup/before-enrichment-activation-2027-01-01; no extra production run or paid resources. Preserve original source fallbacks and independent optional failure handling.
