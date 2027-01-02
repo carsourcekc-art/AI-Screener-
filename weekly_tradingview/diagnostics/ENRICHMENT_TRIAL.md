@@ -10,3 +10,24 @@ Candidate implementation:
 * One isolated matrix with two parallel disjoint quote/news shards and one independent supplemental job. Each shard uses half the permitted/previous aggregate request pace, not IP rotation to defeat blocking; 429/403 stops that source on the shard. Separate hosted runners but distinct public egress IPs not measured. The saved Dec 31 universe is used; quote values are current probes not historical reconstruction. News comparison uses a balanced small sample and full saved universe FINRA and quote recovery; no full live screen/publish. This is an initial combined candidate test, not a verified production deployment. Results and source errors in workflow logs/artifacts.
 
 After test: document observed per-source results, do not merge speculative providers or change production without the evidence. Remove the one-time branch push trigger only after observing the test start. Preserve a manual diagnostic path and the branch rollback point.
+
+## Verified result
+
+Run [53227685089](https://github.com/carsourcekc-art/AI-Screener-/actions/runs/53227685089), all three jobs success. Seven focused offline tests passed on Actions. All 2,444 saved universe tickers, 193-column baseline verified. The independent runners were GitHub Actions 1000001588, 1000001589 and 1000001590. Shard0 and shard1 finished in approximately 20 seconds each for 13 quote calls and 39 seconds each for 25 headline requests; separate runners, aggregate pace retained, no observed 429 or denial. Public IPs not measured, not a speed comparison against a sequential full run.
+
+| Source | Actual outcome |
+|---|---|
+| TradingView after-hours | All six fields 2,384/2,444 (97.54%) on current quotes, 26 requests total. Normal combined query populated all seven raw fields for 12/12 sample; root cause of previous empty after-hours not proven. |
+| AnalystRating | Raw values present on sample but none accepted by existing numeric schema. Need verify raw type and official rating conversion/alias; do not change schema or fabricate rating. |
+| FINRA | 2,438/2,444 short balance, report date, days to cover and change; 2,429 float percentage (current float denominator); 2,426 short-volume ratios, one duplicate conflict excluded. Settlement Dec 15, published Dec 24. |
+| SEC | Recovered 200 access on company map (9,390 issuers), submissions (1,001 forms), official daily bulk index (3,134 filings, including 621 Form 4 and 161 8-K). Three requests, zero retries. Filing evidence parsing/ownership fields not tested in full; no claims of recovered 10 fields. |
+| TickerTick | 553 ticker/story records sampled on 50 tickers over 7 requests; 148 additional retained after existing dedup/cap, all four required news metadata fields, 7 tickers additional to 15 TradingView headline tickers. One shard reached day boundary, one truncated. Full-universe volume remains unknown. |
+| Catalyst Edge | Free CSV 2,181 rows, 901 matched universe, scores only; no dated evidence suitable for existing fields. Do not add scores or change timing. |
+| BioCatalystFeed | Calendar returned 10 ticker-mapped events on 2 universe tickers; no verified assigned-day announcements/updates. |
+| PDUFA Calendar | 56 rows, 38 future, 35 matched tickers; latest source filing Nov 10. No same-day matches; stale. |
+| VisionBoard | Public MCP call succeeded, 4 matched universe tickers; dates require verified publication/change semantics, not as-of timestamp. |
+| Biotechpanda | Source code accessible, reference only; underlying sponsor query returned one trial. No hosted bulk feed verified and project not installed. |
+| Quotelinks | 50 AAPL headlines, terms restrict redistribution; no data integrated. |
+| ClinicalTrials.gov | Refresh still Dec 29; Dec 31 collector marked stale, no event tickers. |
+
+Caveat: Catalyst Edge generic schema counters for trial IDs and URLs were overbroad substring checks and are not evidence. Treat only explicit ticker matching and lack of dated source evidence as verified. The source test executed independently of the complete production save pipeline. No trial dataset written to Drive or GitHub releases. The branch contains optional integration code but remains inactive on main, and the one-time test trigger was removed after observed start. Before production deployment verify schema/CSV assembly, correct AnalystRating mapping, and decide which supplements to enable. Keep same-day requirement, no paid usage, no change to workflow or schedule without approval. 
