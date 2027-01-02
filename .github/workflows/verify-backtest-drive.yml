@@ -37,7 +37,20 @@ jobs:
           p.write_text('Synthetic backtest Drive connection test.\\n', encoding='utf-8')
           g = gate()
           print('Checking existing gateway authorization', flush=True)
-          print('GATEWAY_PROBE_VERIFIED=' + str(g.control('probe').get('verified')), flush=True)
+          from urllib.parse import urlparse
+          r = g.http.post(g.url, json={'token':g.oidc(),'op':'probe'}, timeout=60, allow_redirects=False)
+          if r.status_code in (301,302,303):
+              u = r.headers.get('Location','')
+              if urlparse(u).hostname != 'script.googleusercontent.com': raise RuntimeError('Unexpected redirect')
+              r = g.http.get(u, timeout=60, allow_redirects=False)
+          a = r.json()
+          print('GATEWAY_RESPONSE_STATUS=' + str(r.status_code) + ' KEYS=' + str(sorted(a.keys())) + ' OK=' + str(a.get('ok')), flush=True)
+          for k in ('error','code','message'):
+              if k in a:
+                  import re
+                  value = str(a[k])
+                  print('GATEWAY_' + k.upper() + '=' + (value if re.fullmatch(r'[A-Za-z0-9 _.-]{1,120}', value) else '[redacted]'), flush=True)
+          if not a.get('ok') or not a.get('verified'): raise RuntimeError('Gateway probe rejected')
           result = send(g, p)
           print('DIRECT_DRIVE_SAVE_VERIFIED id=' + result['id'] + ' sha256=' + result['sha'] + ' size=' + str(result['size']))
           PY
