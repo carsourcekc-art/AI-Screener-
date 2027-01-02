@@ -1,8 +1,7 @@
 {
-  "mode": "stage",
+  "mode": "preserve",
   "source_ids": [
-    "h046_04_alfonso_news",
-    "h046_05_biopharma"
+    "h046_04_alfonso_news"
   ],
-  "reason": "New register scopes H046-04 and H046-05, separate from secondary DoltHub and FDA. Preserve original evidence before master reconciliation."
+  "reason": "Retry only failed shard from run 53296122080, exact revision and expected row count; successful biotech preserved separately."
 }
