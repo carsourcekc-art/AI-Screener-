@@ -11,6 +11,9 @@ from intake_runner import CFG, DATE, TITLE, TICK, URL, PUB, first, lowered, dict
 from drive_access import BacktestDrive, STAGING
 from dateutil.parser import parse
 
+# Explicit publication date aliases for newly verified news datasets.
+DATE=DATE+("pub_date","article_date")
+
 ROOT=Path(__file__).resolve().parent
 START,END=CFG["window"]
 LOW=(dt.date.fromisoformat(START)-dt.timedelta(days=90)).isoformat()
@@ -98,18 +101,24 @@ def label(task):
     return "preserve_"+task["source"]+"_"+hashlib.sha256((task["rev"]+"/"+task["file"]).encode()).hexdigest()[:24]
 
 def save_file(g,p):
-    """Transfer large outputs in numbered pieces; always retain full-file SHA."""
+    """Transfer large outputs in verified intact ZIP envelopes with byte-exact reassembly."""
+    import zipfile
     size=p.stat().st_size; full=hashlib.file_digest(p.open("rb"),"sha256").hexdigest()
-    if size<=96*1024*1024: return {"size":size,"sha":full,"parts":[send(g,p)]}
-    parts=[]
+    if size<=64*1024*1024: return {"size":size,"sha":full,"parts":[send(g,p)]}
+    parts=[]; original_bytes=0
     with p.open("rb") as f:
         i=0
-        while chunk:=f.read(96*1024*1024):
-            i+=1; child=p.with_name(p.name+f".part{i:03d}")
-            child.write_bytes(chunk)
-            parts.append(send(g,child));child.unlink()
-    if sum(x["size"] for x in parts)!=size: raise RuntimeError("Split length mismatch")
-    return {"size":size,"sha":full,"parts":parts}
+        while chunk:=f.read(64*1024*1024):
+            i+=1; member=f"{p.name}.part{i:03d}"; child=p.with_name(member+".zip")
+            with zipfile.ZipFile(child,"w",zipfile.ZIP_STORED,allowZip64=True) as archive:
+                archive.writestr(member,chunk)
+            with zipfile.ZipFile(child) as archive:
+                if archive.testzip() is not None or archive.namelist()!=[member]:
+                    raise RuntimeError("Split ZIP CRC or member validation failed")
+            item=send(g,child); item.update({"member":member,"member_size":len(chunk),"member_sha":hashlib.sha256(chunk).hexdigest(),"sequence":i})
+            parts.append(item); original_bytes+=len(chunk); child.unlink()
+    if original_bytes!=size: raise RuntimeError("Split length mismatch")
+    return {"size":size,"sha":full,"parts":parts,"format":"ordered_zip_byte_parts_v1"}
 
 def plan():
     marker=json.loads((ROOT/"START.json").read_text())
