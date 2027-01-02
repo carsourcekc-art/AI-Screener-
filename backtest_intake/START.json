@@ -1,7 +1,5 @@
 {
-  "mode": "preserve",
-  "source_ids": [
-    "h046_04_alfonso_news"
-  ],
-  "reason": "Retry only failed shard from run 53296122080, exact revision and expected row count; successful biotech preserved separately."
+  "mode": "rolling",
+  "queue_id": "rolling_20270102_v1",
+  "reason": "Run separately assigned eligible source queue; 20 concurrent GitHub matrix slots; independent verified Drive receipts; no master publishing."
 }
