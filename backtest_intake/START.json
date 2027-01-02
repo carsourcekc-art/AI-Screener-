@@ -1,5 +1,8 @@
 {
-  "mode": "dolthub_clone",
-  "fda_xlsx_pilot": true,
-  "reason": "Preserve public Dolt branch history via official pinned CLI; test three FDA workbook alternatives before bulk retry; approved private Drive preflight."
+  "mode": "stage",
+  "source_ids": [
+    "h046_04_alfonso_news",
+    "h046_05_biopharma"
+  ],
+  "reason": "New register scopes H046-04 and H046-05, separate from secondary DoltHub and FDA. Preserve original evidence before master reconciliation."
 }
